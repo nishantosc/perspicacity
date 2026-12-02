@@ -1,0 +1,71 @@
+{
+  "id": "shockley-queisser",
+  "n": 48,
+  "year": 1961,
+  "title": "Detailed balance limit of efficiency of p-n junction solar cells",
+  "authors": "William Shockley and Hans J. Queisser",
+  "field": "energy",
+  "hook": "Seven years after the first silicon solar cell, a Nobel-winning physicist and his young German colleague worked out the hard ceiling no ordinary solar panel can ever break.",
+  "story": [
+    "In 1954, Bell Labs showed off the first practical silicon solar cell. It turned about six percent of sunlight into electricity, and people immediately asked the obvious question: how good could these things ever get? Engineers made rough guesses, some of them wildly optimistic.",
+    "William Shockley had co-invented the transistor at Bell Labs and shared the 1956 Nobel Prize in Physics for it. He then left to start his own company in California, Shockley Semiconductor, the seed from which Silicon Valley grew. His management style was so difficult that eight of his best researchers walked out in 1957 to found Fairchild Semiconductor. One of the researchers who joined the company after that walkout was Hans-Joachim Queisser, a young physicist who arrived from Göttingen in Germany in 1958 and worked on crystals, junctions and solar cells.",
+    "Together they stepped back from any particular device and asked what the laws of physics alone allow. Their answer, published in the *Journal of Applied Physics* in March 1961, was that a single-junction cell lit by ordinary sunlight could never top about 30 percent, with silicon's properties putting it close to that peak. Later calculations, using the real solar spectrum, refined the figure to about 33.7 percent for the best possible material.",
+    "The result became known as the Shockley–Queisser limit. Queisser went on to Bell Labs and later became a founding director of the Max Planck Institute for Solid State Research in Stuttgart. Six decades later, every solar cell datasheet is still judged against the ceiling they drew."
+  ],
+  "idea": [
+    "A solar cell works by letting light kick electrons across a gap in energy called the **bandgap**. Photons with less energy than the gap pass straight through and are wasted. Photons with more energy than the gap do knock an electron loose, but the extra energy is lost almost instantly as heat. So any single bandgap is a compromise: too small and you waste energy as heat, too large and you miss most of the light.",
+    "Shockley and Queisser added a subtler loss using the principle of **detailed balance**. Anything that can absorb light must also be able to emit it: a warm cell glows faintly, and freed electrons can fall back and give off a photon. In perfect balance with its surroundings, a cell must lose some of its harvested energy this way, which caps its voltage.",
+    "Put the losses together and you get a curve with a single peak: about a third of sunlight, for a bandgap a little above silicon's. Silicon's own limit is around 30 percent, and the best commercial panels now reach the mid-20s. Beating the limit means changing the rules: stacking several cells with different bandgaps (**tandem** or multi-junction cells), or concentrating sunlight with lenses."
+  ],
+  "why": [
+    "The limit tells engineers where to look. Since a single silicon layer can never do much better, labs around the world are racing to stack a second layer, often a material called perovskite, on top of silicon. In 2023 a silicon-perovskite tandem cell from LONGi reached 33.9 percent, the first silicon-based cell to pass the single-junction limit.",
+    "The record efficiency for any solar cell, 47.6 percent, was set in 2022 by Fraunhofer ISE with a four-junction cell under concentrated light, the kind of design used on spacecraft and in special high-sunlight systems.",
+    "For a country like India, efficiency is not just a lab number. Each extra percentage point means fewer panels, less land, less glass and fewer mounting structures for the same electricity, which lowers the cost of every solar park from Bhadla to Khavda.",
+    "The paper is also a model of thinking from first principles. Instead of improving one device, Shockley and Queisser asked what nature allows, and that kind of limit-setting thinking appears again and again, from Shannon's limit on communication channels to Carnot's limit on heat engines."
+  ],
+  "read": { "title": "Original paper (Journal of Applied Physics, 1961)", "url": "https://doi.org/10.1063/1.1736034", "note": "Behind a paywall at the publisher and heavy on equations. Read the abstract and look at the efficiency-versus-bandgap figures; the Wikipedia article on the Shockley–Queisser limit explains each loss in plain words." },
+  "watch": [
+    { "yt": "KsP90hT41t4", "title": "The Shockley-Queisser Limit: Theoretical limits of solar cells and how to surpass them", "by": "René M. Williams (University of Amsterdam)", "mins": 15 },
+    { "yt": "Fft4UT7kGxg", "title": "Are perovskite cells a game-changer for solar energy?", "by": "DW Planet A", "mins": 11 }
+  ],
+  "recall": [
+    {
+      "q": "Why is a solar cell with one bandgap always a compromise?",
+      "options": [
+        "Low-energy photons pass through unused, while the extra energy of high-energy photons is lost as heat",
+        "Bigger bandgaps make panels heavier",
+        "Only red light carries energy",
+        "The bandgap changes every day"
+      ],
+      "answer": 0,
+      "why": "Pick a small gap and you waste energy as heat; pick a large one and you miss most photons. The best compromise gives about a third of sunlight."
+    },
+    {
+      "q": "What does 'detailed balance' add to the calculation?",
+      "options": [
+        "It balances the panel on its mount",
+        "It counts the cost of the factory",
+        "It means anything that absorbs light must also emit some, so a cell unavoidably loses part of its energy as light and heat",
+        "It shows sunlight is perfectly balanced across colours"
+      ],
+      "answer": 2,
+      "why": "This unavoidable re-emission limits the voltage a cell can build, even with perfect materials."
+    },
+    {
+      "q": "How can a solar cell beat the Shockley–Queisser limit?",
+      "options": [
+        "By painting it black",
+        "By running it hotter",
+        "It cannot, under any design",
+        "By stacking layers with different bandgaps, or by concentrating sunlight"
+      ],
+      "answer": 3,
+      "why": "The limit applies to a single junction in ordinary sunlight; tandem and concentrator cells change those assumptions."
+    }
+  ],
+  "cards": [
+    { "front": "What is the Shockley–Queisser limit?", "back": "The maximum efficiency of a single-junction solar cell in ordinary sunlight: about 33.7 percent for the best bandgap, and roughly 30 percent for silicon." },
+    { "front": "What is a bandgap?", "back": "The minimum energy a photon needs to free an electron in a semiconductor. Silicon's is about 1.1 electron-volts." },
+    { "front": "What is a tandem solar cell?", "back": "Two or more cells stacked, each tuned to different colours of light. Silicon-perovskite tandems have passed the single-junction limit in the lab." }
+  ]
+}

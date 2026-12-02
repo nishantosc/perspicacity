@@ -1,0 +1,1682 @@
+{
+  "id": "energy",
+  "title": "Energy and climate",
+  "field": "energy",
+  "blurb": "Three weeks from joules and the second-by-second balancing act of the grid, through the solar price collapse, batteries and the storage problem, to the greenhouse effect, India's heat and monsoon, and India's own energy future.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "How energy works",
+      "days": [
+        {
+          "day": 1,
+          "title": "Joules, watts and a sense of scale",
+          "items": [
+            {
+              "type": "video",
+              "yt": "8YBgKUovxKc",
+              "title": "Sustainable Energy Without the Hot Air",
+              "by": "David MacKay (Energy Leadership Lecture)",
+              "mins": 37
+            },
+            {
+              "type": "video",
+              "yt": "SMPhh8gT_1E",
+              "title": "What is a kWh (kilowatt hour)",
+              "by": "The Engineering Mindset",
+              "mins": 6
+            },
+            {
+              "type": "link",
+              "url": "https://www.withouthotair.com/c2/page_22.shtml",
+              "title": "Sustainable Energy Without the Hot Air, chapter 2: the balance sheet (free online)",
+              "by": "David MacKay",
+              "mins": 12
+            },
+            {
+              "type": "link",
+              "url": "https://ourworldindata.org/energy",
+              "title": "Energy (skim the first few charts)",
+              "by": "Our World in Data",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the difference between energy and power?",
+              "options": [
+                "They are two words for the same thing",
+                "Energy is the amount of work that can be done; power is how fast energy is used or delivered",
+                "Power is only for electricity; energy is only for fuel",
+                "Energy is measured in watts and power in joules"
+              ],
+              "answer": 1,
+              "why": "A watt is one joule per second, so power is the rate and energy is the total, like speed and distance."
+            },
+            {
+              "q": "A 2,000-watt heater runs for 3 hours. How much energy does it use?",
+              "options": [
+                "2 kilowatt-hours",
+                "3 kilowatt-hours",
+                "667 watt-hours",
+                "6 kilowatt-hours"
+              ],
+              "answer": 3,
+              "why": "Energy is power times time: 2 kilowatts for 3 hours is 6 kilowatt-hours, the 'units' on an Indian electricity bill."
+            },
+            {
+              "q": "David MacKay's big idea for talking honestly about energy was what?",
+              "options": [
+                "Avoid numbers because they confuse people",
+                "Only discuss renewables, never fossil fuels",
+                "Trust whichever technology sounds most exciting",
+                "Use numbers in one simple unit, like kilowatt-hours per person per day, so every option can be compared"
+              ],
+              "answer": 3,
+              "why": "MacKay argued that 'every little helps' is misleading: you need to add up the big numbers, in one unit, to see what really matters."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a joule, roughly?",
+              "back": "About the energy needed to lift a 100-gram apple one metre. A tiny amount, which is why we usually count in kilowatt-hours."
+            },
+            {
+              "front": "What is a kilowatt-hour?",
+              "back": "The energy used by something drawing 1,000 watts for one hour: 3.6 million joules. It is the 'unit' on your electricity bill."
+            },
+            {
+              "front": "Power versus energy, in one image?",
+              "back": "Power is the width of a pipe of flowing water; energy is how much water fills the bucket. Watts are a rate, joules are a total."
+            }
+          ],
+          "prompt": "Look at a recent electricity bill at home. How many units (kWh) did you use in a month, and which appliance do you think used the most?"
+        },
+        {
+          "day": 2,
+          "title": "The grid: a machine that must balance every second",
+          "items": [
+            {
+              "type": "video",
+              "yt": "v1BMWczn7JM",
+              "title": "How Does the Power Grid Work?",
+              "by": "Practical Engineering",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "xhxo2oXRiio",
+              "title": "How Electricity Gets to You",
+              "by": "Wendover Productions",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "BEyZjC8XTuU",
+              "title": "One Nation. One Grid. One Frequency",
+              "by": "Ministry of Power, Government of India",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "uOSnQM1Zu4w",
+              "title": "What Is A Black Start Of The Power Grid?",
+              "by": "Practical Engineering",
+              "mins": 17
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/2012_India_blackouts",
+              "title": "The 2012 India blackouts (read the intro and causes)",
+              "by": "Wikipedia",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why must electricity supply match demand almost exactly, every moment?",
+              "options": [
+                "Because power lines can only carry one direction of current",
+                "Because the meters would read wrongly",
+                "Because the grid stores almost no energy, so any mismatch immediately speeds up or slows down the spinning generators",
+                "Because the law says so"
+              ],
+              "answer": 2,
+              "why": "Generators across the grid spin in step; too little supply slows them and the frequency falls, too much speeds them up."
+            },
+            {
+              "q": "India's grid runs at 50 hertz. What does falling frequency tell operators?",
+              "options": [
+                "Demand is higher than supply right now",
+                "Supply is higher than demand right now",
+                "Voltage is too high in the cities",
+                "It is night-time"
+              ],
+              "answer": 0,
+              "why": "Frequency is the grid's live balance meter: below 50 Hz means generation is not keeping up with consumption."
+            },
+            {
+              "q": "What is a 'black start'?",
+              "options": [
+                "Turning on street lights at dusk",
+                "Restarting a grid from total shutdown, using plants that can start without outside power",
+                "A cheap way to start a coal plant",
+                "Switching a grid from AC to DC"
+              ],
+              "answer": 1,
+              "why": "Most big plants need grid power to start, so a dead grid must be rebuilt island by island from special black-start units."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What does grid frequency measure?",
+              "back": "How fast the grid's synchronised generators spin. It sits at 50 Hz in India and drifts when supply and demand are out of balance."
+            },
+            {
+              "front": "What are the three parts of the grid?",
+              "back": "Generation (power plants), transmission (high-voltage lines over long distances) and distribution (local lines to homes)."
+            },
+            {
+              "front": "Why is power sent at very high voltage?",
+              "back": "For the same power, higher voltage means lower current, and losses in wires grow with the square of the current."
+            }
+          ],
+          "prompt": "The 2012 blackouts left over 600 million people without power. What in your daily routine would stop first if the grid went down for a day?"
+        },
+        {
+          "day": 3,
+          "title": "Coal, gas and the power plant",
+          "items": [
+            {
+              "type": "video",
+              "yt": "IdPTuwKEfmA",
+              "title": "How does a Thermal power plant work?",
+              "by": "Sabin Civil Engineering",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "N-V_uGeCFNg",
+              "title": "Gas Turbines and Combined Cycle Power Plants Explained",
+              "by": "saVRee",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "_1YY4yfzCPY",
+              "title": "India and the true cost of coal",
+              "by": "Financial Times (FT Film)",
+              "mins": 21
+            },
+            {
+              "type": "video",
+              "yt": "T6j4-AhyqJM",
+              "title": "Inside India's Vicious Cycle of Coal and Heat",
+              "by": "Bloomberg Originals",
+              "mins": 4
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/Thermal_power_station",
+              "title": "Thermal power station (read the intro and efficiency sections)",
+              "by": "Wikipedia",
+              "mins": 8
+            }
+          ],
+          "recall": [
+            {
+              "q": "At its heart, a coal power plant is a machine for doing what?",
+              "options": [
+                "Turning coal directly into electricity with chemistry",
+                "Burning coal to boil water, so steam spins a turbine connected to a generator",
+                "Storing electricity from the grid",
+                "Filtering smoke out of the air"
+              ],
+              "answer": 1,
+              "why": "Heat makes steam, steam turns a turbine, and the turbine spins a generator: the same idea behind most nuclear plants too."
+            },
+            {
+              "q": "Why does a combined-cycle gas plant waste less fuel than a simple one?",
+              "options": [
+                "It burns the gas twice",
+                "It runs only at night",
+                "It mixes coal with the gas",
+                "It uses the hot exhaust from the gas turbine to make steam for a second turbine"
+              ],
+              "answer": 3,
+              "why": "Reusing the exhaust heat lets the best combined-cycle plants turn around 60 percent of the fuel's energy into electricity."
+            },
+            {
+              "q": "Why do thermal power plants throw away more than half of their fuel's energy?",
+              "options": [
+                "Poor maintenance",
+                "Theft from the power lines",
+                "Turning heat into motion always leaves a lot of heat behind; physics sets a limit",
+                "The coal is mostly water"
+              ],
+              "answer": 2,
+              "why": "Any heat engine must dump heat to a cold side, which is why plants have cooling towers; a typical coal plant converts roughly a third of its fuel energy into electricity."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What do coal, gas and nuclear plants have in common?",
+              "back": "Most of them make heat, boil water into steam, and use the steam to spin turbines and generators."
+            },
+            {
+              "front": "What is a combined-cycle gas turbine?",
+              "back": "A gas turbine whose hot exhaust boils water for a second, steam turbine. It is the most efficient common way to burn fuel for power."
+            },
+            {
+              "front": "Why are gas plants good at following demand?",
+              "back": "Gas turbines can ramp up and down in minutes, while big coal plants change output slowly and prefer to run steadily."
+            }
+          ],
+          "prompt": "Coal gives India cheap, reliable power and also air pollution and emissions. If you ran a state electricity board, what would make you nervous about closing coal plants fast?"
+        },
+        {
+          "day": 4,
+          "title": "Oil and the modern world",
+          "items": [
+            {
+              "type": "video",
+              "yt": "ABIkWS_YavM",
+              "title": "How Offshore Oil Rigs Work",
+              "by": "Wendover Productions",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "V16GdzRvhRU",
+              "title": "Saudi Arabia's Oil Problem",
+              "by": "Wendover Productions",
+              "mins": 21
+            },
+            {
+              "type": "video",
+              "yt": "Tudal_4x4F0",
+              "title": "How does fracking work?",
+              "by": "TED-Ed (Mia Nacamulli)",
+              "mins": 6
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/Digboi_Refinery",
+              "title": "Digboi Refinery: where India's oil story began",
+              "by": "Wikipedia",
+              "mins": 5
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why has oil been so hard to replace, especially for transport?",
+              "options": [
+                "It is the only fuel that burns",
+                "It packs a huge amount of energy into a light, liquid, easy-to-carry form",
+                "Engines cannot run on anything else",
+                "It never runs out"
+              ],
+              "answer": 1,
+              "why": "A kilogram of petrol holds roughly 50 times the energy of a kilogram of lithium-ion battery, and you can pour it into a tank in seconds."
+            },
+            {
+              "q": "What is the core problem for a country like Saudi Arabia?",
+              "options": [
+                "Its oil is about to run out next year",
+                "It has no ports",
+                "Its economy and government budget depend heavily on selling oil, a product the world is trying to use less of",
+                "It cannot refine oil"
+              ],
+              "answer": 2,
+              "why": "Petro-states must diversify before demand falls, which is why Saudi Arabia is spending heavily on new industries."
+            },
+            {
+              "q": "What did fracking change?",
+              "options": [
+                "It unlocked oil and gas trapped in tight shale rock, turning the US into a top producer",
+                "It made petrol cars cleaner",
+                "It replaced offshore drilling everywhere",
+                "It turned coal into oil"
+              ],
+              "answer": 0,
+              "why": "Horizontal drilling plus high-pressure fracturing opened up shale, reshaping world energy markets from about 2008."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Where and when did the modern oil industry begin?",
+              "back": "Edwin Drake's well at Titusville, Pennsylvania, in 1859. In India, the Digboi refinery in Assam started in 1901 and still runs."
+            },
+            {
+              "front": "What is a refinery for?",
+              "back": "It separates crude oil by boiling point into products like LPG, petrol, kerosene, diesel and bitumen, then upgrades heavier parts."
+            },
+            {
+              "front": "Why does India care so much about oil prices?",
+              "back": "India imports most of the crude oil it uses, so price spikes hit its trade balance, inflation and the rupee."
+            }
+          ],
+          "prompt": "List five things around you right now that were made from oil or moved by oil. Which surprised you?"
+        },
+        {
+          "day": 5,
+          "title": "Nuclear fission explained",
+          "items": [
+            {
+              "type": "video",
+              "yt": "rcOFV4y5z8c",
+              "title": "Nuclear Energy Explained: How does it work? 1/3",
+              "by": "Kurzgesagt",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "R7WPEYGr1Vs",
+              "title": "How do nuclear power plants work?",
+              "by": "TED-Ed (M. V. Ramana and Sajan Saini)",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "EhAemz1v7dQ",
+              "title": "Do we Need Nuclear Energy to Stop Climate Change?",
+              "by": "Kurzgesagt",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "UC_BCz0pzMw",
+              "title": "The Economics of Nuclear Energy",
+              "by": "Real Engineering",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "Jzfpyo-q-RM",
+              "title": "Worst Nuclear Accidents in History",
+              "by": "Kurzgesagt",
+              "mins": 9
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/India%27s_three-stage_nuclear_power_programme",
+              "title": "India's three-stage nuclear power programme (the thorium plan)",
+              "by": "Wikipedia",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What keeps a fission chain reaction going in a reactor?",
+              "options": [
+                "Burning uranium in oxygen",
+                "Magnets squeezing the fuel",
+                "Electricity fed in from the grid",
+                "Each split uranium nucleus releases neutrons that go on to split more nuclei"
+              ],
+              "answer": 3,
+              "why": "Control rods soak up spare neutrons so that, on average, exactly one neutron from each split causes another split."
+            },
+            {
+              "q": "Why is nuclear power often expensive even though its fuel is cheap?",
+              "options": [
+                "Uranium costs more than gold",
+                "Reactors need constant refuelling every day",
+                "Building plants takes huge up-front investment and many years, and delays raise the cost of borrowing",
+                "It needs more workers than solar farms"
+              ],
+              "answer": 2,
+              "why": "Most of nuclear's cost is construction and financing, so long delays and overruns are what make it pricey."
+            },
+            {
+              "q": "Why does India's nuclear plan focus on thorium in the long run?",
+              "options": [
+                "India has small uranium reserves but large thorium reserves",
+                "Thorium explodes more easily",
+                "Thorium needs no reactor",
+                "Other countries banned uranium for India"
+              ],
+              "answer": 0,
+              "why": "Homi Bhabha's three-stage plan aims to use India's thorium-rich coastal sands for long-term energy independence."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Fission in one sentence?",
+              "back": "A heavy nucleus like uranium-235 splits after absorbing a neutron, releasing heat and more neutrons."
+            },
+            {
+              "front": "What do control rods do?",
+              "back": "They absorb neutrons, letting operators slow or stop the chain reaction."
+            },
+            {
+              "front": "What are nuclear power's big trade-offs?",
+              "back": "Steady, very low-carbon power with a small land footprint, against high build costs, long timelines, waste storage and public fear of accidents."
+            }
+          ],
+          "prompt": "Would you be comfortable living 20 kilometres from a nuclear plant? What would change your mind either way?"
+        },
+        {
+          "day": 6,
+          "title": "How electricity conquered the world",
+          "items": [
+            {
+              "type": "video",
+              "yt": "xi1A1WTVKFQ",
+              "title": "The Scientist Who Sucked at Math",
+              "by": "Newsthink",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "shaB3jIlrr8",
+              "title": "The War of the Currents: AC vs DC",
+              "by": "Biographics",
+              "mins": 23
+            },
+            {
+              "type": "video",
+              "yt": "BpqQcHDgEZY",
+              "title": "4th September 1882: Thomas Edison opens the world's first power plant",
+              "by": "HistoryPod",
+              "mins": 3
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/Pearl_Street_Station",
+              "title": "Pearl Street Station",
+              "by": "Wikipedia",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What did Michael Faraday discover that every power station still relies on?",
+              "options": [
+                "That a moving magnet near a wire makes electric current flow",
+                "That lightning is electricity",
+                "How to make batteries",
+                "The light bulb"
+              ],
+              "answer": 0,
+              "why": "Electromagnetic induction, found in 1831, is how generators turn spinning motion into electricity."
+            },
+            {
+              "q": "Why did alternating current (AC) win the war of the currents?",
+              "options": [
+                "It was safer to touch",
+                "Edison preferred it",
+                "Transformers could easily step AC up to high voltage for long-distance transmission and back down for homes",
+                "DC could not light bulbs"
+              ],
+              "answer": 2,
+              "why": "Edison's DC needed power stations every mile or so; AC with transformers could send power across a whole region."
+            },
+            {
+              "q": "What did Edison's Pearl Street Station in 1882 prove?",
+              "options": [
+                "That electricity could be sent across oceans",
+                "That solar power worked",
+                "That AC was better than DC",
+                "That electricity could be sold as a service from a central station to many customers"
+              ],
+              "answer": 3,
+              "why": "Pearl Street began by lighting 400 lamps for 82 customers in Manhattan: the birth of the electric utility."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is electromagnetic induction?",
+              "back": "Changing magnetic fields push electric charges along a wire. Spin a magnet near a coil and current flows: that is a generator."
+            },
+            {
+              "front": "AC versus DC?",
+              "back": "Direct current flows one way; alternating current reverses many times a second (50 times in India). AC is easy to transform between voltages."
+            },
+            {
+              "front": "Has DC made a comeback?",
+              "back": "Yes. Modern electronics can convert DC voltages, so high-voltage DC lines now carry power over very long distances with low losses, and solar panels and batteries are DC."
+            }
+          ],
+          "prompt": "Faraday had little formal schooling and weak maths. What does his story suggest about who gets to make big discoveries?"
+        },
+        {
+          "day": 7,
+          "title": "Catch-up and review",
+          "catchup": true,
+          "items": []
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "The great transition",
+      "days": [
+        {
+          "day": 8,
+          "title": "Solar panels and the price collapse",
+          "items": [
+            {
+              "type": "video",
+              "yt": "xKxrkht7CpY",
+              "title": "How do solar panels work?",
+              "by": "TED-Ed (Richard Komp)",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "V8Vtb0bn30M",
+              "title": "How solar energy got so cheap",
+              "by": "Vox",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "BsVhgta2WAo",
+              "title": "Solar Energy Is Even Cheaper Than You Think",
+              "by": "Jenny Chase (TED)",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "us6wd9z-vhE",
+              "title": "The Insane Engineering Behind Cheap Clean Energy",
+              "by": "Engineering with Rosie",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "WcLlpWmEpQ8",
+              "title": "Why don't we cover the desert with solar panels?",
+              "by": "TED-Ed (Dan Kwartler)",
+              "mins": 5
+            },
+            {
+              "type": "link",
+              "url": "https://ourworldindata.org/cheap-renewables-growth",
+              "title": "Why did renewables become so cheap so fast?",
+              "by": "Max Roser, Our World in Data",
+              "mins": 12
+            }
+          ],
+          "recall": [
+            {
+              "q": "Inside a solar cell, what does sunlight actually do?",
+              "options": [
+                "It heats water to make steam",
+                "It knocks electrons loose in a semiconductor, and a built-in electric field pushes them out as current",
+                "It charges a tiny battery inside each cell",
+                "It spins a microscopic turbine"
+              ],
+              "answer": 1,
+              "why": "The p-n junction in a silicon cell sorts freed electrons and holes in opposite directions, which makes a voltage."
+            },
+            {
+              "q": "Why did solar panels get so much cheaper, year after year?",
+              "options": [
+                "Silicon was discovered in a new place",
+                "The Sun got brighter",
+                "Governments banned other sources",
+                "Every doubling of panels ever made brought a steady price drop, as factories scaled up and learned"
+              ],
+              "answer": 3,
+              "why": "This learning curve, called Swanson's law, is roughly a 20 percent price drop per doubling of cumulative production."
+            },
+            {
+              "q": "What is solar's biggest remaining weakness?",
+              "options": [
+                "It only works in deserts",
+                "It produces nothing at night and less on cloudy days, so it needs storage or other sources alongside it",
+                "Panels stop working after one year",
+                "It is the most expensive source of electricity"
+              ],
+              "answer": 1,
+              "why": "Cheap energy at noon is only half the job; the evening peak and monsoon clouds need something else."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is Swanson's law?",
+              "back": "Solar module prices tend to fall about 20 percent for every doubling of the total ever shipped. It has held for decades."
+            },
+            {
+              "front": "What is the photovoltaic effect?",
+              "back": "Light knocks electrons free in a semiconductor; a junction between two layers pushes them one way, creating electric current."
+            },
+            {
+              "front": "When was the first practical silicon solar cell shown?",
+              "back": "1954, at Bell Labs, by Daryl Chapin, Calvin Fuller and Gerald Pearson. Early cells were far too costly for anything but satellites."
+            }
+          ],
+          "prompt": "Solar went from a space-only luxury to the cheapest electricity in history. What other technology might be on a similar curve today?"
+        },
+        {
+          "day": 9,
+          "title": "Wind: catching moving air",
+          "items": [
+            {
+              "type": "video",
+              "yt": "xy9nj94xvKA",
+              "title": "How do wind turbines work?",
+              "by": "TED-Ed (Rebecca Barthelmie and Sara Pryor)",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "RNPIRfxUTQ4",
+              "title": "Why Do Wind Turbines Have Three Blades?",
+              "by": "Real Engineering",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "Hf875eOVrVI",
+              "title": "How Wind Turbines Really Work",
+              "by": "The Engineering Mindset",
+              "mins": 22
+            },
+            {
+              "type": "video",
+              "yt": "El4kHkJ7ITs",
+              "title": "Floating wind turbines: Offshore energy's secret weapon",
+              "by": "DW Planet A",
+              "mins": 9
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/Wind_power_in_India",
+              "title": "Wind power in India (skim the intro and the state-by-state table)",
+              "by": "Wikipedia",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "If the wind speed doubles, roughly how much more power is in the wind?",
+              "options": [
+                "Twice as much",
+                "Four times as much",
+                "Eight times as much",
+                "The same"
+              ],
+              "answer": 2,
+              "why": "Wind power grows with the cube of wind speed, which is why turbines are tall and sited carefully in the windiest spots."
+            },
+            {
+              "q": "Why are modern turbines built so tall, with such long blades?",
+              "options": [
+                "To keep birds away",
+                "To be seen from far away",
+                "Tall towers are cheaper",
+                "Winds are stronger and steadier higher up, and longer blades sweep a much larger area"
+              ],
+              "answer": 3,
+              "why": "Power grows with swept area (the square of blade length) and with wind speed, both of which reward size."
+            },
+            {
+              "q": "Why do engineers like putting wind farms out at sea?",
+              "options": [
+                "Seawater cools the generators",
+                "There are no storms at sea",
+                "Sea winds are stronger and steadier, and huge turbines are easier to place away from people",
+                "Turbines float for free"
+              ],
+              "answer": 2,
+              "why": "Offshore wind blows harder and more consistently, though building and maintaining at sea costs more."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is the Betz limit?",
+              "back": "No turbine can capture more than about 59 percent of the wind's energy, because the air must keep moving to get out of the way."
+            },
+            {
+              "front": "How does wind power scale with wind speed?",
+              "back": "With the cube: double the speed, eight times the power. Small differences between sites matter a lot."
+            },
+            {
+              "front": "How do wind and solar complement each other in India?",
+              "back": "Monsoon months bring strong winds but cloudy skies, and wind often blows in the evening and at night when solar is gone."
+            }
+          ],
+          "prompt": "Would you accept a row of 150-metre wind turbines on the hills near your hometown? What would you want in return?"
+        },
+        {
+          "day": 10,
+          "title": "Batteries and lithium",
+          "items": [
+            {
+              "type": "video",
+              "yt": "G5McJw4KkG8",
+              "title": "How do Lithium-ion Batteries Work?",
+              "by": "Branch Education",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "4-1psMHSpKs",
+              "title": "How a Lithium Ion Battery Actually Works",
+              "by": "The Limiting Factor",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "hthe8OqRmcs",
+              "title": "What is the impact of lithium mining?",
+              "by": "BBC News",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "Wf84NJSiAeU",
+              "title": "How CATL Made Batteries 90% Cheaper (And What Happens Next)",
+              "by": "Undecided with Matt Ferrell",
+              "mins": 14
+            },
+            {
+              "type": "link",
+              "url": "https://ourworldindata.org/battery-price-decline",
+              "title": "Battery costs have declined by 99% in three decades",
+              "by": "Hannah Ritchie, Our World in Data",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "When a lithium-ion battery charges, what physically moves inside it?",
+              "options": [
+                "Lithium ions shuttle from the cathode through the electrolyte into the anode",
+                "Electrons flow through the electrolyte",
+                "Liquid metal is pumped from one side to the other",
+                "Nothing moves; it stores static electricity"
+              ],
+              "answer": 0,
+              "why": "Ions travel inside through the electrolyte while electrons travel outside through the circuit; discharging reverses both."
+            },
+            {
+              "q": "What is the main appeal of LFP (lithium iron phosphate) batteries?",
+              "options": [
+                "They hold the most energy per kilogram of any battery",
+                "They avoid cobalt and nickel, are cheaper and longer-lasting, and are less prone to catching fire",
+                "They need no lithium",
+                "They work only in cold climates"
+              ],
+              "answer": 1,
+              "why": "LFP trades a bit of energy density for cost, safety and long life, which is why it now dominates grid storage and many EVs."
+            },
+            {
+              "q": "What is the fair way to think about lithium mining's impact?",
+              "options": [
+                "It has no environmental cost at all",
+                "It is worse than all oil drilling combined",
+                "It has real local costs, like water use and pollution, which must be managed, but battery metals are recyclable and needed in far smaller amounts than fossil fuels",
+                "Lithium is too rare to matter"
+              ],
+              "answer": 2,
+              "why": "Every energy source has a footprint; the honest question is how big, how well managed, and compared with what."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Who won the 2019 Nobel Prize in Chemistry, and for what?",
+              "back": "John Goodenough, Stanley Whittingham and Akira Yoshino, for developing the lithium-ion battery."
+            },
+            {
+              "front": "How much have lithium-ion battery costs fallen?",
+              "back": "By roughly 99 percent since the early 1990s, which is what made electric cars and grid batteries practical."
+            },
+            {
+              "front": "NMC versus LFP batteries?",
+              "back": "NMC (nickel manganese cobalt) packs more energy per kilogram; LFP (lithium iron phosphate) is cheaper, safer and lasts longer."
+            }
+          ],
+          "prompt": "Your phone battery has a lifetime of a few years. What would it take for you to keep a phone for six years instead of three?"
+        },
+        {
+          "day": 11,
+          "title": "The storage problem and pumped hydro",
+          "items": [
+            {
+              "type": "video",
+              "yt": "xoi3-0EYW14",
+              "title": "The Energy Storage Problem No One Explained Properly",
+              "by": "Engineering with Rosie",
+              "mins": 20
+            },
+            {
+              "type": "video",
+              "yt": "JSgd-QhLHRI",
+              "title": "The Truth About Pumped Hydro",
+              "by": "Real Engineering",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "z-k5uS7ALXk",
+              "title": "How to fix clean energy's storage problem",
+              "by": "Vox",
+              "mins": 6
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/Hornsdale_Power_Reserve",
+              "title": "Hornsdale Power Reserve: the big battery that changed minds",
+              "by": "Wikipedia",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "How does pumped hydro store energy?",
+              "options": [
+                "By pumping oil underground",
+                "By freezing water into ice",
+                "By storing electricity in water molecules",
+                "By pumping water uphill to a reservoir when power is cheap, and letting it flow back down through turbines when power is needed"
+              ],
+              "answer": 3,
+              "why": "It is a giant rechargeable battery made of two lakes at different heights, and it is still most of the world's grid storage."
+            },
+            {
+              "q": "Which storage job are lithium batteries best at today?",
+              "options": [
+                "Storing summer sunshine for winter",
+                "Shifting energy by a few hours and reacting in milliseconds to keep the grid stable",
+                "Replacing all power plants",
+                "Storing energy for decades"
+              ],
+              "answer": 1,
+              "why": "Batteries excel at fast response and evening peaks; storing energy for weeks or seasons is still the unsolved, expensive part."
+            },
+            {
+              "q": "Why is 'just add storage' harder than it sounds for a fully renewable grid?",
+              "options": [
+                "Storage is illegal in many countries",
+                "Batteries only work with coal",
+                "The hardest gaps are long ones, like a week of cloudy, windless weather, which need enormous amounts of stored energy that sits idle most of the year",
+                "Storage makes electricity flow backwards"
+              ],
+              "answer": 2,
+              "why": "Daily storage pays for itself many times a year; seasonal storage gets used rarely, so each stored unit is costly."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Power capacity versus energy capacity in storage?",
+              "back": "Power (GW) is how fast it can charge or discharge; energy (GWh) is how much it holds. A 1 GW, 4 GWh battery can run flat out for 4 hours."
+            },
+            {
+              "front": "What is round-trip efficiency?",
+              "back": "The share of energy you get back after storing it. Lithium batteries return roughly 85 to 90 percent; pumped hydro roughly 70 to 80 percent."
+            },
+            {
+              "front": "What made the Hornsdale Power Reserve famous?",
+              "back": "Built in South Australia in 2017 after Elon Musk bet he could do it within 100 days, it showed how fast batteries can stabilise a grid."
+            }
+          ],
+          "prompt": "Your phone, your laptop and maybe a power bank: you already own several batteries. Which do you rely on most, and how do you manage running out?"
+        },
+        {
+          "day": 12,
+          "title": "Electric vehicles",
+          "items": [
+            {
+              "type": "video",
+              "yt": "6RhtiPefVzM",
+              "title": "Are Electric Cars Worse For The Environment? Myth Busted",
+              "by": "Engineering Explained",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "Chp9VlSs25c",
+              "title": "How green are electric cars?",
+              "by": "The Guardian",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "DE_PZQ13YTY",
+              "title": "Tesla's Quest for Better Batteries",
+              "by": "Real Engineering",
+              "mins": 17
+            },
+            {
+              "type": "link",
+              "url": "https://www.iea.org/reports/global-ev-outlook-2025",
+              "title": "Global EV Outlook 2025 (read the executive summary)",
+              "by": "International Energy Agency",
+              "mins": 10
+            }
+          ],
+          "recall": [
+            {
+              "q": "An electric car starts life with a bigger carbon footprint than a petrol car. Why can it still come out ahead?",
+              "options": [
+                "Because batteries absorb CO2",
+                "Because its much lower emissions while driving pay back the extra emissions from making the battery, usually within a couple of years of use",
+                "Because electric cars are lighter",
+                "It cannot; electric cars are always worse"
+              ],
+              "answer": 1,
+              "why": "Making the battery costs extra emissions up front, but each kilometre driven is cleaner, and the gap widens as grids get cleaner."
+            },
+            {
+              "q": "Why is an electric motor so much more efficient than a petrol engine?",
+              "options": [
+                "It burns fuel more completely",
+                "It runs hotter",
+                "It turns most of its electrical energy into motion, while an engine loses most of the fuel's energy as heat",
+                "It has more gears"
+              ],
+              "answer": 2,
+              "why": "Electric drivetrains convert roughly 80 to 90 percent of battery energy to motion; petrol engines typically manage 20 to 30 percent of fuel energy."
+            },
+            {
+              "q": "In India, where is the electric shift happening fastest?",
+              "options": [
+                "Luxury cars only",
+                "Long-haul trucks",
+                "Aeroplanes",
+                "Two- and three-wheelers, like scooters and e-rickshaws"
+              ],
+              "answer": 3,
+              "why": "Small vehicles need small, affordable batteries and do short daily trips, so the economics work first."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why does a coal-heavy grid matter for EVs?",
+              "back": "An EV is only as clean as the electricity charging it. Even so, studies usually find EVs at least match petrol cars on coal-heavy grids and win clearly as grids clean up."
+            },
+            {
+              "front": "What is regenerative braking?",
+              "back": "The motor runs as a generator when slowing down, putting energy back into the battery instead of wasting it as brake heat."
+            },
+            {
+              "front": "Why are EVs cheap to run?",
+              "back": "Electricity per kilometre usually costs much less than petrol, and the motor has few moving parts to maintain."
+            }
+          ],
+          "prompt": "Think of the vehicles your family uses. Which one would be easiest to replace with an electric version, and what is stopping it?"
+        },
+        {
+          "day": 13,
+          "title": "Hydrogen and fusion: hype versus reality",
+          "items": [
+            {
+              "type": "video",
+              "yt": "awN2w3sGj1w",
+              "title": "Hydrogen Hype is Dying, And That's a Good Thing",
+              "by": "Sabine Hossenfelder",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "AGTjKJHu99c",
+              "title": "The truth about hydrogen",
+              "by": "DW Planet A",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "mZsaaturR6E",
+              "title": "Fusion Power Explained: Future or Failure",
+              "by": "Kurzgesagt",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "BzK0ydOF0oU",
+              "title": "The Problem with Nuclear Fusion",
+              "by": "Real Engineering",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "j2WOp4hIcYk",
+              "title": "The US Fusion Ignition Breakthrough Explained",
+              "by": "Dr Ben Miles",
+              "mins": 14
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/National_Ignition_Facility",
+              "title": "National Ignition Facility (read the 2022 ignition section)",
+              "by": "Wikipedia",
+              "mins": 5
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why is hydrogen a poor choice for running ordinary cars?",
+              "options": [
+                "Hydrogen is too heavy",
+                "Making hydrogen from electricity, compressing it and turning it back into electricity loses most of the energy, so a battery car goes about two to three times further on the same electricity",
+                "Hydrogen cannot burn",
+                "There is no hydrogen on Earth"
+              ],
+              "answer": 1,
+              "why": "Each conversion step loses energy; batteries skip most of those steps."
+            },
+            {
+              "q": "Where does hydrogen make the most sense?",
+              "options": [
+                "Heating homes",
+                "Phones",
+                "Jobs that are hard to electrify directly, like making fertiliser, refining, and possibly green steel",
+                "Powering laptops"
+              ],
+              "answer": 2,
+              "why": "Industry already uses lots of hydrogen made from fossil gas; making that hydrogen cleanly is the best first use."
+            },
+            {
+              "q": "In December 2022 the National Ignition Facility got more fusion energy out than its lasers put in. Why is that not yet a power plant?",
+              "options": [
+                "The energy came out as sound",
+                "The fuel was too cheap",
+                "Fusion produces too much power to handle",
+                "The lasers themselves drew far more energy from the grid than the fusion released, and it was a single shot, not a continuous process"
+              ],
+              "answer": 3,
+              "why": "About 3.15 MJ came out of 2.05 MJ of laser light, but making that light took around 300 MJ: a scientific milestone, not yet an engineering one."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Grey, blue and green hydrogen?",
+              "back": "Grey is made from fossil gas, releasing CO2; blue is the same with carbon capture; green is made by splitting water with clean electricity."
+            },
+            {
+              "front": "Fusion versus fission?",
+              "back": "Fission splits heavy atoms like uranium; fusion joins light ones like hydrogen isotopes, as in the Sun. Fusion is far harder to sustain on Earth."
+            },
+            {
+              "front": "What is ITER?",
+              "back": "A giant international fusion experiment being built in southern France. It is a research machine, not a power plant, and its schedule has slipped many times."
+            }
+          ],
+          "prompt": "When you hear 'breakthrough' in an energy headline, what three questions should you ask before getting excited?"
+        },
+        {
+          "day": 14,
+          "title": "Catch-up and review",
+          "catchup": true,
+          "items": []
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Climate and the future",
+      "days": [
+        {
+          "day": 15,
+          "title": "The greenhouse effect, and how we know",
+          "items": [
+            {
+              "type": "video",
+              "yt": "SN5-DnOHQmE",
+              "title": "What Is the Greenhouse Effect?",
+              "by": "NASA Space Place",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "3jh4xRAjs78",
+              "title": "Global warming explained in 146 seconds",
+              "by": "Simon Clark",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "0Z8g-smE2sk",
+              "title": "Keeling's Curve: The Story of CO2",
+              "by": "American Museum of Natural History",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "sg6-_6crLlM",
+              "title": "Are humans really behind the extra CO2 in the atmosphere?",
+              "by": "Simon Clark",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "E6bVBH9y5O8",
+              "title": "The Biggest Myth About Climate Change ('it has changed before')",
+              "by": "Be Smart (PBS)",
+              "mins": 29
+            },
+            {
+              "type": "link",
+              "url": "https://science.nasa.gov/climate-change/evidence/",
+              "title": "Evidence: how do we know climate change is happening?",
+              "by": "NASA",
+              "mins": 10
+            }
+          ],
+          "recall": [
+            {
+              "q": "How does the greenhouse effect actually work?",
+              "options": [
+                "CO2 makes a hole that lets in more sunlight",
+                "Greenhouse gases are transparent to most sunlight but absorb the infrared heat Earth radiates, sending some of it back down",
+                "CO2 is hot, so it warms the air directly",
+                "Clouds trap air like a glass roof"
+              ],
+              "answer": 1,
+              "why": "Earth must radiate away as much energy as it absorbs; a thicker blanket of heat-absorbing gas means it must warm up to do so."
+            },
+            {
+              "q": "How do scientists know the extra CO2 comes from burning fossil fuels?",
+              "options": [
+                "Factories report it",
+                "It smells different",
+                "They guessed from the weather",
+                "The added carbon carries the chemical fingerprint of ancient plants, and oxygen is falling as carbon is burned"
+              ],
+              "answer": 3,
+              "why": "Fossil carbon is poor in carbon-13 and has no carbon-14; both signatures show up in the air, along with a matching dip in oxygen."
+            },
+            {
+              "q": "What did Charles David Keeling's measurements on Mauna Loa, begun in 1958, show?",
+              "options": [
+                "CO2 rising steadily year after year, with a yearly wiggle as northern plants grow and die back",
+                "CO2 falling since the 1950s",
+                "CO2 staying exactly constant",
+                "CO2 only rising near cities"
+              ],
+              "answer": 0,
+              "why": "The Keeling Curve rose from about 315 ppm in 1958 to over 420 ppm today, with a seasonal breath each year."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Without any greenhouse effect, how cold would Earth be?",
+              "back": "Around minus 18 °C on average instead of about plus 15 °C. The natural greenhouse effect makes Earth liveable; we are thickening it."
+            },
+            {
+              "front": "Who first showed CO2 traps heat?",
+              "back": "Eunice Foote showed in 1856 that CO2 warms more in sunlight, and John Tyndall measured how gases absorb infrared from 1859."
+            },
+            {
+              "front": "Name two fingerprints that point to human-caused warming.",
+              "back": "The lower atmosphere is warming while the upper atmosphere (stratosphere) cools, and nights are warming faster than days. Changes in the Sun would warm both layers."
+            }
+          ],
+          "prompt": "If a relative told you 'the climate has always changed', how would you answer kindly in two sentences?"
+        },
+        {
+          "day": 16,
+          "title": "Carbon budgets and tipping points",
+          "items": [
+            {
+              "type": "video",
+              "yt": "Mu8gq8Ee-7g",
+              "title": "Climate Change explained: Carbon Budget",
+              "by": "IPCC",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "Vl6VhCAeEfQ",
+              "title": "The Tipping Points of Climate Change, and Where We Stand",
+              "by": "Johan Rockström (TED)",
+              "mins": 19
+            },
+            {
+              "type": "video",
+              "yt": "h1jOqyjcO4g",
+              "title": "How much progress have we made on climate change?",
+              "by": "Simon Clark",
+              "mins": 20
+            },
+            {
+              "type": "link",
+              "url": "https://www.carbonbrief.org/explainer-nine-tipping-points-that-could-be-triggered-by-climate-change/",
+              "title": "Explainer: nine tipping points that could be triggered by climate change",
+              "by": "Carbon Brief",
+              "mins": 12
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why do scientists talk about a carbon 'budget'?",
+              "options": [
+                "Because carbon costs money",
+                "Because warming depends roughly on the total CO2 ever emitted, so a temperature limit sets a total amount we can still emit",
+                "Because each country gets a fixed allowance by law",
+                "Because CO2 disappears after one year"
+              ],
+              "answer": 1,
+              "why": "CO2 lingers for centuries, so it adds up like a bathtub filling; the budget is how much more water fits before it overflows the limit."
+            },
+            {
+              "q": "What is a climate tipping point?",
+              "options": [
+                "The hottest day of the year",
+                "A threshold beyond which a part of the Earth system shifts into a new state that is hard or impossible to reverse",
+                "The moment a country reaches net zero",
+                "When a scientist changes their mind"
+              ],
+              "answer": 1,
+              "why": "Examples include ice sheets melting past a point of no return or the Amazon drying into savanna."
+            },
+            {
+              "q": "What is the balanced view on tipping points?",
+              "options": [
+                "They are certain to happen next year",
+                "They are completely made up",
+                "They are serious risks with uncertain thresholds, which is a reason to cut emissions faster, not a reason to give up",
+                "They only matter for polar bears"
+              ],
+              "answer": 2,
+              "why": "Every tenth of a degree avoided lowers the odds; doom and denial both lead to doing nothing."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What does net zero mean?",
+              "back": "Any CO2 still emitted is balanced by CO2 removed from the air, so the total stops growing. Warming then roughly stops too."
+            },
+            {
+              "front": "Why is warming tied to cumulative emissions?",
+              "back": "CO2 stays in the air for centuries, so what matters is the total amount added, not the rate in any one year."
+            },
+            {
+              "front": "Name three possible tipping elements.",
+              "back": "The Greenland and West Antarctic ice sheets, the Amazon rainforest, and the Atlantic overturning circulation (AMOC)."
+            }
+          ],
+          "prompt": "Which feels more motivating to you: fear of what could go wrong, or evidence of progress? Why?"
+        },
+        {
+          "day": 17,
+          "title": "Heat and monsoon: climate change in India",
+          "items": [
+            {
+              "type": "video",
+              "yt": "f_i3l9WvLt8",
+              "title": "India's 49C heatwave: how extreme heat became the norm",
+              "by": "Channel 4 News",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "m8Af-mbKCB0",
+              "title": "Climate: Wet Bulb Temperature. Life or death?",
+              "by": "Just Have a Think",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "TdpTCpuqcoc",
+              "title": "India's monsoon season grows increasingly unpredictable and devastating",
+              "by": "France 24",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "gmdLWgcvxuA",
+              "title": "Ahmedabad Against Heat: How is the city adapting to Urban Heat?",
+              "by": "Down To Earth",
+              "mins": 11
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/Wet-bulb_temperature",
+              "title": "Wet-bulb temperature (read the intro and the section on human survival)",
+              "by": "Wikipedia",
+              "mins": 8
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why is humid heat more dangerous than dry heat at the same temperature?",
+              "options": [
+                "Humid air contains less oxygen",
+                "It is not more dangerous",
+                "Humidity makes the Sun stronger",
+                "Sweat cannot evaporate well in humid air, so the body loses its main way to cool down"
+              ],
+              "answer": 3,
+              "why": "Wet-bulb temperature combines heat and humidity; around 35 °C wet-bulb, even a healthy person in shade cannot cool themselves for long."
+            },
+            {
+              "q": "How is climate change affecting India's monsoon, in broad terms?",
+              "options": [
+                "It has stopped the monsoon completely",
+                "It has made rainfall perfectly regular",
+                "More extreme downpours mixed with longer dry spells, making rain harder to plan for",
+                "It only affects the Himalayas"
+              ],
+              "answer": 2,
+              "why": "Warmer air holds more moisture, so when it rains it can pour, while gaps between rains can stretch out."
+            },
+            {
+              "q": "What did Ahmedabad's Heat Action Plan show?",
+              "options": [
+                "That simple steps, like early warnings, cool roofs, drinking water and training health workers, can save lives during heatwaves",
+                "That only air conditioning can help",
+                "That heat waves cannot be predicted",
+                "That cities should stop growing"
+              ],
+              "answer": 0,
+              "why": "Launched after a deadly 2010 heatwave, it became a model copied across India: adaptation is cheap compared with its benefits."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is wet-bulb temperature?",
+              "back": "The lowest temperature you could cool to by evaporating water. It captures heat plus humidity, which is what really stresses the body."
+            },
+            {
+              "front": "Why are cities hotter than the countryside?",
+              "back": "The urban heat island: concrete and asphalt soak up heat, there is less shade and greenery, and machines and vehicles add waste heat."
+            },
+            {
+              "front": "Adaptation versus mitigation?",
+              "back": "Mitigation cuts emissions to limit warming; adaptation prepares for the warming already coming. India needs both."
+            }
+          ],
+          "prompt": "What did your family do to cope with the hottest summer you remember? What would have helped most?"
+        },
+        {
+          "day": 18,
+          "title": "Carbon capture and geoengineering",
+          "items": [
+            {
+              "type": "video",
+              "yt": "GmWpFCjh0Fk",
+              "title": "Carbon Capture: All You Need To Know",
+              "by": "Sabine Hossenfelder",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "ROjmT7mKpCQ",
+              "title": "The Trouble with Carbon Dioxide Removal",
+              "by": "Sabine Hossenfelder",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "IIHnckc7r7o",
+              "title": "Introducing Orca: direct air capture and storage",
+              "by": "Climeworks",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "dSu5sXmsur4",
+              "title": "Geoengineering: A Horrible Idea We Might Have to Do",
+              "by": "Kurzgesagt",
+              "mins": 9
+            },
+            {
+              "type": "link",
+              "url": "https://en.wikipedia.org/wiki/1991_eruption_of_Mount_Pinatubo",
+              "title": "The 1991 eruption of Mount Pinatubo (read the section on global effects)",
+              "by": "Wikipedia",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why is pulling CO2 straight out of the air so expensive?",
+              "options": [
+                "CO2 is very heavy",
+                "The machines are made of gold",
+                "CO2 is only about 0.04 percent of air, so you must move and process enormous volumes of air to catch a little",
+                "It only works at night"
+              ],
+              "answer": 2,
+              "why": "Catching CO2 at a smokestack, where it is concentrated, is easier than catching it from open air, where it is very dilute."
+            },
+            {
+              "q": "What did the 1991 eruption of Mount Pinatubo teach climate scientists?",
+              "options": [
+                "Volcanoes cause long-term warming",
+                "Sulphate particles high in the atmosphere reflect sunlight and cooled the planet by about 0.4 °C for a year or two",
+                "Volcanoes remove CO2",
+                "Nothing; it had no global effect"
+              ],
+              "answer": 1,
+              "why": "That natural experiment is the basis for the controversial idea of deliberately spraying reflective particles to cool Earth."
+            },
+            {
+              "q": "What is the biggest worry about solar geoengineering?",
+              "options": [
+                "It is impossible even in theory",
+                "It would make the sky green",
+                "It would end all droughts",
+                "It would be too cheap to stop, and if it ever stopped suddenly, the hidden warming would return fast; it also does nothing about ocean acidification"
+              ],
+              "answer": 3,
+              "why": "It masks warming rather than fixing the cause, and it raises hard questions about who decides the world's thermostat."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Carbon capture versus carbon removal?",
+              "back": "Capture stops CO2 at a source like a factory chimney; removal pulls CO2 already in the air back out, for example with direct air capture or forests."
+            },
+            {
+              "front": "What is direct air capture?",
+              "back": "Machines that pass air over materials that grab CO2, which is then released and stored underground. It works but is expensive and energy-hungry today."
+            },
+            {
+              "front": "What is stratospheric aerosol injection?",
+              "back": "A proposed form of solar geoengineering: spraying reflective particles high in the atmosphere to bounce some sunlight away, as big volcanoes do."
+            }
+          ],
+          "prompt": "Should any single country be allowed to geoengineer the whole planet's climate? Who should decide, and how?"
+        },
+        {
+          "day": 19,
+          "title": "India's energy story",
+          "items": [
+            {
+              "type": "video",
+              "yt": "k3O-TL4riQQ",
+              "title": "How India is Building an Energy System the World Has Never Seen",
+              "by": "Just Have a Think",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "DjQ_ZMKUxuE",
+              "title": "Bhadla Solar Park: Lighting Up The Nation",
+              "by": "National Geographic India",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "CA3CVXgYLOc",
+              "title": "Gujarat is Building World's Largest Energy Park (Khavda)",
+              "by": "Global Builds",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "iFbipzDLKGc",
+              "title": "Why India Burns Coal after Sunset?",
+              "by": "Vibhuti Garg, IEEFA (Watts the Vision)",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "teBq9XGqSsU",
+              "title": "Explained: How Feasible Is the Net Zero by 2070 Pledge?",
+              "by": "The Wire",
+              "mins": 9
+            },
+            {
+              "type": "link",
+              "url": "https://ember-energy.org/countries-and-regions/india/",
+              "title": "India's electricity data (look at the generation mix chart)",
+              "by": "Ember",
+              "mins": 8
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the central tension in India's energy future?",
+              "options": [
+                "India has no sunlight",
+                "India must supply fast-growing energy demand for hundreds of millions of people while cutting emissions, with coal still the backbone today",
+                "India uses too much electricity per person already",
+                "India has no coal"
+              ],
+              "answer": 1,
+              "why": "Per person, Indians use far less energy than Europeans or Americans, so demand will keep rising; the question is what meets it."
+            },
+            {
+              "q": "Why does India still lean on coal after sunset, even with huge solar parks?",
+              "options": [
+                "Solar panels must cool down at night",
+                "Coal is required by law after 6 pm",
+                "Solar produces nothing after dark and the evening is when demand peaks, so until storage scales up, coal fills the gap",
+                "Wind turbines stop at night"
+              ],
+              "answer": 2,
+              "why": "This is the same sunset problem you can play with in the grid balancer toy: storage is the missing piece."
+            },
+            {
+              "q": "What long-term climate target did India announce at COP26 in Glasgow in 2021?",
+              "options": [
+                "Net zero emissions by 2070",
+                "Net zero by 2030",
+                "Banning coal by 2025",
+                "No target"
+              ],
+              "answer": 0,
+              "why": "India pledged net zero by 2070 along with near-term goals such as 500 GW of non-fossil power capacity by 2030."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is Bhadla Solar Park?",
+              "back": "A solar park of about 2,245 MW in the Thar Desert of Rajasthan, India's largest operating solar park."
+            },
+            {
+              "front": "What is the Khavda park?",
+              "back": "A hybrid solar and wind park being built on salt desert in Gujarat's Kutch district, planned for 30 GW: one of the largest renewable projects anywhere."
+            },
+            {
+              "front": "Why can't India just shut its coal plants?",
+              "back": "Coal still generates most of India's electricity, plants are young, and coal regions depend on the jobs. The realistic path is to stop building new coal while clean power and storage grow."
+            }
+          ],
+          "prompt": "If you could make one decision for India's energy system tomorrow, what would it be and who would object?"
+        },
+        {
+          "day": 20,
+          "title": "AI's power hunger, and careers in energy",
+          "items": [
+            {
+              "type": "video",
+              "yt": "cz3AYYZBiGs",
+              "title": "How much electricity does AI actually use?",
+              "by": "International Energy Agency",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "z3Y-gsBKChc",
+              "title": "Why are AI data centers using so much electricity?",
+              "by": "TED-Ed (Sajan Saini)",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "3hMSYNNqR_E",
+              "title": "Will AI Data Centres Break the Grid?",
+              "by": "Engineering with Rosie",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "F4q8CFrlY1s",
+              "title": "Ex-FAANG Software Engineer Accepts Role in Climate Tech",
+              "by": "Climate People",
+              "mins": 18
+            },
+            {
+              "type": "link",
+              "url": "https://www.iea.org/reports/energy-and-ai",
+              "title": "Energy and AI (read the executive summary)",
+              "by": "International Energy Agency",
+              "mins": 8
+            },
+            {
+              "type": "link",
+              "url": "https://workonclimate.org/",
+              "title": "Work on Climate: a community for people moving into climate work",
+              "by": "Work on Climate",
+              "mins": 5
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is a fair summary of AI's electricity use today?",
+              "options": [
+                "AI already uses most of the world's electricity",
+                "AI uses no electricity worth counting",
+                "Data centres use a small share of world electricity, but demand is growing fast and is concentrated in a few places, which strains local grids",
+                "AI runs entirely on solar power"
+              ],
+              "answer": 2,
+              "why": "Globally the share is modest; locally, a cluster of data centres can rival a city's demand."
+            },
+            {
+              "q": "Where does most of a data centre's electricity go?",
+              "options": [
+                "Lighting",
+                "Heating the building",
+                "Charging staff phones",
+                "Running the servers and chips, plus cooling them"
+              ],
+              "answer": 3,
+              "why": "Computing turns electricity into heat, and removing that heat is the other big load."
+            },
+            {
+              "q": "How can software skills help the energy transition?",
+              "options": [
+                "Only by working at oil companies",
+                "They cannot; it is all hardware",
+                "Only by writing apps about recycling",
+                "Forecasting solar and wind, balancing grids, controlling batteries and EV charging, and analysing data for markets and planning are all software problems"
+              ],
+              "answer": 3,
+              "why": "A grid with millions of solar panels, batteries and EVs is a vast distributed system, and someone has to write its code."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is PUE in a data centre?",
+              "back": "Power usage effectiveness: total facility power divided by computing power. 1.0 would be perfect; the best modern sites get close to 1.1."
+            },
+            {
+              "front": "Name three software jobs in energy.",
+              "back": "Renewable output forecasting, grid and battery control systems, and energy market trading and analytics."
+            },
+            {
+              "front": "Why do flexible loads help the grid?",
+              "back": "If demand like EV charging or some computing can shift to sunny or windy hours, the grid needs less storage and fewer backup plants."
+            }
+          ],
+          "prompt": "Pick one energy problem from these three weeks. Sketch, in three lines, a piece of software that would help solve it."
+        },
+        {
+          "day": 21,
+          "title": "Catch-up and review",
+          "catchup": true,
+          "items": []
+        }
+      ]
+    }
+  ]
+}

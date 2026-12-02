@@ -1,0 +1,98 @@
+{
+  "id": "texas-blackout-2021",
+  "n": 40,
+  "date": "15 February 2021",
+  "title": "Texas freeze: four minutes from the dark",
+  "field": "energy",
+  "hook": "In the small hours of a freezing night, the Texas grid's heartbeat slowed to 59.3 hertz, and operators had minutes to cut power to millions or risk losing everything for weeks.",
+  "setting": [
+    "Most of Texas runs on its own power grid, managed by a nonprofit called ERCOT. It serves about 26 million customers and roughly 90 percent of the state's electricity. Unusually, it has only thin links to the giant grids covering the rest of North America, because staying within one state keeps it largely outside federal power regulation.",
+    "Texas plans its grid around summer, when air conditioners push demand to record highs. Natural gas is its biggest source of power, with coal, nuclear, wind and solar alongside. In mid-February 2021 a series of winter storms, including one named Uri, pushed Arctic air deep into the state. Temperatures stayed below freezing for days in places that rarely see snow.",
+    "As homes switched on electric heaters, demand climbed to a new winter record, close to 70,000 megawatts. Like every grid, ERCOT's must match supply and demand every second. Its frequency, normally 60 hertz in North America, is the live signal of whether it is keeping up."
+  ],
+  "timeline": [
+    { "t": "10 Feb", "text": "The first of three winter storms reaches Texas. Uri follows on 13 to 17 February." },
+    { "t": "14 Feb", "text": "Electricity demand sets a new winter record as Texans try to stay warm." },
+    { "t": "22:00, 14 Feb", "text": "Power plants begin dropping offline. Over the next five hours ERCOT loses about 15,000 megawatts of generation." },
+    { "t": "01:20, 15 Feb", "text": "Frequency is falling fast. Operators order the first 1,000 megawatts of forced outages, cutting power to customers on purpose." },
+    { "t": "Around 01:50", "text": "Frequency bottoms out at 59.302 hertz and stays below 59.4 hertz for 4 minutes and 23 seconds. At 9 minutes, protective relays would start tripping generators." },
+    { "t": "04:30, 15 Feb", "text": "Ordered outages reach 10,000 megawatts as more plants fail." },
+    { "t": "19:00, 15 Feb", "text": "Outages reach about 20,000 megawatts. 'Rolling' blackouts stop rolling: many homes stay dark for days in freezing cold." },
+    { "t": "15 to 18 Feb", "text": "Generation stays below forecast demand. Wholesale power prices sit at the $9,000 per megawatt-hour cap." }
+  ],
+  "clues": [
+    "At the peak, about 52,000 megawatts of generating capacity, close to half of everything ERCOT had installed, was forced offline.",
+    "Natural gas output collapsed: wellheads and processing plants froze, some were shut in to protect equipment, and some lost electricity themselves.",
+    "Inside power plants, the most common freeze failures were small things: frozen sensing lines and instruments. Some wind turbines iced up too.",
+    "ERCOT's direct-current links to the eastern US grid could import at most about 1,220 megawatts, while it was short by tens of thousands.",
+    "After a 2011 cold snap caused rolling blackouts, federal regulators had recommended winterizing plants. Many recommendations were never carried out."
+  ],
+  "question": "What brought the Texas grid within minutes of total collapse?",
+  "options": [
+    { "text": "Frozen wind turbines: renewables failed and took the grid down", "correct": false, "feedback": "Some turbines did ice up, but natural gas output fell several times more than wind, and gas, coal and nuclear plants all had freeze failures." },
+    { "text": "A cyberattack on ERCOT's control systems", "correct": false, "feedback": "There was no attack. The control room worked as designed; it simply ran out of power plants." },
+    { "text": "Plants across every fuel type failing in the cold, led by natural gas supply and frozen equipment, just as demand hit a record, on a grid that could barely import help", "correct": true, "feedback": "Yes. Many small cold-weather failures stacked up into a huge supply shortfall, and Texas's isolation left almost no backup from neighbours." },
+    { "text": "Ice snapping high-voltage transmission lines across the state", "correct": false, "feedback": "Some local lines were damaged, but the crisis was a shortage of generation, not of wires." }
+  ],
+  "reveal": [
+    "A joint federal investigation by FERC and NERC counted 1,045 generating units with 4,124 outages, derates or failures to start between 8 and 20 February. Freezing problems caused about 44 percent of them and fuel supply problems about 31 percent, and 87 percent of the fuel problems were natural gas. Natural gas units made up 58 percent of the units that failed. Coal, nuclear and wind output fell too: very little of the fleet was built for days of hard freeze.",
+    "Gas and electricity were tangled together in a vicious loop. Gas wells and processing plants froze or were shut in. Some of them lost power, in part because they had not been flagged as critical loads and were caught in the very outages meant to save the grid. With less gas flowing, more gas power plants stopped, which deepened the shortage.",
+    "As supply fell, so did the grid's frequency. Below 59.4 hertz, ERCOT had nine minutes before automatic relays would start disconnecting generators to protect them, which could have cascaded into a total blackout. Operators cut demand by forcing outages on millions of customers, and frequency recovered with about four and a half minutes to spare. ERCOT's chief executive, Bill Magness, said a full collapse would have left the system out for an indeterminate time, with a black start likely taking weeks.",
+    "The cost was still terrible. More than 4.5 million homes and businesses lost power, many for days in freezing weather. The state's official count is 246 deaths, most from hypothermia, and damages were estimated at over 26 billion dollars. Texas later passed laws requiring some power plants and gas facilities to weatherize, and the national reliability body drew up new mandatory cold-weather standards for generators."
+  ],
+  "lessons": [
+    "Plan for the extreme, not the average: a grid sized for summer peaks still needs to survive a once-in-decades freeze.",
+    "Interdependent systems fail together: when the gas network needs electricity and the power plants need gas, one outage can feed the other.",
+    "Isolation is a trade-off: independence from neighbours also means no one to borrow from in a crisis.",
+    "Warnings are only useful if acted on: the 2011 winterization advice could have prevented much of the damage."
+  ],
+  "impact": "More than 4.5 million homes and businesses without power, an official toll of 246 deaths, and damages estimated at over $26 billion.",
+  "sources": [
+    { "title": "2021 Texas power crisis (Wikipedia)", "url": "https://en.wikipedia.org/wiki/2021_Texas_power_crisis" },
+    { "title": "February 2021 Cold Weather Grid Operations: Preliminary Findings and Recommendations (FERC and NERC staff, September 2021)", "url": "https://www.ferc.gov/sites/default/files/2021-09/February%202021%20Cold%20Weather%20Grid%20Operations_Preliminary%20Findings%20and%20Recommendations-09-23-21_Full%20Presentation.pdf" },
+    { "title": "The February 2021 Cold Weather Outages in Texas and the South Central United States: tracking of recommendations (FERC, December 2022)", "url": "https://www.ferc.gov/sites/default/files/2022-12/A-3%20-%20The%20February%202021%20Cold%20Weather%20Outages%20in%20Texas%20and%20the%20South%20Central%20United%20States.pdf" },
+    { "title": "ERCOT narrowly avoided much more devastating impacts as nearly half of generation went offline (Utility Dive)", "url": "https://www.utilitydive.com/news/ercot-narrowly-avoided-much-more-devastating-impacts-as-nearly-half-of-ge/595701/" },
+    { "title": "Extreme winter weather is disrupting energy supply and demand, particularly in Texas (US EIA, 19 February 2021)", "url": "https://www.eia.gov/todayinenergy/detail.php?id=46836" },
+    { "title": "Electric Reliability Council of Texas (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Electric_Reliability_Council_of_Texas" }
+  ],
+  "recall": [
+    {
+      "q": "What does a falling grid frequency tell operators?",
+      "options": [
+        "Demand is outrunning supply, and the generators are being slowed down",
+        "There is too much power on the grid",
+        "The weather is getting warmer",
+        "The meters are broken"
+      ],
+      "answer": 0,
+      "why": "Frequency is the grid's balance meter; Texas fell to 59.3 hertz because supply had collapsed."
+    },
+    {
+      "q": "Why did ERCOT deliberately cut power to millions of customers?",
+      "options": [
+        "To save money",
+        "To punish high users",
+        "To bring demand down to what the remaining plants could supply, avoiding a total collapse that could take weeks to restart",
+        "Because of a software bug"
+      ],
+      "answer": 2,
+      "why": "Controlled outages are the last defence; an uncontrolled blackout would have needed a slow black start."
+    },
+    {
+      "q": "Why could Texas not simply import power from neighbouring states?",
+      "options": [
+        "Neighbours refused to sell",
+        "Its grid has only small links to the rest of North America, by design, to stay largely outside federal regulation",
+        "Power cannot cross state borders",
+        "It was too cold for power lines"
+      ],
+      "answer": 1,
+      "why": "Its direct-current ties to the eastern grid could carry only about 1,220 megawatts, a tiny fraction of the shortfall."
+    }
+  ],
+  "cards": [
+    { "front": "What was the main cause of the February 2021 Texas grid crisis?", "back": "Cold-weather failures across all fuel types, led by natural gas supply and frozen plant equipment, during record winter demand." },
+    { "front": "How close did Texas come to a total blackout?", "back": "Frequency stayed below 59.4 Hz for 4 minutes 23 seconds; at 9 minutes, generator protection would have begun tripping, risking collapse." },
+    { "front": "What is the gas-electric feedback loop?", "back": "Gas facilities need electricity and power plants need gas, so outages in one system cut supply to the other, deepening both." }
+  ]
+}

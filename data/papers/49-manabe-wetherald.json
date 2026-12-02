@@ -1,0 +1,73 @@
+{
+  "id": "manabe-wetherald",
+  "n": 49,
+  "year": 1967,
+  "title": "Thermal equilibrium of the atmosphere with a given distribution of relative humidity",
+  "authors": "Syukuro Manabe and Richard T. Wetherald",
+  "field": "energy",
+  "hook": "With a single column of virtual air and hundreds of hours of precious computer time, two scientists made the first believable forecast of what doubling CO2 would do, and it still holds up more than half a century later.",
+  "story": [
+    "Syukuro Manabe grew up in a village on the Japanese island of Shikoku and studied meteorology at the University of Tokyo, earning his doctorate in 1958. Like several gifted young Japanese scientists in war-ravaged Japan, he moved to the United States, joining a US Weather Bureau group led by Joseph Smagorinsky that was building weather and climate models on the new electronic computers.",
+    "Earlier scientists, starting with Svante Arrhenius in 1896, had estimated how CO2 warms the Earth by thinking mostly about radiation: sunlight in, infrared out. Their answers were all over the place. Manabe realised something crucial was missing. Warm air rises and carries heat upward by convection, and water vapour carries heat too when it evaporates and condenses. The surface and the atmosphere above it are tied together, and you cannot calculate one without the other.",
+    "Working with his colleague Richard Wetherald, Manabe shrank the problem to something a 1960s computer could handle: a single vertical column of air, about 40 kilometres tall, standing for the average of the whole planet. Even so, testing it took hundreds of hours of valuable computing time. Their 1967 paper in the *Journal of the Atmospheric Sciences* showed what happened when they changed the gases in that column.",
+    "In 2015, when Carbon Brief asked climate scientists who had written for the IPCC to name the most influential climate papers ever, this one came top. In 2021, Manabe shared the Nobel Prize in Physics for laying the foundations of climate modelling. Asked about simplifying nature, he has said that you must always simplify, because you can never compute everything."
+  ],
+  "idea": [
+    "The model balances energy in a column of air. Sunlight warms the ground; the ground and air radiate infrared upward; greenhouse gases absorb some of that infrared and re-radiate it, partly back down. Whenever the air becomes so warm at the bottom that it would be unstable, a **convective adjustment** carries heat upward, as real rising air does.",
+    "The clever assumption was about water. Instead of fixing the amount of water vapour, they fixed the **relative humidity**, so a warmer atmosphere holds more water vapour, just as the real one does. Since water vapour is itself a greenhouse gas, this creates a **feedback**: warming adds vapour, which adds warming.",
+    "Doubling CO2 in the model warmed the surface by about 2.4 °C with the humidity feedback, compared with about 1.3 °C without it. And while the lower atmosphere warmed, the stratosphere high above cooled sharply: a fingerprint that a brighter Sun would not produce, and that satellites later observed."
+  ],
+  "why": [
+    "Today's best estimate for doubling CO2, from the IPCC's 2021 report, is about 3 °C, with a likely range of 2.5 to 4 °C. Manabe and Wetherald's answer from a single column in 1967 sits close to that range, which is one reason scientists trust the basic physics of climate models.",
+    "The cooling stratosphere they predicted is now one of the clearest pieces of evidence that the warming comes from greenhouse gases rather than from the Sun. Their paper made a testable prediction, and the world tested it.",
+    "Every modern climate model, including those run in India for monsoon projections, descends from this approach. Manabe himself went on to build three-dimensional climate models, the first published in 1975, and later ones coupling the atmosphere with the oceans.",
+    "For a CS student it is a lesson in modelling: choose the simplest model that keeps the essential physics. One column of air, with the right processes in it, beat far more elaborate guesses."
+  ],
+  "demo": "greenhouse",
+  "demoIntro": "Run a toy energy-balance planet: double CO2 with feedbacks off, then switch on the water-vapour and ice feedbacks and watch the warming grow.",
+  "read": { "title": "Original paper (Journal of the Atmospheric Sciences, 1967)", "url": "https://journals.ametsoc.org/view/journals/atsc/24/3/1520-0469_1967_024_0241_teotaw_2_0_co_2.xml", "note": "Technical, but the introduction and the summary at the end are readable. Then try Carbon Brief's guest post by Prof John Mitchell on why it mattered, and the Nobel Prize's popular science background for 2021." },
+  "watch": [
+    { "yt": "-VNKJ2IbRoo", "title": "Nobel Prize lecture: Syukuro Manabe, Nobel Prize in Physics 2021", "by": "Nobel Prize", "mins": 33 },
+    { "yt": "yt246lKVhr4", "title": "First reactions: Syukuro Manabe, telephone interview", "by": "Nobel Prize", "mins": 7 }
+  ],
+  "recall": [
+    {
+      "q": "What did Manabe add that earlier, radiation-only estimates had missed?",
+      "options": [
+        "The Moon's gravity",
+        "Convection: rising air and water vapour carrying heat upward, linking the surface and the atmosphere",
+        "The ocean floor",
+        "Volcanic eruptions"
+      ],
+      "answer": 1,
+      "why": "Without vertical heat transport, models put too much warming at the surface and gave unreliable answers."
+    },
+    {
+      "q": "Why did fixing relative humidity, rather than the amount of water vapour, matter so much?",
+      "options": [
+        "It made the computer run faster",
+        "It removed water from the model",
+        "It let a warmer atmosphere hold more water vapour, a greenhouse gas, so warming amplifies itself",
+        "It kept the temperature fixed"
+      ],
+      "answer": 2,
+      "why": "This water-vapour feedback nearly doubled the warming from CO2 in their model, from about 1.3 °C to about 2.4 °C."
+    },
+    {
+      "q": "Which prediction of the 1967 model became a fingerprint of greenhouse warming?",
+      "options": [
+        "The stratosphere cools while the lower atmosphere warms",
+        "The poles cool while the tropics warm",
+        "Nights get colder",
+        "Clouds disappear"
+      ],
+      "answer": 0,
+      "why": "A brighter Sun would warm every layer; more CO2 traps heat low down and lets the upper atmosphere cool, which satellites have since observed."
+    }
+  ],
+  "cards": [
+    { "front": "What did Manabe and Wetherald's 1967 model predict for doubling CO2?", "back": "About 2.4 °C of surface warming with the water-vapour feedback included, close to today's best estimate of about 3 °C." },
+    { "front": "What is a radiative-convective model?", "back": "A model of a single column of atmosphere that balances radiation (sunlight in, infrared out) with convection carrying heat upward." },
+    { "front": "Who shared the 2021 Nobel Prize in Physics for climate modelling?", "back": "Syukuro Manabe and Klaus Hasselmann, with the other half going to Giorgio Parisi for work on complex disordered systems." }
+  ]
+}

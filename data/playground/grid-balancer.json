@@ -1,0 +1,18 @@
+{
+  "id": "grid-balancer",
+  "title": "Keep the lights on",
+  "field": "energy",
+  "minutes": 6,
+  "hook": "Run a big Indian state's power grid for a whole day: juggle coal, gas, nuclear, solar, wind and a battery, keep the frequency at 50 Hz, and survive the evening peak after sunset.",
+  "demo": "grid-balancer",
+  "learn": [
+    "A power grid has almost no storage of its own, so supply must match demand every instant. The sign of whether it does is the frequency: in India, 50 cycles per second. When demand outruns supply, the spinning generators slow and frequency falls; when supply runs ahead, it rises. Stray too far and automatic protection kicks in, cutting off whole areas or tripping generators. That is what happened in India's 2012 blackouts and nearly happened in Texas in 2021.",
+    "Different power plants have different personalities. Big coal plants are cheap per unit but slow to ramp up and down, so operators must plan hours ahead. Gas turbines ramp in minutes but cost more. Nuclear runs best flat out. Solar and wind are the cheapest of all but come and go with the weather, and solar vanishes at sunset, just as people get home, switch on lights, fans and TVs, and demand peaks.",
+    "Batteries change the game because they react in milliseconds, soaking up midday solar and releasing it in the evening, and smoothing every wobble in between. The cleanest strategy you probably found is the one real grid operators are learning: turn coal down at midday, fill storage with sunshine, and use the fastest, cleanest resources to chase the evening peak. India's real grid averages around 700 grams of CO2 per kWh; every bit of storage and flexibility pushes that down."
+  ],
+  "cards": [
+    { "front": "Why does a grid's frequency drop when demand jumps?", "back": "The extra load slows the synchronised generators until more power is supplied. Frequency is a live measure of the balance." },
+    { "front": "What is the 'duck curve' problem?", "back": "Solar floods the grid at midday and disappears at sunset, so the remaining demand plunges and then shoots up steeply in the evening." },
+    { "front": "Why are batteries so useful to grid operators?", "back": "They respond in fractions of a second, both absorbing surplus and filling gaps, which steadies frequency and shifts solar into the evening." }
+  ]
+}
