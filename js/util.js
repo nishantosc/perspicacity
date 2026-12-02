@@ -73,5 +73,13 @@ export const FIELDS = {
   money:    { name: 'Money', icon: 'coins', hue: 'var(--f-money)' },
   biotech:  { name: 'Biotech', icon: 'dna-2', hue: 'var(--f-biotech)' },
   space:    { name: 'Space', icon: 'rocket', hue: 'var(--f-space)' },
+  econ: { name: 'Economics', icon: 'building-bank', hue: 'var(--f-econ)' },
+  mind: { name: 'Mind', icon: 'brain', hue: 'var(--f-mind)' },
+  energy: { name: 'Energy', icon: 'bolt', hue: 'var(--f-energy)' },
+  ideas: { name: 'Ideas', icon: 'bulb', hue: 'var(--f-ideas)' },
+  math: { name: 'Maths', icon: 'math-function', hue: 'var(--f-math)' },
+  health: { name: 'Health', icon: 'heartbeat', hue: 'var(--f-health)' },
+  philosophy: { name: 'Philosophy', icon: 'scale', hue: 'var(--f-philosophy)' },
+  design: { name: 'Design', icon: 'palette', hue: 'var(--f-design)' },
 };
 export const fieldChip = f => h('span', { class: 'chip', style: { background: 'color-mix(in srgb, ' + (FIELDS[f]?.hue || 'var(--accent)') + ' 16%, transparent)', color: FIELDS[f]?.hue || 'var(--accent)' } }, icon(FIELDS[f]?.icon || 'point'), FIELDS[f]?.name || f);

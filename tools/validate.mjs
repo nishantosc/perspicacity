@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = process.argv[2];
-const FIELDS = ['ai', 'security', 'systems', 'cloud', 'finance', 'history', 'money', 'biotech', 'space'];
+const FIELDS = ['ai', 'security', 'systems', 'cloud', 'finance', 'history', 'money', 'biotech', 'space', 'econ', 'mind', 'energy', 'ideas', 'math', 'health', 'philosophy', 'design'];
 const errors = [];
 let files = 0;
 

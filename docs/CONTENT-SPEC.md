@@ -60,7 +60,7 @@ A track is a run of days (catch-up phase, one field at a time).
 ```
 - `yt` = the 11-character YouTube video id. `start` / `end` in seconds (optional).
 - A catch-up day uses `"catchup": true` and an empty `items` list (no recall, no cards needed).
-- Field ids: `ai`, `security`, `systems`, `cloud`, `finance`, `history`, `money` (personal finance, investing, startups and VC), `biotech` (biotech, pharma, medicine), `space`.
+- Field ids: `ai`, `security`, `systems`, `cloud`, `finance`, `history`, `money` (personal finance, investing, startups and VC), `biotech` (biotech, pharma, medicine), `space`, `econ` (economics and geopolitics), `mind` (psychology, brain, learning), `energy` (energy and climate), `ideas` (history of ideas and civilisations), `math` (beautiful mathematics), `health` (health and performance), `philosophy` (philosophy and ethics of technology), `design` (design and product).
 
 ---
 
