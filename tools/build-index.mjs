@@ -19,6 +19,9 @@ const index = {
   library: list('library'),
   playground: list('playground'),
   sparks: list('sparks'),
+  stories: list('stories'),
+  shorts: list('shorts'),
+  wiki: list('wiki'),
   timeline: existsSync(join(data, 'timeline.json')) && inGit('data/timeline.json'),
   feed: existsSync(join(data, 'feed.json')) && inGit('data/feed.json'),
 };
@@ -32,6 +35,9 @@ const bundle = {
   library: index.library.map(f => read('library', f)),
   playground: index.playground.map(f => read('playground', f)),
   sparks: index.sparks.map(f => read('sparks', f)),
+  stories: index.stories.map(f => read('stories', f)),
+  shorts: index.shorts.map(f => read('shorts', f)),
+  wiki: index.wiki.map(f => read('wiki', f)),
   timeline: index.timeline ? JSON.parse(readFileSync(join(data, 'timeline.json'), 'utf8')) : [],
 };
 writeFileSync(join(data, 'bundle.json'), JSON.stringify(bundle));

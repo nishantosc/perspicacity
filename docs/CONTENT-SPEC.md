@@ -163,6 +163,38 @@ Bite-size daily curiosity: one surprising, true fact plus a quick question. Show
 ```
 Ids are unique and stable. Facts must be accurate and sourced (Wikipedia or better).
 
+## 4f. Stories: `data/stories/<batch>.json` (swipeable explainers of significant events)
+```json
+{ "stories": [ {
+  "id": "ftx-collapse", "title": "FTX: the 10-day collapse", "field": "finance", "date": "November 2022",
+  "hook": "One gripping sentence.",
+  "slides": [ { "h": "Short slide heading", "text": "2-4 sentences, vivid and accurate." } ],
+  "why": "One or two sentences: why this matters to know (career, worldview).",
+  "watch": { "yt": "VIDEO_ID", "title": "...", "by": "...", "mins": 12 },
+  "sources": [ { "title": "...", "url": "https://..." } ],
+  "q": "One quick question", "options": ["a", "b", "c"], "answer": 0
+} ] }
+```
+4-6 slides. `watch` optional (only verified, embeddable videos). 2+ sources opened and confirmed.
+
+## 4g. Shorts: `data/shorts/<field>.json` (hand-picked short videos, the best of the best)
+```json
+{ "field": "biotech", "shorts": [ { "yt": "VIDEO_ID", "title": "...", "by": "Channel", "mins": 6, "why": "One line: why it's worth it." } ] }
+```
+Videos 2-15 minutes, verified OK and embeddable, from excellent channels. No id may appear in any track (check with `node tools/dupes.mjs`).
+
+## 4h. Wiki rabbit holes: `data/wiki/<field>.json`
+```json
+{ "field": "space", "topics": [ { "t": "Exact_Wikipedia_title", "why": "One line: why it matters." } ] }
+```
+The app fetches each article's summary and image live from Wikipedia. Titles must be exact (spaces as underscores) and exist.
+
+## 4i. RSS sources: `data/rss.json`
+```json
+[ { "title": "Quanta Magazine", "url": "https://...feed-url...", "field": "math", "site": "https://..." } ]
+```
+A weekly GitHub job pulls recent articles from these feeds into `data/feed.json`.
+
 ## 5. Demos: `demos/<demoId>.js`
 Each demo is a self-contained ES module:
 ```js

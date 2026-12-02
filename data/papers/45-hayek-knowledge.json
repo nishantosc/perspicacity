@@ -1,0 +1,75 @@
+{
+  "id": "hayek-knowledge",
+  "n": 45,
+  "year": 1945,
+  "title": "The use of knowledge in society",
+  "authors": "Friedrich A. Hayek",
+  "field": "econ",
+  "hook": "No planner, however brilliant, can know what millions of people know about their own corner of the world, and Hayek argued that prices are the network that lets all that scattered knowledge talk.",
+  "story": [
+    "Friedrich Hayek was born in Vienna in 1899, served in the First World War and became an economist in the Austrian tradition. In 1931 he moved to the London School of Economics, where he became John Maynard Keynes's best-known intellectual rival.",
+    "In the 1930s and 1940s economists argued fiercely in what became known as the **socialist calculation debate**: could a central planning board run an economy as well as, or better than, markets? Some brilliant economists argued that planners could solve the equations of supply and demand directly, and the Soviet Union seemed to show planning in action.",
+    "Hayek's reply came in a short essay published in the *American Economic Review* in September 1945, a year after his popular book *The Road to Serfdom*. He reframed the whole question. The economic problem, he said, is not doing maths with known data. It is that the data is never given to any single mind at all.",
+    "Hayek shared the economics Nobel in 1974 with Gunnar Myrdal, an economist with very different views. In 2011 his essay was named one of the top 20 articles in the first hundred years of the *American Economic Review*, and it has a fan base among programmers too: Wikipedia's co-founder Jimmy Wales has called it central to his thinking about how to run the project."
+  ],
+  "idea": [
+    "Useful knowledge is **dispersed**: the shipper who knows a truck is running half empty, the shopkeeper who knows a local festival is coming, the engineer who knows a cheaper material. Much of it is knowledge of *particular circumstances of time and place*, which changes constantly and cannot be written into a central report in time.",
+    "Prices compress this knowledge into a single number. Hayek's example: suppose somewhere a new use for tin appears, or a tin mine closes. Tin users do not need to know why. They only need to see the price rise and economise, and their choices ripple outwards to substitutes and suppliers. He called the price system a kind of telecommunications network.",
+    "So decentralised decisions coordinated by prices can use far more knowledge than any planner. The marvel, as Hayek put it, is that this order arises from human action without anyone designing it."
+  ],
+  "why": [
+    "This is the deepest argument for why markets work, and it explains day 1 of the economics track: a price is information. When onion prices spike in India after bad rains, that number instantly tells farmers, traders, cooks and importers what to do, without a ministry sending millions of messages.",
+    "For a CS student the idea feels familiar: it is distributed computing. Each node has local state, and prices are a cheap, low-bandwidth protocol that lets the system converge without a central coordinator. Prediction markets, ad auctions, cloud spot pricing and even surge pricing in ride apps are Hayekian machines.",
+    "It also has limits worth knowing. Prices carry information only when they include all costs, so pollution and climate change, where damage is left out of the price, are exactly where markets go wrong. Some today argue that giant firms like Amazon and Walmart plan huge internal economies with data, reopening the debate. Hayek gives you the question to ask: who has the knowledge, and how does it reach the decision?"
+  ],
+  "read": {
+    "title": "The Use of Knowledge in Society (1945), full text",
+    "url": "https://www.econlib.org/library/Essays/hykKnw.html",
+    "note": "Free on Econlib and only about 12 pages. Very readable. Skim the first two sections on what the economic problem is, then read slowly from the paragraph about tin onwards: that is the heart of the essay."
+  },
+  "watch": [
+    { "yt": "-gi2_1Vsmf4", "title": "Hayek on the use of knowledge in society", "by": "Marginal Revolution University", "mins": 5 },
+    { "yt": "mr2fexY-utY", "title": "Essential Hayek: knowledge and prices", "by": "The Fraser Institute", "mins": 3 },
+    { "yt": "6137JQjjsZI", "title": "The Use of Knowledge in Society by F. A. Hayek", "by": "PhilosophyToons", "mins": 8 }
+  ],
+  "recall": [
+    {
+      "q": "According to Hayek, what is the real economic problem?",
+      "options": [
+        "Solving supply and demand equations with known data",
+        "Using knowledge that is scattered among millions of people and never given to any one mind",
+        "Printing enough money",
+        "Building enough factories"
+      ],
+      "answer": 1,
+      "why": "Hayek argued planners cannot collect fast-changing local knowledge, so the question is how to use it where it lives."
+    },
+    {
+      "q": "In Hayek's tin example, what do tin users need to know to respond correctly?",
+      "options": [
+        "Only that the price of tin has risen",
+        "Exactly why tin became scarce",
+        "The location of every tin mine",
+        "The government's tin plan"
+      ],
+      "answer": 0,
+      "why": "The price carries the essential message, so people economise without needing the full story."
+    },
+    {
+      "q": "Where does Hayek's argument for prices work least well?",
+      "options": [
+        "In markets for vegetables",
+        "In markets for software",
+        "Nowhere, it always works",
+        "Where important costs like pollution are left out of the price"
+      ],
+      "answer": 3,
+      "why": "A price can only transmit information it contains, which is why economists propose carbon prices for climate change."
+    }
+  ],
+  "cards": [
+    { "front": "What is dispersed knowledge?", "back": "Information about local circumstances spread across many people, which no central authority can gather in time." },
+    { "front": "Why did Hayek compare prices to telecommunications?", "back": "Because a single price signal carries the essential information to everyone who needs to adjust, cheaply and fast." },
+    { "front": "What was the socialist calculation debate?", "back": "A 1920s to 1940s argument over whether central planners could allocate resources as well as markets. Hayek and Mises argued they could not." }
+  ]
+}

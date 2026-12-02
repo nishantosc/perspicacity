@@ -22,7 +22,8 @@ export function voiceScore(v) {
   if (/natural|neural/i.test(n)) s += 60;
   if (/online/i.test(n)) s += 30;
   if (/premium|enhanced|siri/i.test(n)) s += 45;
-  if (/google/i.test(n)) s += 35;
+  if (/google/i.test(n)) s += 55; // Chrome's online Google voices: the most natural free option in Chromium
+  if (/google (uk|us) english/i.test(n)) s += 5;
   if (/samantha|ava|allison|serena|daniel|karen|moira|rishi|veena/i.test(n)) s += 15;
   if (/desktop|espeak|zira|david|mark|hazel|george|susan/i.test(n) && !/natural|online/i.test(n)) s -= 40;
   if (/en-(IN|GB|US|AU)/i.test(v.lang)) s += 6;

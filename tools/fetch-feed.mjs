@@ -36,6 +36,27 @@ for (const c of channels) {
     }
   } catch (err) { console.warn(`skip ${c.title}: ${err.message}`); }
 }
+// RSS / Atom articles from data/rss.json
+const rssFile = join(data, 'rss.json');
+const strip = s => decode(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+if (existsSync(rssFile)) for (const src of JSON.parse(readFileSync(rssFile, 'utf8'))) {
+  try {
+    const res = await fetch(src.url, { headers: { 'user-agent': 'perspicacity-feed/1.0' } });
+    if (!res.ok) { console.warn(`skip ${src.title}: HTTP ${res.status}`); continue; }
+    const xml = await res.text();
+    const blocks = [...xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/g)].map(m => m[0]).slice(0, 4);
+    for (const b of blocks) {
+      const title = strip(b.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]);
+      const link = b.match(/<link[^>]*href="([^"]+)"/)?.[1] || strip(b.match(/<link>([\s\S]*?)<\/link>/)?.[1]);
+      const date = strip(b.match(/<(pubDate|published|updated|dc:date)>([\s\S]*?)<\/\1>/)?.[2]);
+      const summary = strip(b.match(/<(description|summary|content)[^>]*>([\s\S]*?)<\/\1>/)?.[2]).slice(0, 280);
+      const img = b.match(/<media:(?:content|thumbnail)[^>]*url="([^"]+)"/)?.[1] || b.match(/<enclosure[^>]*url="([^"]+\.(?:jpg|jpeg|png|webp))"/i)?.[1] || null;
+      const t = Date.parse(date);
+      if (!title || !link || (t && t < cutoff)) continue;
+      items.push({ type: 'article', id: 'a-' + Buffer.from(link).toString('base64url').slice(-24), field: src.field, source: src.title, title, url: link, summary, image: img, published: t ? new Date(t).toISOString() : new Date().toISOString() });
+    }
+  } catch (err) { console.warn(`skip ${src.title}: ${err.message}`); }
+}
 items.sort((a, b) => b.published.localeCompare(a.published));
 writeFileSync(join(data, 'feed.json'), JSON.stringify({ updated: new Date().toISOString(), items }, null, 1) + '\n');
 console.log(`feed.json: ${items.length} items from ${channels.length} channels`);
