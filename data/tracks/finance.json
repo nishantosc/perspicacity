@@ -1,0 +1,1636 @@
+{
+  "id": "finance",
+  "title": "Finance, quant and HFT",
+  "field": "finance",
+  "blurb": "Three weeks on how markets, trading firms and payment systems really work, from order books and the 2008 crash to high-frequency trading, UPI and quant careers. This is education about the industry, never investment advice.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "How markets work",
+      "days": [
+        {
+          "day": 1,
+          "title": "What a stock and an exchange are",
+          "items": [
+            {
+              "type": "video",
+              "yt": "F3QpgXBtDeo",
+              "title": "How The Stock Exchange Works (For Dummies)",
+              "by": "Kurzgesagt – In a Nutshell",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "p7HKvqRI_Bo",
+              "title": "How does the stock market work? - Oliver Elfenbaum",
+              "by": "TED-Ed",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "98qfFzqDKR8",
+              "title": "What it means to buy a company's stock",
+              "by": "Khan Academy",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "ZCFkWDdmXG8",
+              "title": "Explained | The Stock Market | FULL EPISODE",
+              "by": "Netflix",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "SV7v5WRDtLE",
+              "title": "Why and how do companies list, and what is an IPO?",
+              "by": "Zerodha Varsity",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "Dugn51K_6WA",
+              "title": "Money and Finance: Crash Course Economics #11",
+              "by": "CrashCourse",
+              "mins": 11
+            }
+          ],
+          "recall": [
+            {
+              "q": "What do you actually own when you buy a share?",
+              "options": [
+                "A loan you made to the company",
+                "A small slice of ownership in the company",
+                "A promise of a fixed monthly payment",
+                "A voucher for the company's products"
+              ],
+              "answer": 1,
+              "why": "A share is a fractional piece of the company itself, so its value rises and falls with what people think the business is worth."
+            },
+            {
+              "q": "Why does a company hold an IPO?",
+              "options": [
+                "To raise money from the public by selling shares, and let early owners sell",
+                "To borrow money from a single bank",
+                "To avoid paying any taxes",
+                "To stop anyone else from buying its products"
+              ],
+              "answer": 0,
+              "why": "An initial public offering turns a private company into a listed one: it raises fresh capital and gives founders and early investors a market to sell into."
+            },
+            {
+              "q": "What is the main job of a stock exchange?",
+              "options": [
+                "To decide which companies deserve to grow",
+                "To guarantee that share prices only go up",
+                "To print money for listed companies",
+                "To bring buyers and sellers together under fair, common rules"
+              ],
+              "answer": 3,
+              "why": "An exchange is a marketplace with rules: it matches buyers and sellers and publishes the prices they agree on."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a share (stock)?",
+              "back": "A small unit of ownership in a company. Owners share in its profits and losses through the share price and sometimes dividends."
+            },
+            {
+              "front": "Primary market vs secondary market?",
+              "back": "Primary: the company sells new shares to investors (the IPO). Secondary: investors trade those shares with each other on an exchange."
+            },
+            {
+              "front": "What sets a share price on an exchange?",
+              "back": "The last price at which a buyer and a seller agreed to trade, driven by supply and demand."
+            }
+          ],
+          "prompt": "If you could own a slice of any company in the world, which one, and why do you think other people would pay more for it later?"
+        },
+        {
+          "day": 2,
+          "title": "The order book and the matching engine",
+          "items": [
+            {
+              "type": "video",
+              "yt": "_0KVAfy49h0",
+              "title": "The order book",
+              "by": "Udacity",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "Kl4-VJ2K8Ik",
+              "title": "How orders affect the order book",
+              "by": "Udacity",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "lEBiyNojTqY",
+              "title": "How orders get to the exchange",
+              "by": "Udacity",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "dLfnEKf1AFo",
+              "title": "How traders orders get matched (exchange matching algorithms)",
+              "by": "Coding Jesus (getcracked.io)",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "b1e4t2k2KJY",
+              "title": "How to Build an Exchange",
+              "by": "Jane Street",
+              "mins": 38
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is a limit order?",
+              "options": [
+                "An order to buy or sell at whatever the market price is right now",
+                "An order that only exists on paper",
+                "An order to buy or sell only at a stated price or better",
+                "An order the exchange places on your behalf"
+              ],
+              "answer": 2,
+              "why": "A limit order names a worst acceptable price; if no one will trade there yet, it waits in the order book."
+            },
+            {
+              "q": "Under the common price-time priority rule, which resting buy order gets filled first?",
+              "options": [
+                "The highest price, and among equal prices the one that arrived first",
+                "The largest order, whatever its price",
+                "A random order chosen by the exchange",
+                "The most recent order at any price"
+              ],
+              "answer": 0,
+              "why": "Best price wins; ties go to whoever was in the queue first, which is why being early matters so much."
+            },
+            {
+              "q": "When a market buy order arrives, what does the matching engine do?",
+              "options": [
+                "Waits until the end of the day to fill it",
+                "Fills it against the cheapest resting sell orders in the book",
+                "Cancels it unless a human approves it",
+                "Sends it to the company that issued the shares"
+              ],
+              "answer": 1,
+              "why": "A market order takes liquidity: it is matched immediately against the best opposite-side orders already waiting."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is an order book?",
+              "back": "The live list of all waiting buy orders (bids) and sell orders (asks) for one instrument, sorted by price."
+            },
+            {
+              "front": "What does a matching engine do?",
+              "back": "It is the exchange's core program: it takes incoming orders, matches buyers with sellers by its priority rules, and reports the trades."
+            },
+            {
+              "front": "Market order vs limit order?",
+              "back": "A market order trades now at the best available price. A limit order trades only at your price or better, and may wait."
+            }
+          ],
+          "prompt": "You are a competitive programmer: which data structures would you use to build an order book that is fast to update and fast to match?"
+        },
+        {
+          "day": 3,
+          "title": "Market makers and the bid-ask spread",
+          "items": [
+            {
+              "type": "video",
+              "yt": "1WO1GmrIlS0",
+              "title": "Market Makers (Liquidity Providers) and the Bid-Ask Spread Explained in One Minute",
+              "by": "One Minute Economics",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "QqK6H1JPjv0",
+              "title": "What are 'market makers'?",
+              "by": "MoneyWeek",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "MrxOo4SxkrI",
+              "title": "How Market Makers Make Money - Quant Trading Series",
+              "by": "QuantIntuition",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "BUxYsj99RiA",
+              "title": "Short Selling - How Does It Work?",
+              "by": "Patrick Boyle",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "zeiv64HpCJQ",
+              "title": "The Gamestop Short Squeeze in 4 Minutes",
+              "by": "vlogbrothers",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "Hxo-6XEEOMg",
+              "title": "Four Hidden Costs of Zero-Commission Brokers",
+              "by": "The Plain Bagel",
+              "mins": 14
+            }
+          ],
+          "recall": [
+            {
+              "q": "How does a market maker mainly earn money?",
+              "options": [
+                "By predicting which companies will succeed in ten years",
+                "By charging companies a fee to list",
+                "By collecting interest on customers' savings",
+                "By buying at the bid and selling at the slightly higher ask, many times over"
+              ],
+              "answer": 3,
+              "why": "The spread is small per trade, but quoting both sides all day across thousands of trades adds up."
+            },
+            {
+              "q": "What is the biggest risk a market maker faces?",
+              "options": [
+                "Being left holding stock while the price moves against them",
+                "Running out of order types",
+                "Customers paying too much commission",
+                "Exchanges closing on weekends"
+              ],
+              "answer": 0,
+              "why": "Inventory risk: if they buy from you and the price then falls, the spread they earned can be wiped out."
+            },
+            {
+              "q": "What does it mean to sell a stock short?",
+              "options": [
+                "Selling a stock you have held for less than a day",
+                "Borrowing shares, selling them now, and hoping to buy them back cheaper later",
+                "Selling only a small number of shares",
+                "Selling a stock below its listing price"
+              ],
+              "answer": 1,
+              "why": "Short sellers profit if the price falls; if it rises sharply, they may be forced to buy back at a loss, which is a short squeeze."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is the bid-ask spread?",
+              "back": "The gap between the highest price someone will pay (bid) and the lowest price someone will sell for (ask). It is a hidden cost of trading."
+            },
+            {
+              "front": "What is a market maker?",
+              "back": "A firm that keeps quoting both a buy and a sell price, so others can always trade. It earns the spread and takes on inventory risk."
+            },
+            {
+              "front": "What is liquidity?",
+              "back": "How easily you can trade a large amount quickly without moving the price much. Tight spreads and deep order books mean high liquidity."
+            }
+          ],
+          "prompt": "\"Zero commission\" trading is not free. In your own words, who pays, and how?"
+        },
+        {
+          "day": 4,
+          "title": "India's markets: NSE, BSE and the retail boom",
+          "items": [
+            {
+              "type": "video",
+              "yt": "4pjtvrYn714",
+              "title": "What is a Stock exchange? How BSE, NSE work and How orders are placed",
+              "by": "Zerodha",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "lCAE2frIfy4",
+              "title": "How Does a Stock Exchange Work - NDTV - Episode 2",
+              "by": "NSE India",
+              "mins": 20
+            },
+            {
+              "type": "video",
+              "yt": "vHJYwGNYbvg",
+              "title": "How NSE Pioneered India's Stock Market Revolution",
+              "by": "HISTORY TV18",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "rLrjZ6xJIsY",
+              "title": "Why Everyone's Investing Now? What's Next? A Mini-Documentary",
+              "by": "Zerodha",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "cndVRiZ9Pdc",
+              "title": "How India's Day Retail Traders Lost Billions",
+              "by": "Bloomberg Originals",
+              "mins": 11
+            }
+          ],
+          "recall": [
+            {
+              "q": "What big change did NSE bring when it began trading in the 1990s?",
+              "options": [
+                "It was the first exchange to trade gold",
+                "It abolished the need for a regulator",
+                "Nationwide screen-based electronic trading, replacing much of the shouting trading floor",
+                "It allowed only foreign investors to trade"
+              ],
+              "answer": 2,
+              "why": "NSE's electronic order matching let brokers across India trade on one screen, which pushed BSE to go electronic too."
+            },
+            {
+              "q": "Who regulates India's securities markets?",
+              "options": [
+                "SEBI",
+                "NPCI",
+                "The Finance Commission",
+                "Each exchange regulates itself with no outside body"
+              ],
+              "answer": 0,
+              "why": "The Securities and Exchange Board of India writes the rules for exchanges, brokers and listed companies."
+            },
+            {
+              "q": "SEBI's studies of futures and options (F&O) trading found what about individual traders?",
+              "options": [
+                "Most of them made steady profits",
+                "A large majority, around nine in ten, lost money",
+                "They all broke even after fees",
+                "They were mostly over 60 years old"
+              ],
+              "answer": 1,
+              "why": "Derivatives are a game against professional firms with better tools and speed, and most individuals lose."
+            }
+          ],
+          "cards": [
+            {
+              "front": "NSE vs BSE?",
+              "back": "BSE (founded 1875) is Asia's oldest stock exchange. NSE, which began trading in 1994, brought nationwide electronic trading and is now India's largest by volume."
+            },
+            {
+              "front": "What is a demat account?",
+              "back": "An account that holds your shares electronically, the way a bank account holds money, so no paper certificates are needed."
+            },
+            {
+              "front": "Why do most retail F&O traders lose?",
+              "back": "Options and futures are leveraged, costs add up, and the other side is often a fast, well-equipped professional firm."
+            }
+          ],
+          "prompt": "Many of your friends may have a trading app. What would you tell one of them after today's videos, without giving financial advice?"
+        },
+        {
+          "day": 5,
+          "title": "The 2008 crisis in plain words",
+          "items": [
+            {
+              "type": "video",
+              "yt": "GPOv72Awo68",
+              "title": "How it Happened - The 2008 Financial Crisis: Crash Course Economics #12",
+              "by": "CrashCourse",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "BnDbdQa_r38",
+              "title": "The Collapse of Lehman Brothers - A Simple Overview",
+              "by": "Company Man",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "RnRGp2Ejcso",
+              "title": "From the 60 Minutes Archive: Inside the Collapse",
+              "by": "60 Minutes",
+              "mins": 24
+            },
+            {
+              "type": "video",
+              "yt": "k2VSSNECLTQ",
+              "title": "Warren Buffett Explains the 2008 Financial Crisis",
+              "by": "The Wall Street Journal",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What sat at the root of the 2008 crisis?",
+              "options": [
+                "A computer virus inside the banks",
+                "Huge numbers of risky home loans, bundled into securities that were rated as safe",
+                "A sudden rise in the price of oil alone",
+                "Too many companies holding IPOs"
+              ],
+              "answer": 1,
+              "why": "When house prices fell and borrowers defaulted, securities built from those loans turned out to be worth far less than labelled."
+            },
+            {
+              "q": "Why did the failure of a few banks threaten the whole system?",
+              "options": [
+                "Banks share the same headquarters",
+                "Banks were all owned by one person",
+                "Banks were tightly connected through loans and contracts, and heavily leveraged, so losses spread fast",
+                "People stopped using cash"
+              ],
+              "answer": 2,
+              "why": "With lots of borrowed money and deals with each other, one bank's losses became everyone's problem, and lending froze."
+            },
+            {
+              "q": "What is leverage?",
+              "options": [
+                "Using borrowed money to make bigger bets than your own money allows",
+                "A type of government bond",
+                "A rule that bans short selling",
+                "The fee an exchange charges"
+              ],
+              "answer": 0,
+              "why": "Leverage multiplies gains and losses: a small drop in asset prices can wipe out a heavily borrowed firm."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a mortgage-backed security?",
+              "back": "A bond made by pooling many home loans together; investors receive the borrowers' repayments. If many borrowers default, it loses value."
+            },
+            {
+              "front": "What happened to Lehman Brothers?",
+              "back": "The big US investment bank filed for bankruptcy in September 2008, the largest in US history, and turned a crisis into a global panic."
+            },
+            {
+              "front": "Why did \"rated AAA\" not mean safe?",
+              "back": "Rating agencies gave top ratings to securities built on risky loans, so investors underestimated how much they could lose."
+            }
+          ],
+          "prompt": "Think of a system you know (a codebase, a contest team) where one hidden weak part could bring down everything. How is that like 2008?"
+        },
+        {
+          "day": 6,
+          "title": "What quants actually do",
+          "items": [
+            {
+              "type": "video",
+              "yt": "omgx5OjjwPo",
+              "title": "Quant Trading - A History",
+              "by": "Patrick Boyle",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "DuBrreMiZlA",
+              "title": "What do Wall Street quants actually do?",
+              "by": "Good Work",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "A5w-dEgIU1M",
+              "title": "The Equation That Beat Wall Street",
+              "by": "Veritasium",
+              "mins": 30
+            },
+            {
+              "type": "video",
+              "yt": "EEmbnGqwtD4",
+              "title": "What It's Like to Be a Quant Trading Analyst",
+              "by": "DRW",
+              "mins": 3
+            }
+          ],
+          "recall": [
+            {
+              "q": "What makes a trader a \"quant\"?",
+              "options": [
+                "They trade only on gut feeling",
+                "They only trade government bonds",
+                "They work only at banks in New York",
+                "They use maths, statistics and code to find and test trading ideas"
+              ],
+              "answer": 3,
+              "why": "Quants turn hunches into models, test them on data, and let computers execute the trades."
+            },
+            {
+              "q": "What problem did the Black-Scholes model help solve?",
+              "options": [
+                "How to put a fair price on an option",
+                "How to stop bank runs",
+                "How to send orders faster",
+                "How to count shares in a company"
+              ],
+              "answer": 0,
+              "why": "It gave a formula for pricing options, which helped the options market grow enormously."
+            },
+            {
+              "q": "Why is \"it worked on past data\" not proof that a strategy works?",
+              "options": [
+                "Past data is always fake",
+                "Computers cannot read old prices",
+                "With enough tries you can fit noise, and markets change once others spot the same pattern",
+                "Regulators ban backtesting"
+              ],
+              "answer": 2,
+              "why": "Overfitting and changing markets are the quant's constant enemies, so good firms test ideas very sceptically."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is an option?",
+              "back": "A contract giving the right, but not the duty, to buy (call) or sell (put) something at a set price before a set date."
+            },
+            {
+              "front": "What is a backtest?",
+              "back": "Running a trading strategy on historical data to see how it would have done. Useful, but easy to fool yourself with."
+            },
+            {
+              "front": "Black-Scholes in one line?",
+              "back": "A 1973 model for pricing options from the stock price, strike, time, interest rate and volatility."
+            }
+          ],
+          "prompt": "Which part of quant work sounds most like you: the maths, the data, the code, or the fast decisions? Why?"
+        },
+        {
+          "day": 7,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Draw an order book from memory with five bids and five asks, then send a market buy order through it. What trades happen, and what is the new spread?"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "The machines take over",
+      "days": [
+        {
+          "day": 8,
+          "title": "The rise of algorithmic trading",
+          "items": [
+            {
+              "type": "video",
+              "yt": "TDaFwnOiKVE",
+              "title": "How algorithms shape our world",
+              "by": "Kevin Slavin, TED",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "InfbMD75JlM",
+              "title": "Interactive Broker Founder: How I Pioneered Digital Trading | Thomas Peterffy",
+              "by": "The Master Investor Podcast with Wilfred Frost",
+              "mins": 31
+            },
+            {
+              "type": "video",
+              "yt": "X3YNecdqIH0",
+              "title": "Day Traders To Billionaires - Online Trading in the 1990's",
+              "by": "Patrick Boyle",
+              "mins": 18
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is algorithmic trading?",
+              "options": [
+                "Trading only during the first hour of the day",
+                "Using computer programs that decide and send orders automatically by rules",
+                "Trading algorithms as if they were stocks",
+                "A ban on human traders"
+              ],
+              "answer": 1,
+              "why": "An algorithm can split, time and place orders far faster and more consistently than a person."
+            },
+            {
+              "q": "What made the move from trading floors to screens possible?",
+              "options": [
+                "Exchanges accepting orders electronically and matching them by computer",
+                "Traders learning to shout louder",
+                "The end of stock certificates alone",
+                "A law requiring all traders to be programmers"
+              ],
+              "answer": 0,
+              "why": "Once orders could be sent and matched electronically, software could take over much of what floor traders did."
+            },
+            {
+              "q": "Why might many algorithms reacting to each other be risky?",
+              "options": [
+                "Algorithms cannot trade on weekends",
+                "They always lose money",
+                "They are illegal in most countries",
+                "They can create feedback loops that move prices faster than humans can understand or stop"
+              ],
+              "answer": 3,
+              "why": "When machines respond to machines, strange and sudden moves can happen with nobody intending them."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is algorithmic trading?",
+              "back": "Using programs to decide when, how much and at what price to trade, then sending the orders automatically."
+            },
+            {
+              "front": "Why do big investors use execution algorithms?",
+              "back": "To split a large order into many small ones over time, so they do not push the price against themselves."
+            }
+          ],
+          "prompt": "If you wrote a trading algorithm, what is one safety check you would add before letting it send real orders?"
+        },
+        {
+          "day": 9,
+          "title": "High-frequency trading and the speed race",
+          "items": [
+            {
+              "type": "video",
+              "yt": "DX9djYus9tY",
+              "title": "From the 60 Minutes Archive: Rigged",
+              "by": "60 Minutes",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "I0Yx7RnHAcw",
+              "title": "Michael Lewis: Nobody Understands the Stock Market",
+              "by": "Bloomberg Originals",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "CjMDBm8r2S8",
+              "title": "The $300 Million Cable Between New York and Chicago",
+              "by": "Half as Interesting",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "d8BcCLLX4N4",
+              "title": "How to slow down a stock exchange",
+              "by": "Tom Scott",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "KjwZ8lnNN84",
+              "title": "The Speed Bump | Behind the Trade",
+              "by": "IEX",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "zi78J-h1XgY",
+              "title": "High Frequency Trading and its Impact on Markets",
+              "by": "The Plain Bagel",
+              "mins": 12
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why would a firm pay hundreds of millions to shave milliseconds off a route between Chicago and New York?",
+              "options": [
+                "Because faster cables are cheaper to run",
+                "Because regulators require it",
+                "Because seeing a price change first lets you trade on it before slower players can react",
+                "Because it lets them trade more stocks per day"
+              ],
+              "answer": 2,
+              "why": "In HFT, being first to new information is the edge, so every microsecond of latency has a price."
+            },
+            {
+              "q": "Why did microwave towers beat the fibre-optic cable?",
+              "options": [
+                "Signals travel faster through air than through glass, and the towers take a straighter path",
+                "Microwaves carry more data than fibre",
+                "Towers are cheaper to repair",
+                "Fibre cannot carry stock prices"
+              ],
+              "answer": 0,
+              "why": "Light in fibre moves about a third slower than in air, so radio links between towers win on raw speed."
+            },
+            {
+              "q": "What is the idea behind the IEX \"speed bump\"?",
+              "options": [
+                "To make all trades free",
+                "To ban computers from trading",
+                "To let only large banks trade",
+                "To delay every order by the same tiny amount so speed alone is less of an advantage"
+              ],
+              "answer": 3,
+              "why": "Coiled fibre adds a small fixed delay so the exchange can update prices before the fastest traders can pick off stale quotes."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is high-frequency trading (HFT)?",
+              "back": "Automated trading that holds positions for very short times and competes on speed, often measured in microseconds."
+            },
+            {
+              "front": "What is latency?",
+              "back": "The delay between something happening and your system reacting to it. In HFT, lower latency is the core advantage."
+            },
+            {
+              "front": "What is co-location?",
+              "back": "Paying to place your servers in the same building as the exchange's matching engine to cut network delay."
+            }
+          ],
+          "prompt": "Is the speed race a useful service (tighter spreads) or an arms race that adds little? Write one argument for each side."
+        },
+        {
+          "day": 10,
+          "title": "The 2010 Flash Crash",
+          "items": [
+            {
+              "type": "video",
+              "yt": "uDpI1Wh8_q0",
+              "title": "Why the Stock Market Lost $1 Trillion for 36 Minutes",
+              "by": "Half as Interesting",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "70jZF7S_sxo",
+              "title": "The Infamous Stock Market Flash Crash",
+              "by": "CNBC",
+              "mins": 1
+            },
+            {
+              "type": "video",
+              "yt": "_ZDEWVJan0s",
+              "title": "The Wild $50M Ride of the Flash Crash Trader",
+              "by": "Bloomberg Originals",
+              "mins": 25
+            },
+            {
+              "type": "video",
+              "yt": "oUVchh37AO8",
+              "title": "High Frequency Trading (HFTs): Explained",
+              "by": "Economics Explained",
+              "mins": 15
+            }
+          ],
+          "recall": [
+            {
+              "q": "What happened in the Flash Crash of 6 May 2010?",
+              "options": [
+                "US stock prices plunged within minutes, then largely recovered within about half an hour",
+                "The New York Stock Exchange shut down for a week",
+                "A hacker deleted trading records",
+                "All trading moved to India for a day"
+              ],
+              "answer": 0,
+              "why": "Roughly a trillion dollars of market value vanished and mostly came back in a single afternoon."
+            },
+            {
+              "q": "What is \"spoofing\"?",
+              "options": [
+                "Pretending to be another trader on the phone",
+                "Placing large orders you intend to cancel, to trick others about supply and demand",
+                "Copying another firm's algorithm",
+                "Trading under a fake name"
+              ],
+              "answer": 1,
+              "why": "Spoof orders create a false picture of the order book; it is illegal in the US and many other markets."
+            },
+            {
+              "q": "What lesson did regulators take from the Flash Crash?",
+              "options": [
+                "That computers should be banned from trading",
+                "That prices can never fall fast again",
+                "That markets need automatic brakes such as circuit breakers that pause trading during extreme moves",
+                "That only humans should set prices"
+              ],
+              "answer": 2,
+              "why": "Rules that pause trading in a stock or the whole market give everyone time to think when prices go haywire."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a circuit breaker in markets?",
+              "back": "An automatic pause in trading when prices move too far too fast, to stop panic feeding on itself."
+            },
+            {
+              "front": "Who was Navinder Sarao?",
+              "back": "A London trader who traded from his home. US authorities charged him with spoofing that contributed to the 2010 Flash Crash, and he pleaded guilty."
+            },
+            {
+              "front": "Why did liquidity vanish in the Flash Crash?",
+              "back": "Many automated market makers pulled their quotes when prices went wild, so the order book thinned out and prices fell through it."
+            }
+          ],
+          "prompt": "Where else have you seen a system where everyone reacting sensibly on their own produced chaos together?"
+        },
+        {
+          "day": 11,
+          "title": "Renaissance Technologies and Jim Simons",
+          "items": [
+            {
+              "type": "video",
+              "yt": "gjVDqfUhXOY",
+              "title": "Billionaire Mathematician - Numberphile",
+              "by": "Numberphile",
+              "mins": 19
+            },
+            {
+              "type": "video",
+              "yt": "U5kIdtMJGc8",
+              "title": "The mathematician who cracked Wall Street",
+              "by": "Jim Simons, TED",
+              "mins": 23
+            },
+            {
+              "type": "video",
+              "yt": "xkbdZb0UPac",
+              "title": "The Story of James Simons - Renaissance Technologies & Medallion Fund",
+              "by": "Patrick Boyle",
+              "mins": 22
+            }
+          ],
+          "recall": [
+            {
+              "q": "What was unusual about the people Jim Simons hired at Renaissance?",
+              "options": [
+                "They were all former Wall Street traders",
+                "They were mostly mathematicians, physicists and computer scientists rather than finance people",
+                "They had no university degrees",
+                "They were all economists"
+              ],
+              "answer": 1,
+              "why": "Simons bet that scientists who could find patterns in noisy data would beat traditional traders."
+            },
+            {
+              "q": "What was Renaissance's basic approach?",
+              "options": [
+                "Interviewing CEOs to pick great companies",
+                "Following famous investors' tips",
+                "Building statistical models on huge amounts of data to find small, repeatable patterns",
+                "Buying and holding a few stocks for decades"
+              ],
+              "answer": 2,
+              "why": "Many tiny edges, each barely better than a coin flip, add up when traded across thousands of bets."
+            },
+            {
+              "q": "Why do quant firms like Renaissance keep their methods secret?",
+              "options": [
+                "An edge that becomes widely known gets traded away",
+                "The law forbids publishing trading models",
+                "Their models are too simple to explain",
+                "They are not allowed to hire new staff"
+              ],
+              "answer": 0,
+              "why": "If everyone exploits the same pattern, prices adjust and the pattern disappears."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Who was Jim Simons?",
+              "back": "A prize-winning mathematician and former codebreaker who founded Renaissance Technologies, arguably the most successful quant fund ever. He died in 2024."
+            },
+            {
+              "front": "What is the Medallion Fund?",
+              "back": "Renaissance's flagship fund, mostly closed to outsiders, famous for extraordinary long-run returns."
+            },
+            {
+              "front": "Why can a small edge make a fortune?",
+              "back": "If a pattern is right slightly more than half the time and you can bet on it thousands of times cheaply, the law of large numbers works for you."
+            }
+          ],
+          "prompt": "Simons said he hired smart people and let them work together. What kind of team would you want around you to do your best work?"
+        },
+        {
+          "day": 12,
+          "title": "Jane Street, Citadel and how quant firms hire",
+          "items": [
+            {
+              "type": "video",
+              "yt": "6LkMI6uvqZY",
+              "title": "How a Secretive Trading Empire Is Taking Over Wall Street",
+              "by": "Bloomberg Originals",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "f26osxg5uy0",
+              "title": "Inside Citadel Securities: Technology, Scale and Execution",
+              "by": "Citadel Securities",
+              "mins": 19
+            },
+            {
+              "type": "video",
+              "yt": "FYtonqcnHoA",
+              "title": "Explained: Why Sebi barred US trading giant Jane Street from Indian markets",
+              "by": "Business Standard",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "qqILuggyfkA",
+              "title": "An Overview of the Jane Street Trading Interview Process",
+              "by": "Jane Street",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "NT_I1MjckaU",
+              "title": "A Jane Street Trading Mock Interview with Graham and Andrea",
+              "by": "Jane Street",
+              "mins": 26
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is a proprietary (\"prop\") trading firm?",
+              "options": [
+                "A firm that trades with its own money rather than managing other people's savings",
+                "A government agency that sets interest rates",
+                "A bank that only gives home loans",
+                "A company that builds trading apps for retail users"
+              ],
+              "answer": 0,
+              "why": "Firms like Jane Street trade their own capital, so they keep the profits and take the losses themselves."
+            },
+            {
+              "q": "What are quant trading interviews mostly testing?",
+              "options": [
+                "Knowledge of company balance sheets",
+                "Memorised stock tickers",
+                "Clear thinking about probability, expected value and decisions under uncertainty",
+                "How many hours you can work"
+              ],
+              "answer": 2,
+              "why": "Mock interviews show candidates reasoning out loud through games and estimates, not reciting finance facts."
+            },
+            {
+              "q": "Why did SEBI act against Jane Street in July 2025?",
+              "options": [
+                "For failing to pay its office rent",
+                "For hiring Indian students",
+                "For running a trading app with hidden fees",
+                "It alleged the firm manipulated index options on expiry days, which Jane Street disputed"
+              ],
+              "answer": 3,
+              "why": "The case showed how much of India's huge options market is driven by global HFT firms, and how regulators watch them."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What does Jane Street do?",
+              "back": "A global proprietary trading firm and market maker, known for heavy use of technology and the OCaml programming language."
+            },
+            {
+              "front": "What is expected value?",
+              "back": "The average result of a bet if you could repeat it many times: each outcome times its probability, added up. Quant interviews lean on it heavily."
+            },
+            {
+              "front": "Citadel vs Citadel Securities?",
+              "back": "Two separate firms founded by Ken Griffin: Citadel is a hedge fund; Citadel Securities is a large market maker."
+            }
+          ],
+          "prompt": "Try one quick estimate out loud, the way the mock interview did: how many UPI payments happen in your city in a day? Write your reasoning."
+        },
+        {
+          "day": 13,
+          "title": "Knight Capital: when code breaks a firm",
+          "items": [
+            {
+              "type": "video",
+              "yt": "oIhn-l0y6dI",
+              "title": "Knight Capital algorithm malfunction",
+              "by": "Financial Times",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "UuqSy1jPSUw",
+              "title": "The most expensive software bug in history...",
+              "by": "Fireship",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "263CooDJZCY",
+              "title": "Dev Loses $440 Million in 28 minutes, Chaos Ensues",
+              "by": "Daniel Boctor",
+              "mins": 10
+            },
+            {
+              "type": "link",
+              "url": "https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf",
+              "title": "SEC order on Knight Capital (skim the summary pages)",
+              "by": "US Securities and Exchange Commission",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "v1CmGbOGb2I",
+              "title": "Why OCaml (first 25 minutes)",
+              "by": "Jane Street",
+              "mins": 25,
+              "end": 1500
+            }
+          ],
+          "recall": [
+            {
+              "q": "What caused Knight Capital's 2012 disaster?",
+              "options": [
+                "A hacker broke into its servers",
+                "New code was not deployed to one of eight servers, and a reused flag woke up old, dead code there",
+                "The exchange's matching engine crashed",
+                "A trader typed an extra zero"
+              ],
+              "answer": 1,
+              "why": "One stale server ran a long-retired function that sent orders endlessly, losing about $440 million in roughly 45 minutes."
+            },
+            {
+              "q": "Which engineering practice would most directly have prevented it?",
+              "options": [
+                "Writing more comments",
+                "Using a faster programming language",
+                "Automated, verified deployments plus a reliable kill switch",
+                "Hiring more traders"
+              ],
+              "answer": 2,
+              "why": "A deploy that checks every server got the new code, and a way to stop all trading instantly, are basic safety rails."
+            },
+            {
+              "q": "Why is reusing an old feature flag for a new feature dangerous?",
+              "options": [
+                "Any server still running old code may interpret the flag in the old way",
+                "Flags slow down compilers",
+                "Flags are illegal in trading systems",
+                "Flags make code harder to read but are otherwise harmless"
+              ],
+              "answer": 0,
+              "why": "The same switch meant different things on different servers, and that mismatch is exactly what struck Knight."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Knight Capital in one line?",
+              "back": "In August 2012 a botched deployment let dead code run on one server, losing about $440 million in roughly 45 minutes."
+            },
+            {
+              "front": "What is a kill switch in trading?",
+              "back": "A tested, instant way to stop a system from sending orders. Without one, a runaway algorithm keeps trading while people debug."
+            },
+            {
+              "front": "What is dead code, and why delete it?",
+              "back": "Code that no longer runs in normal use. Leaving it in means it can be woken up by mistake, as at Knight."
+            }
+          ],
+          "prompt": "Have you ever deployed or submitted code that worked on your machine but not elsewhere? What check would have caught it?"
+        },
+        {
+          "day": 14,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Explain to a friend, in five sentences, how HFT firms make money, why speed matters, and one way it can go wrong."
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Money as software",
+      "days": [
+        {
+          "day": 15,
+          "title": "How UPI works",
+          "items": [
+            {
+              "type": "video",
+              "yt": "PdN3uLHL8og",
+              "title": "The UPI Story Explained By The Man Who Made It Possible - Nandan Nilekani",
+              "by": "Nikhil Kamath Clips",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "nJSsLWYp0wY",
+              "title": "UPI Turns 10: How India Built the World's Digital Payments Powerhouse",
+              "by": "Firstpost",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "iI2NaN_QVTI",
+              "title": "How UPI Works: Real-Time Payments in India",
+              "by": "ByteMonk",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "V6cN8VIss0c",
+              "title": "The Working of UPI Payment Decoded | One Byte At a Time Ep #4",
+              "by": "SCALER",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "Rd4sMQrFbe4",
+              "title": "The Untold Story of How India Built UPI & Changed Payments Forever",
+              "by": "The Penguin Podcast",
+              "mins": 33
+            }
+          ],
+          "recall": [
+            {
+              "q": "What role does NPCI play in a UPI payment?",
+              "options": [
+                "It holds everyone's money in one big account",
+                "It is the central switch that routes the request between the payer's and the payee's banks",
+                "It prints the QR codes",
+                "It decides which shops may accept payments"
+              ],
+              "answer": 1,
+              "why": "Apps like PhonePe or Google Pay are front ends; NPCI's switch passes messages between banks, which actually move the money."
+            },
+            {
+              "q": "Why could any UPI app pay any bank account?",
+              "options": [
+                "Because UPI is an open, interoperable standard that all participating banks and apps follow",
+                "Because one company owns all the apps",
+                "Because all Indian banks merged",
+                "Because payments go through card networks"
+              ],
+              "answer": 0,
+              "why": "Interoperability is the key design choice: no app or bank can lock users into its own island."
+            },
+            {
+              "q": "What is a UPI ID (like name@bank)?",
+              "options": [
+                "A password for your bank account",
+                "A government ID number",
+                "An address that stands in for your account number, so you can receive money without sharing bank details",
+                "A card number for online shopping"
+              ],
+              "answer": 2,
+              "why": "The virtual payment address is resolved to the real account behind the scenes, keeping details private and payments simple."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is UPI?",
+              "back": "Unified Payments Interface: India's real-time, bank-to-bank payment system, launched in 2016 and run by NPCI."
+            },
+            {
+              "front": "Who moves the money in a UPI payment?",
+              "back": "The banks. The app sends the request, NPCI routes it, the payer's bank debits and the payee's bank credits."
+            },
+            {
+              "front": "Why is the UPI PIN separate from the app?",
+              "back": "It authorises each payment with your bank, so the app alone cannot move your money."
+            }
+          ],
+          "prompt": "Sketch the boxes and arrows for one UPI payment from your phone to a chaiwala. Where could it fail, and what would you see?"
+        },
+        {
+          "day": 16,
+          "title": "How a card payment works",
+          "items": [
+            {
+              "type": "video",
+              "yt": "gzTYbl2Kwuk",
+              "title": "Payment Processing Credit/Debit Cards (Authorization, Clearing and Settlement Basics)",
+              "by": "NurtureLearning",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "Qz3jl4TI7SQ",
+              "title": "Visa Transaction Processing",
+              "by": "Visa",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "0lpOMNC2Elo",
+              "title": "How Visa Became The Most Popular Card In The U.S.",
+              "by": "CNBC",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "bkYx9R2k5pk",
+              "title": "Who Actually Pays For Credit Card Rewards?",
+              "by": "CNBC",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "8xzINLykprA",
+              "title": "Money's Mostly Digital, So Why Is Moving It So Hard?",
+              "by": "Wendover Productions",
+              "mins": 20
+            }
+          ],
+          "recall": [
+            {
+              "q": "In a card payment, what is the issuer?",
+              "options": [
+                "The shop accepting the card",
+                "The bank that gave the card to the customer and approves or declines the charge",
+                "The company that makes the card machine",
+                "The government"
+              ],
+              "answer": 1,
+              "why": "The issuing bank checks your balance or credit limit and fraud signals, then says yes or no in a second or two."
+            },
+            {
+              "q": "What does a card network like Visa mainly do?",
+              "options": [
+                "Lends money to cardholders",
+                "Owns the shops",
+                "Carries messages and settlement between the merchant's bank and the cardholder's bank under common rules",
+                "Prints banknotes"
+              ],
+              "answer": 2,
+              "why": "Visa and Mastercard run the rails and the rulebook; banks on either side hold the accounts and the money."
+            },
+            {
+              "q": "Where does much of the money for card rewards come from?",
+              "options": [
+                "Fees that merchants pay on each transaction, which can raise prices for everyone",
+                "The government",
+                "Visa's own profits only",
+                "Interest on savings accounts"
+              ],
+              "answer": 0,
+              "why": "Interchange fees paid by merchants fund rewards, so even cash payers can end up subsidising them through prices."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Authorisation, clearing, settlement?",
+              "back": "Authorisation: the issuer approves the charge in real time. Clearing and settlement: later, the transaction details are exchanged and money actually moves between banks."
+            },
+            {
+              "front": "What is an interchange fee?",
+              "back": "A fee paid from the merchant's bank to the cardholder's bank on each card transaction, a big part of what merchants pay to accept cards."
+            },
+            {
+              "front": "The four parties in a card payment?",
+              "back": "Cardholder, merchant, the issuer (cardholder's bank) and the acquirer (merchant's bank), connected by a card network."
+            }
+          ],
+          "prompt": "UPI is free for most users and cards charge merchants fees. What are the trade-offs of each model, and who pays for UPI?"
+        },
+        {
+          "day": 17,
+          "title": "Bitcoin and blockchains, with a sceptic's eye",
+          "items": [
+            {
+              "type": "video",
+              "yt": "bBC-nXj3Ng4",
+              "title": "But how does bitcoin actually work?",
+              "by": "3Blue1Brown",
+              "mins": 25
+            },
+            {
+              "type": "video",
+              "yt": "wTC31ZI6QM4",
+              "title": "Bitcoin Mining in 4 Minutes - Computerphile",
+              "by": "Computerphile",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "l7hZjV2rsbQ",
+              "title": "Crypto In The Long History Of Private Money",
+              "by": "Patrick Boyle",
+              "mins": 21
+            },
+            {
+              "type": "video",
+              "yt": "AbgRB3arCpY",
+              "title": "The FTX Collapse, Explained | WSJ What Went Wrong",
+              "by": "The Wall Street Journal",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What problem does Bitcoin's blockchain try to solve?",
+              "options": [
+                "Keeping a shared record of who owns what without trusting any single bank or company",
+                "Making payments anonymous to the government by law",
+                "Speeding up card payments",
+                "Storing photos securely"
+              ],
+              "answer": 0,
+              "why": "Everyone keeps a copy of the ledger, and the rules decide which version counts, so no central bookkeeper is needed."
+            },
+            {
+              "q": "What does proof-of-work mining actually do?",
+              "options": [
+                "Digs physical coins out of the ground",
+                "Asks a bank to confirm each payment",
+                "Makes adding a block costly in computation, so rewriting history would take enormous computing power",
+                "Encrypts users' passwords"
+              ],
+              "answer": 2,
+              "why": "Miners race to find a hash below a target; the longest chain represents the most work and is very hard to fake."
+            },
+            {
+              "q": "What did the collapse of FTX show?",
+              "options": [
+                "That blockchains are always hacked",
+                "That holding crypto on a centralised exchange means trusting the people who run it, just like any firm",
+                "That Bitcoin's code had a bug",
+                "That crypto cannot be bought in India"
+              ],
+              "answer": 1,
+              "why": "FTX was a company, not a blockchain, and customer funds were misused; its founder was convicted of fraud in 2023."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a blockchain?",
+              "back": "A ledger made of blocks, each containing a hash of the previous one, so changing an old entry would break every block after it."
+            },
+            {
+              "front": "What is proof of work?",
+              "back": "A scheme where adding a block requires finding a number whose hash meets a hard target, which makes the history costly to rewrite."
+            },
+            {
+              "front": "A fair sceptic's question about crypto?",
+              "back": "What does this do better than existing systems, for whom, and at what cost in energy, speed, fraud risk and price swings?"
+            }
+          ],
+          "prompt": "Write the strongest case for Bitcoin you can, then the strongest case against it. Which one did you find harder to write?"
+        },
+        {
+          "day": 18,
+          "title": "Banks run on old software",
+          "items": [
+            {
+              "type": "video",
+              "yt": "7d7-etf-wNI",
+              "title": "COBOL in 100 seconds",
+              "by": "Fireship",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "rrAd4RWJVg8",
+              "title": "Decades-old unemployment systems can't handle record demand",
+              "by": "PBS NewsHour",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "ximv-PwAKnc",
+              "title": "What are Mainframes?",
+              "by": "Techquickie",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "3rVfUbDsdf8",
+              "title": "Mainframe Myths Debunked in 5 Minutes",
+              "by": "IBM Technology",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "Xz06zYlQrck",
+              "title": "Legacy Code Conversion - Computerphile",
+              "by": "Computerphile",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "4TE1xErXwGc",
+              "title": "Scaling 7M+ Postgres Tables! by Kailash Nadh CTO @zerodha",
+              "by": "Perfology",
+              "mins": 20
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why do many banks still run COBOL on mainframes?",
+              "options": [
+                "COBOL is the newest language available",
+                "Regulators require COBOL",
+                "Mainframes are cheaper than laptops",
+                "The systems work, handle huge transaction volumes reliably, and rewriting them is risky and expensive"
+              ],
+              "answer": 3,
+              "why": "Replacing a core banking system that moves real money every second is one of the riskiest projects in software."
+            },
+            {
+              "q": "What is a mainframe good at?",
+              "options": [
+                "Very reliable, high-volume transaction processing",
+                "Playing video games",
+                "Training AI models quickly",
+                "Running on battery power"
+              ],
+              "answer": 0,
+              "why": "Mainframes are built for uptime and throughput: millions of small, correct transactions with almost no downtime."
+            },
+            {
+              "q": "Why is converting legacy code to a modern language harder than it sounds?",
+              "options": [
+                "Modern languages cannot do arithmetic",
+                "Old code has no bugs",
+                "Decades of undocumented business rules hide in the old code, and the new version must behave exactly the same",
+                "Legacy code is always short"
+              ],
+              "answer": 2,
+              "why": "The code is the only full description of how the business works, so any difference in behaviour can cost real money."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is COBOL?",
+              "back": "A business programming language from 1959, still running much of the world's banking and government record-keeping."
+            },
+            {
+              "front": "What is a core banking system?",
+              "back": "The central software that keeps account balances and posts every deposit, withdrawal and transfer."
+            },
+            {
+              "front": "Why are big-bang rewrites risky?",
+              "back": "Switching everything at once means any hidden difference shows up for every customer at the same moment."
+            }
+          ],
+          "prompt": "Would you rather maintain a 40-year-old system that works or rewrite it from scratch? Argue for the choice you did not pick first."
+        },
+        {
+          "day": 19,
+          "title": "AI in finance",
+          "items": [
+            {
+              "type": "video",
+              "yt": "xKZ_8ULR91Y",
+              "title": "Jane Street on GPUs, Trading, and Hiring: A Conversation with Dwarkesh",
+              "by": "Jane Street",
+              "mins": 30
+            },
+            {
+              "type": "video",
+              "yt": "zPLc3jjHbnU",
+              "title": "3Blue1Brown Talks Machine Learning with Jane Street",
+              "by": "Jane Street",
+              "mins": 28
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why is predicting markets harder for machine learning than recognising cats in photos?",
+              "options": [
+                "Market data is very noisy, patterns change over time, and others adapt to any edge you find",
+                "Market data is always secret",
+                "Computers cannot read numbers",
+                "There is too little market data in total"
+              ],
+              "answer": 0,
+              "why": "A cat stays a cat; a market pattern weakens once traders notice and trade on it."
+            },
+            {
+              "q": "Why do trading firms invest heavily in GPUs and ML engineers today?",
+              "options": [
+                "GPUs are required by exchanges",
+                "To mine Bitcoin on the side",
+                "To replace all their servers with phones",
+                "Large models can find subtle signals in vast data, and better hardware lets them train and run them faster"
+              ],
+              "answer": 3,
+              "why": "Modern quant firms look more like AI labs: data, compute and talent are the inputs to their edge."
+            },
+            {
+              "q": "What is a sensible worry about using AI models in trading?",
+              "options": [
+                "They are always slower than humans",
+                "Hard-to-explain models can fail in surprising ways when markets behave unlike their training data",
+                "They cannot be trained on numbers",
+                "They make spreads wider by law"
+              ],
+              "answer": 1,
+              "why": "Good firms pair models with risk limits and human oversight, because the rare, unseen market day is the dangerous one."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Signal-to-noise ratio in markets?",
+              "back": "Very low: real, tradable patterns are tiny compared with random price movement, which makes ML for trading unusually hard."
+            },
+            {
+              "front": "Why does an edge decay?",
+              "back": "Once a pattern is discovered and traded on, prices adjust and the pattern weakens or disappears."
+            }
+          ],
+          "prompt": "If you joined a trading firm's ML team, what is one thing you would want to learn first: the data, the models or the markets? Why?"
+        },
+        {
+          "day": 20,
+          "title": "Careers: researcher, developer or engineer?",
+          "items": [
+            {
+              "type": "video",
+              "yt": "NDvVGc313UY",
+              "title": "Roles at Quant Trading Firms - Trader vs Researcher vs Developer...",
+              "by": "QuantIntuition",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "eN48Lbkmb3A",
+              "title": "Hua Zheng on Being a Quantitative Researcher",
+              "by": "Citadel",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "pMJlJgVR950",
+              "title": "Richard Lee on Being a Quantitative Developer",
+              "by": "Citadel",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "gJDka6kZT00",
+              "title": "FAQ: Applying and Interviewing at Jane Street",
+              "by": "Jane Street",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "V8DGdPkBBxg",
+              "title": "A Jane Street Software Engineering Mock Interview with Grace and Nolen",
+              "by": "Jane Street",
+              "mins": 37
+            },
+            {
+              "type": "video",
+              "yt": "bUSCKy6EEkE",
+              "title": "Inside Optiver Mumbai: Shivam's 10-year engineering journey",
+              "by": "Optiver",
+              "mins": 1
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does a quant researcher mainly do?",
+              "options": [
+                "Builds the office network",
+                "Sells financial products to clients",
+                "Looks for and tests predictive ideas in data, using statistics and modelling",
+                "Writes the firm's annual report"
+              ],
+              "answer": 2,
+              "why": "Researchers generate and validate trading signals; developers and engineers turn them into fast, safe production systems."
+            },
+            {
+              "q": "What does a quant developer or software engineer at a trading firm focus on?",
+              "options": [
+                "Building fast, reliable trading systems, tools and infrastructure",
+                "Choosing which companies to invest in for decades",
+                "Marketing the firm",
+                "Only fixing laptops"
+              ],
+              "answer": 0,
+              "why": "Low-latency systems, exchange connections, research tooling and risk controls are all engineering problems."
+            },
+            {
+              "q": "In the software engineering mock interview, what matters most?",
+              "options": [
+                "Writing the shortest code possible",
+                "Never asking questions",
+                "Knowing finance jargon",
+                "Thinking clearly out loud, communicating, and improving a solution step by step"
+              ],
+              "answer": 3,
+              "why": "Firms want to see how you reason and collaborate, not just whether you know the answer already."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Quant researcher vs quant developer?",
+              "back": "Researcher: finds and tests trading ideas in data. Developer: builds the systems that run those ideas quickly and safely."
+            },
+            {
+              "front": "Which skills transfer from competitive programming?",
+              "back": "Fast, correct coding, algorithms and data structures, and reasoning under time pressure. Add probability, statistics and systems knowledge."
+            },
+            {
+              "front": "Do trading firms hire in India?",
+              "back": "Yes. Several global firms, including Optiver, have engineering offices in India, and many hire directly from Indian universities."
+            }
+          ],
+          "prompt": "Which of the three roles fits you best right now, and what is one skill you could start building this month toward it?"
+        },
+        {
+          "day": 21,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Look back over three weeks: name the one idea about money and markets that changed how you see the world most, and the one question you still want answered."
+        }
+      ]
+    }
+  ]
+}
