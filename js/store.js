@@ -1,0 +1,76 @@
+// All learner progress lives in localStorage on this device only.
+import { todayKey, daysBetween, addDays } from './util.js';
+
+const KEY = 'perspicacity.v1';
+const DEFAULT = () => ({
+  v: 1,
+  created: todayKey(),
+  settings: { theme: 'auto', order: ['ai', 'security', 'systems', 'cloud', 'finance'], weeklyPace: true },
+  done: {},        // itemKey -> date done. Keys: day:<track>:<n>, paper:<id>, inv:<id>, lib:<field>:<kind>:<i>, feed:<id>, demo:<id>
+  checks: {},      // per-day item checkboxes: day:<track>:<n> -> [true,false,...]
+  answers: {},     // recall answers: <ownerKey> -> [chosenIndex,...]
+  invGuess: {},    // inv:<id> -> chosen option index
+  video: {},       // yt id -> seconds watched (resume point)
+  cards: {},       // cardId -> { box, due }
+  journal: [],     // { id, date, ref, text }
+  activity: {},    // date -> count of actions
+  xp: 0,
+});
+
+let state = load();
+const listeners = new Set();
+
+function load() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY));
+    if (raw && raw.v === 1) return { ...DEFAULT(), ...raw, settings: { ...DEFAULT().settings, ...raw.settings } };
+  } catch { /* fall through */ }
+  return DEFAULT();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or blocked */ }
+  listeners.forEach(fn => fn(state));
+}
+
+export const store = {
+  get: () => state,
+  onChange: fn => { listeners.add(fn); return () => listeners.delete(fn); },
+  update(fn) { fn(state); save(); },
+
+  isDone: key => !!state.done[key],
+  markDone(key, xp = 10) {
+    if (state.done[key]) return false;
+    state.done[key] = todayKey();
+    state.xp += xp;
+    bump();
+    save();
+    return true;
+  },
+  undo(key) { delete state.done[key]; save(); },
+  touch() { bump(); save(); },
+
+  streak() {
+    let n = 0, d = todayKey();
+    if (!state.activity[d]) d = addDays(d, -1);   // today not yet counted: streak continues from yesterday
+    while (state.activity[d]) { n++; d = addDays(d, -1); }
+    return n;
+  },
+  bestStreak() {
+    const days = Object.keys(state.activity).sort();
+    let best = 0, cur = 0, prev = null;
+    for (const d of days) { cur = prev && daysBetween(prev, d) === 1 ? cur + 1 : 1; best = Math.max(best, cur); prev = d; }
+    return best;
+  },
+  level() { const xp = state.xp; const lvl = Math.floor(Math.sqrt(xp / 25)) + 1; const lo = 25 * (lvl - 1) ** 2, hi = 25 * lvl ** 2; return { lvl, xp, into: xp - lo, need: hi - lo }; },
+
+  exportCode() { return btoa(unescape(encodeURIComponent(JSON.stringify(state)))); },
+  importCode(code) {
+    const obj = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+    if (!obj || obj.v !== 1) throw new Error('Not a Perspicacity progress code');
+    state = { ...DEFAULT(), ...obj, settings: { ...DEFAULT().settings, ...obj.settings } };
+    save();
+  },
+  reset() { state = DEFAULT(); save(); },
+};
+
+function bump() { const d = todayKey(); state.activity[d] = (state.activity[d] || 0) + 1; }

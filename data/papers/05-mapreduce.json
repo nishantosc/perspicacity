@@ -1,0 +1,60 @@
+{
+  "id": "mapreduce",
+  "n": 5,
+  "year": 2004,
+  "title": "MapReduce: simplified data processing on large clusters",
+  "authors": "Jeffrey Dean and Sanjay Ghemawat",
+  "field": "cloud",
+  "hook": "Two Google engineers found a way to let any programmer use a thousand machines at once, without ever thinking about the machines.",
+  "story": [
+    "Around 2003, Google had a very large problem: the whole web. To build its search index it had to crunch terabytes of crawled pages, and no single computer could do that in reasonable time. So the work was spread over thousands of cheap PCs, and cheap PCs break. At that scale some machine is failing every day, disks die, networks hiccup, and one slow computer can hold up the whole job.",
+    "Every team that wanted to process big data had to write its own messy code for splitting the work, shipping data around, retrying failed pieces and stitching the results back together. The actual question they cared about (count these words, find these links) was buried under all that plumbing.",
+    "**Jeff Dean** and **Sanjay Ghemawat**, a famously close pair who often programmed side by side at one keyboard, noticed that most of these jobs had the same shape. First you go through every record and pull out some key-value pairs. Then you gather together everything with the same key and combine it. Functional languages like Lisp had called those two steps *map* and *reduce* for decades.",
+    "They built a library around that shape and rewrote Google's production indexing system with it: one phase of the code shrank from about 3,800 lines of C++ to about 700. By late 2004 Google had almost 900 separate MapReduce programs in its code base. Their paper at the OSDI conference that year showed the rest of the world how it worked, and the world copied it."
+  ],
+  "idea": [
+    "You write just two small functions: **map**, which turns one input record into a list of (key, value) pairs, and **reduce**, which takes one key and all its values and combines them.",
+    "The library does everything else: it splits the input into thousands of pieces, runs map tasks near where the data is stored, *shuffles* the pairs so that all values for the same key land on the same machine, and runs the reduce tasks.",
+    "When a machine dies, the master simply runs its tasks again somewhere else. Because map and reduce have no side effects, re-running a piece gives the same answer, so failure handling becomes boring, which is exactly what you want."
+  ],
+  "why": [
+    "MapReduce made \"big data\" something ordinary programmers could do. Doug Cutting and Mike Cafarella built **Hadoop**, a free open-source version inspired by Google's MapReduce and file-system papers, and in the following decade it ran on clusters at companies like Yahoo and Facebook.",
+    "Its successors, such as **Apache Spark**, Google's Dataflow and Apache Beam, keep the same core bargain: describe *what* to compute on each record and how to combine results, and let the system handle machines, failures and data movement. Google itself later moved on to such newer systems, but the pattern stuck.",
+    "The deeper lessons show up all over cloud computing today: move the computation to the data rather than the data to the computation, assume machines will fail, and make work safe to retry."
+  ],
+  "demo": "mapreduce",
+  "demoIntro": "Step through a word count on three machines: map, shuffle, reduce. Then tick the crash box and watch the master re-run a dead worker's task.",
+  "read": {
+    "title": "MapReduce (OSDI 2004), PDF from Google Research",
+    "url": "https://storage.googleapis.com/gweb-research2023-media/pubtools/4449.pdf",
+    "note": "Very readable for a systems paper (13 pages). Read sections 1-3: the programming model, the word-count example and the failure handling. Skim the performance graphs, and peek at Appendix A for the real word-count program in C++."
+  },
+  "watch": [
+    { "yt": "cvhKoniK5Uo", "title": "MapReduce - Computerphile", "by": "Computerphile", "mins": 7 }
+  ],
+  "recall": [
+    {
+      "q": "In MapReduce, what does the programmer actually have to write?",
+      "options": ["The code that splits data across machines", "Two functions: map and reduce", "A retry system for failed machines", "The network protocol between workers"],
+      "answer": 1,
+      "why": "The whole point is that the library handles distribution, shuffling and failures; you only describe map and reduce."
+    },
+    {
+      "q": "What does the shuffle step do?",
+      "options": ["Randomly reorders the input to balance load", "Deletes duplicate records", "Compresses data before storage", "Sends all pairs with the same key to the same reducer"],
+      "answer": 3,
+      "why": "Grouping by key is what lets one reduce call see every value for a given word."
+    },
+    {
+      "q": "Why can MapReduce survive a worker dying mid-job without anyone noticing?",
+      "options": ["Map and reduce have no side effects, so the master can just re-run the lost tasks elsewhere", "Every task is run on three machines at once from the start", "Workers save a full backup of the cluster every second", "The job is paused until an engineer replaces the machine"],
+      "answer": 0,
+      "why": "Re-running a deterministic, side-effect-free task gives the same output, so re-execution is a safe and simple recovery plan."
+    }
+  ],
+  "cards": [
+    { "front": "What are the two functions in MapReduce?", "back": "Map turns each input record into (key, value) pairs. Reduce combines all the values that share a key." },
+    { "front": "What is the shuffle in MapReduce?", "back": "The step between map and reduce that moves every pair to the machine responsible for its key, grouping equal keys together." },
+    { "front": "How does MapReduce handle machine failures?", "back": "The master notices a worker stopped answering and re-runs its tasks on another machine. This works because tasks are safe to repeat." }
+  ]
+}

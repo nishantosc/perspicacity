@@ -1,0 +1,62 @@
+{
+  "id": "aws-s3-2017",
+  "n": 8,
+  "date": "28 February 2017",
+  "title": "AWS S3: the typo that broke the internet",
+  "field": "cloud",
+  "hook": "One mistyped number in a routine command took down Amazon's storage service in its busiest region, and with it a big slice of the web, including the page meant to report the outage.",
+  "setting": [
+    "Amazon S3 (Simple Storage Service) is where a huge part of the internet keeps its files: images, videos, backups, website assets, app data. You put an object in, and S3 promises it will be there when you ask. us-east-1, in Northern Virginia, is AWS's oldest and one of its largest regions, and many companies run everything there.",
+    "Inside, S3 is made of subsystems. The index subsystem tracks every object's metadata and where it lives; it is needed to read, list, write or delete anything. The placement subsystem decides where new objects get stored. Both run on fleets of servers.",
+    "Many other AWS services quietly depend on S3 too, from launching virtual machines to serverless functions. If S3 in us-east-1 stops, a lot of things you would not expect stop with it."
+  ],
+  "timeline": [
+    { "t": "09:37 PST", "text": "An S3 engineer, following an established playbook to debug a slow billing system, runs a command to remove a small number of servers. One input is entered incorrectly." },
+    { "t": "Minutes later", "text": "Requests to S3 in us-east-1 start failing. Websites lose images, apps stop loading, smart-home devices stop responding." },
+    { "t": "Meanwhile", "text": "AWS's Service Health Dashboard keeps showing green for S3. AWS posts updates on Twitter and in a banner instead." },
+    { "t": "11:37 PST", "text": "AWS can finally update individual service statuses on its dashboard." },
+    { "t": "12:26 PST", "text": "The index subsystem is back enough to serve reads, lists and deletes." },
+    { "t": "13:18 PST", "text": "The index subsystem is fully recovered." },
+    { "t": "13:54 PST", "text": "The placement subsystem recovers and S3 works normally again. Other AWS services clear their backlogs after that." }
+  ],
+  "clues": [
+    "Nobody attacked AWS and no hardware failed. The trouble began with a person running a command that had been run safely many times before.",
+    "The command was meant to take a few servers out of service. Far more servers disappeared than planned, including servers belonging to the index and placement subsystems.",
+    "Those two subsystems had to be fully restarted, and in the larger regions that had not been done for many years. Restarting, plus safety checks on all that metadata, took much longer than expected.",
+    "The status dashboard's own admin console stored its data on S3 in the same region."
+  ],
+  "question": "Why did S3 go down for hours?",
+  "options": [
+    { "text": "A massive DDoS attack overwhelmed the region", "correct": false, "feedback": "There was no attack; AWS's own postmortem traces it to a command typed during debugging." },
+    { "text": "A power cut hit the Virginia data centres", "correct": false, "feedback": "The servers had power; they had been removed from service by a command." },
+    { "text": "A mistyped input removed too many servers, forcing a slow full restart of core subsystems", "correct": true, "feedback": "Right: one wrong input took out critical capacity, and a restart that had not been practised at that scale took hours." },
+    { "text": "A bad software release corrupted the stored data", "correct": false, "feedback": "The stored data itself was not the problem; the subsystems that find and place it were offline." }
+  ],
+  "reveal": [
+    "S3's billing system was running slowly, and an authorized engineer used an established playbook to remove a few servers from one of the subsystems it used. One of the command's inputs was wrong. Instead of a few servers, the tool removed a much larger set, including servers supporting the index subsystem and the placement subsystem.",
+    "Without enough index capacity, S3 could not answer basic requests such as GET, LIST, PUT and DELETE. Both subsystems needed a complete restart. S3 had been designed to tolerate losing capacity, but these subsystems had not been fully restarted in the big regions for many years, and S3 had grown enormously. Restarting and checking the integrity of all that metadata took hours.",
+    "The damage spread far beyond S3. New EC2 virtual machines could not launch, some EBS disks and Lambda functions were affected, and countless websites and apps that stored files in S3 broke. Even AWS's status page was stuck: its admin console depended on S3, so for about two hours it could not show the problem.",
+    "AWS's fixes were mostly about making the tool safer, not blaming a person. The tool now removes capacity more slowly and refuses to take any subsystem below its minimum safe capacity. AWS also sped up plans to split the index into smaller independent cells, and moved the dashboard's console to run across multiple regions."
+  ],
+  "lessons": [
+    "Build guardrails into tools: refuse dangerous inputs instead of relying on careful typing.",
+    "Practise restarting from zero; a recovery you have never rehearsed will take longer than you think.",
+    "Your monitoring and status page must not depend on the thing they monitor.",
+    "Split big systems into cells so one mistake cannot take out everything."
+  ],
+  "impact": "About four hours of S3 disruption in us-east-1, breaking many websites, apps and AWS services, plus a status page that could not report it.",
+  "sources": [
+    { "title": "AWS: Summary of the Amazon S3 service disruption in the Northern Virginia (US-EAST-1) region", "url": "https://aws.amazon.com/message/41926/" },
+    { "title": "TechCrunch: Amazon AWS S3 outage is breaking things for a lot of websites and apps", "url": "https://techcrunch.com/2017/02/28/amazon-aws-s3-outage-is-breaking-things-for-a-lot-of-websites-and-apps/" }
+  ],
+  "recall": [
+    { "q": "What started the S3 outage?", "options": ["A cyberattack", "A hardware fire", "An incorrect input in a command meant to remove a few servers", "A failed software update"], "answer": 2, "why": "The command worked as written but removed far more capacity than intended." },
+    { "q": "Why did recovery take hours?", "options": ["Core subsystems needed a full restart that had not been done at that scale for years", "Engineers could not get into the building", "All the data had to be restored from backup tapes", "AWS waited for customers to approve the fix"], "answer": 0, "why": "An unrehearsed cold restart of a system that had grown enormously was slow." },
+    { "q": "What was AWS's main fix?", "options": ["Firing the engineer", "Banning all manual commands", "Moving S3 to another country", "Making the tool remove capacity slowly and never below a safe minimum"], "answer": 3, "why": "Guardrails in the tool stop the same typo from doing the same damage." }
+  ],
+  "cards": [
+    { "front": "What is a blast radius?", "back": "How much breaks when one thing fails. Splitting systems into cells and regions keeps the blast radius of a mistake small." },
+    { "front": "Why should a status page not depend on your own service?", "back": "When the service fails, the status page fails with it. In 2017, AWS's dashboard could not report the S3 outage because it relied on S3." },
+    { "front": "What is a guardrail in operations tooling?", "back": "A built-in check that refuses dangerous actions, like removing too much capacity at once. It catches human error instead of blaming humans." }
+  ]
+}

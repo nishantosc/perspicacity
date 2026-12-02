@@ -1,0 +1,62 @@
+{
+  "id": "knight-capital",
+  "n": 1,
+  "date": "1 August 2012",
+  "title": "Knight Capital: 45 minutes",
+  "field": "finance",
+  "hook": "One of the biggest traders on Wall Street lost over $440 million in about 45 minutes, and no hacker was involved.",
+  "setting": [
+    "Knight Capital was a giant of American stock trading. Through its own trades and its customers' orders, it handled roughly one in every ten shares traded in US-listed stocks. Its automated order router, called SMARS, took big \"parent\" orders and split them into many small \"child\" orders sent to exchanges at machine speed.",
+    "On 1 August 2012 the New York Stock Exchange launched a new Retail Liquidity Program (RLP). Knight wanted its customers in on day one, so engineers wrote new code for SMARS and rolled it out over the days before launch, a few servers at a time, to the eight servers that ran the router.",
+    "In a system that sends orders faster than any human can read them, a small mistake does not stay small for long. That morning, every minute was worth millions of dollars."
+  ],
+  "timeline": [
+    { "t": "27 July", "text": "Knight starts copying the new RLP code onto its eight SMARS servers, a few at a time over several days." },
+    { "t": "08:01", "text": "An internal system starts emailing staff automatic messages that mention SMARS and an error called \"Power Peg disabled\". 97 arrive before the opening bell. Nobody treats them as alarms." },
+    { "t": "09:30", "text": "The market opens. SMARS starts firing child orders into the market non-stop for a handful of customer orders." },
+    { "t": "09:30+", "text": "Prices jump in dozens of stocks. Knight's trades make up a huge share of the volume in some of them." },
+    { "t": "During the chaos", "text": "Engineers try to fix things live. They remove the new code from the servers that had it. The problem gets worse." },
+    { "t": "About 45 min in", "text": "The flood of orders finally stops. Knight now owns billions of dollars of stock it never meant to buy, and owes billions more it sold short." }
+  ],
+  "clues": [
+    "Only one of the eight SMARS servers behaved badly at first. The other seven handled the new orders correctly.",
+    "The new code reused an old on/off flag in the order messages. Years earlier, that same flag had switched on a feature called \"Power Peg\" that Knight had stopped using in 2003.",
+    "The Power Peg code was never deleted. In 2005 a piece it relied on, the counter that says \"this order is filled, stop sending\", was moved elsewhere, and the old code was never retested.",
+    "The rollout was done by hand. No second person checked that every server got the new code, and there was no written procedure requiring it.",
+    "When engineers rolled the new code back off the seven good servers, those servers started misbehaving too."
+  ],
+  "question": "Why did Knight's router flood the market with orders?",
+  "options": [
+    { "text": "A hacker broke into SMARS and sent fake orders", "correct": false, "feedback": "No outsider was involved: the orders came from Knight's own code doing exactly what an old version of it told it to do." },
+    { "text": "The new RLP code had a bug in its order-counting logic", "correct": false, "feedback": "The seven servers running the new RLP code handled orders correctly; the trouble came from the server that did not get it." },
+    { "text": "One server missed the update, so the reused flag woke up old Power Peg code that never stopped ordering", "correct": true, "feedback": "Right: a missed manual deployment plus a recycled flag reactivated dead code whose stop-counter had been moved away years before." },
+    { "text": "The NYSE's new program sent Knight corrupted orders", "correct": false, "feedback": "The incoming orders were normal; it was how Knight's eighth server interpreted the flag on them that went wrong." }
+  ],
+  "reveal": [
+    "When Knight wrote the RLP code, it reused a flag in the order message that once meant \"use Power Peg\". The plan was simple: delete the old Power Peg code, so the flag would now switch on RLP instead. But a technician did not copy the new code to one of the eight servers, and nobody double-checked. That eighth server still had Power Peg on it, alive and callable.",
+    "On the morning of 1 August, orders carrying the flag reached that server, and it ran Power Peg. Power Peg's job was to keep sending child orders until a parent order was filled. But years earlier, the piece of code that counted filled shares had been moved, so Power Peg no longer knew when to stop. For just 212 customer orders it sent millions of child orders, getting more than 4 million executions in 154 stocks, over 397 million shares.",
+    "The early warning was there: 97 automated emails mentioning \"Power Peg disabled\" arrived before the market opened, but they were never designed as alerts and nobody read them. During the crisis, engineers guessed the new code was to blame and removed it from the seven healthy servers. That made those servers fall back to the same old flag meaning, and they started running Power Peg too.",
+    "By the time it stopped, Knight held about $3.5 billion of stock it did not want and was short about $3.15 billion more. Knight first reported a pre-tax loss of about $440 million; the SEC later put the loss above $460 million and fined the firm $12 million. Knight needed a rescue investment to survive and was soon taken over by a rival, Getco."
+  ],
+  "lessons": [
+    "Delete dead code: if it can still be called, one day it will be.",
+    "Never reuse a flag or setting for a new meaning while old code that reads it still exists.",
+    "Automate deployments and verify every server ended up running the same version.",
+    "Have a kill switch: a system that can lose millions per minute needs a fast, rehearsed way to stop it."
+  ],
+  "impact": "Over $440 million lost in about 45 minutes; Knight needed emergency funding and was absorbed by a rival within a year.",
+  "sources": [
+    { "title": "SEC order against Knight Capital Americas (October 2013)", "url": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf" },
+    { "title": "Knight Capital Group, Wikipedia", "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group" }
+  ],
+  "recall": [
+    { "q": "What finally set off the runaway orders at Knight?", "options": ["A new bug in the RLP code", "A repurposed flag reaching a server that still had old Power Peg code", "A failed network link to the exchange", "A trader typing an extra zero"], "answer": 1, "why": "The eighth server missed the update, so the reused flag triggered dead code instead of the new feature." },
+    { "q": "Why did rolling back the new code make things worse?", "options": ["The rollback deleted Knight's risk limits", "It restarted all eight servers at once", "The healthy servers fell back to reading the flag as Power Peg", "It cut Knight off from the market"], "answer": 2, "why": "Without the new code, the flag meant Power Peg again on those servers too." },
+    { "q": "Which practice would most directly have prevented the missed server?", "options": ["Automated deployment with a check that every server runs the same version", "Faster servers", "More customer orders in testing", "Encrypting the order messages"], "answer": 0, "why": "A manual copy with no second check is exactly what let one server keep the old code." }
+  ],
+  "cards": [
+    { "front": "What is dead code, and why is it dangerous?", "back": "Code that is no longer used but still present and callable. A config change or reused flag can wake it up years later, as happened at Knight." },
+    { "front": "Why should you never repurpose an old flag?", "back": "Any system still running old code will read the flag with its old meaning. At Knight, the old meaning was \"start Power Peg\"." },
+    { "front": "What is a kill switch in an automated system?", "back": "A fast, tested way to stop the system entirely when it misbehaves. Knight had no procedure to halt its router while it kept trading." }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "heartbleed",
+  "n": 5,
+  "date": "7 April 2014",
+  "title": "Heartbleed: tell me 64,000 letters",
+  "field": "security",
+  "hook": "For two years, anyone could ask a large share of the web's secure servers for a chunk of their memory, and the servers simply handed it over without leaving a trace.",
+  "setting": [
+    "When you see the padlock in your browser, the connection is protected by TLS, the protocol that encrypts web traffic. On a huge number of servers, TLS was provided by OpenSSL, a free open-source library. At the time it was looked after by a handful of volunteers, with only about US$2,000 a year in donations.",
+    "In 2012 OpenSSL added support for a small TLS extension called heartbeat. The idea is innocent: to check a connection is still alive without renegotiating it, one side sends a little message saying \"here are some bytes, please echo them back\", and the other side replies with the same bytes.",
+    "Servers hold their most sensitive things in memory: the private key that proves the site is real, users' passwords as they log in, session cookies. If any of that leaks, encryption is worth little."
+  ],
+  "timeline": [
+    { "t": "31 Dec 2011", "text": "The heartbeat code is committed to OpenSSL." },
+    { "t": "14 Mar 2012", "text": "OpenSSL 1.0.1 ships with heartbeat switched on by default." },
+    { "t": "1 Apr 2014", "text": "Neel Mehta of Google Security privately reports a bug to OpenSSL. Separately, a team at the security firm Codenomicon also finds it." },
+    { "t": "7 Apr 2014", "text": "OpenSSL 1.0.1g fixes it and the bug, CVE-2014-0160, is made public under the name Heartbleed." },
+    { "t": "Days after", "text": "Admins rush to patch, replace their keys and certificates, and ask users to change passwords. Canada's tax agency reports about 900 social insurance numbers stolen through the bug." },
+    { "t": "24 Apr 2014", "text": "The Linux Foundation launches the Core Infrastructure Initiative to fund critical open-source projects like OpenSSL." }
+  ],
+  "clues": [
+    "A heartbeat request contains two things: some payload bytes, and a number saying how long that payload is.",
+    "Researchers found they could send a heartbeat with a tiny payload but claim it was up to 64 kilobytes long.",
+    "The server's reply was much bigger than what was sent, and contained random-looking data, sometimes recognisable fragments of other users' requests and secrets.",
+    "Attacking it left nothing abnormal in the server's logs, and an attacker could just repeat the request to get a fresh chunk each time."
+  ],
+  "question": "What was wrong in OpenSSL?",
+  "options": [
+    { "text": "The encryption algorithm itself had been mathematically broken", "correct": false, "feedback": "The maths of TLS was fine; the bug was in how one message was handled in C code." },
+    { "text": "Private keys were stored in a public web folder", "correct": false, "feedback": "Keys were properly kept in memory, but the bug could read that memory out to anyone who asked." },
+    { "text": "It trusted the length the client claimed and copied that much memory without checking", "correct": true, "feedback": "Right: a missing bounds check let the server read and send back far more memory than the request contained." },
+    { "text": "A backdoor was inserted into OpenSSL by an attacker", "correct": false, "feedback": "Nobody planted it; it was an honest programming mistake that reviewers missed for two years." }
+  ],
+  "reveal": [
+    "When a heartbeat arrived, OpenSSL read the claimed payload length from the message and then copied that many bytes into its reply. It never checked that the message actually contained that many bytes. Ask for \"hat\" but say it is 500 letters long, and the server sends back \"hat\" followed by 497 bytes of whatever happened to sit next to it in memory.",
+    "Each request could leak up to 64 KB. That memory might hold other users' passwords, session cookies, or even the server's private key, which would let an attacker impersonate the site or decrypt traffic they had recorded. Because the request looked like normal traffic, there was no sign in the logs that anyone had done it.",
+    "The flaw existed in OpenSSL 1.0.1 through 1.0.1f, from March 2012 to April 2014. At disclosure about 17% of trusted secure web servers, roughly half a million, were thought to be vulnerable. Fixing it meant not just patching but also replacing certificates and keys, since nobody could prove theirs had not leaked.",
+    "Heartbleed also exposed an uncomfortable fact: a library the whole internet relied on was maintained by a few people on almost no money. Its legacy includes new funding for critical open-source projects and new interest in memory-safe languages, where this kind of over-read is far harder to write."
+  ],
+  "lessons": [
+    "Never trust a length or size that comes from the other side of a connection: check it.",
+    "In memory-unsafe languages like C, a single missing check can leak secrets.",
+    "Software everyone depends on needs funding and reviewers, not just goodwill.",
+    "After a leak you cannot rule out, rotate keys and passwords."
+  ],
+  "impact": "About half a million trusted secure web servers were thought vulnerable at disclosure; certificates and passwords were reset across the web.",
+  "sources": [
+    { "title": "The Heartbleed Bug (heartbleed.com, by Codenomicon)", "url": "https://heartbleed.com/" },
+    { "title": "OpenSSL security advisory, 7 April 2014", "url": "https://openssl-library.org/news/secadv/20140407.txt" },
+    { "title": "Heartbleed, Wikipedia", "url": "https://en.wikipedia.org/wiki/Heartbleed" }
+  ],
+  "recall": [
+    { "q": "What did Heartbleed let an attacker do?", "options": ["Crash any server instantly", "Read chunks of a server's memory", "Change a website's content", "Break the maths of encryption"], "answer": 1, "why": "Each malicious heartbeat returned up to 64 KB of whatever was in the server's memory." },
+    { "q": "What was the missing check?", "options": ["Whether the client had a valid password", "Whether the message was encrypted", "Whether the client was in an allowed country", "Whether the claimed payload length matched the real payload"], "answer": 3, "why": "OpenSSL trusted the stated length and copied that many bytes into its reply." },
+    { "q": "Why did sites replace their certificates after patching?", "options": ["The private key might already have leaked, with no way to know", "Certificates expire when software updates", "The patch deleted the old certificates", "Browsers demanded new colours for the padlock"], "answer": 0, "why": "Exploitation left no trace, so any key could have been stolen." }
+  ],
+  "cards": [
+    { "front": "What is a buffer over-read?", "back": "Reading past the end of the data you were given into neighbouring memory. Heartbleed was a buffer over-read that leaked secrets." },
+    { "front": "What is TLS?", "back": "The protocol behind the browser padlock, which encrypts traffic and proves a site's identity with a private key." },
+    { "front": "Why does Heartbleed come up in arguments about memory-safe languages?", "back": "Languages like Rust or Java check bounds automatically. The missing check that caused Heartbleed is much harder to write in them." }
+  ]
+}

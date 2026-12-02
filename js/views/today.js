@@ -1,0 +1,146 @@
+import { h, icon, md, toast, fmtMins, FIELDS, fieldChip } from '../util.js';
+import { store } from '../store.js';
+import * as P from '../plan.js';
+import * as C from '../content.js';
+import { recallQuiz, quizComplete, videoBlock, journalBox } from '../components.js';
+import { ensureCards, deckStats } from '../srs.js';
+
+export async function todayView(root) {
+  const s = store.get();
+  const lv = store.level();
+  const streak = store.streak();
+  const hour = new Date().getHours();
+  const greet = hour < 5 ? 'Up late' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
+  root.append(h('section', { class: 'hero' },
+    h('div', {}, h('p', { class: 'muted small' }, new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })), h('h1', {}, greet)),
+    h('div', { class: 'row' },
+      h('span', { class: 'chip', title: 'Days in a row' }, icon('flame'), `${streak}-day streak`),
+      h('span', { class: 'chip', title: 'Level' }, icon('star'), `Level ${lv.lvl}`)),
+    h('div', { class: 'bar', title: `${lv.into} / ${lv.need} XP to next level` }, h('div', { style: { width: `${Math.round(100 * lv.into / lv.need)}%` } }))));
+
+  const { day, index, total, doneCount } = await P.nextDay();
+  if (day) root.append(await missionCard(day, index, total, doneCount, root));
+  else if (!total) root.append(h('section', { class: 'card mission' }, h('h2', {}, 'Welcome'), h('p', { class: 'muted' }, 'Your daily missions will appear here as soon as the first track is published.')));
+  else root.append(await rotationCard());
+
+  const side = h('div', { class: 'grid2' });
+  side.append(await paperCard(), await invCard(), recallCard());
+  root.append(h('h2', { class: 'section-title' }, 'Also this week'), side);
+}
+
+async function missionCard(day, index, total, doneCount, root) {
+  const card = h('section', { class: 'card mission' });
+  const key = day.key;
+  const head = h('div', { class: 'mission-head' },
+    h('div', { class: 'row' }, fieldChip(day.field), h('span', { class: 'muted small' }, `Week ${day.week} · Day ${day.day}`)),
+    h('h2', {}, day.title),
+    h('p', { class: 'muted small' }, `${day.weekTitle} · overall ${doneCount + 1} of ${total}`),
+    h('div', { class: 'bar thin' }, h('div', { style: { width: `${Math.round(100 * doneCount / total)}%` } })));
+  card.append(head);
+
+  if (day.catchup) {
+    card.append(h('p', {}, day.prompt || 'Catch-up day: finish anything you skipped, or rewatch the video that confused you most.'));
+    (day.items || []).forEach(it => card.append(itemBlock(it, key, -1)));
+    card.append(h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => finish(day, root) }, icon('check'), 'Mark day done')));
+    return card;
+  }
+
+  const checks = store.get().checks[key] || [];
+  const list = h('div', { class: 'stack' });
+  const mins = day.items.reduce((a, it) => a + (it.mins || 0), 0);
+  list.append(h('p', { class: 'muted small' }, icon('clock'), ` About ${fmtMins(mins)}`));
+  day.items.forEach((it, i) => list.append(itemBlock(it, key, i, checks[i])));
+  card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '1'), 'Watch'), list);
+
+  const status = h('p', { class: 'muted small' });
+  const refresh = () => {
+    const c = store.get().checks[key] || [];
+    const watched = day.items.every((_, i) => c[i]);
+    const quizzed = quizComplete(key, day.recall.length);
+    status.textContent = watched && quizzed ? 'All set. Finish the day to light up a star on your map.' : `${watched ? 'Watched ✓' : 'Tick each item once watched'} · ${quizzed ? 'Recall ✓' : 'Answer the 3 questions'}`;
+    finishBtn.classList.toggle('primary', watched && quizzed);
+  };
+  card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '2'), 'Recall'), recallQuiz(key, day.recall, refresh));
+  card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '3'), 'One line'), journalBox(key, day.prompt));
+  const finishBtn = h('button', {
+    class: 'btn', onclick: () => {
+      const c = store.get().checks[key] || [];
+      if (!day.items.every((_, i) => c[i]) || !quizComplete(key, day.recall.length)) { toast('Watch everything and answer the questions first'); return; }
+      finish(day, root);
+    },
+  }, icon('sparkles'), 'Finish the day');
+  card.append(h('div', { class: 'row finish' }, finishBtn), status);
+  card.addEventListener('change', refresh);
+  refresh();
+  return card;
+}
+
+function itemBlock(it, key, i, checked) {
+  const tick = h('label', { class: 'tick' }, h('input', {
+    type: 'checkbox', checked: !!checked, onchange: e => store.update(s => { (s.checks[key] ||= [])[i] = e.target.checked; }),
+  }), i >= 0 ? 'Watched' : 'Optional');
+  if (it.type === 'video') {
+    const v = videoBlock(it, {
+      onWatched: () => { if (i < 0) return; const cb = tick.querySelector('input'); if (!cb.checked) { cb.checked = true; store.update(s => { (s.checks[key] ||= [])[i] = true; }); cb.dispatchEvent(new Event('change', { bubbles: true })); toast('Marked as watched'); } },
+    });
+    v.append(tick);
+    return v;
+  }
+  return h('div', { class: 'card linkitem' },
+    h('a', { href: it.url, target: '_blank', rel: 'noopener' }, icon('external-link'), ' ', it.title),
+    h('div', { class: 'muted small' }, `${it.by || ''}${it.mins ? ' · ' + fmtMins(it.mins) : ''}`), tick);
+}
+
+function finish(day, root) {
+  if (store.markDone(day.key, 15)) {
+    const n = ensureCards(C.cardsOf(day.key, day.cards || []).map(c => ({ ...c, src: day.title })));
+    toast(n ? `Day done. ${n} new cards in your deck.` : 'Day done. A new star is lit.');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  root.dispatchEvent(new CustomEvent('rerender', { bubbles: true }));
+}
+
+async function rotationCard() {
+  const field = P.rotationToday();
+  const feed = await C.feed();
+  const picks = (feed.items || []).filter(x => field === 'paper' || x.field === field).filter(x => !store.isDone('feed:' + x.id)).slice(0, 3);
+  const card = h('section', { class: 'card mission' },
+    h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('rotate'), 'Stay-current mode')),
+    h('h2', {}, field === 'paper' ? 'Paper day' : `${FIELDS[field]?.name || field} day`),
+    h('p', { class: 'muted' }, 'You finished the catch-up. Each weekday now rotates through the fields so your wide view stays fresh.'));
+  if (field === 'paper') card.append(h('a', { class: 'btn primary', href: '#/papers' }, icon('file-text'), 'Open this week’s paper'));
+  else if (picks.length) picks.forEach(x => card.append(h('div', { class: 'card linkitem' },
+    h('a', { href: x.url, target: '_blank', rel: 'noopener' }, icon('player-play'), ' ', x.title),
+    h('div', { class: 'muted small' }, `${x.source} · ${x.published?.slice(0, 10) || ''}`),
+    h('button', { class: 'btn small', onclick: e => { store.markDone('feed:' + x.id, 5); e.target.textContent = 'Done ✓'; } }, 'Mark watched'))));
+  else card.append(h('p', {}, 'Nothing new in the feed for this field yet. Browse the ', h('a', { href: '#/library' }, 'library'), ' instead.'));
+  card.append(journalBox('rot:' + new Date().toISOString().slice(0, 10), 'What did you learn today?'));
+  return card;
+}
+
+async function paperCard() {
+  const { next, wait, done, total } = await P.paperOfWeek();
+  if (!next) return h('div', { class: 'card' }, h('h3', {}, 'Papers'), h('p', { class: 'muted' }, total ? 'All papers read. Impressive.' : 'Papers are on the way.'));
+  return h('a', { class: 'card tile', href: `#/paper/${next.id}` },
+    h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('file-text'), `Paper ${next.n}`), h('span', { class: 'muted small' }, String(next.year))),
+    h('h3', {}, next.title), h('p', { class: 'muted small', html: md(next.hook) }),
+    h('p', { class: 'small' }, wait ? `Weekly pace: next one in ${wait} day${wait > 1 ? 's' : ''} (you can open it anyway)` : next.demo ? 'Includes a playable demo' : 'Story and big idea'),
+    h('p', { class: 'muted small' }, `${done} of ${total} read`));
+}
+async function invCard() {
+  const { next, wait, done, total } = await P.investigationOfWeek();
+  if (!next) return h('div', { class: 'card' }, h('h3', {}, 'Investigations'), h('p', { class: 'muted' }, total ? 'All cases solved.' : 'Cases are on the way.'));
+  return h('a', { class: 'card tile', href: `#/case/${next.id}` },
+    h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('search'), `Case ${next.n}`), h('span', { class: 'muted small' }, next.date)),
+    h('h3', {}, next.title), h('p', { class: 'muted small', html: md(next.hook) }),
+    h('p', { class: 'small' }, wait ? `Weekly pace: next case in ${wait} day${wait > 1 ? 's' : ''}` : 'Can you find the root cause?'),
+    h('p', { class: 'muted small' }, `${done} of ${total} solved`));
+}
+function recallCard() {
+  const st = deckStats();
+  return h('a', { class: 'card tile', href: '#/recall' },
+    h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('cards'), 'Recall')),
+    h('h3', {}, st.due ? `${st.due} card${st.due > 1 ? 's' : ''} due` : 'Nothing due'),
+    h('p', { class: 'muted small' }, st.total ? `${st.total} in your deck · ${st.mastered} mastered` : 'Finish a day, paper or case to start your deck.'));
+}

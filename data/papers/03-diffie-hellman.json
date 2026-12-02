@@ -1,0 +1,61 @@
+{
+  "id": "diffie-hellman",
+  "n": 3,
+  "year": 1976,
+  "title": "New directions in cryptography",
+  "authors": "Whitfield Diffie and Martin E. Hellman",
+  "field": "security",
+  "hook": "Two outsiders at Stanford showed how strangers can agree on a secret while the whole world listens.",
+  "story": [
+    "For thousands of years, secret messages had one awkward requirement: both sides needed the same key, and the key itself had to travel somehow, by courier, diplomatic bag or a meeting in person. Armies and banks could afford that. Ordinary people sending messages across a computer network could not, and in the early 1970s such networks were starting to appear.",
+    "Whitfield Diffie was a restless programmer who spent years crossing the United States, reading everything he could find about cryptography, a field then dominated by secretive government agencies. In 1974 he found the one academic who shared his obsession: Martin Hellman, a young professor at Stanford. Colleagues told Hellman he was foolish to compete with the National Security Agency's enormous budget, and that anything good he found would be classified anyway.",
+    "Their paper, published in November 1976, opens with a line that turned out to be true: \"We stand today on the brink of a revolution in cryptography.\" It showed how two people can build a shared key by exchanging messages in public, using a mathematical operation that is easy to do but extremely hard to undo. It also sketched public-key encryption and digital signatures, which RSA turned into a working system the following year. A Berkeley student, Ralph Merkle, had independently found a different, clumsier scheme, and Hellman has since argued the method should be called Diffie-Hellman-Merkle.",
+    "Decades later the world learned that British intelligence (GCHQ) had found similar ideas a few years earlier and kept them secret until 1997. Diffie and Hellman published, and that made all the difference. They received the Turing Award, computing's highest honour, in 2015."
+  ],
+  "idea": [
+    "Some operations are one-way: easy to do, practically impossible to reverse, like mixing paint. Raising a number to a power and keeping only the remainder after dividing by a large prime (`g^a mod p`) is one of them.",
+    "Alice and Bob each keep a secret number, send each other a 'mix' made from it, then combine the other's mix with their own secret. Both arrive at the same key, while an eavesdropper who saw every message would have to undo the one-way step to get it.",
+    "The paper also introduced **public-key cryptography**: a key you can publish for anyone to use, paired with a private key only you hold, which also makes digital signatures possible."
+  ],
+  "why": [
+    "Whenever you see the padlock in your browser, your device runs a Diffie-Hellman-style key exchange (today usually on elliptic curves, such as X25519) to agree a fresh key with a server it has never met. TLS 1.3, SSH, WireGuard VPNs and the Signal protocol used by WhatsApp all rely on it.",
+    "A fresh key for every session gives *forward secrecy*: even if a server's long-term key is stolen later, conversations recorded earlier stay locked.",
+    "Public-key ideas made online banking, shopping and signed software updates possible. The next chapter has already started: a large quantum computer could undo the one-way step, so browsers now combine classic key exchange with new post-quantum methods such as ML-KEM."
+  ],
+  "demo": "diffie-hellman",
+  "demoIntro": "Mix paint with Alice and Bob to agree a secret colour Eve cannot copy, then repeat it with real numbers and watch Eve's brute-force search slow down as p grows.",
+  "read": {
+    "title": "Diffie and Hellman 1976 (PDF, Hellman's Stanford page)",
+    "url": "https://ee.stanford.edu/~hellman/publications/24.pdf",
+    "note": "11 two-column pages from IEEE Transactions on Information Theory. The introduction (first page and a half) is very readable and sets out the whole vision. The key exchange itself is a few paragraphs in Section III. The later sections on authentication and complexity are more technical; skim them."
+  },
+  "watch": [
+    { "yt": "NmM9HA2MQGI", "title": "Secret Key Exchange (Diffie-Hellman)", "by": "Computerphile", "mins": 9 },
+    { "yt": "YEBfamv-_do", "title": "Diffie-Hellman Key Exchange", "by": "Art of the Problem", "mins": 9 }
+  ],
+  "recall": [
+    {
+      "q": "What problem does Diffie-Hellman key exchange solve?",
+      "options": ["Making encryption run faster", "Letting two strangers agree on a shared secret key over a channel anyone can listen to", "Hiding who is talking to whom", "Compressing messages before sending them"],
+      "answer": 1,
+      "why": "Before 1976, a shared key had to be delivered secretly; Diffie-Hellman lets two parties build one in public."
+    },
+    {
+      "q": "In the paint analogy, why can't Eve make the final colour?",
+      "options": ["She never sees the public colour", "The mixes travel too fast to copy", "She would have to un-mix paint to recover a private colour, which is practically impossible"],
+      "answer": 2,
+      "why": "Eve sees only mixes; getting the secret requires reversing a one-way operation."
+    },
+    {
+      "q": "What makes g^a mod p a good one-way operation?",
+      "options": ["It is quick to compute, but finding a from the result is infeasible when p is huge", "Only supercomputers can compute it", "It gives a different random answer every time", "Its result is always a small number"],
+      "answer": 0,
+      "why": "Alice needs only a few thousand multiplications, while recovering her secret (the discrete logarithm) is beyond any known ordinary computer at real key sizes."
+    }
+  ],
+  "cards": [
+    { "front": "What is a one-way function?", "back": "An operation that is easy to compute but practically impossible to reverse. Diffie-Hellman relies on modular exponentiation being one." },
+    { "front": "What is forward secrecy?", "back": "Using a fresh key exchange for each session, so stealing a long-term key later does not unlock past recorded conversations." },
+    { "front": "Key exchange versus public-key encryption?", "back": "Key exchange lets two parties agree on a shared key; public-key encryption lets anyone encrypt to you with a key you publish. The 1976 paper proposed both, but only gave a working method for the first." }
+  ]
+}

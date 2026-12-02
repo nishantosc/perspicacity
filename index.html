@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Perspicacity</title>
+<meta name="description" content="A daily, interactive tour of computing: AI, security, systems, cloud and finance.">
+<meta name="theme-color" content="#4f46c8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#/" class="brand"><img src="icon.svg" alt="" width="26" height="26"> Perspicacity</a>
+  <a href="#/settings" class="btn ghost small" aria-label="Settings"><i class="ti ti-settings" aria-hidden="true"></i></a>
+</header>
+<main id="main" tabindex="-1"><p class="muted" style="padding:2rem;text-align:center">Loading…</p></main>
+<nav class="tabbar" aria-label="Main">
+  <a href="#/" data-tab="today"><i class="ti ti-sun" aria-hidden="true"></i><span>Today</span></a>
+  <a href="#/papers" data-tab="papers"><i class="ti ti-file-text" aria-hidden="true"></i><span>Papers</span></a>
+  <a href="#/cases" data-tab="cases"><i class="ti ti-search" aria-hidden="true"></i><span>Cases</span></a>
+  <a href="#/recall" data-tab="recall"><i class="ti ti-cards" aria-hidden="true"></i><span>Recall</span><b class="badge" hidden></b></a>
+  <a href="#/you" data-tab="you"><i class="ti ti-stars" aria-hidden="true"></i><span>You</span></a>
+</nav>
+<noscript><p style="padding:1rem">Perspicacity needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

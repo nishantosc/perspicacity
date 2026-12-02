@@ -1,0 +1,61 @@
+{
+  "id": "shannon-information-theory",
+  "n": 1,
+  "year": 1948,
+  "title": "A mathematical theory of communication",
+  "authors": "Claude E. Shannon",
+  "field": "history",
+  "hook": "A 32-year-old at Bell Labs showed that every message, from a phone call to a photo, can be measured in one unit: the bit.",
+  "story": [
+    "In the 1940s the telephone network was the most complicated machine on Earth, and the engineers running it had no general theory of what they were actually sending. Telegraph, telephone, radio and television each had their own tricks for fighting hiss and crackle. Nobody could say how much a wire could really carry, or whether noise put a hard ceiling on clear communication.",
+    "Claude Shannon was already a quiet legend. His 1937 master's thesis at MIT showed that George Boole's true/false logic could describe and design circuits of electrical switches, the seed of every digital circuit since. During the Second World War he worked on cryptography and anti-aircraft fire control at Bell Labs, and in 1943 he spent lunchtimes talking with a visiting Alan Turing. Outside work he juggled and rode a unicycle down the corridors.",
+    "In July and October 1948 the *Bell System Technical Journal* printed his answer in two parts. Shannon made a bold move: he set meaning aside as irrelevant to the engineering problem, and treated every message as one choice out of a set of possibilities. Measured that way, information has a unit, the binary digit, which he shortened (crediting his colleague John Tukey for the word) to **bit**.",
+    "The paper also proved something that sounded impossible: as long as you send below a channel's *capacity*, clever coding can make errors as rare as you like, even over a noisy line. It took engineers about half a century to build codes that come close to his limit, but from 1948 on they knew exactly where the finish line was."
+  ],
+  "idea": [
+    "Information is surprise. A message you could have predicted tells you nothing; a message that could have been one of many possibilities tells you a lot.",
+    "Shannon's **entropy** measures a source's average surprise in bits: a fair coin flip is 1 bit, a random letter from 26 is about 4.7 bits, and English, because it is so predictable, carries far less per letter than random text.",
+    "Entropy is the floor for lossless compression, and every channel has a capacity: below it, error-correcting codes can make noise almost harmless; above it, no trick works."
+  ],
+  "why": [
+    "Every zip file, PNG and compressed download relies on Shannon's insight that predictable data can be squeezed: compression removes redundancy, and entropy tells you how far it can go.",
+    "Wi-Fi, 4G and 5G, QR codes, hard drives and space probes sending pictures across the solar system all use error-correcting codes designed to get close to Shannon's capacity limit. A scratched CD still plays because redundancy was added on purpose.",
+    "Even modern AI speaks his language. Large language models are trained to minimise *cross-entropy*, which is literally how many bits of surprise the model feels at each next word: a better predictor is a better compressor."
+  ],
+  "demo": "entropy",
+  "demoIntro": "Step through the examples, then type your own text and see why predictable letters need far fewer bits than 8-bit ASCII.",
+  "read": {
+    "title": "Shannon 1948, reprint with corrections (PDF, Harvard)",
+    "url": "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",
+    "note": "55 pages, and the opening is surprisingly readable. Read the introduction and Part I up to section 7: section 3 has the famous machine-made 'approximations to English' that get eerily word-like, and section 6 defines entropy. Skim the equations; Parts III to V on continuous signals are heavy going."
+  },
+  "watch": [
+    { "yt": "3pRR8OK4UfE", "title": "Claude Shannon: A Mathematical Theory of Communication", "by": "Art of the Problem", "mins": 4 },
+    { "yt": "2s3aJfRr9gE", "title": "Information entropy | Journey into information theory", "by": "Khan Academy Labs", "mins": 7 }
+  ],
+  "recall": [
+    {
+      "q": "In Shannon's theory, which message carries the most information?",
+      "options": ["One you could have predicted perfectly", "One that was a surprise, picked from many equally likely possibilities", "The longest one", "The one with the most important meaning"],
+      "answer": 1,
+      "why": "Information measures how much uncertainty a message removes, so surprise is what counts, not length or meaning."
+    },
+    {
+      "q": "Why can English text usually be compressed well below 8 bits per character?",
+      "options": ["Compression quietly deletes letters nobody will miss", "Computers have a special storage mode for English", "English is predictable, so each letter carries far less than 8 bits of surprise"],
+      "answer": 2,
+      "why": "Compression removes redundancy, and entropy tells you how much redundancy there is to remove."
+    },
+    {
+      "q": "What did Shannon prove about noisy channels?",
+      "options": ["Below a channel's capacity, clever coding can make errors as rare as you like", "Noise always destroys a fixed fraction of any message", "Only digital channels can carry information", "Sending faster always means more errors, with no limit"],
+      "answer": 0,
+      "why": "The noisy-channel coding theorem gave every channel a capacity, and engineers have been chasing that limit ever since."
+    }
+  ],
+  "cards": [
+    { "front": "What is a bit, in Shannon's sense?", "back": "The information in one choice between two equally likely options, like a fair coin flip." },
+    { "front": "What does entropy measure?", "back": "The average surprise of a source, in bits per symbol. It is also the limit on how far you can compress it without losing anything." },
+    { "front": "What is channel capacity?", "back": "The highest rate at which information can cross a noisy channel reliably. Below it, error-correcting codes can beat the noise." }
+  ]
+}

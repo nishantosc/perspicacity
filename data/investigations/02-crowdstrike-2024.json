@@ -1,0 +1,64 @@
+{
+  "id": "crowdstrike-2024",
+  "n": 2,
+  "date": "19 July 2024",
+  "title": "CrowdStrike: the blue Friday",
+  "field": "security",
+  "hook": "A routine security update turned about 8.5 million Windows computers into blue screens, grounding flights and stalling hospitals around the world.",
+  "setting": [
+    "CrowdStrike Falcon is security software that big organisations install on their Windows machines to catch attackers. To see everything happening on a computer, part of it runs as a driver inside the Windows kernel, the most trusted layer of the operating system, and it loads very early when the machine boots.",
+    "Falcon gets two kinds of updates. Sensor updates change the program itself and customers can choose when to take them. \"Rapid Response Content\" is different: small configuration files, called channel files, that teach the sensor about new attack patterns. These are pushed out quickly, often several times a day, to every connected machine, because new threats appear fast.",
+    "The stakes: Falcon runs on machines at airlines, banks, hospitals and emergency call centres. If something goes wrong inside the kernel, Windows does not just close a program. It stops the whole computer with a blue screen."
+  ],
+  "timeline": [
+    { "t": "Feb 2024", "text": "Sensor version 7.11 adds a new template for spotting attacks that abuse Windows inter-process communication (IPC). Its content arrives in channel file 291." },
+    { "t": "Before July", "text": "Several IPC content updates ship to customers without trouble." },
+    { "t": "19 Jul, 04:09 UTC", "text": "A new version of channel file 291 is pushed to Windows machines worldwide." },
+    { "t": "Minutes later", "text": "Machines start crashing with a blue screen. After reboot they crash again, in a loop, because the driver loads early in startup." },
+    { "t": "05:27 UTC", "text": "CrowdStrike reverts the faulty file. Machines that were offline during those 78 minutes are safe." },
+    { "t": "Following days", "text": "Thousands of flights are cancelled. Hospitals postpone procedures. Technicians fix many machines by hand, one at a time, in safe mode." }
+  ],
+  "clues": [
+    "Only Windows machines running Falcon crashed. Mac and Linux machines with Falcon were fine, and so were Windows machines that were switched off during the 78-minute window.",
+    "The update was not new program code. It was a content file, data the sensor reads to decide what to look for.",
+    "The IPC template was defined with 21 input fields, but the sensor code that used it only ever supplied 20 values.",
+    "Earlier IPC content used a wildcard (\"match anything\") for the 21st field. The 19 July content was the first to give the 21st field a real value to compare.",
+    "Crash dumps pointed to the Falcon driver trying to read memory it had no right to read."
+  ],
+  "question": "Why did millions of Windows machines crash?",
+  "options": [
+    { "text": "A cyberattack spread through CrowdStrike's update servers", "correct": false, "feedback": "CrowdStrike and Microsoft found no attack: the file was CrowdStrike's own, and the crash came from how the sensor read it." },
+    { "text": "A Microsoft Windows update clashed with Falcon", "correct": false, "feedback": "Windows itself had not changed; the trigger was CrowdStrike's channel file 291 arriving at 04:09 UTC." },
+    { "text": "New content asked the kernel driver to read a 21st input that did not exist, an out-of-bounds read", "correct": true, "feedback": "Right: a field-count mismatch that tests never exercised turned into an out-of-bounds memory read inside the kernel." },
+    { "text": "The file was corrupted in transit and full of zeros", "correct": false, "feedback": "The file was delivered as built; its matching rules were valid on paper but pointed at an input the sensor never supplied." }
+  ],
+  "reveal": [
+    "Falcon's sensor includes a content interpreter: a small engine that reads rules from channel files and matches them against what is happening on the machine. The IPC template said each check gets 21 inputs. The sensor code that called the interpreter only passed in 20. Nobody noticed, because every test and every earlier update used a wildcard for the 21st field, so the interpreter never actually looked at it.",
+    "On 19 July two new rules were added, and one of them put a real value in the 21st field. CrowdStrike's content validator checked the rules against the template's promise of 21 inputs and approved them. When a machine's next IPC event arrived, the interpreter tried to fetch input number 21, reading past the end of a 20-item array into memory it should never touch.",
+    "In an ordinary app, that read would crash one program. Here it happened inside a kernel driver, so Windows halted the whole machine to protect itself. Because the driver loads early at boot and the bad file was still on disk, many machines crashed again on every restart. The fix often meant someone booting each computer into safe mode and deleting the file, made slower where disks were encrypted with BitLocker and recovery keys had to be typed in.",
+    "The file went to essentially every connected Windows sensor at once, with no gradual rollout. CrowdStrike pulled it after 78 minutes, but Microsoft estimated about 8.5 million Windows devices, less than one percent of all, had already gone down. Afterwards CrowdStrike added bounds checks, tests with non-wildcard values in every field, and staged rollouts for content updates."
+  ],
+  "lessons": [
+    "Treat configuration and content updates as code: test them and roll them out in stages.",
+    "Always check array bounds, especially in kernel code where one bad read stops the whole machine.",
+    "Tests that only use wildcards or defaults can hide the exact case that breaks production.",
+    "The more trusted the layer (kernel, boot), the more careful the update process must be."
+  ],
+  "impact": "About 8.5 million Windows machines crashed; thousands of flights were cancelled, hospitals and emergency services disrupted, with losses estimated in the billions of dollars.",
+  "sources": [
+    { "title": "CrowdStrike: External technical root cause analysis, Channel File 291", "url": "https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf" },
+    { "title": "CrowdStrike: Preliminary post incident review", "url": "https://www.crowdstrike.com/blog/falcon-content-update-preliminary-post-incident-report/" },
+    { "title": "Microsoft: Helping our customers through the CrowdStrike outage", "url": "https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/" },
+    { "title": "2024 CrowdStrike-related IT outages, Wikipedia", "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages" }
+  ],
+  "recall": [
+    { "q": "What is an out-of-bounds read?", "options": ["Reading a file from another computer", "Reading memory past the end of an array", "Reading data too slowly", "Reading an encrypted file without a key"], "answer": 1, "why": "The driver asked for item 21 of a 20-item array and read memory it did not own." },
+    { "q": "Why did the bug crash the whole machine instead of one app?", "options": ["Because the update also replaced Windows", "Because the network went down", "Because the driver ran inside the kernel, where faults halt the system", "Because the disk filled up"], "answer": 2, "why": "A fault in kernel code cannot be contained, so Windows stops everything with a blue screen." },
+    { "q": "Which change most limits the damage from a bad update like this one?", "options": ["Staged rollout to small groups first, with automatic halt on problems", "Sending updates only at night", "Making update files smaller", "Removing the content validator"], "answer": 0, "why": "A canary group would have crashed first, stopping the rollout before millions of machines got the file." }
+  ],
+  "cards": [
+    { "front": "What is the kernel?", "back": "The core of the operating system that controls memory, hardware and processes. Code running there is fully trusted, so its bugs can crash the whole computer." },
+    { "front": "What is a staged (canary) rollout?", "back": "Sending an update to a small group first, watching for problems, then widening step by step. It turns a global outage into a small, reversible one." },
+    { "front": "Why did wildcard tests hide the CrowdStrike bug?", "back": "A wildcard matches anything, so the code never had to read the 21st input. The first real value in that field exposed the missing input." }
+  ]
+}

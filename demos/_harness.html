@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo harness</title>
+<link rel="stylesheet" href="../css/app.css">
+<style>body{padding:1rem;max-width:760px;margin:auto}#log{font-size:.85rem}</style>
+</head>
+<body>
+<div class="row" style="margin-bottom:1rem">
+  <strong id="name">Demo</strong>
+  <button class="btn" id="remount">Remount</button>
+  <button class="btn" id="unmount">Unmount</button>
+  <button class="btn" id="theme">Toggle theme</button>
+  <span id="log" class="muted"></span>
+</div>
+<div id="stage" class="card"></div>
+<script type="module">
+const id = new URLSearchParams(location.search).get('demo');
+const stage = document.getElementById('stage'), log = document.getElementById('log');
+let cleanup = null, mod = null;
+function say(m){ log.textContent = m; console.log('[harness]', m); }
+async function mount(){
+  if (cleanup) { cleanup(); cleanup = null; }
+  stage.innerHTML = '';
+  mod = mod || await import(`./${id}.js`);
+  document.getElementById('name').textContent = mod.meta?.title || id;
+  cleanup = mod.mount(stage, { done: () => say('ctx.done() called') }) || null;
+  say('mounted');
+}
+document.getElementById('remount').onclick = mount;
+document.getElementById('unmount').onclick = () => { if (cleanup) cleanup(); cleanup = null; stage.innerHTML = ''; say('unmounted'); };
+document.getElementById('theme').onclick = () => {
+  const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
+};
+window.addEventListener('error', e => say('ERROR: ' + e.message));
+mount().catch(e => say('ERROR: ' + e.message));
+</script>
+</body>
+</html>

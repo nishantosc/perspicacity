@@ -1,0 +1,60 @@
+{
+  "id": "pagerank",
+  "n": 4,
+  "year": 1998,
+  "title": "The anatomy of a large-scale hypertextual Web search engine",
+  "authors": "Sergey Brin and Lawrence Page",
+  "field": "history",
+  "hook": "Two Stanford PhD students decided that a link is a vote, and that votes from important pages count more. The result was Google.",
+  "story": [
+    "In the mid-1990s the web was exploding and searching it was miserable. Most search engines ranked pages largely by the words on them, so results were cluttered with junk, and spammers learned to stuff pages with hidden keywords. Finding the *best* page, not just a page that mentioned your words, seemed out of reach.",
+    "In 1996 Larry Page, a Stanford PhD student, started downloading the web's link structure in a project nicknamed BackRub, because it followed links backwards. Sergey Brin, a fellow student with a talent for data mining, joined him. Their inspiration came from academia: a research paper is important if many papers cite it, especially important ones. Why not treat links the same way?",
+    "They presented the result at the World Wide Web conference in Brisbane in April 1998: a prototype search engine called Google, with an index of about 24 million pages, whose results felt startlingly good. The paper is half science and half engineering diary, explaining how to crawl, store and search the web on a pile of cheap computers.",
+    "Google was incorporated that September and set up in a rented garage in Menlo Park. The longer version of the paper even includes an appendix warning that advertising-funded search engines will be biased toward their advertisers, an irony that has not gone unnoticed."
+  ],
+  "idea": [
+    "Imagine a random surfer who clicks links forever but now and then (15% of the time, in the paper's setting) gets bored and jumps to a random page. A page's PageRank is the share of time the surfer spends there in the long run.",
+    "So a page ranks high if many pages link to it, or if a few highly ranked pages do: importance flows along links, split evenly among each page's outgoing links.",
+    "You compute it by starting every page equal and repeatedly passing rank along the links (**power iteration**) until the numbers stop changing."
+  ],
+  "why": [
+    "PageRank turned the web's own structure into a measure of quality and made Google the front door to the internet. Google's ranking now uses hundreds of signals and machine learning, but link analysis was the breakthrough that got it there.",
+    "The same maths (a random walk and its long-run steady state) is used to rank scientific papers, find influential accounts in social networks, highlight important genes and proteins, and recommend what to watch next.",
+    "It also started an arms race: once links meant money, people built link farms and sold links, and search engines have fought spam ever since. Any number that matters will be gamed."
+  ],
+  "demo": "pagerank",
+  "demoIntro": "Press Step to watch rank flow along the links, tap a page and then another to add or remove a link, and race the random surfer against the maths.",
+  "read": {
+    "title": "Brin and Page 1998, journal version (PDF, Stanford)",
+    "url": "https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf",
+    "note": "11 two-column pages from Computer Networks and ISDN Systems, and quite readable. Read the introduction and section 2.1, where PageRank and the random surfer take about a page. Section 4 is a fun look at 1998-era engineering; skip the data-structure details. Note: the paper's one-line description of the damping factor is famously muddled; the surfer gets bored with probability 1 - d."
+  },
+  "watch": [
+    { "yt": "JGQe4kiPnrU", "title": "PageRank: A Trillion Dollar Algorithm", "by": "Reducible", "mins": 25 }
+  ],
+  "recall": [
+    {
+      "q": "In PageRank, which incoming link helps a page the most?",
+      "options": ["A link from a highly ranked page that has few other links", "Every link counts exactly the same", "A link whose text repeats the search words", "A link from a brand-new page"],
+      "answer": 0,
+      "why": "A page's rank is split among its outgoing links, so an important page with few links passes on the most."
+    },
+    {
+      "q": "What does the damping factor model?",
+      "options": ["How fast the servers run", "How likely the random surfer is to follow a link rather than get bored and jump to a random page", "How many pages are in the index", "How old a page is"],
+      "answer": 1,
+      "why": "With d = 0.85 the surfer follows a link 85% of the time and jumps somewhere random 15% of the time."
+    },
+    {
+      "q": "Why did PageRank beat ranking by keywords alone?",
+      "options": ["It read pages faster", "It ignored page text entirely and still worked", "It used links from other sites as votes, which one page cannot easily fake about itself", "It only indexed university websites"],
+      "answer": 2,
+      "why": "A page controls its own words, but not who links to it, so links were a much harder signal to fake (at first)."
+    }
+  ],
+  "cards": [
+    { "front": "What is PageRank in one line?", "back": "The long-run share of time a random surfer spends on a page, so pages linked to by important pages rank higher." },
+    { "front": "What is power iteration?", "back": "Start every page with equal rank, then repeatedly pass rank along the links until the numbers stop changing." },
+    { "front": "Why does PageRank need random jumps (damping)?", "back": "Without them, rank can get trapped in loops or dead ends. Jumping to a random page now and then keeps every page reachable and the answer stable." }
+  ]
+}

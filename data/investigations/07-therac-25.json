@@ -1,0 +1,63 @@
+{
+  "id": "therac-25",
+  "n": 7,
+  "date": "June 1985 - January 1987",
+  "title": "Therac-25: when software held the safety",
+  "field": "systems",
+  "hook": "A cancer treatment machine trusted its software to keep patients safe, and six times in under two years it delivered massive radiation overdoses.",
+  "setting": [
+    "The Therac-25 was a medical linear accelerator made by Atomic Energy of Canada Limited (AECL). It treated cancer by aiming precise doses of radiation at tumours, in two modes: a low-power electron beam aimed directly at the patient, or a very high-power beam fired into a metal target to produce X-rays. The high-power beam must never reach a patient without the target and beam-flattening hardware in place.",
+    "Earlier machines in the family, such as the Therac-20, had independent hardware interlocks: physical circuits and switches that blocked a dangerous setup no matter what the software said. The Therac-25 relied much more heavily on software for those safety checks, and reused software from the older models.",
+    "Operators typed each prescription at a terminal. They were used to the machine often pausing with short error messages that had always been harmless, and were reassured that an overdose was not possible."
+  ],
+  "timeline": [
+    { "t": "Jun 1985", "text": "Marietta, Georgia: a patient feels intense heat during treatment and is later found to have been badly overdosed. AECL engineers tell the hospital physicist the fault he suspects is not possible." },
+    { "t": "Jul 1985", "text": "Hamilton, Ontario: another overdose. AECL suspects a faulty position switch, cannot reproduce the problem, makes changes and claims a huge improvement in safety." },
+    { "t": "Dec 1985", "text": "Yakima, Washington: a patient develops a striped burn pattern after treatment." },
+    { "t": "21 Mar 1986", "text": "Tyler, Texas: an experienced operator quickly corrects one letter in a prescription. The machine shows \"Malfunction 54\". The patient, hit by a massive overdose, dies about five months later." },
+    { "t": "11 Apr 1986", "text": "Tyler again: the same quick correction, the same message. The patient dies on 1 May." },
+    { "t": "Apr 1986", "text": "The Tyler hospital physicist and the operator work out the keystrokes and reproduce Malfunction 54 on purpose." },
+    { "t": "17 Jan 1987", "text": "Yakima again: a different software fault leads to another overdose. The patient dies in April." }
+  ],
+  "clues": [
+    "In Tyler, the operator had typed \"x\" (X-ray mode) by mistake, then moved the cursor up and changed it to \"e\" (electron mode), all within a few seconds.",
+    "\"Malfunction 54\" was not explained in the manual. A sheet called it a \"dose input 2\" error, and it let the operator continue with a single key press.",
+    "The machine's setup takes about 8 seconds while magnets move into position. The hospital physicist could only trigger the fault once he could type the edit as quickly as the operator.",
+    "On the older Therac-20, the same kind of software bugs had existed but never hurt anyone, because hardware interlocks blocked the unsafe state."
+  ],
+  "question": "What allowed the Therac-25 to overdose patients?",
+  "options": [
+    { "text": "Operators deliberately ignored safety procedures", "correct": false, "feedback": "Operators followed normal practice; the machine gave them cryptic messages and had been described as safe." },
+    { "text": "A race condition when inputs were edited quickly, with no hardware interlock to catch the unsafe setup", "correct": true, "feedback": "Right: fast edits slipped past the software, and nothing independent stopped the high-power beam." },
+    { "text": "A worn-out radiation source leaking from the machine", "correct": false, "feedback": "The beam was produced on command by the accelerator; the problem was the settings it fired with." },
+    { "text": "Faulty calibration by hospital physicists", "correct": false, "feedback": "Calibration checked out as normal; the error appeared only with a specific fast sequence of keystrokes." }
+  ],
+  "reveal": [
+    "The Therac-25 software ran several tasks at the same time, sharing data. One handled the keyboard, another set up the machine. Once data entry looked complete, the setup task began moving magnets, which took about 8 seconds, and checked for edits only at certain moments. If the operator changed the mode during that window, part of the machine could be set for the new mode while other parts kept the old settings. This is a race condition: the result depended on the timing of events.",
+    "The result could be the very high beam current meant for X-ray mode, fired without the X-ray target in place, concentrated on a small area of the patient. Estimated doses were many times the prescription: in the first accident in Georgia, an estimated 15,000 to 20,000 rads against a prescribed 200; in the first Tyler case, an estimated 16,500 to 25,000 rads. In Tyler the dose display even suggested the patient had received less than prescribed, and the message on screen gave the operator no reason to think anyone had been hurt.",
+    "The final Yakima accident came from a different bug: a software flag that was incremented instead of simply set, so every so often it overflowed back to zero and a safety check was skipped. Two different software faults, and in both cases no hardware interlock stood behind the software.",
+    "Nancy Leveson and Clark Turner's 1993 investigation concluded that the deeper causes were poor software engineering, overconfidence in software, unclear error messages, and a slow, defensive response to early reports. Six known accidents occurred; three of the patients died from their injuries and others were seriously harmed. The case is now taught to engineers everywhere as a warning."
+  ],
+  "lessons": [
+    "Safety-critical systems need independent safety checks, not software alone.",
+    "Shared data between concurrent tasks must be designed for every possible timing.",
+    "Error messages must tell operators what happened and how serious it is.",
+    "Take every incident report seriously; \"it can't happen\" is not an investigation."
+  ],
+  "impact": "Six known massive overdoses between 1985 and 1987; three patients died from their injuries and others were seriously injured.",
+  "sources": [
+    { "title": "Leveson and Turner, An investigation of the Therac-25 accidents (IEEE Computer, 1993), part I", "url": "https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_1.html" },
+    { "title": "Leveson and Turner, An investigation of the Therac-25 accidents, part II (Tyler)", "url": "https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_2.html" },
+    { "title": "Therac-25, Wikipedia", "url": "https://en.wikipedia.org/wiki/Therac-25" }
+  ],
+  "recall": [
+    { "q": "What is a race condition?", "options": ["A bug where the result depends on the timing of events", "A program that runs too slowly", "A competition between two programmers", "A memory leak"], "answer": 0, "why": "In the Therac-25, a fast edit during setup left the machine's settings inconsistent." },
+    { "q": "Why did the same kind of software bugs not hurt patients on the older Therac-20?", "options": ["It had no software at all", "It was never used on patients", "Its operators typed more slowly", "Independent hardware interlocks blocked the unsafe state"], "answer": 3, "why": "Hardware safety did not depend on the software being correct." },
+    { "q": "What was wrong with \"Malfunction 54\"?", "options": ["It appeared in the wrong language", "It gave no useful meaning and let the operator simply continue", "It shut the machine down permanently", "It printed the patient's name"], "answer": 1, "why": "A cryptic, routine-looking message hid a life-threatening fault." }
+  ],
+  "cards": [
+    { "front": "What is a hardware interlock?", "back": "A physical safety mechanism that blocks a dangerous state regardless of software. The Therac-25 relied on software checks where earlier machines had interlocks." },
+    { "front": "What is the key lesson of the Therac-25?", "back": "Software alone should not be the last line of defence in a safety-critical system. Independent checks and clear errors save lives." },
+    { "front": "Why are timing bugs so hard to find?", "back": "They appear only with a specific sequence and speed of events. The Therac-25 fault needed an experienced operator's fast typing to show up." }
+  ]
+}

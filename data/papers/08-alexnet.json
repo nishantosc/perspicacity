@@ -1,0 +1,61 @@
+{
+  "id": "alexnet",
+  "n": 8,
+  "year": 2012,
+  "title": "ImageNet classification with deep convolutional neural networks",
+  "authors": "Alex Krizhevsky, Ilya Sutskever and Geoffrey E. Hinton",
+  "field": "ai",
+  "hook": "Two graduate students and their professor trained a neural network on two gaming graphics cards and crushed the world's best computer-vision systems overnight.",
+  "story": [
+    "For decades, **Geoffrey Hinton** at the University of Toronto kept faith in neural networks while much of the AI world considered them a dead end. Networks that learn from examples had worked on small problems, like Yann LeCun's convolutional networks reading handwritten digits on cheques in the 1990s, but on real photographs hand-designed features and other methods ruled.",
+    "Two things changed. Computer scientist **Fei-Fei Li** and her team built **ImageNet**, millions of photos labelled by crowd workers, and from 2010 ran a yearly contest: 1.2 million training images, 1,000 categories, from mushrooms to container ships. And graphics cards built for video games turned out to be very fast at the arithmetic neural networks need.",
+    "Hinton's student **Alex Krizhevsky** wrote unusually fast GPU code, and fellow student **Ilya Sutskever** pushed to aim it at ImageNet. Their network had 60 million parameters and took five to six days to train on two NVIDIA GTX 580 cards. In the 2012 contest it got the right answer within its top five guesses for all but 15.3% of test images. The runner-up's error was 26.2%. In a field used to inching forward, that was a landslide.",
+    "The network became known as **AlexNet**. The three founded a small company that Google acquired in 2013; Sutskever later co-founded OpenAI, and Hinton shared the 2018 Turing Award and the 2024 Nobel Prize in Physics for work on neural networks."
+  ],
+  "idea": [
+    "A **convolutional** network slides small filters, like 3x3 grids of numbers, across an image; each filter lights up wherever its pattern appears, such as an edge at a certain angle, producing a *feature map*.",
+    "Nobody designs the filters: the network **learns** them from labelled examples. Stacking layers lets later filters combine earlier ones, building from edges to textures to parts like eyes and wheels to whole objects.",
+    "AlexNet's recipe was to make this deep and big, train it on GPUs with lots of data, use simple fast \"ReLU\" neurons, and fight memorisation with **dropout**, randomly switching off neurons during training so the network cannot lean on any single one."
+  ],
+  "why": [
+    "AlexNet is widely seen as the starting gun of the **deep learning** boom. Within a few years, image-recognition error on ImageNet dropped below the roughly 5% often quoted for a trained human, and the whole field switched to neural networks.",
+    "It also made **GPUs** the engine of AI. NVIDIA's chips, first sold for games, became the most sought-after hardware in tech, and today's huge AI models are trained on data centres full of their descendants.",
+    "Convolutional networks went on to power photo search on your phone, face unlock, medical image screening, quality control in factories and the camera-based perception of self-driving cars."
+  ],
+  "demo": "convolution",
+  "demoIntro": "Draw on the pixel grid, pick a 3x3 filter and step the sliding window to see how each cell of the feature map is computed.",
+  "read": {
+    "title": "ImageNet classification with deep CNNs (NeurIPS 2012 proceedings)",
+    "url": "https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+    "note": "9 pages, mostly readable. Read the introduction, section 3.1 on ReLU and section 4.2 on dropout. Don't miss Figure 3 (the 96 filters the first layer learned by itself) and Figure 4 (example guesses). Skim the two-GPU wiring details."
+  },
+  "watch": [
+    { "yt": "py5byOOHZM8", "title": "CNN: Convolutional Neural Networks Explained - Computerphile", "by": "Computerphile", "mins": 14 },
+    { "yt": "KuXjwB4LzSA", "title": "But what is a convolution?", "by": "3Blue1Brown", "mins": 23 }
+  ],
+  "recall": [
+    {
+      "q": "In a convolutional network, where do the filters come from?",
+      "options": ["Engineers design each one by hand", "They are copied from photo-editing software", "They are random and never change", "The network learns them from labelled examples"],
+      "answer": 3,
+      "why": "Training adjusts the filter weights so the network discovers useful patterns like edges on its own."
+    },
+    {
+      "q": "Besides a clever network, what made AlexNet possible in 2012?",
+      "options": ["A huge labelled dataset (ImageNet) and fast GPUs", "A new programming language", "Quantum computers", "Hand-written rules for every object"],
+      "answer": 0,
+      "why": "Big data plus cheap parallel hardware let a large, deep network finally be trained in days."
+    },
+    {
+      "q": "Why do CNNs stack many layers of filters?",
+      "options": ["To make the image file smaller", "So later layers can combine simple patterns into more complex ones", "Because each layer handles a different colour", "To slow down training and avoid errors"],
+      "answer": 1,
+      "why": "Edges combine into textures, textures into parts, and parts into objects as you go deeper."
+    }
+  ],
+  "cards": [
+    { "front": "What does a convolution filter do to an image?", "back": "It slides a small grid of weights over the image, multiplying and summing at each spot. The result, a feature map, is bright where the filter's pattern appears." },
+    { "front": "Why was AlexNet's 2012 result a shock?", "back": "Its top-5 error was 15.3% against 26.2% for the next best entry, a huge leap that pushed computer vision toward deep learning." },
+    { "front": "What is dropout?", "back": "During training, randomly switching off some neurons so the network cannot rely on any single one. It reduces overfitting." }
+  ]
+}

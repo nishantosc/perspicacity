@@ -1,0 +1,173 @@
+# Perspicacity: content and demo format (the contract)
+
+The app is a static site with no build step (plain HTML, CSS and ES modules), hosted on GitHub Pages.
+All content lives in `data/` as JSON. Interactive demos live in `demos/` as ES modules.
+Every writer must follow this file exactly so the app can load their content without changes.
+
+Audience: a first-year CS student who wants a bird's-eye view. Tone: **stories plus light tech**: vivid, accurate, plain words, no maths walls. Sentence case for titles. No emoji in content.
+
+---
+
+## 1. Shared pieces
+
+### Recall question (3 per day / paper / investigation)
+```json
+{ "q": "What does gradient descent adjust?", "options": ["The data", "The weights", "The labels", "The GPU"], "answer": 1, "why": "Training nudges the weights downhill on the loss." }
+```
+- 3 or 4 options, `answer` is the 0-based index. Mix the position of the right answer.
+- `why`: one sentence, shown after answering.
+- Ask about the big idea, not trivia (no "what year", no "what minute").
+
+### Flashcard (for the swipe deck)
+```json
+{ "front": "What is a transformer's key mechanism?", "back": "Attention: each token weighs how much every other token matters to it." }
+```
+- 2–4 cards per day / paper / investigation. The back is at most 2 sentences.
+
+### Link
+```json
+{ "title": "Shannon 1948, original PDF", "url": "https://..." }
+```
+Only include URLs you have actually opened and confirmed. Prefer stable sources (Wikipedia, the publisher, the author's site, archive.org).
+
+---
+
+## 2. Tracks: `data/tracks/<trackId>.json`
+A track is a run of days (catch-up phase, one field at a time).
+```json
+{
+  "id": "ai",
+  "title": "Artificial intelligence",
+  "field": "ai",
+  "blurb": "One sentence on what this track gives you.",
+  "weeks": [
+    { "week": 1, "title": "What AI even is", "days": [
+      {
+        "day": 1,
+        "title": "How machines learn",
+        "items": [
+          { "type": "video", "yt": "R9OHn5ZF4Uo", "title": "How Machines Learn", "by": "CGP Grey", "mins": 9 },
+          { "type": "video", "yt": "7xTGNNLPyMI", "title": "Deep dive into LLMs (part 2)", "by": "Andrej Karpathy", "mins": 70, "start": 4200, "end": 8400 },
+          { "type": "link", "url": "https://www.coursera.org/learn/ai-for-everyone", "title": "AI For Everyone, module 1", "by": "Andrew Ng", "mins": 60 }
+        ],
+        "recall": [ /* 3 recall questions */ ],
+        "cards": [ /* 2-4 flashcards */ ],
+        "prompt": "Optional journal prompt for the day (one line)."
+      }
+    ]}
+  ]
+}
+```
+- `yt` = the 11-character YouTube video id. `start` / `end` in seconds (optional).
+- A catch-up day uses `"catchup": true` and an empty `items` list (no recall, no cards needed).
+- Field ids: `ai`, `security`, `systems`, `cloud`, `finance`, `history`.
+
+---
+
+## 3. Papers: `data/papers/<NN>-<slug>.json` (one file per paper)
+```json
+{
+  "id": "diffie-hellman",
+  "n": 3,
+  "year": 1976,
+  "title": "New directions in cryptography",
+  "authors": "Whitfield Diffie and Martin Hellman",
+  "field": "security",
+  "hook": "One gripping sentence shown on the card.",
+  "story": "2-4 short paragraphs (array of strings): the people, the problem, the moment.",
+  "idea": "The key idea in about 3 plain sentences (array of strings).",
+  "why": "Why it changed the world, with present-day examples (array of strings).",
+  "demo": "diffie-hellman",
+  "demoIntro": "One line telling the learner what to do in the demo.",
+  "read": { "title": "Original paper", "url": "https://...", "note": "Readable? Which pages to skim?" },
+  "watch": [ { "yt": "...", "title": "...", "by": "...", "mins": 10 } ],
+  "recall": [ /* 3 */ ],
+  "cards": [ /* 3 */ ]
+}
+```
+`story`, `idea` and `why` are arrays of paragraph strings. `watch` is optional; include it only for verified videos.
+`demo` and `demoIntro` are optional: papers 1–8 all have demos; later papers get a demo only when a small simulation genuinely helps (aim for about one in three). Without a demo, omit both keys.
+The paper schedule is one per week in `n` order (paper n = week n of the year-long series).
+Inline formatting allowed inside strings: `**bold**`, `*italic*`, `` `code` ``. Nothing else.
+
+---
+
+## 4. Investigations: `data/investigations/<NN>-<slug>.json`
+A disaster story told as a detective game: setting → clues → your guess → the reveal → lessons.
+```json
+{
+  "id": "knight-capital",
+  "n": 1,
+  "date": "1 August 2012",
+  "title": "Knight Capital: 45 minutes",
+  "field": "finance",
+  "hook": "One sentence for the card.",
+  "setting": ["2-3 short paragraphs: who, what normally happens, the stakes."],
+  "timeline": [ { "t": "09:30", "text": "Market opens." } ],
+  "clues": ["3-5 clues revealed one at a time before guessing."],
+  "question": "What caused it?",
+  "options": [
+    { "text": "A hacker attack", "correct": false, "feedback": "Why this is wrong, one sentence." },
+    { "text": "Old code reactivated on one server", "correct": true, "feedback": "Yes, one sentence." }
+  ],
+  "reveal": ["2-4 paragraphs: what really happened, technically but plainly."],
+  "lessons": ["3-4 one-line engineering lessons."],
+  "impact": "One line: the cost / consequence.",
+  "sources": [ { "title": "...", "url": "..." } ],
+  "recall": [ /* 3 */ ],
+  "cards": [ /* 2-3 */ ]
+}
+```
+3–4 options, exactly one correct. The wrong options should be plausible. Facts must be accurate and match the sources.
+
+---
+
+## 4b. Library: `data/library/<field>.json` (one file per field)
+```json
+{
+  "field": "security",
+  "books":    [ { "title": "Countdown to Zero Day", "author": "Kim Zetter", "year": 2014, "why": "One or two sentences.", "url": "https://..." } ],
+  "podcasts": [ { "title": "Darknet Diaries", "host": "Jack Rhysider", "why": "...", "url": "https://...",
+                  "start": [ { "title": "Episode to start with", "url": "https://...", "mins": 60 } ] } ],
+  "blogs":    [ { "title": "Krebs on Security", "url": "https://...", "why": "..." } ],
+  "channels": [ { "title": "LiveOverflow", "url": "https://www.youtube.com/@LiveOverflow", "channelId": "UC...", "why": "..." } ],
+  "talks":    [ { "yt": "...", "title": "...", "by": "...", "mins": 40, "why": "..." } ]
+}
+```
+`channels[].channelId` is the YouTube channel id (starts with `UC`, 24 characters). The weekly auto-feed uses it to fetch new uploads, so it must be correct.
+
+## 4c. Timeline: `data/timeline.json`
+```json
+[ { "year": 1948, "title": "Shannon founds information theory", "text": "One or two sentences.", "field": "history", "ref": "paper:shannon-information-theory" } ]
+```
+`ref` optional: `paper:<id>`, `inv:<id>`, or a URL.
+
+## 5. Demos: `demos/<demoId>.js`
+Each demo is a self-contained ES module:
+```js
+export const meta = { id: 'diffie-hellman', title: 'Diffie–Hellman with paint' };
+export function mount(el, ctx) {
+  // build DOM inside `el` only. Use the CSS classes below and CSS variables.
+  // ctx.done() — call once when the learner has meaningfully completed the demo (e.g. reached the last step).
+  // return a cleanup function (remove listeners, cancel animation frames).
+  return () => {};
+}
+```
+Rules:
+- **No external libraries, no network calls, no images.** Plain DOM, SVG or `<canvas>`.
+- Phone-first: it must work at 360 px wide with touch (use pointer events, not mouse-only events), and scale up to desktop.
+- Use the app's CSS variables only (no hard-coded colours except inside canvas/SVG drawings, where you read them via `getComputedStyle(el).getPropertyValue('--accent')` etc.).
+- Available classes: `.btn`, `.btn.primary`, `.card`, `.muted`, `.row` (flex row, wraps), `.stack` (flex column), `.chip`, `.slider` (on `<input type=range>`), `.mono`.
+- CSS variables: `--bg`, `--surface`, `--surface-2`, `--text`, `--muted`, `--border`, `--accent`, `--accent-soft`, `--good`, `--bad`, `--warn`, `--radius`.
+- Interactive and short: the learner should "get it" in 2–5 minutes. Show the idea, let them poke it, and give step text that explains what they're seeing.
+- Self-test: a demo must not throw if mounted twice or unmounted mid-animation.
+
+A tiny `demos/_harness.html` is provided to open a single demo in a browser while developing: `demos/_harness.html?demo=diffie-hellman`.
+
+---
+
+## 6. Quality bar
+- Accurate. If unsure of a fact, leave it out.
+- Every URL and YouTube id verified as live and correct.
+- Stories plus light tech: someone who has never studied the topic should follow it and enjoy it.
+- Validate JSON (it must parse). Run `node tools/validate.mjs` once it exists.

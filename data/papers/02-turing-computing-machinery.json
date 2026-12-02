@@ -1,0 +1,60 @@
+{
+  "id": "turing-computing-machinery",
+  "n": 2,
+  "year": 1950,
+  "title": "Computing machinery and intelligence",
+  "authors": "Alan M. Turing",
+  "field": "ai",
+  "hook": "Instead of arguing about whether machines can think, Turing proposed a party game, and the argument has never been the same.",
+  "story": [
+    "By 1950 Alan Turing had already described the theoretical computer (his 1936 'universal machine') and, at Bletchley Park, helped break the German Enigma cipher. Now at the University of Manchester, he was programming one of the world's first stored-program computers, and people kept asking him the same question: could a machine like this ever think?",
+    "Turing thought the question, as asked, was hopeless, because everyone means something different by 'think'. So in a paper for the philosophy journal *Mind* he swapped it for a game. It starts as a parlour game in which a judge, passing typed notes, tries to tell which of two hidden players is a man and which is a woman. Then Turing replaces one player with a machine. If the judge cannot reliably tell machine from person, on what grounds do we say it is not thinking?",
+    "Most of the paper is Turing taking on objections one by one: from theology, from consciousness, and from Ada Lovelace's remark that Babbage's engine could only do what we know how to order it to do. His replies are witty and still argued over. In the final section he suggests that instead of programming an adult mind, we build a 'child machine' and teach it: an early sketch of machine learning.",
+    "He also made a prediction: in about fifty years, computers would play the game so well that an average judge would have no more than a 70% chance of picking correctly after five minutes of questioning. Turing died in 1954, aged 41, long before anyone could check."
+  ],
+  "idea": [
+    "Replace a vague question (can machines think?) with a test you can actually run: can a machine's conversation be told apart from a person's?",
+    "Judge the machine by its behaviour, the same way we judge other people, since we never see inside anyone's head.",
+    "And do not assume a machine can only do what it is told: a machine that learns, like a child, might surprise its makers."
+  ],
+  "why": [
+    "The 'Turing test' became the most famous idea in AI. It also set a pattern the field still follows: define intelligence by what a system can do, then try to measure it.",
+    "Chatbots chased it for decades, starting with ELIZA in 1966. In a 2025 study at UC San Diego, people chatting for five minutes judged GPT-4.5, told to play a human persona, to be the human 73% of the time, more often than the real humans.",
+    "That success exposed the test's limits: fooling people in a short chat is not the same as understanding, telling the truth or being safe. Today AI is judged with benchmarks, red-teaming and real tasks, while Turing's other idea, the learning machine, turned out to be exactly how we got here."
+  ],
+  "demo": "imitation-game",
+  "demoIntro": "Play the interrogator: for each question, tap the answer you think a machine wrote, then see what the test really measures.",
+  "read": {
+    "title": "Turing 1950, full text (PDF, UMBC course copy)",
+    "url": "https://courses.cs.umbc.edu/471/papers/turing.pdf",
+    "note": "Written for a general audience with no maths needed; about 20 pages in this copy. Read section 1 (the game), section 6 (the objections, especially Lady Lovelace's) and section 7 (learning machines). Sections 3 to 5 on digital computers can be skimmed."
+  },
+  "watch": [
+    { "yt": "3wLqsRLvV-c", "title": "The Turing test: Can a computer pass for a human?", "by": "TED-Ed (Alex Gendler)", "mins": 5 }
+  ],
+  "recall": [
+    {
+      "q": "What did Turing do with the question 'Can machines think?'",
+      "options": ["Proved that the answer is no", "Replaced it with a game: can a judge tell the machine's conversation from a person's?", "Said only brain scientists could answer it", "Defined thinking as doing arithmetic quickly"],
+      "answer": 1,
+      "why": "Turing swapped an argument about definitions for a test based on behaviour that anyone could run."
+    },
+    {
+      "q": "Why might a machine that plays the imitation game well make deliberate mistakes?",
+      "options": ["Because computers cannot do arithmetic reliably", "To use less electricity", "Because instant, perfect answers would give it away as a machine"],
+      "answer": 2,
+      "why": "The game rewards imitating people, flaws included, which is one of its weaknesses as a test of intelligence."
+    },
+    {
+      "q": "What is the strongest criticism of the Turing test today?",
+      "options": ["Sounding human in a short chat does not show understanding, honesty or general ability", "No machine has ever fooled anyone", "It requires the machine to have a robot body", "It only works in English"],
+      "answer": 0,
+      "why": "Modern language models can pass short chats yet still be confidently wrong, so passing measures imitation rather than intelligence as a whole."
+    }
+  ],
+  "cards": [
+    { "front": "What is the imitation game (the Turing test)?", "back": "A judge chats by text with a hidden human and a hidden machine and tries to say which is which. If the judge cannot reliably tell, the machine passes." },
+    { "front": "What was Lady Lovelace's objection?", "back": "That a machine can only do what we know how to order it to do. Turing replied that machines can surprise us, especially ones that learn." },
+    { "front": "What was Turing's 'child machine'?", "back": "His suggestion to build a simple machine and educate it, rather than program an adult mind directly. It is an early vision of machine learning." }
+  ]
+}

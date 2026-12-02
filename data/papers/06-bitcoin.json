@@ -1,0 +1,60 @@
+{
+  "id": "bitcoin",
+  "n": 6,
+  "year": 2008,
+  "title": "Bitcoin: a peer-to-peer electronic cash system",
+  "authors": "Satoshi Nakamoto",
+  "field": "finance",
+  "hook": "A nine-page paper by someone nobody has ever identified showed how strangers could agree on who owns what money, with no bank in the middle.",
+  "story": [
+    "On 31 October 2008, weeks after the collapse of Lehman Brothers had shaken the world's banks, a message appeared on a cryptography mailing list. Someone calling themselves **Satoshi Nakamoto** had written a short paper describing \"a purely peer-to-peer version of electronic cash\". To this day, nobody has proven who Satoshi was.",
+    "Digital money had a famous unsolved problem. A digital coin is just data, and data can be copied, so what stops you spending the same coin twice? The usual answer was a trusted middleman, like a bank or PayPal, keeping the one true ledger. Earlier inventors, including David Chaum, Wei Dai, Nick Szabo and Adam Back, had built pieces of a solution, but nobody had removed the middleman completely.",
+    "Satoshi's trick was to make *everyone* keep the ledger, and to make adding to it expensive on purpose. In January 2009 the network started with its first block, which carried a newspaper headline as a timestamp: \"Chancellor on brink of second bailout for banks\". Days later, the cryptographer **Hal Finney** received the first bitcoin transaction, from Satoshi. In 2010 a programmer famously paid 10,000 bitcoins for two pizzas.",
+    "Around 2011 Satoshi handed the project over to other developers and went quiet. The software they left behind has kept running ever since."
+  ],
+  "idea": [
+    "Every participant keeps a copy of one public ledger. Transactions are bundled into **blocks**, and each block includes the hash (a digital fingerprint) of the block before it, forming a **chain**: change any old block and every later fingerprint stops matching.",
+    "To add a block, a \"miner\" must find a random number, the **nonce**, that makes the block's hash start with lots of zeros. The only way is guessing, billions of times, which costs real electricity. That cost is the **proof-of-work**, and the winner is paid in new coins plus fees.",
+    "Everyone follows the chain with the most work behind it. To rewrite history, a cheater would have to redo the work for the block they changed and every block after it, and still outrun everyone else, which is hopeless unless they control most of the network's computing power."
+  ],
+  "why": [
+    "Bitcoin was the first working answer to the double-spending problem without a trusted third party, and it launched thousands of other cryptocurrencies and the wider idea of a **blockchain**: a shared ledger that no single party controls.",
+    "It is now part of mainstream finance in a way few expected: in 2024 US regulators approved exchange-traded funds that hold bitcoin, so ordinary investment accounts can be exposed to it.",
+    "Its costs are just as real. Proof-of-work mining uses a vast amount of electricity, and the crypto world has seen huge crashes, scams and frauds. Ethereum, the second-largest network, switched away from proof-of-work in 2022 partly for this reason. Understanding the design helps you judge the hype in either direction."
+  ],
+  "demo": "proof-of-work",
+  "demoIntro": "Mine three blocks with a real SHA-256 hash, raise the difficulty to feel the cost, then tamper with block 1 and watch the chain break.",
+  "read": {
+    "title": "Bitcoin whitepaper (PDF, bitcoin.org)",
+    "url": "https://bitcoin.org/bitcoin.pdf",
+    "note": "Short and surprisingly plain: 9 pages. Read sections 1-6 (the problem, the chain, proof-of-work, the network, incentives). Skim section 11, which uses probability to show an attacker falls behind."
+  },
+  "watch": [
+    { "yt": "bBC-nXj3Ng4", "title": "But how does bitcoin actually work?", "by": "3Blue1Brown", "mins": 25 }
+  ],
+  "recall": [
+    {
+      "q": "What problem did Bitcoin solve without needing a bank?",
+      "options": ["Making payments anonymous", "Preventing the same digital coin from being spent twice", "Making transactions instant", "Encrypting messages between users"],
+      "answer": 1,
+      "why": "Double-spending was the core obstacle for digital cash; Bitcoin solves it with a shared, proof-of-work-protected ledger."
+    },
+    {
+      "q": "Why does changing a transaction in an old block break the chain?",
+      "options": ["The old block's hash changes, and every later block stores the previous block's hash", "The transaction is signed with a date that expires", "Miners vote to delete edited blocks", "The software locks blocks after one hour"],
+      "answer": 0,
+      "why": "Each block contains its predecessor's fingerprint, so one edit ripples forward and invalidates the proof-of-work of every later block."
+    },
+    {
+      "q": "What makes rewriting Bitcoin's history so hard for an attacker?",
+      "options": ["The ledger is stored in one secret location", "A government audits every block", "They must redo the proof-of-work for every later block and outpace the honest majority", "The blocks are encrypted with Satoshi's private key"],
+      "answer": 2,
+      "why": "Security comes from accumulated work: the honest network keeps adding blocks, so a minority attacker can never catch up."
+    }
+  ],
+  "cards": [
+    { "front": "What is proof-of-work?", "back": "Finding a nonce that makes a block's hash meet a target, like starting with many zeros. It can only be done by guessing, so it proves real effort was spent." },
+    { "front": "What is the double-spending problem?", "back": "Digital coins are just data and can be copied, so something must stop the same coin being spent twice. Bitcoin uses a shared ledger instead of a bank." },
+    { "front": "Why is a blockchain called a chain?", "back": "Each block includes the hash of the block before it. Changing an old block changes its hash and breaks every link after it." }
+  ]
+}

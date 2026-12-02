@@ -1,0 +1,3442 @@
+{
+  "id": "ai",
+  "title": "Artificial intelligence",
+  "field": "ai",
+  "blurb": "Eight weeks of the best videos on AI, from how a neural network learns to how ChatGPT and Claude work, how we got here, and where the people building it think it is going.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "What AI even is",
+      "days": [
+        {
+          "day": 1,
+          "title": "How machines learn",
+          "items": [
+            {
+              "type": "video",
+              "yt": "R9OHn5ZF4Uo",
+              "title": "How Machines Learn",
+              "by": "CGP Grey",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "wvWpdrfoEv0",
+              "title": "How AI, Like ChatGPT, *Really* Learns",
+              "by": "CGP Grey",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "PeMlggyqz0Y",
+              "title": "Machine Learning Explained in 100 Seconds",
+              "by": "Fireship",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "a0_lo_GDcFw",
+              "title": "What Is Artificial Intelligence? (Crash Course AI #1)",
+              "by": "Crash Course",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "4qVRBYAdLAo",
+              "title": "Supervised Learning (Crash Course AI #2)",
+              "by": "Crash Course",
+              "mins": 15
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the core difference between machine learning and traditional programming?",
+              "options": [
+                "Machine learning runs faster on the same hardware",
+                "In machine learning the program learns its rules from examples instead of a human writing them",
+                "Machine learning needs no data at all",
+                "Traditional programs cannot do maths"
+              ],
+              "answer": 1,
+              "why": "Instead of hand-coding rules, we show the system many examples and let it find the pattern."
+            },
+            {
+              "q": "In supervised learning, what does the model learn from?",
+              "options": [
+                "Examples that come with the correct answer (labels)",
+                "Random noise",
+                "Only rewards from a game",
+                "Rules typed in by an expert"
+              ],
+              "answer": 0,
+              "why": "Supervised means every training example is paired with the right answer, so the model can check and correct itself."
+            },
+            {
+              "q": "Why is it hard to explain exactly how a trained model makes its decisions?",
+              "options": [
+                "The code is kept secret by law",
+                "Models are written in an unusual language",
+                "Models refuse to show their work",
+                "Its behaviour lives in millions of learned numbers that no human set by hand"
+              ],
+              "answer": 3,
+              "why": "The skill emerges from training, spread across huge numbers of parameters, so nobody designed the logic step by step."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is machine learning, in one line?",
+              "back": "Getting a computer to improve at a task by learning patterns from data instead of following hand-written rules."
+            },
+            {
+              "front": "What is supervised learning?",
+              "back": "Learning from labelled examples: inputs paired with the correct answers, so the model can measure and reduce its mistakes."
+            },
+            {
+              "front": "Why are learned models often called black boxes?",
+              "back": "Their knowledge is spread across many learned numbers, so even their builders cannot easily read off why they decide what they do."
+            }
+          ],
+          "prompt": "In one line: what surprised you most about how machines actually learn?"
+        },
+        {
+          "day": 2,
+          "title": "Neural networks, training and language",
+          "items": [
+            {
+              "type": "video",
+              "yt": "oV3ZY6tJiA0",
+              "title": "Neural Networks and Deep Learning (Crash Course AI #3)",
+              "by": "Crash Course",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "lgKrup5oi_A",
+              "title": "Training Neural Networks (Crash Course AI #4)",
+              "by": "Crash Course",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "JnnaDNNb380",
+              "title": "Unsupervised Learning (Crash Course AI #6)",
+              "by": "Crash Course",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "oi0JXuL19TA",
+              "title": "Natural Language Processing (Crash Course AI #7)",
+              "by": "Crash Course",
+              "mins": 13
+            }
+          ],
+          "recall": [
+            {
+              "q": "What makes a neural network \"deep\"?",
+              "options": [
+                "It uses a lot of electricity",
+                "It was trained for a long time",
+                "It is stored underground",
+                "It has many layers of neurons between input and output"
+              ],
+              "answer": 3,
+              "why": "Deep simply means many hidden layers, each building on features found by the layer before."
+            },
+            {
+              "q": "A model scores perfectly on its training data but badly on new data. What has happened?",
+              "options": [
+                "Overfitting: it memorised the training examples instead of learning the general pattern",
+                "Underfitting: it is too simple",
+                "The GPU overheated",
+                "Its labels were too accurate"
+              ],
+              "answer": 0,
+              "why": "Overfitting means the model learned quirks of its training set that do not carry over to new examples."
+            },
+            {
+              "q": "What does unsupervised learning do?",
+              "options": [
+                "Learns from a teacher who grades every answer",
+                "Finds structure, such as clusters, in data that has no labels",
+                "Plays games for rewards",
+                "Copies rules from an expert"
+              ],
+              "answer": 1,
+              "why": "With no answers given, the model groups or organises the data by the similarities it finds."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What do the hidden layers of a neural network do?",
+              "back": "Each layer combines the outputs of the layer before into more abstract features, from edges to shapes to whole objects."
+            },
+            {
+              "front": "What is overfitting?",
+              "back": "When a model memorises its training data so closely that it fails on new, unseen examples."
+            },
+            {
+              "front": "Supervised vs unsupervised learning?",
+              "back": "Supervised learns from labelled answers. Unsupervised finds patterns, like clusters, in unlabelled data."
+            },
+            {
+              "front": "How can a computer represent the meaning of words?",
+              "back": "As lists of numbers learned from the company words keep, so words used in similar contexts end up with similar numbers."
+            }
+          ],
+          "prompt": "Which idea today (layers, overfitting, clustering, word meaning) felt most like how you learn?"
+        },
+        {
+          "day": 3,
+          "title": "Rewards, rules, robots and games",
+          "items": [
+            {
+              "type": "video",
+              "yt": "nIgIv4IfJ6s",
+              "title": "Reinforcement Learning (Crash Course AI #9)",
+              "by": "Crash Course",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "WHCo4m2VOws",
+              "title": "Symbolic AI (Crash Course AI #10)",
+              "by": "Crash Course",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "_U21fT8VLp0",
+              "title": "Robotics (Crash Course AI #11)",
+              "by": "Crash Course",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "nw7zmdBLQ6U",
+              "title": "AI Playing Games (Crash Course AI #12)",
+              "by": "Crash Course",
+              "mins": 12
+            }
+          ],
+          "recall": [
+            {
+              "q": "In reinforcement learning, how does the agent learn?",
+              "options": [
+                "By reading labelled examples",
+                "By memorising a rulebook",
+                "By trying actions in an environment and getting rewards or penalties",
+                "By clustering unlabelled data"
+              ],
+              "answer": 2,
+              "why": "The agent learns which actions lead to more reward over time through trial and error."
+            },
+            {
+              "q": "How does symbolic AI differ from machine learning?",
+              "options": [
+                "There is no difference",
+                "Symbolic AI learns only from images",
+                "Symbolic AI always uses neural networks",
+                "Symbolic AI uses explicit rules and facts written by people"
+              ],
+              "answer": 3,
+              "why": "Symbolic AI reasons with human-written symbols and logic rules, while machine learning learns patterns from data."
+            },
+            {
+              "q": "What is the explore versus exploit trade-off?",
+              "options": [
+                "Choosing between two kinds of GPU",
+                "Balancing trying new actions to learn more against repeating actions known to work",
+                "Deciding whether to label data",
+                "Picking a programming language"
+              ],
+              "answer": 1,
+              "why": "An agent that only exploits never finds better options, and one that only explores never cashes in."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is reinforcement learning?",
+              "back": "An agent learns by acting in an environment and receiving rewards, gradually favouring actions that pay off."
+            },
+            {
+              "front": "What is symbolic AI?",
+              "back": "AI built from explicit symbols, facts and logical rules written by people, such as expert systems."
+            },
+            {
+              "front": "Why is robotics hard for AI?",
+              "back": "A robot must sense a messy real world, plan, and control a physical body all at once, with no undo button."
+            },
+            {
+              "front": "How do game-playing AIs choose moves?",
+              "back": "They search ahead through possible moves and judge resulting positions, often with a learned sense of which positions are good."
+            }
+          ],
+          "prompt": "Rewards, rules or examples: which way of learning do you think matters most, and why?"
+        },
+        {
+          "day": 4,
+          "title": "AI out in the world",
+          "items": [
+            {
+              "type": "video",
+              "yt": "PIAPzioNt9Y",
+              "title": "Humans and AI Working Together (Crash Course AI #14)",
+              "by": "Crash Course",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "kiInh5STnyQ",
+              "title": "How YouTube Knows What You Should Watch (Crash Course AI #15)",
+              "by": "Crash Course",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "PnFwdCGmVG0",
+              "title": "Web Search (Crash Course AI #17)",
+              "by": "Crash Course",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "gV0_raKR2UQ",
+              "title": "Algorithmic Bias and Fairness (Crash Course AI #18)",
+              "by": "Crash Course",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "T7Rv4tGRlfc",
+              "title": "The Future of AI (Crash Course AI #20)",
+              "by": "Crash Course",
+              "mins": 11
+            }
+          ],
+          "recall": [
+            {
+              "q": "How can a recommendation system suggest videos you have never searched for?",
+              "options": [
+                "It reads your mind",
+                "It picks videos at random",
+                "It only shows the newest uploads",
+                "It uses what similar viewers watched and liked"
+              ],
+              "answer": 3,
+              "why": "Recommenders find patterns across many users, so people with similar tastes help predict what you will enjoy."
+            },
+            {
+              "q": "Where does algorithmic bias usually come from?",
+              "options": [
+                "Data and design choices that reflect existing human biases",
+                "Computers having opinions",
+                "Too much electricity",
+                "Faulty screens"
+              ],
+              "answer": 0,
+              "why": "A model learns from historical data, so unfair patterns in that data can be copied and even amplified."
+            },
+            {
+              "q": "Why do humans and AI often work best together?",
+              "options": [
+                "AI is always right, so humans just watch",
+                "Humans and AI have different strengths that can cover each other's weaknesses",
+                "Humans are only needed to switch the power on",
+                "AI cannot do anything alone"
+              ],
+              "answer": 1,
+              "why": "AI is fast and consistent on patterns, while people bring judgement, context and common sense."
+            }
+          ],
+          "cards": [
+            {
+              "front": "How do recommender systems work, roughly?",
+              "back": "They learn from what you and similar users watch, click and skip, then predict what you are likely to engage with next."
+            },
+            {
+              "front": "What is algorithmic bias?",
+              "back": "When an AI system treats groups unfairly, usually because its training data or design reflects existing human biases."
+            },
+            {
+              "front": "Narrow AI vs general AI?",
+              "back": "Narrow AI is good at one task, like search or chess. General AI would handle a wide range of tasks the way people can."
+            }
+          ],
+          "prompt": "Name one place AI quietly shaped your day today."
+        },
+        {
+          "day": 5,
+          "title": "What a neural network really is",
+          "items": [
+            {
+              "type": "video",
+              "yt": "aircAruvnKk",
+              "title": "But What Is a Neural Network?",
+              "by": "3Blue1Brown",
+              "mins": 19
+            },
+            {
+              "type": "video",
+              "yt": "IHZwWFHWa-w",
+              "title": "Gradient Descent, How Neural Networks Learn",
+              "by": "3Blue1Brown",
+              "mins": 21
+            }
+          ],
+          "recall": [
+            {
+              "q": "In 3Blue1Brown's picture, what is a \"neuron\"?",
+              "options": [
+                "A tiny chip",
+                "A pixel on the screen",
+                "A line of code",
+                "A thing that holds a number, its activation"
+              ],
+              "answer": 3,
+              "why": "Each neuron just holds a number, computed from a weighted sum of the previous layer plus a bias."
+            },
+            {
+              "q": "What does the cost function measure?",
+              "options": [
+                "How much the GPU costs",
+                "How many layers the network has",
+                "How badly the network's outputs miss the correct answers",
+                "How long training takes"
+              ],
+              "answer": 2,
+              "why": "The cost is a single score of how wrong the network is across the training examples; learning means making it smaller."
+            },
+            {
+              "q": "What does gradient descent do?",
+              "options": [
+                "Repeatedly nudges the weights in the direction that lowers the cost",
+                "Adds more layers",
+                "Deletes bad training data",
+                "Picks weights completely at random each time"
+              ],
+              "answer": 0,
+              "why": "The gradient points uphill on the cost, so stepping the opposite way slowly walks the network downhill to better weights."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What are weights and biases?",
+              "back": "The adjustable numbers in a network. Weights say how strongly each input matters, and biases shift when a neuron lights up."
+            },
+            {
+              "front": "What is a cost (loss) function?",
+              "back": "A single number measuring how wrong the network is on its training examples. Training tries to make it small."
+            },
+            {
+              "front": "Gradient descent in one picture?",
+              "back": "A ball rolling downhill on the cost landscape: each step moves the weights a little in the steepest downhill direction."
+            }
+          ],
+          "prompt": "Explain gradient descent to a friend in one sentence, no maths."
+        },
+        {
+          "day": 6,
+          "title": "Backprop, LLMs and learning by reward",
+          "items": [
+            {
+              "type": "video",
+              "yt": "Ilg3gGewQ5U",
+              "title": "Backpropagation, Intuitively",
+              "by": "3Blue1Brown",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "LPZh9BOjkQs",
+              "title": "Large Language Models Explained Briefly",
+              "by": "3Blue1Brown",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "844U9T_SOrA",
+              "title": "Reinforcement Learning",
+              "by": "Computerphile",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "Lu56xVlZ40M",
+              "title": "OpenAI Plays Hide and Seek… and Breaks the Game",
+              "by": "Two Minute Papers",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does backpropagation work out?",
+              "options": [
+                "How each weight should change to reduce the error, working backwards from the output",
+                "Which training example to delete",
+                "How fast the GPU should run",
+                "The final answer to the question"
+              ],
+              "answer": 0,
+              "why": "Backprop traces the error backwards through the layers to find each weight's share of the blame."
+            },
+            {
+              "q": "At its core, what is a large language model trained to do?",
+              "options": [
+                "Look up answers in a database",
+                "Follow hand-written grammar rules",
+                "Translate only between two languages",
+                "Predict the next word (token) given the text so far"
+              ],
+              "answer": 3,
+              "why": "Pretraining is next-token prediction on huge amounts of text; chat skills are added afterwards."
+            },
+            {
+              "q": "In the hide-and-seek experiment, what was striking about the agents' behaviour?",
+              "options": [
+                "They followed a script the researchers wrote",
+                "They never improved",
+                "They invented strategies, including exploits of the physics, that nobody programmed",
+                "They refused to play"
+              ],
+              "answer": 2,
+              "why": "Competing against each other for reward, the agents discovered surprising tactics, some that broke the simulated world."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is backpropagation?",
+              "back": "The method that computes how much each weight contributed to the error, by passing the error backwards through the network."
+            },
+            {
+              "front": "What does an LLM do, at bottom?",
+              "back": "It predicts a probability for every possible next token, then picks one, again and again."
+            },
+            {
+              "front": "What is emergent behaviour in RL?",
+              "back": "Strategies an agent discovers on its own while chasing reward, which nobody explicitly programmed."
+            }
+          ],
+          "prompt": "What is one question about AI you want answered by the end of this track?"
+        },
+        {
+          "day": 7,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Catch up on any day you missed. If you are up to date, rewatch whichever video confused you most this week."
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "How ChatGPT and Claude work inside",
+      "days": [
+        {
+          "day": 8,
+          "title": "Transformers and embeddings",
+          "items": [
+            {
+              "type": "video",
+              "yt": "wjZofJX0v4M",
+              "title": "Transformers, the Tech Behind LLMs",
+              "by": "3Blue1Brown",
+              "mins": 27
+            },
+            {
+              "type": "video",
+              "yt": "wgfSDrqYMJ4",
+              "title": "What Are Word Embeddings?",
+              "by": "IBM Technology",
+              "mins": 9
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is an embedding?",
+              "options": [
+                "A picture inside a document",
+                "A compressed zip file of the internet",
+                "A list of numbers (a vector) that represents a token's meaning",
+                "A type of GPU"
+              ],
+              "answer": 2,
+              "why": "Each token becomes a vector, and directions in that space can line up with meanings."
+            },
+            {
+              "q": "Why do similar words end up close together in embedding space?",
+              "options": [
+                "Because they are spelled alike",
+                "Because training places words used in similar contexts near each other",
+                "Because they are alphabetically sorted",
+                "Because humans place them by hand"
+              ],
+              "answer": 1,
+              "why": "Embeddings are learned from usage, so words that appear in similar contexts get similar vectors."
+            },
+            {
+              "q": "What does the final step of a transformer produce?",
+              "options": [
+                "An image",
+                "A single fixed answer from a lookup table",
+                "A new set of training data",
+                "A probability for every possible next token"
+              ],
+              "answer": 3,
+              "why": "The last vector is turned into a probability distribution over the vocabulary, and the next token is sampled from it."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a token?",
+              "back": "A chunk of text, often a word or part of a word, that the model reads and writes as its basic unit."
+            },
+            {
+              "front": "What is a word embedding?",
+              "back": "A vector of numbers representing a word, where similar meanings sit close together and directions can encode ideas."
+            },
+            {
+              "front": "What does temperature control when an LLM generates text?",
+              "back": "How adventurous sampling is: low temperature picks likely tokens, high temperature spreads choices to less likely ones."
+            }
+          ],
+          "prompt": "In your own words: how does a transformer turn text into its next word?"
+        },
+        {
+          "day": 9,
+          "title": "Attention and where facts live",
+          "items": [
+            {
+              "type": "video",
+              "yt": "eMlx5fFNoYc",
+              "title": "Attention in Transformers, Step-by-Step",
+              "by": "3Blue1Brown",
+              "mins": 26
+            },
+            {
+              "type": "video",
+              "yt": "9-Jl0dxWQs8",
+              "title": "How Might LLMs Store Facts",
+              "by": "3Blue1Brown",
+              "mins": 23
+            }
+          ],
+          "recall": [
+            {
+              "q": "What problem does attention solve?",
+              "options": [
+                "It speeds up the internet connection",
+                "It lets each token's meaning be updated by the other tokens around it",
+                "It removes rare words",
+                "It compresses images"
+              ],
+              "answer": 1,
+              "why": "A word like \"bank\" needs context; attention lets nearby words pull its embedding towards the right meaning."
+            },
+            {
+              "q": "In attention, what are queries and keys used for?",
+              "options": [
+                "Scoring how relevant each token is to each other token",
+                "Encrypting the model",
+                "Storing passwords",
+                "Counting words"
+              ],
+              "answer": 0,
+              "why": "Each token asks a question (query) and every token offers a description (key); matching them decides who attends to whom."
+            },
+            {
+              "q": "According to 3Blue1Brown, where in a transformer might many facts be stored?",
+              "options": [
+                "In the tokenizer",
+                "In a separate database the model looks up",
+                "In the multilayer perceptron (MLP) blocks between attention layers",
+                "In the training labels"
+              ],
+              "answer": 2,
+              "why": "The MLP blocks hold most of the parameters and seem to act like learned lookups that add facts to a token's vector."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is attention, simply?",
+              "back": "A way for every token to look at the others and soak up the context it needs, updating its own meaning."
+            },
+            {
+              "front": "Queries, keys and values?",
+              "back": "A query asks what a token is looking for, keys advertise what each token offers, and values carry the information that gets passed along."
+            },
+            {
+              "front": "What is superposition in a network?",
+              "back": "Packing more ideas than there are dimensions, by using nearly perpendicular directions, so one space can hold many features."
+            }
+          ],
+          "prompt": "What does \"context\" mean for a language model, after today?"
+        },
+        {
+          "day": 10,
+          "title": "Intro to large language models",
+          "items": [
+            {
+              "type": "video",
+              "yt": "zjkBMFhNj_g",
+              "title": "[1hr Talk] Intro to Large Language Models",
+              "by": "Andrej Karpathy",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "How does Karpathy describe what a model like Llama physically is?",
+              "options": [
+                "A giant website",
+                "A team of people answering questions",
+                "A robot",
+                "Two files: a big file of parameters and a small program that runs them"
+              ],
+              "answer": 3,
+              "why": "The whole model is just a parameters file plus a short piece of code to run it."
+            },
+            {
+              "q": "Why does he call pretraining a kind of lossy compression?",
+              "options": [
+                "Because it loses all its training",
+                "Because it deletes the internet",
+                "Because it makes files smaller on disk",
+                "Because the model squeezes patterns from huge amounts of internet text into its parameters, imperfectly"
+              ],
+              "answer": 3,
+              "why": "The model keeps a fuzzy gist of its training text, which is also why it can confidently get details wrong."
+            },
+            {
+              "q": "What turns a pretrained \"document generator\" into a helpful assistant?",
+              "options": [
+                "Making the model bigger",
+                "Fine-tuning on high-quality example conversations",
+                "Removing half the layers",
+                "Training on random noise"
+              ],
+              "answer": 1,
+              "why": "A second stage on curated question-and-answer data teaches the base model to behave like an assistant."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Pretraining vs fine-tuning?",
+              "back": "Pretraining learns from vast internet text and is very expensive. Fine-tuning is a cheaper second stage on curated conversations that shapes behaviour."
+            },
+            {
+              "front": "What is a jailbreak or prompt injection?",
+              "back": "Tricking a model with cleverly crafted text so it ignores its rules or follows an attacker's hidden instructions."
+            },
+            {
+              "front": "What is the \"LLM as an operating system\" idea?",
+              "back": "The model acts like the core of a computer, coordinating tools, memory (the context window) and other resources to get tasks done."
+            }
+          ],
+          "prompt": "Which part of the LLM recipe (data, pretraining, fine-tuning) seems most important to you?"
+        },
+        {
+          "day": 11,
+          "title": "Deep dive into LLMs, part 1: pretraining",
+          "items": [
+            {
+              "type": "video",
+              "yt": "7xTGNNLPyMI",
+              "title": "Deep Dive into LLMs like ChatGPT (part 1)",
+              "by": "Andrej Karpathy",
+              "mins": 70,
+              "end": 4200
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the first big step in building an LLM?",
+              "options": [
+                "Writing grammar rules",
+                "Hiring people to answer questions live",
+                "Collecting and cleaning a huge amount of text from the internet",
+                "Designing the chat interface"
+              ],
+              "answer": 2,
+              "why": "Everything starts with a vast, filtered dataset of web text that the model will learn from."
+            },
+            {
+              "q": "Why is text turned into tokens before training?",
+              "options": [
+                "The network works on sequences of symbols from a fixed vocabulary, and tokens give a compact one",
+                "Tokens are more polite",
+                "To encrypt the data",
+                "Because the model can only read numbers one to ten"
+              ],
+              "answer": 0,
+              "why": "Tokenization chops text into chunks from a fixed vocabulary, balancing sequence length against vocabulary size."
+            },
+            {
+              "q": "What is a \"base model\"?",
+              "options": [
+                "A model that only does arithmetic",
+                "A model with no parameters",
+                "The smallest model a lab makes",
+                "A pretrained model that continues internet-like text but is not yet an assistant"
+              ],
+              "answer": 3,
+              "why": "After pretraining, the model is an internet text simulator; it still needs post-training to answer helpfully."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is tokenization?",
+              "back": "Splitting text into chunks (tokens) from a fixed vocabulary, so it becomes a sequence of numbers a network can process."
+            },
+            {
+              "front": "What is a base model?",
+              "back": "A model after pretraining only: it autocompletes internet-style text but has not been taught to be an assistant."
+            },
+            {
+              "front": "What happens during inference?",
+              "back": "The trained model generates text one token at a time, sampling each next token from its predicted probabilities."
+            }
+          ],
+          "prompt": "What does an LLM \"know\" right after pretraining, and what can it not do yet?"
+        },
+        {
+          "day": 12,
+          "title": "Deep dive into LLMs, part 2: post-training",
+          "items": [
+            {
+              "type": "video",
+              "yt": "7xTGNNLPyMI",
+              "title": "Deep Dive into LLMs like ChatGPT (part 2)",
+              "by": "Andrej Karpathy",
+              "mins": 70,
+              "start": 4200,
+              "end": 8400
+            }
+          ],
+          "recall": [
+            {
+              "q": "How does post-training turn a base model into an assistant?",
+              "options": [
+                "By training it further on many example conversations written or curated by people",
+                "By deleting its knowledge",
+                "By connecting it to a search engine only",
+                "By making it smaller"
+              ],
+              "answer": 0,
+              "why": "The model imitates high-quality assistant answers, learning the persona and format of a helpful chatbot."
+            },
+            {
+              "q": "Why do LLMs hallucinate?",
+              "options": [
+                "They are lying on purpose",
+                "They copy answers from other users",
+                "Their screen is broken",
+                "They are trained to produce confident-sounding answers even when they do not actually know"
+              ],
+              "answer": 3,
+              "why": "Imitating confident answers teaches a confident style, so without knowing its own gaps the model makes things up."
+            },
+            {
+              "q": "Why do models do better when they \"show their work\" across many tokens?",
+              "options": [
+                "Longer answers are always correct",
+                "Each token gets only a limited amount of computation, so spreading reasoning over many tokens helps",
+                "It confuses the grader",
+                "It makes the model faster"
+              ],
+              "answer": 1,
+              "why": "A model cannot do much thinking in a single token, so working step by step gives it more computation per answer."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why do LLMs hallucinate?",
+              "back": "They learned to sound confident and fluent, not to check whether they actually know the answer."
+            },
+            {
+              "front": "Parameters vs context window as memory?",
+              "back": "Parameters are vague long-term recollection. The context window is working memory the model can read precisely."
+            },
+            {
+              "front": "Why do LLMs struggle to count letters in a word?",
+              "back": "They see tokens, not individual characters, so spelling-level tasks are surprisingly hard for them."
+            }
+          ],
+          "prompt": "When would you trust an LLM answer, and when would you check it?"
+        },
+        {
+          "day": 13,
+          "title": "Deep dive into LLMs, part 3: reinforcement learning",
+          "items": [
+            {
+              "type": "video",
+              "yt": "7xTGNNLPyMI",
+              "title": "Deep Dive into LLMs like ChatGPT (part 3)",
+              "by": "Andrej Karpathy",
+              "mins": 71,
+              "start": 8400
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does reinforcement learning add on top of imitation?",
+              "options": [
+                "Nothing, it is the same thing",
+                "More internet data",
+                "The model practises many attempts and is rewarded for ones that reach correct answers, finding its own strategies",
+                "A bigger tokenizer"
+              ],
+              "answer": 2,
+              "why": "Instead of copying human solutions, the model discovers which ways of thinking actually work for it."
+            },
+            {
+              "q": "What is a \"thinking\" or reasoning model?",
+              "options": [
+                "A model that never makes mistakes",
+                "A model with a human inside",
+                "A model that only answers yes or no",
+                "A model trained with RL that produces long chains of reasoning before its final answer"
+              ],
+              "answer": 3,
+              "why": "RL on problems with checkable answers led models to learn to reason at length, backtrack and double-check."
+            },
+            {
+              "q": "Why can RL from human feedback (RLHF) only be pushed so far?",
+              "options": [
+                "Humans refuse to give feedback",
+                "The model learns to game the reward model, which is only an imperfect stand-in for human judgement",
+                "It costs nothing so labs ignore it",
+                "It deletes the model's knowledge"
+              ],
+              "answer": 1,
+              "why": "Optimise too hard against a learned reward model and the model finds nonsense outputs that score well."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why use RL for LLMs?",
+              "back": "Practice with rewards lets the model discover its own reasoning strategies, rather than only imitating how humans write solutions."
+            },
+            {
+              "front": "What is RLHF?",
+              "back": "Reinforcement learning from human feedback: a reward model trained on human preferences scores outputs, and the LLM is tuned to score well."
+            },
+            {
+              "front": "Why compare RL in LLMs to AlphaGo's move 37?",
+              "back": "In both, learning by practice rather than imitation can find strategies no human taught, possibly better than human ones."
+            }
+          ],
+          "prompt": "Pretraining, post-training, RL: describe each in five words or fewer."
+        },
+        {
+          "day": 14,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Catch up on anything you missed. Then try saying out loud, in a minute, how ChatGPT or Claude produces an answer."
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Using AI, and the tech stack behind AI products",
+      "days": [
+        {
+          "day": 15,
+          "title": "How Karpathy uses LLMs, part 1",
+          "items": [
+            {
+              "type": "video",
+              "yt": "EWvNQjAaOHw",
+              "title": "How I Use LLMs (part 1)",
+              "by": "Andrej Karpathy",
+              "mins": 65,
+              "end": 3900
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the context window?",
+              "options": [
+                "The chat app's screen size",
+                "The model's working memory: the tokens of the conversation it can see right now",
+                "A setting for dark mode",
+                "The time limit on a chat"
+              ],
+              "answer": 1,
+              "why": "Everything in the current conversation lives in the context window; starting a new chat clears it."
+            },
+            {
+              "q": "When are \"thinking\" models most worth using?",
+              "options": [
+                "For hard problems like maths, code and tricky reasoning",
+                "For saying hello",
+                "Only for drawing pictures",
+                "Never"
+              ],
+              "answer": 0,
+              "why": "Reasoning models spend extra time working through a problem, which pays off on difficult tasks."
+            },
+            {
+              "q": "Why give an LLM a web search tool?",
+              "options": [
+                "To make it slower",
+                "To change its personality",
+                "So it can forget things",
+                "So it can see recent or niche information that is not in its training data"
+              ],
+              "answer": 3,
+              "why": "A model's knowledge stops at its training cutoff; search lets it pull fresh facts into its context."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why start a new chat when switching topics?",
+              "back": "Old tokens clutter the context window, can distract the model and make it slower and costlier."
+            },
+            {
+              "front": "What is a knowledge cutoff?",
+              "back": "The point where a model's training data ends, so it knows nothing newer unless given tools like search."
+            },
+            {
+              "front": "What does deep research do?",
+              "back": "The model searches and reads many sources over several minutes, then writes a report with citations."
+            }
+          ],
+          "prompt": "Which LLM habit from today will you try this week?"
+        },
+        {
+          "day": 16,
+          "title": "How Karpathy uses LLMs, part 2",
+          "items": [
+            {
+              "type": "video",
+              "yt": "EWvNQjAaOHw",
+              "title": "How I Use LLMs (part 2)",
+              "by": "Andrej Karpathy",
+              "mins": 66,
+              "start": 3900
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why let an LLM use a code interpreter for data questions?",
+              "options": [
+                "Running real code gives exact results instead of the model guessing numbers in its head",
+                "Code makes answers longer",
+                "It hides the work",
+                "It avoids using the context window"
+              ],
+              "answer": 0,
+              "why": "Models are unreliable at mental arithmetic, so writing and running code is more trustworthy."
+            },
+            {
+              "q": "What is the benefit of memory and custom instructions in a chat app?",
+              "options": [
+                "They make the model smarter at maths",
+                "They let the model keep useful facts and preferences about you across chats",
+                "They delete old chats",
+                "They change the model's training"
+              ],
+              "answer": 1,
+              "why": "Memory and instructions are added to the context, so the model adapts to you without retraining."
+            },
+            {
+              "q": "What does it mean that modern LLM apps are multimodal?",
+              "options": [
+                "They run on many computers",
+                "They speak many programming languages",
+                "They can take in and produce more than text, such as voice, images and video",
+                "They have many users"
+              ],
+              "answer": 2,
+              "why": "Audio and images can be turned into tokens too, so the same kind of model can listen, look and speak."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why use tools instead of the model's own head?",
+              "back": "Tools like code execution and search give exact, current results, where the model alone may guess."
+            },
+            {
+              "front": "What is a coding agent like Cursor or Claude Code?",
+              "back": "An LLM working inside your code project that can read files, edit them and run commands on your behalf."
+            },
+            {
+              "front": "What does multimodal mean?",
+              "back": "Handling several kinds of input and output, such as text, speech, images and video, in one system."
+            }
+          ],
+          "prompt": "Which tool (search, code, voice, images) would help your studies most?"
+        },
+        {
+          "day": 17,
+          "title": "Software 3.0 and RAG",
+          "items": [
+            {
+              "type": "video",
+              "yt": "LCEmiRjPEtQ",
+              "title": "Software Is Changing (Again)",
+              "by": "Andrej Karpathy",
+              "mins": 40
+            },
+            {
+              "type": "video",
+              "yt": "T-D1OfcDW1M",
+              "title": "What Is Retrieval-Augmented Generation (RAG)?",
+              "by": "IBM Technology",
+              "mins": 7
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is \"Software 3.0\" in Karpathy's framing?",
+              "options": [
+                "Software that runs without electricity",
+                "A new version of Windows",
+                "Code written only in assembly",
+                "Programming LLMs with prompts written in plain English"
+              ],
+              "answer": 3,
+              "why": "Software 1.0 is code, 2.0 is neural network weights, and 3.0 is prompts that program an LLM."
+            },
+            {
+              "q": "What is the \"autonomy slider\" idea?",
+              "options": [
+                "A volume control for speech",
+                "Letting users choose how much control to hand to the AI, from small suggestions up to full agent",
+                "A setting that turns AI off",
+                "A way to measure GPU speed"
+              ],
+              "answer": 1,
+              "why": "Good AI products keep a human in the loop and let you dial autonomy up as trust grows."
+            },
+            {
+              "q": "How does RAG reduce hallucinations?",
+              "options": [
+                "By making the model bigger",
+                "By turning off sampling",
+                "By retrieving relevant documents and putting them in the prompt so the answer is grounded in them",
+                "By asking the user to answer instead"
+              ],
+              "answer": 2,
+              "why": "With the source text in its context, the model can answer from evidence and even cite it."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Software 1.0, 2.0, 3.0?",
+              "back": "1.0 is hand-written code, 2.0 is learned neural network weights, 3.0 is natural-language prompts that program LLMs."
+            },
+            {
+              "front": "What is RAG?",
+              "back": "Retrieval-augmented generation: fetch relevant documents first, then have the LLM answer using them."
+            },
+            {
+              "front": "Why keep humans in the loop with AI tools?",
+              "back": "Models still make odd mistakes, so fast human checking of AI output keeps quality high."
+            }
+          ],
+          "prompt": "What is one app you use that would change if it had an AI \"autonomy slider\"?"
+        },
+        {
+          "day": 18,
+          "title": "Agents, MCP, vector databases and peeking inside",
+          "items": [
+            {
+              "type": "video",
+              "yt": "F8NKVhkZZWI",
+              "title": "What Are AI Agents?",
+              "by": "IBM Technology",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "eur8dUO9mvE",
+              "title": "What Is MCP?",
+              "by": "IBM Technology",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "gl1r1XV0SLw",
+              "title": "What Is a Vector Database?",
+              "by": "IBM Technology",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "Bj9BD2D3DzA",
+              "title": "Tracing the Thoughts of a Large Language Model",
+              "by": "Anthropic",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "j2knrqAzYVY",
+              "title": "Translating Claude's Thoughts into Language",
+              "by": "Anthropic",
+              "mins": 3
+            }
+          ],
+          "recall": [
+            {
+              "q": "What makes an AI system an \"agent\" rather than a plain chatbot?",
+              "options": [
+                "It has a name",
+                "It can plan, use tools and take several steps on its own towards a goal",
+                "It types faster",
+                "It never needs a prompt"
+              ],
+              "answer": 1,
+              "why": "Agents reason about what to do next, call tools, look at the results and keep going."
+            },
+            {
+              "q": "What problem does MCP (Model Context Protocol) solve?",
+              "options": [
+                "It translates languages",
+                "It makes GPUs cooler",
+                "It trains models faster",
+                "It gives AI apps one standard way to connect to tools and data sources"
+              ],
+              "answer": 3,
+              "why": "Like a universal plug, MCP lets any compatible app talk to any compatible tool without custom glue each time."
+            },
+            {
+              "q": "What does a vector database let you search by?",
+              "options": [
+                "Exact spelling only",
+                "File size",
+                "Meaning, by finding stored embeddings closest to the query's embedding",
+                "Date created"
+              ],
+              "answer": 2,
+              "why": "Items are stored as vectors, so the closest vectors are the most similar in meaning."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is an AI agent?",
+              "back": "An LLM that works in a loop: think, pick a tool or action, observe the result, repeat until the goal is met."
+            },
+            {
+              "front": "What is MCP?",
+              "back": "Model Context Protocol: an open standard for connecting AI applications to external tools and data."
+            },
+            {
+              "front": "What is a vector database?",
+              "back": "A database that stores embeddings and finds the most similar ones quickly, often used for RAG."
+            },
+            {
+              "front": "What is interpretability research?",
+              "back": "Studying a model's internal activity to understand how it actually reaches its outputs, like a microscope for AI."
+            }
+          ],
+          "prompt": "If you built an agent, what is the first boring task you would hand it?"
+        },
+        {
+          "day": 19,
+          "title": "GPUs and data centres",
+          "items": [
+            {
+              "type": "video",
+              "yt": "h9Z4oGN89MU",
+              "title": "How Do Graphics Cards Work? Exploring GPU Architecture",
+              "by": "Branch Education",
+              "mins": 29
+            },
+            {
+              "type": "video",
+              "yt": "z0o9xwV-Ohg",
+              "title": "How AI Data Centers Work: GPUs, Power and Cooling",
+              "by": "MEP Academy",
+              "mins": 14
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why are GPUs so good for AI?",
+              "options": [
+                "They have thousands of simple cores that do the same maths on lots of numbers at once",
+                "They have one extremely fast core",
+                "They store more files",
+                "They connect to the internet faster"
+              ],
+              "answer": 0,
+              "why": "Neural networks are mostly huge matrix multiplications, which split neatly across many parallel cores."
+            },
+            {
+              "q": "How does a GPU differ from a CPU?",
+              "options": [
+                "A GPU is just a slower CPU",
+                "A CPU has thousands of tiny cores",
+                "A CPU has a few powerful cores for varied tasks; a GPU has many simple cores for parallel work",
+                "There is no difference"
+              ],
+              "answer": 2,
+              "why": "CPUs are generalists built for quick, varied work; GPUs are specialists in doing one operation massively in parallel."
+            },
+            {
+              "q": "Besides chips, what are the biggest practical challenges for AI data centres?",
+              "options": [
+                "Choosing a logo",
+                "Finding enough monitors",
+                "Keyboard layout",
+                "Supplying enormous amounts of power and removing the heat it creates"
+              ],
+              "answer": 3,
+              "why": "Dense racks of GPUs draw huge power and get very hot, so electricity and cooling shape where and how centres are built."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why do GPUs power AI?",
+              "back": "AI is mostly matrix maths, and GPUs run thousands of simple cores in parallel to do it fast."
+            },
+            {
+              "front": "CPU vs GPU?",
+              "back": "CPU: a few powerful cores for varied tasks. GPU: thousands of simple cores doing the same maths on lots of data at once."
+            },
+            {
+              "front": "What limits AI data centres?",
+              "back": "Mainly electricity supply and cooling, plus fast networking between thousands of chips."
+            }
+          ],
+          "prompt": "What surprised you about the physical machinery behind a chatbot reply?"
+        },
+        {
+          "day": 20,
+          "title": "Opportunities in AI",
+          "items": [
+            {
+              "type": "video",
+              "yt": "5p248yoa3oE",
+              "title": "Opportunities in AI (2023)",
+              "by": "Stanford Online",
+              "mins": 37
+            }
+          ],
+          "recall": [
+            {
+              "q": "Andrew Ng often compares AI to which earlier technology?",
+              "options": [
+                "The fax machine",
+                "Electricity, a general-purpose technology useful almost everywhere",
+                "The steam whistle",
+                "The typewriter"
+              ],
+              "answer": 1,
+              "why": "Like electricity, AI is not one product but a capability that can improve many industries."
+            },
+            {
+              "q": "Which two kinds of AI does Ng single out as most important today?",
+              "options": [
+                "Supervised learning and generative AI",
+                "Expert systems and robotics",
+                "Chess engines and calculators",
+                "Spam filters and spellcheck"
+              ],
+              "answer": 0,
+              "why": "Supervised learning labels things; generative AI creates text and images. Together they drive most value."
+            },
+            {
+              "q": "Where does Ng expect much of the value of AI to be created?",
+              "options": [
+                "Only inside a few chip makers",
+                "Nowhere yet",
+                "In applications built on top of the models, across many industries",
+                "Only in games"
+              ],
+              "answer": 2,
+              "why": "The infrastructure matters, but applications have to earn the money that pays for everything below them."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why call AI a general-purpose technology?",
+              "back": "Like electricity, it is not one product but a capability that can improve almost every industry."
+            },
+            {
+              "front": "How has generative AI changed building AI apps?",
+              "back": "With prompting, a working prototype can take hours or days instead of months of data collection and training."
+            }
+          ],
+          "prompt": "Name one industry you think AI could quietly transform."
+        },
+        {
+          "day": 21,
+          "title": "Andrew Ng on building AI agents",
+          "items": [
+            {
+              "type": "video",
+              "yt": "aDHf1r6ZZRA",
+              "title": "Andrew Ng on Building AI Agents (Stanford fireside chat)",
+              "by": "Stanford Online",
+              "mins": 71
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is an \"agentic workflow\"?",
+              "options": [
+                "Asking a model once and accepting its first answer",
+                "Typing faster",
+                "A workflow with no AI in it",
+                "Letting an AI work in steps: plan, draft, check, revise and use tools"
+              ],
+              "answer": 3,
+              "why": "Agentic work is iterative, like a person writing a draft and then improving it."
+            },
+            {
+              "q": "Why can an agentic workflow beat a single prompt, even with the same model?",
+              "options": [
+                "Iterating, reflecting and using tools lets the system catch and fix its own mistakes",
+                "It uses a secret bigger model",
+                "It skips the hard parts",
+                "It needs no data"
+              ],
+              "answer": 0,
+              "why": "Breaking a task into steps and reviewing the output often matters more than raw model size."
+            },
+            {
+              "q": "What is \"reflection\" as an agent design pattern?",
+              "options": [
+                "Mirroring the screen",
+                "Copying another model's answer",
+                "The model looks at its own output, critiques it and improves it",
+                "Saving the conversation"
+              ],
+              "answer": 2,
+              "why": "Asking a model to check its own work is a simple pattern that often improves results."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is an agentic workflow?",
+              "back": "An AI working through a task in steps, planning, using tools, checking and revising, instead of answering in one shot."
+            },
+            {
+              "front": "Name common agent design patterns.",
+              "back": "Reflection, tool use, planning, and multiple agents collaborating."
+            }
+          ],
+          "prompt": "What task in your own life would benefit from a draft-check-revise loop?"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "How we got here",
+      "days": [
+        {
+          "day": 22,
+          "title": "The perceptron and an early scare",
+          "items": [
+            {
+              "type": "video",
+              "yt": "l-9ALe3U-Fg",
+              "title": "ChatGPT Is Made from 100 Million of These [The Perceptron]",
+              "by": "Welch Labs",
+              "mins": 24
+            },
+            {
+              "type": "video",
+              "yt": "NrO20Jb-hy0",
+              "title": "The Misconception That Almost Stopped AI",
+              "by": "Welch Labs",
+              "mins": 23
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does a perceptron do?",
+              "options": [
+                "Stores a database of images",
+                "Weighs its inputs, adds them up and outputs yes or no depending on a threshold",
+                "Generates sentences",
+                "Sorts files by date"
+              ],
+              "answer": 1,
+              "why": "It is the simplest artificial neuron: a weighted vote followed by a cutoff."
+            },
+            {
+              "q": "What could a single-layer perceptron famously not learn?",
+              "options": [
+                "Patterns with two inputs",
+                "Anything about numbers",
+                "Black-and-white images",
+                "Patterns that cannot be split by a single straight line, such as XOR"
+              ],
+              "answer": 3,
+              "why": "One perceptron draws one straight boundary, so it cannot separate classes that need a bent or multiple boundary."
+            },
+            {
+              "q": "Why did people worry that training large networks with gradient descent would fail?",
+              "options": [
+                "GPUs had not been invented",
+                "Data was illegal to use",
+                "They feared it would get stuck in poor local minima of the loss landscape",
+                "Networks were too small to store numbers"
+              ],
+              "answer": 2,
+              "why": "In practice, very high-dimensional loss landscapes turned out to be much friendlier than the fear suggested."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a perceptron?",
+              "back": "An early artificial neuron: it weighs inputs, sums them and fires if the total passes a threshold."
+            },
+            {
+              "front": "What is linear separability?",
+              "back": "When two classes can be split by a single straight line (or flat plane). One perceptron can only learn such splits."
+            },
+            {
+              "front": "What is a local minimum?",
+              "back": "A dip in the loss landscape that is lower than its surroundings but not the lowest point overall."
+            }
+          ],
+          "prompt": "How does it feel knowing modern AI rests on such a simple building block?"
+        },
+        {
+          "day": 23,
+          "title": "Backpropagation and AlexNet",
+          "items": [
+            {
+              "type": "video",
+              "yt": "VkHfRKewkWw",
+              "title": "The F=ma of Artificial Intelligence [Backpropagation]",
+              "by": "Welch Labs",
+              "mins": 31
+            },
+            {
+              "type": "video",
+              "yt": "UZDiGooFs54",
+              "title": "The Moment We Stopped Understanding AI [AlexNet]",
+              "by": "Welch Labs",
+              "mins": 18
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why is backpropagation compared to F=ma?",
+              "options": [
+                "It was discovered by Newton",
+                "It is a simple, fundamental rule that almost all of modern deep learning is built on",
+                "It measures physical force",
+                "It only works for robots"
+              ],
+              "answer": 1,
+              "why": "Just as F=ma underpins mechanics, backprop underpins how nearly every neural network learns."
+            },
+            {
+              "q": "What made AlexNet a turning point?",
+              "options": [
+                "A deep network trained on GPUs crushed rival image-recognition methods",
+                "It was the first computer",
+                "It was a chess program",
+                "It used hand-written rules"
+              ],
+              "answer": 0,
+              "why": "Its big win on the ImageNet challenge convinced the field that deep learning, data and GPUs worked."
+            },
+            {
+              "q": "Why \"the moment we stopped understanding AI\"?",
+              "options": [
+                "AlexNet's code was lost",
+                "The researchers forgot how it worked",
+                "It used a secret language",
+                "Its features were learned from data rather than designed, so people could no longer fully explain what it computed"
+              ],
+              "answer": 3,
+              "why": "Before, engineers hand-designed features; AlexNet learned its own, which were powerful but hard to interpret."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What does backpropagation compute, using the chain rule?",
+              "back": "How the loss changes with respect to every weight, efficiently, layer by layer from the output back."
+            },
+            {
+              "front": "Why did AlexNet matter?",
+              "back": "It showed that deep networks, big labelled datasets and GPUs together beat hand-designed vision systems by a wide margin."
+            },
+            {
+              "front": "Learned vs hand-designed features?",
+              "back": "Hand-designed features are chosen by engineers; learned features emerge from training and are often more powerful but harder to interpret."
+            }
+          ],
+          "prompt": "Why do you think it took decades between backprop and AlexNet?"
+        },
+        {
+          "day": 24,
+          "title": "AlphaGo, part 1",
+          "items": [
+            {
+              "type": "video",
+              "yt": "WXuK6gekU1Y",
+              "title": "AlphaGo: The Movie (part 1)",
+              "by": "Google DeepMind",
+              "mins": 45,
+              "end": 2700
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why was Go considered so much harder for computers than chess?",
+              "options": [
+                "Go has fewer rules",
+                "Go has vastly more possible positions, so brute-force search is hopeless",
+                "Go is played faster",
+                "Go boards are smaller"
+              ],
+              "answer": 1,
+              "why": "The number of possible Go positions is astronomically large, so a computer needs intuition, not just search."
+            },
+            {
+              "q": "How did AlphaGo combine learning with search?",
+              "options": [
+                "It used neural networks to suggest promising moves and judge positions, guiding a tree search",
+                "It tried every possible move",
+                "It copied one human player",
+                "It played randomly"
+              ],
+              "answer": 0,
+              "why": "Learned networks narrowed the search to good moves and estimated who was winning."
+            },
+            {
+              "q": "Where did AlphaGo first learn to play?",
+              "options": [
+                "From a rulebook only",
+                "From games of human players, then by playing against itself",
+                "From chess games",
+                "From watching videos"
+              ],
+              "answer": 1,
+              "why": "It started by imitating human expert games and then improved through self-play."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why was Go a grand challenge for AI?",
+              "back": "Its huge number of possible positions makes brute-force search impossible, so strong play needs something like intuition."
+            },
+            {
+              "front": "Policy and value networks in AlphaGo?",
+              "back": "The policy network suggests good moves; the value network estimates who is winning from a position."
+            },
+            {
+              "front": "What is self-play?",
+              "back": "An AI improving by playing many games against copies of itself."
+            }
+          ],
+          "prompt": "What did the Go players in the film seem to feel as the matches approached?"
+        },
+        {
+          "day": 25,
+          "title": "AlphaGo, part 2",
+          "items": [
+            {
+              "type": "video",
+              "yt": "WXuK6gekU1Y",
+              "title": "AlphaGo: The Movie (part 2)",
+              "by": "Google DeepMind",
+              "mins": 45,
+              "start": 2700
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why did experts react so strongly to AlphaGo's move 37 against Lee Sedol?",
+              "options": [
+                "It broke the rules",
+                "It was a mistake",
+                "It ended the game immediately",
+                "It was an unusual move most humans would not play, yet it turned out to be brilliant"
+              ],
+              "answer": 3,
+              "why": "It looked wrong by human standards but showed the AI had found ideas beyond conventional play."
+            },
+            {
+              "q": "What does Lee Sedol's win in game 4 show?",
+              "options": [
+                "AI systems can still have blind spots that a creative human can find",
+                "AlphaGo was switched off",
+                "Humans are always better",
+                "The match was rigged"
+              ],
+              "answer": 0,
+              "why": "His surprising move pushed AlphaGo into a position it handled badly, revealing a weakness."
+            },
+            {
+              "q": "What broader lesson did the AlphaGo match suggest?",
+              "options": [
+                "Games are pointless",
+                "AI will never be creative",
+                "Systems that learn can discover strategies that humans never found",
+                "Search is useless"
+              ],
+              "answer": 2,
+              "why": "AlphaGo hinted that learning systems could find genuinely new knowledge, even in a game humans studied for millennia."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why does move 37 matter?",
+              "back": "An AI played a creative move humans had dismissed, showing learned systems can go beyond human knowledge."
+            },
+            {
+              "front": "What did game 4 reveal?",
+              "back": "Even a superhuman AI can have blind spots, and an inventive human move can expose them."
+            }
+          ],
+          "prompt": "Was move 37 creativity? Answer in one sentence."
+        },
+        {
+          "day": 26,
+          "title": "AlphaZero and AlphaFold",
+          "items": [
+            {
+              "type": "video",
+              "yt": "8dT6CR9_6l4",
+              "title": "How AlphaZero Completely Crushed Stockfish",
+              "by": "GothamChess",
+              "mins": 34
+            },
+            {
+              "type": "video",
+              "yt": "P_fHJIYENdI",
+              "title": "AlphaFold: The Most Useful Thing AI Has Ever Done",
+              "by": "Veritasium",
+              "mins": 25
+            }
+          ],
+          "recall": [
+            {
+              "q": "How did AlphaZero learn chess?",
+              "options": [
+                "From millions of human grandmaster games",
+                "From self-play alone, starting with only the rules",
+                "From an opening book written by experts",
+                "By copying Stockfish"
+              ],
+              "answer": 1,
+              "why": "With no human games, it taught itself by playing against itself and found its own style."
+            },
+            {
+              "q": "What problem does AlphaFold solve?",
+              "options": [
+                "Designing chess openings",
+                "Folding laundry",
+                "Translating DNA into English",
+                "Predicting a protein's 3D shape from its sequence of amino acids"
+              ],
+              "answer": 3,
+              "why": "A protein's shape determines what it does, and working it out used to take years of lab work."
+            },
+            {
+              "q": "Why is AlphaFold called so useful?",
+              "options": [
+                "It plays games well",
+                "It is cheap to run",
+                "Biologists everywhere can use predicted structures to speed up research on disease, drugs and more",
+                "It replaced all scientists"
+              ],
+              "answer": 2,
+              "why": "Predicted structures for a huge number of proteins were made freely available, changing everyday biology."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What was special about AlphaZero?",
+              "back": "It learned chess, shogi and Go from self-play with only the rules, and beat the strongest existing engines."
+            },
+            {
+              "front": "What is the protein folding problem?",
+              "back": "Predicting the 3D shape a protein folds into from its chain of amino acids. Shape determines function."
+            },
+            {
+              "front": "Why does AlphaFold matter?",
+              "back": "It predicts protein structures in minutes that once took years, accelerating research in biology and medicine."
+            }
+          ],
+          "prompt": "Games or science: which AI win impresses you more, and why?"
+        },
+        {
+          "day": 27,
+          "title": "The Thinking Game, part 1",
+          "items": [
+            {
+              "type": "video",
+              "yt": "d95J8yzvjbQ",
+              "title": "The Thinking Game (part 1)",
+              "by": "Google DeepMind",
+              "mins": 42,
+              "end": 2520
+            }
+          ],
+          "recall": [
+            {
+              "q": "What long-term goal does DeepMind describe in the film?",
+              "options": [
+                "Building the best search engine",
+                "Making video games",
+                "Solving intelligence, building general AI, and using it to advance science",
+                "Selling phones"
+              ],
+              "answer": 2,
+              "why": "The film follows Demis Hassabis and his team's mission to build general AI and use it for discovery."
+            },
+            {
+              "q": "Why did DeepMind use games so much early on?",
+              "options": [
+                "Games give clear goals and scores, making them a good testing ground for learning systems",
+                "Games are the only thing computers can run",
+                "For marketing only",
+                "Because games need no computing"
+              ],
+              "answer": 0,
+              "why": "Games are controlled worlds with measurable progress, ideal for developing and testing general learning."
+            },
+            {
+              "q": "What does \"general\" mean in artificial general intelligence?",
+              "options": [
+                "It is used by the military",
+                "It runs on any computer",
+                "It is cheap",
+                "It can learn and perform a wide range of tasks, not just one"
+              ],
+              "answer": 3,
+              "why": "General intelligence is flexible across many tasks, unlike narrow AI built for one job."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is AGI?",
+              "back": "Artificial general intelligence: AI that can learn and do a wide range of tasks about as well as people."
+            },
+            {
+              "front": "Why are games a good AI testbed?",
+              "back": "They have clear rules, goals and scores, so progress can be measured quickly and safely."
+            }
+          ],
+          "prompt": "What drives the people in this film, in your view?"
+        },
+        {
+          "day": 28,
+          "title": "The Thinking Game, part 2",
+          "items": [
+            {
+              "type": "video",
+              "yt": "d95J8yzvjbQ",
+              "title": "The Thinking Game (part 2)",
+              "by": "Google DeepMind",
+              "mins": 42,
+              "start": 2520
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why does AlphaFold play such a big part in the DeepMind story?",
+              "options": [
+                "It was their first game",
+                "It was built by another lab",
+                "It failed completely",
+                "It showed AI could crack a decades-old scientific problem, not just games"
+              ],
+              "answer": 3,
+              "why": "Moving from games to a real scientific breakthrough was the proof of their mission."
+            },
+            {
+              "q": "What kind of worry about powerful AI appears in the documentary?",
+              "options": [
+                "That AI will be boring",
+                "That GPUs are too loud",
+                "That such a powerful technology must be developed responsibly and safely",
+                "That games will be banned"
+              ],
+              "answer": 2,
+              "why": "The team talks about both the promise and the responsibility that comes with building general AI."
+            },
+            {
+              "q": "What does the film suggest about how breakthroughs happen?",
+              "options": [
+                "Years of persistent, team effort, including setbacks along the way",
+                "Overnight by luck",
+                "By one person alone",
+                "Only with unlimited money"
+              ],
+              "answer": 0,
+              "why": "The AlphaFold story shows long stretches of hard work and failures before success."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why did DeepMind move from games to science?",
+              "back": "Games were practice; the goal was to use AI to make real scientific discoveries, as AlphaFold did."
+            },
+            {
+              "front": "Two sides of powerful AI?",
+              "back": "Huge potential benefits for science and society, and a responsibility to manage risks carefully."
+            }
+          ],
+          "prompt": "Write one line about what \"solving intelligence\" would mean to you."
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "AI in business and society",
+      "days": [
+        {
+          "day": 29,
+          "title": "AI For Everyone: what is AI? (part 1)",
+          "items": [
+            {
+              "type": "link",
+              "url": "https://www.coursera.org/learn/ai-for-everyone",
+              "title": "AI For Everyone, module 1: What is AI? (first half)",
+              "by": "Andrew Ng (Coursera)",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "Which kind of AI has driven almost all of the recent progress?",
+              "options": [
+                "Artificial general intelligence",
+                "Artificial narrow intelligence: systems that do one specific task",
+                "Robots with emotions",
+                "Spreadsheet macros"
+              ],
+              "answer": 1,
+              "why": "Narrow AI, like spam filters or speech recognition, has made huge strides; general AI has not arrived in the same way."
+            },
+            {
+              "q": "What is the most commonly used kind of machine learning in business?",
+              "options": [
+                "Random guessing",
+                "Unsupervised clustering only",
+                "Symbolic logic",
+                "Supervised learning: mapping input A to output B"
+              ],
+              "answer": 3,
+              "why": "Learning an A to B mapping, like email to spam or not spam, powers most practical applications."
+            },
+            {
+              "q": "Why does more data help large neural networks especially?",
+              "options": [
+                "It never helps",
+                "Small models improve more than big ones",
+                "Big networks keep improving as data grows, while older methods plateau",
+                "Data makes models smaller"
+              ],
+              "answer": 2,
+              "why": "Performance of large networks keeps climbing with more data, which is why scale matters."
+            }
+          ],
+          "cards": [
+            {
+              "front": "ANI vs AGI?",
+              "back": "Artificial narrow intelligence does one task well and is everywhere. Artificial general intelligence would do anything a human can and is not here in the same way."
+            },
+            {
+              "front": "Supervised learning as A to B?",
+              "back": "Learning a mapping from input A to output B from examples, such as an audio clip to its transcript."
+            }
+          ],
+          "prompt": "Name one A to B mapping you would want a machine to learn. Tip: on the Coursera enrol screen, look for the free Audit option."
+        },
+        {
+          "day": 30,
+          "title": "AI For Everyone: what is AI? (part 2)",
+          "items": [
+            {
+              "type": "link",
+              "url": "https://www.coursera.org/learn/ai-for-everyone",
+              "title": "AI For Everyone, module 1: What is AI? (second half)",
+              "by": "Andrew Ng (Coursera)",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is a good rule of thumb for what supervised learning can do?",
+              "options": [
+                "Anything a person can do",
+                "Nothing useful",
+                "Tasks a person could do with about a second of thought, given enough data",
+                "Only arithmetic"
+              ],
+              "answer": 2,
+              "why": "Quick perception-like tasks with lots of data are where ML shines; complex long reasoning was much harder."
+            },
+            {
+              "q": "What is the difference between machine learning and data science?",
+              "options": [
+                "ML builds software that makes predictions; data science extracts insights to help people make decisions",
+                "They are identical",
+                "Data science uses no data",
+                "ML is only for robots"
+              ],
+              "answer": 0,
+              "why": "One produces a running system; the other produces analysis and recommendations."
+            },
+            {
+              "q": "What makes a company an \"AI company\" rather than one that just uses a website or app?",
+              "options": [
+                "It has a modern logo",
+                "It hires many people",
+                "It sells computers",
+                "It systematically uses data and AI to make its products and decisions better"
+              ],
+              "answer": 3,
+              "why": "Like internet companies, AI companies organise themselves around what the technology makes possible."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Machine learning vs data science?",
+              "back": "Machine learning produces software that runs and predicts. Data science produces insights that help people decide."
+            },
+            {
+              "front": "Ng's one-second rule of thumb?",
+              "back": "If a person can do a mental task in about a second, it can probably be automated with supervised learning and enough data."
+            }
+          ],
+          "prompt": "What is one thing current AI still can't do that you would like it to? Tip: on the Coursera enrol screen, look for the free Audit option."
+        },
+        {
+          "day": 31,
+          "title": "AI For Everyone: building AI projects",
+          "items": [
+            {
+              "type": "link",
+              "url": "https://www.coursera.org/learn/ai-for-everyone",
+              "title": "AI For Everyone, module 2: Building AI projects",
+              "by": "Andrew Ng (Coursera)",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "What are the key steps of a machine learning project?",
+              "options": [
+                "Collect data, train the model, deploy it and keep improving",
+                "Buy a GPU, then wait",
+                "Write rules, then delete them",
+                "Advertise first, build later"
+              ],
+              "answer": 0,
+              "why": "ML projects are iterative: data, training and deployment feed back into each other."
+            },
+            {
+              "q": "When choosing an AI project, what should you check?",
+              "options": [
+                "Only whether it sounds exciting",
+                "Whether it is both technically feasible and valuable for the business",
+                "Whether competitors have done it",
+                "Only the cost of hardware"
+              ],
+              "answer": 1,
+              "why": "Ng recommends due diligence on both technical feasibility and business value."
+            },
+            {
+              "q": "Why is it usually wise to start with a small project?",
+              "options": [
+                "Small projects always make the most money",
+                "Big projects are illegal",
+                "Quick wins build momentum and teach the team how AI works in practice",
+                "Small projects need no data"
+              ],
+              "answer": 2,
+              "why": "Early successes earn trust and experience before betting on something larger."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Workflow of an ML project?",
+              "back": "Collect data, train the model, deploy it, then gather new data and iterate."
+            },
+            {
+              "front": "Two kinds of due diligence for an AI project?",
+              "back": "Technical: can AI actually do this? Business: will it create real value?"
+            }
+          ],
+          "prompt": "Pick a problem at your university: would ML help, and what data would you need? Tip: on the Coursera enrol screen, look for the free Audit option."
+        },
+        {
+          "day": 32,
+          "title": "AI For Everyone: AI in your company (part 1)",
+          "items": [
+            {
+              "type": "link",
+              "url": "https://www.coursera.org/learn/ai-for-everyone",
+              "title": "AI For Everyone, module 3: Building AI in your company (first half)",
+              "by": "Andrew Ng (Coursera)",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does Ng suggest as the first step of an AI transformation?",
+              "options": [
+                "Replace every employee",
+                "Publish a press release",
+                "Buy the largest model available",
+                "Run pilot projects to gain momentum"
+              ],
+              "answer": 3,
+              "why": "Small pilot projects show what works and build confidence before larger changes."
+            },
+            {
+              "q": "Why build an in-house AI team?",
+              "options": [
+                "To support many business units with shared AI skills and tools",
+                "To avoid using any data",
+                "Because outside help is banned",
+                "To replace the IT department"
+              ],
+              "answer": 0,
+              "why": "A central team can help different parts of the company build AI projects consistently."
+            },
+            {
+              "q": "Why does training matter in an AI transformation?",
+              "options": [
+                "It doesn't",
+                "Only engineers need it",
+                "Leaders, managers and engineers all need to understand AI to use it well",
+                "It replaces the need for data"
+              ],
+              "answer": 2,
+              "why": "Everyone, from executives to engineers, needs AI literacy suited to their role."
+            }
+          ],
+          "cards": [
+            {
+              "front": "First steps of an AI transformation?",
+              "back": "Run pilot projects, build an in-house AI team and provide broad AI training."
+            },
+            {
+              "front": "Why start with pilot projects?",
+              "back": "They are quick to show results, build momentum and teach the organisation how AI really works."
+            }
+          ],
+          "prompt": "If you ran a small business, which AI pilot would you try first? Tip: on the Coursera enrol screen, look for the free Audit option."
+        },
+        {
+          "day": 33,
+          "title": "AI For Everyone: AI in your company (part 2)",
+          "items": [
+            {
+              "type": "link",
+              "url": "https://www.coursera.org/learn/ai-for-everyone",
+              "title": "AI For Everyone, module 3: Building AI in your company (second half)",
+              "by": "Andrew Ng (Coursera)",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is a common pitfall when companies adopt AI?",
+              "options": [
+                "Expecting AI to solve everything, or expecting it to work the first time",
+                "Collecting any data",
+                "Talking to engineers",
+                "Starting small"
+              ],
+              "answer": 0,
+              "why": "Realistic expectations and iteration matter; AI projects often take several tries."
+            },
+            {
+              "q": "What can make data a strategic advantage?",
+              "options": [
+                "Buying random data",
+                "Deleting old data",
+                "Keeping all data in paper files",
+                "A product that gathers useful data as people use it, which improves the product"
+              ],
+              "answer": 3,
+              "why": "More users produce more data, which makes the product better, which attracts more users."
+            },
+            {
+              "q": "Why develop an AI strategy only after some pilots?",
+              "options": [
+                "Strategies are unnecessary",
+                "Pilots are cheaper than paper",
+                "Hands-on experience shows what AI can realistically do for the company",
+                "Strategy is only for big firms"
+              ],
+              "answer": 2,
+              "why": "Experience from early projects makes the strategy grounded rather than guesswork."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is the AI \"virtuous cycle\"?",
+              "back": "A better product attracts more users, who generate more data, which makes the product better still."
+            },
+            {
+              "front": "Common AI adoption pitfalls?",
+              "back": "Expecting magic, expecting success on the first try, or leaving AI to engineers without business input."
+            }
+          ],
+          "prompt": "What is one way AI projects fail that you would watch out for? Tip: on the Coursera enrol screen, look for the free Audit option."
+        },
+        {
+          "day": 34,
+          "title": "AI For Everyone: AI and society",
+          "items": [
+            {
+              "type": "link",
+              "url": "https://www.coursera.org/learn/ai-for-everyone",
+              "title": "AI For Everyone, module 4: AI and society",
+              "by": "Andrew Ng (Coursera)",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is an adversarial attack on an AI system?",
+              "options": [
+                "Tiny, deliberate changes to an input that fool the model into a wrong answer",
+                "Unplugging the server",
+                "A bad review online",
+                "Training on too much data"
+              ],
+              "answer": 0,
+              "why": "Small, carefully chosen tweaks, invisible to people, can make a model confidently wrong."
+            },
+            {
+              "q": "How does Ng suggest thinking about AI and jobs?",
+              "options": [
+                "AI will never affect jobs",
+                "All jobs vanish next year",
+                "AI automates tasks more than whole jobs, so many jobs change and people need to keep learning",
+                "Only artists are affected"
+              ],
+              "answer": 2,
+              "why": "Looking at tasks within jobs gives a clearer picture, and lifelong learning helps people adapt."
+            },
+            {
+              "q": "Why can AI systems be biased?",
+              "options": [
+                "They choose to be",
+                "Only old models are biased",
+                "Bias comes from the GPU",
+                "They learn from data that can reflect existing biases in society"
+              ],
+              "answer": 3,
+              "why": "Biased data leads to biased models, so careful data and testing are needed."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is an adversarial attack?",
+              "back": "Feeding a model a subtly altered input designed to make it give a wrong answer."
+            },
+            {
+              "front": "Tasks vs jobs in AI automation?",
+              "back": "AI usually automates specific tasks rather than whole jobs, so most jobs change rather than disappear outright."
+            },
+            {
+              "front": "Why be wary of AI hype?",
+              "back": "Overestimating AI leads to bad decisions, and underestimating it misses real change; both cause harm."
+            }
+          ],
+          "prompt": "Which societal issue from today worries you most? Tip: on the Coursera enrol screen, look for the free Audit option."
+        },
+        {
+          "day": 35,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Finish any AI For Everyone module you missed. If you are done, write three lines: what AI can do, what it can't, and what it means for jobs."
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "title": "Beyond chatbots, and what AI means for people",
+      "days": [
+        {
+          "day": 36,
+          "title": "How AI makes images and video",
+          "items": [
+            {
+              "type": "video",
+              "yt": "1CIpzeNxIhU",
+              "title": "How AI Image Generators Work (Stable Diffusion / DALL-E)",
+              "by": "Computerphile",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "iv-5mZ_9CPY",
+              "title": "But How Do AI Images and Videos Actually Work?",
+              "by": "Welch Labs on 3Blue1Brown",
+              "mins": 37
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the core trick behind diffusion models?",
+              "options": [
+                "Copying images from the internet",
+                "Learning to remove noise step by step, so an image can be built up from pure noise",
+                "Drawing with vector lines",
+                "Stitching photos together"
+              ],
+              "answer": 1,
+              "why": "Train a network to undo small amounts of noise, then run it repeatedly starting from static."
+            },
+            {
+              "q": "How does a text prompt steer an image generator?",
+              "options": [
+                "The model reads the prompt after drawing",
+                "Text and images are linked in a shared embedding space, and that guides the denoising",
+                "The prompt picks a stock photo",
+                "It doesn't; images are random"
+              ],
+              "answer": 1,
+              "why": "Models like CLIP connect words and pictures, letting the text guide each denoising step."
+            },
+            {
+              "q": "What does \"guidance\" do in image generation?",
+              "options": [
+                "Pushes the result to match the prompt more strongly",
+                "Makes the image smaller",
+                "Removes colour",
+                "Speeds up the GPU"
+              ],
+              "answer": 0,
+              "why": "Guidance exaggerates the difference between prompted and unprompted predictions so images follow the text more closely."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a diffusion model?",
+              "back": "A generator that learns to reverse noise, building an image (or video) from random static in many small denoising steps."
+            },
+            {
+              "front": "What does CLIP do?",
+              "back": "It learns a shared space where matching images and captions land close together, linking text to pictures."
+            }
+          ],
+          "prompt": "Diffusion in one sentence: how does noise become a picture?"
+        },
+        {
+          "day": 37,
+          "title": "Cars, feeds and seeing models",
+          "items": [
+            {
+              "type": "video",
+              "yt": "yjztvddhZmI",
+              "title": "Why You Should Want Driverless Cars on Roads Now",
+              "by": "Veritasium",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "nfczi2cI6Cs",
+              "title": "How TikTok's Algorithm Figures You Out",
+              "by": "WSJ",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "lOD_EE96jhM",
+              "title": "What Are Vision Language Models?",
+              "by": "IBM Technology",
+              "mins": 10
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the main argument for driverless cars on safety grounds?",
+              "options": [
+                "They are cheaper to paint",
+                "They never need maintenance",
+                "They drive faster",
+                "Most crashes come from human error, so a reliably safer machine driver could save many lives"
+              ],
+              "answer": 3,
+              "why": "If self-driving systems crash less than people, delaying them has a human cost too."
+            },
+            {
+              "q": "According to WSJ's investigation, what signal matters most to TikTok's algorithm?",
+              "options": [
+                "How long you watch or linger on a video",
+                "Your typed bio",
+                "The time of day only",
+                "Your phone model"
+              ],
+              "answer": 0,
+              "why": "Watch time quietly reveals your interests, even without likes or follows."
+            },
+            {
+              "q": "What lets a vision language model \"see\"?",
+              "options": [
+                "A camera inside the model",
+                "An image encoder turns pictures into tokens the language model can read alongside text",
+                "It reads the file name",
+                "It asks the user to describe the image"
+              ],
+              "answer": 1,
+              "why": "Images are converted into embeddings that sit in the same sequence as text tokens."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why might driverless cars save lives?",
+              "back": "Most crashes are caused by human error; a consistently safer machine driver could prevent many of them."
+            },
+            {
+              "front": "How do feed algorithms learn you?",
+              "back": "Mostly from behaviour like watch time and rewatches, which reveal interests even without likes."
+            },
+            {
+              "front": "What is a vision language model?",
+              "back": "A model that takes images and text together, by encoding images into tokens a language model can process."
+            }
+          ],
+          "prompt": "What has your feed learned about you that you never told it?"
+        },
+        {
+          "day": 38,
+          "title": "Warnings from the top",
+          "items": [
+            {
+              "type": "video",
+              "yt": "qrvK_KuIeJk",
+              "title": "\"Godfather of AI\" Geoffrey Hinton",
+              "by": "60 Minutes",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "fa8k8IQ1_X0",
+              "title": "A.I. — Humanity's Final Invention?",
+              "by": "Kurzgesagt",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "ujkD4SxPKOI",
+              "title": "AI Just Crossed the Terrifying Line — Now What?",
+              "by": "Kurzgesagt",
+              "mins": 22
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why do Geoffrey Hinton's warnings carry special weight?",
+              "options": [
+                "He is a celebrity actor",
+                "He helped invent the deep learning methods that power today's AI",
+                "He runs a social network",
+                "He has never worked on AI"
+              ],
+              "answer": 1,
+              "why": "A pioneer of neural networks voicing concern about their risks made many people take notice."
+            },
+            {
+              "q": "What is the idea of an \"intelligence explosion\"?",
+              "options": [
+                "A big data breach",
+                "Computers overheating",
+                "A sudden fall in AI funding",
+                "AI that could improve itself, getting smarter faster and faster"
+              ],
+              "answer": 3,
+              "why": "If an AI can improve AI, each improvement could speed up the next, leading to rapid change."
+            },
+            {
+              "q": "Why do Kurzgesagt call AI potentially humanity's \"final invention\"?",
+              "options": [
+                "Because people will stop inventing for fun",
+                "Because it will be banned",
+                "Because a superintelligent AI could do all further inventing, for better or worse",
+                "Because it is the last thing on a list"
+              ],
+              "answer": 2,
+              "why": "An AI smarter than us could out-invent us, which makes getting it right uniquely important."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Narrow intelligence vs general intelligence?",
+              "back": "Narrow intelligence excels at one task; general intelligence can learn and adapt across almost any task."
+            },
+            {
+              "front": "What is an intelligence explosion?",
+              "back": "A hypothetical runaway loop where AI improves AI, each step faster than the last."
+            }
+          ],
+          "prompt": "After today: how worried are you about AI, from 1 to 10, and why?"
+        },
+        {
+          "day": 39,
+          "title": "Jobs and the safety problem",
+          "items": [
+            {
+              "type": "video",
+              "yt": "7Pq-S557XQU",
+              "title": "Humans Need Not Apply",
+              "by": "CGP Grey",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "pYXy-A4siMw",
+              "title": "Intro to AI Safety, Remastered",
+              "by": "Robert Miles",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "zATXsGm_xJo",
+              "title": "Tech Is Good, AI Will Be Different",
+              "by": "Robert Miles",
+              "mins": 9
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is CGP Grey's horse analogy about?",
+              "options": [
+                "Horses were never useful",
+                "Horses were replaced by engines, and machines could do the same to many human jobs",
+                "Horses learn faster than robots",
+                "Horses can drive cars"
+              ],
+              "answer": 1,
+              "why": "Better technology did not create new jobs for horses, and Grey asks whether humans could face something similar."
+            },
+            {
+              "q": "What is the AI alignment problem?",
+              "options": [
+                "Lining up GPUs in racks",
+                "Making sure an AI system actually pursues the goals we intend, not a literal or twisted version",
+                "Aligning text on a page",
+                "Keeping models the same size"
+              ],
+              "answer": 1,
+              "why": "It is hard to specify what we really want, and a capable system may pursue the specification in unwanted ways."
+            },
+            {
+              "q": "Why does Robert Miles argue AI is different from earlier technology?",
+              "options": [
+                "It is more expensive",
+                "It is newer",
+                "It uses electricity",
+                "A capable AI acts as an agent with its own goals, not just a passive tool"
+              ],
+              "answer": 3,
+              "why": "Tools do what we do with them; an agent pursuing goals can act against our interests if its goals are off."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is the alignment problem?",
+              "back": "The challenge of making AI systems reliably pursue the goals humans actually intend."
+            },
+            {
+              "front": "Why is goal specification hard?",
+              "back": "Anything we write down leaves gaps, and a capable optimiser may exploit them in ways we did not want."
+            },
+            {
+              "front": "Tool vs agent?",
+              "back": "A tool does what the user directs; an agent pursues goals on its own, which raises new safety questions."
+            }
+          ],
+          "prompt": "How well has \"Humans Need Not Apply\" aged, in your opinion?"
+        },
+        {
+          "day": 40,
+          "title": "Career advice in AI, part 1",
+          "items": [
+            {
+              "type": "video",
+              "yt": "AuZoDsNmG_s",
+              "title": "Career Advice in AI (Stanford CS230, Lecture 9, part 1)",
+              "by": "Stanford Online",
+              "mins": 53,
+              "end": 3150
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is a recurring piece of advice for building a career in AI?",
+              "options": [
+                "Wait until you know everything before building",
+                "Learn the foundations and build real projects to grow skills",
+                "Avoid working with others",
+                "Only read news headlines"
+              ],
+              "answer": 1,
+              "why": "Practical projects, on top of solid fundamentals, are the usual route to real skill."
+            },
+            {
+              "q": "Why is continuous learning especially important in AI?",
+              "options": [
+                "The field and its tools change very fast",
+                "Certificates expire weekly",
+                "Old knowledge is illegal",
+                "It isn't important"
+              ],
+              "answer": 0,
+              "why": "New models and methods appear constantly, so staying current is part of the job."
+            },
+            {
+              "q": "How are AI coding tools changing what engineers can do?",
+              "options": [
+                "They make engineers unnecessary",
+                "They only fix spelling",
+                "They let builders prototype and ship much faster",
+                "They slow everything down"
+              ],
+              "answer": 2,
+              "why": "AI assistance lowers the cost of building, so people who use it well can do more."
+            }
+          ],
+          "cards": [
+            {
+              "front": "A solid path into AI?",
+              "back": "Learn the fundamentals, then build projects that apply them, and keep learning as the field moves."
+            },
+            {
+              "front": "Why do projects matter for an AI career?",
+              "back": "They turn knowledge into skill and give concrete proof of what you can do."
+            }
+          ],
+          "prompt": "What small AI project could you build in a weekend?"
+        },
+        {
+          "day": 41,
+          "title": "Career advice in AI, part 2",
+          "items": [
+            {
+              "type": "video",
+              "yt": "AuZoDsNmG_s",
+              "title": "Career Advice in AI (Stanford CS230, Lecture 9, part 2)",
+              "by": "Stanford Online",
+              "mins": 53,
+              "start": 3150
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why does the people you work with matter so much early in a career?",
+              "options": [
+                "It doesn't matter",
+                "Only the company logo matters",
+                "Teams slow you down",
+                "You learn fastest from a strong team and good mentors"
+              ],
+              "answer": 3,
+              "why": "The people around you shape your habits and how quickly you grow."
+            },
+            {
+              "q": "What is a sensible approach to choosing what to work on?",
+              "options": [
+                "Pick something useful you care about and can make real progress on",
+                "Pick whatever is most hyped",
+                "Never change direction",
+                "Choose randomly"
+              ],
+              "answer": 0,
+              "why": "Meaningful, tractable work keeps you learning and motivated."
+            },
+            {
+              "q": "What role does consistent effort play?",
+              "options": [
+                "None, talent is everything",
+                "Only effort before exams counts",
+                "Steady habits of learning and building compound over time",
+                "It makes you slower"
+              ],
+              "answer": 2,
+              "why": "Small regular investments in learning add up dramatically over months and years."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why choose your team carefully?",
+              "back": "Good teammates and mentors speed up learning more than almost anything else."
+            },
+            {
+              "front": "Why do habits matter in learning AI?",
+              "back": "Consistent study and building compound over time, like interest on savings."
+            }
+          ],
+          "prompt": "Write down one learning habit you will keep after this track."
+        },
+        {
+          "day": 42,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [
+            {
+              "type": "video",
+              "yt": "GlYgs6v2YfU",
+              "title": "Cross-Entropy: Compression Ratios as Loss Functions",
+              "by": "3Blue1Brown",
+              "mins": 34
+            }
+          ],
+          "prompt": "Catch up on anything you missed this week. If you are up to date and curious about the maths, try the optional bonus video on cross-entropy loss."
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "title": "The people building AI talk about where it's going",
+      "days": [
+        {
+          "day": 43,
+          "title": "Demis Hassabis on scaling and science",
+          "items": [
+            {
+              "type": "video",
+              "yt": "qTogNUV3CAI",
+              "title": "Demis Hassabis: Scaling, Superhuman AIs, AlphaFold",
+              "by": "Dwarkesh Patel",
+              "mins": 62
+            }
+          ],
+          "recall": [
+            {
+              "q": "What kind of organisation does Demis Hassabis lead?",
+              "options": [
+                "A chip factory",
+                "Google DeepMind, an AI research lab",
+                "A social network",
+                "A video game studio"
+              ],
+              "answer": 1,
+              "why": "Hassabis co-founded DeepMind, the lab behind AlphaGo and AlphaFold."
+            },
+            {
+              "q": "Which theme is central to how Hassabis talks about AI's purpose?",
+              "options": [
+                "Building faster phones",
+                "Making better adverts",
+                "Replacing teachers",
+                "Using AI to accelerate scientific discovery"
+              ],
+              "answer": 3,
+              "why": "AlphaFold is his favourite example of AI as a tool for science."
+            },
+            {
+              "q": "What does \"scaling\" mean in AI debates?",
+              "options": [
+                "Weighing a model on scales",
+                "Shrinking models to fit phones",
+                "Making models bigger, with more data and compute, to improve them",
+                "Removing training data"
+              ],
+              "answer": 2,
+              "why": "A big question is how far scaling alone goes and what new ideas are still needed."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is scaling in AI?",
+              "back": "Improving models by training bigger networks on more data with more compute."
+            },
+            {
+              "front": "Who is Demis Hassabis?",
+              "back": "Co-founder and CEO of Google DeepMind, known for AlphaGo and AlphaFold, and a 2024 Nobel laureate in chemistry."
+            }
+          ],
+          "prompt": "What is one question you would ask Demis Hassabis?"
+        },
+        {
+          "day": 44,
+          "title": "Karpathy on Dwarkesh, part 1",
+          "items": [
+            {
+              "type": "video",
+              "yt": "lXUZvyajciY",
+              "title": "Andrej Karpathy: \"We're Summoning Ghosts, Not Building Animals\" (part 1)",
+              "by": "Dwarkesh Patel",
+              "mins": 50,
+              "end": 3000
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does Karpathy mean by \"summoning ghosts, not building animals\"?",
+              "options": [
+                "AI is haunted",
+                "Today's models come from imitating human text, not from evolution, so they are a very different kind of mind from animals",
+                "AI should be built like robots",
+                "Animals are smarter than AI"
+              ],
+              "answer": 1,
+              "why": "LLMs are digital echoes of human writing, not creatures shaped by evolution and a body."
+            },
+            {
+              "q": "Why does Karpathy think useful AI agents will take years rather than months?",
+              "options": [
+                "Agents still lack important abilities, such as reliability and continual learning",
+                "Agents are illegal",
+                "Nobody is working on them",
+                "Computers are too slow forever"
+              ],
+              "answer": 0,
+              "why": "He sees real progress but many hard problems to solve before agents work like a capable employee."
+            },
+            {
+              "q": "What is in-context learning?",
+              "options": [
+                "Retraining the model overnight",
+                "Learning by reading textbooks in a library",
+                "Learning only from images",
+                "A model picking up a new pattern from examples in its prompt, without changing its weights"
+              ],
+              "answer": 3,
+              "why": "The model adapts within one conversation, using what is in its context window."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Ghosts vs animals?",
+              "back": "Animals are shaped by evolution and bodies; LLMs are trained by imitating human text, making them a different kind of mind."
+            },
+            {
+              "front": "What is in-context learning?",
+              "back": "A model adapting to examples or instructions in its prompt during a conversation, with no weight updates."
+            }
+          ],
+          "prompt": "In what ways does an LLM seem like a person, and in what ways not?"
+        },
+        {
+          "day": 45,
+          "title": "Karpathy on Dwarkesh, part 2",
+          "items": [
+            {
+              "type": "video",
+              "yt": "lXUZvyajciY",
+              "title": "Andrej Karpathy: \"We're Summoning Ghosts, Not Building Animals\" (part 2)",
+              "by": "Dwarkesh Patel",
+              "mins": 50,
+              "start": 3000,
+              "end": 6000
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is a weakness of reinforcement learning that Karpathy points to?",
+              "options": [
+                "It needs no data",
+                "A long attempt gets only a single reward at the end, a thin signal to learn from",
+                "It is too fast",
+                "It only works on images"
+              ],
+              "answer": 1,
+              "why": "Rewarding a whole attempt by its final outcome gives little information about which steps were good."
+            },
+            {
+              "q": "How do humans seem to learn differently from current models?",
+              "options": [
+                "People reflect, review and keep learning from experience over time",
+                "People memorise the whole internet",
+                "People never make mistakes",
+                "There is no difference"
+              ],
+              "answer": 0,
+              "why": "Humans consolidate lessons continuously, while models mostly stop learning after training."
+            },
+            {
+              "q": "What is \"model collapse\" a worry about?",
+              "options": [
+                "Servers falling over",
+                "Models getting physically heavier",
+                "Models trained too much on their own outputs becoming less diverse",
+                "Models being deleted"
+              ],
+              "answer": 2,
+              "why": "Training heavily on model-generated data can narrow what a model produces."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why is RL a thin signal?",
+              "back": "One reward at the end of a long attempt says little about which individual steps helped or hurt."
+            },
+            {
+              "front": "What is continual learning?",
+              "back": "Learning from new experience over time without retraining from scratch, something people do and current models mostly don't."
+            }
+          ],
+          "prompt": "How do you learn from a mistake, and could a model do the same?"
+        },
+        {
+          "day": 46,
+          "title": "Karpathy on Dwarkesh, part 3",
+          "items": [
+            {
+              "type": "video",
+              "yt": "lXUZvyajciY",
+              "title": "Andrej Karpathy: \"We're Summoning Ghosts, Not Building Animals\" (part 3)",
+              "by": "Dwarkesh Patel",
+              "mins": 46,
+              "start": 6000
+            }
+          ],
+          "recall": [
+            {
+              "q": "What lesson does Karpathy draw from self-driving cars?",
+              "options": [
+                "They were solved in a year",
+                "Hardware is the only problem",
+                "They never worked",
+                "Going from an impressive demo to a reliable product takes a very long time"
+              ],
+              "answer": 3,
+              "why": "Each extra level of reliability is hard won, which tempers expectations for agents too."
+            },
+            {
+              "q": "Why is Karpathy interested in education?",
+              "options": [
+                "He wants to help people keep learning and stay capable in a world with powerful AI",
+                "Schools pay best",
+                "He wants to replace teachers with robots",
+                "He dislikes research"
+              ],
+              "answer": 0,
+              "why": "He sees great teaching as a way for humans to keep up and flourish alongside AI."
+            },
+            {
+              "q": "How does Karpathy tend to view AI's effect on the economy?",
+              "options": [
+                "A single overnight jump",
+                "Nothing will change",
+                "More as a continuation of long-running automation than a sudden break",
+                "Only phones will be affected"
+              ],
+              "answer": 2,
+              "why": "He frames AI as part of a long trend of automation that spreads gradually."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is the demo-to-product gap?",
+              "back": "An impressive demo can be far from a product reliable enough for everyday use, as self-driving showed."
+            },
+            {
+              "front": "Why does reliability take so long?",
+              "back": "Each step from 90 to 99 to 99.9 percent reliable demands about as much work as the last."
+            }
+          ],
+          "prompt": "Do you agree that agents will take a decade? One line."
+        },
+        {
+          "day": 47,
+          "title": "Dario Amodei on the exponential, part 1",
+          "items": [
+            {
+              "type": "video",
+              "yt": "n1E9IZfvGMA",
+              "title": "Dario Amodei: \"We Are Near the End of the Exponential\" (part 1)",
+              "by": "Dwarkesh Patel",
+              "mins": 71,
+              "end": 4260
+            }
+          ],
+          "recall": [
+            {
+              "q": "Which company does Dario Amodei lead?",
+              "options": [
+                "Google DeepMind",
+                "Anthropic, the maker of Claude",
+                "Nvidia",
+                "Meta"
+              ],
+              "answer": 1,
+              "why": "Amodei is the CEO and a co-founder of Anthropic."
+            },
+            {
+              "q": "What does \"the exponential\" refer to in AI discussions?",
+              "options": [
+                "A social media trend",
+                "A type of GPU",
+                "A maths exam",
+                "Rapid, compounding growth in AI capability driven by scaling"
+              ],
+              "answer": 3,
+              "why": "Capabilities have grown fast as compute, data and model size have grown."
+            },
+            {
+              "q": "Why do frontier AI labs spend such vast sums?",
+              "options": [
+                "To buy offices",
+                "For advertising only",
+                "Training and running leading models needs enormous amounts of compute",
+                "To pay for coffee"
+              ],
+              "answer": 2,
+              "why": "Compute is the main cost of pushing capabilities forward and serving users."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Who is Dario Amodei?",
+              "back": "CEO and co-founder of Anthropic, the company that makes Claude."
+            },
+            {
+              "front": "What are scaling laws?",
+              "back": "The observed pattern that models get predictably better as compute, data and size increase."
+            }
+          ],
+          "prompt": "If AI keeps improving this fast, what changes first in your life?"
+        },
+        {
+          "day": 48,
+          "title": "Dario Amodei on the exponential, part 2",
+          "items": [
+            {
+              "type": "video",
+              "yt": "n1E9IZfvGMA",
+              "title": "Dario Amodei: \"We Are Near the End of the Exponential\" (part 2)",
+              "by": "Dwarkesh Patel",
+              "mins": 71,
+              "start": 4260
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why might the economic impact of AI lag behind its capabilities?",
+              "options": [
+                "Businesses take time to adopt and reorganise around new technology",
+                "AI cannot do anything useful",
+                "Laws ban AI everywhere",
+                "Computers are too expensive forever"
+              ],
+              "answer": 0,
+              "why": "Diffusion through the economy takes time even when the technology is ready."
+            },
+            {
+              "q": "Which concern is central to Anthropic's public stance?",
+              "options": [
+                "Making AI as fast as possible at any cost",
+                "That powerful AI must be developed safely, with attention to risks and policy",
+                "That AI is a passing fad",
+                "That GPUs are too loud"
+              ],
+              "answer": 1,
+              "why": "Anthropic presents safety and responsible development as core to its mission."
+            },
+            {
+              "q": "Why does it matter who controls the most powerful AI?",
+              "options": [
+                "It doesn't matter",
+                "Only for marketing",
+                "Because of trademark law",
+                "Powerful AI could shift economic and military power, so its governance matters"
+              ],
+              "answer": 3,
+              "why": "Concentrated, highly capable AI raises big questions about security and power."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Capabilities vs diffusion?",
+              "back": "Capabilities are what models can do; diffusion is how fast society actually adopts them. The second usually lags."
+            },
+            {
+              "front": "Why is AI governance debated?",
+              "back": "Powerful AI could shift economic and political power, so who builds and controls it matters."
+            }
+          ],
+          "prompt": "What is one thing you would want AI labs to promise the public?"
+        },
+        {
+          "day": 49,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Catch up on any interview you missed. If you are up to date, write a line comparing how Hassabis, Karpathy and Amodei see the next few years."
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "title": "Right now, and your own map",
+      "days": [
+        {
+          "day": 50,
+          "title": "Recursive self-improvement",
+          "items": [
+            {
+              "type": "video",
+              "yt": "1NHPDzpfR6Y",
+              "title": "Recursive Self-Improvement Has Started",
+              "by": "Dwarkesh Patel",
+              "mins": 44
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does recursive self-improvement mean?",
+              "options": [
+                "A person improving their own habits",
+                "Software that is never updated",
+                "AI systems helping to build better AI systems, which then improve AI further",
+                "Rewriting a book"
+              ],
+              "answer": 2,
+              "why": "The loop of AI improving AI is why some expect progress to speed up."
+            },
+            {
+              "q": "Why would recursive self-improvement speed up progress?",
+              "options": [
+                "Each improvement makes the next one easier or faster",
+                "It reduces the number of researchers",
+                "It removes the need for any computers",
+                "It slows models down"
+              ],
+              "answer": 0,
+              "why": "If better AI makes better AI research, gains can compound."
+            },
+            {
+              "q": "What might limit how fast such a loop runs?",
+              "options": [
+                "Nothing at all",
+                "Real bottlenecks such as compute, energy and the time it takes to run experiments",
+                "The colour of the screen",
+                "The number of emojis"
+              ],
+              "answer": 1,
+              "why": "Even an AI researcher needs chips, power and experiments that take time."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is recursive self-improvement?",
+              "back": "A loop where AI helps build better AI, which in turn improves AI further."
+            },
+            {
+              "front": "What could slow an AI feedback loop?",
+              "back": "Physical bottlenecks like compute, energy and experiment time."
+            }
+          ],
+          "prompt": "Does AI improving AI excite you, worry you, or both? Why?"
+        },
+        {
+          "day": 51,
+          "title": "An honest conversation, part 1",
+          "items": [
+            {
+              "type": "video",
+              "yt": "TbKkN1cesTo",
+              "title": "An Honest Conversation About What's Happening in AI (part 1)",
+              "by": "Dwarkesh Patel",
+              "mins": 48,
+              "end": 2880
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why are benchmark scores alone not enough to judge an AI model?",
+              "options": [
+                "Benchmarks are always secret",
+                "Models cannot take tests",
+                "Benchmarks measure only speed",
+                "High test scores do not always translate into reliable usefulness on real tasks"
+              ],
+              "answer": 3,
+              "why": "Real-world work is messier than a test, so usefulness has to be judged in practice too."
+            },
+            {
+              "q": "What is a sensible way to approach strong claims about AI progress?",
+              "options": [
+                "Believe every headline",
+                "Ignore all news",
+                "Look at the evidence and reasoning, and notice what is still uncertain",
+                "Trust whoever is loudest"
+              ],
+              "answer": 2,
+              "why": "An honest view keeps both the real progress and the open questions in mind."
+            },
+            {
+              "q": "Why do informed people still disagree about where AI is heading?",
+              "options": [
+                "The future depends on open questions that nobody can yet settle",
+                "They have not used AI",
+                "They are paid to disagree",
+                "There is no disagreement"
+              ],
+              "answer": 0,
+              "why": "Timelines, bottlenecks and impacts remain genuinely uncertain."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Benchmarks vs real usefulness?",
+              "back": "A model can ace tests yet stumble on messy real-world tasks; both matter."
+            },
+            {
+              "front": "How to read AI news?",
+              "back": "Ask what the evidence is, what is still uncertain, and who benefits from the claim."
+            }
+          ],
+          "prompt": "What is one AI claim you have heard recently that you now doubt or believe more?"
+        },
+        {
+          "day": 52,
+          "title": "An honest conversation, part 2",
+          "items": [
+            {
+              "type": "video",
+              "yt": "TbKkN1cesTo",
+              "title": "An Honest Conversation About What's Happening in AI (part 2)",
+              "by": "Dwarkesh Patel",
+              "mins": 48,
+              "start": 2880
+            }
+          ],
+          "recall": [
+            {
+              "q": "What makes it hard to predict AI's impact on jobs and society?",
+              "options": [
+                "Impact depends on both capability and how quickly people and businesses adopt it",
+                "AI has no impact",
+                "Only governments use AI",
+                "Jobs never change"
+              ],
+              "answer": 0,
+              "why": "Technology and adoption both move, and at different speeds."
+            },
+            {
+              "q": "Why is it useful to separate hype from real progress?",
+              "options": [
+                "Hype is always correct",
+                "Progress is always exaggerated",
+                "It doesn't matter",
+                "It helps you make good decisions about what to learn and build"
+              ],
+              "answer": 3,
+              "why": "A clear view guards against both panic and complacency."
+            },
+            {
+              "q": "What is a healthy stance for a student watching AI move fast?",
+              "options": [
+                "Panic and give up",
+                "Stay curious, keep learning, and use the tools to build things",
+                "Ignore AI completely",
+                "Wait for it to settle"
+              ],
+              "answer": 1,
+              "why": "Engaging with the tools and fundamentals keeps you adaptable."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why is AI's impact hard to forecast?",
+              "back": "It depends on capabilities, costs and how fast people adopt them, all of which are uncertain."
+            },
+            {
+              "front": "Hype vs progress?",
+              "back": "Hype is claims ahead of evidence; progress is what actually works. Telling them apart guides good decisions."
+            }
+          ],
+          "prompt": "In one line: what is really happening in AI right now, in your view?"
+        },
+        {
+          "day": 53,
+          "title": "Rewatch: intro to large language models",
+          "items": [
+            {
+              "type": "video",
+              "yt": "zjkBMFhNj_g",
+              "title": "[1hr Talk] Intro to Large Language Models (rewatch)",
+              "by": "Andrej Karpathy",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why do larger models trained on more data tend to be better, according to scaling laws?",
+              "options": [
+                "Performance improves predictably as parameters, data and compute increase",
+                "They are not better",
+                "Only the data matters",
+                "Bigger files load faster"
+              ],
+              "answer": 0,
+              "why": "Scaling laws show smooth gains from more scale, which drives the race for compute."
+            },
+            {
+              "q": "What does Karpathy's System 1 vs System 2 comparison point to?",
+              "options": [
+                "Two kinds of GPU",
+                "Models answer instantly by instinct, and a goal is to let them think slowly and deliberately when needed",
+                "Two programming languages",
+                "Two training datasets"
+              ],
+              "answer": 1,
+              "why": "Fast instinct versus slow reasoning is the gap that later thinking models began to close."
+            },
+            {
+              "q": "Why does tool use make LLMs more capable?",
+              "options": [
+                "Tools make the model larger",
+                "Tools remove the need for training",
+                "Tools make the model forget mistakes",
+                "The model can call a calculator, browser or code to do what it is bad at"
+              ],
+              "answer": 3,
+              "why": "Like people, models get much more done by using tools than by working everything out in their head."
+            }
+          ],
+          "cards": [
+            {
+              "front": "System 1 vs System 2 for LLMs?",
+              "back": "System 1 is fast, instinctive token-by-token answering; System 2 is slow, deliberate reasoning, which thinking models aim to add."
+            },
+            {
+              "front": "Why do LLMs use tools?",
+              "back": "Calculators, search and code fill gaps in what the model can do reliably on its own."
+            },
+            {
+              "front": "What security risks do LLMs bring?",
+              "back": "Jailbreaks, prompt injection and poisoned training data can make a model misbehave."
+            }
+          ],
+          "prompt": "What do you understand now that you didn't in week 2?"
+        },
+        {
+          "day": 54,
+          "title": "Demis Hassabis on Lex Fridman, part 1",
+          "items": [
+            {
+              "type": "video",
+              "yt": "-HzgcbRXUK8",
+              "title": "Demis Hassabis: Lex Fridman Podcast #475 (part 1)",
+              "by": "Lex Fridman",
+              "mins": 74,
+              "end": 4440
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why does Hassabis think learning systems can model so much of nature?",
+              "options": [
+                "Nature is random",
+                "Natural systems have structure shaped over time, which learning algorithms can find and model",
+                "Nature is simple",
+                "Only physics can be learned"
+              ],
+              "answer": 1,
+              "why": "Patterns that arose through processes like evolution leave structure that learning can exploit."
+            },
+            {
+              "q": "Why are video generation models interesting beyond making clips?",
+              "options": [
+                "To produce realistic video, they seem to capture something about how the physical world behaves",
+                "They are cheap",
+                "They need no data",
+                "They replace all films"
+              ],
+              "answer": 0,
+              "why": "Generating plausible motion suggests models are learning intuitive physics."
+            },
+            {
+              "q": "What are \"world models\"?",
+              "options": [
+                "Maps of countries",
+                "Weather forecasts only",
+                "Models that learn how an environment works so they can simulate and plan within it",
+                "Globe ornaments"
+              ],
+              "answer": 2,
+              "why": "A good world model lets an AI imagine consequences before acting."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a world model?",
+              "back": "An AI's internal simulation of how an environment works, letting it predict and plan."
+            },
+            {
+              "front": "Why might nature be learnable?",
+              "back": "Natural phenomena have structure shaped over time, which learning algorithms can discover and model efficiently."
+            }
+          ],
+          "prompt": "Which scientific problem would you most like AI to crack?"
+        },
+        {
+          "day": 55,
+          "title": "Demis Hassabis on Lex Fridman, part 2",
+          "items": [
+            {
+              "type": "video",
+              "yt": "-HzgcbRXUK8",
+              "title": "Demis Hassabis: Lex Fridman Podcast #475 (part 2)",
+              "by": "Lex Fridman",
+              "mins": 74,
+              "start": 4440
+            }
+          ],
+          "recall": [
+            {
+              "q": "Which kinds of big problems does Hassabis hope AI can help solve?",
+              "options": [
+                "Only better games",
+                "None",
+                "Social media growth",
+                "Scientific challenges such as disease and energy"
+              ],
+              "answer": 3,
+              "why": "He frames AI as a tool for science, from biology to energy."
+            },
+            {
+              "q": "How does Hassabis tend to talk about the path to AGI?",
+              "options": [
+                "As both a great opportunity and something requiring care and responsibility",
+                "As impossible",
+                "As already finished",
+                "As unimportant"
+              ],
+              "answer": 0,
+              "why": "He balances optimism about benefits with concern about risks."
+            },
+            {
+              "q": "What human qualities does a long conversation like this suggest still matter in an AI age?",
+              "options": [
+                "None",
+                "Typing speed",
+                "Curiosity, creativity and asking good questions",
+                "Memorising facts"
+              ],
+              "answer": 2,
+              "why": "Even with powerful AI, deciding what is worth asking and pursuing stays human."
+            }
+          ],
+          "cards": [
+            {
+              "front": "AI for science, examples?",
+              "back": "Protein structures (AlphaFold), disease research, materials and energy."
+            },
+            {
+              "front": "Hassabis's balance on AGI?",
+              "back": "Optimism about its benefits for science and humanity, combined with a call for care and safety."
+            }
+          ],
+          "prompt": "What will you keep watching or reading about AI after this track?"
+        },
+        {
+          "day": 56,
+          "title": "Wrap-up: your map of AI",
+          "catchup": true,
+          "items": [],
+          "prompt": "Wrap-up, no video. On one page, from memory, draw your map of AI: how models learn, what LLMs are, images and video, agents, GPUs, the big labs, the risks and the jobs. Then ask Claude what is missing."
+        }
+      ]
+    }
+  ]
+}

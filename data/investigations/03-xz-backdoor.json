@@ -1,0 +1,64 @@
+{
+  "id": "xz-backdoor",
+  "n": 3,
+  "date": "29 March 2024",
+  "title": "The xz backdoor: half a second",
+  "field": "security",
+  "hook": "A developer noticed his SSH logins had become about half a second slower, and pulled the thread on a years-long plot to backdoor much of the Linux world.",
+  "setting": [
+    "xz Utils is a small, unglamorous compression tool. Its library, liblzma, squeezes data in the background on almost every Linux system. Like a lot of open-source plumbing, it was maintained for years mostly by one volunteer, Lasse Collin, in his spare time.",
+    "SSH is how administrators log in to servers remotely. Its server program, sshd, guards the front door of millions of machines. Plain OpenSSH does not use liblzma at all, but some Linux distributions patch sshd to talk to systemd, and the systemd library does use liblzma. That indirect link is easy to forget.",
+    "In March 2024 Andres Freund, a Microsoft engineer, was testing software on Debian's unstable \"sid\" branch, where new package versions land first. Something small felt off."
+  ],
+  "timeline": [
+    { "t": "Oct 2021", "text": "A newcomer calling themself \"Jia Tan\" sends a first, harmless patch to the xz mailing list." },
+    { "t": "2022", "text": "New accounts complain loudly that xz patches are too slow and push Lasse Collin to hand over maintainership. He replies that his capacity has been limited by long-term mental health issues." },
+    { "t": "Late 2022", "text": "Jia Tan is listed as a co-maintainer and gets commit access." },
+    { "t": "Mar 2023", "text": "Jia Tan tags and builds their first xz release." },
+    { "t": "24 Feb 2024", "text": "xz 5.6.0 is released by Jia Tan. Version 5.6.1 follows on 9 March." },
+    { "t": "28 Mar 2024", "text": "Freund privately alerts Debian and the Linux distributions' security list." },
+    { "t": "29 Mar 2024", "text": "Freund posts his findings publicly. Distributions roll back to older xz the same day." }
+  ],
+  "clues": [
+    "On the affected machine, a failed SSH login took about 0.8 seconds instead of about 0.3, and sshd was using a surprising amount of CPU.",
+    "Valgrind, a memory-checking tool, reported errors in liblzma that pointed into code that should not have been running during an SSH login.",
+    "The xz source code on the public git repository looked clean. But the release tarballs, the downloadable archives distributions actually build from, contained an extra build script.",
+    "Two \"test files\" committed months earlier, supposedly corrupt compressed data for testing, were not used by any test.",
+    "The person who made those releases had spent over two years earning trust, while other accounts pressured the original maintainer to share control."
+  ],
+  "question": "What was behind the slow logins?",
+  "options": [
+    { "text": "A trusted maintainer deliberately planted a hidden backdoor aimed at sshd", "correct": true, "feedback": "Right: a patient social-engineering campaign put an attacker in charge of releases, then hid a backdoor in the build." },
+    { "text": "A performance bug in the new xz compression code", "correct": false, "feedback": "Ordinary bugs do not hide in tarballs only, check for sshd by name, or switch off under debuggers." },
+    { "text": "Debian's patch to sshd introduced a memory leak", "correct": false, "feedback": "The patch only created the path to liblzma; the malicious code came from upstream xz release tarballs." },
+    { "text": "A hacker broke into the xz GitHub account and slipped in code overnight", "correct": false, "feedback": "No break-in was needed: \"Jia Tan\" had legitimately been given maintainer access after years of building trust." }
+  ],
+  "reveal": [
+    "Over about two and a half years, \"Jia Tan\" became a helpful contributor, then a co-maintainer, then the person making releases. Along the way, other accounts pressured the exhausted original maintainer to hand over more control, which looks in hindsight like a coordinated push. Who was really behind \"Jia Tan\" is still unknown.",
+    "The backdoor was hidden in layers. Its payload sat inside binary \"test files\" in the repository. A modified build script, `build-to-host.m4`, appeared only in the release tarballs, not in git, so reading the source online showed nothing. When distributions built the package on x86-64 Linux, that script quietly unpacked the hidden code and stitched it into liblzma.",
+    "Once inside sshd's process, through the systemd link, the code hijacked a function that sshd uses to check RSA keys during login, `RSA_public_decrypt`. Later analysis found it would run commands for whoever held one specific private key: a master key to any affected server. The hidden code's setup work, done each time sshd started handling a login, is what cost the extra half second. It also stayed quiet under some debugging setups to avoid being noticed.",
+    "It was caught early. The bad versions, 5.6.0 and 5.6.1, had mostly reached only testing and pre-release editions of distributions such as Debian and Fedora. Had they shipped in stable releases, a huge share of internet servers could have had a secret door. It was rated CVSS 10.0, the highest severity."
+  ],
+  "lessons": [
+    "Unexplained slowness is a signal: investigate small anomalies.",
+    "Build from the reviewed source, and check that release archives match the repository.",
+    "Critical open-source projects need funding and more than one maintainer; burnout is a security risk.",
+    "Every library pulled into a process, even indirectly, is part of its attack surface."
+  ],
+  "impact": "A near-miss: a backdoor in core Linux plumbing was found weeks after release, before it reached most stable systems.",
+  "sources": [
+    { "title": "Andres Freund: backdoor in upstream xz/liblzma (oss-security, 29 March 2024)", "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4" },
+    { "title": "Russ Cox: Timeline of the xz open source attack", "url": "https://research.swtch.com/xz-timeline" },
+    { "title": "XZ Utils backdoor, Wikipedia", "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor" }
+  ],
+  "recall": [
+    { "q": "How did the attacker get their code into xz?", "options": ["By stealing the maintainer's password", "By slowly earning trust until they were a maintainer making releases", "By exploiting a bug in GitHub", "By bribing a distribution"], "answer": 1, "why": "It was social engineering over years, not a break-in." },
+    { "q": "Why did reading the xz source on git not reveal the backdoor?", "options": ["The code was encrypted with a password", "Git deletes suspicious files", "The trigger script lived only in the release tarballs, with the payload disguised as test files", "The backdoor was added by Debian"], "answer": 2, "why": "Distributions built from tarballs that differed from what reviewers saw in the repository." },
+    { "q": "How could a compression library affect SSH logins at all?", "options": ["Some distributions link sshd to systemd, which loads liblzma", "SSH compresses passwords with xz", "xz replaces OpenSSH during installation", "It cannot; the slowdown was a coincidence"], "answer": 0, "why": "An indirect dependency put liblzma's code inside the sshd process." }
+  ],
+  "cards": [
+    { "front": "What is a software supply-chain attack?", "back": "Attacking the tools or libraries that software is built from, so the poison reaches everyone downstream. The xz backdoor is a textbook case." },
+    { "front": "What is a backdoor?", "back": "A hidden way to get into a system that bypasses normal security. The xz backdoor let the holder of one private key run commands on affected SSH servers." },
+    { "front": "Why are single-maintainer projects risky?", "back": "One tired volunteer can be pressured or deceived. The xz attacker exploited exactly that to take over releases." }
+  ]
+}
