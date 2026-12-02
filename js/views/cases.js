@@ -73,7 +73,7 @@ export async function caseView(root, id) {
       h('h3', {}, 'Check yourself'), recallQuiz(key, x.recall, () => {
         if (store.markDone(key, 20)) { const n = ensureCards(C.cardsOf(key, x.cards).map(c => ({ ...c, src: x.title }))); toast(`Case closed. ${n} cards added.`); }
       }),
-      journalBox(key, 'Which lesson would you apply to your own code?'));
+      (store.get().settings.showJournal !== false ? journalBox(key, 'Which lesson would you apply to your own code?') : null));
   }
   if (chosen != null) reveal();
 }

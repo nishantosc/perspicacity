@@ -82,8 +82,9 @@ export function videoBlock(item, { onWatched } = {}) {
       activePlayers.add(rec);
       player = new YT.Player(holder.id, {
         videoId: item.yt, host: 'https://www.youtube-nocookie.com',
-        playerVars: { start: Math.floor(startAt), end: item.end || undefined, autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+        playerVars: { start: Math.floor(startAt), end: item.end || undefined, autoplay: store.get().settings.autoplay === false ? 0 : 1, rel: 0, playsinline: 1, modestbranding: 1 },
         events: {
+          onReady: () => { const sp = store.get().settings.videoSpeed || 1; if (sp !== 1) try { player.setPlaybackRate(sp); } catch { } },
           onStateChange: e => {
             clearInterval(timer);
             if (e.data === YT.PlayerState.PLAYING) timer = setInterval(() => {

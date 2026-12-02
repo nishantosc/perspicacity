@@ -61,6 +61,6 @@ export async function paperView(root, id) {
     },
   }, icon('check'), 'Mark as read');
   const done = h('div', { class: 'row' }, store.isDone(key) ? h('p', { class: 'good' }, icon('circle-check'), ' Read') : finish);
-  root.append(sec('Check yourself', 'brain', recallQuiz(key, p.recall), journalBox(key, 'What would the world look like without this paper?'), done));
+  root.append(sec('Check yourself', 'brain', recallQuiz(key, p.recall), (store.get().settings.showJournal !== false ? journalBox(key, 'What would the world look like without this paper?') : null), done));
   return () => cleanup?.();
 }

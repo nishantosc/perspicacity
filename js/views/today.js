@@ -20,14 +20,24 @@ export async function todayView(root) {
       h('span', { class: 'chip', title: 'Level' }, icon('star'), `Level ${lv.lvl}`)),
     h('div', { class: 'bar', title: `${lv.into} / ${lv.need} XP to next level` }, h('div', { style: { width: `${Math.round(100 * lv.into / lv.need)}%` } }))));
 
-  const { day, index, total, doneCount } = await P.nextDay();
-  if (day) root.append(await missionCard(day, index, total, doneCount, root));
+  const { day, index, total, doneCount, doneToday, limitReached } = await P.nextDay();
+  if (day && limitReached) root.append(h('section', { class: 'card mission center' },
+    h('h2', {}, icon('confetti'), " Today's mission is done"),
+    h('p', { class: 'muted' }, `You finished ${doneToday} mission${doneToday > 1 ? 's' : ''} today. Tomorrow: ${day.title}.`),
+    h('div', { class: 'row center' },
+      h('button', { class: 'btn', onclick: () => { P.allowMoreToday(); root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })); } }, icon('player-track-next'), 'Keep going anyway'),
+      h('a', { class: 'btn', href: '#/recall' }, icon('cards'), 'Review cards')),
+    h('p', { class: 'muted small' }, 'Change how many missions you get per day in Settings.')));
+  else if (day) root.append(await missionCard(day, index, total, doneCount, root));
   else if (!total) root.append(h('section', { class: 'card mission' }, h('h2', {}, 'Welcome'), h('p', { class: 'muted' }, 'Your daily missions will appear here as soon as the first track is published.')));
   else root.append(await rotationCard());
 
-  const side = h('div', { class: 'grid2' });
-  side.append(await paperCard(), await invCard(), recallCard());
-  root.append(h('h2', { class: 'section-title' }, 'Also this week'), side);
+  if (s.settings.showSide !== false) {
+    const side = h('div', { class: 'grid2' });
+    if ((s.settings.papersPerWeek ?? 1) >= 0) side.append(await paperCard());
+    side.append(await invCard(), recallCard());
+    root.append(h('h2', { class: 'section-title' }, 'Also this week'), side);
+  }
 }
 
 async function missionCard(day, index, total, doneCount, root) {
@@ -55,19 +65,20 @@ async function missionCard(day, index, total, doneCount, root) {
   card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '1'), 'Watch'), list);
 
   const status = h('p', { class: 'muted small' });
+  const needRecall = store.get().settings.requireRecall !== false;
   const refresh = () => {
     const c = store.get().checks[key] || [];
     const watched = day.items.every((_, i) => c[i]);
-    const quizzed = quizComplete(key, day.recall.length);
+    const quizzed = !needRecall || quizComplete(key, day.recall.length);
     status.textContent = watched && quizzed ? 'All set. Finish the day to light up a star on your map.' : `${watched ? 'Watched ✓' : 'Tick each item once watched'} · ${quizzed ? 'Recall ✓' : 'Answer the 3 questions'}`;
     finishBtn.classList.toggle('primary', watched && quizzed);
   };
   card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '2'), 'Recall'), recallQuiz(key, day.recall, refresh));
-  card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '3'), 'One line'), journalBox(key, day.prompt));
+  if (store.get().settings.showJournal !== false) card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '3'), 'One line'), journalBox(key, day.prompt));
   const finishBtn = h('button', {
     class: 'btn', onclick: () => {
       const c = store.get().checks[key] || [];
-      if (!day.items.every((_, i) => c[i]) || !quizComplete(key, day.recall.length)) { toast('Watch everything and answer the questions first'); return; }
+      if (!day.items.every((_, i) => c[i]) || (needRecall && !quizComplete(key, day.recall.length))) { toast(needRecall ? 'Watch everything and answer the questions first' : 'Tick each item once watched'); return; }
       finish(day, root);
     },
   }, icon('sparkles'), 'Finish the day');
@@ -83,7 +94,7 @@ function itemBlock(it, key, i, checked) {
   }), i >= 0 ? 'Watched' : 'Optional');
   if (it.type === 'video') {
     const v = videoBlock(it, {
-      onWatched: () => { if (i < 0) return; const cb = tick.querySelector('input'); if (!cb.checked) { cb.checked = true; store.update(s => { (s.checks[key] ||= [])[i] = true; }); cb.dispatchEvent(new Event('change', { bubbles: true })); toast('Marked as watched'); } },
+      onWatched: () => { if (i < 0 || store.get().settings.autoMarkWatched === false) return; const cb = tick.querySelector('input'); if (!cb.checked) { cb.checked = true; store.update(s => { (s.checks[key] ||= [])[i] = true; }); cb.dispatchEvent(new Event('change', { bubbles: true })); toast('Marked as watched'); } },
     });
     v.append(tick);
     return v;
@@ -104,6 +115,9 @@ function finish(day, root) {
 
 async function rotationCard() {
   const field = P.rotationToday();
+  if (field === 'rest') return h('section', { class: 'card mission' }, h('h2', {}, icon('coffee'), ' Rest day'),
+    h('p', { class: 'muted' }, 'Nothing scheduled today. Review a few cards, or browse the library if you feel like it.'),
+    h('div', { class: 'row' }, h('a', { class: 'btn', href: '#/recall' }, icon('cards'), 'Recall'), h('a', { class: 'btn', href: '#/library' }, icon('books'), 'Library')));
   const feed = await C.feed();
   const picks = (feed.items || []).filter(x => field === 'paper' || x.field === field).filter(x => !store.isDone('feed:' + x.id)).slice(0, 3);
   const card = h('section', { class: 'card mission' },
@@ -121,21 +135,21 @@ async function rotationCard() {
 }
 
 async function paperCard() {
-  const { next, wait, done, total } = await P.paperOfWeek();
+  const { next, wait, done, total, perWeek } = await P.paperOfWeek();
   if (!next) return h('div', { class: 'card' }, h('h3', {}, 'Papers'), h('p', { class: 'muted' }, total ? 'All papers read. Impressive.' : 'Papers are on the way.'));
   return h('a', { class: 'card tile', href: `#/paper/${next.id}` },
     h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('file-text'), `Paper ${next.n}`), h('span', { class: 'muted small' }, String(next.year))),
     h('h3', {}, next.title), h('p', { class: 'muted small', html: md(next.hook) }),
-    h('p', { class: 'small' }, wait ? `Weekly pace: next one in ${wait} day${wait > 1 ? 's' : ''} (you can open it anyway)` : next.demo ? 'Includes a playable demo' : 'Story and big idea'),
+    h('p', { class: 'small' }, wait ? `Your pace is ${perWeek} a week: next one in ${wait} day${wait > 1 ? 's' : ''} (you can open it anyway)` : next.demo ? 'Includes a playable demo' : 'Story and big idea'),
     h('p', { class: 'muted small' }, `${done} of ${total} read`));
 }
 async function invCard() {
-  const { next, wait, done, total } = await P.investigationOfWeek();
+  const { next, wait, done, total, perWeek } = await P.investigationOfWeek();
   if (!next) return h('div', { class: 'card' }, h('h3', {}, 'Investigations'), h('p', { class: 'muted' }, total ? 'All cases solved.' : 'Cases are on the way.'));
   return h('a', { class: 'card tile', href: `#/case/${next.id}` },
     h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('search'), `Case ${next.n}`), h('span', { class: 'muted small' }, next.date)),
     h('h3', {}, next.title), h('p', { class: 'muted small', html: md(next.hook) }),
-    h('p', { class: 'small' }, wait ? `Weekly pace: next case in ${wait} day${wait > 1 ? 's' : ''}` : 'Can you find the root cause?'),
+    h('p', { class: 'small' }, wait ? `Your pace is ${perWeek} a week: next case in ${wait} day${wait > 1 ? 's' : ''} (open it anyway if you like)` : 'Can you find the root cause?'),
     h('p', { class: 'muted small' }, `${done} of ${total} solved`));
 }
 function recallCard() {

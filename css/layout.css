@@ -111,3 +111,12 @@ details>summary{list-style:none}details>summary::-webkit-details-marker{display:
 .listen-bar{position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:4;display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.45rem;border:1px solid var(--border);border-radius:var(--radius);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(6px)}
 .speaking{background:color-mix(in srgb,var(--accent) 16%,transparent);border-radius:6px;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent);transition:background .2s}
 .flash .speak{position:absolute;top:.4rem;right:.4rem}
+
+.settings{gap:.2rem}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 0;border-top:1px solid var(--border)}
+.settings h2+.set-row,.settings h2+p+.set-row{border-top:0}
+.set-row select{max-width:52%}
+.set-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
+:root[data-text=small]{font-size:14.5px}:root[data-text=large]{font-size:17.5px}:root[data-text=xl]{font-size:19.5px}
+:root[data-text] body{font-size:1rem}
+.reduce-motion *,.reduce-motion *::before,.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

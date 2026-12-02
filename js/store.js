@@ -5,7 +5,15 @@ const KEY = 'perspicacity.v1';
 const DEFAULT = () => ({
   v: 1,
   created: todayKey(),
-  settings: { theme: 'auto', order: ['ai', 'security', 'systems', 'cloud', 'finance'], weeklyPace: true },
+  settings: {
+    theme: 'auto', textSize: 'normal', reduceMotion: false,
+    order: ['ai', 'security', 'systems', 'cloud', 'finance'], skipFields: [],
+    missionsPerDay: 1, papersPerWeek: 1, casesPerWeek: 1,
+    requireRecall: true, showJournal: true, showSide: true,
+    autoplay: true, videoSpeed: 1, autoMarkWatched: true,
+    sessionSize: 20, rate: 1, voice: '',
+    rotation: null,
+  },
   done: {},        // itemKey -> date done. Keys: day:<track>:<n>, paper:<id>, inv:<id>, lib:<field>:<kind>:<i>, feed:<id>, demo:<id>
   checks: {},      // per-day item checkboxes: day:<track>:<n> -> [true,false,...]
   answers: {},     // recall answers: <ownerKey> -> [chosenIndex,...]
@@ -23,7 +31,11 @@ const listeners = new Set();
 function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY));
-    if (raw && raw.v === 1) return { ...DEFAULT(), ...raw, settings: { ...DEFAULT().settings, ...raw.settings } };
+    if (raw && raw.v === 1) {
+      const st = { ...DEFAULT(), ...raw, settings: { ...DEFAULT().settings, ...raw.settings } };
+      if (raw.settings?.weeklyPace === false && raw.settings.papersPerWeek == null) { st.settings.papersPerWeek = 0; st.settings.casesPerWeek = 0; }
+      return st;
+    }
   } catch { /* fall through */ }
   return DEFAULT();
 }
@@ -71,6 +83,7 @@ export const store = {
     save();
   },
   reset() { state = DEFAULT(); save(); },
+  defaults: DEFAULT,
 };
 
 function bump() { const d = todayKey(); state.activity[d] = (state.activity[d] || 0) + 1; }

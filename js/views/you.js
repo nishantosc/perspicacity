@@ -2,7 +2,7 @@ import { h, icon, md, toast, todayKey, addDays, FIELDS, fieldChip, fmtMins, esc 
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { deckStats } from '../srs.js';
-import { voices, canSpeak, speakOnce } from '../listen.js';
+import { voices, canSpeak, speakOnce, listenBar } from '../listen.js';
 
 // ---------- You: level, heatmap, map of computing, links ----------
 export async function youView(root) {
@@ -144,7 +144,7 @@ export async function libraryView(root) {
     });
   };
   ['all', ...libs.map(l => l.field)].forEach(f => filt.append(h('button', { class: 'btn small' + (f === current ? ' primary' : ''), onclick: e => { current = f; filt.querySelectorAll('button').forEach(b => b.classList.remove('primary')); e.currentTarget.classList.add('primary'); draw(); } }, f === 'all' ? 'All' : FIELDS[f]?.name || f)));
-  root.append(filt, body); draw();
+  root.append(listenBar(() => body, { label: 'Listen to the library' }), filt, body); draw();
 }
 
 // ---------- Timeline + ordering game ----------
@@ -153,10 +153,12 @@ export async function timelineView(root) {
   root.append(h('h1', {}, 'Timeline'));
   if (!ev.length) { root.append(h('p', { class: 'muted' }, 'The timeline is being written.')); return; }
   root.append(orderGame(ev));
+  const tlRoot = h('div');
   const list = h('ol', { class: 'tl' });
   ev.forEach(e => list.append(h('li', {}, h('span', { class: 'tl-year mono' }, String(e.year)), h('div', {}, h('strong', {}, e.title), ' ', fieldChip(e.field), h('p', { class: 'muted small', html: md(e.text) }),
     e.ref ? h('a', { class: 'small', href: e.ref.startsWith('paper:') ? '#/paper/' + e.ref.slice(6) : e.ref.startsWith('inv:') ? '#/case/' + e.ref.slice(4) : e.ref }, 'Open') : null))));
-  root.append(h('section', { class: 'card' }, h('h2', {}, 'Everything, in order'), list));
+  tlRoot.append(h('section', { class: 'card' }, h('h2', {}, 'Everything, in order'), list));
+  root.append(listenBar(() => tlRoot, { label: 'Listen to the timeline' }), tlRoot);
 }
 function orderGame(ev) {
   const sec = h('section', { class: 'card' }, h('h2', {}, icon('arrows-sort'), ' Put these in order'), h('p', { class: 'muted small' }, 'Oldest at the top. Use the arrows, then check.'));
@@ -203,43 +205,91 @@ const refLabel = r => r.startsWith('day:') ? `Day ${r.split(':')[2]} (${FIELDS[r
 function download(name, text) { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/markdown' })), download: name }); document.body.append(a); a.click(); a.remove(); }
 
 // ---------- Settings ----------
+// Small builders so every option saves instantly.
+const setVal = (k, v) => store.update(st => { st.settings[k] = v; });
+function choice(label, k, opts, hint, after) {
+  const cur = store.get().settings[k];
+  const sel = h('select', { 'aria-label': label, onchange: e => { const raw = e.target.value; setVal(k, /^-?\d+(\.\d+)?$/.test(raw) ? +raw : raw); after?.(); } },
+    opts.map(([v, t]) => h('option', { value: v, selected: String(cur) === String(v) }, t)));
+  return h('div', { class: 'set-row' }, h('div', {}, h('div', {}, label), hint ? h('div', { class: 'muted small' }, hint) : null), sel);
+}
+function toggle(label, k, hint, after) {
+  const cb = h('input', { type: 'checkbox', role: 'switch', checked: store.get().settings[k] !== false, onchange: e => { setVal(k, e.target.checked); after?.(); } });
+  return h('label', { class: 'set-row' }, h('div', {}, h('div', {}, label), hint ? h('div', { class: 'muted small' }, hint) : null), cb);
+}
+const nums = (arr, unit = '') => arr.map(n => [n, n === 0 ? 'No limit' : `${n}${unit}`]);
+
 export function settingsView(root) {
   const s = store.get();
-  const theme = h('select', { 'aria-label': 'Theme', onchange: e => { store.update(st => { st.settings.theme = e.target.value; }); applyTheme(); } },
-    ['auto', 'light', 'dark'].map(t => h('option', { value: t, selected: s.settings.theme === t }, t[0].toUpperCase() + t.slice(1))));
-  const pace = h('input', { type: 'checkbox', checked: s.settings.weeklyPace, onchange: e => store.update(st => { st.settings.weeklyPace = e.target.checked; }) });
   const orderList = h('div', { class: 'stack tight' });
-  const drawOrder = () => orderList.replaceChildren(...store.get().settings.order.map((f, i, arr) => h('div', { class: 'row' },
-    h('button', { class: 'btn small', 'aria-label': 'Move up', onclick: () => { if (i) store.update(st => { const o = st.settings.order; [o[i - 1], o[i]] = [o[i], o[i - 1]]; }); drawOrder(); } }, icon('chevron-up')),
-    h('button', { class: 'btn small', 'aria-label': 'Move down', onclick: () => { if (i < arr.length - 1) store.update(st => { const o = st.settings.order; [o[i + 1], o[i]] = [o[i], o[i + 1]]; }); drawOrder(); } }, icon('chevron-down')),
-    fieldChip(f))));
+  const drawOrder = () => orderList.replaceChildren(...store.get().settings.order.map((f, i, arr) => {
+    const skipped = (store.get().settings.skipFields || []).includes(f);
+    return h('div', { class: 'row' },
+      h('button', { class: 'btn small', 'aria-label': 'Move up', onclick: () => { if (i) store.update(st => { const o = st.settings.order; [o[i - 1], o[i]] = [o[i], o[i - 1]]; }); drawOrder(); } }, icon('chevron-up')),
+      h('button', { class: 'btn small', 'aria-label': 'Move down', onclick: () => { if (i < arr.length - 1) store.update(st => { const o = st.settings.order; [o[i + 1], o[i]] = [o[i], o[i + 1]]; }); drawOrder(); } }, icon('chevron-down')),
+      fieldChip(f),
+      h('label', { class: 'tick small' }, h('input', { type: 'checkbox', checked: !skipped, onchange: e => { store.update(st => { const sk = new Set(st.settings.skipFields || []); e.target.checked ? sk.delete(f) : sk.add(f); st.settings.skipFields = [...sk]; }); } }), 'include'));
+  }));
   drawOrder();
+
+  const rot = s.settings.rotation || ['history', 'ai', 'security', 'systems', 'cloud', 'finance', 'paper'];
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const rotOpts = [...Object.keys(FIELDS).map(f => [f, FIELDS[f].name]), ['paper', 'Paper day'], ['rest', 'Rest day']];
+  const rotation = h('div', { class: 'stack tight' }, DAYS.map((d, i) => h('div', { class: 'set-row' }, h('div', {}, d),
+    h('select', { 'aria-label': d, onchange: e => store.update(st => { const r = [...(st.settings.rotation || rot)]; r[i] = e.target.value; st.settings.rotation = r; }) },
+      rotOpts.map(([v, t]) => h('option', { value: v, selected: rot[i] === v }, t))))));
+
   const code = h('textarea', { 'aria-label': 'Progress code', placeholder: 'Paste a progress code here to import it' });
+  const sec = (title, ...kids) => h('section', { class: 'card stack settings' }, h('h2', {}, title), ...kids);
+
   root.append(h('a', { class: 'back', href: '#/you' }, icon('arrow-left'), 'You'), h('h1', {}, 'Settings'),
-    h('section', { class: 'card stack' }, h('h2', {}, 'Look'), h('label', { class: 'row' }, 'Theme ', theme)),
+    h('p', { class: 'muted small' }, 'Everything saves as you change it.'),
+    sec('Daily missions',
+      choice('Missions per day', 'missionsPerDay', [[1, '1 a day'], [2, '2 a day'], [3, '3 a day'], [5, '5 a day'], [99, 'Unlimited']], 'How many track days you can finish in one day before Today says you’re done.'),
+      toggle('Recall questions required', 'requireRecall', 'Answer the 3 questions before you can finish a day.'),
+      toggle('Journal line', 'showJournal', 'Show the one-line journal box on days, papers and cases.'),
+      toggle('Show “Also this week”', 'showSide', 'Paper, case and recall cards under the mission.')),
+    sec('Weekly series',
+      choice('Papers per week', 'papersPerWeek', nums([1, 2, 3, 5, 7, 0]), 'A paper unlocks once you’re under this number for the past 7 days.'),
+      choice('Cases per week', 'casesPerWeek', nums([1, 2, 3, 5, 7, 0]), 'Same rule for investigations.')),
+    sec('Videos',
+      toggle('Autoplay when you tap a video', 'autoplay'),
+      choice('Playback speed', 'videoSpeed', [[0.75, '0.75×'], [1, '1×'], [1.25, '1.25×'], [1.5, '1.5×'], [1.75, '1.75×'], [2, '2×']], 'Applied when an embedded video starts.'),
+      toggle('Mark as watched when a video ends', 'autoMarkWatched')),
     canSpeak() ? listenSettings() : null,
-    h('section', { class: 'card stack' }, h('h2', {}, 'Pace'), h('label', { class: 'row' }, pace, 'Weekly pace for papers and cases (one a week)'),
-      h('p', { class: 'muted small' }, 'Catch-up order (one field at a time):'), orderList),
-    h('section', { class: 'card stack' }, h('h2', {}, 'Move progress between devices'),
+    sec('Recall deck',
+      choice('Cards per session', 'sessionSize', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [0, 'All due cards']], 'How many due cards one Recall session shows.')),
+    sec('Catch-up order and fields', h('p', { class: 'muted small' }, 'Tracks run one field at a time in this order. Untick a field to skip its track, papers and cases.'), orderList),
+    sec('Stay-current rotation', h('p', { class: 'muted small' }, 'After the catch-up, each weekday brings fresh content from one field.'), rotation),
+    sec('Look',
+      choice('Theme', 'theme', [['auto', 'Match device'], ['light', 'Light'], ['dark', 'Dark']], null, applyTheme),
+      choice('Text size', 'textSize', [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra large']], null, applyTheme),
+      toggle('Reduce motion', 'reduceMotion', 'Turns off animations and smooth scrolling.', applyTheme)),
+    sec('Move progress between devices',
       h('p', { class: 'muted small' }, 'Your progress is stored only in this browser. Copy the code on one device and import it on the other.'),
       h('div', { class: 'row' },
         h('button', { class: 'btn', onclick: async () => { const c = store.exportCode(); try { await navigator.clipboard.writeText(c); toast('Progress code copied'); } catch { code.value = c; toast('Code shown below. Copy it manually.'); } } }, icon('copy'), 'Copy my code'),
-        h('button', { class: 'btn', onclick: () => { try { store.importCode(code.value); toast('Progress imported'); location.hash = '#/'; } catch (e) { toast('That code didn’t work: ' + e.message); } } }, icon('upload'), 'Import code')),
+        h('button', { class: 'btn', onclick: () => { try { store.importCode(code.value); applyTheme(); toast('Progress imported'); location.hash = '#/'; } catch (e) { toast('That code didn’t work: ' + e.message); } } }, icon('upload'), 'Import code'),
+        h('button', { class: 'btn', onclick: () => download('perspicacity-progress.txt', store.exportCode()) }, icon('download'), 'Download backup')),
       code),
-    h('section', { class: 'card stack' }, h('h2', {}, 'Danger zone'),
-      h('button', { class: 'btn', onclick: () => { if (confirm('Erase all progress on this device? This cannot be undone.')) { store.reset(); toast('Progress erased'); location.hash = '#/'; } } }, icon('trash'), 'Erase all progress')),
-    h('p', { class: 'muted small center' }, 'Perspicacity · content verified by hand · ', h('a', { href: 'https://github.com/nishantosc/perspicacity', target: '_blank', rel: 'noopener' }, 'source')));
+    sec('Danger zone',
+      h('div', { class: 'row' },
+        h('button', { class: 'btn', onclick: () => { if (confirm('Reset all settings to their defaults? Your progress stays.')) { store.update(st => { const keep = { voice: st.settings.voice }; st.settings = { ...store.defaults().settings, ...keep }; }); applyTheme(); location.reload(); } } }, icon('restore'), 'Reset settings'),
+        h('button', { class: 'btn', onclick: () => { if (confirm('Erase all progress on this device? This cannot be undone.')) { store.reset(); toast('Progress erased'); location.hash = '#/'; } } }, icon('trash'), 'Erase all progress'))),
+    h('p', { class: 'muted small center' }, 'Perspicacity · ', h('a', { href: 'https://github.com/nishantosc/perspicacity', target: '_blank', rel: 'noopener' }, 'source')));
 }
 function listenSettings() {
   const sel = h('select', { 'aria-label': 'Voice', onchange: e => store.update(st => { st.settings.voice = e.target.value; }) });
   const fill = () => { const vs = voices(); sel.replaceChildren(h('option', { value: '' }, 'Automatic (best available)'), ...vs.map(v => h('option', { value: v.name, selected: store.get().settings.voice === v.name }, `${v.name} (${v.lang})`))); };
   fill(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = fill;
-  return h('section', { class: 'card stack' }, h('h2', {}, 'Listen mode'),
+  return h('section', { class: 'card stack settings' }, h('h2', {}, 'Listen mode'),
     h('p', { class: 'muted small' }, 'Papers, cases and daily missions have a Listen button that reads the text aloud with your device’s voices. Natural or Online voices sound best; on Android, Google voices; on iPhone, download an enhanced voice in Settings › Accessibility › Spoken content.'),
     h('label', { class: 'row' }, 'Voice ', sel),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speakOnce('This is how Perspicacity will sound when it reads to you.') }, icon('volume'), 'Test voice')));
 }
 export function applyTheme() {
-  const t = store.get().settings.theme;
-  if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  const st = store.get().settings, el = document.documentElement;
+  if (st.theme === 'auto') delete el.dataset.theme; else el.dataset.theme = st.theme;
+  el.dataset.text = st.textSize || 'normal';
+  el.classList.toggle('reduce-motion', !!st.reduceMotion);
 }

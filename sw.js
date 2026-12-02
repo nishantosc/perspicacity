@@ -1,5 +1,5 @@
 // Offline support: app shell cached on install, content cached as it is used.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = ['./', 'index.html', 'css/app.css', 'css/layout.css', 'js/app.js', 'js/util.js', 'js/store.js', 'js/srs.js', 'js/content.js', 'js/plan.js',
   'js/components.js', 'js/listen.js', 'js/views/today.js', 'js/views/papers.js', 'js/views/cases.js', 'js/views/recall.js', 'js/views/you.js', 'icon.svg', 'manifest.webmanifest'];
 

@@ -29,5 +29,7 @@ export async function recallView(root) {
       h('button', { class: 'btn', onclick: () => { root.querySelector('.card.center')?.replaceWith(swipeDeck([...cards.values()].filter(c => store.get().cards[c.id]).slice(0, 20))); } }, icon('refresh'), 'Practise 20 cards')));
     return;
   }
-  root.append(swipeDeck(due));
+  const size = store.get().settings.sessionSize || 0;
+  if (size && due.length > size) root.append(h('p', { class: 'muted small' }, `Showing ${size} of ${due.length} due cards (change the session size in Settings).`));
+  root.append(swipeDeck(size ? due.slice(0, size) : due));
 }

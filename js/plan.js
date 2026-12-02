@@ -1,33 +1,47 @@
 // What should the learner do next? Self-paced: missing a day never breaks the plan.
+// Every pace rule here reads from Settings, so the learner controls it.
 import * as C from './content.js';
 import { store } from './store.js';
 import { todayKey, daysBetween } from './util.js';
 
+const set = () => store.get().settings;
+
 export async function allDays() {
   const ts = await C.tracks();
-  const order = store.get().settings.order;
-  const sorted = [...ts].sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99);
-  return sorted.flatMap(C.trackDays);
+  const { order, skipFields = [] } = set();
+  const rank = id => { const i = order.indexOf(id); return i < 0 ? 99 : i; };
+  return [...ts].filter(t => !skipFields.includes(t.field)).sort((a, b) => rank(a.id) - rank(b.id)).flatMap(C.trackDays);
 }
 
 export async function nextDay() {
   const days = await allDays();
   const i = days.findIndex(d => !store.isDone(d.key));
-  return { day: i < 0 ? null : days[i], index: i, total: days.length, doneCount: days.filter(d => store.isDone(d.key)).length };
+  const today = todayKey();
+  const doneToday = days.filter(d => store.get().done[d.key] === today && !d.catchup).length;
+  const limit = set().missionsPerDay || 1;
+  return {
+    day: i < 0 ? null : days[i], index: i, total: days.length,
+    doneCount: days.filter(d => store.isDone(d.key)).length,
+    doneToday, limitReached: doneToday >= limit && !sessionStorage.getItem('pp.more.' + today),
+  };
 }
+export function allowMoreToday() { sessionStorage.setItem('pp.more.' + todayKey(), '1'); }
 
-// Weekly cadence for side tracks: the next item unlocks 7 days after the previous one was finished.
-function weekly(items, prefix) {
+// Side series (papers, cases): N per rolling 7 days, set in Settings. 0 means "no limit".
+function weekly(items, prefix, perWeek) {
   const s = store.get();
-  const next = items.find(x => !s.done[`${prefix}:${x.id}`]);
-  const doneDates = items.map(x => s.done[`${prefix}:${x.id}`]).filter(Boolean).sort();
-  const last = doneDates[doneDates.length - 1];
-  const wait = s.settings.weeklyPace && last ? Math.max(0, 7 - daysBetween(last, todayKey())) : 0;
-  return { next, wait, done: doneDates.length, total: items.length };
+  const pool = items.filter(x => !(s.settings.skipFields || []).includes(x.field) || s.done[`${prefix}:${x.id}`]);
+  const next = pool.find(x => !s.done[`${prefix}:${x.id}`]);
+  const doneDates = pool.map(x => s.done[`${prefix}:${x.id}`]).filter(Boolean).sort();
+  const today = todayKey();
+  const recent = doneDates.filter(d => daysBetween(d, today) < 7);
+  let wait = 0;
+  if (perWeek > 0 && recent.length >= perWeek) wait = Math.max(1, 7 - daysBetween(recent[recent.length - perWeek], today));
+  return { next, wait, done: doneDates.length, total: pool.length, perWeek };
 }
-export async function paperOfWeek() { return weekly(await C.papers(), 'paper'); }
-export async function investigationOfWeek() { return weekly(await C.investigations(), 'inv'); }
+export async function paperOfWeek() { return weekly(await C.papers(), 'paper', set().papersPerWeek ?? 1); }
+export async function investigationOfWeek() { return weekly(await C.investigations(), 'inv', set().casesPerWeek ?? 1); }
 
-// Phase 2 rotation: one field per weekday once catch-up is complete.
-export const ROTATION = ['history', 'ai', 'security', 'systems', 'cloud', 'finance', 'paper']; // Sun..Sat
-export function rotationToday() { return ROTATION[new Date().getDay()]; }
+// Phase 2 rotation: one field per weekday once catch-up is complete (editable in Settings).
+export const DEFAULT_ROTATION = ['history', 'ai', 'security', 'systems', 'cloud', 'finance', 'paper']; // Sun..Sat
+export function rotationToday() { return (set().rotation || DEFAULT_ROTATION)[new Date().getDay()]; }
