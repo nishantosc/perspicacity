@@ -1,0 +1,61 @@
+{
+  "id": "cloudflare-regex-2019",
+  "n": 17,
+  "date": "2 July 2019",
+  "title": "Cloudflare: one regex, every CPU",
+  "field": "cloud",
+  "hook": "A single new line in a firewall rule sent processors around the world to nearly 100 percent, and a big slice of the web started showing error pages.",
+  "setting": [
+    "Cloudflare sits in front of millions of websites. When you visit one, your request often goes first to a Cloudflare server in a data centre near you, which speeds it up and filters out attacks before passing it on.",
+    "Part of that filtering is a Web Application Firewall (WAF). It checks each request against rules, many written as regular expressions: compact patterns that match text, such as 'something that looks like an attempt to inject JavaScript'. New attacks appear constantly, so Cloudflare updates its WAF rules often.",
+    "Because speed matters against fresh attacks, WAF rule changes could be pushed to every Cloudflare server worldwide within seconds. Ordinary software releases went out gradually, but these rules did not."
+  ],
+  "timeline": [
+    { "t": "13:31 UTC", "text": "An engineer merges a change containing a new WAF rule, after review and approval." },
+    { "t": "13:37", "text": "The build and automated tests pass." },
+    { "t": "13:42", "text": "The rule is deployed worldwide. It is meant to run in 'simulate' mode, logging matches without blocking anything." },
+    { "t": "Within moments", "text": "CPU usage on servers handling web traffic jumps toward 100 percent around the world. Visitors to Cloudflare-protected sites get 502 Bad Gateway errors." },
+    { "t": "14:07", "text": "Engineers globally switch off the WAF's managed rules." },
+    { "t": "14:09", "text": "Traffic and CPU levels return to normal worldwide." },
+    { "t": "14:52", "text": "After the cause is confirmed and fixed, the WAF is switched back on." }
+  ],
+  "clues": [
+    "The trouble started the instant the new WAF rule was deployed, even though it was only in simulate mode.",
+    "Every server spiked at once, in every country, because the rule went everywhere at once.",
+    "The new rule contained the pattern .*(?:.*=.*), which means roughly 'anything, then anything, an equals sign, then anything'.",
+    "Cloudflare's WAF used a regex engine that tries possibilities one by one and backs up when they fail.",
+    "A safeguard that would have limited how much CPU a rule could use had been removed by mistake a few weeks earlier."
+  ],
+  "question": "Why did one WAF rule take down so much of Cloudflare?",
+  "options": [
+    { "text": "A huge DDoS attack overwhelmed the servers at the same moment", "correct": false, "feedback": "The CPUs were busy running Cloudflare's own new rule, not fighting off an attack." },
+    { "text": "The rule blocked all legitimate traffic by mistake", "correct": false, "feedback": "The rule was in simulate mode and blocked nothing; the problem was how much work it took to evaluate." },
+    { "text": "The regex caused catastrophic backtracking, and it was deployed everywhere at once with no CPU limit", "correct": true, "feedback": "Right: the pattern made the engine try enormous numbers of combinations, on every server simultaneously." },
+    { "text": "A hardware failure in Cloudflare's main data centre", "correct": false, "feedback": "Every data centre was affected at once, which points to software pushed everywhere, not one failed site." }
+  ],
+  "reveal": [
+    "A backtracking regex engine tries to match a pattern by guessing how much text each part should swallow, and when a guess fails, it backs up and tries another. Patterns like .*(?:.*=.*), with several 'match anything' parts in a row, give the engine a huge number of ways to split the input. On some inputs the work grows much faster than the length of the text. This is called catastrophic backtracking.",
+    "Cloudflare's WAF ran on PCRE, a backtracking engine with no built-in protection against runaway patterns. Simulate mode still evaluated the rule on every request, so every core handling HTTP traffic burned its time on regex matching. Front-line servers could not reach the processes serving traffic and returned 502 errors. A protection that limited excessive CPU use by rules had been removed by accident during a refactor weeks earlier, and WAF rules skipped the staged rollout used for other software.",
+    "Engineers found the WAF was the culprit and switched off its managed rules globally at 14:07, about 27 minutes after deployment. Cloudflare published a detailed postmortem. Its fixes included restoring the CPU protection, checking all 3,868 managed rules for backtracking, adding performance tests for rules, moving to a regex engine with run-time guarantees such as RE2 or Rust's, and rolling out rule changes in stages."
+  ],
+  "lessons": [
+    "Regular expressions can take far longer than expected on some inputs; use engines with time guarantees where possible.",
+    "Roll out changes in stages, even 'just configuration', so one bad change cannot hit everything at once.",
+    "Test performance, not just correctness.",
+    "Keep safety limits in place, and check that refactors do not quietly remove them."
+  ],
+  "impact": "About 27 minutes of 502 errors for websites behind Cloudflare worldwide.",
+  "sources": [
+    { "title": "Cloudflare, Details of the Cloudflare outage on July 2, 2019", "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" },
+    { "title": "Cloudflare, Cloudflare outage caused by bad software deploy (updated)", "url": "https://blog.cloudflare.com/cloudflare-outage/" }
+  ],
+  "recall": [
+    { "q": "What is catastrophic backtracking?", "options": ["A regex engine trying an explosive number of ways to match some inputs", "A network packet being sent back", "A database rolling back a transaction", "A server rebooting repeatedly"], "answer": 0, "why": "Patterns with several 'match anything' parts can make a backtracking engine's work explode." },
+    { "q": "Why did the bad rule affect every Cloudflare location at the same time?", "options": ["They share one CPU", "A hacker targeted all of them", "WAF rule changes were deployed globally at once, not in stages", "The rule was copied by customers"], "answer": 2, "why": "Fast global deployment meant there was no small first group to reveal the problem." },
+    { "q": "Why didn't simulate mode prevent the outage?", "options": ["It was switched off", "The rule was still evaluated on every request, using CPU", "Simulate mode only works on weekends", "It blocked all traffic"], "answer": 1, "why": "Simulate mode skips blocking, not the work of running the regex." }
+  ],
+  "cards": [
+    { "front": "What is a regular expression?", "back": "A compact pattern for matching text, like 'digits followed by @'. Powerful, but some patterns can be very slow to evaluate." },
+    { "front": "What is a staged rollout?", "back": "Releasing a change to a small group of servers first, watching for problems, then expanding. It limits how much one bad change can break." }
+  ]
+}

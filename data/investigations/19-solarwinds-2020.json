@@ -1,0 +1,64 @@
+{
+  "id": "solarwinds-2020",
+  "n": 19,
+  "date": "December 2020",
+  "title": "SolarWinds: the poisoned update",
+  "field": "security",
+  "hook": "About 18,000 organizations installed a software update signed by a company they trusted, and inside it was a spy's back door.",
+  "setting": [
+    "SolarWinds made Orion, a popular tool for monitoring IT networks. To do its job, Orion is given wide access: it talks to servers, routers and other devices across an organization's network. Its customers included large companies and many US government agencies.",
+    "Like most software, Orion received regular updates from its maker. Each update was digitally signed by SolarWinds, a cryptographic stamp that proves the code really came from the company and was not altered on the way. Customers' systems trust signed code.",
+    "In early December 2020, the security firm FireEye announced that it had been hacked and that attackers had stolen some of its tools for testing customers' defences. FireEye began tracing how the intruders had got in."
+  ],
+  "timeline": [
+    { "t": "Sep 2019", "text": "Attackers gain access to SolarWinds' internal systems, no later than this month." },
+    { "t": "Oct 2019", "text": "A harmless test modification appears in Orion code, apparently checking that the attackers' method works." },
+    { "t": "Mar 2020", "text": "Signed Orion updates containing a back door start being distributed to customers." },
+    { "t": "8 Dec 2020", "text": "FireEye discloses that its red-team tools were stolen in a breach." },
+    { "t": "13 Dec 2020", "text": "FireEye publishes details of the back door, which it names SUNBURST. The US cybersecurity agency CISA orders federal agencies to disconnect or power down affected Orion servers." },
+    { "t": "Following weeks", "text": "Breaches are confirmed at several US government departments, including Treasury, Commerce and Homeland Security." },
+    { "t": "Apr 2021", "text": "The US government formally names Russia's foreign intelligence service, the SVR, as responsible." }
+  ],
+  "clues": [
+    "The malicious code sat inside a normal Orion component, SolarWinds.Orion.Core.BusinessLayer.dll, and it carried SolarWinds' valid digital signature.",
+    "SolarWinds' source code in its repository looked clean. The bad code appeared only in the finished product.",
+    "Investigators found a small program on SolarWinds' build server that watched for Orion being compiled.",
+    "After installation, the back door waited up to about two weeks before doing anything, and its network traffic imitated Orion's normal product-improvement messages.",
+    "Of the thousands of organizations that installed it, the attackers chose only a small number for follow-up intrusions."
+  ],
+  "question": "How did the attackers get a back door into thousands of networks?",
+  "options": [
+    { "text": "They sent phishing emails to each customer separately", "correct": false, "feedback": "The customers did nothing unusual; they installed an official update." },
+    { "text": "They broke into SolarWinds' build system so the back door was compiled into genuine, signed Orion updates", "correct": true, "feedback": "Right: by tampering with the build, they made SolarWinds itself ship and sign the malicious code." },
+    { "text": "They exploited a known, unpatched bug in Orion at each customer", "correct": false, "feedback": "Customers who kept Orion up to date were exactly the ones who got it: the back door arrived inside the updates." },
+    { "text": "They forged SolarWinds' signature with stolen keys and ran a fake update server", "correct": false, "feedback": "The updates came from SolarWinds' real update site; the code was altered before signing, during the build." }
+  ],
+  "reveal": [
+    "This was a supply-chain attack: instead of breaking into each target, the attackers broke into a supplier that all the targets trusted. Inside SolarWinds, they planted a tool that CrowdStrike later named SUNSPOT on the build server. It watched for the Orion software being compiled, swapped in a modified source file at that moment, then put the original back afterwards. The source code repository stayed clean, but the compiled product contained the back door, and SolarWinds signed and shipped it as normal.",
+    "SolarWinds said about 18,000 customers downloaded the compromised updates. The SUNBURST back door was built to stay hidden: it waited 12 to 14 days after installation, checked for security and analysis tools, disguised its traffic as Orion's own product-improvement messages, and contacted servers through cleverly generated subdomains of avsvmcloud.com. For a select few victims, the attackers moved on to hands-on intrusions using further tools.",
+    "FireEye uncovered the campaign while investigating its own breach and published details on 13 December 2020. The same day, CISA ordered US federal agencies to disconnect affected Orion servers. Victims included several US government departments and major companies. In April 2021 the US formally attributed the operation to Russia's SVR intelligence service. The attack changed how the industry thinks about trust: signed software is only as safe as the system that built it."
+  ],
+  "lessons": [
+    "Your security depends on your suppliers' security: a trusted update is a powerful attack path.",
+    "Protect build systems as carefully as production, and verify that builds match their source.",
+    "Monitoring tools with broad access are high-value targets; limit what they can reach.",
+    "Patient, quiet attackers beat noisy defences; look for unusual behaviour, not just known malware."
+  ],
+  "impact": "About 18,000 organizations installed the back door; several US government departments and major companies were breached.",
+  "sources": [
+    { "title": "Mandiant (FireEye), Highly evasive attacker leverages SolarWinds supply chain to compromise multiple global victims with SUNBURST backdoor", "url": "https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor" },
+    { "title": "CISA Emergency Directive 21-01: Mitigate SolarWinds Orion code compromise", "url": "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise" },
+    { "title": "CrowdStrike, SUNSPOT: an implant in the build process", "url": "https://www.crowdstrike.com/en-us/blog/sunspot-malware-technical-analysis/" },
+    { "title": "2020 United States federal government data breach, Wikipedia", "url": "https://en.wikipedia.org/wiki/2020_United_States_federal_government_data_breach" }
+  ],
+  "recall": [
+    { "q": "What is a supply-chain attack?", "options": ["Stealing physical goods from a warehouse", "Compromising a trusted supplier so its products carry the attack to customers", "Flooding a website with traffic", "Guessing employees' passwords"], "answer": 1, "why": "Attackers hit one supplier and reach every customer who trusts its software." },
+    { "q": "Why didn't SolarWinds' digital signature protect customers?", "options": ["The signature was expired", "Customers ignored signatures", "The malicious code was inserted before signing, so it was signed as genuine", "Signatures only protect emails"], "answer": 2, "why": "A signature proves who built the code, not that their build system was clean." },
+    { "q": "How did SUNSPOT avoid leaving traces in SolarWinds' source code?", "options": ["It swapped in a modified file only during the build, then restored the original", "It encrypted the repository", "It deleted the repository's history", "It only ran on weekends"], "answer": 0, "why": "The source looked clean; only the compiled output contained the back door." }
+  ],
+  "cards": [
+    { "front": "What does a code-signing signature prove?", "back": "That the code came from the signer and was not changed afterwards. It cannot prove the signer's own build process was not tampered with." },
+    { "front": "Why are build systems valuable targets?", "back": "Whatever they produce gets signed and shipped to every customer. SolarWinds' build server was where SUNBURST was injected." },
+    { "front": "What was SUNBURST?", "back": "The back door hidden in SolarWinds Orion updates in 2020. It waited about two weeks, then quietly contacted its operators while imitating normal Orion traffic." }
+  ]
+}

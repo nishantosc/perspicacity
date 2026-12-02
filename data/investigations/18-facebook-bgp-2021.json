@@ -1,0 +1,62 @@
+{
+  "id": "facebook-bgp-2021",
+  "n": 18,
+  "date": "4 October 2021",
+  "title": "Facebook vanishes from the Internet",
+  "field": "cloud",
+  "hook": "For about six hours, Facebook, Instagram and WhatsApp did not just go down, they disappeared from the Internet's map, and the engineers who could fix it struggled even to get in the door.",
+  "setting": [
+    "Facebook (now Meta) runs data centres around the world, linked by its own private backbone: tens of thousands of miles of fibre-optic cable and the routers that connect them. Every request to Facebook, Instagram, WhatsApp or Messenger travels over this backbone.",
+    "Two Internet systems make Facebook findable. DNS is the Internet's phone book: it turns a name like facebook.com into a numeric IP address. BGP is the Internet's map: networks use it to announce 'these addresses can be reached through me', so routers everywhere know where to send traffic.",
+    "Facebook runs its own DNS servers. As a safety feature, each one watches its connection to Facebook's data centres. If it cannot reach them, it assumes it is broken and stops announcing its addresses via BGP, so users are sent to healthier DNS servers instead."
+  ],
+  "timeline": [
+    { "t": "~15:39 UTC", "text": "During routine maintenance, a command meant to assess the capacity of the global backbone is run." },
+    { "t": "~15:40", "text": "Outside observers see a burst of BGP changes from Facebook. Routes to its DNS servers are withdrawn." },
+    { "t": "~15:50", "text": "facebook.com stops resolving. Apps and browsers worldwide retry again and again; public DNS resolvers see about 30 times their usual query load." },
+    { "t": "Afterwards", "text": "Facebook's internal tools, which rely on the same network and DNS, stop working too. Engineers must travel to data centres to work on the hardware." },
+    { "t": "~21:00", "text": "BGP announcements from Facebook resume." },
+    { "t": "~21:20", "text": "facebook.com resolves again. Services come back gradually to avoid overloading power systems and caches." }
+  ],
+  "clues": [
+    "Facebook's servers had not crashed. Many were running fine but unreachable.",
+    "A tool meant to audit commands and stop dangerous ones had a bug, so it did not stop this one.",
+    "The DNS servers were healthy themselves, but they could not reach the data centres, so they did what they were designed to do in that case.",
+    "Both normal and out-of-band remote access to the network went down, and on-site work was slowed by strict physical security.",
+    "Outside observers saw the routes to Facebook's DNS addresses vanish from the global routing table."
+  ],
+  "question": "Why did Facebook disappear from the Internet?",
+  "options": [
+    { "text": "Hackers took over Facebook's DNS and deleted its records", "correct": false, "feedback": "Facebook traced the trigger to its own maintenance command, not to an attacker." },
+    { "text": "A maintenance command cut the backbone, and DNS servers responded by withdrawing their BGP routes", "correct": true, "feedback": "Right: a safety feature, working as designed, turned a backbone outage into a total disappearance from the Internet." },
+    { "text": "A power failure shut down Facebook's main data centre", "correct": false, "feedback": "The data centres had power; they were simply cut off from each other and the Internet." },
+    { "text": "Facebook's domain registration expired", "correct": false, "feedback": "The domain was still registered; the problem was that nobody could route to Facebook's DNS servers." }
+  ],
+  "reveal": [
+    "According to Facebook's engineering write-up, a command issued during routine maintenance, meant to assess global backbone capacity, unintentionally took down all the connections in the backbone, disconnecting Facebook's data centres from each other and from the Internet. An audit tool was supposed to catch commands like that, but a bug let it through.",
+    "Then a safety feature made things worse. Facebook's DNS servers, unable to reach the data centres, concluded they were unhealthy and withdrew their BGP announcements. That was meant to steer users to working DNS servers, but now every DNS server did it at once. The rest of the Internet no longer had a route to Facebook's name servers, so facebook.com, instagram.com and whatsapp.com stopped resolving. Downdetector logged over 10 million problem reports, its largest ever at the time.",
+    "Fixing it was hard because the outage also took out the tools engineers normally use, including remote access. People had to go to the data centres in person, and the security measures designed to stop intruders slowed them down too. Even after the backbone came back, Facebook restored services gradually, because switching everything on at once could have caused surges in power draw of tens of megawatts and overloaded systems. Facebook credited its regular 'storm' drills, practising large failures, for helping the recovery."
+  ],
+  "lessons": [
+    "Safety mechanisms can amplify failures when they all trigger at once.",
+    "Your recovery tools must not depend on the system that has failed.",
+    "Guardrails on dangerous commands are code too, and can have bugs.",
+    "Practise large-scale failures so recovery is rehearsed, not improvised."
+  ],
+  "impact": "Facebook, Instagram, WhatsApp and Messenger were unreachable worldwide for about six hours.",
+  "sources": [
+    { "title": "Meta Engineering, More details about the October 4 outage", "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/" },
+    { "title": "Cloudflare, Understanding how Facebook disappeared from the Internet", "url": "https://blog.cloudflare.com/october-2021-facebook-outage/" },
+    { "title": "2021 Facebook outage, Wikipedia", "url": "https://en.wikipedia.org/wiki/2021_Facebook_outage" }
+  ],
+  "recall": [
+    { "q": "What does BGP do?", "options": ["Encrypts web traffic", "Lets networks announce which addresses can be reached through them", "Turns names into IP addresses", "Stores user passwords"], "answer": 1, "why": "BGP is how the Internet's routers learn where to send traffic." },
+    { "q": "Why did Facebook's DNS servers withdraw their routes?", "options": ["They were hacked", "They ran out of memory", "They were scheduled for upgrades", "They could not reach the data centres and assumed they were unhealthy"], "answer": 3, "why": "A health check designed for one broken server fired on all of them at once." },
+    { "q": "Why was recovery so slow?", "options": ["The outage also knocked out remote access and internal tools", "Facebook had no engineers on duty", "The fix required new hardware from abroad", "Users had to update their apps"], "answer": 0, "why": "Engineers had to go on site, through strict physical security, because their usual tools ran on the broken network." }
+  ],
+  "cards": [
+    { "front": "What is DNS?", "back": "The Internet's phone book: it turns names like facebook.com into the numeric IP addresses computers use to connect." },
+    { "front": "What is out-of-band access?", "back": "A separate way to reach and manage equipment that does not depend on the main network. In Facebook's 2021 outage, it failed too." },
+    { "front": "How can a safety feature cause an outage?", "back": "If every copy of it triggers at once. Facebook's DNS servers each withdrew themselves to be safe, so none were left." }
+  ]
+}

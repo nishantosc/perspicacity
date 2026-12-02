@@ -1,0 +1,60 @@
+{
+  "id": "patriot-dhahran",
+  "n": 11,
+  "date": "25 February 1991",
+  "title": "Patriot at Dhahran: a third of a second",
+  "field": "systems",
+  "hook": "A missile defence battery saw the incoming Scud on its radar, then looked in the wrong patch of sky, because its clock had been running too long.",
+  "setting": [
+    "During the 1991 Gulf War, Iraq fired Scud ballistic missiles at Saudi Arabia and Israel. The US Army defended key sites with Patriot batteries: a radar to spot targets, a computer to track them, and interceptor missiles to shoot them down.",
+    "Tracking works like this. When the radar spots something, the computer predicts where it should be a moment later and checks a small window of space there, called the range gate. If the object shows up inside the window, it is a real target. If not, the computer decides it was a false alarm.",
+    "Patriot was originally designed for Europe, against aircraft and cruise missiles, and to stay mobile, operating for only a few hours at one location. In the war, batteries were left switched on for days. At Dhahran, Alpha Battery had been running continuously for about 100 hours."
+  ],
+  "timeline": [
+    { "t": "11 Feb 1991", "text": "The Patriot project office receives Israeli data showing the range gate shifted by 20 percent after 8 hours of continuous operation." },
+    { "t": "16 Feb", "text": "The Army releases a corrected version of the software. It still has to be delivered to batteries in the field." },
+    { "t": "21 Feb", "text": "Patriot users are told that very long run times could shift the range gate. The message does not say how long 'very long' is." },
+    { "t": "25 Feb", "text": "Alpha Battery at Dhahran has been running for about 100 hours. A Scud is launched toward the area." },
+    { "t": "25 Feb, evening", "text": "The radar detects the Scud, but no interceptor is fired. The missile hits an Army barracks, killing 28 American soldiers." },
+    { "t": "26 Feb", "text": "The corrected software arrives at Dhahran, one day too late." }
+  ],
+  "clues": [
+    "The radar did detect the Scud. The failure happened in the step that checks where the target should appear next.",
+    "The system's clock counted time as a whole number of tenths of a second. To get seconds, the software multiplied that count by 0.1.",
+    "In binary, 0.1 is a never-ending fraction (0.000110011001100...), like 1/3 in decimal. The computer's registers held only 24 bits.",
+    "Israeli data showed the problem got worse the longer a battery ran without being restarted."
+  ],
+  "question": "Why did the Patriot battery fail to intercept the Scud?",
+  "options": [
+    { "text": "The Scud flew too fast for any interceptor to catch", "correct": false, "feedback": "Speed was not the issue here: no interceptor was even launched, because the computer dismissed the track as a false alarm." },
+    { "text": "Iraqi jamming blinded the radar", "correct": false, "feedback": "The radar saw the Scud perfectly well; the error was in the computer's arithmetic." },
+    { "text": "Rounding 0.1 to 24 bits made the clock drift, so after 100 hours the range gate looked in the wrong place", "correct": true, "feedback": "Right: a tiny chopping error, added up over millions of clock ticks, shifted the tracking window by about 687 metres." },
+    { "text": "The battery had run out of interceptor missiles", "correct": false, "feedback": "The computer never decided there was a real target to shoot at." }
+  ],
+  "reveal": [
+    "The system clock counted tenths of a second as an integer. To turn that into seconds, the software multiplied by 1/10. But 0.1 cannot be written exactly in binary; its digits repeat forever. Squeezed into a 24-bit register, the value was chopped off, leaving it slightly too small. The error on each tick was tiny, roughly a ten-millionth of a second.",
+    "Tiny errors add up. After 100 hours, the clock count was about 3.6 million tenths, and the converted time was off by about 0.34 seconds. That sounds small, but a Scud travels more than half a kilometre in that time. According to the US Government Accountability Office, the range gate had shifted by about 687 metres. The computer looked for the Scud where it should have been, found nothing, and decided the radar contact was false.",
+    "The fix was known. The Army had seen the Israeli data, released corrected software on 16 February, and warned about long run times on 21 February, but without saying how long was too long. Simply restarting the system, which took about a minute or so, would have reset the clock to zero and cleared the error. The new software reached Dhahran the day after 28 soldiers were killed."
+  ],
+  "lessons": [
+    "Many simple decimals, like 0.1, cannot be stored exactly in binary: rounding errors are real.",
+    "Small errors that accumulate over time grow without limit; test for long run times, not just correct answers.",
+    "When a system is used outside its design assumptions, its hidden limits matter.",
+    "Warnings must be specific: 'very long run times' did not tell anyone when to restart."
+  ],
+  "impact": "28 American soldiers were killed when an unintercepted Scud hit their barracks in Dhahran.",
+  "sources": [
+    { "title": "GAO, Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia (IMTEC-92-26)", "url": "https://www.gao.gov/products/imtec-92-26" },
+    { "title": "Text of the GAO report (mirror, NYU)", "url": "https://cs.nyu.edu/exact/resource/mirror/patriot.htm" },
+    { "title": "MIM-104 Patriot, Wikipedia", "url": "https://en.wikipedia.org/wiki/MIM-104_Patriot" }
+  ],
+  "recall": [
+    { "q": "Why could the Patriot's computer not store 0.1 exactly?", "options": ["Its memory was full", "0.1 is a repeating fraction in binary, so it must be cut off", "It used decimal arithmetic", "The radar sent rounded numbers"], "answer": 1, "why": "Like 1/3 in decimal, 0.1 never ends in binary, so a fixed number of bits can only approximate it." },
+    { "q": "Why did the clock error matter more the longer the battery ran?", "options": ["The error per tick accumulated with every tick", "The battery overheated", "The radar slowly lost power", "The software deleted old data"], "answer": 0, "why": "A tiny constant error multiplied by millions of ticks became about a third of a second after 100 hours." },
+    { "q": "What simple action would have avoided the problem at Dhahran?", "options": ["Pointing the radar higher", "Firing two interceptors", "Restarting the system to reset the clock", "Using a faster missile"], "answer": 2, "why": "A restart reset the tick count and so cleared the accumulated drift." }
+  ],
+  "cards": [
+    { "front": "What is accumulated rounding error?", "back": "A tiny error made again and again, for example on every clock tick, that adds up to a large one. At Dhahran it reached about 0.34 seconds after 100 hours." },
+    { "front": "What is a range gate in radar tracking?", "back": "The small window where the computer expects a target to appear next. If the target is not there, the track is dropped as a false alarm." }
+  ]
+}

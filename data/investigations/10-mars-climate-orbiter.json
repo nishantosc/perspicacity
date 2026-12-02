@@ -1,0 +1,61 @@
+{
+  "id": "mars-climate-orbiter",
+  "n": 10,
+  "date": "23 September 1999",
+  "title": "Mars Climate Orbiter: lost in conversion",
+  "field": "systems",
+  "hook": "After a nine-month journey, a NASA spacecraft vanished behind Mars 49 seconds early and was never heard from again.",
+  "setting": [
+    "Mars Climate Orbiter was meant to be the first weather satellite at another planet. It would study the Martian atmosphere and relay messages from its sister craft, Mars Polar Lander. It launched from Cape Canaveral on 11 December 1998.",
+    "Two organizations shared the work. Lockheed Martin Astronautics built the spacecraft and wrote some of the ground software that processed its data. NASA's Jet Propulsion Laboratory (JPL) ran navigation, working out where the craft was and where it was heading.",
+    "Navigating to Mars is a game of tiny pushes. During the cruise, small thruster firings kept the craft's spinning reaction wheels from saturating. Each firing nudged the trajectory a little, and navigators had to model every nudge to know where the spacecraft would arrive. The plan was to fire the main engine and slip into orbit about 226 km above the surface."
+  ],
+  "timeline": [
+    { "t": "11 Dec 1998", "text": "Launch. The orbiter begins its nine-month cruise to Mars." },
+    { "t": "Apr 1999", "text": "Navigators start using files of thruster-firing data from the ground software. Within a week, the data looks odd: the firings seem to push the craft less than expected." },
+    { "t": "15 Sep 1999", "text": "The last planned course correction is made, aiming for a closest approach of 226 km." },
+    { "t": "Week before arrival", "text": "Tracking suggests the closest approach has dropped to 150-170 km. An extra correction manoeuvre is discussed but never carried out." },
+    { "t": "23 Sep, ~1 hour before", "text": "Fresh tracking data puts the closest approach as low as 110 km. The minimum survivable height is about 80 km." },
+    { "t": "23 Sep, 09:00:46 UTC", "text": "The main engine fires for orbit insertion." },
+    { "t": "09:04:52 UTC", "text": "The signal disappears as the craft passes behind Mars, 49 seconds earlier than predicted. It never comes back." }
+  ],
+  "clues": [
+    "The software on board the spacecraft calculated thruster performance correctly. Only a piece of ground software got it wrong.",
+    "The interface specification said the thruster data file must report impulse in newton-seconds.",
+    "Lockheed Martin is a US company whose engineers commonly worked in feet and pounds.",
+    "The effect of every thruster firing was underestimated by the same factor: about 4.45.",
+    "There were more thruster firings than usual: 10 to 14 times more than navigators expected, because the craft's solar panel was lopsided."
+  ],
+  "question": "Why did Mars Climate Orbiter arrive far too low?",
+  "options": [
+    { "text": "The main engine fired for too long during orbit insertion", "correct": false, "feedback": "The engine performed normally; the craft was already on a path that was too low before the burn started." },
+    { "text": "Ground software reported thruster impulse in pound-force seconds while navigation expected newton-seconds", "correct": true, "feedback": "Right: one pound-force is about 4.45 newtons, so every small push was underestimated and the error built up over the whole cruise." },
+    { "text": "Mars's atmosphere was much thicker than scientists had predicted", "correct": false, "feedback": "Even a normal atmosphere would have destroyed a craft passing about 57 km above the surface." },
+    { "text": "A radio fault made the craft ignore its course corrections", "correct": false, "feedback": "The craft carried out its commands correctly; it was the navigation model on the ground that was wrong." }
+  ],
+  "reveal": [
+    "The NASA investigation board found one root cause: a ground software program called SM_FORCES ('small forces') produced its output in English units, pound-force seconds, instead of the metric newton-seconds the interface specification required. Its output went into a file of thruster-firing data that JPL's navigation software read, assuming metric units. Every small thruster firing was therefore modelled as about 4.45 times weaker than it really was.",
+    "No single error was large. But the lopsided solar panel meant many more thruster firings than planned, and each one added a little more mistake to the predicted path. Making it worse, most of each push was at right angles to the line of sight from Earth, so the radio tracking could barely see it. After the loss, navigators recalculated with the correct units and found the craft had been heading for a closest approach of about 57 km, far too low to survive.",
+    "The warning signs were there. Navigators noticed odd results from April 1999, and different tracking methods disagreed as the craft neared Mars, but the concerns were raised informally and never resolved. A contingency manoeuvre that could have raised the orbit was discussed shortly before arrival but not executed. The board also blamed weak systems engineering, poor communication between teams, and the lack of end-to-end testing of the ground software."
+  ],
+  "lessons": [
+    "Interfaces between teams need checked contracts: units, formats and meanings, not just file layouts.",
+    "Test software end to end against the specification, not just on its own.",
+    "Treat persistent small anomalies as alarms, and give engineers a clear way to escalate them.",
+    "Prepare and rehearse contingency plans before you need them."
+  ],
+  "impact": "A NASA mission costing about $327.6 million in total (spacecraft, operations and launch, shared with the lander) was lost.",
+  "sources": [
+    { "title": "Mars Climate Orbiter Mishap Investigation Board, Phase I Report (10 November 1999)", "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" },
+    { "title": "Mars Climate Orbiter, Wikipedia", "url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter" }
+  ],
+  "recall": [
+    { "q": "What was the root cause of the Mars Climate Orbiter loss?", "options": ["A failed main engine", "Ground software output in English units where metric was specified", "A collision with a moon of Mars", "A software bug on board the spacecraft"], "answer": 1, "why": "Thruster impulse came out in pound-force seconds instead of newton-seconds, so navigation underestimated every push." },
+    { "q": "Why did a small error per thruster firing become fatal?", "options": ["Each firing added a little more error over a nine-month cruise", "The error doubled every day", "It only mattered at the moment of launch", "The spacecraft amplified it on purpose"], "answer": 0, "why": "Many small, consistently underestimated pushes added up to a large difference in where the craft arrived." },
+    { "q": "Which practice would most directly have caught the mistake before flight?", "options": ["A bigger antenna", "Faster computers at JPL", "End-to-end testing of the ground software against the interface specification", "More fuel"], "answer": 2, "why": "The specification said newton-seconds; testing against it would have shown the wrong units." }
+  ],
+  "cards": [
+    { "front": "What is an interface specification?", "back": "A written contract saying exactly what one piece of software hands another: formats, units and meanings. Mars Climate Orbiter was lost because one program ignored it." },
+    { "front": "Why can unit errors hide for months?", "back": "If the numbers look plausible, nobody questions them. A factor of 4.45 on tiny thruster pushes only became obvious when the craft arrived far too low." }
+  ]
+}
