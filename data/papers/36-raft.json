@@ -1,0 +1,58 @@
+{
+  "id": "raft",
+  "n": 36,
+  "year": 2014,
+  "title": "In search of an understandable consensus algorithm",
+  "authors": "Diego Ongaro and John Ousterhout",
+  "field": "cloud",
+  "hook": "Two Stanford researchers set out to design a consensus algorithm whose main goal was not speed or cleverness, but being easy to understand.",
+  "story": [
+    "By the 2010s, every serious distributed system needed **consensus**: a way for a group of servers to agree on a shared log of commands, even when some crash. The standard answer was Lamport's Paxos, and it had a reputation. Students struggled to learn it, and engineers who built real systems on it complained that the published algorithm left out so much that their implementations ended up as unproven variations of their own.",
+    "**Diego Ongaro**, a PhD student at Stanford, and his adviser **John Ousterhout** decided to start again with an unusual priority. At every design choice, they asked which option would be easier for a person to explain and understand. They broke the problem into separate, simpler pieces and removed as much freedom, and therefore as much confusion, as they could.",
+    "Then they tested the claim like scientists. In a study with forty-three students at Stanford and Berkeley, participants watched video lectures on both Raft and Paxos and took a quiz on each. Thirty-three of them scored higher on Raft. The paper won a best paper award at the USENIX annual technical conference in 2014.",
+    "Engineers loved it. Within a few years Raft had been implemented in dozens of languages and sat at the heart of widely used infrastructure software, helped along by an animated web visualisation that let anyone watch elections and log replication happen."
+  ],
+  "idea": [
+    "Raft gives one server the job of **leader**. Clients send commands to the leader, which adds them to its log and copies them to the **followers**. Once a majority have stored an entry, it is committed and safe to apply.",
+    "If followers stop hearing the leader's regular heartbeat, one of them starts an **election** for a new numbered **term** and asks the others for votes. Each server waits a random amount of time before calling an election, so usually just one candidate stands and wins quickly.",
+    "Simple safety rules hold it together: a server only votes for a candidate whose log is at least as up to date as its own, so a new leader always has every committed entry, and the leader forces followers' logs to match its own."
+  ],
+  "why": [
+    "Raft runs inside a large share of modern cloud infrastructure. etcd, the store that holds the state of every Kubernetes cluster, uses it, as do HashiCorp Consul, databases such as CockroachDB and TiDB, and Apache Kafka's newer mode that replaces ZooKeeper.",
+    "Because it is easier to understand, it is easier to implement correctly and to teach. Many university distributed systems courses now have students build Raft as a major project.",
+    "It is also a lasting argument that understandability is an engineering goal worth designing for, alongside speed and correctness."
+  ],
+  "read": {
+    "title": "In Search of an Understandable Consensus Algorithm, extended version (PDF, raft.github.io)",
+    "url": "https://raft.github.io/raft.pdf",
+    "note": "18 pages and unusually readable. Read section 1, then sections 3 and 4 on what makes Paxos hard and how they designed for understandability, then section 5, which explains elections and log replication with clear figures. Figure 2 is the whole algorithm on one page. The user study in section 9.1 is fun to skim."
+  },
+  "watch": [
+    { "yt": "vYp4LYbnnW8", "title": "Designing for Understandability: The Raft Consensus Algorithm", "by": "Diego Ongaro", "mins": 60 }
+  ],
+  "recall": [
+    {
+      "q": "What was Raft's main design goal?",
+      "options": ["To be faster than every other algorithm", "To be easy to understand, so it could be built and taught correctly", "To need no network at all", "To work with only one server"],
+      "answer": 1,
+      "why": "Ongaro and Ousterhout chose understandability as the priority at every design decision."
+    },
+    {
+      "q": "Why does Raft use random election timeouts?",
+      "options": ["So that usually one server calls an election first and wins before others compete", "To make the system harder to hack", "To save battery power", "So every server becomes leader in turn"],
+      "answer": 0,
+      "why": "Randomness spreads out the timeouts, avoiding repeated split votes."
+    },
+    {
+      "q": "When is a log entry committed in Raft?",
+      "options": ["As soon as the client sends it", "When every single server has stored it", "When a majority of servers have stored it"],
+      "answer": 2,
+      "why": "A majority is enough, and any future leader must overlap with that majority, so the entry cannot be lost."
+    }
+  ],
+  "cards": [
+    { "front": "What are the three roles in Raft?", "back": "Leader, follower and candidate. The leader handles client requests; followers copy its log; a candidate is a server asking for votes in an election." },
+    { "front": "What is a term in Raft?", "back": "A numbered period of time that starts with an election. Each term has at most one leader, and higher term numbers override older ones." },
+    { "front": "Where is Raft used?", "back": "In etcd, which stores Kubernetes cluster state, and in Consul, CockroachDB, TiDB and Kafka, among many others." }
+  ]
+}

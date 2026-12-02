@@ -1,0 +1,58 @@
+{
+  "id": "backprop-1986",
+  "n": 21,
+  "year": 1986,
+  "title": "Learning representations by back-propagating errors",
+  "authors": "David E. Rumelhart, Geoffrey E. Hinton and Ronald J. Williams",
+  "field": "ai",
+  "hook": "A four-page letter in Nature showed how a network of fake neurons can work out, by itself, which of its millions of tiny knobs to blame for a mistake.",
+  "story": [
+    "By the late 1960s, neural networks had a bad reputation. In 1969 Marvin Minsky and Seymour Papert published *Perceptrons*, a book showing that a single layer of artificial neurons cannot learn even simple patterns, such as telling whether exactly one of two switches is on. Everyone knew that stacking more layers would make networks far more powerful. Nobody knew how to train the hidden layers in the middle, and funding drifted elsewhere.",
+    "In San Diego, a small group calling itself the Parallel Distributed Processing research group refused to give up. The psychologist **David Rumelhart**, a young British researcher named **Geoffrey Hinton** and the mathematician **Ronald Williams** worked out, and above all *demonstrated*, a clean recipe for training multi-layer networks. The underlying calculus trick had been found before, by Seppo Linnainmaa in 1970 and by Paul Werbos in his 1974 thesis, but it had made little noise.",
+    "Their letter appeared in Nature in October 1986. Its most striking example taught a network two family trees, one English and one Italian, from facts like 'Colin's father is James'. Nobody told the hidden neurons what to look for, yet some of them ended up standing for ideas such as which generation a person belonged to, or which side of the family. The network had invented its own **representations**, which is exactly what the title promised.",
+    "Hinton spent the next three decades pushing the idea, often against the fashion of the day. In 2018 he shared the Turing Award with Yann LeCun and Yoshua Bengio, and in 2024 he shared the Nobel Prize in Physics with John Hopfield."
+  ],
+  "idea": [
+    "A neural network is layers of simple units joined by **weights**, numbers that set how strongly each unit influences the next. You feed an example forward through the layers, compare the output with the right answer, and measure the error.",
+    "**Back-propagation** then runs backwards from the output, layer by layer, working out how much each weight contributed to that error. It is the chain rule from school calculus, applied cleverly so the whole blame report costs about as much as one forward pass.",
+    "Every weight is nudged a tiny step in the direction that shrinks the error. Repeat over thousands of examples and the hidden layers organise themselves into useful features nobody programmed."
+  ],
+  "why": [
+    "Every modern neural network, from the one that unlocks your phone with your face to the large language models behind chatbots, is trained with back-propagation. The 1986 recipe is still the engine; what changed is the amount of data and computing power fed into it.",
+    "Frameworks such as PyTorch and JAX do it automatically. A programmer writes only the forward calculation and the software works out every gradient, a technique called automatic differentiation that grew from the same idea.",
+    "The paper also shifted how people thought about intelligence: instead of hand-writing rules, you could let a system learn its own internal concepts from examples."
+  ],
+  "read": {
+    "title": "Rumelhart, Hinton and Williams 1986 (PDF, Hinton's University of Toronto page)",
+    "url": "https://www.cs.utoronto.ca/~hinton/absps/naturebp.pdf",
+    "note": "Only four pages, a scan of the Nature letter. The first page explains the idea in words; the equations on page two are short. The family-tree figure on page three is the highlight. Fine to skim the maths."
+  },
+  "watch": [
+    { "yt": "Ilg3gGewQ5U", "title": "Backpropagation, intuitively", "by": "3Blue1Brown", "mins": 13 }
+  ],
+  "recall": [
+    {
+      "q": "What problem did back-propagation solve for neural networks?",
+      "options": ["How to train the hidden layers in the middle of a network", "How to store networks on disk", "How to make a single layer learn faster", "How to run networks without electricity"],
+      "answer": 0,
+      "why": "Single layers could already be trained; the hard part was knowing how to adjust hidden weights, which back-propagation answers."
+    },
+    {
+      "q": "Which direction does back-propagation travel through the network?",
+      "options": ["Forward, from input to output", "Randomly between layers", "Backwards, from the output error towards the input"],
+      "answer": 2,
+      "why": "The error is measured at the output, then blame is passed backwards layer by layer."
+    },
+    {
+      "q": "What was surprising about the family-tree network in the paper?",
+      "options": ["It used no weights at all", "Its hidden units invented their own features, like generation, without being told", "It was trained by hand by the authors", "It only worked for the English family"],
+      "answer": 1,
+      "why": "The network learned internal representations by itself, which is the heart of the paper's title."
+    }
+  ],
+  "cards": [
+    { "front": "What does back-propagation compute?", "back": "How much each weight in a network contributed to the error on an example. Those amounts, called gradients, say which way to nudge every weight." },
+    { "front": "Why were hidden layers hard to train before 1986?", "back": "Nobody had a practical, widely known way to assign blame to weights in the middle of a network. Back-propagation passes the error backwards using the chain rule." },
+    { "front": "What is gradient descent?", "back": "Repeatedly nudging each weight a small step in the direction that reduces the error. Back-propagation supplies the direction for every weight at once." }
+  ]
+}

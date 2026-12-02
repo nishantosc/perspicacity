@@ -1,0 +1,60 @@
+{
+  "id": "black-scholes",
+  "n": 22,
+  "year": 1973,
+  "title": "The pricing of options and corporate liabilities",
+  "authors": "Fischer Black and Myron Scholes",
+  "field": "finance",
+  "hook": "Two young economists found a way to put a fair price on a bet about the future, and Wall Street rebuilt itself around their formula.",
+  "story": [
+    "An **option** is a contract that gives you the right, but not the duty, to buy something at a fixed price later. People have traded them for centuries, but nobody knew what one was really worth. Traders guessed, and every guess hid a second question nobody could answer: how much extra should you pay because the future is risky?",
+    "In the late 1960s **Fischer Black**, a consultant with a background in physics and mathematics, and **Myron Scholes**, a young finance professor at MIT, attacked the problem together, with ideas from their colleague **Robert Merton**. Their breakthrough was a trick: if you hold the right mix of the option and the stock, the two wobble in opposite directions and the risk cancels out. A portfolio with no risk must earn the same as a safe savings account, and that pins down the option's price.",
+    "Journals at first turned the paper down as too strange. It finally appeared in the Journal of Political Economy in 1973, just weeks after the Chicago Board Options Exchange opened as the first modern options market. Within a few years, traders on the floor were pricing options with calculators running the formula.",
+    "In 1997 Scholes and Merton received the Nobel memorial prize in economics; Black had died in 1995 and the prize is not awarded after death. A year later, the hedge fund Long-Term Capital Management, with both laureates among its partners, collapsed and needed a rescue organised by the US central bank, a sharp reminder that models are not reality."
+  ],
+  "idea": [
+    "A call option pays off only if the stock ends above an agreed **strike price**, and it can never be worth less than nothing. So wild swings help the owner: big rises pay a lot, big falls cost no more than the price you paid.",
+    "Black and Scholes showed you can copy the option exactly by holding a constantly adjusted amount of stock and cash, a recipe called **hedging**. Because the copy carries no risk, nobody's opinion about whether the stock will rise matters at all.",
+    "What remains is a formula with five inputs: today's price, the strike, the time left, the interest rate and the **volatility**, which measures how wildly the price jumps around. Volatility is the one input nobody can read off a screen."
+  ],
+  "why": [
+    "Options and related contracts now trade in enormous volumes every day. Banks, airlines hedging fuel prices, farmers locking in crop prices and companies paying staff with stock options all rely on pricing ideas that descend from this paper.",
+    "Markets turned the formula inside out: traders now plug in an option's market price and solve for the volatility it implies. The VIX, often called Wall Street's fear gauge, is built from such implied volatilities.",
+    "Its limits teach as much as its success. The model assumes smooth, gentle price moves, but real markets crash, as in 1987 and 2008. Since 1987, options on big price falls have traded above what the simple formula says, a pattern known as the volatility smile."
+  ],
+  "demo": "option-pricing",
+  "demoIntro": "Move the sliders to see how a call option's value bends, then simulate thousands of possible futures and watch the average converge on the Black-Scholes price.",
+  "read": {
+    "title": "Black and Scholes 1973 (PDF, Princeton course archive)",
+    "url": "https://www.cs.princeton.edu/courses/archive/fall09/cos323/papers/black_scholes73.pdf",
+    "note": "18 journal pages. The first two pages explain options and the hedging argument in words and are well worth reading. The middle derives the formula with calculus; skip it. The final sections on pricing company debt and shares as options are a neat surprise."
+  },
+  "watch": [
+    { "yt": "A5w-dEgIU1M", "title": "The Equation That Beat Wall Street", "by": "Veritasium", "mins": 30 }
+  ],
+  "recall": [
+    {
+      "q": "Why does higher volatility make a call option more valuable?",
+      "options": ["Volatile stocks always go up", "Big rises pay more, while the loss from a big fall is capped at what you paid", "Volatility lowers interest rates", "Exchanges charge less for volatile options"],
+      "answer": 1,
+      "why": "The payoff is lopsided: more spread adds upside without adding downside below zero."
+    },
+    {
+      "q": "What was the key trick behind the Black-Scholes price?",
+      "options": ["Asking traders to vote on a price", "Predicting whether the stock will rise", "Building a mix of stock and option whose risks cancel, so it must earn the safe interest rate"],
+      "answer": 2,
+      "why": "A riskless portfolio cannot beat a savings account without creating free money, which fixes the option's price."
+    },
+    {
+      "q": "Which input to the formula cannot be read directly off a screen?",
+      "options": ["Volatility", "The strike price", "Today's stock price", "Time to expiry"],
+      "answer": 0,
+      "why": "The future wobbliness of a price must be estimated, which is why traders talk about implied volatility."
+    }
+  ],
+  "cards": [
+    { "front": "What is a call option?", "back": "The right, but not the obligation, to buy something at a fixed strike price by a set date. Its payoff can never go below zero." },
+    { "front": "What is hedging in Black-Scholes?", "back": "Holding a constantly adjusted amount of stock alongside the option so their price moves cancel out, leaving a portfolio with no risk." },
+    { "front": "What is implied volatility?", "back": "The volatility you get by running the Black-Scholes formula backwards from an option's market price. It measures how much movement traders expect." }
+  ]
+}

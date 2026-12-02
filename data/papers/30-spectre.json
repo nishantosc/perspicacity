@@ -1,0 +1,60 @@
+{
+  "id": "spectre",
+  "n": 30,
+  "year": 2019,
+  "title": "Spectre attacks: exploiting speculative execution",
+  "authors": "Paul Kocher, Jann Horn, Anders Fogh, Daniel Genkin, Daniel Gruss, Werner Haas, Mike Hamburg, Moritz Lipp, Stefan Mangard, Thomas Prescher, Michael Schwarz and Yuval Yarom",
+  "field": "security",
+  "hook": "The trick that made every modern processor fast turned out to whisper secrets, and almost every computer, phone and cloud server on Earth was affected.",
+  "story": [
+    "For decades, chip makers made processors faster with a bold shortcut. Instead of waiting to find out which way a decision in the program will go, the processor *guesses*, races ahead, and quietly throws the work away if the guess was wrong. This **speculative execution** was considered perfectly safe, because the discarded work never showed up in the program's results.",
+    "In 2017, several teams independently realised it was not safe at all. **Jann Horn** at Google's Project Zero found the problem; so did **Paul Kocher**, a cryptographer who back in 1996 had shown that measuring how long a computer takes to do cryptography can reveal its secret keys. Researchers in Graz, Adelaide, Pennsylvania and elsewhere joined in. The discarded work, they found, leaves faint fingerprints in the processor's **cache**, a small, fast memory that remembers recently used data.",
+    "The flaw was kept secret for months while companies prepared fixes, then revealed on 3 January 2018, alongside a sister attack called Meltdown. Processors from Intel, AMD and Arm were affected, which meant nearly every laptop, phone and cloud server in use. The full paper was published at the IEEE Symposium on Security and Privacy in 2019.",
+    "The name is a pun on speculation, and the authors chose it because they expected it to haunt computing for a long time. They were right: new variants are still being found years later."
+  ],
+  "idea": [
+    "A **side channel** leaks secrets through something other than the program's output, such as how long an operation takes. Data the processor touched recently sits in the cache and can be read faster, so timing your own memory reads reveals what was touched.",
+    "In Spectre, an attacker first trains the processor's guesser, then tricks it into speculatively running code that reads a secret just past a boundary check and uses that secret to touch one particular spot in memory. The processor realises its mistake and discards the results, but the cache still remembers which spot was touched.",
+    "The attacker then times reads of every spot. The one that comes back fast reveals the secret, one piece at a time, even though the program never handed it over."
+  ],
+  "why": [
+    "Spectre broke a basic assumption of computer security: that work a processor throws away leaves no trace. It showed that hardware, not just software, can betray secrets.",
+    "The fixes reached everyone. Operating systems, compilers and browsers were patched, Google developed a compiler technique called retpoline, and web browsers made their timers less precise and isolated each website in its own process, so a malicious page cannot read another site's data.",
+    "Cloud computing felt it most, because strangers' programs share the same physical chips. Chip designs since 2018 include hardware defences, and processor designers now treat timing leaks as a central concern."
+  ],
+  "demo": "side-channel",
+  "demoIntro": "Crack a vault's PIN using nothing but how long it takes to say no, then apply the constant-time fix and see how Spectre uses the same idea with the processor's cache.",
+  "read": {
+    "title": "Spectre Attacks (PDF, spectreattack.com)",
+    "url": "https://spectreattack.com/spectre.pdf",
+    "note": "19 pages. The introduction is a clear, readable overview of the whole attack. Section 2 explains speculative execution and caches. Later sections give attack code and variants; skim them. The countermeasures section near the end is worth a look."
+  },
+  "watch": [
+    { "yt": "I5mRwzVvFGE", "title": "Spectre and Meltdown", "by": "Computerphile", "mins": 14 }
+  ],
+  "recall": [
+    {
+      "q": "What is a side channel?",
+      "options": ["A secret network cable", "A leak of secrets through something other than the output, such as timing", "A backup copy of a program", "A second processor core"],
+      "answer": 1,
+      "why": "Side channels exploit indirect signals like time, power or cache state rather than the results themselves."
+    },
+    {
+      "q": "Why does speculative work leave a trace even after the processor discards it?",
+      "options": ["The data it touched stays in the cache, so reading it later is measurably faster", "It is written to the hard drive", "It is printed to the screen", "It is sent over the network"],
+      "answer": 0,
+      "why": "The results are discarded, but the cache's memory of what was loaded is not."
+    },
+    {
+      "q": "How does a constant-time comparison stop a timing attack?",
+      "options": ["It runs the check twice", "It hides the PIN on a different server", "It always takes the same time, whether the guess is close or completely wrong"],
+      "answer": 2,
+      "why": "If timing never depends on the secret, timing reveals nothing about it."
+    }
+  ],
+  "cards": [
+    { "front": "What is speculative execution?", "back": "A processor guessing which way the program will go and running ahead, discarding the work if the guess was wrong. It makes chips much faster." },
+    { "front": "How does Spectre read a secret?", "back": "It tricks the processor into speculatively touching a memory spot chosen by the secret, then times memory reads to see which spot is now cached." },
+    { "front": "What is a timing attack?", "back": "Learning a secret by measuring how long operations take, for example a password check that returns early on the first wrong character." }
+  ]
+}

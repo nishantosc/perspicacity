@@ -1,0 +1,60 @@
+{
+  "id": "dqn-atari",
+  "n": 34,
+  "year": 2015,
+  "title": "Human-level control through deep reinforcement learning",
+  "authors": "Volodymyr Mnih, Koray Kavukcuoglu, David Silver and colleagues at DeepMind",
+  "field": "ai",
+  "hook": "One program, given nothing but the screen pixels and the score, taught itself to play dozens of Atari games, some better than a professional games tester.",
+  "story": [
+    "Most game-playing programs before 2013 were built for one game, with human knowledge baked in: chess programs knew the value of a queen. The founders of **DeepMind**, a small London start-up, wanted something more general: a single learning system that could master many different tasks from raw experience, the way people do.",
+    "They picked the Atari 2600, a games console from the late 1970s, as a playground. A team led by **Volodymyr Mnih**, **Koray Kavukcuoglu** and **David Silver** gave their agent only what a human player sees: the screen's pixels, the score, and a joystick with a handful of possible moves. No rules, no hints, no idea what a paddle or an alien was.",
+    "A first version, shown at a workshop in December 2013, played seven games. Weeks later Google bought DeepMind. The full study, published in Nature in February 2015, tested the same program, unchanged, on forty-nine games. It reached a level comparable to a professional human games tester across the set, scoring more than seventy-five per cent of the human's score on twenty-nine of them.",
+    "In Breakout, with enough practice, the agent discovered on its own the trick expert players use: dig a tunnel up the side of the wall and let the ball bounce around behind it. Some games stayed hard; in Montezuma's Revenge, where rewards are rare and far apart, it scored almost nothing."
+  ],
+  "idea": [
+    "**Reinforcement learning** means learning by trial and error from rewards. The agent learns a **Q-value** for each move in each situation: an estimate of all the future reward it will collect if it makes that move and then plays well.",
+    "Classic **Q-learning**, from Chris Watkins in 1989, kept a table of these values. Atari screens have far too many possible states for a table, so DQN used a convolutional neural network to estimate Q-values straight from the pixels.",
+    "Neural networks trained this way usually went unstable, so the paper added two tricks: **experience replay**, which stores past moments and relearns from random samples of them, and a separate, slowly updated target network that keeps the goalposts from moving too fast."
+  ],
+  "why": [
+    "DQN started the deep reinforcement learning boom. Its successors include AlphaGo, which beat the world's best Go players, and systems that control robot arms, cool data centres more efficiently and manage the shape of plasma in fusion experiments.",
+    "Reinforcement learning from feedback is also part of how today's chatbots are tuned to be more helpful, a technique known as reinforcement learning from human feedback.",
+    "It showed that a single general method, given enough experience, could reach strong performance across very different tasks, a key step towards more general AI and a lesson about which problems, like rare rewards, remain hard."
+  ],
+  "demo": "q-learning",
+  "demoIntro": "Watch a mouse learn by trial and error to reach the cheese and avoid traps, change how adventurous it is, then move the walls and watch it relearn.",
+  "read": {
+    "title": "Mnih et al. 2015 (PDF, Google DeepMind)",
+    "url": "https://storage.googleapis.com/deepmind-media/dqn/DQNNaturePaper.pdf",
+    "note": "A short Nature letter of about five pages plus methods. The first two pages explain the goal and the method in fairly plain language. Figure 3, the bar chart comparing the agent with human players across games, is the highlight. The methods section is technical; skim it."
+  },
+  "watch": [
+    { "yt": "TmPfTpjtdgg", "title": "DQN Breakout", "by": "Google DeepMind", "mins": 1 }
+  ],
+  "recall": [
+    {
+      "q": "What information did the DQN agent receive when learning Atari games?",
+      "options": ["The game's source code", "A human expert's instructions", "Only the screen pixels, the score and the available moves", "A map of each level"],
+      "answer": 2,
+      "why": "The point was to learn from the same raw experience a human player gets."
+    },
+    {
+      "q": "What does a Q-value estimate?",
+      "options": ["How long the game has been running", "The total future reward expected from making a move in a given situation", "How many pixels are on the screen", "The player's reaction time"],
+      "answer": 1,
+      "why": "Q-values let the agent compare moves by their long-term payoff, not just the immediate reward."
+    },
+    {
+      "q": "Why did DQN use experience replay?",
+      "options": ["Relearning from random past moments makes training more stable", "To record videos for the paper", "To let humans replay the agent's games", "To save electricity"],
+      "answer": 0,
+      "why": "Consecutive frames are very similar; random samples from memory break those correlations and keep learning stable."
+    }
+  ],
+  "cards": [
+    { "front": "What is reinforcement learning?", "back": "Learning by trial and error: an agent acts, receives rewards or penalties, and gradually prefers actions that lead to more reward." },
+    { "front": "What did DQN add to Q-learning?", "back": "A deep convolutional network to estimate Q-values from raw pixels, plus experience replay and a target network to keep training stable." },
+    { "front": "What is the exploration versus exploitation trade-off?", "back": "Choosing between trying new moves to discover better ones and using the best move known so far. DQN usually picked the best move but sometimes acted at random." }
+  ]
+}

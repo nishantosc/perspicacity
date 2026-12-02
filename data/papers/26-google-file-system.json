@@ -1,0 +1,55 @@
+{
+  "id": "google-file-system",
+  "n": 26,
+  "year": 2003,
+  "title": "The Google file system",
+  "authors": "Sanjay Ghemawat, Howard Gobioff and Shun-Tak Leung",
+  "field": "cloud",
+  "hook": "Google decided that hard drives would fail every single day, and built a file system that simply shrugged it off.",
+  "story": [
+    "By the early 2000s Google was crawling and indexing a large share of the web, and storing that much data on expensive, reliable servers would have cost a fortune. So the company did something unusual: it bought thousands of cheap, ordinary PCs and accepted that, with so many of them, some disk, memory chip or power supply would break every day.",
+    "Ordinary file systems are built for one computer and treat a failing disk as a disaster. Google needed one that spread enormous files across a whole warehouse of machines and treated failure as routine. Three engineers, **Sanjay Ghemawat**, **Howard Gobioff** and **Shun-Tak Leung**, designed it around how Google actually used data: huge files, read from start to finish, and mostly added to at the end rather than edited in the middle.",
+    "They presented the Google File System at a systems conference in October 2003. By then it was already running in production; the largest cluster held hundreds of terabytes across more than a thousand machines. A year later Ghemawat and Jeff Dean published MapReduce, which ran on top of it.",
+    "Together the two papers inspired open-source copies. Doug Cutting and Mike Cafarella built Hadoop, whose HDFS file system follows the GFS design closely, and Hadoop launched the big data industry of the following decade."
+  ],
+  "idea": [
+    "Every file is cut into big **chunks** of 64 megabytes, and each chunk is copied onto three different machines, called chunkservers. If a machine dies, the system notices and makes fresh copies elsewhere.",
+    "A single **master** server keeps the map of which chunks make up which file and where every copy lives, all held in memory so it can answer quickly. Clients ask the master where to look, then fetch the data straight from the chunkservers, so the master never becomes a traffic jam.",
+    "GFS made deliberate trade-offs: it favoured fast streaming of huge files and appending records over tidy, strict guarantees, and left applications to cope with the occasional duplicate record."
+  ],
+  "why": [
+    "The pattern of chunking files, replicating them on cheap machines and keeping a central map underlies HDFS and many cloud storage systems. Google itself replaced GFS with a successor called Colossus, which still stores data for services such as Search, Gmail and YouTube.",
+    "It popularised a whole philosophy of cloud computing: assume hardware will fail, design software that heals itself, and scale out by adding more ordinary machines instead of buying bigger ones.",
+    "It is also a model of honest engineering writing. The paper explains not only what worked, but which simplifications were chosen and what they cost."
+  ],
+  "read": {
+    "title": "The Google File System (PDF, Google Research)",
+    "url": "https://static.googleusercontent.com/media/research.google.com/en//archive/gfs-sosp2003.pdf",
+    "note": "15 pages and very readable for a systems paper. Read the introduction and the design overview in section 2, especially the architecture diagram. Section 6 has real numbers from Google's clusters. The consistency details in section 2.7 can be skimmed."
+  },
+  "recall": [
+    {
+      "q": "What assumption about hardware shaped the whole design of GFS?",
+      "options": ["Disks almost never fail", "Component failures happen constantly and are normal", "Every machine has a backup generator", "Only one computer stores each file"],
+      "answer": 1,
+      "why": "With thousands of cheap machines, something is always broken, so GFS was built to keep working anyway."
+    },
+    {
+      "q": "Why does a GFS client fetch data directly from chunkservers instead of through the master?",
+      "options": ["The master does not know where data lives", "The master is encrypted", "So the single master does not become a bottleneck"],
+      "answer": 2,
+      "why": "The master only hands out locations; the heavy data traffic flows between clients and chunkservers."
+    },
+    {
+      "q": "How does GFS survive a chunkserver dying?",
+      "options": ["Each chunk is stored on three machines and lost copies are re-made elsewhere", "It restores everything from tape", "It asks users to upload files again", "It shuts down until the machine is repaired"],
+      "answer": 0,
+      "why": "Replication across machines means no single failure loses data, and the system heals itself by re-copying."
+    }
+  ],
+  "cards": [
+    { "front": "What is a chunk in GFS?", "back": "A 64 megabyte piece of a file. Each chunk is stored on several chunkservers, usually three, so losing one machine loses no data." },
+    { "front": "What does the GFS master do?", "back": "It keeps the metadata: which chunks make up each file and where every copy lives. Clients ask it for locations, then talk to chunkservers directly." },
+    { "front": "Which open-source system copied the GFS design?", "back": "HDFS, the Hadoop Distributed File System, which with MapReduce launched the big data era." }
+  ]
+}

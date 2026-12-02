@@ -1,0 +1,55 @@
+{
+  "id": "dynamo",
+  "n": 27,
+  "year": 2007,
+  "title": "Dynamo: Amazon's highly available key-value store",
+  "authors": "Giuseppe DeCandia, Deniz Hastorun, Madan Jampani, Gunavardhan Kakulapati, Avinash Lakshman, Alex Pilchin, Swaminathan Sivasubramanian, Peter Vosshall and Werner Vogels",
+  "field": "cloud",
+  "hook": "Amazon decided it was better to let your shopping cart briefly disagree with itself than ever to refuse an item you wanted to buy.",
+  "story": [
+    "For an online shop, every second of downtime is lost money, and the busiest moments, like the holiday rush, are exactly when machines are most likely to struggle. Amazon's engineers wanted a few key services, above all the shopping cart, to accept your clicks even if disks were failing, network links were flapping, or, as the paper puts it, whole data centres were being destroyed by tornadoes.",
+    "Traditional databases promise that everyone always sees exactly the same data. Keeping that promise across many machines means sometimes saying 'please wait' or 'try again later' when parts of the network cannot talk to each other. In 2000 the computer scientist Eric Brewer had argued that a distributed system cut in two by a network failure must choose between staying consistent and staying available. Amazon chose availability.",
+    "The result was **Dynamo**, an internal storage system described in a 2007 paper led by Giuseppe DeCandia, with Amazon's chief technology officer **Werner Vogels** among the authors. It combined ideas from academic research into one practical machine. During one busy holiday season, the paper reports, the shopping cart service handled tens of millions of requests in a single day, leading to over three million checkouts, without downtime.",
+    "The paper landed like a manifesto. One of its authors, Avinash Lakshman, went on to co-create Cassandra at Facebook, and a wave of so-called NoSQL databases followed its lead."
+  ],
+  "idea": [
+    "Dynamo places servers around an imaginary ring and uses **consistent hashing** to give each key a spot on it; the key is stored on the next few servers clockwise. Adding or removing a server only shifts the keys of its neighbours.",
+    "Each item is copied to several servers, and a read or write only waits for some of them to answer. Tuning how many must reply lets each service trade speed against consistency. If a server is down, a neighbour holds its writes and hands them over later, a trick called **hinted handoff**.",
+    "Because any copy can accept a write, two copies can drift apart. Dynamo tags each version with a **vector clock**, a record of who changed what, and when versions conflict it keeps both and lets the application merge them. For a cart that means taking the union of items, which can occasionally bring a deleted item back."
+  ],
+  "why": [
+    "Dynamo's ideas spread through open-source databases such as Cassandra, Riak and Voldemort, used by companies large and small to store data that must always be writable.",
+    "Amazon later launched DynamoDB, a cloud database service with a different internal design that takes its name and many lessons from the original.",
+    "Above all, it made **eventual consistency** respectable: the idea that copies may briefly disagree but will converge. Messaging apps, social feeds and shopping sites rely on it every day."
+  ],
+  "read": {
+    "title": "Dynamo (PDF, Werner Vogels's All Things Distributed)",
+    "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+    "note": "16 pages. Read the introduction and section 2 on requirements, which explain why Amazon cared. Section 4 describes each technique in turn and is surprisingly approachable, especially the table that maps problems to solutions. Section 6 is lessons from production."
+  },
+  "recall": [
+    {
+      "q": "What did Dynamo choose when the network splits and machines cannot all talk to each other?",
+      "options": ["Refuse all writes until things are fixed", "Stay available and accept writes, letting copies disagree for a while", "Delete the oldest data", "Send every request to one master server"],
+      "answer": 1,
+      "why": "Amazon valued never rejecting a customer's action over keeping every copy perfectly in sync."
+    },
+    {
+      "q": "What is the benefit of consistent hashing in Dynamo?",
+      "options": ["It encrypts every key", "It makes all servers store everything", "Adding or removing a server only moves a small share of the keys"],
+      "answer": 2,
+      "why": "Keys sit on a ring, so a change only affects the neighbours of the server that joined or left."
+    },
+    {
+      "q": "What happens in Dynamo when two versions of a shopping cart conflict?",
+      "options": ["Both are kept and the application merges them", "The newer one silently wins", "The cart is emptied", "The customer is logged out"],
+      "answer": 0,
+      "why": "Vector clocks detect the conflict and the cart service merges the item lists."
+    }
+  ],
+  "cards": [
+    { "front": "What is eventual consistency?", "back": "A promise that copies of data may briefly disagree but will converge if updates stop. Dynamo accepted it in exchange for always being available." },
+    { "front": "What is hinted handoff?", "back": "When a server is down, another server temporarily stores the writes meant for it, with a note, and passes them on once it recovers." },
+    { "front": "What is consistent hashing?", "back": "Placing both servers and keys on a ring, with each key stored on the next server around. Adding a server only takes over keys from its neighbour." }
+  ]
+}

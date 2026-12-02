@@ -1,0 +1,60 @@
+{
+  "id": "smashing-the-stack",
+  "n": 23,
+  "year": 1996,
+  "title": "Smashing the stack for fun and profit",
+  "authors": "Aleph One (Elias Levy)",
+  "field": "security",
+  "hook": "A hacker zine article explained, step by step, how typing too many letters into a program can let a stranger take over the computer.",
+  "story": [
+    "In November 1988 a program called the **Morris worm** crawled across the young internet and slowed thousands of machines to a crawl. One of its tricks was to send an overly long message to a network service called fingerd, which copied it into a small fixed-size space without checking its length. The extra bytes spilled over and took control of the program. Experts understood what had happened, but the technique stayed a dark art known to a few.",
+    "In 1996 that changed. **Phrack**, an underground electronic magazine for hackers, published issue 49 with an article by someone signing as **Aleph One**, later known to be Elias Levy, the moderator of the influential Bugtraq security mailing list. Its title was cheeky; its content was a patient tutorial. It walked readers through how a program's memory is laid out, how functions remember where to return, and exactly how to overflow a buffer to make the program run code of the attacker's choosing.",
+    "The article turned a rare skill into something any determined student could learn. By the end of the decade, security researchers were calling buffer overflows the vulnerability of the decade. Famous worms such as Code Red in 2001 and SQL Slammer in 2003 spread through them, Slammer infecting tens of thousands of servers within minutes.",
+    "It also forced defenders to act. Much of the security built into every modern operating system and compiler is a direct answer to the attack Aleph One described."
+  ],
+  "idea": [
+    "When a function runs, it gets a scratch area of memory on the **stack**. That area holds its local variables, such as a fixed-size buffer for text, and next to them the **return address**: where the processor should jump back to when the function finishes.",
+    "Old C functions like `strcpy` and `gets` copy input without checking its length. Type more characters than the buffer holds and they spill past the end, overwriting whatever comes next, including the return address.",
+    "An attacker crafts the input so the overwritten return address points to code of their choosing, often bytes they smuggled into the buffer itself. When the function returns, the processor obediently jumps there."
+  ],
+  "why": [
+    "Defences against this one attack are now everywhere. **Stack canaries** put a secret value before the return address and check it before returning. **Non-executable memory** stops data being run as code. **Address space layout randomisation** shuffles where things live so the attacker cannot aim.",
+    "Attackers answered with cleverer tricks, such as return-oriented programming, which stitches together scraps of code already in the program. This cat-and-mouse game still drives security research today.",
+    "The deepest lesson is about languages. Microsoft and Google have each reported that about seventy per cent of their serious security bugs are memory-safety mistakes like this. That is why the Android and Windows teams are writing new code in memory-safe languages such as Rust, and why the US government urged the industry to do the same in 2024."
+  ],
+  "demo": "stack-overflow",
+  "demoIntro": "Type into a tiny program's buffer and watch your letters overflow into the return address, hijack it, then switch on canaries, randomisation and no-execute memory to see each defence fight back.",
+  "read": {
+    "title": "Smashing the Stack for Fun and Profit (Phrack issue 49)",
+    "url": "https://phrack.org/issues/49/smashing-the-stack-for-fun-and-profit.html",
+    "note": "A plain-text article, long but chatty. Read the introduction and the sections on process memory and the stack, which explain the idea with small diagrams. The later parts are assembly code for 1990s Linux; skim them. Modern systems block these exact steps."
+  },
+  "watch": [
+    { "yt": "1S0aBV-Waeo", "title": "Running a Buffer Overflow Attack", "by": "Computerphile", "mins": 18 }
+  ],
+  "recall": [
+    {
+      "q": "What does a stack buffer overflow overwrite to take control of a program?",
+      "options": ["The program's source code on disk", "The saved return address that says where to jump back to", "The computer's clock", "The keyboard driver"],
+      "answer": 1,
+      "why": "Overwriting the return address makes the processor jump to wherever the attacker chooses when the function ends."
+    },
+    {
+      "q": "Why are functions like strcpy dangerous?",
+      "options": ["They are very slow", "They copy text without checking whether it fits", "They delete files", "They only work on old computers"],
+      "answer": 1,
+      "why": "Copying without a length check is exactly what lets input spill past the end of a buffer."
+    },
+    {
+      "q": "How does a stack canary protect a program?",
+      "options": ["It encrypts the whole stack", "It stops the program reading any input", "It places a secret value before the return address and checks it is unchanged before returning"],
+      "answer": 2,
+      "why": "An overflow that reaches the return address must trample the canary first, so the change is detected."
+    }
+  ],
+  "cards": [
+    { "front": "What is a buffer overflow?", "back": "Writing more data into a fixed-size area of memory than it can hold, so the extra spills into neighbouring memory. On the stack this can overwrite the return address." },
+    { "front": "Name three defences against stack smashing.", "back": "Stack canaries, non-executable memory and address space layout randomisation. Memory-safe languages prevent the bug in the first place." },
+    { "front": "What is a memory-safe language?", "back": "One that checks or prevents out-of-bounds memory access, such as Rust, Java or Python. Buffer overflows like Aleph One's cannot happen in safe code." }
+  ]
+}

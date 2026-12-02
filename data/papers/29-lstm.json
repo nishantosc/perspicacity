@@ -1,0 +1,58 @@
+{
+  "id": "lstm",
+  "n": 29,
+  "year": 1997,
+  "title": "Long short-term memory",
+  "authors": "Sepp Hochreiter and Jürgen Schmidhuber",
+  "field": "ai",
+  "hook": "Neural networks kept forgetting the start of a sentence by the time they reached the end, until two researchers in Munich gave them a memory with gates.",
+  "story": [
+    "Language, music and speech unfold in time, and meaning often depends on something said long ago. In 'The keys that I left on the kitchen table this morning are gone', the word *are* agrees with *keys*, many words back. **Recurrent neural networks** were designed for sequences: they read one item at a time and carry a hidden state forward like a running summary. In practice they could only remember the last handful of steps.",
+    "In 1991 **Sepp Hochreiter**, a student at the Technical University of Munich supervised by **Jürgen Schmidhuber**, worked out why in his diploma thesis. As the training signal travels back through many time steps it gets multiplied again and again, and it either shrinks to almost nothing or explodes. This is the **vanishing gradient problem**, and it meant the network simply could not learn long-range links.",
+    "Their 1997 paper in the journal Neural Computation proposed a fix: a special memory cell whose contents are carried forward almost unchanged, protected by learned gates that decide what to let in and what to read out. In their experiments it learned to bridge gaps of more than a thousand time steps, where earlier methods failed.",
+    "For years few people noticed. Then, in the 2010s, with more data and faster computers, LSTMs suddenly powered the best speech recognisers, translators and text predictors in the world."
+  ],
+  "idea": [
+    "An LSTM unit has a **cell state**, a kind of conveyor belt that carries information through time. Because it is mostly copied forward rather than repeatedly squashed, the training signal can flow back along it over long distances without vanishing.",
+    "Small learned **gates**, each a dial between closed and open, control the belt: an input gate decides what new information to write, and an output gate decides what to reveal. A forget gate, added by Felix Gers and colleagues in 2000, decides what to erase.",
+    "The network learns when to remember and when to forget, for example holding on to the subject of a sentence until the verb arrives, then letting it go."
+  ],
+  "why": [
+    "From about 2015, LSTMs were behind huge leaps in everyday technology: Google's voice search and its 2016 neural translation system, Apple's Siri and keyboard suggestions, and Amazon's Alexa all used them.",
+    "Transformers, introduced in 2017, have since taken over most language tasks because they look at a whole sequence at once and train faster on modern chips. But they inherited the core lesson: networks need a clear path for information to travel over long distances.",
+    "LSTMs are still used for time series, such as sensor readings, handwriting and some forecasting, and researchers keep revisiting the design to see how far it can be pushed."
+  ],
+  "read": {
+    "title": "Hochreiter and Schmidhuber 1997 (PDF, Carnegie Mellon course readings)",
+    "url": "https://deeplearning.cs.cmu.edu/F23/document/readings/LSTM.pdf",
+    "note": "46 pages and fairly dense. Read the introduction and section 4, which describes the memory cell and its gates, with diagrams. The many experiments in section 5 show what it could do; skim them. The appendix is heavy maths."
+  },
+  "watch": [
+    { "yt": "YCzL96nL7j0", "title": "Long Short-Term Memory (LSTM), Clearly Explained", "by": "StatQuest with Josh Starmer", "mins": 21 }
+  ],
+  "recall": [
+    {
+      "q": "What is the vanishing gradient problem in recurrent networks?",
+      "options": ["The training signal shrinks to almost nothing as it travels back through many time steps", "The network's weights are deleted after training", "The input data gets lost on the way to the computer", "The network becomes too large to store"],
+      "answer": 0,
+      "why": "Repeated multiplication through time makes the error signal fade, so long-range links cannot be learned."
+    },
+    {
+      "q": "What is the job of the gates in an LSTM?",
+      "options": ["To speed up the computer's processor", "To decide what information to write into, keep in and read out of the memory cell", "To translate words into numbers", "To stop the network from training"],
+      "answer": 1,
+      "why": "Gates are learned dials that control the flow of information through the cell state."
+    },
+    {
+      "q": "Why does the cell state help gradients survive over long sequences?",
+      "options": ["It is reset to zero at every step", "It is stored on a separate computer", "It is mostly carried forward unchanged rather than squashed at every step"],
+      "answer": 2,
+      "why": "Near-unchanged copying gives the training signal a clear path back through time."
+    }
+  ],
+  "cards": [
+    { "front": "What is a recurrent neural network?", "back": "A network that reads a sequence one step at a time, carrying a hidden state forward as a running memory of what it has seen." },
+    { "front": "What does an LSTM's forget gate do?", "back": "It decides which parts of the cell state to erase. It was added to the original design in 2000." },
+    { "front": "Why did transformers overtake LSTMs?", "back": "They look at the whole sequence at once, so they train much faster on modern chips and handle long-range links directly." }
+  ]
+}

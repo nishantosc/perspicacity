@@ -1,0 +1,60 @@
+{
+  "id": "word2vec",
+  "n": 31,
+  "year": 2013,
+  "title": "Efficient estimation of word representations in vector space",
+  "authors": "Tomas Mikolov, Kai Chen, Greg Corrado and Jeffrey Dean",
+  "field": "ai",
+  "hook": "A small team at Google turned every word into a point in space, and found you could do arithmetic with meaning: king, minus man, plus woman, lands near queen.",
+  "story": [
+    "To a computer, a word used to be just an entry in a list. 'Cat' might be word number 4,012 and 'kitten' word number 17,330, with nothing to say they are related. Programs that handled language had to learn every fact about every word separately, which made them brittle and data-hungry.",
+    "Linguists had long suspected a better way. In 1957 the British linguist J. R. Firth put it neatly: \"You shall know a word by the company it keeps.\" Words that appear in similar sentences tend to mean similar things. Researchers, including Yoshua Bengio's group, had trained neural networks to learn word meanings this way, but the networks were slow and could only digest modest amounts of text.",
+    "In 2013 **Tomas Mikolov**, a Czech researcher at Google, with **Kai Chen**, **Greg Corrado** and **Jeff Dean**, stripped the idea down to almost nothing. Their models, called **skip-gram** and **CBOW**, were so simple and fast that, as the abstract notes, they learned high-quality word vectors from 1.6 billion words in less than a day. Google released the code as a tool called **word2vec**, and it spread like wildfire.",
+    "The results had a magical quality. Asked which word is to *woman* as *king* is to *man*, the vectors answered *queen*. Paris relates to France as Rome does to Italy. Nobody had programmed any of this; it emerged from reading text."
+  ],
+  "idea": [
+    "Each word becomes a list of a few hundred numbers, a point in a high-dimensional space called an **embedding**. The model learns these numbers with one simple game: given a word, predict the words around it in real sentences, or the other way round.",
+    "Words that keep similar company, such as *cat* and *kitten*, end up with nearby points. Directions in the space come to mean something too: there is a rough 'male to female' direction and a rough 'country to capital' direction.",
+    "That is why vector arithmetic works: start at *king*, subtract *man*, add *woman*, and the nearest word to where you land is *queen*."
+  ],
+  "why": [
+    "Embeddings are now everywhere. Every large language model begins by turning each token into an embedding, a direct descendant of word2vec. Search engines, recommendation systems and translation tools all use embeddings to compare meaning.",
+    "The same trick works on other things: songs, products, proteins and users can all be embedded so that similar items sit close together.",
+    "It also revealed a problem. Embeddings learn the biases in their training text: a 2016 study found analogies like 'man is to computer programmer as woman is to homemaker'. That sparked important research into measuring and reducing bias in AI."
+  ],
+  "demo": "word-vectors",
+  "demoIntro": "Try word arithmetic like king minus man plus woman in a small hand-made word space, explore nearest neighbours, then play a round of which word does not belong.",
+  "read": {
+    "title": "Mikolov, Chen, Corrado and Dean 2013 (arXiv)",
+    "url": "https://arxiv.org/abs/1301.3781",
+    "note": "12 pages. The introduction, section 4.1 (the word-analogy test) and section 5, a table of relationships the vectors learned, are the fun parts. The two models in section 3 are short, with simple diagrams. Skip the complexity calculations in section 2."
+  },
+  "watch": [
+    { "yt": "viZrOnJclY0", "title": "Word Embedding and Word2Vec, Clearly Explained", "by": "StatQuest with Josh Starmer", "mins": 16 }
+  ],
+  "recall": [
+    {
+      "q": "What idea about language does word2vec rely on?",
+      "options": ["Words with similar meanings appear in similar contexts", "Longer words are more important", "Every word has exactly one meaning", "Words should be sorted alphabetically"],
+      "answer": 0,
+      "why": "The model learns meaning from the company words keep, so similar contexts produce similar vectors."
+    },
+    {
+      "q": "How does word2vec learn its vectors?",
+      "options": ["Linguists type in the numbers by hand", "It reads a dictionary definition for every word", "It plays a prediction game: guess a word's neighbours in real sentences"],
+      "answer": 2,
+      "why": "Training on the simple task of predicting nearby words shapes the vectors as a side effect."
+    },
+    {
+      "q": "Why does king minus man plus woman land near queen?",
+      "options": ["The word list is in that order", "A consistent direction in the space captures the difference between male and female", "Google added that example by hand", "Queen is the most common word"],
+      "answer": 1,
+      "why": "Relationships appear as roughly parallel directions, so the arithmetic carries 'royal' across from king to queen."
+    }
+  ],
+  "cards": [
+    { "front": "What is a word embedding?", "back": "A list of numbers representing a word as a point in space, learned so that words with similar meanings sit close together." },
+    { "front": "What do skip-gram and CBOW predict?", "back": "Skip-gram predicts the surrounding words from a word; CBOW predicts a word from its surrounding words." },
+    { "front": "What bias problem did embeddings reveal?", "back": "They absorb stereotypes from their training text, producing analogies like man is to programmer as woman is to homemaker." }
+  ]
+}

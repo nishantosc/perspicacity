@@ -1,0 +1,58 @@
+{
+  "id": "resnet",
+  "n": 33,
+  "year": 2015,
+  "title": "Deep residual learning for image recognition",
+  "authors": "Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun",
+  "field": "ai",
+  "hook": "Deeper networks should have been smarter, but they kept getting worse, until four researchers added a shortcut that let a network go 152 layers deep.",
+  "story": [
+    "After AlexNet's victory in 2012, a race began to build deeper image-recognition networks. Going from eight layers to nineteen or twenty-two brought big improvements, so the obvious next step was to go deeper still. But something strange happened: past a certain depth, networks got *worse*.",
+    "This was not the familiar problem of a network memorising its training examples. At Microsoft Research Asia in Beijing, **Kaiming He**, **Xiangyu Zhang**, **Shaoqing Ren** and **Jian Sun** showed that a 56-layer network made more mistakes *on its own training data* than a 20-layer one. That made no sense: the deeper network could, in principle, copy the shallower one and simply pass its answer through the extra layers unchanged. Yet training could not find even that solution.",
+    "Their fix was startlingly simple. Let every small block of layers add its output to its own input, through a **shortcut connection**. Then doing nothing is easy, and each block only has to learn a small correction. With this change they trained networks of 152 layers, eight times deeper than the best previous designs, and in late 2015 they won the ImageNet competition with an error rate of about three and a half per cent on its test images.",
+    "The paper won the best paper award at the CVPR conference in 2016, and a 2025 analysis by the journal Nature named it the most cited scientific paper of the twenty-first century."
+  ],
+  "idea": [
+    "In an ordinary network, each block must learn the whole transformation from its input to its output. In a **residual network**, the block's output is its input plus whatever the block computes, so the block only learns the difference, or **residual**.",
+    "If a layer has nothing useful to add, it can learn to output almost zero and the signal passes straight through. Stacking many such blocks never makes things worse in principle.",
+    "The shortcuts also act like express lanes for training: the error signal can flow backwards through them directly, so even very early layers keep learning."
+  ],
+  "why": [
+    "Residual connections are now in nearly every deep network. Every transformer block, inside every large language model, wraps its attention and feed-forward layers in exactly this kind of shortcut.",
+    "ResNets themselves became the workhorse of computer vision, used for medical imaging, self-driving perception and countless apps. DeepMind's AlphaGo Zero used a residual network to evaluate Go positions.",
+    "The paper is a lesson in how a small, well-understood change can unlock a whole field: by making depth easy, it let researchers build the giant models that followed."
+  ],
+  "read": {
+    "title": "He, Zhang, Ren and Sun 2015 (arXiv)",
+    "url": "https://arxiv.org/abs/1512.03385",
+    "note": "12 pages including appendix. Read the introduction, where Figure 1 shows deeper plain networks doing worse, and section 3.1 on residual learning, with its tiny diagram of a shortcut. The experiment tables can be skimmed."
+  },
+  "watch": [
+    { "yt": "C6tLw-rPQ2o", "title": "Deep Residual Learning for Image Recognition (CVPR 2016 talk)", "by": "ComputerVisionFoundation Videos", "mins": 12 }
+  ],
+  "recall": [
+    {
+      "q": "What strange problem did the ResNet authors notice with very deep plain networks?",
+      "options": ["They made more mistakes even on their own training data than shallower networks", "They refused to train at all on graphics cards", "They memorised the test set", "They became too fast to measure"],
+      "answer": 0,
+      "why": "This degradation problem showed that deeper plain networks were simply hard to optimise."
+    },
+    {
+      "q": "What does a shortcut connection in a residual block do?",
+      "options": ["Skips the training process", "Deletes layers that are not useful", "Adds the block's input to its output, so the block only learns a correction"],
+      "answer": 2,
+      "why": "With the input passed straight through, each block learns only the residual difference."
+    },
+    {
+      "q": "Where are residual connections found today?",
+      "options": ["Only in old image classifiers", "In nearly every deep network, including every transformer block", "Only in game-playing programs", "Only in spreadsheet software"],
+      "answer": 1,
+      "why": "Shortcuts are a standard ingredient in modern deep learning, including language models."
+    }
+  ],
+  "cards": [
+    { "front": "What is a residual connection?", "back": "A shortcut that adds a block's input to its output. The block then only has to learn a correction, the residual." },
+    { "front": "What is the degradation problem?", "back": "Very deep plain networks reaching higher error, even on their training data, than shallower ones. Residual connections fixed it." },
+    { "front": "Why do shortcuts help training?", "back": "The error signal can flow backwards through them directly, so early layers keep learning even in very deep networks." }
+  ]
+}

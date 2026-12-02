@@ -1,0 +1,60 @@
+{
+  "id": "lenet",
+  "n": 28,
+  "year": 1998,
+  "title": "Gradient-based learning applied to document recognition",
+  "authors": "Yann LeCun, Léon Bottou, Yoshua Bengio and Patrick Haffner",
+  "field": "ai",
+  "hook": "Long before phones recognised faces, a network from Bell Labs was quietly reading the handwritten numbers on millions of bank cheques.",
+  "story": [
+    "Reading handwriting is effortless for people and maddening for computers. Every person writes a seven differently; some cross it, some slant it, some leave gaps. Through the 1980s, programmers tried to hand-write rules for every stroke and loop, and the rules kept breaking.",
+    "**Yann LeCun**, a young French researcher, joined AT&T Bell Labs in New Jersey in 1988 with a different plan: let a neural network learn the rules from examples, but give it a structure inspired by how the visual part of the brain works. By 1989 his team had a network reading handwritten US postal codes, and a short demo video from those years shows an early version reading digits from a camera in real time.",
+    "This 1998 paper, written with **Léon Bottou**, **Yoshua Bengio** and **Patrick Haffner**, is the grand summary. It describes **LeNet-5**, compares it carefully with a long list of competing methods, and introduces a clean dataset of seventy thousand handwritten digits called **MNIST**, which became the 'hello world' of machine learning for the next twenty years.",
+    "The work did not stay in the lab. A cheque-reading system built on it was deployed commercially in the United States, and from 1996 it was reading millions of cheques every day. LeCun and Bengio shared the 2018 Turing Award with Geoffrey Hinton."
+  ],
+  "idea": [
+    "A **convolutional** network slides small filters across the image, each one a tiny pattern detector for something like an edge or a curve. The same filter is used at every position, so a stroke is recognised wherever it appears and the network has far fewer weights to learn.",
+    "After each round of filters comes **pooling**, which shrinks each map by summarising small patches. Layer by layer, edges combine into strokes, strokes into loops and corners, and the picture shrinks into a compact description.",
+    "Finally, ordinary fully connected layers turn that description into ten scores, one per digit. The whole stack is trained end to end with back-propagation, so the filters are learned rather than designed."
+  ],
+  "why": [
+    "Convolutional networks became the standard tool for vision. AlexNet, which kicked off the deep learning boom in 2012, was essentially LeNet scaled up with far more data and graphics cards.",
+    "Their descendants read number plates, sort parcels, help doctors read X-rays and scans, let phones unlock with your face and help cars see the road.",
+    "The paper's habits also shaped the field: a shared public dataset, honest comparison with rival methods, and training the whole system together rather than tuning pieces by hand."
+  ],
+  "demo": "digit-draw",
+  "demoIntro": "Draw a digit and let a deliberately simple toy classifier guess it, then watch filters and pooling shrink your drawing the way LeNet's first layers do.",
+  "read": {
+    "title": "LeCun, Bottou, Bengio and Haffner 1998 (PDF, Stanford Vision Lab course archive)",
+    "url": "https://vision.stanford.edu/cs598_spring07/papers/Lecun98.pdf",
+    "note": "Long: 46 pages. Read the introduction and section II, which explains convolutional networks with the famous LeNet-5 diagram. Glance at the comparison results in section III. The later sections on reading whole cheques are optional."
+  },
+  "watch": [
+    { "yt": "FwFduRA_L6Q", "title": "Convolutional Network Demo from 1989", "by": "Yann LeCun", "mins": 1 }
+  ],
+  "recall": [
+    {
+      "q": "Why does a convolutional network use the same small filter at every position in the image?",
+      "options": ["To use more memory", "So a pattern is detected wherever it appears, with far fewer weights to learn", "Because images are always square", "To make the image blurrier"],
+      "answer": 1,
+      "why": "Sharing one filter across the image builds in the fact that a stroke means the same thing anywhere."
+    },
+    {
+      "q": "What does pooling do in LeNet?",
+      "options": ["Adds colour to the image", "Joins two images together", "Shrinks feature maps by summarising small patches"],
+      "answer": 2,
+      "why": "Pooling makes maps smaller and less sensitive to small shifts in position."
+    },
+    {
+      "q": "How were LeNet's filters decided?",
+      "options": ["Learned from examples with back-propagation", "Drawn by hand by the researchers", "Copied from a dictionary of shapes", "Chosen at random and never changed"],
+      "answer": 0,
+      "why": "The whole network, filters included, was trained end to end from labelled digits."
+    }
+  ],
+  "cards": [
+    { "front": "What is a convolutional layer?", "back": "A layer that slides small learned filters across an image, producing maps of where each pattern appears." },
+    { "front": "What is MNIST?", "back": "A dataset of seventy thousand small images of handwritten digits introduced with LeNet. It became the standard first test for machine learning methods." },
+    { "front": "What is pooling?", "back": "Shrinking a feature map by summarising each small patch, for example keeping its largest value. It reduces size and tolerates small shifts." }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "alphago-2016",
+  "n": 35,
+  "year": 2016,
+  "title": "Mastering the game of Go with deep neural networks and tree search",
+  "authors": "David Silver, Aja Huang, Chris J. Maddison and colleagues at DeepMind",
+  "field": "ai",
+  "hook": "Experts said a computer beating a Go champion was a decade away; then AlphaGo played a move no human would have chosen, and won.",
+  "story": [
+    "Go is a board game more than two thousand years old, played with black and white stones on a nineteen by nineteen grid. Its rules fit on a postcard, but the number of possible positions is larger than the number of atoms in the observable universe. When IBM's Deep Blue beat the chess champion Garry Kasparov in 1997, it relied on searching through enormous numbers of moves. In Go, brute force was hopeless, and top players relied on something closer to intuition.",
+    "At DeepMind in London, a team led by **David Silver** and **Aja Huang**, a strong amateur Go player, set out to give a computer that intuition. In October 2015, behind closed doors, their program **AlphaGo** beat the European champion **Fan Hui** five games to nil, the first time a program had beaten a professional player on a full board without a handicap. The Nature paper describing it appeared in January 2016.",
+    "That March, in Seoul, AlphaGo played **Lee Sedol**, one of the greatest players of the era, in a match watched by many millions of people. In the second game it played its famous **move 37**, a stone so unusual that commentators first thought it was a mistake; it later looked brilliant. AlphaGo won four games to one. Lee's single win came from his own inspired move 78 in game four.",
+    "Lee Sedol retired in 2019, saying that AI was an entity that could not be defeated. Professional players, meanwhile, began studying AI games to discover new ideas in a game they thought they knew."
+  ],
+  "idea": [
+    "AlphaGo combined two neural networks with search. A **policy network** suggests promising moves, like a player's instinct; it first learned from thirty million positions from human games online, then improved by playing millions of games against versions of itself.",
+    "A **value network** looks at a position and estimates who is likely to win, like an expert's judgement of the board, so the program does not have to play every line out to the end.",
+    "**Monte Carlo tree search** ties them together: it explores possible futures, spending its effort on moves the policy network likes and judging where they lead with the value network and quick simulated games. The search makes the instinct sharper, and the instinct makes the search affordable."
+  ],
+  "why": [
+    "AlphaGo was a landmark moment for AI in public imagination, especially in East Asia, where the match drew huge television audiences and spurred major government investment in AI.",
+    "Its successors went further. AlphaGo Zero, in 2017, learned Go entirely from self-play with no human games and became stronger still; AlphaZero then mastered chess and shogi the same way.",
+    "The approach of learning plus search reached far beyond games. DeepMind's AlphaFold, which predicts the shapes of proteins, came from the same lab and earned Demis Hassabis and John Jumper a share of the 2024 Nobel Prize in Chemistry. The idea of letting a model think ahead through search before answering also echoes in today's reasoning AI systems."
+  ],
+  "read": {
+    "title": "Silver et al. 2016 (PDF, Google DeepMind)",
+    "url": "https://storage.googleapis.com/deepmind-media/alphago/AlphaGoNaturePaper.pdf",
+    "note": "20 pages including methods and extended data. The first page and Figure 1, which shows the training pipeline, explain the whole system. The section on searching with policy and value networks has a clear diagram. The methods and tables at the end are heavy; skim them."
+  },
+  "watch": [
+    { "yt": "WXuK6gekU1Y", "title": "AlphaGo, the full documentary", "by": "Google DeepMind", "mins": 90 }
+  ],
+  "recall": [
+    {
+      "q": "Why could AlphaGo not simply search through every move like Deep Blue did in chess?",
+      "options": ["Go has no rules a computer can follow", "Go has vastly more possible positions, so brute-force search is hopeless", "Computers cannot display a Go board", "The match was played too quickly"],
+      "answer": 1,
+      "why": "Go's enormous number of positions meant AlphaGo needed learned intuition to focus its search."
+    },
+    {
+      "q": "What does AlphaGo's value network do?",
+      "options": ["It estimates who is likely to win from a given position", "It counts how many stones are left", "It chooses the colour of the stones", "It records the game for later"],
+      "answer": 0,
+      "why": "The value network judges positions, so the search does not need to play every line to the end."
+    },
+    {
+      "q": "How did AlphaGo's policy network improve beyond copying human players?",
+      "options": ["By reading Go books", "By asking Lee Sedol for advice", "By playing millions of games against versions of itself"],
+      "answer": 2,
+      "why": "Self-play reinforcement learning let it go beyond the human games it started from."
+    }
+  ],
+  "cards": [
+    { "front": "What are AlphaGo's two neural networks?", "back": "A policy network that suggests promising moves and a value network that estimates who is winning from a position." },
+    { "front": "What is Monte Carlo tree search?", "back": "Exploring possible future moves, spending more effort on promising ones and judging where they lead by simulation or evaluation." },
+    { "front": "What was move 37?", "back": "An unusual move by AlphaGo in game two against Lee Sedol in 2016. Experts first thought it was a mistake; it proved brilliant." }
+  ]
+}

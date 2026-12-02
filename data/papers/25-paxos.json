@@ -1,0 +1,58 @@
+{
+  "id": "paxos",
+  "n": 25,
+  "year": 1998,
+  "title": "The part-time parliament",
+  "authors": "Leslie Lamport",
+  "field": "cloud",
+  "hook": "Disguised as the history of a lost Greek island, this paper showed how unreliable computers can still agree, and nobody got the joke for years.",
+  "story": [
+    "In the late 1980s, engineers at Digital Equipment Corporation's research lab in California built a file system called Echo. They claimed it would stay consistent however many computers crashed, as long as most of them were still running. **Leslie Lamport**, a researcher in the same lab, thought that was impossible, and set out to prove it. Instead he found an algorithm that actually did it.",
+    "Lamport had already made the consensus problem famous with a story about Byzantine generals, so he wrapped this one in a story too. He described the parliament of **Paxos**, an imaginary ancient Greek island whose legislators kept wandering out of the chamber, yet still had to agree on the laws they passed. The legislators carried the names of real computer scientists, in a bogus Greek spelling. He even gave lectures dressed as an Indiana Jones-style archaeologist.",
+    "The joke backfired. Readers were so distracted by the parable that they missed the algorithm. When Lamport submitted the paper in 1990, all three reviewers called it mildly interesting and said the Greek story had to go. Annoyed at how humourless the field seemed, he simply set it aside. It finally appeared, story intact, in 1998, and in 2001 he wrote a short plain-language version called 'Paxos Made Simple', whose abstract claims the algorithm is, in fact, very simple.",
+    "By then engineers had realised what they were looking at. Paxos became the backbone of reliable systems at Google and elsewhere, and Lamport received the Turing Award in 2013."
+  ],
+  "idea": [
+    "**Consensus** means a group of computers agreeing on one value, such as the next entry in a shared log, even though messages get lost or delayed and machines crash and restart.",
+    "In Paxos a proposer first asks the acceptors to promise to consider its numbered proposal and nothing older; then it asks them to accept a value. A value is chosen once a **majority** accept it, and any two majorities always share at least one member, so that member carries the earlier choice forward and no two different values can ever both win.",
+    "The algorithm never gives a wrong answer, even when things go badly. It can stall if proposers keep interrupting each other, so real systems usually elect a single leader to make proposals."
+  ],
+  "why": [
+    "Whenever a cloud service must not lose data or disagree with itself, consensus is underneath. Google's Chubby lock service and Spanner database use Paxos, and many other systems use close relatives of it.",
+    "It turns a group of cheap, unreliable machines into one reliable service: five servers running Paxos keep working if any two of them fail.",
+    "Paxos is also a famous lesson in communication. Its reputation for being hard to understand led directly to Raft, an algorithm designed above all to be easy to explain."
+  ],
+  "read": {
+    "title": "The Part-Time Parliament (PDF, Lamport's website)",
+    "url": "https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf",
+    "note": "33 pages. The first few pages of the Greek story are genuinely fun to read. The formal proofs and the multi-decree parliament get heavy; skim them. For the algorithm itself, Lamport's later 14-page 'Paxos Made Simple' is far easier."
+  },
+  "watch": [
+    { "yt": "s8JqcZtvnsM", "title": "Paxos Agreement", "by": "Computerphile", "mins": 14 }
+  ],
+  "recall": [
+    {
+      "q": "What problem does Paxos solve?",
+      "options": ["Compressing data before it is sent", "Getting a group of unreliable computers to agree on a single value", "Encrypting messages between servers", "Choosing the fastest network route"],
+      "answer": 1,
+      "why": "Paxos is a consensus algorithm: agreement despite crashes and lost messages."
+    },
+    {
+      "q": "Why does requiring a majority keep Paxos safe?",
+      "options": ["Majorities are always fast", "A majority means no machine can crash", "Any two majorities share at least one member, who remembers what was already accepted"],
+      "answer": 2,
+      "why": "The overlap guarantees that knowledge of an earlier choice is never lost."
+    },
+    {
+      "q": "What can go wrong in Paxos, and how do real systems handle it?",
+      "options": ["It can stall when proposers keep interrupting each other, so systems elect one leader", "It can pick two different values, so systems vote twice", "It loses data on every crash, so systems keep backups", "It only works with two machines, so systems pair them up"],
+      "answer": 0,
+      "why": "Paxos is always safe but can fail to make progress under competition; a stable leader avoids that."
+    }
+  ],
+  "cards": [
+    { "front": "What is distributed consensus?", "back": "Getting several computers to agree on one value, such as the next entry in a log, even when some crash or messages are delayed." },
+    { "front": "Why does Paxos use majorities?", "back": "Any two majorities overlap in at least one machine. That machine carries forward any value already accepted, so two different values cannot both be chosen." },
+    { "front": "Why was the Paxos paper so hard to publish?", "back": "Lamport told it as the history of an imaginary Greek parliament. Readers missed the algorithm behind the parable, and it took eight years to appear." }
+  ]
+}

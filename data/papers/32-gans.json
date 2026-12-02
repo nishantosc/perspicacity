@@ -1,0 +1,58 @@
+{
+  "id": "gans",
+  "n": 32,
+  "year": 2014,
+  "title": "Generative adversarial nets",
+  "authors": "Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville and Yoshua Bengio",
+  "field": "ai",
+  "hook": "An argument in a Montreal bar led to a new kind of AI: two networks locked in a contest, a forger and a detective, each making the other better.",
+  "story": [
+    "By 2014, neural networks had become very good at *recognising* things: is this a cat, is that a stop sign? *Creating* convincing new things, like a photo of a face that has never existed, was much harder. Existing methods produced blurry, smudgy images, and the mathematics behind them was painfully complicated.",
+    "**Ian Goodfellow** was a PhD student in Yoshua Bengio's lab at the University of Montreal. As he later told the story, he was out at a bar with friends celebrating a colleague's graduation when they began discussing how to make a network generate images. Goodfellow had a different idea: pit two networks against each other. His friends were sceptical. He went home, coded it that night, and it worked on the first try.",
+    "The paper, written with colleagues from the lab and published that year at the NeurIPS conference, explains the idea with a memorable picture. One network is like a team of counterfeiters trying to print fake money; the other is like the police trying to spot the fakes. As each improves, the other is forced to improve too, until the fakes are indistinguishable from the real thing.",
+    "Yann LeCun later called adversarial training the most interesting idea in machine learning in a decade. Within a few years, GANs were producing photographs of people who do not exist that fooled almost everyone."
+  ],
+  "idea": [
+    "A GAN has two networks. The **generator** starts from random noise and tries to produce something realistic, such as a face. The **discriminator** looks at a mix of real examples and the generator's fakes, and tries to tell them apart.",
+    "They are trained together as a game. The discriminator is rewarded for catching fakes; the generator is rewarded for fooling the discriminator, and back-propagation through the discriminator tells it exactly how to make its fakes more convincing.",
+    "At the ideal end point, the generator produces samples that the discriminator can do no better than guess about. In practice, training is delicate: the two can fall out of balance, or the generator can learn to produce only a few kinds of output, a failure called **mode collapse**."
+  ],
+  "why": [
+    "GANs launched the modern era of AI-generated images. Nvidia's StyleGAN, released in 2018, produced strikingly realistic faces, made famous by the website thispersondoesnotexist.com. GANs were also used to sharpen low-resolution photos, turn sketches into pictures and age faces in apps.",
+    "They also brought **deepfakes**, realistic fake videos and images of real people, which raised urgent questions about misinformation, consent and how to prove what is real.",
+    "Since about 2021, diffusion models, which power tools such as Stable Diffusion and Google's Imagen, have largely replaced GANs for image generation. But the idea of training one network against another lives on, from making models robust to attack to checking AI outputs."
+  ],
+  "read": {
+    "title": "Goodfellow et al. 2014 (arXiv)",
+    "url": "https://arxiv.org/abs/1406.2661",
+    "note": "9 pages. The introduction, with the counterfeiters and police analogy, and section 3, which describes the game and has a lovely figure showing the generator's output being pushed towards the real data, are very readable. Section 4's proofs can be skipped. Section 6 lists advantages and disadvantages honestly."
+  },
+  "watch": [
+    { "yt": "Sw9r8CL98N0", "title": "Generative Adversarial Networks (GANs)", "by": "Computerphile", "mins": 21 }
+  ],
+  "recall": [
+    {
+      "q": "What are the two networks in a GAN?",
+      "options": ["An encoder and a decoder", "A generator that makes fakes and a discriminator that tries to spot them", "A teacher and a student that copy each other", "A fast network and a slow network"],
+      "answer": 1,
+      "why": "The generator and discriminator compete, and that competition drives both to improve."
+    },
+    {
+      "q": "How does the generator learn to make better fakes?",
+      "options": ["It receives feedback through the discriminator about how to look more real", "It copies real images pixel by pixel", "Humans rate every image it makes", "It searches the internet for similar pictures"],
+      "answer": 0,
+      "why": "Back-propagation through the discriminator shows the generator which changes would fool it."
+    },
+    {
+      "q": "What is mode collapse?",
+      "options": ["The discriminator crashes the computer", "The training data is deleted", "The generator learns to produce only a few kinds of output instead of the full variety"],
+      "answer": 2,
+      "why": "If a narrow range of outputs fools the discriminator, the generator may stop exploring others."
+    }
+  ],
+  "cards": [
+    { "front": "What is a GAN?", "back": "A generative adversarial network: a generator and a discriminator trained against each other, so the generator learns to produce realistic samples." },
+    { "front": "What analogy does the GAN paper use?", "back": "Counterfeiters printing fake money and police trying to detect it. Each side's progress forces the other to improve." },
+    { "front": "What largely replaced GANs for image generation?", "back": "Diffusion models, which learn to turn noise into images step by step and are more stable to train." }
+  ]
+}

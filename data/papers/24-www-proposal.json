@@ -1,0 +1,55 @@
+{
+  "id": "www-proposal",
+  "n": 24,
+  "year": 1989,
+  "title": "Information management: a proposal",
+  "authors": "Tim Berners-Lee",
+  "field": "history",
+  "hook": "A physics lab's frustrated software engineer wrote a memo his boss called vague but exciting, and it became the World Wide Web.",
+  "story": [
+    "CERN, the European particle physics laboratory near Geneva, was a place of thousands of brilliant people who kept forgetting things. Scientists came for a year or two and left. Their notes lived on dozens of incompatible computers. Finding out who wrote some piece of software, or why a magnet was wired a certain way, often meant asking around until someone remembered.",
+    "**Tim Berners-Lee**, a British software engineer working there, had been worrying about this for years. In 1980 he had built a private program called ENQUIRE that let him link notes about people and programs together. In March 1989 he wrote a proposal to CERN management describing something far bigger: a single web of linked documents spread across every computer in the lab, which anyone could read and add to. He did not yet call it the World Wide Web; in the proposal it was simply 'Mesh'.",
+    "His manager, **Mike Sendall**, wrote three words on the cover: 'Vague but exciting'. That was not quite a yes, but it was enough. In 1990 Sendall let him buy a NeXT computer, and with the Belgian engineer **Robert Cailliau** championing the project, Berners-Lee wrote the first web server, the first browser and the first web page by the end of that year.",
+    "On 30 April 1993 CERN released the web software into the public domain, free for anyone to use without paying royalties. That decision, as much as the technology, is why the web spread everywhere instead of becoming one company's product. Berners-Lee received the Turing Award in 2016."
+  ],
+  "idea": [
+    "The proposal noticed that information is naturally a **web**, not a tree: people, projects, documents and machines link to each other in tangled ways that folders and hierarchies cannot capture.",
+    "Its answer was **hypertext**, text containing links to other documents, an idea going back to Vannevar Bush and Ted Nelson, but spread across a network so that a link could point to any document on any computer.",
+    "Crucially, the system should be simple and decentralised: no central database, no permission needed to link, and it should work across all kinds of machines. Those principles became three inventions: addresses called URLs, the page language HTML and the transfer protocol HTTP."
+  ],
+  "why": [
+    "Almost everything you do online, from reading the news to watching videos and using web apps, runs on the three building blocks that grew out of this memo.",
+    "The choice to make the web open and royalty-free created a platform anyone could publish on, which let search engines, online shops, Wikipedia and social networks grow without anyone's permission.",
+    "The memo is also a lesson in how big ideas start: as a practical fix for a local problem, written up clearly enough that someone in charge was willing to say 'go on, then'."
+  ],
+  "read": {
+    "title": "Information Management: A Proposal (W3C, HTML version)",
+    "url": "https://www.w3.org/History/1989/proposal.html",
+    "note": "Very readable, about five thousand words with no maths. Read 'Losing Information at CERN', 'The problem with trees' and 'CERN Requirements'; they set out the whole vision. The diagrams of the 'mesh' are charming. The sections on specific applications and the state of the art can be skimmed."
+  },
+  "recall": [
+    {
+      "q": "What problem at CERN did the proposal set out to solve?",
+      "options": ["Computers were too slow for physics", "Information got lost as people came and went and notes sat on incompatible machines", "Email cost too much", "The lab needed a way to sell software"],
+      "answer": 1,
+      "why": "The memo was about keeping track of information about complex, changing systems in a lab full of short-term visitors."
+    },
+    {
+      "q": "Why did the proposal favour a web of links over a tree of folders?",
+      "options": ["Real information links together in tangled ways a hierarchy cannot capture", "Trees use more disk space", "Links are easier to delete", "Folders had not been invented yet"],
+      "answer": 0,
+      "why": "People, projects and documents cross-reference each other freely, which a mesh of links represents naturally."
+    },
+    {
+      "q": "What decision in 1993 helped the web spread everywhere?",
+      "options": ["Selling it to a large computer company", "Limiting it to physicists", "CERN releasing the web software royalty-free into the public domain"],
+      "answer": 2,
+      "why": "Making the software free for anyone removed the barriers that held back rival systems."
+    }
+  ],
+  "cards": [
+    { "front": "What is hypertext?", "back": "Text containing links you can follow to other documents. The web made those links work across any computer on a network." },
+    { "front": "What three building blocks grew out of the web proposal?", "back": "URLs (addresses for documents), HTML (the language pages are written in) and HTTP (the protocol for fetching them)." },
+    { "front": "What did Berners-Lee's boss write on the proposal?", "back": "'Vague but exciting'. It was enough encouragement for him to start building the first web server and browser in 1990." }
+  ]
+}
