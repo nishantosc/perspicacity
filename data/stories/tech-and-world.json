@@ -1,0 +1,2697 @@
+{
+  "stories": [
+    {
+      "id": "linux-1991",
+      "title": "Linux: a student's hobby that runs the world",
+      "field": "systems",
+      "date": "August 1991",
+      "hook": "In August 1991 a 21-year-old Finnish student posted that he was building a free operating system, just a hobby, nothing big. Today it runs every one of the world's 500 fastest supercomputers and sits inside most smartphones through Android.",
+      "slides": [
+        {
+          "h": "A missing piece",
+          "text": "In 1983 Richard Stallman launched the GNU Project to build a free Unix-like operating system. By the early 1990s GNU had almost everything, compilers, editors and tools, but its own kernel, called Hurd, was stuck. The kernel is the core that talks to the hardware, and without it nothing runs."
+        },
+        {
+          "h": "Hello everybody out there",
+          "text": "Linus Torvalds, a student at the University of Helsinki, had been learning from MINIX, a small teaching system. On 25 August 1991 he posted to the comp.os.minix newsgroup that he was writing a free operating system for 386 PCs, just a hobby that would not be big and professional like GNU. Version 0.01 went public on 17 September 1991."
+        },
+        {
+          "h": "A name he did not choose",
+          "text": "Torvalds wanted to call it Freax. When the files went up on a university FTP server in September 1991, the volunteer administrator Ari Lemmke disliked that name and labelled the folder Linux instead. Torvalds, who had thought Linux sounded too egotistical, later agreed."
+        },
+        {
+          "h": "The licence that made it grow",
+          "text": "In 1992 Torvalds relicensed the kernel under the GNU General Public License, which lets anyone use and change the code as long as they share their changes too. The first distributions appeared the same year, and by 1993 over 100 developers were working on the kernel. Everyone added to a shared pool that nobody could lock away."
+        },
+        {
+          "h": "Everywhere, quietly",
+          "text": "Since 2017 all of the world's 500 fastest supercomputers have run Linux. Google's Android, built on the Linux kernel, held about 75 percent of smartphone shipments by 2013. And in 2005 Torvalds wrote Git, the version control tool most programmers now use every day."
+        }
+      ],
+      "why": "Linux shows how open collaboration can beat giant companies, and almost any software job you take will touch Linux servers, Android or Git.",
+      "watch": {
+        "yt": "E0Q9KnYSVLc",
+        "title": "The Making of Linux: The World's First Open-Source Operating System",
+        "by": "ForrestKnight",
+        "mins": 12
+      },
+      "sources": [
+        {
+          "title": "History of Linux",
+          "url": "https://en.wikipedia.org/wiki/History_of_Linux"
+        },
+        {
+          "title": "Linus Torvalds",
+          "url": "https://en.wikipedia.org/wiki/Linus_Torvalds"
+        }
+      ],
+      "q": "Why did Torvalds's kernel matter so much to the GNU Project?",
+      "options": [
+        "GNU had nearly a full system, but its own kernel was not ready",
+        "GNU had no compiler or editor",
+        "GNU was a paid product that needed a free rival"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "gnu-free-software",
+      "title": "Stallman, GNU and the fight over free software",
+      "field": "ideas",
+      "date": "September 1983",
+      "hook": "It began with a printer. A programmer at MIT was refused the code he needed to improve it, and his anger grew into a movement that now shapes almost every app you use.",
+      "slides": [
+        {
+          "h": "The printer",
+          "text": "In 1980 the MIT Artificial Intelligence Lab got a new Xerox laser printer. Richard Stallman had modified the old printer's software to message users when their jobs were done, but this time the lab was refused the source code. Being blocked from fixing a machine you use struck him as wrong."
+        },
+        {
+          "h": "GNU is born",
+          "text": "In September 1983 Stallman launched the GNU Project to build a complete Unix-like operating system made entirely of free software. In October 1985 he founded the Free Software Foundation. He wrote key tools like the GNU C Compiler and GNU Emacs, and every version of the GNU General Public License."
+        },
+        {
+          "h": "Free as in freedom",
+          "text": "Free here does not mean zero price. It means four freedoms: to run, study, change and share a program. The GPL protects them with a clever twist called copyleft. Anyone may build on the code, but they must pass the same freedoms on to the next person."
+        },
+        {
+          "h": "A friendlier label",
+          "text": "In January 1998 Netscape announced it would release its browser's source code. Days later, at a strategy session in Palo Alto, a group chose the term open source, to sound less ideological and more business friendly. In February 1998 Eric Raymond and Bruce Perens founded the Open Source Initiative. Stallman stuck with free software, insisting the point was freedom."
+        },
+        {
+          "h": "A messy, lasting legacy",
+          "text": "IBM began backing Linux in 1998 with about 1 billion dollars of resources, and in 2015 India's government adopted a policy favouring open source in its own systems. Stallman himself resigned as president of the Free Software Foundation in September 2019 after controversial comments. The ideas outlived the quarrels: open code now underpins phones, clouds and AI tools."
+        }
+      ],
+      "why": "Every time you pick a licence for a project or pull in a library, you are living inside rules that Stallman and the open source movement wrote.",
+      "watch": {
+        "yt": "Ag1AKIl_2GM",
+        "title": "Free software, free society: Richard Stallman at TEDxGeneva 2014",
+        "by": "TEDx Talks",
+        "mins": 14
+      },
+      "sources": [
+        {
+          "title": "GNU Project",
+          "url": "https://en.wikipedia.org/wiki/GNU_Project"
+        },
+        {
+          "title": "Richard Stallman",
+          "url": "https://en.wikipedia.org/wiki/Richard_Stallman"
+        },
+        {
+          "title": "Open-source software movement",
+          "url": "https://en.wikipedia.org/wiki/Open-source_software_movement"
+        },
+        {
+          "title": "Free software movement",
+          "url": "https://en.wikipedia.org/wiki/Free_software_movement"
+        }
+      ],
+      "q": "In free software, what does free mainly mean?",
+      "options": [
+        "The program costs nothing",
+        "It was written only by volunteers",
+        "Users may run, study, change and share it"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "napster-1999",
+      "title": "Napster: the app that broke the music business",
+      "field": "history",
+      "date": "June 1999",
+      "hook": "In 1999 a college student released a program that let anyone grab almost any song for free. Within two years tens of millions were using it, the music industry was in court, and the way the world gets music had changed for good.",
+      "slides": [
+        {
+          "h": "A dorm room idea",
+          "text": "Napster launched in June 1999, built by Shawn Fanning with co-founder Sean Parker. The name came from Fanning's high school nickname. Within weeks hundreds of students at Northeastern University were swapping MP3 music files, and the habit spread to campuses everywhere."
+        },
+        {
+          "h": "How it worked",
+          "text": "Napster was peer to peer: songs sat on users' own computers, and people downloaded straight from each other. But Napster ran a central index of every song being shared. That made searching easy, and it also made Napster easy to sue and switch off."
+        },
+        {
+          "h": "The industry strikes back",
+          "text": "In December 1999 record companies, through the Recording Industry Association of America, sued Napster for copyright infringement. In April 2000 the band Metallica sued too, after a demo of an unreleased song spread on the service. The band said it had identified 335,000 people sharing its songs."
+        },
+        {
+          "h": "Peak and shutdown",
+          "text": "Verified use peaked at 26.4 million users worldwide in February 2001, though unofficial estimates ran as high as 80 million. That month Napster offered the labels 1 billion dollars over five years to settle. Under a court injunction it shut its network in July 2001 and filed for bankruptcy in June 2002."
+        },
+        {
+          "h": "Losing the case, winning the argument",
+          "text": "Napster lost in court, but it proved what listeners wanted: any song, instantly. Its brand was sold for 5.3 million dollars and relaunched as a paid service. The music business spent years fighting downloads before it learned to sell that same convenience legally, first as paid downloads and later as streaming."
+        }
+      ],
+      "why": "Napster is the classic case of technology racing ahead of law and business models, the same tension now playing out over AI and creative work.",
+      "watch": {
+        "yt": "CKrdsGdLVQ8",
+        "title": "Napster Documentary: Culture of Free | Retro Report",
+        "by": "The New York Times",
+        "mins": 12
+      },
+      "sources": [
+        {
+          "title": "Napster",
+          "url": "https://en.wikipedia.org/wiki/Napster"
+        },
+        {
+          "title": "Metallica v. Napster, Inc.",
+          "url": "https://en.wikipedia.org/wiki/Metallica_v._Napster,_Inc."
+        },
+        {
+          "title": "Shawn Fanning",
+          "url": "https://en.wikipedia.org/wiki/Shawn_Fanning"
+        }
+      ],
+      "q": "What design choice made Napster easy to sue and shut down?",
+      "options": [
+        "It kept a central index of every shared song",
+        "It stored every song on its own servers",
+        "It charged users for each download"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "netscape-browser-wars",
+      "title": "Netscape: the IPO that lit the dot-com fire",
+      "field": "history",
+      "date": "August 1995",
+      "hook": "On 9 August 1995 a sixteen-month-old company with no profits went public, and its stock nearly tripled in a day. Netscape had just shown Wall Street what the web could be worth, and Microsoft took notice.",
+      "slides": [
+        {
+          "h": "From Mosaic to Netscape",
+          "text": "Mosaic, an early graphical web browser, was built at the University of Illinois. In April 1994 Jim Clark and Marc Andreessen, one of Mosaic's young developers, started the company that became Netscape Communications. Its Navigator browser made the web easy for ordinary people."
+        },
+        {
+          "h": "The famous first day",
+          "text": "Netscape's shares were priced at 14 dollars, then doubled to 28 at the last minute. On 9 August 1995 they shot to 75 dollars during the first day of trading and closed at 58.25, valuing the company at about 2.9 billion dollars. Going public before making a profit was unusual, and the success set the pattern for the dot-com boom."
+        },
+        {
+          "h": "Microsoft fights back",
+          "text": "Netscape charged businesses for Navigator. Microsoft bundled its free Internet Explorer with every copy of Windows, which ran on the vast majority of PCs. Internet Explorer overtook Netscape and peaked at over 90 percent of browser use in 2001. The bundling became the heart of a famous antitrust case."
+        },
+        {
+          "h": "Giving the code away",
+          "text": "In February 1998, losing ground, Netscape released its browser's source code and set up the Mozilla Organization. AOL then bought Netscape in a stock deal announced at 4.2 billion dollars and worth about 10 billion by the time it closed in 1999. Mozilla rewrote the browser, and on 9 November 2004 released Firefox."
+        },
+        {
+          "h": "The second browser war",
+          "text": "Firefox climbed to about 24 percent of the market by 2010. Google launched Chrome on 2 September 2008 with a much faster JavaScript engine, and by May 2012 it had narrowly overtaken Internet Explorer as the world's most used browser. The companies changed, but the open web standards they fought over survived."
+        }
+      ],
+      "why": "The browser wars explain why controlling a platform matters so much, and the Netscape IPO is the moment investors first bet big on internet companies.",
+      "watch": {
+        "yt": "Wod8QffaYec",
+        "title": "Microsoft vs. Netscape: a History of the Early Internet's Browser Wars",
+        "by": "Hidden Forces",
+        "mins": 7
+      },
+      "sources": [
+        {
+          "title": "Netscape",
+          "url": "https://en.wikipedia.org/wiki/Netscape"
+        },
+        {
+          "title": "Browser wars",
+          "url": "https://en.wikipedia.org/wiki/Browser_wars"
+        }
+      ],
+      "q": "How did Internet Explorer overtake Netscape Navigator?",
+      "options": [
+        "Microsoft bought Netscape outright",
+        "Microsoft bundled it free with Windows",
+        "Netscape stopped making browsers in 1996"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "yahoo-and-google",
+      "title": "Yahoo and Google: the giant that hired its own rival",
+      "field": "history",
+      "date": "June 2000",
+      "hook": "In 2000 Yahoo, the king of the web, signed a deal letting a young startup power its searches. That startup was Google, and the deal helped it grow into the company that left Yahoo far behind.",
+      "slides": [
+        {
+          "h": "Two Stanford projects",
+          "text": "In January 1994 Stanford students Jerry Yang and David Filo built a hand-picked guide to websites that became Yahoo. In 1996 two other Stanford PhD students, Larry Page and Sergey Brin, started a research project called BackRub that ranked pages by the links pointing to them. It became Google, which set up shop in a friend's garage in 1998."
+        },
+        {
+          "h": "Portal versus search",
+          "text": "Yahoo grew into a portal: news, mail, games and ads in one place, and for a time the most popular website in America. Google stayed obsessed with search. At its peak around the start of 2000, Yahoo was valued at over 100 billion dollars."
+        },
+        {
+          "h": "The deal",
+          "text": "On 26 June 2000 Yahoo and Google signed an agreement for Google's engine to power searches on yahoo.com. Millions of Yahoo users were now quietly using Google. Yahoo switched to its own search technology in 2004, but by then Google was a household name."
+        },
+        {
+          "h": "An offer refused",
+          "text": "In February 2008 Microsoft made an unsolicited bid of 44.6 billion dollars to buy Yahoo. Yahoo's board rejected it, saying it substantially undervalued the company. Years of decline, layoffs and changing chief executives followed."
+        },
+        {
+          "h": "The sale",
+          "text": "On 21 February 2017, after disclosing massive security breaches, Yahoo agreed to sell its internet business to Verizon for 4.48 billion dollars, a small fraction of its peak value. One lesson people draw: you can own the audience and still lose if someone else owns the core technology."
+        }
+      ],
+      "why": "Knowing which part of a product is the real engine, and owning it, is one of the biggest strategic lessons in tech.",
+      "watch": {
+        "yt": "SW2GsdC_uw4",
+        "title": "How Yahoo Failed to Buy Google (Twice!)",
+        "by": "Business Casual",
+        "mins": 10
+      },
+      "sources": [
+        {
+          "title": "Yahoo! Inc. (1995 to 2017)",
+          "url": "https://en.wikipedia.org/wiki/Yahoo!_Inc._(1995%E2%80%932017)"
+        },
+        {
+          "title": "History of Yahoo",
+          "url": "https://en.wikipedia.org/wiki/History_of_Yahoo"
+        },
+        {
+          "title": "History of Google",
+          "url": "https://en.wikipedia.org/wiki/History_of_Google"
+        }
+      ],
+      "q": "What did Yahoo agree to in June 2000?",
+      "options": [
+        "To buy Google for 1 billion dollars",
+        "To merge with Microsoft",
+        "To let Google's engine power searches on yahoo.com"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "youtube-founding",
+      "title": "YouTube: from a zoo clip to a 1.65 billion dollar sale",
+      "field": "history",
+      "date": "February 2005",
+      "hook": "The first video on YouTube is 19 seconds of a man talking about elephants' trunks. Eighteen months later, Google paid 1.65 billion dollars for the site.",
+      "slides": [
+        {
+          "h": "Three PayPal alumni",
+          "text": "YouTube was founded on 14 February 2005 by Chad Hurley, Steve Chen and Jawed Karim, early PayPal employees made wealthy when eBay bought that company. Their origin stories differ. Hurley and Chen told of struggling to share videos from a dinner party, while Karim said he could not easily find clips of big news events online."
+        },
+        {
+          "h": "Me at the zoo",
+          "text": "On 23 April 2005 Karim uploaded the first video, Me at the zoo, filmed in front of the elephants at the San Diego Zoo. The site opened a public beta the same day. The founders had even toyed with making it a video dating site before opening it to every kind of video."
+        },
+        {
+          "h": "Going viral",
+          "text": "In December 2005 unofficial uploads of a Saturday Night Live sketch, Lazy Sunday, spread fast and showed what the site could do, even though they were later removed over copyright. By July 2006 users were uploading more than 65,000 videos a day and watching 100 million."
+        },
+        {
+          "h": "Google buys in",
+          "text": "On 9 October 2006 Google announced it would buy YouTube for 1.65 billion dollars in stock, and the deal closed on 13 November 2006. It was an enormous price for a site that was not yet two years old and still drawing copyright complaints."
+        },
+        {
+          "h": "What it became",
+          "text": "Google expanded YouTube's business model and kept it growing. In 2007 YouTube was reported to use as much bandwidth as the entire internet had in 2000. Today it is the second most visited website in the world, after Google itself, and that zoo clip has hundreds of millions of views."
+        }
+      ],
+      "why": "YouTube shows how a simple tool, uploading video in a browser, can create a whole new media industry, and how the right acquisition can make a startup.",
+      "watch": {
+        "yt": "1femVc8tJgE",
+        "title": "YouTube's Origin Story | Generation YouTube",
+        "by": "National Geographic",
+        "mins": 2
+      },
+      "sources": [
+        {
+          "title": "YouTube",
+          "url": "https://en.wikipedia.org/wiki/YouTube"
+        },
+        {
+          "title": "Me at the zoo",
+          "url": "https://en.wikipedia.org/wiki/Me_at_the_zoo"
+        }
+      ],
+      "q": "How much did Google pay for YouTube in 2006?",
+      "options": [
+        "165 million dollars",
+        "1.65 billion dollars in stock",
+        "16.5 billion dollars in cash"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "android-rise",
+      "title": "Android: the tiny startup that took over phones",
+      "field": "systems",
+      "date": "September 2008",
+      "hook": "In 2005 Samsung reportedly scoffed at a startup trying to build a phone operating system with six people. Google bought that startup, and Android now runs on more devices than any other operating system on Earth.",
+      "slides": [
+        {
+          "h": "Cameras first",
+          "text": "Android Inc. was founded in Palo Alto in October 2003 by Andy Rubin and Chris White, with Rich Miner and Nick Sears joining later. They first set out to build software for digital cameras before switching to phones. When they pitched Samsung in 2005, the company turned them down."
+        },
+        {
+          "h": "Google's best deal",
+          "text": "In July 2005 Google bought Android for at least 50 million dollars. A Google executive later called it the company's best deal ever. Rubin's team built a mobile platform on the Linux kernel and pitched it to phone makers and carriers as flexible and upgradeable."
+        },
+        {
+          "h": "Back to the drawing board",
+          "text": "Early prototypes looked like BlackBerry phones, with physical keyboards and no touchscreen. Apple's iPhone in 2007 forced a rethink. On 5 November 2007 Google and 33 other companies, including HTC, Motorola, Samsung and Qualcomm, launched the Open Handset Alliance to back an open mobile platform."
+        },
+        {
+          "h": "The first Android phone",
+          "text": "The HTC Dream, also sold as the T-Mobile G1, was announced on 23 September 2008. Because phone makers could use and adapt Android without building their own system, many brands could make smartphones at every price, not just one company at the top."
+        },
+        {
+          "h": "Billions of pockets",
+          "text": "Android has been the most popular mobile operating system since 2013, and it has the largest installed base of any operating system, with over 3 billion monthly active users. In some countries, including India, it has over 96 percent of the phone market."
+        }
+      ],
+      "why": "If you build apps for India, you build for Android; understanding why an open platform won tells you a lot about how tech markets work.",
+      "watch": {
+        "yt": "WIu2cyAIgQM",
+        "title": "The real reason Google made Android",
+        "by": "The Verge",
+        "mins": 7
+      },
+      "sources": [
+        {
+          "title": "Android (operating system)",
+          "url": "https://en.wikipedia.org/wiki/Android_(operating_system)"
+        },
+        {
+          "title": "Open Handset Alliance",
+          "url": "https://en.wikipedia.org/wiki/Open_Handset_Alliance"
+        }
+      ],
+      "q": "What forced Android's team to rethink its early phone designs?",
+      "options": [
+        "A ban on keyboards in the United States",
+        "Samsung buying the company",
+        "The arrival of Apple's touchscreen iPhone in 2007"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "whatsapp-acquisition",
+      "title": "WhatsApp: 19 billion dollars for 35 engineers",
+      "field": "econ",
+      "date": "February 2014",
+      "hook": "When Facebook agreed to buy WhatsApp in February 2014, the app had more than 450 million monthly users and just 35 engineers. The price was 19 billion dollars.",
+      "slides": [
+        {
+          "h": "A status app",
+          "text": "Jan Koum and Brian Acton, both former Yahoo employees, started WhatsApp in 2009, and Koum incorporated it on 24 February that year. The first idea was modest: show a status next to each contact, like at work or on a call. Early versions crashed so often that Koum thought about giving up."
+        },
+        {
+          "h": "Accidental messenger",
+          "text": "When Apple added push notifications in June 2009, users began pinging each other with jokey status updates, and the app quietly became a messenger. WhatsApp 2.0 in August 2009 added proper messaging, and active users jumped to 250,000. Acton persuaded five former Yahoo colleagues to put in 250,000 dollars of seed money."
+        },
+        {
+          "h": "Tiny team, huge scale",
+          "text": "WhatsApp focused on one thing: simple, reliable messages that replaced paid SMS for huge numbers of people. Google made several offers to buy it in 2010, all declined. By early 2014 it had over 450 million monthly users and was adding more than a million new users a day, with only 35 engineers."
+        },
+        {
+          "h": "The deal",
+          "text": "On 19 February 2014 Facebook agreed to buy WhatsApp for 19 billion dollars: 4 billion in cash, 12 billion in Facebook shares and 3 billion in restricted stock for the founders and employees. It was the largest purchase of a venture-backed company ever at the time, and early investor Sequoia Capital earned about 50 times its money."
+        },
+        {
+          "h": "After the sale",
+          "text": "By 2016 WhatsApp had become the main way people communicated online across the Indian subcontinent, and it passed 2 billion users by February 2020. Acton left in September 2017 and helped start the Signal Foundation, behind the rival app Signal. Koum announced he was leaving in April 2018."
+        }
+      ],
+      "why": "WhatsApp is the textbook case of a small team using simple, robust engineering to serve hundreds of millions, and of why big platforms buy rising rivals.",
+      "watch": {
+        "yt": "p8yyNOtJ3kw",
+        "title": "Is WhatsApp, Facebook's Biggest Acquisition, Paying Off A Decade Later?",
+        "by": "CNBC",
+        "mins": 10
+      },
+      "sources": [
+        {
+          "title": "WhatsApp",
+          "url": "https://en.wikipedia.org/wiki/WhatsApp"
+        },
+        {
+          "title": "Facebook to Acquire WhatsApp (Meta newsroom, 2014)",
+          "url": "https://about.fb.com/news/2014/02/facebook-to-acquire-whatsapp/"
+        },
+        {
+          "title": "Why WhatsApp Only Needs 50 Engineers for Its 900M Users (Wired)",
+          "url": "https://www.wired.com/2015/09/whatsapp-serves-900-million-users-50-engineers/"
+        }
+      ],
+      "q": "Roughly how many engineers did WhatsApp have when Facebook bought it?",
+      "options": [
+        "About 35",
+        "About 3,500",
+        "About 350"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "wikipedia-founding",
+      "title": "Wikipedia: the encyclopedia anyone can edit",
+      "field": "ideas",
+      "date": "January 2001",
+      "hook": "An encyclopedia written by anonymous volunteers sounded like a recipe for nonsense. Wikipedia began as a side project in January 2001 and became the largest reference work in history.",
+      "slides": [
+        {
+          "h": "The slow original",
+          "text": "In March 2000 Jimmy Wales and Larry Sanger started Nupedia, a free online encyclopedia written by experts and checked through a formal review process. It was careful, respectable and painfully slow."
+        },
+        {
+          "h": "A wiki as a feeder",
+          "text": "On 10 January 2001 Sanger proposed using a wiki, a website anyone can edit, as a feeder for Nupedia. Wikipedia launched on 15 January 2001. Wales is usually credited with the goal of a publicly editable encyclopedia, and Sanger with the strategy of using a wiki to reach it."
+        },
+        {
+          "h": "Rules that emerged",
+          "text": "A core policy, the neutral point of view, appeared within its first year. In 2002 Spanish editors broke away over fears of advertising, and Wales promised Wikipedia would carry no ads and moved it to wikipedia.org. Since 2003 it has been run by the nonprofit Wikimedia Foundation, funded mainly by readers' donations."
+        },
+        {
+          "h": "Surprisingly accurate",
+          "text": "In 2005 the journal Nature compared 42 science entries and found Wikipedia averaged about four errors per entry and Britannica about three. In September 2007 the English edition passed 2 million articles, overtaking a Chinese encyclopedia from 1408 as the largest ever assembled."
+        },
+        {
+          "h": "Today",
+          "text": "Wikipedia now exists in over 300 languages, with more than 7 million articles in English alone and about 15 million edits a month. It is not perfect, which is why the smart way to use it is as a map to the sources it cites."
+        }
+      ],
+      "why": "Wikipedia proves that open collaboration with clear rules can build trusted knowledge at scale, a design lesson for any community or product.",
+      "watch": {
+        "yt": "-6TTLZzEQHo",
+        "title": "Wikipedia - Behind the Encyclopedia",
+        "by": "Company Man",
+        "mins": 13
+      },
+      "sources": [
+        {
+          "title": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wikipedia"
+        },
+        {
+          "title": "History of Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/History_of_Wikipedia"
+        },
+        {
+          "title": "Nupedia",
+          "url": "https://en.wikipedia.org/wiki/Nupedia"
+        }
+      ],
+      "q": "What was Wikipedia originally meant to be?",
+      "options": [
+        "A paid rival to Britannica",
+        "A feeder project for the expert-written Nupedia",
+        "A search engine for news"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "github-microsoft",
+      "title": "Microsoft buys GitHub: open source goes mainstream",
+      "field": "systems",
+      "date": "June 2018",
+      "hook": "For years Microsoft was seen as the giant that open source developers were up against. In June 2018 it agreed to pay 7.5 billion dollars for GitHub, the home of the world's open code.",
+      "slides": [
+        {
+          "h": "Git gets a home",
+          "text": "Linus Torvalds created Git in 2005 to manage the Linux code. GitHub, launched in April 2008 by Tom Preston-Werner, Chris Wanstrath, P. J. Hyett and Scott Chacon, made Git social: anyone could host code, copy a project, suggest changes and discuss them in public."
+        },
+        {
+          "h": "Microsoft changes course",
+          "text": "From 2012 Microsoft itself became a big GitHub user, hosting projects such as Visual Studio Code, PowerShell and .NET Core there. Under Satya Nadella, chief executive from 2014, it focused on cloud computing and contributing to open source."
+        },
+        {
+          "h": "The deal",
+          "text": "On 4 June 2018 Microsoft announced it would buy GitHub, then used by more than 28 million developers, for 7.5 billion dollars in Microsoft stock. The deal closed on 26 October 2018, and Nat Friedman became GitHub's chief executive."
+        },
+        {
+          "h": "Developers worry",
+          "text": "Some developers feared Microsoft would mishandle GitHub as they felt it had Nokia's phone business and Skype. Rivals GitLab, Bitbucket and SourceForge reported spikes of users moving projects over. Microsoft promised GitHub would keep running independently."
+        },
+        {
+          "h": "What came next",
+          "text": "GitHub kept growing, passing 100 million developers by January 2023 and a billion repositories in June 2025. In 2021 it previewed Copilot, an AI coding assistant built on OpenAI's Codex model, one of the first AI coding tools to be widely used."
+        }
+      ],
+      "why": "Your GitHub profile is often the first thing a recruiter checks, and this deal marks the moment open source became the normal way big companies build software.",
+      "sources": [
+        {
+          "title": "GitHub",
+          "url": "https://en.wikipedia.org/wiki/GitHub"
+        },
+        {
+          "title": "Microsoft to acquire GitHub for 7.5 billion dollars (Microsoft News)",
+          "url": "https://news.microsoft.com/2018/06/04/microsoft-to-acquire-github-for-7-5-billion/"
+        }
+      ],
+      "q": "How did some developers react to Microsoft buying GitHub?",
+      "options": [
+        "They moved projects to rivals like GitLab",
+        "They forced Microsoft to cancel the deal",
+        "They made Git a paid tool"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "y-combinator-model",
+      "title": "Y Combinator: the startup school that changed funding",
+      "field": "econ",
+      "date": "Summer 2005",
+      "hook": "In 2005 four friends ran a summer program that gave small cheques to a whole batch of young founders at once. That experiment, Y Combinator, went on to back Airbnb, Stripe, Dropbox and more than 5,000 companies.",
+      "slides": [
+        {
+          "h": "The founders",
+          "text": "Y Combinator was started in 2005 by Paul Graham, Jessica Livingston, Robert Tappan Morris and Trevor Blackwell. Graham and Morris had founded Viaweb, an early online store builder that became Yahoo Store. Graham was also known for widely read essays on programming and startups."
+        },
+        {
+          "h": "Batches, not one by one",
+          "text": "The first program was called the Summer Founders Program. Instead of funding startups one at a time whenever they appeared, YC funded a whole group together, gave them a few months of intense advice and finished with a demo day for investors. Graham later wrote that the summer format turned out to be just right."
+        },
+        {
+          "h": "A model others copied",
+          "text": "Funding startups together worked so well that YC began running two batches a year, and in 2009 moved fully to Silicon Valley. In 2013 it introduced the SAFE, a simple agreement for future equity, which became the standard document for early startup funding across the industry."
+        },
+        {
+          "h": "The deal today",
+          "text": "Since 2022 YC's standard deal has been 500,000 dollars: 125,000 for 7 percent of the company, plus 375,000 on an uncapped SAFE. It now runs four batches a year. Alumni include Airbnb, Coinbase, DoorDash, Dropbox, Reddit, Stripe and Twitch, and OpenAI began as an initiative of YC's research arm."
+        },
+        {
+          "h": "Open by habit",
+          "text": "By 2019 about 100 YC companies were unicorns. YC also gives a lot away: its Startup School course went online in 2017, and Hacker News, which it runs, is a daily read for programmers worldwide. Sam Altman, a founder in the very first batch, later became YC's president."
+        }
+      ],
+      "why": "Accelerators shaped how startups in India and everywhere raise money; understanding the SAFE and the batch model helps if you ever found or join a startup.",
+      "sources": [
+        {
+          "title": "Y Combinator",
+          "url": "https://en.wikipedia.org/wiki/Y_Combinator"
+        },
+        {
+          "title": "How Y Combinator Started (Paul Graham)",
+          "url": "http://www.paulgraham.com/ycstart.html"
+        },
+        {
+          "title": "The YC Deal",
+          "url": "https://www.ycombinator.com/deal"
+        }
+      ],
+      "q": "What was new about how Y Combinator funded startups?",
+      "options": [
+        "It only funded companies already making profits",
+        "It funded a whole batch together, ending with a demo day",
+        "It required founders to move to Yahoo"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "tiktok-algorithm",
+      "title": "TikTok: the algorithm that learns you",
+      "field": "ai",
+      "date": "September 2016",
+      "hook": "Most social apps show you what your friends post. TikTok shows you whatever its algorithm guesses you will not stop watching, and that idea conquered the world, until governments began to push back.",
+      "slides": [
+        {
+          "h": "Douyin first",
+          "text": "ByteDance launched Douyin in China on 20 September 2016, after about seven months of development. Within a year it had 100 million users. Founder Zhang Yiming argued that China had only a fifth of the world's internet users, so going global was a must."
+        },
+        {
+          "h": "TikTok and Musical.ly",
+          "text": "ByteDance launched TikTok abroad in September 2017, and in November that year spent nearly 1 billion dollars on Musical.ly, a lip-sync video app. The two merged under the TikTok name on 2 August 2018. TikTok and Douyin look alike but run separately, and TikTok is blocked in mainland China."
+        },
+        {
+          "h": "The For You page",
+          "text": "TikTok's main feed is an endless stream picked by AI from what you watch, like, interact with and search for. Older networks leaned on who you follow, but on TikTok a brand new creator can reach millions if the algorithm likes their video. That makes it gripping for viewers and a lottery ticket for creators."
+        },
+        {
+          "h": "India says no",
+          "text": "On 29 June 2020 India's Ministry of Electronics and Information Technology banned TikTok along with 58 other Chinese apps, saying they were prejudicial to India's sovereignty, integrity, defence and security. India had been one of TikTok's largest markets, and the ban remains in place."
+        },
+        {
+          "h": "Who controls the feed",
+          "text": "In the United States, lawmakers worried about data and influence from a Chinese-owned app, while TikTok played down its China connection. In January 2026 a new joint venture took over TikTok's US operations, with ByteDance keeping a 19.9 percent stake. Who owns a recommendation algorithm has become a question of national policy."
+        }
+      ],
+      "why": "Recommendation algorithms decide what billions of people see; TikTok shows both their power to surface new talent and the political stakes of who controls them.",
+      "sources": [
+        {
+          "title": "TikTok",
+          "url": "https://en.wikipedia.org/wiki/TikTok"
+        },
+        {
+          "title": "Censorship of TikTok",
+          "url": "https://en.wikipedia.org/wiki/Censorship_of_TikTok"
+        }
+      ],
+      "q": "What mainly decides which videos appear on TikTok's For You page?",
+      "options": [
+        "Only the accounts you follow",
+        "The newest uploads, in time order",
+        "An AI recommender based on what you watch and interact with"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "india-it-services-boom",
+      "title": "Infosys, TCS, Wipro: how India became the world's tech back office",
+      "field": "econ",
+      "date": "1968 to 2000s",
+      "hook": "A punch card bureau, a cooking oil company and seven engineers with a tiny sum of money. From those beginnings came TCS, Wipro and Infosys, and an industry that now employs millions of Indians.",
+      "slides": [
+        {
+          "h": "TCS and the punch cards",
+          "text": "Tata Consultancy Services was set up in 1968 by Tata Sons, and its first contracts were punched card services for a sister company. In 2003 it became the first Indian IT company to earn 1 billion dollars in revenue, and it listed on the stock market on 25 August 2004."
+        },
+        {
+          "h": "From cooking oil to code",
+          "text": "Wipro began on 29 December 1945 in Amalner as Western India Vegetable Products, making cooking oil. In 1966, after his father's death, 21-year-old Azim Premji took charge, and over the following decades he turned it toward computers and software services."
+        },
+        {
+          "h": "Seven engineers",
+          "text": "Infosys was founded in Pune on 2 July 1981 by N. R. Narayana Murthy, Nandan Nilekani and five other engineers, and moved to Bangalore in 1983. In the late 1990s it sold tools for the Y2K date bug, and in March 1999 it became the first Indian company listed on America's Nasdaq exchange."
+        },
+        {
+          "h": "Policy opens the pipes",
+          "text": "Exporting software needed fast data links, which were tightly regulated. In 1991 the government created Software Technology Parks of India, which gave exporters the connections and simpler rules they needed. Indian firms could now serve clients abroad from Indian cities, with skilled engineers at lower cost."
+        },
+        {
+          "h": "The scale today",
+          "text": "The IT and business process sector contributes roughly 7.5 percent of India's GDP. NASSCOM estimates the industry's revenue at about 315 billion dollars in financial year 2026, most of it from exports, with nearly 6 million people employed directly. Automation is now its central challenge."
+        }
+      ],
+      "why": "For many CS students in India this industry is the first employer, and knowing how it grew helps you see where it is heading.",
+      "sources": [
+        {
+          "title": "Infosys",
+          "url": "https://en.wikipedia.org/wiki/Infosys"
+        },
+        {
+          "title": "Tata Consultancy Services",
+          "url": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services"
+        },
+        {
+          "title": "Wipro",
+          "url": "https://en.wikipedia.org/wiki/Wipro"
+        },
+        {
+          "title": "Information technology in India",
+          "url": "https://en.wikipedia.org/wiki/Information_technology_in_India"
+        }
+      ],
+      "q": "What did Wipro originally make?",
+      "options": [
+        "Punch cards",
+        "Cooking oil",
+        "Telephones"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "aadhaar-rollout",
+      "title": "Aadhaar: giving a billion people a digital identity",
+      "field": "systems",
+      "date": "September 2010",
+      "hook": "In 2009 India set out to give every resident a unique 12-digit number tied to their fingerprints and eyes. By 2023 over 99.9 percent of adults had one, making it the largest biometric ID system in the world.",
+      "slides": [
+        {
+          "h": "The problem",
+          "text": "Welfare schemes were losing money to leakages and ghost beneficiaries, fake or duplicate names drawing subsidies. Many genuine people, meanwhile, struggled to prove who they were. A single, reliable identity could tackle both problems."
+        },
+        {
+          "h": "Nilekani's mission",
+          "text": "The Unique Identification Authority of India was set up on 28 January 2009 under the Planning Commission. On 23 June 2009 Nandan Nilekani, a co-founder of Infosys, became its first chairperson with the rank of a cabinet minister. The first Aadhaar number was issued in September 2010."
+        },
+        {
+          "h": "What it records",
+          "text": "Each number links to basic details and biometrics: a photograph, all ten fingerprints and both irises, kept in a central database. Its main job is authentication, letting a bank or agency check in real time that you are who you claim to be. Aadhaar-based e-KYC lets phone companies activate a connection almost instantly."
+        },
+        {
+          "h": "Law and the courts",
+          "text": "Parliament passed the Aadhaar Act in March 2016, controversially as a money bill, which sidestepped the Rajya Sabha. In August 2017 the Supreme Court declared privacy a fundamental right. In September 2018 it upheld Aadhaar but limited it: it could not be required for bank accounts, mobile connections or school admissions."
+        },
+        {
+          "h": "Gains and gaps",
+          "text": "Paying subsidies straight into bank accounts weeded out many ghost beneficiaries; for cooking gas, sales of subsidised cylinders fell 24 percent. But critics documented people denied food rations when fingerprints failed or networks went down. Aadhaar also inspired MOSIP, an open source identity system now used by other countries."
+        }
+      ],
+      "why": "Aadhaar is a base layer of India's digital public infrastructure and a live case study in building for scale while balancing privacy and inclusion.",
+      "watch": {
+        "yt": "FqriDe2nxlw",
+        "title": "Inside India's Aadhar: The World's Largest Biometric System Explained",
+        "by": "ByteMonk",
+        "mins": 17
+      },
+      "sources": [
+        {
+          "title": "Aadhaar",
+          "url": "https://en.wikipedia.org/wiki/Aadhaar"
+        },
+        {
+          "title": "Aadhaar Act, 2016",
+          "url": "https://en.wikipedia.org/wiki/Aadhaar_(Targeted_Delivery_of_Financial_and_Other_Subsidies,_Benefits_and_Services)_Act,_2016"
+        }
+      ],
+      "q": "What did the Supreme Court decide about Aadhaar in 2018?",
+      "options": [
+        "It struck down Aadhaar completely",
+        "It made Aadhaar compulsory for everything",
+        "It upheld Aadhaar but limited where it could be made compulsory"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "indian-unicorns",
+      "title": "India's first unicorns: from an SMS search app to a startup nation",
+      "field": "econ",
+      "date": "2011",
+      "hook": "In 2011 a Bangalore company that began as an SMS search service became India's first startup valued at over a billion dollars. Fifteen years later, India's government counts more than two lakh recognised startups.",
+      "slides": [
+        {
+          "h": "What is a unicorn?",
+          "text": "In 2013 venture capitalist Aileen Lee coined the word unicorn for a private startup valued at over 1 billion dollars. She chose the mythical animal because such companies were so rare: her count found just 39 of them."
+        },
+        {
+          "h": "InMobi goes first",
+          "text": "InMobi began in 2007 as mKhoj, an SMS search engine started by four founders from an apartment in Bangalore. In 2008 it switched to mobile advertising and took a new name. In 2011, after SoftBank agreed to invest 200 million dollars, it became India's first unicorn."
+        },
+        {
+          "h": "A bookshop in a flat",
+          "text": "Flipkart was founded in October 2007 by Sachin Bansal and Binny Bansal, IIT Delhi graduates and former Amazon employees, starting from a two-bedroom apartment in Bengaluru and selling books. It grew to hold about 48 percent of Indian e-commerce by 2023, and Walmart has controlled it since 2018."
+        },
+        {
+          "h": "The government joins in",
+          "text": "The Startup India initiative launched on 16 January 2016, offering official recognition, a government-backed fund of funds and tax breaks. By 31 March 2026 close to 2.23 lakh startups had been recognised, and the government credits them with over 23 lakh direct jobs."
+        },
+        {
+          "h": "A reality check",
+          "text": "Audits and researchers found the fund of funds slow to reach startups, and the tax break was granted to only about half of those who applied. Most Indian unicorns remain unprofitable, and critics say few have built truly world-changing technology. That gap is the opening for the next generation of builders."
+        }
+      ],
+      "why": "Knowing how valuations, venture funding and government schemes really work helps you judge startup job offers, and your own ideas, with clear eyes.",
+      "sources": [
+        {
+          "title": "InMobi",
+          "url": "https://en.wikipedia.org/wiki/InMobi"
+        },
+        {
+          "title": "Unicorn (finance)",
+          "url": "https://en.wikipedia.org/wiki/Unicorn_(finance)"
+        },
+        {
+          "title": "Flipkart",
+          "url": "https://en.wikipedia.org/wiki/Flipkart"
+        },
+        {
+          "title": "Startup India",
+          "url": "https://en.wikipedia.org/wiki/Startup_India"
+        }
+      ],
+      "q": "Which company is described as India's first unicorn?",
+      "options": [
+        "InMobi",
+        "Infosys",
+        "Paytm"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "dartmouth-ai-winters",
+      "title": "Dartmouth 1956: AI gets its name, then its winters",
+      "field": "ai",
+      "date": "Summer 1956",
+      "hook": "In 1955 four scientists asked for two months and ten people to work out how to make machines think. They gave a field its name, artificial intelligence, and set off cycles of hype and heartbreak that still repeat.",
+      "slides": [
+        {
+          "h": "Naming the field",
+          "text": "In 1955 John McCarthy, a young maths professor at Dartmouth College, picked the name artificial intelligence, partly because it was neutral and not tied to any one school of thought. On 2 September 1955 he, Marvin Minsky, Nathaniel Rochester and Claude Shannon formally proposed a summer study for 1956."
+        },
+        {
+          "h": "The bold conjecture",
+          "text": "Their proposal rested on the idea that every aspect of learning, or any other feature of intelligence, could in principle be described so precisely that a machine could simulate it. The workshop ran for about six to eight weeks in 1956, mostly as brainstorming, and is widely seen as the founding event of AI."
+        },
+        {
+          "h": "Reality bites",
+          "text": "Real world problems proved far harder than expected. Machine translation was judged a failure by 1966, and in 1969 critics showed the limits of simple neural networks called perceptrons. From 1971 to 1975 the US defence research agency DARPA grew frustrated with a speech understanding program it was funding."
+        },
+        {
+          "h": "The first winter",
+          "text": "In 1973 the Lighthill report led to deep cuts in AI research in Britain, and in 1973 and 1974 DARPA cut back its academic AI funding. Historians count a first major AI winter from roughly 1974 to 1980, when money and interest dried up."
+        },
+        {
+          "h": "Boom, bust, repeat",
+          "text": "Expert systems sparked a commercial boom in the 1980s. Then in 1987 the market for specialised LISP machines collapsed, starting a second winter that lasted roughly until 2000. Each cycle followed the same pattern: big promises, real but narrower results, disappointment and cuts."
+        }
+      ],
+      "why": "Today's AI boom is not the first; knowing the past winters helps you tell real progress from hype when choosing what to learn or build.",
+      "watch": {
+        "yt": "eSj80Zr6TEE",
+        "title": "A Brief History of AI",
+        "by": "365 Data Science",
+        "mins": 6
+      },
+      "sources": [
+        {
+          "title": "Dartmouth workshop",
+          "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop"
+        },
+        {
+          "title": "AI winter",
+          "url": "https://en.wikipedia.org/wiki/AI_winter"
+        },
+        {
+          "title": "Lighthill report",
+          "url": "https://en.wikipedia.org/wiki/Lighthill_report"
+        }
+      ],
+      "q": "What usually caused an AI winter?",
+      "options": [
+        "Big promises followed by disappointing results and funding cuts",
+        "A ban on computers by governments",
+        "Running out of electricity for data centres"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "eliza-1966",
+      "title": "ELIZA: the 1960s chatbot people confided in",
+      "field": "ai",
+      "date": "1966",
+      "hook": "Decades before ChatGPT, an MIT program that mostly turned your own words back into questions convinced people it understood them, and alarmed the man who built it.",
+      "slides": [
+        {
+          "h": "A simple trick",
+          "text": "Joseph Weizenbaum built ELIZA at MIT between 1964 and 1967. It worked by pattern matching: spot key words in what you typed and reply using rules from a script. It had no understanding at all of the conversation."
+        },
+        {
+          "h": "The doctor script",
+          "text": "Its most famous script, DOCTOR, imitated a style of therapist who reflects a patient's words back to them. Tell it you feel sad, and it might ask why you feel sad. That format hid its ignorance remarkably well."
+        },
+        {
+          "h": "The ELIZA effect",
+          "text": "Weizenbaum was surprised that people, including his own secretary, treated the program as if it had feelings and understanding. This habit of reading human qualities into a machine's replies is now called the ELIZA effect. Some academics even hoped ELIZA could help treat patients."
+        },
+        {
+          "h": "The maker turns critic",
+          "text": "Weizenbaum, who had escaped Nazi Germany with his family in 1936, became one of AI's leading critics. His 1976 book Computer Power and Human Reason argued that there is a difference between deciding and choosing, and that some choices should never be handed to computers."
+        },
+        {
+          "h": "Why it still matters",
+          "text": "ELIZA's original code, long thought lost, was found in the MIT archives in 2021. Modern chatbots are vastly more capable, but the ELIZA effect is stronger than ever: fluent words make us assume a mind is behind them."
+        }
+      ],
+      "why": "Anyone building or using chatbots should understand the ELIZA effect, because people trust fluent machines far more than they should.",
+      "watch": {
+        "yt": "GxSJQnWzJOs",
+        "title": "The Chatbot Inventor's Warning (1978)",
+        "by": "GBH Archives",
+        "mins": 3
+      },
+      "sources": [
+        {
+          "title": "ELIZA",
+          "url": "https://en.wikipedia.org/wiki/ELIZA"
+        },
+        {
+          "title": "Joseph Weizenbaum",
+          "url": "https://en.wikipedia.org/wiki/Joseph_Weizenbaum"
+        }
+      ],
+      "q": "What is the ELIZA effect?",
+      "options": [
+        "Chatbots slowly learning real emotions",
+        "People reading understanding and feelings into a machine's replies",
+        "Computers refusing to answer personal questions"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "expert-systems-boom",
+      "title": "Expert systems: AI's first gold rush",
+      "field": "ai",
+      "date": "1980s",
+      "hook": "In the 1980s companies spent over a billion dollars trying to bottle human expertise in software. For a while it worked, until the bottles started to crack.",
+      "slides": [
+        {
+          "h": "Knowledge is power",
+          "text": "From about 1965, Edward Feigenbaum's group at Stanford argued that intelligent systems get their power from the knowledge they hold, not from clever reasoning tricks. An expert system stores a specialist's know-how as a large set of if-then rules, plus an engine that chains them together."
+        },
+        {
+          "h": "MYCIN",
+          "text": "In the early 1970s Stanford's MYCIN used about 600 rules to suggest antibiotics for infections. In one test its advice was rated acceptable 65 percent of the time, as good as or better than five faculty doctors. Yet it was never used in practice, partly because of ethical and legal worries."
+        },
+        {
+          "h": "XCON pays off",
+          "text": "The first commercial expert system, XCON, configured computer orders for Digital Equipment Corporation and was estimated to save it 40 million dollars over six years. By 1985 corporations were spending over a billion dollars on AI, and two-thirds of the Fortune 500 used expert systems. Japan launched its ambitious Fifth Generation computer project in 1982."
+        },
+        {
+          "h": "The cracks",
+          "text": "Expert systems could not learn. They were costly to update and brittle, making grotesque mistakes on unusual inputs. By the early 1990s even XCON was too expensive to maintain, the LISP machine market had collapsed, and Japan's Fifth Generation project ended as a commercial failure."
+        },
+        {
+          "h": "The lesson",
+          "text": "Hand-written rules hit a wall because the world has too many exceptions. The approach that eventually won, artificial neural networks, flipped the idea: instead of being told the rules, systems learn patterns from data."
+        }
+      ],
+      "why": "The rise and fall of expert systems explains why modern AI learns from data, and warns how brittle rule-based software can be.",
+      "watch": {
+        "yt": "6xpcES-ueKw",
+        "title": "Computer Chronicles: Artificial Intelligence and Expert Systems (1984) Part 1",
+        "by": "ComputerCloset",
+        "mins": 14
+      },
+      "sources": [
+        {
+          "title": "Expert system",
+          "url": "https://en.wikipedia.org/wiki/Expert_system"
+        },
+        {
+          "title": "Mycin",
+          "url": "https://en.wikipedia.org/wiki/Mycin"
+        },
+        {
+          "title": "AI winter",
+          "url": "https://en.wikipedia.org/wiki/AI_winter"
+        },
+        {
+          "title": "Fifth Generation Computer Systems",
+          "url": "https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems"
+        }
+      ],
+      "q": "Why did expert systems fall out of favour?",
+      "options": [
+        "They were banned after a medical accident",
+        "Computers became too slow to run them",
+        "They could not learn and were brittle and costly to maintain"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "imagenet-fei-fei-li",
+      "title": "ImageNet: the dataset that taught computers to see",
+      "field": "ai",
+      "date": "2009",
+      "hook": "While most researchers chased better algorithms, Fei-Fei Li bet that AI needed far more data. Her team used about 49,000 online workers from 167 countries to label 14 million pictures.",
+      "slides": [
+        {
+          "h": "A different bet",
+          "text": "In the mid 2000s most computer vision research focused on models and algorithms. Fei-Fei Li, then an assistant professor at Princeton, wanted to expand the data available to train them instead. She was inspired by an estimate that a person recognises roughly 30,000 kinds of objects."
+        },
+        {
+          "h": "Borrowing a dictionary",
+          "text": "In 2007 Li met Princeton professor Christiane Fellbaum, a creator of WordNet, a large database of English words organised by meaning. ImageNet started from WordNet's roughly 22,000 nouns and set out to find many pictures for each one."
+        },
+        {
+          "h": "Crowdsourcing the impossible",
+          "text": "Labelling at the rate one person manages would have taken an estimated 19 human-years without rest. So the team used Amazon Mechanical Turk, paying online workers to sort images. From July 2008 to April 2010, about 49,000 workers in 167 countries filtered over 160 million candidate images, and each of the 14 million kept was labelled three times."
+        },
+        {
+          "h": "A modest poster",
+          "text": "ImageNet debuted as a humble poster at the CVPR conference in 2009. In 2010 it launched the ImageNet Large Scale Visual Recognition Challenge, with 1,000 categories, giving researchers everywhere one shared yardstick."
+        },
+        {
+          "h": "The big bang",
+          "text": "On 30 September 2012 a neural network called AlexNet, trained on graphics cards, scored a top-5 error of 15.3 percent, more than 10 points better than the runner up. Deep learning took off. By 2015 a Microsoft network with over 100 layers had pushed the error down to 3.57 percent."
+        }
+      ],
+      "why": "In machine learning, good data often matters more than clever code; ImageNet is the founding example of that idea.",
+      "watch": {
+        "yt": "40riCqvRoMs",
+        "title": "How we teach computers to understand pictures | Fei Fei Li",
+        "by": "TED",
+        "mins": 18
+      },
+      "sources": [
+        {
+          "title": "ImageNet",
+          "url": "https://en.wikipedia.org/wiki/ImageNet"
+        },
+        {
+          "title": "Fei-Fei Li",
+          "url": "https://en.wikipedia.org/wiki/Fei-Fei_Li"
+        }
+      ],
+      "q": "How did the ImageNet team label millions of images?",
+      "options": [
+        "By paying online workers through Amazon Mechanical Turk",
+        "By using an early neural network",
+        "By asking Princeton students to volunteer"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "transformer-to-gpt",
+      "title": "Attention Is All You Need: the paper behind modern AI",
+      "field": "ai",
+      "date": "June 2017",
+      "hook": "In 2017 eight Google researchers published a paper about translating languages. Its invention, the transformer, now sits underneath ChatGPT and nearly every other large language model.",
+      "slides": [
+        {
+          "h": "Reading one word at a time",
+          "text": "Before 2017 the best language systems were recurrent networks that processed words one after another, in order. That made them slow to train on huge amounts of text, because the steps could not easily run in parallel."
+        },
+        {
+          "h": "Attention instead",
+          "text": "The paper Attention Is All You Need, by eight Google authors listed in random order as equal contributors, threw out recurrence. Its transformer uses self-attention: every word looks at every other word at once to decide what matters. Because that work runs in parallel, it trains fast on GPUs. The title nods to the Beatles song All You Need Is Love."
+        },
+        {
+          "h": "GPT is born",
+          "text": "In 2018 OpenAI combined the transformer with generative pre-training: first learn to predict text from a large collection of books called BookCorpus, then fine-tune for specific tasks. That model became known as GPT-1, the first generative pre-trained transformer."
+        },
+        {
+          "h": "Bigger and bigger",
+          "text": "GPT-2, unveiled on 14 February 2019, had 1.5 billion parameters, and OpenAI at first released only smaller versions, citing risks of misuse. GPT-3, introduced on 28 May 2020, had 175 billion parameters and could tackle new tasks from a few examples. ChatGPT, launched in late 2022 on GPT-3.5, brought it all to the public."
+        },
+        {
+          "h": "A paper that scattered its authors",
+          "text": "By 2026 the paper had been cited more than 150,000 times, among the ten most cited papers of the century. All eight authors eventually left Google to join other companies or start their own."
+        }
+      ],
+      "why": "If you want to work in AI, the transformer is the one architecture you must understand; nearly every modern language model is built on it.",
+      "sources": [
+        {
+          "title": "Attention Is All You Need",
+          "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+        },
+        {
+          "title": "Generative pre-trained transformer",
+          "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
+        }
+      ],
+      "q": "What key advantage did the transformer have over recurrent networks?",
+      "options": [
+        "It needed no training data",
+        "It processes words in parallel using attention, so it trains much faster",
+        "It only works for translation"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "deepmind-founding",
+      "title": "DeepMind: the London lab Google bought to build general AI",
+      "field": "ai",
+      "date": "January 2014",
+      "hook": "A former chess prodigy and video game designer set out in 2010 to solve intelligence itself. Four years later Google bought his small London lab for a reported 400 to 650 million dollars.",
+      "slides": [
+        {
+          "h": "Three founders",
+          "text": "DeepMind was founded in London in November 2010 by Demis Hassabis, Shane Legg and Mustafa Suleyman. Hassabis had been a chess prodigy from age four and a video game AI designer before earning a PhD in cognitive neuroscience. He and Legg met at a neuroscience unit at University College London. Their goal was general-purpose AI."
+        },
+        {
+          "h": "Learning from Atari",
+          "text": "DeepMind's early systems learned classic Atari games such as Breakout, Pong and Space Invaders with no built-in knowledge of how to play. After a period of flailing around, the AI worked out what scored points and became an expert, much as a human new to the game might."
+        },
+        {
+          "h": "The sale",
+          "text": "Backers included Founders Fund, Peter Thiel and Elon Musk, and Facebook and Google both courted the company. On 26 January 2014 Google confirmed it had bought DeepMind, for a price reported at between 400 and 650 million dollars. An AI ethics board was created after the deal, though its members were never revealed."
+        },
+        {
+          "h": "Breakthroughs and a row",
+          "text": "In 2016 DeepMind's AlphaGo beat Go world champion Lee Sedol, and in 2020 AlphaFold made a leap in predicting protein structures. But in July 2017 the UK's Information Commissioner ruled that a London hospital trust broke data protection law when it handed 1.6 million patients' records to DeepMind."
+        },
+        {
+          "h": "A Nobel and a merger",
+          "text": "In April 2023, months after ChatGPT's launch, DeepMind merged with Google Brain to form Google DeepMind. In October 2024 Hassabis and John Jumper shared half of the Nobel Prize in Chemistry for AlphaFold's work on protein structures."
+        }
+      ],
+      "why": "DeepMind shows how a focused research lab can produce world-changing breakthroughs, and how questions about data and ethics follow close behind.",
+      "sources": [
+        {
+          "title": "Google DeepMind",
+          "url": "https://en.wikipedia.org/wiki/Google_DeepMind"
+        },
+        {
+          "title": "Demis Hassabis",
+          "url": "https://en.wikipedia.org/wiki/Demis_Hassabis"
+        }
+      ],
+      "q": "What did the UK Information Commissioner rule about DeepMind's hospital project in 2017?",
+      "options": [
+        "That AlphaGo had cheated",
+        "That DeepMind must leave Britain",
+        "That the hospital broke data protection law in sharing patient records"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "watson-jeopardy",
+      "title": "Watson wins Jeopardy, then stumbles in medicine",
+      "field": "ai",
+      "date": "February 2011",
+      "hook": "In February 2011 an IBM computer beat two of the greatest champions of the quiz show Jeopardy on American television. Turning that win into a business proved far harder.",
+      "slides": [
+        {
+          "h": "The challenge",
+          "text": "Jeopardy clues are full of puns and wordplay, and players must reply in the form of a question. IBM's Watson had to parse the clue, search its knowledge and decide whether it was confident enough to buzz, all within seconds. It held 200 million pages of content, including all of Wikipedia, but was not connected to the internet."
+        },
+        {
+          "h": "Man versus machine",
+          "text": "The match, against champions Ken Jennings and Brad Rutter, began airing on 14 February 2011. For each clue, Watson's three most likely responses were shown on screen, a rare peek inside an AI's reasoning. In practice runs before the show it had regularly beaten human contestants."
+        },
+        {
+          "h": "Toronto?",
+          "text": "Watson was not flawless. In one Final Jeopardy clue about US cities it answered Toronto, with question marks showing its doubt, and wisely bet only 947 dollars. It still won easily, finishing with 77,147 dollars to Jennings's 24,000 and Rutter's 21,600. Jennings wrote under his final answer that he, for one, welcomed our new computer overlords."
+        },
+        {
+          "h": "Into medicine",
+          "text": "In February 2013 IBM announced that Watson's first commercial use would be helping with cancer treatment decisions, working with Memorial Sloan Kettering Cancer Center. IBM built a whole Watson Health division around the idea."
+        },
+        {
+          "h": "The reckoning",
+          "text": "In 2022 IBM spun off and sold Watson Health, which had cost about 4 billion dollars to develop, for about 1 billion. The lesson: a dazzling win on a narrow task does not guarantee value in the messy real world."
+        }
+      ],
+      "why": "Watson is a cautionary tale for every AI demo: performing well on a benchmark is not the same as solving a real customer's problem.",
+      "watch": {
+        "yt": "P18EdAKuC1U",
+        "title": "Watson and the Jeopardy! Challenge",
+        "by": "IBM Research",
+        "mins": 4
+      },
+      "sources": [
+        {
+          "title": "IBM Watson",
+          "url": "https://en.wikipedia.org/wiki/IBM_Watson"
+        },
+        {
+          "title": "Ken Jennings",
+          "url": "https://en.wikipedia.org/wiki/Ken_Jennings"
+        }
+      ],
+      "q": "What happened to IBM's Watson Health division?",
+      "options": [
+        "It was sold in 2022 for about a quarter of what it cost to build",
+        "It became IBM's most profitable unit",
+        "It replaced doctors at major hospitals"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "darpa-to-robotaxis",
+      "title": "From a desert race to robotaxis",
+      "field": "ai",
+      "date": "March 2004",
+      "hook": "In 2004 the US military offered a million dollars to any robot car that could cross about 150 miles of desert. The best one managed just over seven miles. Twenty years later, driverless taxis carry paying passengers in American cities.",
+      "slides": [
+        {
+          "h": "Total failure",
+          "text": "The first DARPA Grand Challenge ran on 13 March 2004 along a 150-mile route in the Mojave Desert. No vehicle finished. Carnegie Mellon's converted Humvee went farthest, 7.32 miles, before getting stuck on a rock. No prize was paid."
+        },
+        {
+          "h": "Eighteen months later",
+          "text": "DARPA doubled the prize to 2 million dollars and tried again on 8 October 2005. This time five vehicles completed the 132-mile course. The winner was Stanley, from a Stanford team led by Sebastian Thrun, which beat Carnegie Mellon's entries in a fierce rivalry."
+        },
+        {
+          "h": "City streets",
+          "text": "In November 2007 the Urban Challenge moved the contest to a mock town at a closed air force base in California. Robot cars had to obey traffic laws, avoid obstacles and merge with other traffic over a 60-mile course in under six hours."
+        },
+        {
+          "h": "Google takes over",
+          "text": "Google began its self-driving project on 17 January 2009, launched by Thrun, and code from Stanley gave it a head start. It became Waymo in December 2016, and in October 2020 Waymo became the first company to offer the public rides with no safety driver."
+        },
+        {
+          "h": "Setbacks and scale",
+          "text": "The road has been rough. In March 2018 an Uber test car killed Elaine Herzberg in Tempe, Arizona, the first recorded pedestrian death involving a self-driving car. General Motors' Cruise suspended operations in October 2023 after a series of incidents, and GM stopped funding it in December 2024. Meanwhile Waymo has grown to about 500,000 paid rides a week across 10 US metro areas."
+        }
+      ],
+      "why": "Self-driving cars combine robotics, computer vision and safety engineering, and their slow progress shows how hard the last 1 percent of reliability is.",
+      "watch": {
+        "yt": "DEuWL9OawWk",
+        "title": "How Stanley Sees",
+        "by": "Smithsonian National Air and Space Museum",
+        "mins": 3
+      },
+      "sources": [
+        {
+          "title": "DARPA Grand Challenge",
+          "url": "https://en.wikipedia.org/wiki/DARPA_Grand_Challenge"
+        },
+        {
+          "title": "Waymo",
+          "url": "https://en.wikipedia.org/wiki/Waymo"
+        },
+        {
+          "title": "Death of Elaine Herzberg",
+          "url": "https://en.wikipedia.org/wiki/Death_of_Elaine_Herzberg"
+        },
+        {
+          "title": "Cruise (autonomous vehicle)",
+          "url": "https://en.wikipedia.org/wiki/Cruise_(autonomous_vehicle)"
+        }
+      ],
+      "q": "How far did the best robot car get in the 2004 DARPA Grand Challenge?",
+      "options": [
+        "It finished all 150 miles",
+        "About 7 miles, before getting stuck on a rock",
+        "About 70 miles"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "google-tpu",
+      "title": "Google's TPU: why tech giants build their own AI chips",
+      "field": "ai",
+      "date": "May 2016",
+      "hook": "In May 2016 Google revealed it had been running a custom chip in its data centres for over a year. The tensor processing unit helped start a race to build hardware made just for AI.",
+      "slides": [
+        {
+          "h": "Why a special chip",
+          "text": "Neural networks spend most of their time on enormous numbers of simple multiplications. General-purpose processors are flexible but wasteful at this. Google's TPU is an ASIC, a chip designed for one job, giving up flexibility to do more useful work per joule of energy."
+        },
+        {
+          "h": "Built quietly",
+          "text": "Google began using TPUs internally in 2015 and announced them at its annual developer conference in May 2016. It said TPUs had been used in AlphaGo's famous 2016 matches against Lee Sedol. Broadcom helps turn Google's designs into real chips, which are made by foundries such as TSMC."
+        },
+        {
+          "h": "Opening the doors",
+          "text": "In 2018 Google began offering TPUs to outside customers through its cloud, and later through notebook tools like Colab and Kaggle, where many students train their first models. New generations kept coming, with the seventh unveiled in April 2025."
+        },
+        {
+          "h": "The Nvidia question",
+          "text": "Most of the AI world runs on Nvidia's GPUs, and in 2025 Nvidia became the first company worth more than 4 trillion, then 5 trillion, dollars. Custom chips like the TPU give big platforms a way to cut costs and depend less on one supplier. In late 2025 Meta was reported to be in talks to use Google's TPUs in its own data centres."
+        },
+        {
+          "h": "The wider race",
+          "text": "The contest over AI chips now spans design, factories and government export rules. Who controls the computing power increasingly decides who can build the most capable AI, and at what price."
+        }
+      ],
+      "why": "Hardware now shapes what AI can do and who can afford it; knowing why custom chips exist helps you understand cloud pricing and the global AI race.",
+      "sources": [
+        {
+          "title": "Tensor Processing Unit",
+          "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit"
+        },
+        {
+          "title": "Nvidia",
+          "url": "https://en.wikipedia.org/wiki/Nvidia"
+        }
+      ],
+      "q": "What kind of chip is Google's TPU?",
+      "options": [
+        "A general-purpose CPU like a laptop processor",
+        "A graphics card for games",
+        "An ASIC designed specifically for neural network maths"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ai-safety-mainstream",
+      "title": "AI safety goes mainstream: 2023, the year of warnings",
+      "field": "ai",
+      "date": "2023",
+      "hook": "In 2023 worries about powerful AI jumped from niche forums to front pages: a letter calling for a pause, a one-line warning about extinction, and the first global summit. Experts fiercely disagreed about what the real danger was.",
+      "slides": [
+        {
+          "h": "The pause letter",
+          "text": "A week after OpenAI released GPT-4 in March 2023, the Future of Life Institute published an open letter asking labs to pause, for at least six months, the training of systems more powerful than GPT-4. It cited risks like propaganda, job automation and loss of control, and gathered over 30,000 signatures, including Yoshua Bengio, Stuart Russell, Elon Musk and Steve Wozniak."
+        },
+        {
+          "h": "One sentence",
+          "text": "On 30 May 2023 the Center for AI Safety published a one-sentence statement: reducing the risk of extinction from AI should be a global priority alongside pandemics and nuclear war. Signers included Turing Award winners Geoffrey Hinton and Yoshua Bengio and leaders of OpenAI, Google DeepMind and Anthropic."
+        },
+        {
+          "h": "The critics",
+          "text": "Others pushed back hard. Timnit Gebru and colleagues called the pause letter sensationalist, saying it hyped far-off scenarios while ignoring present harms such as biased algorithms. Some newspapers suggested tech leaders might use extinction talk for public relations or to shape rules in their favour. Eliezer Yudkowsky argued the opposite: a six-month pause did not go nearly far enough."
+        },
+        {
+          "h": "Governments respond",
+          "text": "In November 2023 Britain hosted the first global AI Safety Summit at Bletchley Park, the old wartime codebreaking site. Twenty-eight countries, including the United States and China, along with the European Union, signed the Bletchley Declaration, promising to cooperate on the risks of frontier AI."
+        },
+        {
+          "h": "Where it stands",
+          "text": "No pause happened. Instead AI companies poured vast sums into ever larger systems, as the letter's authors noted a year later. But the debate pushed governments to act with new urgency, from safety institutes to research funding, and testing powerful AI is now part of mainstream policy."
+        }
+      ],
+      "why": "Whatever your view, AI policy will shape the tools you build and the jobs you take, so it pays to understand each side's argument on its merits.",
+      "sources": [
+        {
+          "title": "Pause Giant AI Experiments: An Open Letter",
+          "url": "https://en.wikipedia.org/wiki/Pause_Giant_AI_Experiments:_An_Open_Letter"
+        },
+        {
+          "title": "Statement on AI Extinction Risk",
+          "url": "https://en.wikipedia.org/wiki/Statement_on_AI_Extinction_Risk"
+        },
+        {
+          "title": "AI Safety Summit 2023",
+          "url": "https://en.wikipedia.org/wiki/AI_Safety_Summit_2023"
+        }
+      ],
+      "q": "What was a main criticism of the 2023 pause letter?",
+      "options": [
+        "That it focused on far-off scenarios instead of present harms like bias",
+        "That it was signed only by politicians",
+        "That it asked to ban all computers"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kevin-mitnick",
+      "title": "Kevin Mitnick: the hacker who hacked people",
+      "field": "security",
+      "date": "February 1995",
+      "hook": "At 12 he talked a bus driver into revealing where to buy a ticket punch, then rode Los Angeles buses for free. That knack for fooling people made Kevin Mitnick the most famous hacker in America.",
+      "slides": [
+        {
+          "h": "Talking his way in",
+          "text": "As a boy Mitnick convinced a bus driver to tell him where to buy a ticket punch, for a school project he claimed, then used unused transfer slips from a bin to ride free. At 16, in 1979, he broke into Digital Equipment Corporation's network and copied its software, a crime he was convicted of in 1988."
+        },
+        {
+          "h": "On the run",
+          "text": "Near the end of his supervised release he hacked Pacific Bell's voicemail computers and, when a warrant was issued, fled. For two and a half years he was a fugitive. According to the US Justice Department he broke into dozens of networks, used cloned cell phones to hide and copied software from big phone and computer companies."
+        },
+        {
+          "h": "The takedown",
+          "text": "The FBI arrested him on 15 February 1995 at his apartment in Raleigh, North Carolina, with cloned phones and false IDs. Computer security expert Tsutomu Shimomura helped the FBI track him down, and later co-wrote a book about the hunt with journalist John Markoff."
+        },
+        {
+          "h": "A punishment debated",
+          "text": "He pleaded guilty in 1999 and served five years, including four and a half before trial and eight months in solitary confinement. He said officials had convinced a judge he could start a nuclear war by whistling into a pay phone. His supporters argued the punishment was excessive and the charges not based on actual losses."
+        },
+        {
+          "h": "From hacker to teacher",
+          "text": "Released on 21 January 2000, Mitnick became a security consultant, testing companies' defences and training staff against social engineering: tricking people rather than machines into giving up access. He died on 16 July 2023. His career is a reminder that the weakest link is often a person."
+        }
+      ],
+      "why": "Most real breaches start with a convincing email or phone call, so understanding social engineering matters as much as understanding code.",
+      "watch": {
+        "yt": "fT8Jw-63MXM",
+        "title": "How the Legendary Hacker Kevin Mitnick Stole the Motorola Source Code",
+        "by": "VICE Asia",
+        "mins": 4
+      },
+      "sources": [
+        {
+          "title": "Kevin Mitnick",
+          "url": "https://en.wikipedia.org/wiki/Kevin_Mitnick"
+        },
+        {
+          "title": "Tsutomu Shimomura",
+          "url": "https://en.wikipedia.org/wiki/Tsutomu_Shimomura"
+        }
+      ],
+      "q": "What is social engineering?",
+      "options": [
+        "Designing social media apps",
+        "Tricking people, not machines, into giving up access",
+        "Building networks for governments"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "snowden-revelations",
+      "title": "Snowden: the leak that exposed mass surveillance",
+      "field": "security",
+      "date": "June 2013",
+      "hook": "In June 2013 a 29-year-old contractor handed journalists thousands of secret NSA files. Some call him a whistleblower and others a traitor, but either way the world's view of the internet changed.",
+      "slides": [
+        {
+          "h": "Who he was",
+          "text": "Edward Snowden worked for the CIA from 2006 and later managed computer systems for the National Security Agency as a contractor, through Dell and then Booz Allen Hamilton. In May 2013 he flew to Hong Kong, and in early June gave thousands of classified documents to journalists including Glenn Greenwald, Laura Poitras, Barton Gellman and Ewen MacAskill."
+        },
+        {
+          "h": "What came out",
+          "text": "Stories in The Guardian and The Washington Post revealed the bulk collection of phone records from telecom companies, and PRISM, which collected emails, chats and video calls of foreigners and an unknown number of Americans. Other files described surveillance run with the Five Eyes alliance of English-speaking countries and partners in Europe."
+        },
+        {
+          "h": "Charged and stranded",
+          "text": "On 21 June 2013 the US charged him under the Espionage Act and revoked his passport. He spent a month in a Moscow airport before Russia granted him asylum, and he became a Russian citizen in 2022."
+        },
+        {
+          "h": "Two views",
+          "text": "Snowden calls himself a whistleblower, a label many news outlets use. The Pentagon called it the biggest theft of US secrets in history, and a congressional committee report concluded he did not qualify as a whistleblower under US law. Critics also noted that many of the documents had nothing to do with domestic surveillance."
+        },
+        {
+          "h": "What changed",
+          "text": "In June 2015 the USA Freedom Act ended the NSA's mass collection of Americans' phone records. In September 2020 a US appeals court ruled that one of the exposed programs was illegal and possibly unconstitutional. The debate he set off, privacy versus security, still shapes laws worldwide."
+        }
+      ],
+      "why": "The Snowden files are why privacy, encryption and data laws matter to every engineer who handles user data, and a lesson in weighing security against liberty.",
+      "sources": [
+        {
+          "title": "Edward Snowden",
+          "url": "https://en.wikipedia.org/wiki/Edward_Snowden"
+        },
+        {
+          "title": "Snowden disclosures",
+          "url": "https://en.wikipedia.org/wiki/Snowden_disclosures"
+        },
+        {
+          "title": "Patriot Act",
+          "url": "https://en.wikipedia.org/wiki/Patriot_Act"
+        }
+      ],
+      "q": "What did the USA Freedom Act of 2015 end?",
+      "options": [
+        "All use of encryption",
+        "The NSA's mass collection of Americans' phone records",
+        "The CIA"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "wikileaks",
+      "title": "WikiLeaks: publishing secrets for the world to see",
+      "field": "security",
+      "date": "2010",
+      "hook": "In 2010 a small website run by an Australian activist published hundreds of thousands of secret US military and diplomatic documents. It was hailed as a champion of transparency and condemned as reckless, often at the same time.",
+      "slides": [
+        {
+          "h": "The idea",
+          "text": "Julian Assange founded WikiLeaks in 2006, inspired by Daniel Ellsberg's leak of the Pentagon Papers in 1971. The aim was to shorten the time between a leak and its coverage. Sources hand over documents anonymously, and WikiLeaks publishes them."
+        },
+        {
+          "h": "The big year",
+          "text": "In 2010 WikiLeaks released Collateral Murder, footage of a 2007 US helicopter attack in Baghdad that killed civilians including Reuters journalists, along with war logs from Afghanistan and Iraq and US diplomatic cables. Most came from army intelligence analyst Chelsea Manning, who leaked nearly 750,000 documents."
+        },
+        {
+          "h": "Praise and criticism",
+          "text": "Media groups and rights organisations credited WikiLeaks with exposing abuses and corruption. Critics said it published Social Security numbers, medical details and other private data without enough care. In 2016 it released Democratic Party emails, and some journalists accused it of bias and alleged links to the Russian government."
+        },
+        {
+          "h": "The long standoff",
+          "text": "Facing extradition to Sweden in an investigation later dropped, Assange took refuge in Ecuador's London embassy in June 2012. Ecuador withdrew his asylum in April 2019 and he was arrested, then held in Belmarsh prison while the US sought to try him under the Espionage Act. Critics called the charges an unprecedented threat to press freedom."
+        },
+        {
+          "h": "The plea",
+          "text": "President Obama commuted Manning's sentence in 2017. In June 2024 Assange pleaded guilty in Saipan, a US territory in the Pacific, to one Espionage Act conspiracy charge, and was freed. The core question, where whistleblowing ends and harm begins, is still unsettled."
+        }
+      ],
+      "why": "Leaks and data dumps are now part of tech life; WikiLeaks shows how hard it is to balance transparency, privacy and safety.",
+      "watch": {
+        "yt": "9F6_7tFOH9k",
+        "title": "What is WikiLeaks?",
+        "by": "ColdFusion",
+        "mins": 9
+      },
+      "sources": [
+        {
+          "title": "WikiLeaks",
+          "url": "https://en.wikipedia.org/wiki/WikiLeaks"
+        },
+        {
+          "title": "Julian Assange",
+          "url": "https://en.wikipedia.org/wiki/Julian_Assange"
+        },
+        {
+          "title": "Chelsea Manning",
+          "url": "https://en.wikipedia.org/wiki/Chelsea_Manning"
+        }
+      ],
+      "q": "Who provided most of the documents WikiLeaks published in 2010?",
+      "options": [
+        "Edward Snowden",
+        "Julian Assange himself",
+        "Army intelligence analyst Chelsea Manning"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "sony-pictures-hack",
+      "title": "The Sony Pictures hack: a comedy film and a cyberattack",
+      "field": "security",
+      "date": "November 2014",
+      "hook": "On 24 November 2014 Sony Pictures staff found their computers frozen and a message from hackers calling themselves the Guardians of Peace. A comedy mocking North Korea's leader had triggered one of the most destructive corporate hacks ever seen.",
+      "slides": [
+        {
+          "h": "Guardians of Peace",
+          "text": "On 24 November 2014 malware disabled many Sony Pictures computers, and the Guardians of Peace began leaking stolen data. An email demanding money had reached executives three days earlier but was mostly ignored or treated as spam. The attackers then used wiper malware to erase Sony's systems."
+        },
+        {
+          "h": "Everything spilled",
+          "text": "The leaks included unreleased films, scripts, executive salaries, 47,000 Social Security numbers and private emails. Some emails, including remarks about Barack Obama described as racist, led co-chair Amy Pascal to step down."
+        },
+        {
+          "h": "The film",
+          "text": "The hackers demanded Sony withdraw The Interview, a comedy about journalists recruited to assassinate Kim Jong Un, and threatened attacks on cinemas. Major theatre chains refused to show it, and Sony cancelled the wide release. President Obama said Sony made a mistake, and on Christmas Day about 300 independent theatres screened it while it was also released online."
+        },
+        {
+          "h": "Who did it",
+          "text": "On 19 December 2014 the FBI blamed North Korea, citing shared code and infrastructure with earlier North Korean attacks, and the US imposed new sanctions on 2 January 2015. North Korea denied involvement. Some security experts doubted the evidence and suspected insiders, but a 2016 industry report found the attack was not the work of insiders and linked it to the Lazarus Group."
+        },
+        {
+          "h": "Charges",
+          "text": "In September 2018 the US Justice Department charged North Korean programmer Park Jin Hyok over the Sony hack, also accusing him of helping build the WannaCry ransomware. The case showed that a state could punish a company for a movie using malware instead of missiles."
+        }
+      ],
+      "why": "The Sony hack showed that cyberattacks can be political weapons aimed at private companies, and that working out who did it is slow and contested.",
+      "sources": [
+        {
+          "title": "2014 Sony Pictures hack",
+          "url": "https://en.wikipedia.org/wiki/2014_Sony_Pictures_hack"
+        },
+        {
+          "title": "Lazarus Group",
+          "url": "https://en.wikipedia.org/wiki/Lazarus_Group"
+        }
+      ],
+      "q": "What did the hackers demand from Sony Pictures?",
+      "options": [
+        "That it withdraw the film The Interview",
+        "That it pay 1 billion dollars in bitcoin",
+        "That it fire its chief executive"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "aadhaar-data-controversies",
+      "title": "Aadhaar's data scares: what leaked, and what did not",
+      "field": "security",
+      "date": "January 2018",
+      "hook": "In January 2018 reporters said 500 rupees and ten minutes bought them access to Aadhaar details. The government said the core database had never been breached. Both claims teach something about securing a billion identities.",
+      "slides": [
+        {
+          "h": "The 500 rupee story",
+          "text": "In early January 2018 The Tribune reported that its reporters, posing as buyers, paid 500 rupees for access to Aadhaar details through an illegally sold login. UIDAI denied any breach and filed a criminal complaint against the newspaper and journalists. It also cut off about 5,000 officials' access after finding misuse."
+        },
+        {
+          "h": "Leaks at the edges",
+          "text": "Many incidents involved the systems around Aadhaar rather than its core. UIDAI confirmed that more than 200 government websites had publicly displayed Aadhaar data. In April 2017 a coding mistake on a Jharkhand government website exposed the details of over 10 lakh people. One report estimated that records of about 135 million Indians may have leaked."
+        },
+        {
+          "h": "Misuse by firms",
+          "text": "In February 2017 UIDAI filed a police complaint against a bank and two other firms for illegally accessing the database and storing people's data. In August 2017 an engineer was arrested for an app that exploited weaknesses to reroute requests for Aadhaar data, undetected for six months."
+        },
+        {
+          "h": "The official position",
+          "text": "The government has repeatedly told Parliament that no breach of the central Aadhaar database has been reported. In 2018 UIDAI introduced the Virtual ID, a temporary 16-digit number people can share instead of their real Aadhaar number."
+        },
+        {
+          "h": "The court's balance",
+          "text": "In August 2017 the Supreme Court declared privacy a fundamental right, and in 2018 it upheld Aadhaar while limiting where it could be required. The wider lesson is defence in depth: a strong vault does little good if copies of what is inside leak everywhere around it."
+        }
+      ],
+      "why": "Securing a national ID system is a masterclass in threat modelling; most leaks came from the edges, not the core, which is true of most real systems.",
+      "sources": [
+        {
+          "title": "Aadhaar",
+          "url": "https://en.wikipedia.org/wiki/Aadhaar"
+        },
+        {
+          "title": "Rs 500, 10 minutes, and you have access to billion Aadhaar details (The Tribune)",
+          "url": "https://www.tribuneindia.com/news/archive/nation/rs-500-10-minutes-and-you-have-access-to-billion-aadhaar-details-523361"
+        }
+      ],
+      "q": "Where did many Aadhaar data leaks actually come from?",
+      "options": [
+        "A hack of the core biometric database by a foreign country",
+        "Government websites and other systems around Aadhaar",
+        "Faulty fingerprint scanners"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pegasus-spyware",
+      "title": "Pegasus: the spyware that could take over a phone",
+      "field": "security",
+      "date": "July 2021",
+      "hook": "Some infections needed no click at all. Pegasus, sold by an Israeli firm to governments, could turn a phone into a spy that reads messages and switches on the microphone, and a 2021 leak suggested who might have been targeted.",
+      "slides": [
+        {
+          "h": "What Pegasus does",
+          "text": "NSO Group's Pegasus is built to be installed secretly and remotely on iPhones and Android phones. Once inside it can read texts, collect passwords, track location and switch on the camera and microphone. Some versions used zero-click exploits, which need no action from the victim at all."
+        },
+        {
+          "h": "First caught",
+          "text": "In August 2016 Citizen Lab and Lookout published the first technical analyses after catching Pegasus in a failed attempt to infect the iPhone of human rights activist Ahmed Mansoor. NSO markets Pegasus to governments for fighting crime and terrorism, and its foreign sales need approval from Israel's Ministry of Defense."
+        },
+        {
+          "h": "The Pegasus Project",
+          "text": "In July 2021, 17 media organisations working with Forbidden Stories and Amnesty International reported on a leaked list of 50,000 phone numbers allegedly selected as targets by NSO's clients, including journalists, activists and politicians. NSO rejected the reporting and said the list had nothing to do with Pegasus."
+        },
+        {
+          "h": "India",
+          "text": "About 300 Indian numbers were reportedly on the list, including opposition leaders, journalists and activists, and Amnesty's forensic tests found signs of attempted or successful infection on some Indian phones. Several ministers called the reports a conspiracy to malign Indian democracy. A technical committee appointed by the Supreme Court found malware on 5 of 29 phones but could not conclusively identify it as Pegasus, and noted the government did not cooperate."
+        },
+        {
+          "h": "Courts and consequences",
+          "text": "In December 2024 a US court ruled NSO liable for hacking about 1,400 WhatsApp users' devices. The US government also bars American companies from doing business with NSO. Pegasus showed how a single quietly sold phone exploit can threaten journalism and democracy anywhere."
+        }
+      ],
+      "why": "Pegasus shows why mobile security, patching and exploit markets matter, and why surveillance tools need oversight no matter who buys them.",
+      "watch": {
+        "yt": "G7H9uo3j5FQ",
+        "title": "Pegasus: the spyware technology that threatens democracy",
+        "by": "The Guardian",
+        "mins": 5
+      },
+      "sources": [
+        {
+          "title": "Pegasus (spyware)",
+          "url": "https://en.wikipedia.org/wiki/Pegasus_(spyware)"
+        },
+        {
+          "title": "Pegasus Project (investigation)",
+          "url": "https://en.wikipedia.org/wiki/Pegasus_Project_(investigation)"
+        },
+        {
+          "title": "Pegasus Project revelations in India",
+          "url": "https://en.wikipedia.org/wiki/Pegasus_Project_revelations_in_India"
+        }
+      ],
+      "q": "What is a zero-click exploit?",
+      "options": [
+        "A bug that only works on old computers",
+        "An attack that needs the victim to click a link",
+        "An attack that infects a device without the victim doing anything"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "aids-trojan-1989",
+      "title": "The AIDS Trojan: the first ransomware came on a floppy disk",
+      "field": "security",
+      "date": "1989",
+      "hook": "In 1989 people received a floppy disk in the post promising information about AIDS. After 90 restarts their computers locked up and demanded 189 dollars sent to a post office box in Panama. Ransomware was born.",
+      "slides": [
+        {
+          "h": "A disk in the mail",
+          "text": "The AIDS Information Introductory Diskette was mailed to people on a mailing list. It came with a licence agreement warning that users must pay for the software, that their conscience might haunt them if they did not, and that their computer would stop working normally."
+        },
+        {
+          "h": "The time bomb",
+          "text": "Once installed, the program replaced a startup file and counted how many times the computer booted. On the 90th boot it hid folders and scrambled the names of files on the C drive, leaving the system unusable. It then asked the victim to renew a licence by sending 189 dollars to PC Cyborg Corporation at a box in Panama."
+        },
+        {
+          "h": "The author",
+          "text": "Investigators identified Joseph Popp, a Harvard-trained evolutionary biologist who had worked on AIDS programmes in Kenya. Detained and charged with 11 counts of blackmail in Britain, he claimed the money was meant for AIDS research. He behaved erratically and was eventually ruled mentally unfit to stand trial."
+        },
+        {
+          "h": "A fatal flaw",
+          "text": "The Trojan only scrambled file names, using simple symmetric encryption, where the same secret both locks and unlocks. Researcher Jim Bates analysed it, and free tools soon reversed the damage without anyone paying."
+        },
+        {
+          "h": "The idea returns",
+          "text": "In 1996 researchers Adam Young and Moti Yung showed how public key cryptography could make such extortion unbreakable, because only the attacker would hold the private key needed to unlock files. That is how modern ransomware works, from CryptoLocker to WannaCry. A clumsy floppy disk scam had sketched a global criminal industry."
+        }
+      ],
+      "why": "Why the first ransomware failed and modern ransomware works is a perfect lesson in symmetric versus public key cryptography.",
+      "sources": [
+        {
+          "title": "AIDS (Trojan horse)",
+          "url": "https://en.wikipedia.org/wiki/AIDS_(Trojan_horse)"
+        },
+        {
+          "title": "Ransomware",
+          "url": "https://en.wikipedia.org/wiki/Ransomware"
+        }
+      ],
+      "q": "Why could victims of the AIDS Trojan recover their files without paying?",
+      "options": [
+        "It used simple symmetric encryption that researchers could reverse",
+        "Panama refused to accept the payments",
+        "It only infected empty disks"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "bangladesh-bank-heist",
+      "title": "The Bangladesh Bank heist: a billion-dollar theft foiled by a typo",
+      "field": "security",
+      "date": "February 2016",
+      "hook": "Over a weekend in February 2016, hackers sent 35 fake payment orders to drain nearly a billion dollars from Bangladesh's central bank. A spelling mistake helped stop most of it, but 81 million dollars vanished through casinos.",
+      "slides": [
+        {
+          "h": "The target",
+          "text": "Like many central banks, Bangladesh Bank keeps foreign reserves in an account at the Federal Reserve Bank of New York and moves money using SWIFT, the messaging network banks use to send payment orders. The attackers broke into Bangladesh Bank's network, watched how transfers were done and stole its payment credentials."
+        },
+        {
+          "h": "The weekend",
+          "text": "Between 4 and 5 February 2016, while the bank's offices were closed for the weekend, the hackers sent 35 fraudulent orders to the New York Fed for about 951 million dollars, to be paid into accounts in the Philippines and Sri Lanka."
+        },
+        {
+          "h": "Fandation",
+          "text": "Thirty orders, worth about 850 million dollars, were blocked. A 20 million dollar transfer meant for the Shalika Foundation in Sri Lanka raised suspicion at Deutsche Bank because the hackers misspelled Foundation as Fandation. That money was recovered."
+        },
+        {
+          "h": "Lost in casinos",
+          "text": "But 81 million dollars reached the Philippines, landing in accounts at Rizal Commercial Banking Corporation opened under fake identities months earlier. Bangladesh Bank's stop request arrived during Chinese New Year, a holiday there, and much of the money was laundered through casinos. As of 2025 only about 15 million dollars had been recovered."
+        },
+        {
+          "h": "Who was behind it",
+          "text": "US prosecutors linked the theft to hackers backed by North Korea's government, and it is attributed to the Lazarus Group, the same group blamed for the 2014 Sony Pictures hack. The heist showed that a global banking network is only as strong as its least defended member."
+        }
+      ],
+      "why": "The heist is a case study in how attackers abuse trusted systems like SWIFT, and why watching for odd behaviour, even a typo, can save real money.",
+      "watch": {
+        "yt": "NlcP-yeq2dg",
+        "title": "How A Printer Lost A Country $81 Million",
+        "by": "Cipher",
+        "mins": 16
+      },
+      "sources": [
+        {
+          "title": "Bangladesh Bank robbery",
+          "url": "https://en.wikipedia.org/wiki/Bangladesh_Bank_robbery"
+        },
+        {
+          "title": "Lazarus Group",
+          "url": "https://en.wikipedia.org/wiki/Lazarus_Group"
+        }
+      ],
+      "q": "What helped stop the transfer to Sri Lanka?",
+      "options": [
+        "A power cut at the New York Fed",
+        "A misspelling of the word Foundation",
+        "A tip from the hackers themselves"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "berlin-wall-fall",
+      "title": "The Berlin Wall falls: a press conference mistake",
+      "field": "history",
+      "date": "9 November 1989",
+      "hook": "On the evening of 9 November 1989 an East German official, reading from a note he barely knew, announced that people could cross the border immediately. Within hours crowds had pushed through the Berlin Wall.",
+      "slides": [
+        {
+          "h": "Cracks in the curtain",
+          "text": "By 1989 communist rule in Eastern Europe was under pressure. Hungary removed its border fence with Austria in May, and at the Pan-European Picnic on 19 August 1989 a border gate was opened, setting off a chain reaction. Tens of thousands of East Germans headed for Hungary, hoping to reach the West."
+        },
+        {
+          "h": "The note",
+          "text": "On 9 November Politburo spokesman Günter Schabowski was handed a note about new, looser travel rules shortly before a televised press conference. He had not been fully briefed. Asked when the rules took effect, he paused, then said that as far as he knew it was immediately, without delay."
+        },
+        {
+          "h": "Television spreads it",
+          "text": "A West German news agency reported within minutes that East Germans could cross the border immediately. West German TV news, watched across East Germany, led with the story that night. Crowds gathered at the checkpoints in East Berlin, demanding to be let through as Schabowski had said."
+        },
+        {
+          "h": "The gates open",
+          "text": "No one in authority would take responsibility for ordering guards to shoot, and the guards were vastly outnumbered. Late that night Harald Jäger, commander of the Bornholmer Strasse crossing, gave in and opened the gate. Easterners poured through and were greeted by West Berliners with flowers and champagne. Historian Mary Elise Sarotte later called the whole sequence an accident."
+        },
+        {
+          "h": "One Germany",
+          "text": "After free elections in 1990, East and West Germany reunited on 3 October 1990. Barely two years after the Wall opened, the Soviet Union itself was gone. The night showed how fast a system can collapse once fear breaks and information flows."
+        }
+      ],
+      "why": "The fall of the Wall reshaped the world order your generation grew up in, and shows how media and information can move history.",
+      "watch": {
+        "yt": "Mn4VDwaV-oo",
+        "title": "The mistake that toppled the Berlin Wall",
+        "by": "Vox",
+        "mins": 8
+      },
+      "sources": [
+        {
+          "title": "Fall of the Berlin Wall",
+          "url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+        },
+        {
+          "title": "Günter Schabowski",
+          "url": "https://en.wikipedia.org/wiki/G%C3%BCnter_Schabowski"
+        }
+      ],
+      "q": "What set off the crowds at the Berlin Wall on 9 November 1989?",
+      "options": [
+        "A military order to open the border",
+        "An official's mistaken announcement that crossing was allowed immediately",
+        "A speech by the US president in Berlin"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "ussr-dissolution",
+      "title": "The end of the Soviet Union: a superpower signs itself away",
+      "field": "history",
+      "date": "December 1991",
+      "hook": "In December 1991 three leaders met at a state lodge in a Belarusian forest and declared that the Soviet Union no longer existed. Seventeen days later Mikhail Gorbachev resigned, and the red flag came down over the Kremlin.",
+      "slides": [
+        {
+          "h": "Fifteen republics",
+          "text": "The Soviet Union was made up of 15 republics, homelands of different ethnic groups, ruled from Moscow. As Mikhail Gorbachev's reforms loosened control in the late 1980s, independence movements grew. Estonia declared sovereignty in November 1988, and in March 1990 Lithuania became the first republic to declare independence."
+        },
+        {
+          "h": "The failed coup",
+          "text": "In August 1991 communist hardliners tried to overthrow Gorbachev and reverse his reforms. The coup collapsed, but it fatally weakened the central government, and many republics declared independence in the days and months that followed."
+        },
+        {
+          "h": "The forest meeting",
+          "text": "On 8 December 1991, at a state dacha near Viskuli in Belarus, the leaders of Russia, Ukraine and Belarus signed the Belovezha Accords, declaring that the Soviet Union no longer existed and creating a looser Commonwealth of Independent States. Most other republics joined it on 21 December."
+        },
+        {
+          "h": "Resignation",
+          "text": "On 25 December 1991 Gorbachev resigned and handed his powers, including control of the nuclear launch codes, to Russian President Boris Yeltsin. That evening the Soviet flag was lowered from the Kremlin for the last time. On 26 December the Soviet Union formally ceased to exist, and Russia became its recognised successor."
+        },
+        {
+          "h": "Aftershocks",
+          "text": "The dissolution ended the Cold War. Fifteen countries had to build new economies, armies and borders almost overnight, and several kept close ties with Russia. Arguments rooted in that breakup, including over Ukraine, still drive conflicts today."
+        }
+      ],
+      "why": "The Soviet collapse explains much of today's geopolitics, from Russia's relations with its neighbours to the shape of the global economy.",
+      "watch": {
+        "yt": "Pqt3U48MFcY",
+        "title": "Ten Minute History - The Decline and Dissolution of the Soviet Union (Short Documentary)",
+        "by": "History Matters",
+        "mins": 10
+      },
+      "sources": [
+        {
+          "title": "Dissolution of the Soviet Union",
+          "url": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"
+        },
+        {
+          "title": "Belovezha Accords",
+          "url": "https://en.wikipedia.org/wiki/Belovezha_Accords"
+        }
+      ],
+      "q": "Which agreement declared that the Soviet Union no longer existed?",
+      "options": [
+        "The Belovezha Accords",
+        "The Treaty of Versailles",
+        "The Helsinki Accords"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "september-11-security",
+      "title": "September 11: how one day rebuilt security and surveillance",
+      "field": "history",
+      "date": "11 September 2001",
+      "hook": "On 11 September 2001, 19 hijackers turned four airliners into weapons and killed nearly 3,000 people. In the months after, America rebuilt its airports, its government and its surveillance in ways that still touch every traveller and internet user.",
+      "slides": [
+        {
+          "h": "The attacks",
+          "text": "Hijackers from the terrorist group al-Qaeda seized four passenger jets. Two were flown into the Twin Towers of the World Trade Center in New York, one into the Pentagon, and one crashed in a field in Pennsylvania. The attacks killed 2,977 people and injured thousands more."
+        },
+        {
+          "h": "The Patriot Act",
+          "text": "Within weeks Congress passed the USA PATRIOT Act, by 357 votes to 66 in the House and 98 to 1 in the Senate, and President George W. Bush signed it on 26 October 2001. It widened powers to monitor suspects' phone calls, email and internet use. Civil liberties groups warned it would erode privacy and judicial oversight."
+        },
+        {
+          "h": "A new department, new airports",
+          "text": "The Homeland Security Act of 2002 created the Department of Homeland Security, the largest reshaping of the US government in modern times. A new Transportation Security Administration took over checking passengers and bags, and cockpit doors were reinforced. Long security queues became the norm."
+        },
+        {
+          "h": "Listening in",
+          "text": "The National Security Agency was given broad new powers and began warrantless monitoring of some calls and emails between the United States and people overseas. The full scale stayed secret until Edward Snowden's leaks in 2013, and in 2015 the USA Freedom Act ended bulk collection of Americans' phone records."
+        },
+        {
+          "h": "The lasting trade-off",
+          "text": "Supporters argued the new powers were needed to detect and prevent terrorism. Critics said they went too far and were abused. That trade-off, how much privacy to give up for safety, is still argued over today, from airport scanners to encrypted messaging apps."
+        }
+      ],
+      "why": "Many of the security rules, surveillance laws and privacy debates you will meet as an engineer trace back to the response to 11 September.",
+      "sources": [
+        {
+          "title": "September 11 attacks",
+          "url": "https://en.wikipedia.org/wiki/September_11_attacks"
+        },
+        {
+          "title": "Patriot Act",
+          "url": "https://en.wikipedia.org/wiki/Patriot_Act"
+        }
+      ],
+      "q": "Which new US agency took over airport passenger screening after 11 September?",
+      "options": [
+        "The FBI",
+        "The National Security Agency",
+        "The Transportation Security Administration"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "arab-spring-social-media",
+      "title": "The Arab Spring: did social media topple dictators?",
+      "field": "history",
+      "date": "December 2010",
+      "hook": "A street vendor's desperate protest in a small Tunisian town spread through phones, satellite TV and social media into uprisings that toppled rulers across the Arab world. How much the internet mattered is still argued.",
+      "slides": [
+        {
+          "h": "One man's protest",
+          "text": "On 17 December 2010 Mohamed Bouazizi, a 26-year-old street vendor in Sidi Bouzid, Tunisia, set himself on fire after officials confiscated his goods and humiliated him. He died on 4 January 2011. Protests swept Tunisia, and on 14 January President Zine El Abidine Ben Ali fled to Saudi Arabia after 23 years in power."
+        },
+        {
+          "h": "Egypt rises",
+          "text": "Egypt's uprising began on 25 January 2011. On 27 January the government shut down major internet providers to stop protesters organising, but the crowds kept growing. On 11 February President Hosni Mubarak resigned. One Egyptian activist summed up the tools: Facebook to schedule protests, Twitter to coordinate, and YouTube to tell the world."
+        },
+        {
+          "h": "The case for social media",
+          "text": "Researchers argued that social networks gave citizens information the regimes could not easily control, and helped people judge whether a protest might succeed. Facebook pages about police brutality, such as those connected to activist Wael Ghonim and the death of Khaled Saeed, drew huge followings."
+        },
+        {
+          "h": "The case against",
+          "text": "Skeptics note that fewer than 20 percent of Egyptians had internet access at the time. Word of mouth, satellite television, mosques and labour unions did much of the organising. Social media also let rival camps retreat into echo chambers, reinforcing each other's prejudices."
+        },
+        {
+          "h": "Spring to winter",
+          "text": "Ben Ali, Mubarak and Libya's Muammar Gaddafi fell in 2011, and Yemen's Ali Abdullah Saleh in 2012. Tunisia moved toward democracy, but Syria, Libya and Yemen slid into civil wars, and in Egypt the army removed the elected president Mohamed Morsi in July 2013."
+        }
+      ],
+      "why": "The Arab Spring is the key case for how social networks can mobilise people, and why online momentum alone does not decide the outcome.",
+      "watch": {
+        "yt": "XgiWT9wO-ic",
+        "title": "The Arab Spring: A social media revolution?",
+        "by": "Middle East Eye",
+        "mins": 8
+      },
+      "sources": [
+        {
+          "title": "Arab Spring",
+          "url": "https://en.wikipedia.org/wiki/Arab_Spring"
+        },
+        {
+          "title": "Mohamed Bouazizi",
+          "url": "https://en.wikipedia.org/wiki/Mohamed_Bouazizi"
+        },
+        {
+          "title": "Egyptian revolution of 2011",
+          "url": "https://en.wikipedia.org/wiki/Egyptian_revolution_of_2011"
+        },
+        {
+          "title": "Tunisian revolution",
+          "url": "https://en.wikipedia.org/wiki/Tunisian_revolution"
+        }
+      ],
+      "q": "What did Egypt's government do on 27 January 2011 to slow the protests?",
+      "options": [
+        "Banned television",
+        "Shut down major internet providers",
+        "Closed all mosques"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "brexit",
+      "title": "Brexit: Britain votes to leave Europe",
+      "field": "econ",
+      "date": "23 June 2016",
+      "hook": "On 23 June 2016, 51.9 percent of British voters chose to leave the European Union. It took three prime ministers, two general elections and more than three and a half years to actually go.",
+      "slides": [
+        {
+          "h": "Why a vote",
+          "text": "Britain joined the European Communities in 1973, but doubts about Europe never went away. Prime Minister David Cameron promised a referendum, renegotiated some terms of membership and then campaigned for Britain to remain."
+        },
+        {
+          "h": "The arguments",
+          "text": "Leave campaigners, including Boris Johnson, argued for restoring national control over laws and borders, with sovereignty and immigration at the heart of the debate. Remain campaigners warned of economic damage. Allegations of unlawful campaigning and Russian interference arose during and after the vote."
+        },
+        {
+          "h": "A divided result",
+          "text": "Leave won with 51.9 percent. Most of England and Wales voted Leave, while Scotland, Northern Ireland and London voted Remain. How people voted lined up closely with age, education and income. Cameron resigned the following month."
+        },
+        {
+          "h": "Leaving",
+          "text": "Theresa May formally notified the EU on 29 March 2017, but Parliament repeatedly rejected her deal and the deadline was extended three times. After Boris Johnson won an 80-seat majority in December 2019, Britain left on 31 January 2020, and a trade deal was signed on 30 December 2020, days before the transition period ended."
+        },
+        {
+          "h": "Costs and freedoms",
+          "text": "There is broad agreement among economists that Brexit has reduced British incomes, investment and trade. Supporters point to the freedom to strike new trade deals: Britain has signed agreements with countries such as Australia and New Zealand, and on 24 July 2025 it signed a free trade agreement with India."
+        }
+      ],
+      "why": "Brexit shows how one vote can rewire trade, jobs and migration for decades, which matters to Indian companies and students who look to Britain.",
+      "watch": {
+        "yt": "30pn4CaS2_M",
+        "title": "What led to Brexit? | Start Here",
+        "by": "Al Jazeera English",
+        "mins": 9
+      },
+      "sources": [
+        {
+          "title": "Brexit",
+          "url": "https://en.wikipedia.org/wiki/Brexit"
+        },
+        {
+          "title": "2016 United Kingdom European Union membership referendum",
+          "url": "https://en.wikipedia.org/wiki/2016_United_Kingdom_European_Union_membership_referendum"
+        },
+        {
+          "title": "India and United Kingdom Comprehensive Economic and Trade Agreement",
+          "url": "https://en.wikipedia.org/wiki/India%E2%80%93United_Kingdom_Comprehensive_Economic_and_Trade_Agreement"
+        }
+      ],
+      "q": "Which parts of the UK voted mostly to remain in the EU?",
+      "options": [
+        "Scotland, Northern Ireland and London",
+        "Wales and most of England",
+        "Every region except London"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "us-china-chip-controls",
+      "title": "The chip war: America cuts China off from advanced chips",
+      "field": "econ",
+      "date": "October 2022",
+      "hook": "On 7 October 2022 the United States announced rules to stop China getting the most advanced chips and the machines to make them. Analysts called it the most sweeping export control action in decades.",
+      "slides": [
+        {
+          "h": "Why chips",
+          "text": "Advanced semiconductors power everything from phones to AI supercomputers to weapons. Making them is so specialised that, at some steps, only a handful of firms in the world can do the work. Lock a country out of one step and it cannot make leading-edge chips."
+        },
+        {
+          "h": "The rules",
+          "text": "The October 2022 rules restricted exports of high-performance AI and supercomputer chips to China, limited sales of equipment for advanced chip factories, and barred US persons from helping certain Chinese chip plants without a licence. Licences for factories owned by Chinese firms faced a presumption of denial."
+        },
+        {
+          "h": "The reasons given",
+          "text": "US officials said China was using advanced computing to modernise its military and surveil its citizens, and aimed to lead the world in AI by 2030. A former Pentagon AI official described the strategy as choking off China's access to the future of AI. Industry analysts warned of lost revenue and slower research for chip companies on both sides."
+        },
+        {
+          "h": "Workarounds",
+          "text": "Within a month Nvidia unveiled the A800, a version of its data centre chip designed to meet the rules for sale in China. In April 2024 Reuters reported that banned Nvidia hardware had still reached China through third parties. In 2025 tighter restrictions cut into Nvidia's China sales and its revenue forecast."
+        },
+        {
+          "h": "The DeepSeek moment",
+          "text": "Chinese lab DeepSeek, pushed by the restrictions to focus on efficiency rather than raw computing power, launched its R1 model on 20 January 2025. Within a week it was the most downloaded free app in the US App Store, and Nvidia's share price fell 18 percent in a single day. The race is now about efficiency and self-reliance as much as raw chips."
+        }
+      ],
+      "why": "Chips are now geopolitics; export controls shape which AI tools, cloud services and jobs exist in each country, including in India's growing chip industry.",
+      "sources": [
+        {
+          "title": "United States New Export Controls on Advanced Computing and Semiconductors to China",
+          "url": "https://en.wikipedia.org/wiki/United_States_New_Export_Controls_on_Advanced_Computing_and_Semiconductors_to_China"
+        },
+        {
+          "title": "Nvidia",
+          "url": "https://en.wikipedia.org/wiki/Nvidia"
+        },
+        {
+          "title": "DeepSeek",
+          "url": "https://en.wikipedia.org/wiki/DeepSeek"
+        }
+      ],
+      "q": "How did DeepSeek respond to limited access to top chips?",
+      "options": [
+        "It stopped building AI models",
+        "It moved its company to the United States",
+        "It focused on training and running models more efficiently"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "ukraine-starlink-viasat",
+      "title": "Ukraine: a war fought through satellites and malware",
+      "field": "security",
+      "date": "February 2022",
+      "hook": "On the day Russia invaded Ukraine, a cyberattack knocked out thousands of satellite internet modems across Europe. Soon after, Elon Musk's Starlink dishes arrived to keep Ukraine online.",
+      "slides": [
+        {
+          "h": "Modems go dark",
+          "text": "On 24 February 2022, the day Russia invaded, thousands of modems on Viasat's KA-SAT satellite network went offline. Hackers had broken in the day before through a VPN at a management centre in Turin, Italy, and pushed out wiper malware, later named AcidRain, that permanently disabled the modems."
+        },
+        {
+          "h": "Collateral damage",
+          "text": "The attack spilled far beyond Ukraine. It disrupted remote control of 5,800 wind turbines in Germany and thousands of organisations across Europe. A Ukrainian official said it caused a huge loss of communications at the start of the war. In May 2022 the EU, US and UK formally blamed Russia."
+        },
+        {
+          "h": "Starlink switches on",
+          "text": "At the Ukrainian government's request, SpaceX activated Starlink, its network of low-orbit internet satellites, over Ukraine. Small dishes let soldiers, officials and energy workers stay connected even when ground networks were destroyed. Ukraine's military and government quickly came to depend on it."
+        },
+        {
+          "h": "A company in a war",
+          "text": "Starlink came to connect combat drones, naval drones and artillery coordination, not just phone calls. SpaceX restricted some offensive uses, Musk said the service was costing about 20 million dollars a month, and in June 2023 the US Defense Department signed a contract to pay for Starlink in Ukraine. Russia, in turn, built systems to jam it."
+        },
+        {
+          "h": "The lesson",
+          "text": "Modern wars are fought over networks as much as territory. Commentators noted the dilemma of governments depending on one private company's technology in wartime. Satellites, software updates and cloud services have all become strategic targets."
+        }
+      ],
+      "why": "Cyber and space are now front lines; engineers who build networks, satellites and update systems are building strategic infrastructure.",
+      "watch": {
+        "yt": "aFnyd6KiMHY",
+        "title": "Why is Elon Musk's Starlink internet so important on the battlefield in Ukraine?",
+        "by": "BBC News",
+        "mins": 10
+      },
+      "sources": [
+        {
+          "title": "Viasat hack",
+          "url": "https://en.wikipedia.org/wiki/Viasat_hack"
+        },
+        {
+          "title": "Starlink",
+          "url": "https://en.wikipedia.org/wiki/Starlink"
+        }
+      ],
+      "q": "What did the AcidRain malware do in February 2022?",
+      "options": [
+        "Stole Ukrainian bank passwords",
+        "Permanently disabled satellite internet modems",
+        "Shut down Starlink satellites"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "pokhran-ii-1998",
+      "title": "Pokhran 1998: India's secret nuclear tests",
+      "field": "history",
+      "date": "May 1998",
+      "hook": "In May 1998 India set off five nuclear devices under the Rajasthan desert, after months of hiding the preparations from American spy satellites. The tests made India a declared nuclear power and brought sanctions down on it.",
+      "slides": [
+        {
+          "h": "A long road",
+          "text": "India's nuclear programme began with Homi Bhabha's research in the 1940s. India first tested a device, Smiling Buddha, on 18 May 1974. In the mid 1990s American spy satellites spotted preparations for another test, and under US pressure India called it off."
+        },
+        {
+          "h": "Hiding from satellites",
+          "text": "After Atal Bihari Vajpayee became prime minister in March 1998, he ordered preparations. The army's 58th Engineer Regiment worked mostly at night and put equipment back each morning. Shafts were dug under camouflage netting, the sand was shaped like natural dunes, and scientists wore army uniforms and used false names."
+        },
+        {
+          "h": "Operation Shakti",
+          "text": "Three devices were detonated together on 11 May 1998 and two more on 13 May. The effort was coordinated by A. P. J. Abdul Kalam of DRDO and R. Chidambaram of the Atomic Energy Commission. India said one device was a thermonuclear bomb, though how well that design worked remains uncertain."
+        },
+        {
+          "h": "The response",
+          "text": "Pakistan answered with its own tests on 28 and 30 May 1998. The UN Security Council condemned both countries in Resolution 1172, and countries including the United States and Japan imposed economic sanctions on India."
+        },
+        {
+          "h": "Legacy",
+          "text": "India now marks 11 May as National Technology Day. The tests made India a declared nuclear weapons state, a status that has shaped its diplomacy ever since. Barely a year later, the two nuclear-armed neighbours fought the Kargil war."
+        }
+      ],
+      "why": "Pokhran shaped India's place in the world, its defence policy and its relations with the US, and it is a remarkable story of secrecy and engineering.",
+      "watch": {
+        "yt": "Rz6a_tXVP7c",
+        "title": "Pokhran II: How India Fooled CIA and Tested its Nuclear Bombs",
+        "by": "The Quint",
+        "mins": 6
+      },
+      "sources": [
+        {
+          "title": "Pokhran-II",
+          "url": "https://en.wikipedia.org/wiki/Pokhran-II"
+        },
+        {
+          "title": "Smiling Buddha",
+          "url": "https://en.wikipedia.org/wiki/Smiling_Buddha"
+        }
+      ],
+      "q": "Why did the army do most of the Pokhran preparation work at night?",
+      "options": [
+        "To avoid detection by American spy satellites",
+        "Because the desert was too hot by day",
+        "To save electricity"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "kargil-war-gps",
+      "title": "Kargil 1999: the war that pushed India to build its own GPS",
+      "field": "history",
+      "date": "May to July 1999",
+      "hook": "In 1999, fighting on icy peaks in Kargil, India asked the United States for GPS data and was refused. Indian pilots taped commercial GPS units into their cockpits, and India resolved to build its own satellite navigation.",
+      "slides": [
+        {
+          "h": "Intruders on the heights",
+          "text": "During the winter of 1998 to 1999, Pakistani troops disguised as Kashmiri militants occupied strategic heights on the Indian side of the Line of Control in Kargil, overlooking the highway between Srinagar and Leh. Pakistan first blamed independent militants, but later statements by its own leaders showed its army's role. This came just months after the Lahore Declaration, a peace pledge signed in February 1999."
+        },
+        {
+          "h": "Discovery",
+          "text": "In May 1999 a shepherd's tip and the ambush of an Indian patrol exposed the intrusion. India launched Operation Vijay on the ground and Operation Safed Sagar in the air. Posts around 5,000 metres high, where winter temperatures can fall below minus 40, made this some of the hardest fighting anywhere."
+        },
+        {
+          "h": "The GPS refusal",
+          "text": "When India asked the United States for GPS data for the Kargil region, the request was denied. Indian Air Force pilots resorted to mounting commercial GPS receivers in their cockpits to guide their bombs. The lesson was plain: depending on another country's satellites is risky in a war."
+        },
+        {
+          "h": "Victory and review",
+          "text": "After hard battles at places like Tololing and Tiger Hill, and as the US refused to help Pakistan unless it withdrew, Prime Minister Nawaz Sharif agreed to pull back on 4 July. Fighting ended on 26 July, now marked as Kargil Vijay Diwas. A committee led by K. Subrahmanyam then examined the intelligence failures, leading to a major overhaul."
+        },
+        {
+          "h": "India's own navigation",
+          "text": "Partly because of that 1999 experience, India built NavIC, its own regional satellite navigation system. Kargil remains one of only two conventional wars fought between nuclear-armed states, and it showed that space technology had become a matter of national security."
+        }
+      ],
+      "why": "Kargil helps explain why India invests in its own navigation satellites and defence technology, fields where many Indian engineers now build careers.",
+      "sources": [
+        {
+          "title": "Kargil War",
+          "url": "https://en.wikipedia.org/wiki/Kargil_War"
+        },
+        {
+          "title": "NavIC",
+          "url": "https://en.wikipedia.org/wiki/NavIC"
+        }
+      ],
+      "q": "What did India build partly because it was denied GPS data during Kargil?",
+      "options": [
+        "A fleet of spy planes",
+        "Its own nuclear submarine",
+        "NavIC, its own satellite navigation system"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "covid-remote-work",
+      "title": "COVID-19: the year the world moved online",
+      "field": "econ",
+      "date": "2020",
+      "hook": "In early 2020 office workers around the world were sent home almost overnight. Video calls, cloud tools and contact tracing apps went from optional to essential in a matter of weeks.",
+      "slides": [
+        {
+          "h": "The great experiment",
+          "text": "Remote work was not new; IBM let five employees work from home as an experiment back in 1979. But in 2020 pandemic controls forced a rapid shift to remote work for office workers worldwide, running on cloud computing, collaboration software and video calls."
+        },
+        {
+          "h": "Zoom's crash course",
+          "text": "The video calling app Zoom became a household name, and its security was suddenly tested by millions. Intruders disrupted meetings, and Zoom's claim of end-to-end encryption turned out to be misleading. On 1 April 2020 Zoom froze new features for 90 days to fix security and privacy, and it later settled a lawsuit for 86 million dollars."
+        },
+        {
+          "h": "India's app",
+          "text": "India launched the Aarogya Setu contact tracing app on 2 April 2020, using Bluetooth and GPS to estimate a user's exposure risk. It passed 50 million installs in 13 days, faster than Pokémon Go, and 100 million in 40 days. After privacy and security concerns, its source code was made public on 26 May 2020."
+        },
+        {
+          "h": "Chips run short",
+          "text": "With people stuck at home buying laptops and gadgets, demand for semiconductors soared. Between 2020 and 2023 a worldwide chip shortage hit more than 169 industries, causing price rises, long waits and reselling."
+        },
+        {
+          "h": "What stuck",
+          "text": "Many workers went back to offices; by late 2022 about 72 percent of US private businesses reported little or no telework. But hybrid work and video meetings remained part of office life, and the shift to remote work for office jobs largely persisted after the pandemic."
+        }
+      ],
+      "why": "The pandemic proved that software and the cloud keep economies running, and made remote collaboration skills part of nearly every tech job.",
+      "sources": [
+        {
+          "title": "Remote work",
+          "url": "https://en.wikipedia.org/wiki/Remote_work"
+        },
+        {
+          "title": "Zoom Communications",
+          "url": "https://en.wikipedia.org/wiki/Zoom_Communications"
+        },
+        {
+          "title": "Aarogya Setu",
+          "url": "https://en.wikipedia.org/wiki/Aarogya_Setu"
+        },
+        {
+          "title": "2020 to 2023 global chip shortage",
+          "url": "https://en.wikipedia.org/wiki/2020%E2%80%932023_global_chip_shortage"
+        }
+      ],
+      "q": "Why did Zoom freeze new features for 90 days in April 2020?",
+      "options": [
+        "To fix security and privacy problems",
+        "Because its servers ran out of chips",
+        "Because India banned it"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "suez-ever-given",
+      "title": "Ever Given: the ship that jammed world trade",
+      "field": "econ",
+      "date": "March 2021",
+      "hook": "On 23 March 2021 a container ship longer than the Eiffel Tower is tall was blown sideways and wedged itself across the Suez Canal. For six days, goods worth an estimated 9.6 billion dollars a day were held up.",
+      "slides": [
+        {
+          "h": "The shortcut",
+          "text": "The Suez Canal, opened in 1869, links Europe and Asia without the long trip around Africa. By 2021 about 50 ships a day passed through it, carrying about 12 percent of global trade. Much of the canal is too narrow for big ships to pass each other, so they travel in convoys."
+        },
+        {
+          "h": "Stuck",
+          "text": "The Ever Given, 400 metres long and built to carry about 20,000 standard containers, was hit by strong winds on the morning of 23 March 2021 and ended up wedged across the canal, bow and stern stuck in opposite banks. Egyptian officials said technical or human errors may also have played a part. The ship was Japanese owned, run by Taiwan's Evergreen and crewed by Indian sailors."
+        },
+        {
+          "h": "Freeing the giant",
+          "text": "The Suez Canal Authority hired the Dutch salvage firm Smit, part of Boskalis, to free the ship. By 28 March at least 369 ships were queuing. On 29 March fourteen Egyptian, Dutch and Italian tugs finally pulled it loose, and traffic resumed that evening. No one was hurt."
+        },
+        {
+          "h": "The bill",
+          "text": "Egypt impounded the ship on 13 April when its owner and insurers refused to pay the billion-dollar compensation it demanded. A settlement of about 540 million dollars was reached in July, and the Ever Given sailed on 7 July 2021. Egypt announced plans to widen the canal's narrower stretches."
+        },
+        {
+          "h": "Fragile chains",
+          "text": "The blockage slowed trade between Europe, Asia and the Middle East and showed how much of the world economy squeezes through a few narrow chokepoints. One gust of wind and one ship were enough to hold up hundreds of others."
+        }
+      ],
+      "why": "Chokepoints like Suez show why supply chain resilience matters, from the phone in your hand to the chips in data centres.",
+      "watch": {
+        "yt": "zf4qVJ65ghA",
+        "title": "The Rescue of Ever Given, Aground in the Suez Canal - Animated",
+        "by": "The Operations Room",
+        "mins": 7
+      },
+      "sources": [
+        {
+          "title": "2021 Suez Canal obstruction",
+          "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction"
+        },
+        {
+          "title": "Ever Given",
+          "url": "https://en.wikipedia.org/wiki/Ever_Given"
+        }
+      ],
+      "q": "Roughly what share of global trade passed through the Suez Canal in 2021?",
+      "options": [
+        "About 1 percent",
+        "About 12 percent",
+        "About half"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "drone-warfare",
+      "title": "Drones change war: from Predators to cheap quadcopters",
+      "field": "history",
+      "date": "2020 onward",
+      "hook": "A drone costing about 20,000 dollars can force a defender to fire a missile costing over 400,000. In Ukraine, cheap flying robots have turned modern warfare upside down, and in 2025 India and Pakistan fought their first drone battle.",
+      "slides": [
+        {
+          "h": "The first era",
+          "text": "During the war on terror the United States used large armed drones such as the MQ-1 Predator and MQ-9 Reaper for targeted strikes in countries including Pakistan, Somalia and Yemen. Scholars still disagree about how effective those strikes were."
+        },
+        {
+          "h": "Cheap and many",
+          "text": "In the 2020 Nagorno-Karabakh conflict, Azerbaijan used Turkish Bayraktar TB2 and Israeli Harop drones extensively against Armenian forces. Relatively cheap drones were now shaping wars between states, not just hunting militants."
+        },
+        {
+          "h": "The first drone war",
+          "text": "The Russia-Ukraine war that began in 2022 has been called the world's first drone war. Both sides use long-range drones and swarms of small first-person-view drones flown by pilots wearing goggles. A Shahed 136 drone costs about 20,000 dollars, while an IRIS-T missile used to shoot one down costs about 430,000."
+        },
+        {
+          "h": "Invented on the battlefield",
+          "text": "Ukraine attacked Russian warships at Sevastopol with Starlink-connected sea drones, scouted with cardboard drones, and on 1 June 2025 launched Operation Spiderweb, firing 117 drones from trucks smuggled into Russia at bombers on distant airbases. In June 2024 it created a separate military branch just for drones. Russia mass-produces its own, and in September 2025 launched 810 in a single night."
+        },
+        {
+          "h": "Closer to home",
+          "text": "In May 2025, in the conflict that followed India's Operation Sindoor, India and Pakistan fought what was described as the first drone battle between the two nuclear-armed neighbours. Militaries everywhere are now racing to build drones, and the systems to stop them."
+        }
+      ],
+      "why": "Drones combine cheap hardware, computer vision, radio links and AI, so the future of defence is increasingly a software and electronics story.",
+      "watch": {
+        "yt": "jgT8URb0HO8",
+        "title": "Drone arms race transforms war in Ukraine, with U.S. now learning lessons",
+        "by": "60 Minutes",
+        "mins": 13
+      },
+      "sources": [
+        {
+          "title": "Drone warfare",
+          "url": "https://en.wikipedia.org/wiki/Drone_warfare"
+        },
+        {
+          "title": "Operation Spiderweb",
+          "url": "https://en.wikipedia.org/wiki/Operation_Spiderweb"
+        },
+        {
+          "title": "2025 India and Pakistan conflict",
+          "url": "https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict"
+        }
+      ],
+      "q": "Why are cheap attack drones such a problem for defenders?",
+      "options": [
+        "They cannot be seen on radar at all",
+        "They are flown by artificial intelligence only",
+        "Shooting them down can cost far more than the drones themselves"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "kal007-gps-for-all",
+      "title": "KAL 007: the tragedy that gave the world free GPS",
+      "field": "space",
+      "date": "September 1983",
+      "hook": "In 1983 a Korean airliner strayed into Soviet airspace and was shot down, killing all 269 people aboard. The disaster led the United States to promise its military satellite navigation system, GPS, to the whole world.",
+      "slides": [
+        {
+          "h": "Off course",
+          "text": "On 1 September 1983 Korean Air Lines Flight 007, a Boeing 747 flying from Anchorage to Seoul, drifted off its planned route because of a navigation mistake by the crew. It flew through Soviet airspace at the height of the Cold War."
+        },
+        {
+          "h": "Shot down",
+          "text": "A Soviet Su-15 interceptor fired warning shots and then missiles at the airliner. It crashed into the sea near Moneron Island, west of Sakhalin, killing all 246 passengers and 23 crew, including US Congressman Larry McDonald."
+        },
+        {
+          "h": "GPS for everyone",
+          "text": "GPS had begun as a US Defense Department project in 1973, and the first prototype satellite launched in 1978. After the disaster, President Ronald Reagan directed that GPS be made freely available for civilian use, as a common good, once it was ready."
+        },
+        {
+          "h": "Deliberately blurred",
+          "text": "Civilian use began around 1988, but with Selective Availability, a deliberate error that limited ordinary receivers to about 100 metres accuracy while military receivers could correct it. The full constellation of 24 satellites became operational in 1993."
+        },
+        {
+          "h": "Switched on",
+          "text": "On 1 May 2000 Selective Availability was turned off, and civilian accuracy improved to about 5 metres. That opened the door to car navigation, ride hailing, delivery apps and the map on your phone. Countries including India later built their own systems so they would not have to depend on America's."
+        }
+      ],
+      "why": "Free GPS is invisible infrastructure behind countless apps; its origin shows how one political decision can unlock a whole economy.",
+      "sources": [
+        {
+          "title": "Korean Air Lines Flight 007",
+          "url": "https://en.wikipedia.org/wiki/Korean_Air_Lines_Flight_007"
+        },
+        {
+          "title": "Global Positioning System",
+          "url": "https://en.wikipedia.org/wiki/Global_Positioning_System"
+        },
+        {
+          "title": "NavIC",
+          "url": "https://en.wikipedia.org/wiki/NavIC"
+        }
+      ],
+      "q": "What was Selective Availability?",
+      "options": [
+        "A deliberate error that made civilian GPS less accurate",
+        "A list of countries allowed to use GPS",
+        "A backup satellite system"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "oil-shock-1973",
+      "title": "The 1973 oil shock: when the lights went out",
+      "field": "energy",
+      "date": "October 1973",
+      "hook": "In October 1973 Arab oil producers cut off supplies to countries backing Israel. Within months oil prices had nearly quadrupled, and the world learned how dangerous it is to depend on one source of energy.",
+      "slides": [
+        {
+          "h": "War and oil",
+          "text": "In October 1973 Egypt and Syria attacked Israel in the Yom Kippur War. The Organization of Arab Petroleum Exporting Countries, led by Saudi Arabia's King Faisal, announced an embargo on countries that had supported Israel, starting with the United States, Canada, Japan, the Netherlands and the United Kingdom, and cut production."
+        },
+        {
+          "h": "Prices explode",
+          "text": "By March 1974, when the embargo was lifted, the price of oil had risen by nearly 300 percent, from about 3 dollars a barrel to nearly 12. By November 1973, oil exports from the Middle East to the West were down by 60 to 70 percent."
+        },
+        {
+          "h": "Life changes",
+          "text": "In America petrol was rationed and long queues formed at filling stations. The lights went off in Times Square, speed limits and weekend driving restrictions spread, and some states even asked people not to put up Christmas lights. Buyers abandoned big gas guzzlers for smaller, fuel-efficient Japanese and German cars."
+        },
+        {
+          "h": "Lasting fixes",
+          "text": "Rich countries set up the International Energy Agency in 1974 to respond to oil supply shocks. The US launched Project Independence, a push for energy self-sufficiency that leaned heavily on nuclear power. The swing to Japanese and German cars helped send the American car industry into decline."
+        },
+        {
+          "h": "Why it echoes",
+          "text": "A second oil shock followed in 1979 after the Iranian Revolution. Ever since, energy security has been a core part of national strategy, and it remains one of the reasons countries invest in alternatives to imported oil."
+        }
+      ],
+      "why": "Energy shocks ripple through inflation, jobs and technology; 1973 is the template for understanding why energy independence and clean energy are strategic.",
+      "watch": {
+        "yt": "4OoB_sp-B_Y",
+        "title": "OPEC Oil Crisis 1973 and Israel-Arab War Explained",
+        "by": "History on Maps",
+        "mins": 9
+      },
+      "sources": [
+        {
+          "title": "1973 oil crisis",
+          "url": "https://en.wikipedia.org/wiki/1973_oil_crisis"
+        },
+        {
+          "title": "International Energy Agency",
+          "url": "https://en.wikipedia.org/wiki/International_Energy_Agency"
+        }
+      ],
+      "q": "Roughly how much did oil prices rise because of the 1973 embargo?",
+      "options": [
+        "About 10 percent",
+        "They fell",
+        "Nearly 300 percent, from about 3 to nearly 12 dollars a barrel"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "great-firewall",
+      "title": "The Great Firewall: China builds its own internet",
+      "field": "security",
+      "date": "2003 onward",
+      "hook": "Most of the big Western apps you use are blocked or nearly unusable in mainland China. Behind that is the Great Firewall, a system that filters a nation's internet and helped grow giant homegrown rivals.",
+      "slides": [
+        {
+          "h": "Internet sovereignty",
+          "text": "China's government sees the internet inside its borders as part of its sovereignty, to be governed by the state. Its laws ban using networks to spread information considered harmful to national security, public order, social stability or morality, and that wording is used to justify blocking."
+        },
+        {
+          "h": "How the wall works",
+          "text": "From 2003 the Golden Shield Project built a vast surveillance and censorship system. The Great Firewall inspects traffic for sensitive keywords and cuts connections that contain them, blocks sites by their IP addresses and tampers with DNS lookups. Since 2013 it has been run by the Cyberspace Administration of China."
+        },
+        {
+          "h": "Google leaves",
+          "text": "In January 2010, after a hacking attack from China on Google and other US companies, Google said it would no longer censor its search results there and began redirecting users to its uncensored Hong Kong site. Google's share of Chinese search fell from 36.2 percent in August 2009 to 1.7 percent by November 2013."
+        },
+        {
+          "h": "Homegrown giants",
+          "text": "With foreign rivals blocked or slowed, Chinese companies such as Baidu filled the gap, which critics see as protectionism as well as censorship. Foreign apps now get tiny traffic in China; one 2026 estimate found the top five domestic apps had 1,000 times the traffic of the top five foreign ones."
+        },
+        {
+          "h": "Cat and mouse",
+          "text": "Many users turn to VPNs to get around the wall, and the authorities hunt for them by probing suspicious connections. Hong Kong and Macau sit outside the firewall, though monitoring there has grown. China's model of a state-controlled national internet has also been exported to other governments."
+        }
+      ],
+      "why": "The splitting of the internet into national zones decides which products can be built and sold where, and sits at the heart of debates about censorship and data control.",
+      "watch": {
+        "yt": "d28NUwAF-3M",
+        "title": "The Great Firewall of China, Explained",
+        "by": "Asianometry",
+        "mins": 13
+      },
+      "sources": [
+        {
+          "title": "Great Firewall",
+          "url": "https://en.wikipedia.org/wiki/Great_Firewall"
+        },
+        {
+          "title": "Google China",
+          "url": "https://en.wikipedia.org/wiki/Google_China"
+        }
+      ],
+      "q": "What did Google do in China in 2010?",
+      "options": [
+        "Stopped censoring search and redirected users to its Hong Kong site",
+        "Bought Baidu",
+        "Built the Great Firewall for the government"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "free-basics-net-neutrality",
+      "title": "Free Basics: how India said no to a free but limited internet",
+      "field": "ideas",
+      "date": "February 2016",
+      "hook": "Facebook offered Indians free internet, but only to a hand-picked set of websites. Millions of users pushed back, and in February 2016 India's regulator effectively banned the idea.",
+      "slides": [
+        {
+          "h": "Net neutrality in one line",
+          "text": "Net neutrality means internet providers must treat all data equally, without charging more for, blocking or favouring particular apps or sites. India's fight began in December 2014, when Airtel announced extra charges for internet calls made through apps like WhatsApp and Skype."
+        },
+        {
+          "h": "Zero rating",
+          "text": "In February 2015 Facebook launched Internet.org in India with Reliance Communications, giving free access to 38 websites through an app. In April 2015 Airtel announced Airtel Zero, where app makers would pay so customers could use their apps without data charges. Critics said both let gatekeepers pick winners."
+        },
+        {
+          "h": "Save the Internet",
+          "text": "When TRAI published a consultation paper on regulating internet apps in March 2015, it received over a million emails. After reports that Flipkart would join Airtel Zero, users flooded its app with one-star ratings, and on 14 April 2015 Flipkart pulled out."
+        },
+        {
+          "h": "The ruling",
+          "text": "Facebook renamed its app Free Basics in September 2015. Mark Zuckerberg had framed the project as a step toward connectivity for all, which he called a human right. On 8 February 2016 TRAI banned discriminatory pricing for data, which ruled out Free Basics. TRAI also accused Facebook of blocking access to its feedback email, and on 11 February Facebook withdrew Free Basics from India."
+        },
+        {
+          "h": "Locked in",
+          "text": "In July 2018 the Department of Telecommunications adopted rules strongly favouring net neutrality, barring data discrimination, with exceptions for critical services such as remote surgery and self-driving cars. Web inventor Tim Berners-Lee was among those who welcomed India's stand."
+        }
+      ],
+      "why": "Net neutrality decides whether a new startup's app gets the same chance as a giant's, which directly affects anyone building internet products in India.",
+      "sources": [
+        {
+          "title": "Net neutrality in India",
+          "url": "https://en.wikipedia.org/wiki/Net_neutrality_in_India"
+        },
+        {
+          "title": "Internet.org",
+          "url": "https://en.wikipedia.org/wiki/Internet.org"
+        }
+      ],
+      "q": "Why did India's regulator effectively ban Free Basics?",
+      "options": [
+        "Because it was too slow",
+        "Because it charged differently for different data, breaking net neutrality",
+        "Because it was made in the United States"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "moores-law-1965",
+      "title": "Moore's law: the prediction that drove 60 years of computing",
+      "field": "systems",
+      "date": "1965",
+      "hook": "In 1965 an engineer wrote a short magazine article guessing that chips would keep doubling the number of parts on them at a steady pace. That guess became the heartbeat of the entire computer industry.",
+      "slides": [
+        {
+          "h": "A magazine prediction",
+          "text": "In 1965 Gordon Moore, research director at Fairchild Semiconductor and later a co-founder of Intel, was asked by Electronics magazine to predict the next ten years. In a short article, Cramming more components onto integrated circuits, he noted that components per chip had been doubling every year, and guessed it would continue for at least a decade."
+        },
+        {
+          "h": "Every two years",
+          "text": "In 1975 Moore revised his forecast to a doubling every two years, a growth rate of about 41 percent a year. It is not a law of physics but an observation, and it held for decades."
+        },
+        {
+          "h": "A target everyone chased",
+          "text": "The chip industry used Moore's law to plan research and set goals, so companies raced to keep up with it. Cheaper processors, bigger memory and sharper camera sensors all trace back to that steady doubling."
+        },
+        {
+          "h": "The free lunch ends",
+          "text": "For years, smaller transistors also used proportionally less power, an effect called Dennard scaling, so chips could simply run faster. Dennard scaling ended in the 2000s. Unable to keep raising clock speeds, chipmakers turned to multicore processors to keep improving performance."
+        },
+        {
+          "h": "Dead or alive?",
+          "text": "Chip progress has slowed since around 2010. In September 2022 Nvidia's Jensen Huang declared Moore's law dead, while Intel's chief executive Pat Gelsinger disagreed. Either way, decades of doubling are why computing became cheap enough to be everywhere."
+        }
+      ],
+      "why": "Moore's law explains why software keeps getting more ambitious, and its slowdown is why specialised hardware and efficient code matter again.",
+      "sources": [
+        {
+          "title": "Moore's law",
+          "url": "https://en.wikipedia.org/wiki/Moore%27s_law"
+        },
+        {
+          "title": "Dennard scaling",
+          "url": "https://en.wikipedia.org/wiki/Dennard_scaling"
+        },
+        {
+          "title": "Gordon Moore",
+          "url": "https://en.wikipedia.org/wiki/Gordon_Moore"
+        }
+      ],
+      "q": "In 1975, how often did Moore predict transistor counts would double?",
+      "options": [
+        "Every six months",
+        "Every two years",
+        "Every ten years"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "china-wto-2001",
+      "title": "China joins the WTO: the deal that remade the world economy",
+      "field": "econ",
+      "date": "11 December 2001",
+      "hook": "On 11 December 2001 China joined the World Trade Organization after 15 years of trying. Within a decade it was the world's largest exporter, and factories and jobs on every continent felt the shock.",
+      "slides": [
+        {
+          "h": "Opening up",
+          "text": "Until the 1970s China's economy was closed and run by the Communist Party. Reforms from the early 1980s opened it step by step, and from 1986 China worked to join the global trading system. The United States, Europe and Japan insisted it first cut tariffs and open its markets."
+        },
+        {
+          "h": "Painful preparation",
+          "text": "Leaders Jiang Zemin and Zhu Rongji saw membership as a lever for reform at home. Unprofitable state companies were sold or merged, and about 35 million state enterprise workers were laid off between 1995 and 2001. In May 2000 the US House voted for permanent normal trade relations with China, clearing the way."
+        },
+        {
+          "h": "Workshop of the world",
+          "text": "China joined on 11 December 2001. Trade between the US and China grew from under 100 billion dollars in 1999 to 558 billion in 2019, and China overtook Germany as the world's largest exporter in 2009. Huge trade surpluses swelled its government's resources."
+        },
+        {
+          "h": "The China shock",
+          "text": "Cheap imports hit manufacturing elsewhere. Economists David Autor, David Dorn and Gordon Hanson estimated that competition from China cost the US about 2 to 2.4 million jobs, around a million of them in manufacturing. Others point out that automation destroyed many factory jobs in the same years. Critics also accused China of dumping goods below fair prices."
+        },
+        {
+          "h": "Why it still matters",
+          "text": "Arguments over whether China follows WTO rules became a lasting source of tension in US and China trade relations. The backlash against the China shock helped fuel the tariffs, trade wars and supply chain shifts that shape where electronics are made today."
+        }
+      ],
+      "why": "China's WTO entry explains global supply chains, cheap electronics and today's trade wars, all of which shape where tech gets built, including in India.",
+      "sources": [
+        {
+          "title": "China and the World Trade Organization",
+          "url": "https://en.wikipedia.org/wiki/China_and_the_World_Trade_Organization"
+        },
+        {
+          "title": "China shock",
+          "url": "https://en.wikipedia.org/wiki/China_shock"
+        }
+      ],
+      "q": "What does the term China shock refer to?",
+      "options": [
+        "The effect of cheap Chinese imports on jobs and factories in other countries",
+        "A Chinese stock market crash in 2001",
+        "China leaving the WTO"
+      ],
+      "answer": 0
+    }
+  ]
+}
