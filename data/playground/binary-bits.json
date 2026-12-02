@@ -1,0 +1,27 @@
+{
+  "id": "binary-bits",
+  "title": "Flip bits against the clock",
+  "field": "systems",
+  "minutes": 4,
+  "hook": "Eight switches, a ticking timer, and the reason a music video forced YouTube to upgrade its view counter.",
+  "demo": "binary-bits",
+  "learn": [
+    "Inside a computer every number is a row of on-off switches called bits. Each bit is worth double the one to its right, 1, 2, 4 and so on up to 128 for an 8-bit byte, and the number is simply the sum of the switches that are on. Hexadecimal is shorthand for bits: each hex digit stands for exactly four of them, which is why programmers love it.",
+    "Negative numbers use two's complement: the leftmost bit is worth minus 128 instead of plus 128. That makes -1 equal to all ones, and lets the same adding circuit handle positive and negative numbers. To negate a number, flip every bit and add one.",
+    "A fixed number of bits means a fixed range. Add 1 to the biggest value and the extra carry has nowhere to go, so the number wraps around: 255 + 1 becomes 0, and in a signed byte 127 + 1 becomes -128. That is called overflow, and it has caused real failures, from view counters to the loss of the Ariane 5 rocket in 1996."
+  ],
+  "cards": [
+    {
+      "front": "What is 10110000 in decimal?",
+      "back": "128 + 32 + 16 = 176. Each bit is worth double the one to its right."
+    },
+    {
+      "front": "Why does hexadecimal suit binary so well?",
+      "back": "Each hex digit (0-F) stands for exactly four bits, so a byte is always two hex digits."
+    },
+    {
+      "front": "Why does an 8-bit signed counter go from 127 to -128?",
+      "back": "127 + 1 = 10000000, and in two's complement the top bit is worth -128, so the value wraps around."
+    }
+  ]
+}

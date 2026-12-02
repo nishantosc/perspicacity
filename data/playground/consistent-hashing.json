@@ -1,0 +1,27 @@
+{
+  "id": "consistent-hashing",
+  "title": "Add a server without a stampede",
+  "field": "cloud",
+  "minutes": 5,
+  "hook": "Add one server to your cache and the obvious approach reshuffles almost every key. A ring fixes that.",
+  "demo": "consistent-hashing",
+  "learn": [
+    "Big systems spread data over many servers, so they need a rule that says which server holds which key. The obvious rule is hash(key) % n. It spreads keys evenly, but the moment n changes almost every key gets a new home. For a cache that means a sudden flood of misses; for a database it means moving nearly all the data.",
+    "Consistent hashing puts both servers and keys on a ring by hashing them, and each key belongs to the next server clockwise. Add a server and it only takes over the keys on the arc just before it; remove one and only its keys move to the neighbour. Changing one of n servers moves about 1/n of the keys instead of nearly all of them.",
+    "With only one spot per server, the arcs come out lumpy and some servers get far more work. Virtual nodes fix this: each server is hashed onto the ring many times, so it owns lots of small arcs that average out. Amazon's Dynamo, Apache Cassandra and many caches and content delivery networks use this idea."
+  ],
+  "cards": [
+    {
+      "front": "What goes wrong with hash(key) % n when n changes?",
+      "back": "Almost every key maps to a different server, so nearly all data or cache entries must move."
+    },
+    {
+      "front": "On a consistent hashing ring, which server owns a key?",
+      "back": "The first server found going clockwise from the key's position on the ring."
+    },
+    {
+      "front": "Why use virtual nodes?",
+      "back": "Placing each server at many points on the ring splits its share into small arcs, which evens out the load."
+    }
+  ]
+}

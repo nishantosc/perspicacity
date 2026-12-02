@@ -1,0 +1,27 @@
+{
+  "id": "sql-injection-lab",
+  "title": "Break into a fake website, then lock it",
+  "field": "security",
+  "minutes": 6,
+  "hook": "Type one quote mark into a login box and watch a database obey you instead of its owner.",
+  "demo": "sql-injection-lab",
+  "learn": [
+    "Many websites build database queries by gluing the user's text straight into a SQL command. If the text contains a quote mark, it can close the string early, and whatever comes next is read as code. That is SQL injection: a username like admin' -- can switch off the password check, and a UNION can bolt a whole extra query onto a search box and leak a table that was never meant to be public.",
+    "The fix is not to hunt for dangerous characters. It is to keep code and data apart. With parameterised queries (also called prepared statements) the application sends the shape of the query with placeholders first, and the values separately. The database never reads the values as SQL, so a quote mark is just a character. Good practice adds more layers: store only salted password hashes, and give the web app's database account as few rights as possible.",
+    "Everything in this lab is a simulation inside your browser. Trying these inputs on real websites without permission is illegal in most countries, because it counts as unauthorised access to a computer system. Professional security testers always work with written permission, and many companies run bug bounty programmes that invite people to report flaws legally."
+  ],
+  "cards": [
+    {
+      "front": "What is SQL injection?",
+      "back": "An attack where user input is glued into a SQL query and gets run as code, for example closing a quote and adding OR '1'='1'."
+    },
+    {
+      "front": "How do parameterised queries stop SQL injection?",
+      "back": "The query's code and the user's values are sent separately, so input is always treated as data, never as SQL."
+    },
+    {
+      "front": "Is it legal to test for SQL injection on any website?",
+      "back": "No. Without the owner's permission it is unauthorised access; testers need written permission or an official bug bounty."
+    }
+  ]
+}

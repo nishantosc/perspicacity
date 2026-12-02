@@ -1,0 +1,27 @@
+{
+  "id": "raft-election",
+  "title": "Crash the cluster, elect a leader",
+  "field": "cloud",
+  "minutes": 6,
+  "hook": "Five servers have to agree on a boss while you crash them and cut their cables. Can you stop them?",
+  "demo": "raft-election",
+  "learn": [
+    "Systems like etcd (which stores the state of a Kubernetes cluster) keep copies of their data on several servers so they survive crashes. To stay consistent, one server acts as leader and the others follow. Raft is the recipe they use to pick that leader, and to pick a new one when it dies.",
+    "Each follower waits a random time to hear a heartbeat from the leader. If the timer runs out, it becomes a candidate, increases the term number, and asks for votes. Each server gives at most one vote per term, and a candidate needs a majority, 3 of 5, to win. Randomised timers make it likely that one server asks first and wins before others even start, so split votes are rare.",
+    "The majority rule is the whole trick. Two majorities of five always share at least one server, so there can never be two real leaders in the same term. The price is that if fewer than three servers can talk to each other, nobody can win, and the cluster stops accepting writes rather than risk disagreeing with itself. A cluster of 5 survives any 2 failures; a cluster of 3 survives 1."
+  ],
+  "cards": [
+    {
+      "front": "Why does Raft use randomised election timeouts?",
+      "back": "So that usually one server times out first and wins the vote before others start, avoiding endless split votes."
+    },
+    {
+      "front": "How many votes does a Raft candidate need in a 5-server cluster?",
+      "back": "A majority: 3, counting its own vote."
+    },
+    {
+      "front": "Why can't a Raft cluster end up with two leaders in one term?",
+      "back": "Each server votes once per term and any two majorities overlap, so two candidates can't both collect a majority."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "packet-journey",
+  "title": "Get your message through a broken internet",
+  "field": "cloud",
+  "minutes": 5,
+  "hook": "Cables snap, packets vanish, routers panic, and your message still has to arrive in one piece.",
+  "demo": "packet-journey",
+  "learn": [
+    "Before your computer can send anything, it asks a DNS server to turn a name like cats.example into a numeric IP address. Then your message is chopped into small numbered packets. Each packet travels on its own, hopping from router to router; every router just looks at the destination and passes the packet one step closer.",
+    "The network underneath is unreliable, and the design accepts that. Cables fail, routers take a moment to learn about it, and packets get dropped. A TTL (time to live) counter goes down at every hop so a lost packet cannot wander forever. Routing protocols spread news of broken links so traffic flows around the damage: no single cable is essential.",
+    "Reliability is added at the ends by TCP. The receiver acknowledges each packet, the sender resends anything that is not acknowledged in time, and sequence numbers let the receiver put packets back in order even when they arrive scrambled. Unreliable network, reliable ends: that split is the core design idea of the internet."
+  ],
+  "cards": [
+    {
+      "front": "What does DNS do?",
+      "back": "It translates a name like example.com into the numeric IP address that routers actually use."
+    },
+    {
+      "front": "Why do packets carry a TTL?",
+      "back": "Each router lowers it by one and drops the packet at zero, so a packet caught in a routing loop cannot circle forever."
+    },
+    {
+      "front": "How does TCP cope with lost packets?",
+      "back": "The receiver sends ACKs; anything not acknowledged in time is resent, and sequence numbers restore the original order."
+    }
+  ]
+}

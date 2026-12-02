@@ -1,0 +1,27 @@
+{
+  "id": "cipher-breaker",
+  "title": "Crack six secret messages",
+  "field": "security",
+  "minutes": 8,
+  "hook": "Julius Caesar's cipher lasted centuries. You will break it in under a minute with a bar chart.",
+  "demo": "cipher-breaker",
+  "learn": [
+    "A Caesar cipher shifts every letter by the same amount, so there are only 26 possible keys and the letter frequencies of the language survive untouched. In English, E turns up about one letter in eight. Find the tallest bar in the ciphertext and you have probably found E, and with it the key. The Arab scholar al-Kindi described this frequency analysis in the ninth century.",
+    "The Vigenere cipher uses a keyword so that each position gets a different shift, which flattens the frequencies and kept it unbroken for about three hundred years. Its weakness is that the key repeats. Once you know the key length (Charles Babbage and Friedrich Kasiski both found ways to work it out), the message splits into several ordinary Caesar ciphers, and each falls to the same bar-chart trick.",
+    "Modern ciphers such as AES are built so their output looks like random noise: no letter is more common than another, and changing one bit of input changes about half the output. The keys are also astronomically many, so trying them all is hopeless. RSA rests instead on a maths problem, factoring huge numbers, that nobody knows how to do quickly. And the designs are public: only the key is secret."
+  ],
+  "cards": [
+    {
+      "front": "Why is a Caesar cipher easy to break?",
+      "back": "There are only 26 keys, and letter frequencies survive, so the most common cipher letter is probably E."
+    },
+    {
+      "front": "What is the weakness of the Vigenere cipher?",
+      "back": "Its key repeats. Find the key length and the message splits into simple Caesar ciphers, one per key letter."
+    },
+    {
+      "front": "Why doesn't frequency analysis work on AES?",
+      "back": "AES output looks statistically random, with no letter patterns to exploit, and its key space is far too large to search."
+    }
+  ]
+}
