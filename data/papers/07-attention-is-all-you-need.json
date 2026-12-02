@@ -29,32 +29,53 @@
     "url": "https://arxiv.org/abs/1706.03762",
     "note": "15 pages and fairly dense. Read the abstract and introduction, look hard at Figure 1 (the architecture) and Figure 2, then read section 3.2 on attention. Section 4, \"Why self-attention\", explains the speed argument. Skip the training details unless curious."
   },
-  "watch": [
-    { "yt": "eMlx5fFNoYc", "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6", "by": "3Blue1Brown", "mins": 26 }
-  ],
   "recall": [
     {
       "q": "What did the Transformer remove that earlier translation models relied on?",
-      "options": ["Training on GPUs", "Word embeddings", "Processing words one at a time in a recurrent loop", "Large training datasets"],
+      "options": [
+        "Training on GPUs",
+        "Word embeddings",
+        "Processing words one at a time in a recurrent loop",
+        "Large training datasets"
+      ],
       "answer": 2,
       "why": "Dropping recurrence let every word attend to every other word at once, which is faster to train and better at long-range links."
     },
     {
       "q": "In attention, how does a word decide how much to listen to another word?",
-      "options": ["By comparing its query with the other word's key, then normalising with softmax", "By counting how far apart the two words are", "By looking the pair up in a dictionary", "By picking the word that appears most often"],
+      "options": [
+        "By comparing its query with the other word's key, then normalising with softmax",
+        "By counting how far apart the two words are",
+        "By looking the pair up in a dictionary",
+        "By picking the word that appears most often"
+      ],
       "answer": 0,
       "why": "Query-key dot products give relevance scores, and softmax turns them into weights that sum to one."
     },
     {
       "q": "Why did the Transformer help AI models grow so much bigger?",
-      "options": ["It needed no data at all", "Its attention computations run in parallel and suit GPUs", "It used much smaller vocabularies", "It replaced neural networks with rules"],
+      "options": [
+        "It needed no data at all",
+        "Its attention computations run in parallel and suit GPUs",
+        "It used much smaller vocabularies",
+        "It replaced neural networks with rules"
+      ],
       "answer": 1,
       "why": "Parallel computation made it practical to train far larger models on far more data."
     }
   ],
   "cards": [
-    { "front": "What is self-attention?", "back": "Each word scores how relevant every other word is to it, then takes a weighted mix of their information. This lets meaning depend on context." },
-    { "front": "Query, key, value: what does each do?", "back": "The query says what a word is looking for, the key says what a word offers, and the value is the information passed on when attended to." },
-    { "front": "What does the T in GPT stand for?", "back": "Transformer, the architecture introduced in \"Attention is all you need\" (2017)." }
+    {
+      "front": "What is self-attention?",
+      "back": "Each word scores how relevant every other word is to it, then takes a weighted mix of their information. This lets meaning depend on context."
+    },
+    {
+      "front": "Query, key, value: what does each do?",
+      "back": "The query says what a word is looking for, the key says what a word offers, and the value is the information passed on when attended to."
+    },
+    {
+      "front": "What does the T in GPT stand for?",
+      "back": "Transformer, the architecture introduced in \"Attention is all you need\" (2017)."
+    }
   ]
 }

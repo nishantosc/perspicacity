@@ -29,32 +29,52 @@
     "url": "https://www.cs.princeton.edu/courses/archive/fall09/cos323/papers/black_scholes73.pdf",
     "note": "18 journal pages. The first two pages explain options and the hedging argument in words and are well worth reading. The middle derives the formula with calculus; skip it. The final sections on pricing company debt and shares as options are a neat surprise."
   },
-  "watch": [
-    { "yt": "A5w-dEgIU1M", "title": "The Equation That Beat Wall Street", "by": "Veritasium", "mins": 30 }
-  ],
   "recall": [
     {
       "q": "Why does higher volatility make a call option more valuable?",
-      "options": ["Volatile stocks always go up", "Big rises pay more, while the loss from a big fall is capped at what you paid", "Volatility lowers interest rates", "Exchanges charge less for volatile options"],
+      "options": [
+        "Volatile stocks always go up",
+        "Big rises pay more, while the loss from a big fall is capped at what you paid",
+        "Volatility lowers interest rates",
+        "Exchanges charge less for volatile options"
+      ],
       "answer": 1,
       "why": "The payoff is lopsided: more spread adds upside without adding downside below zero."
     },
     {
       "q": "What was the key trick behind the Black-Scholes price?",
-      "options": ["Asking traders to vote on a price", "Predicting whether the stock will rise", "Building a mix of stock and option whose risks cancel, so it must earn the safe interest rate"],
+      "options": [
+        "Asking traders to vote on a price",
+        "Predicting whether the stock will rise",
+        "Building a mix of stock and option whose risks cancel, so it must earn the safe interest rate"
+      ],
       "answer": 2,
       "why": "A riskless portfolio cannot beat a savings account without creating free money, which fixes the option's price."
     },
     {
       "q": "Which input to the formula cannot be read directly off a screen?",
-      "options": ["Volatility", "The strike price", "Today's stock price", "Time to expiry"],
+      "options": [
+        "Volatility",
+        "The strike price",
+        "Today's stock price",
+        "Time to expiry"
+      ],
       "answer": 0,
       "why": "The future wobbliness of a price must be estimated, which is why traders talk about implied volatility."
     }
   ],
   "cards": [
-    { "front": "What is a call option?", "back": "The right, but not the obligation, to buy something at a fixed strike price by a set date. Its payoff can never go below zero." },
-    { "front": "What is hedging in Black-Scholes?", "back": "Holding a constantly adjusted amount of stock alongside the option so their price moves cancel out, leaving a portfolio with no risk." },
-    { "front": "What is implied volatility?", "back": "The volatility you get by running the Black-Scholes formula backwards from an option's market price. It measures how much movement traders expect." }
+    {
+      "front": "What is a call option?",
+      "back": "The right, but not the obligation, to buy something at a fixed strike price by a set date. Its payoff can never go below zero."
+    },
+    {
+      "front": "What is hedging in Black-Scholes?",
+      "back": "Holding a constantly adjusted amount of stock alongside the option so their price moves cancel out, leaving a portfolio with no risk."
+    },
+    {
+      "front": "What is implied volatility?",
+      "back": "The volatility you get by running the Black-Scholes formula backwards from an option's market price. It measures how much movement traders expect."
+    }
   ]
 }

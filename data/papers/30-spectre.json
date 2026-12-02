@@ -29,32 +29,52 @@
     "url": "https://spectreattack.com/spectre.pdf",
     "note": "19 pages. The introduction is a clear, readable overview of the whole attack. Section 2 explains speculative execution and caches. Later sections give attack code and variants; skim them. The countermeasures section near the end is worth a look."
   },
-  "watch": [
-    { "yt": "I5mRwzVvFGE", "title": "Spectre and Meltdown", "by": "Computerphile", "mins": 14 }
-  ],
   "recall": [
     {
       "q": "What is a side channel?",
-      "options": ["A secret network cable", "A leak of secrets through something other than the output, such as timing", "A backup copy of a program", "A second processor core"],
+      "options": [
+        "A secret network cable",
+        "A leak of secrets through something other than the output, such as timing",
+        "A backup copy of a program",
+        "A second processor core"
+      ],
       "answer": 1,
       "why": "Side channels exploit indirect signals like time, power or cache state rather than the results themselves."
     },
     {
       "q": "Why does speculative work leave a trace even after the processor discards it?",
-      "options": ["The data it touched stays in the cache, so reading it later is measurably faster", "It is written to the hard drive", "It is printed to the screen", "It is sent over the network"],
+      "options": [
+        "The data it touched stays in the cache, so reading it later is measurably faster",
+        "It is written to the hard drive",
+        "It is printed to the screen",
+        "It is sent over the network"
+      ],
       "answer": 0,
       "why": "The results are discarded, but the cache's memory of what was loaded is not."
     },
     {
       "q": "How does a constant-time comparison stop a timing attack?",
-      "options": ["It runs the check twice", "It hides the PIN on a different server", "It always takes the same time, whether the guess is close or completely wrong"],
+      "options": [
+        "It runs the check twice",
+        "It hides the PIN on a different server",
+        "It always takes the same time, whether the guess is close or completely wrong"
+      ],
       "answer": 2,
       "why": "If timing never depends on the secret, timing reveals nothing about it."
     }
   ],
   "cards": [
-    { "front": "What is speculative execution?", "back": "A processor guessing which way the program will go and running ahead, discarding the work if the guess was wrong. It makes chips much faster." },
-    { "front": "How does Spectre read a secret?", "back": "It tricks the processor into speculatively touching a memory spot chosen by the secret, then times memory reads to see which spot is now cached." },
-    { "front": "What is a timing attack?", "back": "Learning a secret by measuring how long operations take, for example a password check that returns early on the first wrong character." }
+    {
+      "front": "What is speculative execution?",
+      "back": "A processor guessing which way the program will go and running ahead, discarding the work if the guess was wrong. It makes chips much faster."
+    },
+    {
+      "front": "How does Spectre read a secret?",
+      "back": "It tricks the processor into speculatively touching a memory spot chosen by the secret, then times memory reads to see which spot is now cached."
+    },
+    {
+      "front": "What is a timing attack?",
+      "back": "Learning a secret by measuring how long operations take, for example a password check that returns early on the first wrong character."
+    }
   ]
 }

@@ -29,32 +29,52 @@
     "url": "https://phrack.org/issues/49/smashing-the-stack-for-fun-and-profit.html",
     "note": "A plain-text article, long but chatty. Read the introduction and the sections on process memory and the stack, which explain the idea with small diagrams. The later parts are assembly code for 1990s Linux; skim them. Modern systems block these exact steps."
   },
-  "watch": [
-    { "yt": "1S0aBV-Waeo", "title": "Running a Buffer Overflow Attack", "by": "Computerphile", "mins": 18 }
-  ],
   "recall": [
     {
       "q": "What does a stack buffer overflow overwrite to take control of a program?",
-      "options": ["The program's source code on disk", "The saved return address that says where to jump back to", "The computer's clock", "The keyboard driver"],
+      "options": [
+        "The program's source code on disk",
+        "The saved return address that says where to jump back to",
+        "The computer's clock",
+        "The keyboard driver"
+      ],
       "answer": 1,
       "why": "Overwriting the return address makes the processor jump to wherever the attacker chooses when the function ends."
     },
     {
       "q": "Why are functions like strcpy dangerous?",
-      "options": ["They are very slow", "They copy text without checking whether it fits", "They delete files", "They only work on old computers"],
+      "options": [
+        "They are very slow",
+        "They copy text without checking whether it fits",
+        "They delete files",
+        "They only work on old computers"
+      ],
       "answer": 1,
       "why": "Copying without a length check is exactly what lets input spill past the end of a buffer."
     },
     {
       "q": "How does a stack canary protect a program?",
-      "options": ["It encrypts the whole stack", "It stops the program reading any input", "It places a secret value before the return address and checks it is unchanged before returning"],
+      "options": [
+        "It encrypts the whole stack",
+        "It stops the program reading any input",
+        "It places a secret value before the return address and checks it is unchanged before returning"
+      ],
       "answer": 2,
       "why": "An overflow that reaches the return address must trample the canary first, so the change is detected."
     }
   ],
   "cards": [
-    { "front": "What is a buffer overflow?", "back": "Writing more data into a fixed-size area of memory than it can hold, so the extra spills into neighbouring memory. On the stack this can overwrite the return address." },
-    { "front": "Name three defences against stack smashing.", "back": "Stack canaries, non-executable memory and address space layout randomisation. Memory-safe languages prevent the bug in the first place." },
-    { "front": "What is a memory-safe language?", "back": "One that checks or prevents out-of-bounds memory access, such as Rust, Java or Python. Buffer overflows like Aleph One's cannot happen in safe code." }
+    {
+      "front": "What is a buffer overflow?",
+      "back": "Writing more data into a fixed-size area of memory than it can hold, so the extra spills into neighbouring memory. On the stack this can overwrite the return address."
+    },
+    {
+      "front": "Name three defences against stack smashing.",
+      "back": "Stack canaries, non-executable memory and address space layout randomisation. Memory-safe languages prevent the bug in the first place."
+    },
+    {
+      "front": "What is a memory-safe language?",
+      "back": "One that checks or prevents out-of-bounds memory access, such as Rust, Java or Python. Buffer overflows like Aleph One's cannot happen in safe code."
+    }
   ]
 }

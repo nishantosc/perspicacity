@@ -29,32 +29,53 @@
     "url": "https://bitcoin.org/bitcoin.pdf",
     "note": "Short and surprisingly plain: 9 pages. Read sections 1-6 (the problem, the chain, proof-of-work, the network, incentives). Skim section 11, which uses probability to show an attacker falls behind."
   },
-  "watch": [
-    { "yt": "bBC-nXj3Ng4", "title": "But how does bitcoin actually work?", "by": "3Blue1Brown", "mins": 25 }
-  ],
   "recall": [
     {
       "q": "What problem did Bitcoin solve without needing a bank?",
-      "options": ["Making payments anonymous", "Preventing the same digital coin from being spent twice", "Making transactions instant", "Encrypting messages between users"],
+      "options": [
+        "Making payments anonymous",
+        "Preventing the same digital coin from being spent twice",
+        "Making transactions instant",
+        "Encrypting messages between users"
+      ],
       "answer": 1,
       "why": "Double-spending was the core obstacle for digital cash; Bitcoin solves it with a shared, proof-of-work-protected ledger."
     },
     {
       "q": "Why does changing a transaction in an old block break the chain?",
-      "options": ["The old block's hash changes, and every later block stores the previous block's hash", "The transaction is signed with a date that expires", "Miners vote to delete edited blocks", "The software locks blocks after one hour"],
+      "options": [
+        "The old block's hash changes, and every later block stores the previous block's hash",
+        "The transaction is signed with a date that expires",
+        "Miners vote to delete edited blocks",
+        "The software locks blocks after one hour"
+      ],
       "answer": 0,
       "why": "Each block contains its predecessor's fingerprint, so one edit ripples forward and invalidates the proof-of-work of every later block."
     },
     {
       "q": "What makes rewriting Bitcoin's history so hard for an attacker?",
-      "options": ["The ledger is stored in one secret location", "A government audits every block", "They must redo the proof-of-work for every later block and outpace the honest majority", "The blocks are encrypted with Satoshi's private key"],
+      "options": [
+        "The ledger is stored in one secret location",
+        "A government audits every block",
+        "They must redo the proof-of-work for every later block and outpace the honest majority",
+        "The blocks are encrypted with Satoshi's private key"
+      ],
       "answer": 2,
       "why": "Security comes from accumulated work: the honest network keeps adding blocks, so a minority attacker can never catch up."
     }
   ],
   "cards": [
-    { "front": "What is proof-of-work?", "back": "Finding a nonce that makes a block's hash meet a target, like starting with many zeros. It can only be done by guessing, so it proves real effort was spent." },
-    { "front": "What is the double-spending problem?", "back": "Digital coins are just data and can be copied, so something must stop the same coin being spent twice. Bitcoin uses a shared ledger instead of a bank." },
-    { "front": "Why is a blockchain called a chain?", "back": "Each block includes the hash of the block before it. Changing an old block changes its hash and breaks every link after it." }
+    {
+      "front": "What is proof-of-work?",
+      "back": "Finding a nonce that makes a block's hash meet a target, like starting with many zeros. It can only be done by guessing, so it proves real effort was spent."
+    },
+    {
+      "front": "What is the double-spending problem?",
+      "back": "Digital coins are just data and can be copied, so something must stop the same coin being spent twice. Bitcoin uses a shared ledger instead of a bank."
+    },
+    {
+      "front": "Why is a blockchain called a chain?",
+      "back": "Each block includes the hash of the block before it. Changing an old block changes its hash and breaks every link after it."
+    }
   ]
 }

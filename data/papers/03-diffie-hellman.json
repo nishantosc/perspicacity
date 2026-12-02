@@ -30,32 +30,59 @@
     "note": "11 two-column pages from IEEE Transactions on Information Theory. The introduction (first page and a half) is very readable and sets out the whole vision. The key exchange itself is a few paragraphs in Section III. The later sections on authentication and complexity are more technical; skim them."
   },
   "watch": [
-    { "yt": "NmM9HA2MQGI", "title": "Secret Key Exchange (Diffie-Hellman)", "by": "Computerphile", "mins": 9 },
-    { "yt": "YEBfamv-_do", "title": "Diffie-Hellman Key Exchange", "by": "Art of the Problem", "mins": 9 }
+    {
+      "yt": "YEBfamv-_do",
+      "title": "Diffie-Hellman Key Exchange",
+      "by": "Art of the Problem",
+      "mins": 9
+    }
   ],
   "recall": [
     {
       "q": "What problem does Diffie-Hellman key exchange solve?",
-      "options": ["Making encryption run faster", "Letting two strangers agree on a shared secret key over a channel anyone can listen to", "Hiding who is talking to whom", "Compressing messages before sending them"],
+      "options": [
+        "Making encryption run faster",
+        "Letting two strangers agree on a shared secret key over a channel anyone can listen to",
+        "Hiding who is talking to whom",
+        "Compressing messages before sending them"
+      ],
       "answer": 1,
       "why": "Before 1976, a shared key had to be delivered secretly; Diffie-Hellman lets two parties build one in public."
     },
     {
       "q": "In the paint analogy, why can't Eve make the final colour?",
-      "options": ["She never sees the public colour", "The mixes travel too fast to copy", "She would have to un-mix paint to recover a private colour, which is practically impossible"],
+      "options": [
+        "She never sees the public colour",
+        "The mixes travel too fast to copy",
+        "She would have to un-mix paint to recover a private colour, which is practically impossible"
+      ],
       "answer": 2,
       "why": "Eve sees only mixes; getting the secret requires reversing a one-way operation."
     },
     {
       "q": "What makes g^a mod p a good one-way operation?",
-      "options": ["It is quick to compute, but finding a from the result is infeasible when p is huge", "Only supercomputers can compute it", "It gives a different random answer every time", "Its result is always a small number"],
+      "options": [
+        "It is quick to compute, but finding a from the result is infeasible when p is huge",
+        "Only supercomputers can compute it",
+        "It gives a different random answer every time",
+        "Its result is always a small number"
+      ],
       "answer": 0,
       "why": "Alice needs only a few thousand multiplications, while recovering her secret (the discrete logarithm) is beyond any known ordinary computer at real key sizes."
     }
   ],
   "cards": [
-    { "front": "What is a one-way function?", "back": "An operation that is easy to compute but practically impossible to reverse. Diffie-Hellman relies on modular exponentiation being one." },
-    { "front": "What is forward secrecy?", "back": "Using a fresh key exchange for each session, so stealing a long-term key later does not unlock past recorded conversations." },
-    { "front": "Key exchange versus public-key encryption?", "back": "Key exchange lets two parties agree on a shared key; public-key encryption lets anyone encrypt to you with a key you publish. The 1976 paper proposed both, but only gave a working method for the first." }
+    {
+      "front": "What is a one-way function?",
+      "back": "An operation that is easy to compute but practically impossible to reverse. Diffie-Hellman relies on modular exponentiation being one."
+    },
+    {
+      "front": "What is forward secrecy?",
+      "back": "Using a fresh key exchange for each session, so stealing a long-term key later does not unlock past recorded conversations."
+    },
+    {
+      "front": "Key exchange versus public-key encryption?",
+      "back": "Key exchange lets two parties agree on a shared key; public-key encryption lets anyone encrypt to you with a key you publish. The 1976 paper proposed both, but only gave a working method for the first."
+    }
   ]
 }
