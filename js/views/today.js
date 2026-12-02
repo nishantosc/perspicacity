@@ -5,6 +5,8 @@ import * as C from '../content.js';
 import { recallQuiz, quizComplete, videoBlock, journalBox } from '../components.js';
 import { ensureCards, deckStats } from '../srs.js';
 import { listenBar } from '../listen.js';
+import { sfx, confetti } from '../fx.js';
+import * as G from '../game.js';
 
 export async function todayView(root) {
   const s = store.get();
@@ -34,6 +36,10 @@ export async function todayView(root) {
 
   if (s.settings.showSide !== false) {
     const side = h('div', { class: 'grid2' });
+    const sp = G.sparkOfDay(await C.sparks());
+    if (sp && !store.isDone('spark:' + sp.id)) side.append(h('a', { class: 'card tile spark', href: '#/play' }, h('div', { class: 'row' }, h('span', { class: 'chip spark-chip' }, icon('bolt'), 'Today’s spark')), h('p', { class: 'small', html: md(sp.fact) }), h('p', { class: 'small accent' }, 'Answer it in Play →')));
+    const qs = G.quests(), done = qs.filter(q => q.complete).length;
+    side.append(h('a', { class: 'card tile', href: '#/play' }, h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('target-arrow'), 'Weekly quests')), h('h3', {}, `${done} of ${qs.length} complete`), h('div', { class: 'bar thin' }, h('div', { style: { width: `${Math.round(100 * done / qs.length)}%` } })), h('p', { class: 'muted small' }, qs.find(q => !q.complete)?.title || 'All done. Claim your rewards!')));
     if ((s.settings.papersPerWeek ?? 1) >= 0) side.append(await paperCard());
     side.append(await invCard(), recallCard());
     root.append(h('h2', { class: 'section-title' }, 'Also this week'), side);
@@ -106,6 +112,7 @@ function itemBlock(it, key, i, checked) {
 
 function finish(day, root) {
   if (store.markDone(day.key, 15)) {
+    sfx.done(); confetti();
     const n = ensureCards(C.cardsOf(day.key, day.cards || []).map(c => ({ ...c, src: day.title })));
     toast(n ? `Day done. ${n} new cards in your deck.` : 'Day done. A new star is lit.');
   }

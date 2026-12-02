@@ -70,5 +70,8 @@ export const FIELDS = {
   cloud:    { name: 'Cloud', icon: 'cloud', hue: 'var(--f-cloud)' },
   finance:  { name: 'Finance', icon: 'chart-candle', hue: 'var(--f-finance)' },
   history:  { name: 'History', icon: 'hourglass', hue: 'var(--f-history)' },
+  money:    { name: 'Money', icon: 'coins', hue: 'var(--f-money)' },
+  biotech:  { name: 'Biotech', icon: 'dna-2', hue: 'var(--f-biotech)' },
+  space:    { name: 'Space', icon: 'rocket', hue: 'var(--f-space)' },
 };
 export const fieldChip = f => h('span', { class: 'chip', style: { background: 'color-mix(in srgb, ' + (FIELDS[f]?.hue || 'var(--accent)') + ' 16%, transparent)', color: FIELDS[f]?.hue || 'var(--accent)' } }, icon(FIELDS[f]?.icon || 'point'), FIELDS[f]?.name || f);

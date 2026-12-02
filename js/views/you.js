@@ -3,13 +3,14 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { deckStats } from '../srs.js';
 import { voices, canSpeak, speakOnce, listenBar } from '../listen.js';
+import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
 
 // ---------- You: level, heatmap, map of computing, links ----------
 export async function youView(root) {
   const lv = store.level(), st = deckStats();
   const days = (await Promise.all((await C.tracks()).map(C.trackDays))).flat();
   const papers = await C.papers(), cases = await C.investigations();
-  root.append(h('h1', {}, 'Your map'),
+  root.append(h('h1', {}, 'Your map'), h('p', { class: 'muted' }, `${rankTitle(lv.lvl)} · ${skyLabel().toLowerCase()} sky`),
     h('div', { class: 'stats3' },
       h('div', { class: 'stat' }, h('span', {}, String(lv.lvl)), h('small', {}, 'level')),
       h('div', { class: 'stat' }, h('span', {}, String(store.streak())), h('small', {}, `streak (best ${store.bestStreak()})`)),
@@ -32,12 +33,12 @@ export async function youView(root) {
 }
 
 function constellation(days, papers, cases) {
-  const fieldsOrder = ['ai', 'security', 'systems', 'cloud', 'finance', 'history'];
+  const fieldsOrder = Object.keys(FIELDS);
   const stars = [];
   days.filter(d => !d.catchup).forEach(d => stars.push({ f: d.field, key: d.key, href: '#/tracks/' + d.track, label: d.title }));
   papers.forEach(p => stars.push({ f: p.field, key: 'paper:' + p.id, href: '#/paper/' + p.id, label: p.title, big: true }));
   cases.forEach(x => stars.push({ f: x.field, key: 'inv:' + x.id, href: '#/case/' + x.id, label: x.title, big: true }));
-  const W = 360, Hh = 360, cx = W / 2, cy = Hh / 2, RING = 118, RMAX = 40;
+  const W = 400, Hh = 400, cx = W / 2, cy = Hh / 2, RING = 140, RMAX = 34;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); svg.setAttribute('class', 'constellation'); svg.setAttribute('role', 'img');
   svg.setAttribute('aria-label', 'Map of computing: stars light up as you finish things');
@@ -262,7 +263,10 @@ export function settingsView(root) {
     sec('Catch-up order and fields', h('p', { class: 'muted small' }, 'Tracks run one field at a time in this order. Untick a field to skip its track, papers and cases.'), orderList),
     sec('Stay-current rotation', h('p', { class: 'muted small' }, 'After the catch-up, each weekday brings fresh content from one field.'), rotation),
     sec('Look',
-      choice('Theme', 'theme', [['auto', 'Match device'], ['light', 'Light'], ['dark', 'Dark']], null, applyTheme),
+      choice('Theme', 'theme', [['time', 'Follow the sky (time of day)'], ['auto', 'Match device'], ['light', 'Light'], ['dark', 'Dark']], 'Follow the sky changes the background through dawn, day, dusk and night.', applyTheme),
+      choice('Living background', 'ambience', [['full', 'Animated'], ['still', 'Still'], ['off', 'Off (plain)']], 'Stars, fireflies and the sky behind everything.', () => { applyTheme(); startSky(); }),
+      toggle('Sounds', 'sound', 'Little chimes for right answers, finishing things and levelling up.'),
+      toggle('Haptics', 'haptics', 'Tiny vibrations on phones that support it.'),
       choice('Text size', 'textSize', [['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra large']], null, applyTheme),
       toggle('Reduce motion', 'reduceMotion', 'Turns off animations and smooth scrolling.', applyTheme)),
     sec('Move progress between devices',
@@ -289,7 +293,8 @@ function listenSettings() {
 }
 export function applyTheme() {
   const st = store.get().settings, el = document.documentElement;
-  if (st.theme === 'auto') delete el.dataset.theme; else el.dataset.theme = st.theme;
+  if (st.theme === 'auto') delete el.dataset.theme; else el.dataset.theme = st.theme === 'time' ? (resolvedDark() ? 'dark' : 'light') : st.theme;
+  el.dataset.ambience = st.ambience || 'full';
   el.dataset.text = st.textSize || 'normal';
   el.classList.toggle('reduce-motion', !!st.reduceMotion);
 }

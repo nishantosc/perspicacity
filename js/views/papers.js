@@ -4,6 +4,7 @@ import * as C from '../content.js';
 import { recallQuiz, quizComplete, videoBlock, journalBox } from '../components.js';
 import { ensureCards } from '../srs.js';
 import { listenBar } from '../listen.js';
+import { sfx, confetti } from '../fx.js';
 
 export async function papersView(root) {
   const list = await C.papers();
@@ -56,7 +57,8 @@ export async function paperView(root, id) {
   const finish = h('button', {
     class: 'btn primary', onclick: () => {
       if (!quizComplete(key, p.recall.length)) { toast('Answer the questions first'); return; }
-      if (store.markDone(key, 20)) { const n = ensureCards(C.cardsOf(key, p.cards).map(c => ({ ...c, src: p.title }))); toast(`Paper read. ${n} cards added.`); }
+      if (store.markDone(key, 20)) {
+        sfx.done(); confetti(); const n = ensureCards(C.cardsOf(key, p.cards).map(c => ({ ...c, src: p.title }))); toast(`Paper read. ${n} cards added.`); }
       done.replaceChildren(h('p', { class: 'good' }, icon('circle-check'), ' Read. A star lit up on your map.'));
     },
   }, icon('check'), 'Mark as read');

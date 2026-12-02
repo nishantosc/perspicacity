@@ -3,6 +3,7 @@ import { h, md, icon, fmtMins, fmtTime, shuffle, toast } from './util.js';
 import { store } from './store.js';
 import { grade } from './srs.js';
 import { speakOnce, canSpeak } from './listen.js';
+import { sfx, buzz } from './fx.js';
 
 // ---------- Recall quiz: answers persist per owner key ----------
 export function recallQuiz(ownerKey, questions, onAllAnswered) {
@@ -25,6 +26,7 @@ export function recallQuiz(ownerKey, questions, onAllAnswered) {
     q.options.forEach((o, oi) => opts.append(h('button', {
       class: 'btn opt', onclick: () => {
         store.update(s => { (s.answers[ownerKey] ||= [])[qi] = oi; s.xp += oi === q.answer ? 2 : 0; });
+        if (oi === q.answer) { sfx.right(); buzz(8); } else { sfx.wrong(); buzz([20, 30, 20]); }
         show(oi);
         const a = store.get().answers[ownerKey] || [];
         if (questions.every((_, i) => a[i] != null)) onAllAnswered?.();
@@ -135,7 +137,7 @@ export function swipeDeck(cards, { onEmpty } = {}) {
   function flip(card) { flipped = !flipped; card.classList.toggle('flipped', flipped); }
   function next(knew) {
     const c = queue.shift(); if (!c) return;
-    grade(c.id, knew);
+    grade(c.id, knew); knew ? sfx.right() : sfx.tap();
     if (!knew) queue.push(c);   // see it again later in this session
     render();
   }

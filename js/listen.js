@@ -84,6 +84,7 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     if (playing) { playing = false; synth.cancel(); refresh(); return; }
     if (current && current !== player) current.stop();
     onStart?.();
+    store.update(s => { s.stats ||= {}; s.stats.listens = (s.stats.listens || 0) + 1; });
     current = player; blocks = collect(); playing = true;
     if (!blocks.length) { playing = false; toast('Nothing to read here yet'); return; }
     // Finished earlier and new text has appeared since (e.g. a case's reveal)? Continue from there.

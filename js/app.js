@@ -8,19 +8,26 @@ import { recallView } from './views/recall.js';
 import { youView, tracksView, libraryView, timelineView, journalView, settingsView, applyTheme } from './views/you.js';
 import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
+import { playView, toyView, arcadeView, learnView } from './views/play.js';
+import { startSky, xpPop, levelUp, badgeToast } from './fx.js';
+import { checkBadges, noteTimeOfDay } from './game.js';
 
 const routes = [
   [/^\/?$/, todayView, 'today'],
-  [/^\/papers$/, papersView, 'papers'],
-  [/^\/paper\/([\w-]+)$/, paperView, 'papers'],
-  [/^\/cases$/, casesView, 'cases'],
-  [/^\/case\/([\w-]+)$/, caseView, 'cases'],
+  [/^\/learn$/, learnView, 'learn'],
+  [/^\/play$/, playView, 'play'],
+  [/^\/toy\/([\w-]+)$/, toyView, 'play'],
+  [/^\/arcade\/([\w-]+)$/, arcadeView, 'play'],
+  [/^\/papers$/, papersView, 'learn'],
+  [/^\/paper\/([\w-]+)$/, paperView, 'learn'],
+  [/^\/cases$/, casesView, 'learn'],
+  [/^\/case\/([\w-]+)$/, caseView, 'learn'],
   [/^\/recall$/, recallView, 'recall'],
   [/^\/you$/, youView, 'you'],
-  [/^\/tracks$/, tracksView, 'you'],
-  [/^\/tracks\/([\w-]+)$/, tracksView, 'you'],
-  [/^\/library$/, libraryView, 'you'],
-  [/^\/timeline$/, timelineView, 'you'],
+  [/^\/tracks$/, tracksView, 'learn'],
+  [/^\/tracks\/([\w-]+)$/, tracksView, 'learn'],
+  [/^\/library$/, libraryView, 'learn'],
+  [/^\/timeline$/, timelineView, 'learn'],
   [/^\/journal$/, journalView, 'you'],
   [/^\/settings$/, settingsView, 'you'],
 ];
@@ -58,6 +65,21 @@ function updateBadge() {
 }
 
 main.addEventListener('rerender', () => render());
+
+// Juice: react to XP, levels and achievements wherever they happen.
+let lastXP = store.get().xp, lastLvl = store.level().lvl, badgeTimer = null;
+store.onChange(s => {
+  if (s.xp > lastXP) xpPop(s.xp - lastXP);
+  lastXP = s.xp;
+  const lvl = store.level().lvl;
+  if (lvl > lastLvl) setTimeout(() => levelUp(lvl), 400);
+  lastLvl = lvl;
+  clearTimeout(badgeTimer);
+  badgeTimer = setTimeout(() => { checkBadges().forEach((b, i) => setTimeout(() => badgeToast(b), 900 + i * 1600)); updateBadge(); }, 300);
+});
+noteTimeOfDay();
+startSky();
+setInterval(() => { applyTheme(); }, 5 * 60 * 1000); // follow the sky as the day moves on
 window.addEventListener('hashchange', render);
 applyTheme();
 render();

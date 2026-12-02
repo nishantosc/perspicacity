@@ -6,8 +6,8 @@ const DEFAULT = () => ({
   v: 1,
   created: todayKey(),
   settings: {
-    theme: 'auto', textSize: 'normal', reduceMotion: false,
-    order: ['ai', 'security', 'systems', 'cloud', 'finance'], skipFields: [],
+    theme: 'time', textSize: 'normal', reduceMotion: false, ambience: 'full', sound: true, haptics: true,
+    order: ['ai', 'security', 'systems', 'cloud', 'finance', 'money', 'biotech', 'space', 'history'], skipFields: [],
     missionsPerDay: 1, papersPerWeek: 1, casesPerWeek: 1,
     requireRecall: true, showJournal: true, showSide: true,
     autoplay: true, videoSpeed: 1, autoMarkWatched: true,

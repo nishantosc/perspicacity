@@ -60,7 +60,7 @@ A track is a run of days (catch-up phase, one field at a time).
 ```
 - `yt` = the 11-character YouTube video id. `start` / `end` in seconds (optional).
 - A catch-up day uses `"catchup": true` and an empty `items` list (no recall, no cards needed).
-- Field ids: `ai`, `security`, `systems`, `cloud`, `finance`, `history`.
+- Field ids: `ai`, `security`, `systems`, `cloud`, `finance`, `history`, `money` (personal finance, investing, startups and VC), `biotech` (biotech, pharma, medicine), `space`.
 
 ---
 
@@ -141,6 +141,27 @@ A disaster story told as a detective game: setting → clues → your guess → 
 [ { "year": 1948, "title": "Shannon founds information theory", "text": "One or two sentences.", "field": "history", "ref": "paper:shannon-information-theory" } ]
 ```
 `ref` optional: `paper:<id>`, `inv:<id>`, or a URL.
+
+## 4d. Playground toys: `data/playground/<id>.json` (one file per toy)
+Standalone interactive toys (not tied to a paper) shown in the Playground and Arcade.
+```json
+{ "id": "order-book", "title": "Run a stock exchange", "field": "finance", "minutes": 5,
+  "hook": "One sentence that makes you want to tap it.",
+  "demo": "order-book",
+  "learn": ["2-3 short paragraphs (array): what the toy teaches, in plain words, read after playing."],
+  "cards": [ { "front": "...", "back": "..." } ] }
+```
+The demo module lives at `demos/<demo>.js` and follows section 5. Toys should feel like games: a goal, feedback, a score or a satisfying end state.
+
+## 4e. Sparks: `data/sparks/<field>.json`
+Bite-size daily curiosity: one surprising, true fact plus a quick question. Shown one per day on Today and in the Arcade.
+```json
+{ "field": "systems", "sparks": [
+  { "id": "sys-001", "fact": "One or two vivid sentences of a surprising, accurate fact.",
+    "q": "A quick question about it", "options": ["a", "b", "c"], "answer": 1, "why": "One sentence.",
+    "source": { "title": "...", "url": "https://..." } } ] }
+```
+Ids are unique and stable. Facts must be accurate and sourced (Wikipedia or better).
 
 ## 5. Demos: `demos/<demoId>.js`
 Each demo is a self-contained ES module:

@@ -17,6 +17,8 @@ const index = {
   papers: list('papers'),
   investigations: list('investigations'),
   library: list('library'),
+  playground: list('playground'),
+  sparks: list('sparks'),
   timeline: existsSync(join(data, 'timeline.json')) && inGit('data/timeline.json'),
   feed: existsSync(join(data, 'feed.json')) && inGit('data/feed.json'),
 };

@@ -19,6 +19,7 @@ export function grade(id, knew) {
     c.due = addDays(todayKey(), knew ? INTERVALS[c.box] : 1);
     s.cards[id] = c;
     s.activity[todayKey()] = (s.activity[todayKey()] || 0) + 1;
+    s.reviews ||= {}; s.reviews[todayKey()] = (s.reviews[todayKey()] || 0) + 1;
     if (knew) s.xp += 1;
   });
 }

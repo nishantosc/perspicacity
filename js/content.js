@@ -36,6 +36,15 @@ export async function library() {
   const ix = await index();
   return ok(await Promise.all((ix.library || []).map(f => safe(`data/library/${f}`))));
 }
+export async function playground() {
+  const ix = await index();
+  return ok(await Promise.all((ix.playground || []).map(f => safe(`data/playground/${f}`))));
+}
+export async function sparks() {
+  const ix = await index();
+  const files = ok(await Promise.all((ix.sparks || []).map(f => safe(`data/sparks/${f}`))));
+  return files.flatMap(f => (f.sparks || []).map(x => ({ ...x, field: f.field })));
+}
 export async function timeline() { const ix = await index(); return ix.timeline ? (await safe('data/timeline.json')) || [] : []; }
 export async function feed() { const ix = await index(); return (ix.feed && await safe('data/feed.json')) || { updated: null, items: [] }; }
 

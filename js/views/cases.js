@@ -4,6 +4,7 @@ import * as C from '../content.js';
 import { recallQuiz, journalBox } from '../components.js';
 import { ensureCards } from '../srs.js';
 import { listenBar } from '../listen.js';
+import { sfx, confetti } from '../fx.js';
 
 export async function casesView(root) {
   const list = await C.investigations();
@@ -52,7 +53,8 @@ export async function caseView(root, id) {
   const submit = h('button', { class: 'btn primary' }, icon('gavel'), 'Lock in my answer');
   submit.onclick = () => {
     if (chosen == null) { err.textContent = 'Pick an answer first'; err.hidden = false; return; }
-    store.update(st => { st.invGuess[x.id] = chosen; st.xp += x.options[chosen].correct ? 10 : 2; });
+    store.update(st => { st.invGuess[x.id] = chosen; st.xp += x.options[chosen].correct ? 10 : 2; if (x.options[chosen].correct) { st.stats ||= {}; st.stats.rightGuesses = (st.stats.rightGuesses || 0) + 1; } });
+    if (x.options[chosen].correct) { sfx.right(); confetti(70); } else sfx.wrong();
     shown = x.clues.length; renderClues();
     reveal();
   };
