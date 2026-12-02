@@ -1,0 +1,970 @@
+{
+  "id": "biotech",
+  "title": "Biotech, pharma and medicine",
+  "field": "biotech",
+  "blurb": "Three weeks from the four-letter code inside every cell to how medicines are discovered, tested and sold, and on to the frontier where CRISPR, living drugs and AI are rewriting what medicine can do.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "The code of life",
+      "days": [
+        {
+          "day": 1,
+          "title": "DNA: the instruction book",
+          "items": [
+            { "type": "video", "yt": "zwibgNGe4aY", "title": "What is DNA and How Does it Work?", "by": "Stated Clearly", "mins": 5 },
+            { "type": "video", "yt": "5MQdXjRPHmQ", "title": "What is a gene?", "by": "Stated Clearly", "mins": 5 },
+            { "type": "video", "yt": "TYPFenJQciw", "title": "The Most Complex Language in the World", "by": "Kurzgesagt", "mins": 12 },
+            { "type": "video", "yt": "FNynz6Q12Bw", "title": "DNA vs RNA: Differences in Form and Function", "by": "Stated Clearly", "mins": 11 },
+            { "type": "video", "yt": "7Hk9jct2ozY", "title": "DNA animation (2002 to 2014)", "by": "Drew Berry and Etsuko Uno, WEHI", "mins": 7 }
+          ],
+          "recall": [
+            {
+              "q": "What is DNA, in the simplest useful terms?",
+              "options": [
+                "A long molecule that stores instructions as a sequence of four chemical letters",
+                "A protein that gives cells their shape",
+                "A kind of sugar cells burn for energy",
+                "A virus that lives inside every cell"
+              ],
+              "answer": 0,
+              "why": "DNA is information storage: the order of the bases A, C, G and T spells out instructions, much like bits in a file."
+            },
+            {
+              "q": "Why does DNA's double-stranded, paired structure matter so much?",
+              "options": [
+                "It makes DNA glow under ultraviolet light",
+                "It lets cells use it as fuel",
+                "Each strand is a template for the other, so the code can be copied and repaired",
+                "It stops DNA from ever changing"
+              ],
+              "answer": 2,
+              "why": "A pairs with T and C pairs with G, so either strand tells you exactly what the other must be, which is the trick behind copying."
+            },
+            {
+              "q": "What is a gene?",
+              "options": [
+                "A whole chromosome",
+                "A stretch of DNA that holds the recipe for a product, usually a protein",
+                "A single letter of DNA",
+                "A trait such as eye colour"
+              ],
+              "answer": 1,
+              "why": "Genes are the recipes; traits come from what those products do, often many genes working together with the environment."
+            }
+          ],
+          "cards": [
+            { "front": "What are the four letters of DNA?", "back": "The bases adenine, cytosine, guanine and thymine: A, C, G and T. A pairs with T, and C pairs with G." },
+            { "front": "How is DNA like a computer file?", "back": "It stores information as a sequence of symbols, four of them instead of two. About three billion letters make up one copy of the human genome." },
+            { "front": "How is RNA different from DNA?", "back": "RNA is usually single-stranded, uses uracil (U) in place of thymine, and is more short-lived, which suits a working copy rather than an archive." }
+          ],
+          "prompt": "If your genome is a three-billion-letter file, what questions would you want to ask of it, and what would worry you about others reading it?"
+        },
+        {
+          "day": 2,
+          "title": "From gene to protein",
+          "items": [
+            { "type": "video", "yt": "gG7uCskUOrA", "title": "From DNA to protein, 3D", "by": "yourgenome", "mins": 3 },
+            { "type": "video", "yt": "8M198uHJd_8", "title": "DNA Transcription, Basic Detail", "by": "HHMI BioInteractive", "mins": 2 },
+            { "type": "video", "yt": "bKIpDtJdK8Q", "title": "Transcription and Translation: From DNA to Protein", "by": "Professor Dave Explains", "mins": 6 },
+            { "type": "video", "yt": "X_tYrnv_o6A", "title": "Your Body's Molecular Machines", "by": "Veritasium", "mins": 6 },
+            { "type": "video", "yt": "naqbi_qVoVY", "title": "The Birth of Biotech: Recombinant DNA, Genentech, and Insulin", "by": "Patrick Kelly", "mins": 32 }
+          ],
+          "recall": [
+            {
+              "q": "What does the central dogma of molecular biology describe?",
+              "options": [
+                "How cells divide into two",
+                "How proteins are turned back into DNA",
+                "How food becomes energy",
+                "Information flowing from DNA to RNA to protein"
+              ],
+              "answer": 3,
+              "why": "DNA is transcribed into messenger RNA, and ribosomes translate that RNA into a chain of amino acids that folds into a protein."
+            },
+            {
+              "q": "How does a ribosome know which amino acid to add next?",
+              "options": [
+                "It reads the mRNA three letters at a time, and each three-letter codon maps to one amino acid",
+                "It picks amino acids at random and keeps the good ones",
+                "It copies the order from a nearby protein",
+                "The cell's nucleus sends it instructions by electric signal"
+              ],
+              "answer": 0,
+              "why": "The genetic code is a lookup table of 64 codons; transfer RNAs carry the matching amino acid to each codon."
+            },
+            {
+              "q": "What made the founding of Genentech in 1976 a turning point?",
+              "options": [
+                "It discovered the structure of DNA",
+                "It showed that bacteria could be programmed to make human proteins like insulin, launching the biotech industry",
+                "It invented the first vaccine",
+                "It sequenced the first human genome"
+              ],
+              "answer": 1,
+              "why": "Recombinant DNA turned microbes into tiny factories, and human insulin made in bacteria reached patients in 1982."
+            }
+          ],
+          "cards": [
+            { "front": "Transcription vs translation?", "back": "Transcription copies a gene from DNA into messenger RNA. Translation is the ribosome reading that mRNA to build a protein." },
+            { "front": "What is a codon?", "back": "Three RNA letters that stand for one amino acid, or for stop. There are 64 codons but only 20 standard amino acids, so the code has synonyms." },
+            { "front": "What is recombinant DNA?", "back": "DNA stitched together from different sources, for example a human insulin gene placed inside bacteria so the bacteria make human insulin." }
+          ],
+          "prompt": "The genetic code is a lookup table with synonyms and stop signs. Where have you seen a similar design in computing?"
+        },
+        {
+          "day": 3,
+          "title": "Reading the genome",
+          "items": [
+            { "type": "video", "yt": "AhsIF-cmoQQ", "title": "The race to sequence the human genome", "by": "TED-Ed (Tien Nguyen)", "mins": 5 },
+            { "type": "video", "yt": "MvuYATh7Y74", "title": "How to sequence the human genome", "by": "TED-Ed (Mark J. Kiel)", "mins": 5 },
+            { "type": "video", "yt": "fCd6B5HRaZ8", "title": "Overview of Illumina Sequencing by Synthesis", "by": "Illumina", "mins": 5 },
+            { "type": "video", "yt": "VxGliKyYuFQ", "title": "How Oxford Nanopore sequencing works", "by": "Oxford Nanopore Technologies", "mins": 1 },
+            { "type": "video", "yt": "AS4wKpK37NY", "title": "The Human Genome Project Was a Failure", "by": "SciShow", "mins": 14 },
+            { "type": "link", "url": "https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost", "title": "The cost of sequencing a human genome", "by": "National Human Genome Research Institute", "mins": 15 }
+          ],
+          "recall": [
+            {
+              "q": "How do most modern sequencers read a whole genome?",
+              "options": [
+                "They read one unbroken strand from end to end",
+                "They look at DNA under a powerful microscope",
+                "They chop DNA into millions of fragments, read them in parallel and let software stitch them back together",
+                "They measure the weight of each chromosome"
+              ],
+              "answer": 2,
+              "why": "Massively parallel reading plus clever assembly algorithms is why sequencing became as much a computing problem as a chemistry one."
+            },
+            {
+              "q": "Why did the Human Genome Project matter even though one genome did not explain most diseases?",
+              "options": [
+                "It created a reference map, open data and tools that made later genomics possible",
+                "It cured several genetic diseases on its own",
+                "It proved that each gene controls exactly one trait",
+                "It made DNA testing illegal"
+              ],
+              "answer": 0,
+              "why": "The real payoff was infrastructure: a shared reference genome, public databases and technology that kept getting cheaper."
+            },
+            {
+              "q": "What is a nanopore sequencer actually measuring?",
+              "options": [
+                "Colours of light from glowing letters",
+                "Changes in electric current as a DNA strand threads through a tiny hole",
+                "The temperature of the DNA",
+                "Radioactive tags on each base"
+              ],
+              "answer": 1,
+              "why": "Each group of bases disturbs the current in a characteristic way, and machine-learning models turn that squiggly signal into letters."
+            }
+          ],
+          "cards": [
+            { "front": "What did the Human Genome Project produce?", "back": "A reference sequence of the roughly three billion letters of human DNA, declared essentially complete in 2003 and published openly." },
+            { "front": "How far has sequencing cost fallen?", "back": "A genome that cost tens of millions of dollars to read in the early 2000s can be read for a few hundred dollars in the 2020s, a fall faster than Moore's law." },
+            { "front": "What is genome assembly?", "back": "The computing job of piecing millions of short reads back into a full sequence, like solving a giant jigsaw with many repeated pieces." }
+          ],
+          "prompt": "Sequencing got cheaper faster than computer chips. What becomes possible when a medical test drops to the price of a meal out?"
+        },
+        {
+          "day": 4,
+          "title": "Protein folding and AlphaFold",
+          "items": [
+            { "type": "video", "yt": "KpedmJdrTpY", "title": "Protein folding explained", "by": "Google DeepMind", "mins": 2 },
+            { "type": "video", "yt": "P_fHJIYENdI", "title": "AlphaFold: The Most Useful Thing AI Has Ever Done", "by": "Veritasium", "mins": 25 },
+            { "type": "video", "yt": "gg7WjuFs8F4", "title": "AlphaFold: The making of a scientific breakthrough", "by": "Google DeepMind", "mins": 8 },
+            { "type": "video", "yt": "g96tXNwrYXc", "title": "David Baker explains his Nobel Prize research on protein design", "by": "Institute for Protein Design", "mins": 9 },
+            { "type": "link", "url": "https://alphafold.ebi.ac.uk/", "title": "Explore the AlphaFold Protein Structure Database (search any protein, such as insulin)", "by": "EMBL-EBI and Google DeepMind", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "Why does a protein's 3D shape matter so much?",
+              "options": [
+                "Shape decides colour",
+                "Shape only matters for proteins in hair",
+                "Shape is the same for every protein",
+                "Shape determines what the protein can grab, cut or build, so it decides its job"
+              ],
+              "answer": 3,
+              "why": "Proteins work like molecular machines and locks; drugs are often designed to fit into a specific pocket on a protein's surface."
+            },
+            {
+              "q": "What did AlphaFold 2 achieve in 2020?",
+              "options": [
+                "It predicted many protein structures from their amino-acid sequence with accuracy close to lab experiments",
+                "It built the first protein in a lab",
+                "It sequenced the human genome in a day",
+                "It replaced all biology labs"
+              ],
+              "answer": 0,
+              "why": "At the CASP14 contest its predictions were often as good as experimental structures, cracking a problem open for about 50 years."
+            },
+            {
+              "q": "How is David Baker's protein design different from structure prediction?",
+              "options": [
+                "It only studies proteins from extinct animals",
+                "It runs the problem in reverse: choose a shape or job you want, then compute a new sequence that folds into it",
+                "It measures proteins with X-rays",
+                "It removes proteins from cells"
+              ],
+              "answer": 1,
+              "why": "Prediction goes from sequence to shape; design goes from desired shape to sequence, creating proteins nature never made."
+            }
+          ],
+          "cards": [
+            { "front": "What is the protein folding problem?", "back": "Predicting the 3D shape a chain of amino acids folds into, using only its sequence. It was a grand challenge of biology for about 50 years." },
+            { "front": "Who won the 2024 Nobel Prize in Chemistry?", "back": "Demis Hassabis and John Jumper for AlphaFold's structure prediction, and David Baker for computational protein design." },
+            { "front": "What is the AlphaFold Protein Structure Database?", "back": "A free public collection of predicted structures for over 200 million proteins, run with EMBL-EBI, which researchers worldwide now use daily." }
+          ],
+          "prompt": "AlphaFold learned from decades of painstaking lab structures. What other field has a hidden treasure of data waiting for a similar model?"
+        },
+        {
+          "day": 5,
+          "title": "Viruses: life's hijackers",
+          "items": [
+            { "type": "video", "yt": "oqGuJhOeMek", "title": "Cell vs. virus: A battle for health", "by": "TED-Ed (Shannon Stiles)", "mins": 4 },
+            { "type": "video", "yt": "BtN-goy9VOY", "title": "The Coronavirus Explained and What You Should Do", "by": "Kurzgesagt", "mins": 9 },
+            { "type": "video", "yt": "YI3tsmFsrOg", "title": "The Deadliest Being on Planet Earth: The Bacteriophage", "by": "Kurzgesagt", "mins": 7 },
+            { "type": "video", "yt": "4u5I8GYB79Y", "title": "The Deadliest Virus on Earth (rabies)", "by": "Kurzgesagt", "mins": 9 },
+            { "type": "video", "yt": "1-NxodiGPCU", "title": "This Virus Shouldn't Exist (But it Does)", "by": "Kurzgesagt", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "Why can't a virus reproduce on its own?",
+              "options": [
+                "It is too big",
+                "It is always killed by sunlight",
+                "It has no machinery to copy itself, so it hijacks a host cell's machinery",
+                "It only reproduces in water"
+              ],
+              "answer": 2,
+              "why": "A virus is essentially genetic instructions in a protective shell; the host cell's ribosomes and enzymes do the work."
+            },
+            {
+              "q": "What are bacteriophages?",
+              "options": [
+                "Viruses that infect bacteria",
+                "Bacteria that eat viruses",
+                "Human white blood cells",
+                "A type of antibiotic"
+              ],
+              "answer": 0,
+              "why": "Phages are thought to be the most numerous biological entities on Earth and are being explored as a way to fight drug-resistant bacteria."
+            },
+            {
+              "q": "Why do RNA viruses such as flu and coronaviruses change so quickly?",
+              "options": [
+                "They choose to mutate when attacked",
+                "Their copying is error-prone and they make huge numbers of copies, so new variants keep appearing",
+                "They swap genes with humans every day",
+                "Vaccines cause them to mutate"
+              ],
+              "answer": 1,
+              "why": "Many copies plus sloppy copying means lots of variation, and natural selection keeps whatever escapes immunity best."
+            }
+          ],
+          "cards": [
+            { "front": "What is a virus made of?", "back": "Genetic material, DNA or RNA, wrapped in a protein shell, sometimes with a fatty outer envelope. No metabolism of its own." },
+            { "front": "How does a virus get into a cell?", "back": "Proteins on its surface latch onto specific receptor molecules on the cell, like a key in a lock. SARS-CoV-2's spike binds a receptor called ACE2." },
+            { "front": "What is phage therapy?", "back": "Using viruses that infect bacteria to kill a patient's bacterial infection, an old idea revived as antibiotic resistance grows." }
+          ],
+          "prompt": "Computer viruses were named after biological ones. List three ways the analogy fits and one way it breaks."
+        },
+        {
+          "day": 6,
+          "title": "Your immune system",
+          "items": [
+            { "type": "video", "yt": "PSRJfaAYkW4", "title": "How does your immune system work?", "by": "TED-Ed (Emma Bryce)", "mins": 5 },
+            { "type": "video", "yt": "lXfEK8G8CUI", "title": "How The Immune System ACTUALLY Works", "by": "Kurzgesagt", "mins": 11 },
+            { "type": "video", "yt": "rb7TVW77ZCs", "title": "How do vaccines work?", "by": "TED-Ed (Kelwalin Dhanasarnsombut)", "mins": 5 },
+            { "type": "video", "yt": "cRZOUcpiOxY", "title": "Fever Feels Horrible, but is Actually Awesome!", "by": "Kurzgesagt", "mins": 11 },
+            { "type": "video", "yt": "sRv19gkZ4E0", "title": "The Ebola Virus Explained: How Your Body Fights For Survival", "by": "Kurzgesagt", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What is the difference between innate and adaptive immunity?",
+              "options": [
+                "Innate immunity only works in children",
+                "Adaptive immunity is the skin and stomach acid",
+                "There is no difference",
+                "Innate is the fast, general first response; adaptive is slower but targets one specific invader and remembers it"
+              ],
+              "answer": 3,
+              "why": "The adaptive system's B and T cells learn a specific enemy and keep memory cells, which is why you rarely catch some diseases twice."
+            },
+            {
+              "q": "How does a vaccine protect you?",
+              "options": [
+                "It trains the adaptive immune system with a harmless preview of a germ, so memory cells are ready before the real infection",
+                "It kills every germ in your body",
+                "It replaces your white blood cells",
+                "It works like an antibiotic"
+              ],
+              "answer": 0,
+              "why": "A vaccine is a rehearsal: the body builds antibodies and memory without the danger of the actual disease."
+            },
+            {
+              "q": "What is an antibody?",
+              "options": [
+                "A cell that eats bacteria",
+                "A Y-shaped protein that sticks to one specific target and marks it for destruction",
+                "A type of virus",
+                "A hormone that causes fever"
+              ],
+              "answer": 1,
+              "why": "Each antibody fits a particular molecular shape, its antigen; this precision later became the basis of a whole class of medicines."
+            }
+          ],
+          "cards": [
+            { "front": "What do B cells and T cells do?", "back": "B cells make antibodies. T cells either help coordinate the response or directly kill infected cells." },
+            { "front": "What is immune memory?", "back": "Long-lived memory B and T cells that remember a past invader and respond much faster the next time. Vaccines exploit it." },
+            { "front": "Why is fever useful?", "back": "A higher body temperature can slow some microbes and speeds up parts of the immune response. It is a feature, not just a symptom." }
+          ],
+          "prompt": "The immune system must attack invaders without attacking you. How is that like a security system that must avoid false alarms?"
+        },
+        { "day": 7, "title": "Catch-up and review", "catchup": true, "items": [] }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Making medicines",
+      "days": [
+        {
+          "day": 8,
+          "title": "From idea to pharmacy",
+          "items": [
+            { "type": "video", "yt": "SgPJ2JrzNBw", "title": "How are Medicines Discovered and Developed?", "by": "Pfizer", "mins": 3 },
+            { "type": "video", "yt": "3Gl0gAcW8rw", "title": "Drug discovery and development process", "by": "Novartis", "mins": 7 },
+            { "type": "video", "yt": "kZCzN8FXt3I", "title": "The Four Phases of Clinical Trials", "by": "American Kidney Fund", "mins": 4 },
+            { "type": "video", "yt": "fZ-Msidi7EE", "title": "How does the FDA approve new drugs?", "by": "U.S. Food and Drug Administration", "mins": 3 },
+            { "type": "video", "yt": "WUsO6PH_O54", "title": "How Does the FDA Approve a Drug?", "by": "Healthcare Triage", "mins": 8 },
+            { "type": "video", "yt": "mrTHfBCduRA", "title": "Thalidomide: The Chemistry Mistake That Killed Thousands of Babies", "by": "SciShow", "mins": 4 },
+            { "type": "link", "url": "https://www.fda.gov/patients/drug-development-process/step-3-clinical-research", "title": "Step 3: Clinical research (the trial phases, with numbers)", "by": "U.S. FDA", "mins": 15 }
+          ],
+          "recall": [
+            {
+              "q": "What is the main question of a Phase 1 clinical trial?",
+              "options": [
+                "Is the drug better than every existing drug?",
+                "Is the drug safe in people, and what dose can they tolerate?",
+                "How much should the drug cost?",
+                "Does the drug work in thousands of patients?"
+              ],
+              "answer": 1,
+              "why": "Phase 1 is small and focused on safety and dosing; effectiveness is tested in larger Phase 2 and Phase 3 trials."
+            },
+            {
+              "q": "Why do large trials use a randomised control group?",
+              "options": [
+                "To save money on the drug",
+                "Because regulators like big numbers",
+                "So any difference in outcomes can be credited to the drug rather than chance, bias or the placebo effect",
+                "So patients can choose which group they join"
+              ],
+              "answer": 2,
+              "why": "Randomly assigning who gets the drug and who gets a comparison makes the two groups alike in everything except the treatment."
+            },
+            {
+              "q": "What do regulators like the US FDA and India's CDSCO decide?",
+              "options": [
+                "Whether the evidence shows a drug's benefits outweigh its risks for a specific use",
+                "Which company is the most profitable",
+                "Which doctor may prescribe which drug",
+                "What diseases scientists may study"
+              ],
+              "answer": 0,
+              "why": "Approval is for a particular use in particular patients, based on the trial data the company submits."
+            }
+          ],
+          "cards": [
+            { "front": "The path of a new drug, in order?", "back": "Discovery, preclinical lab and animal testing, Phase 1, 2 and 3 human trials, regulatory review, then Phase 4 monitoring after approval." },
+            { "front": "What is a placebo-controlled, double-blind trial?", "back": "Some patients get the drug and some a dummy, and neither they nor their doctors know who got which until the end. It guards against wishful thinking." },
+            { "front": "Who regulates drugs in India?", "back": "The Central Drugs Standard Control Organisation (CDSCO), headed by the Drugs Controller General of India." }
+          ],
+          "prompt": "If you had a promising drug and a dying patient in front of you, how would you balance speed against the need for careful trials?"
+        },
+        {
+          "day": 9,
+          "title": "Why drugs cost billions and most fail",
+          "items": [
+            { "type": "video", "yt": "H_hc6osiQZk", "title": "Why Are Prescription Drugs SO Expensive?", "by": "PBS Origins", "mins": 11 },
+            { "type": "video", "yt": "aeG2lWxYO_Y", "title": "How Drug Prices Work", "by": "The Wall Street Journal", "mins": 7 },
+            { "type": "video", "yt": "v7xmkzVU29Q", "title": "Why drugs cost more in America", "by": "Vox", "mins": 4 },
+            { "type": "video", "yt": "35XGfnmTm8E", "title": "Why Drugs Are So Expensive", "by": "VICE News", "mins": 16 },
+            { "type": "link", "url": "https://www.fda.gov/patients/drug-development-process/step-1-discovery-and-development", "title": "Step 1: Discovery and development", "by": "U.S. FDA", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "Why is the cost of one approved drug often estimated in the billions of dollars?",
+              "options": [
+                "Because pills are made of rare metals",
+                "Because the cost of all the failed candidates and years of trials gets loaded onto the few that succeed",
+                "Because regulators charge billions to read an application",
+                "Because each patient in a trial is paid millions"
+              ],
+              "answer": 1,
+              "why": "Roughly nine in ten drugs that enter human trials never get approved, and their costs still have to be paid for."
+            },
+            {
+              "q": "What does a patent do for a new drug?",
+              "options": [
+                "Gives the inventor a limited period of exclusive sales, after which cheaper generics can enter",
+                "Proves the drug is safe",
+                "Lets the company sell the drug forever",
+                "Sets the price of the drug"
+              ],
+              "answer": 0,
+              "why": "Patents reward the risky investment for a while; when they expire, generic copies usually drive prices down sharply."
+            },
+            {
+              "q": "Where in development do most drug candidates fail?",
+              "options": [
+                "At the pharmacy",
+                "Only in animal tests",
+                "In human trials, especially Phase 2, when many turn out not to work well enough",
+                "During manufacturing"
+              ],
+              "answer": 2,
+              "why": "Biology in real patients is far messier than in a dish or a mouse; lack of effectiveness is the most common reason for failure."
+            }
+          ],
+          "cards": [
+            { "front": "Rough timeline for a new drug?", "back": "Often 10 to 15 years from discovery to approval, with most of the time and money spent in human trials." },
+            { "front": "What is the patent cliff?", "back": "The sudden drop in a drug's sales when its patent expires and generic competitors arrive." },
+            { "front": "Why are drug prices so different between countries?", "back": "Prices are set by negotiation, regulation and insurance systems, not just by cost. The US lets makers charge far more than most countries do." }
+          ],
+          "prompt": "Who should pay for the nine failures behind every success: patients, taxpayers, investors? Write your honest first answer."
+        },
+        {
+          "day": 10,
+          "title": "Antibiotics and the resistance problem",
+          "items": [
+            { "type": "video", "yt": "CNbnLgetqHs", "title": "The accident that changed the world", "by": "TED-Ed", "mins": 5 },
+            { "type": "video", "yt": "mhXmkDapHWg", "title": "Penicillin: From Fleming to the Pharmacy", "by": "Patrick Kelly", "mins": 30 },
+            { "type": "video", "yt": "znnp-Ivj2ek", "title": "What causes antibiotic resistance?", "by": "TED-Ed (Kevin Wu)", "mins": 5 },
+            { "type": "video", "yt": "xZbcwi7SfZE", "title": "The Antibiotic Apocalypse Explained", "by": "Kurzgesagt", "mins": 6 },
+            { "type": "video", "yt": "hItlmfXZBQU", "title": "40 Years Without A New Antibiotic. Why?", "by": "MinuteEarth", "mins": 4 },
+            { "type": "video", "yt": "ZvhFeGEDFC8", "title": "How can we solve the antibiotic resistance crisis?", "by": "TED-Ed (Gerry Wright)", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "How does antibiotic resistance arise?",
+              "options": [
+                "Antibiotics teach bacteria to become stronger on purpose",
+                "Human bodies become used to antibiotics",
+                "Antibiotics create new bacteria",
+                "Random mutations let a few bacteria survive, and the antibiotic wipes out their competitors so they take over"
+              ],
+              "answer": 3,
+              "why": "It is natural selection at high speed; bacteria can also share resistance genes with each other."
+            },
+            {
+              "q": "Why did the first penicillin need more than Fleming's 1928 discovery to save lives?",
+              "options": [
+                "Florey, Chain and their team had to purify it, test it and scale up production during the 1940s",
+                "It only worked on plants at first",
+                "Fleming kept it secret",
+                "It had to be approved by the FDA first"
+              ],
+              "answer": 0,
+              "why": "Discovery is only the start; turning a mould juice into a mass-produced medicine took years of chemistry and engineering."
+            },
+            {
+              "q": "Why have few new classes of antibiotics come out in recent decades?",
+              "options": [
+                "Scientists believe bacteria are no longer a threat",
+                "New antibiotics are hard to find and earn little money, because they are used briefly and saved as a last resort",
+                "They are banned in most countries",
+                "All possible antibiotics have been found"
+              ],
+              "answer": 1,
+              "why": "The economics are broken: a great new antibiotic should be used as little as possible, so it rarely pays back its development cost."
+            }
+          ],
+          "cards": [
+            { "front": "How do antibiotics work?", "back": "They attack things bacteria have and human cells do not, such as bacterial cell walls or bacterial ribosomes." },
+            { "front": "Why don't antibiotics work on colds?", "back": "Colds are caused by viruses, which have none of the bacterial parts antibiotics target." },
+            { "front": "How big is antimicrobial resistance?", "back": "A major global study estimated that drug-resistant bacterial infections directly caused about 1.27 million deaths in 2019." }
+          ],
+          "prompt": "How is antibiotic resistance like attackers adapting to a security patch? What would 'defence in depth' look like for bacteria?"
+        },
+        {
+          "day": 11,
+          "title": "mRNA vaccines: the long road to COVID",
+          "items": [
+            { "type": "video", "yt": "mvA9gs5gxNY", "title": "mRNA vaccines, explained", "by": "Vox", "mins": 7 },
+            { "type": "video", "yt": "z0kfdZ8o_j4", "title": "How mRNA Vaccines Actually Work", "by": "SciShow", "mins": 6 },
+            { "type": "video", "yt": "-3x4IMdeFdI", "title": "The Story Behind mRNA Vaccines: Katalin Karikó and Drew Weissman", "by": "Penn Medicine", "mins": 5 },
+            { "type": "video", "yt": "_ryLHZm6NXI", "title": "The Woman Who Saved the World", "by": "SciShow", "mins": 9 },
+            { "type": "link", "url": "https://www.nobelprize.org/prizes/medicine/2023/press-release/", "title": "Nobel Prize in Physiology or Medicine 2023: press release", "by": "The Nobel Assembly at Karolinska Institutet", "mins": 10 },
+            { "type": "video", "yt": "rb7TVW77ZCs", "title": "Rewatch: How do vaccines work?", "by": "TED-Ed", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "What does an mRNA vaccine actually deliver into your cells?",
+              "options": [
+                "A weakened virus",
+                "A gene that permanently changes your DNA",
+                "Temporary instructions for making one viral protein, which trains the immune system",
+                "Ready-made antibodies"
+              ],
+              "answer": 2,
+              "why": "Cells read the mRNA, make the spike protein for a short time, then break the mRNA down; it never enters the nucleus or edits DNA."
+            },
+            {
+              "q": "What problem did Karikó and Weissman solve?",
+              "options": [
+                "Lab-made mRNA triggered strong inflammation; swapping in modified building blocks made it calmer and more useful",
+                "They invented the first vaccine",
+                "They discovered the coronavirus",
+                "They showed mRNA could be swallowed as a pill"
+              ],
+              "answer": 0,
+              "why": "Their 2005 paper showed modified nucleosides like pseudouridine let mRNA slip past the immune alarms, the key to the later vaccines."
+            },
+            {
+              "q": "Why could the COVID mRNA vaccines be designed within days of the virus's genome being shared?",
+              "options": [
+                "The virus was already known for decades",
+                "Once the platform exists, changing the target is mostly a matter of changing the sequence, like editing code",
+                "Computers designed the whole vaccine without testing",
+                "They skipped clinical trials"
+              ],
+              "answer": 1,
+              "why": "Decades of groundwork made mRNA a plug-in platform; the trials were still done, with tens of thousands of volunteers."
+            }
+          ],
+          "cards": [
+            { "front": "What is a lipid nanoparticle?", "back": "A tiny fatty bubble that protects fragile mRNA and helps it get inside cells. It was as essential to the vaccines as the mRNA itself." },
+            { "front": "Why did the 2023 Nobel for medicine go to Karikó and Weissman?", "back": "For discoveries about nucleoside base modifications that made effective mRNA vaccines against COVID-19 possible." },
+            { "front": "Does an mRNA vaccine change your DNA?", "back": "No. mRNA works outside the nucleus, is not turned into DNA, and is broken down within days." }
+          ],
+          "prompt": "Karikó's work was rejected and underfunded for years. What does that say about how we choose which research to back?"
+        },
+        {
+          "day": 12,
+          "title": "Biologics, antibodies and GLP-1",
+          "items": [
+            { "type": "video", "yt": "XrUW54Ea598", "title": "Monoclonal Antibodies", "by": "Cognito", "mins": 4 },
+            { "type": "video", "yt": "h6sGMaf6Yew", "title": "How do monoclonal antibodies work?", "by": "Zero To Finals", "mins": 12 },
+            { "type": "video", "yt": "laPaezEsteI", "title": "Ozempic is a game-changer. Here's how it works.", "by": "Vox", "mins": 7 },
+            { "type": "video", "yt": "TYhNHX372ek", "title": "The Uncomfortable Truth About Ozempic", "by": "Kurzgesagt", "mins": 16 },
+            { "type": "video", "yt": "DM5cGuddYww", "title": "How do drugs like Ozempic work?", "by": "STAT", "mins": 2 }
+          ],
+          "recall": [
+            {
+              "q": "What makes a biologic different from a classic pill like aspirin?",
+              "options": [
+                "Biologics are always natural herbs",
+                "Biologics never have side effects",
+                "Biologics are only for animals",
+                "Biologics are large, complex molecules such as proteins, made by living cells rather than simple chemistry"
+              ],
+              "answer": 3,
+              "why": "Aspirin has 21 atoms; an antibody has many thousands, so it is grown in engineered cells and usually injected."
+            },
+            {
+              "q": "How do monoclonal antibody drugs work?",
+              "options": [
+                "They are identical lab-made antibodies that latch onto one chosen target, such as a protein on a cancer cell",
+                "They kill all cells they meet",
+                "They replace the patient's immune system",
+                "They are antibiotics with a new name"
+              ],
+              "answer": 0,
+              "why": "Precision is the point: block one signal or flag one cell type, which is why they changed treatment for cancers and autoimmune diseases."
+            },
+            {
+              "q": "How do GLP-1 drugs like semaglutide work?",
+              "options": [
+                "They burn fat directly",
+                "They mimic a gut hormone that boosts insulin when blood sugar is high, slows the stomach and reduces appetite",
+                "They stop the body absorbing food",
+                "They speed up the heart"
+              ],
+              "answer": 1,
+              "why": "They copy the natural hormone GLP-1 but last far longer in the body, which is why they work for diabetes and weight loss."
+            }
+          ],
+          "cards": [
+            { "front": "What is a biosimilar?", "back": "A near-copy of a biologic made after its patents expire. Because biologics are grown in cells, copies are highly similar rather than chemically identical." },
+            { "front": "Where did GLP-1 drugs come from?", "back": "Decades of hormone research, helped by a molecule found in Gila monster venom that led to the first GLP-1 drug, exenatide, approved in 2005." },
+            { "front": "Semaglutide brand names?", "back": "Ozempic for type 2 diabetes and Wegovy for weight management, both made by Novo Nordisk." }
+          ],
+          "prompt": "GLP-1 drugs began as diabetes medicines and became something much bigger. What could go right and wrong when millions of healthy-ish people take a drug long term?"
+        },
+        {
+          "day": 13,
+          "title": "India, pharmacy of the world",
+          "items": [
+            { "type": "video", "yt": "WkylI-78U6c", "title": "India's Pharmaceutical Success", "by": "Asianometry", "mins": 20 },
+            { "type": "video", "yt": "rV18Dd34bfA", "title": "Cipla: A Dollar a Day, HIV/AIDS", "by": "Cipla", "mins": 2 },
+            { "type": "video", "yt": "tS8NY-V8u4U", "title": "Dr. Yusuf Hamied's speech at the European Commission, 2000", "by": "Cipla", "mins": 5 },
+            { "type": "video", "yt": "si2M93gZy1E", "title": "A dose of reality about generic drugs", "by": "Katherine Eban, TEDMED", "mins": 17 }
+          ],
+          "recall": [
+            {
+              "q": "What helped India build a huge generic drug industry after 1970?",
+              "options": [
+                "A ban on all foreign medicines",
+                "Free land given to drug companies abroad",
+                "Patent law that protected manufacturing processes but not the drug molecules themselves, so firms could find new ways to make known drugs",
+                "India discovered most of the world's new drugs"
+              ],
+              "answer": 2,
+              "why": "The Patents Act of 1970 rewarded clever chemistry for making drugs cheaply; India moved to full product patents in 2005 to meet world trade rules."
+            },
+            {
+              "q": "Why was Cipla's 2001 offer of HIV drugs for under a dollar a day so important?",
+              "options": [
+                "It showed that life-saving drugs could be made for a fraction of the price, helping open treatment to millions in poorer countries",
+                "It was the first HIV drug ever invented",
+                "It ended the HIV epidemic",
+                "It was paid for entirely by the US government"
+              ],
+              "answer": 0,
+              "why": "Generic competition collapsed prices for antiretroviral therapy and changed what the world believed was affordable."
+            },
+            {
+              "q": "What is the main lesson of Katherine Eban's reporting on generics?",
+              "options": [
+                "Generics never work",
+                "Only brand-name drugs should be sold",
+                "Quality depends on honest manufacturing and strong inspections, and some factories have cut corners or faked data",
+                "Generic drugs contain different active ingredients"
+              ],
+              "answer": 2,
+              "why": "A generic should be as good as the original, and most are, but trust depends on regulators catching the plants that cheat."
+            }
+          ],
+          "cards": [
+            { "front": "What is a generic drug?", "back": "A copy of an off-patent medicine with the same active ingredient, strength and effect, sold far more cheaply." },
+            { "front": "Why is India called the pharmacy of the world?", "back": "It is one of the largest makers of generic medicines by volume and supplies a large share of the generics used in the US, Africa and elsewhere." },
+            { "front": "What is the Serum Institute of India known for?", "back": "It is the world's largest vaccine maker by number of doses, supplying vaccines to many countries." }
+          ],
+          "prompt": "Cheap medicines save lives; patents fund new ones. Where would you draw the line, and why?"
+        },
+        { "day": 14, "title": "Catch-up and review", "catchup": true, "items": [] }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "The frontier",
+      "days": [
+        {
+          "day": 15,
+          "title": "CRISPR: editing the code",
+          "items": [
+            { "type": "video", "yt": "6tw_JVz_IEc", "title": "How CRISPR lets you edit DNA", "by": "TED-Ed (Andrea M. Henle)", "mins": 5 },
+            { "type": "video", "yt": "jAhjPd4uNFY", "title": "Genetic Engineering Will Change Everything Forever: CRISPR", "by": "Kurzgesagt", "mins": 16 },
+            { "type": "video", "yt": "TdBAHexVYzc", "title": "How CRISPR lets us edit our DNA", "by": "Jennifer Doudna, TED", "mins": 16 },
+            { "type": "video", "yt": "2sAGtqm3o1g", "title": "New CRISPR-based sickle cell treatment, explained", "by": "STAT", "mins": 2 },
+            { "type": "video", "yt": "uHWD8RSw4As", "title": "The First CRISPR Gene Therapy Is Here", "by": "SciShow", "mins": 13 },
+            { "type": "link", "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-gene-therapies-treat-patients-sickle-cell-disease", "title": "FDA approves first gene therapies for sickle cell disease (December 2023)", "by": "U.S. FDA", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "Where did CRISPR come from originally?",
+              "options": [
+                "A chemistry lab in the 1950s",
+                "A defence system bacteria use to recognise and cut the DNA of viruses that attack them",
+                "A computer program",
+                "The human immune system"
+              ],
+              "answer": 1,
+              "why": "Bacteria store snippets of viral DNA as a memory; scientists repurposed that search-and-cut system as a programmable tool."
+            },
+            {
+              "q": "What tells the Cas9 enzyme where to cut?",
+              "options": [
+                "A guide RNA whose sequence matches the target DNA",
+                "A magnet",
+                "The temperature of the cell",
+                "It cuts randomly"
+              ],
+              "answer": 0,
+              "why": "Change about 20 letters of the guide and you retarget the cut, which is why CRISPR is often compared to find-and-replace."
+            },
+            {
+              "q": "What does Casgevy, the first approved CRISPR therapy, do for sickle cell disease?",
+              "options": [
+                "It edits genes in every cell of the body through a pill",
+                "It removes the sickle cell gene from a patient's children",
+                "It vaccinates patients against sickle cell",
+                "It edits a patient's own blood stem cells outside the body so they switch on fetal haemoglobin, then returns them"
+              ],
+              "answer": 3,
+              "why": "The edited cells make a healthy form of haemoglobin; the catch is a gruelling process including chemotherapy and a very high price."
+            }
+          ],
+          "cards": [
+            { "front": "What is CRISPR-Cas9?", "back": "A programmable gene-editing tool: a guide RNA leads the Cas9 protein to a matching DNA sequence, where it cuts. The cell's repair then changes the gene." },
+            { "front": "When was the first CRISPR therapy approved?", "back": "Casgevy was approved in the UK in November 2023 and by the US FDA in December 2023, for sickle cell disease." },
+            { "front": "Somatic vs germline editing?", "back": "Somatic edits change cells in one patient and are not inherited. Germline edits change embryos or eggs and sperm, so they pass to future generations." }
+          ],
+          "prompt": "CRISPR is find-and-replace for DNA. What would you want strict 'code review' for before an edit is allowed in a human?"
+        },
+        {
+          "day": 16,
+          "title": "Living drugs: CAR-T and gene therapy",
+          "items": [
+            { "type": "video", "yt": "OadAW99s4Ik", "title": "CAR T-Cell Therapy: How Does It Work?", "by": "Dana-Farber Cancer Institute", "mins": 2 },
+            { "type": "video", "yt": "eOStU5kaCpk", "title": "CAR T-cell Therapy explained", "by": "Henrik's Lab", "mins": 3 },
+            { "type": "video", "yt": "DP7fFoKPWcM", "title": "World's First Child Treated with CAR-T Is Cancer-free 10 Years Later", "by": "Children's Hospital of Philadelphia", "mins": 5 },
+            { "type": "video", "yt": "wwN_hxzhDp0", "title": "The girl whose T cells beat cancer", "by": "CBS Sunday Morning", "mins": 6 },
+            { "type": "video", "yt": "kAtd9X29SdQ", "title": "Gene Therapy Basics (2022 Update)", "by": "ASGCT", "mins": 4 },
+            { "type": "video", "yt": "qG_YmIPFO68", "title": "Soon We'll Cure Diseases With a Cell, Not a Pill", "by": "Siddhartha Mukherjee, TED", "mins": 18 },
+            { "type": "video", "yt": "RqWJHmxXM2E", "title": "Creating the World's First CRISPR Medicine, for Sickle Cell Disease", "by": "Harvard Medical School", "mins": 3 }
+          ],
+          "recall": [
+            {
+              "q": "What is CAR-T therapy?",
+              "options": [
+                "A new kind of chemotherapy pill",
+                "A vaccine against cancer",
+                "A patient's own T cells are engineered to recognise their cancer, multiplied, and infused back as a living drug",
+                "A type of radiation"
+              ],
+              "answer": 2,
+              "why": "The chimeric antigen receptor is a designed sensor that points the T cell at a marker on the cancer cells."
+            },
+            {
+              "q": "Why was Emily Whitehead's 2012 treatment so significant?",
+              "options": [
+                "She was the first child to receive an experimental CAR-T therapy for leukaemia and stayed cancer-free",
+                "She was the first person to have her genome sequenced",
+                "She was cured by antibiotics",
+                "She received the first heart transplant"
+              ],
+              "answer": 0,
+              "why": "Her recovery helped prove CAR-T could work, and the first CAR-T therapy won US approval in 2017."
+            },
+            {
+              "q": "What is the usual goal of gene therapy?",
+              "options": [
+                "To make people taller",
+                "To deliver a working gene, often with a harmless modified virus, so cells can make a protein they are missing",
+                "To remove all viruses from the body",
+                "To change a person's blood type"
+              ],
+              "answer": 1,
+              "why": "Many inherited diseases come from one broken gene; supplying a working copy can treat the root cause."
+            }
+          ],
+          "cards": [
+            { "front": "Why are CAR-T and gene therapies so expensive?", "back": "Many are made individually for each patient from their own cells, in complex facilities, and treat small groups of patients. Prices often run to hundreds of thousands of dollars or more." },
+            { "front": "What is a viral vector?", "back": "A virus with its harmful genes removed, used as a delivery truck to carry a therapeutic gene into cells." },
+            { "front": "India's home-grown CAR-T?", "back": "NexCAR19, developed with IIT Bombay and Tata Memorial Centre and made by ImmunoACT, was approved in India in 2023 at a far lower price than Western CAR-Ts." }
+          ],
+          "prompt": "A cure that costs a fortune helps few people. What would it take, technically and economically, to make living drugs cheap?"
+        },
+        {
+          "day": 17,
+          "title": "AI drug discovery",
+          "items": [
+            { "type": "video", "yt": "Mz7Qp73lj9o", "title": "AlphaFold 3 AI Just Won The Nobel Prize!", "by": "Two Minute Papers", "mins": 10 },
+            { "type": "video", "yt": "7V2RF_RiUfc", "title": "How AI Is Changing Drug Discovery at Isomorphic Labs", "by": "Bloomberg Live", "mins": 19 },
+            { "type": "video", "yt": "XpIMuCeEtSk", "title": "A quest for a cure: AI drug design (first 15 minutes)", "by": "Google DeepMind", "mins": 15, "start": 0, "end": 900 }
+          ],
+          "recall": [
+            {
+              "q": "What did AlphaFold 3 add beyond predicting single protein shapes?",
+              "options": [
+                "It runs clinical trials automatically",
+                "It writes patents",
+                "It predicts how proteins fit together with other molecules such as DNA, RNA and small drug-like molecules",
+                "It manufactures drugs"
+              ],
+              "answer": 2,
+              "why": "Drugs work by binding to targets, so predicting complexes, not just lone proteins, is what matters for drug design."
+            },
+            {
+              "q": "Which part of drug development can AI speed up most directly today?",
+              "options": [
+                "The early search: finding targets and designing and screening candidate molecules on a computer",
+                "The legal approval process",
+                "Recruiting every patient for Phase 3",
+                "Proving long-term safety without any trials"
+              ],
+              "answer": 0,
+              "why": "AI shrinks the discovery stage, but candidates must still pass the same years of human trials where most failures happen."
+            },
+            {
+              "q": "Why should we be careful about claims that AI will make drugs quickly and cheaply?",
+              "options": [
+                "AI cannot run on modern computers",
+                "Most cost and failure comes in human trials, where biology still surprises us, and as of 2025 no AI-discovered drug had yet won full approval",
+                "Regulators have banned AI",
+                "AI only works for antibiotics"
+              ],
+              "answer": 1,
+              "why": "Better candidates help, but the hard test is still whether a molecule is safe and works in real patients."
+            }
+          ],
+          "cards": [
+            { "front": "What is Isomorphic Labs?", "back": "A drug-discovery company spun out of Google DeepMind in 2021 to build on AlphaFold-style models for designing medicines." },
+            { "front": "What is virtual screening?", "back": "Testing millions or billions of candidate molecules on a computer for how well they might bind a target, before making the best few in a lab." },
+            { "front": "Where AI fits in drug discovery?", "back": "Mostly at the start: target finding, protein structure, molecule design and prediction of properties. It does not replace clinical trials." }
+          ],
+          "prompt": "If you joined an AI drug-discovery team tomorrow, which bottleneck would you attack first, and what data would you need?"
+        },
+        {
+          "day": 18,
+          "title": "Synthetic biology: programming cells",
+          "items": [
+            { "type": "video", "yt": "rD5uNAMbDaQ", "title": "Synthetic Biology Explained", "by": "techNyouvids", "mins": 7 },
+            { "type": "video", "yt": "OuPlG-LFNt8", "title": "What is Synthetic Biology?", "by": "SynBio Oxford", "mins": 17 },
+            { "type": "video", "yt": "3WyCST7k2wo", "title": "Can synthetic biology save the planet?", "by": "Freethink", "mins": 8 },
+            { "type": "video", "yt": "olmHHxFQwxo", "title": "A billion years of evolution in a single afternoon: George Church (first 25 minutes)", "by": "Dwarkesh Patel", "mins": 25, "start": 0, "end": 1500 }
+          ],
+          "recall": [
+            {
+              "q": "What is the core idea of synthetic biology?",
+              "options": [
+                "Making plastic copies of animals",
+                "Treating biology as an engineering discipline: design genetic parts and circuits, build them into cells, test, and improve",
+                "Replacing all medicines with natural herbs",
+                "Studying fossils"
+              ],
+              "answer": 1,
+              "why": "The design, build, test, learn loop borrows directly from engineering and software."
+            },
+            {
+              "q": "Which is a real product of engineered microbes?",
+              "options": [
+                "Human insulin made by bacteria or yeast",
+                "Electricity for whole cities",
+                "Microchips",
+                "Steel"
+              ],
+              "answer": 0,
+              "why": "Engineered microbes already make insulin, enzymes in detergents, and ingredients for foods and medicines."
+            },
+            {
+              "q": "Why is a living cell harder to program than a computer?",
+              "options": [
+                "Cells refuse to follow instructions",
+                "Cells have no DNA",
+                "Parts interact in messy, noisy ways, cells evolve and mutate, and much of their behaviour is still unknown",
+                "Cells are too big to work with"
+              ],
+              "answer": 2,
+              "why": "Biology was not designed to be modular, so synthetic biologists spend much of their effort taming unpredictability."
+            }
+          ],
+          "cards": [
+            { "front": "What is a genetic circuit?", "back": "A set of genes and control sequences designed so a cell behaves like a logic device, for example glowing only when two chemicals are present." },
+            { "front": "Semi-synthetic artemisinin?", "back": "Yeast engineered to make a precursor of the antimalarial artemisinin, showing that microbes can produce medicines once harvested from plants." },
+            { "front": "What is iGEM?", "back": "A global synthetic biology competition where student teams design and build engineered organisms, often using shared standard DNA parts." }
+          ],
+          "prompt": "If you could write one 'program' for a microbe, what would it do? What could go wrong if it escaped?"
+        },
+        {
+          "day": 19,
+          "title": "Brains, chips and the ageing question",
+          "items": [
+            { "type": "video", "yt": "Gv_XB6Hf6gM", "title": "The Science Behind Elon Musk's Neuralink Brain Chip", "by": "WIRED", "mins": 8 },
+            { "type": "video", "yt": "DmqSYgM8QHc", "title": "Neuralink brain chip's first human patient. How does it work?", "by": "CBC News", "mins": 13 },
+            { "type": "video", "yt": "3GCS9JqNJB0", "title": "Brain-Computer Interface: No Open Brain Surgery Required", "by": "CNET", "mins": 6 },
+            { "type": "video", "yt": "MjdpR-TY6QU", "title": "How to Cure Aging, During Your Lifetime?", "by": "Kurzgesagt", "mins": 7 },
+            { "type": "video", "yt": "JQ53zRcSaLk", "title": "Longevity: Separating the Science From the Fiction", "by": "Matt Kaeberlein, TEDxBoston", "mins": 14 }
+          ],
+          "recall": [
+            {
+              "q": "What does a brain-computer interface do at its core?",
+              "options": [
+                "Uploads a whole mind to a computer",
+                "Reads thoughts in full sentences from outside the skull with perfect accuracy",
+                "Replaces the brain",
+                "Records electrical signals from neurons and uses software to translate them into commands, such as moving a cursor"
+              ],
+              "answer": 3,
+              "why": "BCIs decode patterns of neural activity; machine learning maps those patterns to intended actions."
+            },
+            {
+              "q": "How does Synchron's approach differ from Neuralink's?",
+              "options": [
+                "It threads its sensor through a blood vessel instead of opening the skull",
+                "It works through headphones",
+                "It uses no electronics",
+                "It only works in animals"
+              ],
+              "answer": 0,
+              "why": "A stent-like electrode placed via a vein avoids open brain surgery, though it records less detailed signals."
+            },
+            {
+              "q": "What is a sceptic's fair summary of anti-ageing science today?",
+              "options": [
+                "Ageing has been cured",
+                "Supplements sold online reliably reverse ageing",
+                "Some interventions extend lifespan in animals, but no treatment has yet been proven to slow ageing in humans",
+                "Ageing cannot be studied scientifically"
+              ],
+              "answer": 2,
+              "why": "Research is real and exciting, but so is the hype; proof in people requires long, careful trials."
+            }
+          ],
+          "cards": [
+            { "front": "When did Neuralink first implant a human?", "back": "January 2024. The first patient, paralysed from the shoulders down, used it to control a computer cursor with his thoughts." },
+            { "front": "Why is decoding the brain a CS problem?", "back": "Electrodes produce noisy streams of spikes; turning them into intended movements or words is signal processing and machine learning." },
+            { "front": "What does rapamycin teach about ageing research?", "back": "It extends lifespan in mice and other animals, which is promising, but animal results often fail to carry over to humans." }
+          ],
+          "prompt": "Where is the line between treating disease and enhancing healthy people, for brain chips and for longevity drugs?"
+        },
+        {
+          "day": 20,
+          "title": "Ethics, and where you fit in",
+          "items": [
+            { "type": "video", "yt": "NRIs6xcqdEI", "title": "He Jiankui and the World's First Gene-edited Babies", "by": "World Science Festival", "mins": 3 },
+            { "type": "video", "yt": "1qx7x8X9wLw", "title": "The First Gene-Edited Babies Are Here, Like It or Not", "by": "SciShow", "mins": 7 },
+            { "type": "video", "yt": "qZVglz24IEU", "title": "Siddhartha Mukherjee on the Ethics of Gene Editing", "by": "Amanpour and Company", "mins": 19 },
+            { "type": "video", "yt": "W-Ov2cUaYQY", "title": "What is Bioinformatics?", "by": "The Explorer's Guide to Biology", "mins": 6 },
+            { "type": "video", "yt": "JVdR5Q9NnQU", "title": "My career in genomics: bioinformatics", "by": "yourgenome", "mins": 3 },
+            { "type": "link", "url": "https://rosalind.info/problems/locations/", "title": "Rosalind: learn bioinformatics by solving programming problems (try the first three)", "by": "Rosalind project", "mins": 20 }
+          ],
+          "recall": [
+            {
+              "q": "Why was He Jiankui's 2018 experiment condemned worldwide?",
+              "options": [
+                "He used an old technology",
+                "He edited embryos that became babies, with heritable changes, unclear medical need, poor consent and secrecy",
+                "He refused to publish his genome",
+                "He only worked with mice"
+              ],
+              "answer": 1,
+              "why": "Germline editing affects future generations, and safer alternatives existed; he was later jailed in China."
+            },
+            {
+              "q": "What does a bioinformatician mostly do?",
+              "options": [
+                "Writes software and analyses to make sense of biological data such as DNA sequences",
+                "Repairs lab equipment",
+                "Performs surgery",
+                "Sells medicines"
+              ],
+              "answer": 0,
+              "why": "Modern biology produces oceans of data; people who can code and understand biology turn it into discoveries."
+            },
+            {
+              "q": "Which skill mix best prepares a CS student for computational biology?",
+              "options": [
+                "Only memorising biology facts",
+                "Only learning one programming language",
+                "Programming, statistics and machine learning, plus enough biology to ask good questions",
+                "Avoiding biology entirely"
+              ],
+              "answer": 2,
+              "why": "The most valuable people are bilingual: they speak both code and biology and can bridge the two teams."
+            }
+          ],
+          "cards": [
+            { "front": "Bioinformatics vs computational biology?", "back": "Bioinformatics leans towards building tools and pipelines for biological data; computational biology leans towards using models and computation to answer biological questions. They overlap heavily." },
+            { "front": "What happened to He Jiankui?", "back": "A Chinese court sentenced him in December 2019 to three years in prison for illegal medical practice. He was released in 2022." },
+            { "front": "What is Rosalind?", "back": "A free platform of bioinformatics programming problems, named after Rosalind Franklin, that teaches biology through code." }
+          ],
+          "prompt": "Write down one question at the meeting point of computing and biology that you would love to work on in five years."
+        },
+        { "day": 21, "title": "Catch-up and review", "catchup": true, "items": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "id": "dna-double-helix",
+  "n": 37,
+  "year": 1953,
+  "title": "Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid",
+  "authors": "James D. Watson and Francis H. C. Crick",
+  "field": "biotech",
+  "hook": "A one-page letter in Nature described two twisting strands with paired letters inside, and in doing so showed how life copies itself.",
+  "story": [
+    "By the early 1950s scientists knew that genes were made of DNA, but not what DNA looked like. Without its shape, nobody could say how a molecule could store instructions, or how those instructions were copied every time a cell divided. Several groups were racing for the answer, including the great American chemist **Linus Pauling**, who in early 1953 proposed a three-stranded structure that turned out to be wrong.",
+    "At the Cavendish Laboratory in Cambridge, a young American biologist, **James Watson**, and a British physicist turned biologist, **Francis Crick**, were not doing experiments on DNA at all. They were building models out of metal plates and rods, trying to fit together every clue they could gather. The most important clues came from King's College London, where **Rosalind Franklin** and her student Raymond Gosling had taken superb X-ray pictures of DNA fibres. One of them, known as Photo 51, showed a pattern that shouted *helix*. Watson was shown the photo by Franklin's colleague Maurice Wilkins without her knowledge, and Crick saw her measurements in a research report.",
+    "Another clue came from the chemist Erwin Chargaff, who had found that DNA always contains equal amounts of A and T, and equal amounts of G and C. In February 1953 Watson, shuffling cardboard cut-outs of the bases on his desk, saw that A paired with T and G paired with C made rungs of exactly the same width. Everything clicked. Their letter appeared on 25 April 1953, alongside papers from Wilkins's group and from Franklin and Gosling that provided the experimental evidence.",
+    "Watson, Crick and Wilkins shared the 1962 Nobel Prize in Physiology or Medicine. Franklin had died of cancer in 1958, aged 37, and the prize is not given after death. Today her role is widely recognised as essential."
+  ],
+  "idea": [
+    "DNA is two long strands wound around each other in a **double helix**, like a twisted ladder. The sides of the ladder are a backbone of sugar and phosphate; the rungs are pairs of bases.",
+    "The pairing is strict: **A always pairs with T, and G always pairs with C**. So if you know the sequence of one strand, you automatically know the other.",
+    "The authors noted, almost in passing, that this pairing suggests how genes are copied: unzip the two strands, and each one serves as a template for building a new partner. One page of structure quietly explained heredity."
+  ],
+  "why": [
+    "The double helix turned genetics into an information science. Once DNA was understood as a sequence of letters, scientists could ask how the code is read, which led to the genetic code, the central dogma and eventually to sequencing whole genomes.",
+    "Base pairing is the trick behind almost every modern DNA technology: PCR tests that copy DNA millions of times, sequencing machines, CRISPR guides that find their target, and mRNA vaccines all rely on one strand recognising its partner.",
+    "It is also a lasting lesson about credit in science. The structure was found by combining other people's data with bold model building, and the story of Rosalind Franklin is now a central part of how the discovery is told."
+  ],
+  "demo": "dna-to-protein",
+  "demoIntro": "Type or mutate a DNA strand and watch it become mRNA and then a chain of amino acids. Try a point mutation, a frameshift and a stop codon, then fix the broken gene.",
+  "read": {
+    "title": "Watson and Crick 1953, Nature volume 171, pages 737 to 738",
+    "url": "https://www.nature.com/articles/171737a0",
+    "note": "Just over one page and very readable. The pairing rules are in the middle paragraphs, and the famous understated sentence about a copying mechanism is near the end. The diagram is the only figure."
+  },
+  "watch": [
+    { "yt": "BIP0lYrdirI", "title": "Rosalind Franklin: DNA's unsung hero", "by": "TED-Ed (Cláudio L. Guerra)", "mins": 4 },
+    { "yt": "7Hk9jct2ozY", "title": "DNA animation (2002 to 2014)", "by": "Drew Berry and Etsuko Uno, WEHI", "mins": 7 }
+  ],
+  "recall": [
+    {
+      "q": "What are the pairing rules Watson and Crick proposed?",
+      "options": [
+        "A pairs with G, and C pairs with T",
+        "Any base can pair with any other",
+        "A pairs with T, and G pairs with C",
+        "Bases do not pair at all"
+      ],
+      "answer": 2,
+      "why": "These pairs have the same width, so the ladder's rungs fit neatly, and they match Chargaff's equal amounts of A and T, and of G and C."
+    },
+    {
+      "q": "Why did the structure immediately suggest how genes are copied?",
+      "options": [
+        "Because each strand determines its partner, so either strand can serve as a template for a new one",
+        "Because DNA splits into single letters",
+        "Because proteins carry a backup copy",
+        "Because the helix spins and duplicates itself"
+      ],
+      "answer": 0,
+      "why": "Unzip the helix and build a matching strand on each half, and you get two identical copies."
+    },
+    {
+      "q": "What was Rosalind Franklin's key contribution?",
+      "options": [
+        "She built the first metal model",
+        "She proposed the three-stranded structure",
+        "She discovered the base pairing rules by chemistry",
+        "Her X-ray images and measurements of DNA revealed the helix and its dimensions"
+      ],
+      "answer": 3,
+      "why": "Photo 51 and her data were crucial evidence, and Watson and Crick used them without her full knowledge."
+    }
+  ],
+  "cards": [
+    { "front": "What is the double helix?", "back": "DNA's shape: two strands twisted around each other, with sugar-phosphate backbones outside and paired bases inside like ladder rungs." },
+    { "front": "What was Photo 51?", "back": "An X-ray diffraction image of DNA taken in 1952 in Rosalind Franklin's lab, whose X-shaped pattern revealed a helix." },
+    { "front": "What are Chargaff's rules?", "back": "In DNA the amount of A equals the amount of T, and the amount of G equals the amount of C, which base pairing explains." }
+  ]
+}

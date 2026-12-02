@@ -1,0 +1,75 @@
+{
+  "id": "alphafold-2",
+  "n": 39,
+  "year": 2021,
+  "title": "Highly accurate protein structure prediction with AlphaFold",
+  "authors": "John Jumper, Richard Evans, Alexander Pritzel and colleagues at DeepMind, with Demis Hassabis",
+  "field": "biotech",
+  "hook": "A neural network learned to predict the 3D shape of a protein from its sequence of letters, solving in hours what could take a lab years.",
+  "story": [
+    "Every protein starts as a string of amino acids, a sequence spelled out by a gene. It then folds, in a fraction of a second, into an intricate 3D shape, and that shape decides what it does. Working out a shape experimentally, by X-ray crystallography or electron microscopy, can take months or years. After decades of work, scientists had solved roughly a hundred thousand unique structures, a tiny fraction of the hundreds of millions of known protein sequences.",
+    "Since 1994, a contest called **CASP** had challenged teams to predict structures that had been solved in labs but not yet published. Progress was slow. Then in 2018 a team from DeepMind, the London AI lab behind the Go-playing AlphaGo, entered and won with the first AlphaFold. They went back and rebuilt the system from scratch.",
+    "At CASP14 in late 2020, **AlphaFold 2** produced predictions so accurate that for most targets they were competitive with experimental structures. The contest's co-founder John Moult said the problem had, in a meaningful sense, been solved. The team, led by **John Jumper** under **Demis Hassabis**, published the method in Nature in July 2021, released the code, and with the European Bioinformatics Institute began giving away predicted structures for free.",
+    "By 2022 the AlphaFold database held predictions for over 200 million proteins, nearly every one known to science. In 2024 Hassabis and Jumper shared the Nobel Prize in Chemistry with David Baker, who designs new proteins by computer."
+  ],
+  "idea": [
+    "AlphaFold starts by gathering clues. It searches databases for related sequences from other species and lines them up. Where two positions in a protein tend to mutate together across evolution, they are probably touching in the folded shape.",
+    "A deep network built around **attention**, the same family of ideas as the transformers behind chatbots, repeatedly refines two pictures at once: a summary of the aligned sequences, and a map of how every pair of amino acids relates. A structure module then turns that map into 3D coordinates for every atom, and the whole thing is refined a few times.",
+    "Crucially, it also outputs a confidence score for each part of the prediction, so scientists know which regions to trust and which to treat with caution."
+  ],
+  "why": [
+    "Researchers across the world use AlphaFold predictions daily: to understand diseases, design enzymes that break down plastic, study neglected tropical parasites and choose drug targets. Many say it cut months off projects before they even reached the lab.",
+    "It was the moment many scientists started taking AI seriously as a tool for discovery, not just for images and text. Its successor, AlphaFold 3 (2024), predicts how proteins fit together with DNA, RNA and drug-like molecules, and DeepMind spun out Isomorphic Labs to design medicines with it.",
+    "It also shows why data matters: AlphaFold was trained on the Protein Data Bank, half a century of painstaking, openly shared lab structures. Without that public data, there would have been nothing to learn from."
+  ],
+  "read": {
+    "title": "Jumper et al. 2021, Nature volume 596 (open access)",
+    "url": "https://www.nature.com/articles/s41586-021-03819-2",
+    "note": "Free to read. The abstract, the first page and Figure 1 (accuracy at CASP14) tell the story. Figure 3 sketches the architecture; the full method is in a long supplement you can safely skip."
+  },
+  "watch": [
+    { "yt": "gg7WjuFs8F4", "title": "AlphaFold: The making of a scientific breakthrough", "by": "Google DeepMind", "mins": 8 },
+    { "yt": "P_fHJIYENdI", "title": "AlphaFold: The Most Useful Thing AI Has Ever Done", "by": "Veritasium", "mins": 25 },
+    { "yt": "FYVf0bRgO5Q", "title": "DeepMind AlphaFold: The Nobel Prize Winner!", "by": "Two Minute Papers", "mins": 18 }
+  ],
+  "recall": [
+    {
+      "q": "What problem does AlphaFold solve?",
+      "options": [
+        "Reading the letters of a genome",
+        "Predicting a protein's 3D shape from its amino-acid sequence",
+        "Designing vaccines automatically",
+        "Counting cells in a microscope image"
+      ],
+      "answer": 1,
+      "why": "This is the structure prediction part of the protein folding problem, open for about 50 years."
+    },
+    {
+      "q": "What clue from evolution does AlphaFold exploit?",
+      "options": [
+        "Older proteins are always bigger",
+        "Proteins from different species never change",
+        "Positions that mutate together across related species are probably in contact in the folded protein",
+        "Evolution sorts proteins by colour"
+      ],
+      "answer": 2,
+      "why": "Co-evolution leaves fingerprints of 3D contacts in sequence alignments, which the network learns to read."
+    },
+    {
+      "q": "Why does AlphaFold's confidence score matter?",
+      "options": [
+        "It tells scientists which parts of a prediction to trust, so they don't build experiments on the shaky parts",
+        "It ranks proteins by importance",
+        "It shows how fast the computer ran",
+        "It guarantees the prediction is correct"
+      ],
+      "answer": 0,
+      "why": "A model that knows when it is unsure is far more useful in science than one that is confidently wrong."
+    }
+  ],
+  "cards": [
+    { "front": "What is CASP?", "back": "Critical Assessment of protein Structure Prediction: a contest held every two years since 1994 where teams predict structures that have been solved but not yet published." },
+    { "front": "What data was AlphaFold trained on?", "back": "Experimentally solved structures from the Protein Data Bank, a public archive built up by labs worldwide since 1971." },
+    { "front": "What did AlphaFold 3 add?", "back": "Released in 2024, it predicts complexes of proteins with DNA, RNA, small molecules and other proteins, which matters for drug design." }
+  ]
+}

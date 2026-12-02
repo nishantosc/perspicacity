@@ -1,0 +1,75 @@
+{
+  "id": "crispr-cas9",
+  "n": 38,
+  "year": 2012,
+  "title": "A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity",
+  "authors": "Martin Jinek, Krzysztof Chylinski, Ines Fonfara, Michael Hauer, Jennifer A. Doudna and Emmanuelle Charpentier",
+  "field": "biotech",
+  "hook": "Two scientists studying how bacteria fight viruses found a pair of molecular scissors that could be told, with a short strand of RNA, exactly where to cut any DNA.",
+  "story": [
+    "For years, microbiologists had puzzled over strange repeated patterns in bacterial DNA, separated by short unique spacers. By the late 2000s it had become clear that the spacers were snippets of viral DNA: a memory of past infections. Bacteria used this memory, called **CRISPR**, to recognise and destroy the same viruses if they attacked again. It was an immune system, and almost nobody outside the field cared.",
+    "**Emmanuelle Charpentier**, a French microbiologist then working in Sweden, was studying the bacterium that causes strep throat. Her team had discovered a small RNA called tracrRNA that was essential to its CRISPR system. In 2011, at a conference in Puerto Rico, she met **Jennifer Doudna**, an RNA structural biologist at the University of California, Berkeley. They decided to work out exactly how the system's cutting protein, **Cas9**, found its target.",
+    "Working between the two labs, postdoc Martin Jinek and student Krzysztof Chylinski showed that Cas9 is guided by two RNAs working together, and that it slices both strands of DNA at a spot matching the guide. Then came the leap: they fused the two RNAs into a single **guide RNA** and showed that by changing its sequence, they could make Cas9 cut a DNA target of their choosing. The paper was published online in Science in June 2012.",
+    "Within months, groups including Feng Zhang's at the Broad Institute and George Church's at Harvard showed CRISPR editing in human cells, and a bitter patent fight followed. In 2020 Charpentier and Doudna won the Nobel Prize in Chemistry. In 2023 the first CRISPR-based medicine, Casgevy for sickle cell disease, was approved."
+  ],
+  "idea": [
+    "Cas9 is a protein that cuts DNA. On its own it does not know where to cut; it carries a short **guide RNA** whose roughly 20 letters match the target DNA sequence.",
+    "When Cas9 finds DNA that pairs with its guide, next to a short tag sequence the system needs, it snips both strands. To aim it somewhere new, you only need to write a new guide: that is what **programmable** means.",
+    "Once the DNA is cut, the cell rushes to repair it. Repairs often disrupt the gene, switching it off, or, if a template is supplied, can be steered to write in a new sequence. CRISPR turned gene editing from a months-long craft into something closer to find-and-replace."
+  ],
+  "why": [
+    "CRISPR is now a standard tool in labs worldwide, used to switch genes off one by one to learn what they do, build disease models and screen thousands of genes at once.",
+    "It reached patients in 2023, when Casgevy was approved for sickle cell disease and beta thalassaemia. Newer variants called base editors and prime editors change single letters without cutting both strands, and in 2025 a baby in the US was treated with a gene editor personalised for his own rare mutation.",
+    "Its power raised hard questions too. In 2018 He Jiankui used CRISPR on human embryos that became babies, an experiment condemned worldwide, which pushed scientists to draw clearer lines around heritable editing."
+  ],
+  "read": {
+    "title": "Jinek et al. 2012, Science volume 337 (free author manuscript on PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6286148/",
+    "note": "Dense biochemistry, but the abstract and the final paragraph are readable and make the big claim plainly. Look at the figure showing the single chimeric guide RNA; skip the gel images."
+  },
+  "watch": [
+    { "yt": "TdBAHexVYzc", "title": "How CRISPR lets us edit our DNA", "by": "Jennifer Doudna, TED", "mins": 16 },
+    { "yt": "6tw_JVz_IEc", "title": "How CRISPR lets you edit DNA", "by": "TED-Ed (Andrea M. Henle)", "mins": 5 },
+    { "yt": "KSrSIErIxMQ", "title": "Nobel Lecture: Jennifer Doudna, Nobel Prize in Chemistry 2020", "by": "Nobel Prize", "mins": 32 }
+  ],
+  "recall": [
+    {
+      "q": "What does CRISPR do in bacteria naturally?",
+      "options": [
+        "It helps bacteria digest sugar",
+        "It acts as an immune memory, storing snippets of viral DNA so the bacterium can recognise and cut those viruses later",
+        "It lets bacteria swim",
+        "It makes bacteria resistant to antibiotics"
+      ],
+      "answer": 1,
+      "why": "The gene-editing tool was borrowed from a bacterial defence system against viruses."
+    },
+    {
+      "q": "What was the key engineering step in the 2012 paper?",
+      "options": [
+        "Fusing the two natural RNAs into one programmable guide RNA that could aim Cas9 at a chosen DNA target",
+        "Discovering DNA",
+        "Inventing a new microscope",
+        "Editing a human embryo"
+      ],
+      "answer": 0,
+      "why": "A single guide you can rewrite at will is what made CRISPR simple enough for labs everywhere to use."
+    },
+    {
+      "q": "After Cas9 cuts DNA, what actually changes the gene?",
+      "options": [
+        "Cas9 rewrites the letters itself",
+        "The guide RNA becomes part of the DNA",
+        "The cell's own repair machinery, which can disrupt the gene or copy in a supplied template",
+        "Nothing; the cut heals perfectly every time"
+      ],
+      "answer": 2,
+      "why": "Cas9 only makes the break; the edit comes from how the cell repairs it."
+    }
+  ],
+  "cards": [
+    { "front": "What is a guide RNA?", "back": "A short RNA, about 20 letters of which match the target DNA, that tells Cas9 where to cut. Change the guide and you change the target." },
+    { "front": "Who won the 2020 Nobel Prize in Chemistry?", "back": "Emmanuelle Charpentier and Jennifer Doudna, for developing CRISPR-Cas9 as a method for genome editing." },
+    { "front": "What are base editors?", "back": "Newer CRISPR-based tools that chemically change a single DNA letter without cutting both strands, making some edits cleaner and safer." }
+  ]
+}
