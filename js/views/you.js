@@ -3,7 +3,7 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { deckStats } from '../srs.js';
 import { voices, canSpeak, speakOnce, listenBar, rankedVoices, voiceScore } from '../listen.js';
-import { STUDIO_VOICES, loadStudio, studioSupported } from '../studio-voice.js';
+import { STUDIO_VOICES, loadStudio, studioSupported, studioTest } from '../studio-voice.js';
 import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
 import { applyTheme } from '../theme.js';
 
@@ -297,10 +297,17 @@ function listenSettings() {
   const fill = () => { const vs = rankedVoices(); sel.replaceChildren(h('option', { value: '' }, 'Automatic (best available)'), ...vs.map(v => h('option', { value: v.name, selected: store.get().settings.voice === v.name }, `${voiceScore(v) >= 40 ? '★ ' : ''}${v.name} (${v.lang})`))); };
   fill(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = fill;
   return h('section', { class: 'card stack settings' }, h('h2', {}, 'Listen mode'),
-    h('p', { class: 'muted small' }, 'Papers, cases, missions, the library and the timeline have a Listen button. For the most natural sound pick Studio voice. For device voices: on Edge choose an Online (Natural) voice; on Android use Google voices; on iPhone download an Enhanced or Premium voice in Settings, Accessibility, Spoken content.'),
+    h('p', { class: 'muted small' }, 'Papers, cases, missions, the library and the timeline have a Listen button. Best free options: on a laptop, open the site in Microsoft Edge and pick an Online (Natural) device voice (they sound human and start instantly); on Android, Google voices; on iPhone, download an Enhanced or Premium voice in Settings, Accessibility, Spoken content. Studio voice runs a neural model on your own device; it needs a reasonably fast processor.'),
     choice('Voice engine', 'voiceEngine', [['studio', 'Studio voice (natural, neural)'], ['device', 'Device voice (built in)'], ['ask', 'Device voice, offer Studio']], 'Studio runs a neural voice model on your device: about 90 MB once, then offline and free. Device voices depend on your phone or browser (★ marks the better ones).'),
     choice('Studio voice', 'studioVoice', STUDIO_VOICES, 'Used when the engine is Studio.'),
-    choice('Studio engine', 'studioDevice', [['auto', 'Automatic (graphics card, falls back if it crackles)'], ['cpu', 'Processor (most reliable)'], ['gpu', 'Graphics card (fastest)']], 'If the studio voice crackles, choose Processor. Takes effect after reloading the page.'),
+    choice('Studio engine', 'studioDevice', [['cpu', 'Processor (reliable, recommended)'], ['gpu', 'Graphics card (faster, can sound robotic on some devices)']], 'If the voice sounds robotic or crackly, use Processor.'),
+    choice('Studio quality', 'studioQuality', [['q8', 'Standard (about 90 MB)'], ['fp32', 'Highest (about 330 MB, cleanest sound, slower)']], 'Highest uses the full-precision model: clearer, but needs a faster device.'),
+    (() => { const out = h('p', { class: 'muted small' }); return h('div', { class: 'stack' }, h('div', { class: 'row' }, h('button', { class: 'btn', onclick: async e => {
+      const b = e.currentTarget; b.disabled = true;
+      try { const r = await studioTest(t => { out.textContent = t; }); const x = r.rtf ? (1 / r.rtf) : 0;
+        out.textContent = x ? `Done on the ${r.device === 'gpu' ? 'graphics card' : 'processor'}. This device speaks ${x.toFixed(1)}× faster than real time${x < 1.3 ? ', so long paragraphs are prepared fully before speaking (a short pause, then smooth playback). If it still stutters, use Standard quality or your device voice.' : '. Playback should be smooth.'}` : 'Done.'; }
+      catch (err) { out.textContent = 'The studio voice could not run here: ' + (err.message || err) + '. Use the device voice instead.'; }
+      b.disabled = false; } }, icon('player-play'), 'Test the studio voice')), out); })(),
     h('div', { class: 'set-row' }, h('div', {}, 'Device voice'), sel),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Downloading…'; loadStudio(p => { b.textContent = `Downloading ${p}%`; }).then(() => { b.textContent = 'Studio voice ready'; toast('Studio voice downloaded'); }).catch(err => { b.disabled = false; b.textContent = 'Retry download'; toast('Download failed: ' + (err.message || err)); }); } }, icon('download'), 'Download studio voice now')),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speakOnce('This is how Perspicacity will sound when it reads to you.') }, icon('volume'), 'Test voice')));

@@ -95,4 +95,12 @@ window.addEventListener('hashchange', render);
 applyTheme();
 render();
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(reg => {
+  const offer = () => {
+    if (document.querySelector('.update-toast')) return;
+    const t = h('div', { class: 'update-toast', role: 'status' }, icon('refresh'), ' A new version is ready ', h('button', { class: 'btn small primary', onclick: () => location.reload() }, 'Reload'));
+    document.body.append(t);
+  };
+  reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) offer(); }); });
+  setInterval(() => reg.update().catch(() => { }), 30 * 60 * 1000);
+}).catch(() => { });

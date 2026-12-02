@@ -91,7 +91,7 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
       if (!studioReady()) pos.textContent = 'Preparing studio voice…';
       loadStudio(pct => { if (my === token) pos.textContent = `Downloading studio voice ${pct}% (one time only)`; })
         .then(() => { if (my !== token) return; refresh(); studioSpeak(parts, { voice: store.get().settings.studioVoice || 'af_heart', speed: rate(), onEnd: nextBlock,
-          onError: e => { toast('Studio voice failed, using device voice: ' + (e.message || e)); store.update(s => { s.settings.voiceEngine = 'device'; }); if (playing && my === token) speakFrom(i); } }); })
+          onError: e => { toast('Switched to your device voice: ' + (e.message || e) + '. Tip: Microsoft Edge has natural-sounding voices.'); store.update(s => { s.settings.voiceEngine = 'device'; }); if (playing && my === token) speakFrom(i); } }); })
         .catch(e => { if (my !== token) return; toast('Could not load the studio voice (' + (e.message || 'network') + '). Using your device voice.'); store.update(s => { s.settings.voiceEngine = 'device'; }); speakFrom(i); });
       refresh();
       return;
