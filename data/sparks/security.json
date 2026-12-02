@@ -1,0 +1,917 @@
+{
+  "field": "security",
+  "sparks": [
+    {
+      "id": "sec-001",
+      "fact": "The 1988 Morris worm, written by Cornell grad student Robert Tappan Morris, is commonly estimated to have infected about 6,000 machines, based on a rough guess that it hit one in ten of the roughly 60,000 computers then on the internet.",
+      "q": "What fraction of internet computers did the Morris worm roughly infect?",
+      "options": [
+        "About 1 in 1,000",
+        "About half",
+        "About 1 in 10"
+      ],
+      "answer": 2,
+      "why": "A bug made it re-infect machines far too often, slowing them to a crawl.",
+      "source": {
+        "title": "Morris worm (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Morris_worm"
+      }
+    },
+    {
+      "id": "sec-002",
+      "fact": "Robert Tappan Morris became the first person convicted under the US Computer Fraud and Abuse Act; he later co-founded Y Combinator and became an MIT professor.",
+      "q": "What did Morris later co-found?",
+      "options": [
+        "Y Combinator",
+        "Google",
+        "Netscape"
+      ],
+      "answer": 0,
+      "why": "His career recovered dramatically after the 1988 worm.",
+      "source": {
+        "title": "Robert Tappan Morris (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Robert_Tappan_Morris"
+      }
+    },
+    {
+      "id": "sec-003",
+      "fact": "Creeper, an experimental 1971 program on ARPANET, hopped between computers displaying a cheeky 'catch me if you can' message; Reaper was written to chase and delete it, arguably the first antivirus.",
+      "q": "What was Reaper built to do?",
+      "options": [
+        "Spread spam",
+        "Delete the Creeper program",
+        "Steal passwords"
+      ],
+      "answer": 1,
+      "why": "Creeper was a harmless experiment, but it showed self-moving programs were possible.",
+      "source": {
+        "title": "Creeper and Reaper (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Creeper_and_Reaper"
+      }
+    },
+    {
+      "id": "sec-004",
+      "fact": "Brain, the first virus for IBM PCs (1986), was written by two brothers in Lahore, Pakistan, who put their names, address and phone number inside it.",
+      "q": "What unusual thing did the Brain virus contain?",
+      "options": [
+        "Its authors' real address and phone number",
+        "A video game",
+        "A bitcoin wallet"
+      ],
+      "answer": 0,
+      "why": "The Alvi brothers said they wrote it to deter piracy of their medical software.",
+      "source": {
+        "title": "Brain (computer virus) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Brain_(computer_virus)"
+      }
+    },
+    {
+      "id": "sec-005",
+      "fact": "The ILOVEYOU worm of May 2000 arrived as an email 'love letter' attachment and spread to millions of Windows PCs within days, causing billions of dollars in damage.",
+      "q": "How did ILOVEYOU trick people?",
+      "options": [
+        "It posed as a bank alert",
+        "It looked like a love letter attachment",
+        "It came on free USB sticks"
+      ],
+      "answer": 1,
+      "why": "It exploited curiosity, then mailed itself to everyone in the victim's address book.",
+      "source": {
+        "title": "ILOVEYOU (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ILOVEYOU"
+      }
+    },
+    {
+      "id": "sec-006",
+      "fact": "Stuxnet, discovered in 2010, was malware that physically damaged Iranian uranium-enrichment centrifuges by secretly changing their spin speeds while showing operators normal readings.",
+      "q": "What did Stuxnet sabotage?",
+      "options": [
+        "Bank ATMs",
+        "Airline bookings",
+        "Nuclear centrifuges"
+      ],
+      "answer": 2,
+      "why": "It is widely seen as the first known digital weapon to cause physical destruction.",
+      "source": {
+        "title": "Stuxnet (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stuxnet"
+      }
+    },
+    {
+      "id": "sec-007",
+      "fact": "The 2017 WannaCry ransomware outbreak was halted when researcher Marcus Hutchins registered an odd unregistered domain name found in its code, which turned out to be a kill switch.",
+      "q": "What stopped WannaCry spreading?",
+      "options": [
+        "Microsoft shutting down the internet",
+        "Registering a domain that acted as a kill switch",
+        "Paying the ransom"
+      ],
+      "answer": 1,
+      "why": "The worm checked whether that domain existed; once it did, new infections stopped.",
+      "source": {
+        "title": "WannaCry ransomware attack (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack"
+      }
+    },
+    {
+      "id": "sec-008",
+      "fact": "Heartbleed (2014) was a bug in OpenSSL that let anyone ask a server to 'echo' data and receive up to 64 KB of its memory, possibly including passwords and private keys.",
+      "q": "What did Heartbleed leak?",
+      "options": [
+        "Only usernames",
+        "Printer settings",
+        "Chunks of a server's memory"
+      ],
+      "answer": 2,
+      "why": "A missing length check in the heartbeat feature caused it.",
+      "source": {
+        "title": "Heartbleed (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Heartbleed"
+      }
+    },
+    {
+      "id": "sec-009",
+      "fact": "Polish mathematician Marian Rejewski first broke the German Enigma cipher in 1932, years before Bletchley Park; Poland shared its methods with Britain and France in 1939.",
+      "q": "Who first broke Enigma?",
+      "options": [
+        "Polish cryptologists led by Marian Rejewski",
+        "Alan Turing alone",
+        "American codebreakers in 1944"
+      ],
+      "answer": 0,
+      "why": "Bletchley Park built on the Polish work to break Enigma at scale.",
+      "source": {
+        "title": "Marian Rejewski (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Marian_Rejewski"
+      }
+    },
+    {
+      "id": "sec-010",
+      "fact": "Enigma's reflector meant a letter could never be encrypted as itself, a small design quirk that codebreakers exploited to rule out huge numbers of possible settings.",
+      "q": "What was Enigma's famous flaw?",
+      "options": [
+        "It only had 10 settings",
+        "It printed the key on each message",
+        "No letter ever encrypted to itself"
+      ],
+      "answer": 2,
+      "why": "Knowing where a guessed word could NOT sit helped narrow down the settings.",
+      "source": {
+        "title": "Enigma machine (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Enigma_machine"
+      }
+    },
+    {
+      "id": "sec-011",
+      "fact": "A three-rotor military Enigma with plugboard had nearly 159 quintillion possible settings, about 67 bits of key.",
+      "q": "About how many settings did a military Enigma have?",
+      "options": [
+        "About 159 quintillion",
+        "About 159 thousand",
+        "About 159 million"
+      ],
+      "answer": 0,
+      "why": "Huge numbers weren't enough: procedural mistakes and design quirks let it be broken.",
+      "source": {
+        "title": "Enigma machine (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Enigma_machine"
+      }
+    },
+    {
+      "id": "sec-012",
+      "fact": "Julius Caesar reportedly protected messages by shifting each letter three places down the alphabet, so A became D.",
+      "q": "In the classic Caesar cipher, what does A become?",
+      "options": [
+        "B",
+        "D",
+        "Z"
+      ],
+      "answer": 1,
+      "why": "With only 25 possible shifts, it can be broken by trying them all.",
+      "source": {
+        "title": "Caesar cipher (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Caesar_cipher"
+      }
+    },
+    {
+      "id": "sec-013",
+      "fact": "The RSA encryption system was published in 1977 by Rivest, Shamir and Adleman, but GCHQ's Clifford Cocks had found an equivalent method in 1973; it stayed classified until 1997.",
+      "q": "Who secretly invented RSA-style encryption first?",
+      "options": [
+        "Clifford Cocks at GCHQ",
+        "The NSA in 1950",
+        "IBM in 1965"
+      ],
+      "answer": 0,
+      "why": "Public-key cryptography was discovered twice: once in secret, once in public.",
+      "source": {
+        "title": "RSA (cryptosystem) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/RSA_(cryptosystem)"
+      }
+    },
+    {
+      "id": "sec-014",
+      "fact": "Diffie–Hellman key exchange (1976) lets two strangers agree on a shared secret over a public channel that eavesdroppers can watch completely.",
+      "q": "What does Diffie–Hellman let two parties do?",
+      "options": [
+        "Send messages faster",
+        "Agree on a secret key in public",
+        "Compress files"
+      ],
+      "answer": 1,
+      "why": "It relies on maths that is easy one way and very hard to reverse.",
+      "source": {
+        "title": "Diffie–Hellman key exchange (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange"
+      }
+    },
+    {
+      "id": "sec-015",
+      "fact": "Hacker Kevin Mitnick, once the most wanted computer criminal in the US, relied heavily on social engineering, tricking people into handing over passwords; he later became a security consultant.",
+      "q": "What was Mitnick's favourite technique?",
+      "options": [
+        "Quantum computing",
+        "Breaking AES",
+        "Social engineering"
+      ],
+      "answer": 2,
+      "why": "People are often the weakest link in security.",
+      "source": {
+        "title": "Kevin Mitnick (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kevin_Mitnick"
+      }
+    },
+    {
+      "id": "sec-016",
+      "fact": "In the 1970s 'phone phreaks' discovered that a 2,600 Hz tone could seize control of long-distance phone lines, and a toy whistle from Cap'n Crunch cereal produced it.",
+      "q": "What made the 2,600 Hz tone famous?",
+      "options": [
+        "A Beatles song",
+        "A cereal box toy whistle",
+        "A NASA radio"
+      ],
+      "answer": 1,
+      "why": "John Draper earned the nickname 'Captain Crunch' from it.",
+      "source": {
+        "title": "John Draper (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/John_Draper"
+      }
+    },
+    {
+      "id": "sec-017",
+      "fact": "Year after year, '123456' tops lists of the most commonly used passwords found in data breaches.",
+      "q": "Which password regularly tops 'most common' lists?",
+      "options": [
+        "qwerty123!",
+        "letmein2024",
+        "123456"
+      ],
+      "answer": 2,
+      "why": "Attackers try common passwords first, so these fall in seconds.",
+      "source": {
+        "title": "List of the most common passwords (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/List_of_the_most_common_passwords"
+      }
+    },
+    {
+      "id": "sec-018",
+      "fact": "The word 'spam' for junk messages comes from a Monty Python sketch in which a chorus of Vikings drowns out conversation by singing 'Spam' over and over.",
+      "q": "Where does the term 'spam' come from?",
+      "options": [
+        "A Monty Python sketch",
+        "An acronym for 'Send Phony Ads to Millions'",
+        "An early antivirus brand"
+      ],
+      "answer": 0,
+      "why": "Like the singing Vikings, junk messages drown out everything else.",
+      "source": {
+        "title": "Spamming (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Spamming"
+      }
+    },
+    {
+      "id": "sec-019",
+      "fact": "In 1978 DEC marketer Gary Thuerk sent an ad for computers to about 400 ARPANET users at once, now considered the first spam email.",
+      "q": "What did the first spam email advertise?",
+      "options": [
+        "Diet pills",
+        "A lottery",
+        "DEC computers"
+      ],
+      "answer": 2,
+      "why": "It caused complaints but reportedly also sold some machines.",
+      "source": {
+        "title": "Gary Thuerk (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gary_Thuerk"
+      }
+    },
+    {
+      "id": "sec-020",
+      "fact": "CAPTCHA stands for 'Completely Automated Public Turing test to tell Computers and Humans Apart'.",
+      "q": "What does the 'T' in CAPTCHA refer to?",
+      "options": [
+        "Turing test",
+        "Trust",
+        "Token"
+      ],
+      "answer": 0,
+      "why": "It is a reverse Turing test: a computer judges whether you're human.",
+      "source": {
+        "title": "CAPTCHA (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/CAPTCHA"
+      }
+    },
+    {
+      "id": "sec-021",
+      "fact": "reCAPTCHA used the words people typed to prove they were human to help digitise books and the New York Times archive, one squiggly word at a time.",
+      "q": "What extra job did old reCAPTCHA puzzles do?",
+      "options": [
+        "Mined bitcoin",
+        "Helped digitise old books",
+        "Trained weather models"
+      ],
+      "answer": 1,
+      "why": "Millions of users collectively transcribed words that OCR software couldn't read.",
+      "source": {
+        "title": "reCAPTCHA (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/reCAPTCHA"
+      }
+    },
+    {
+      "id": "sec-022",
+      "fact": "The 2017 Equifax breach exposed personal data of about 147 million people, and attackers got in through a known flaw in Apache Struts web software that had a patch available about two months earlier.",
+      "q": "Why was the Equifax breach so preventable?",
+      "options": [
+        "A patch for the flaw already existed",
+        "The password was 'password'",
+        "A laptop was left on a train"
+      ],
+      "answer": 0,
+      "why": "Unpatched software is one of the most common ways in.",
+      "source": {
+        "title": "2017 Equifax data breach (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2017_Equifax_data_breach"
+      }
+    },
+    {
+      "id": "sec-023",
+      "fact": "A 2013 breach at Yahoo affected all of its roughly 3 billion user accounts, the largest known data breach.",
+      "q": "How many Yahoo accounts were affected by the 2013 breach?",
+      "options": [
+        "About 3 million",
+        "About 3 billion",
+        "About 300 million"
+      ],
+      "answer": 1,
+      "why": "Yahoo only revealed the full scale in 2017.",
+      "source": {
+        "title": "Yahoo data breaches (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Yahoo_data_breaches"
+      }
+    },
+    {
+      "id": "sec-024",
+      "fact": "In the 2020 SolarWinds hack, attackers hid a backdoor inside a routine update of network-monitoring software, which about 18,000 customers installed, including US government agencies.",
+      "q": "How did the SolarWinds attackers get in?",
+      "options": [
+        "By guessing passwords",
+        "Through a USB stick",
+        "Through a poisoned software update"
+      ],
+      "answer": 2,
+      "why": "Supply-chain attacks abuse trusted updates to reach many victims at once.",
+      "source": {
+        "title": "2020 United States federal government data breach (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2020_United_States_federal_government_data_breach"
+      }
+    },
+    {
+      "id": "sec-025",
+      "fact": "Log4Shell, found in December 2021, let attackers run code on servers just by getting a crafted text string logged, and it received the maximum severity score of 10.",
+      "q": "What made Log4Shell so dangerous?",
+      "options": [
+        "It only affected one website",
+        "Logging a crafted string could run attacker code",
+        "It required physical access"
+      ],
+      "answer": 1,
+      "why": "The Log4j library was embedded in a huge number of Java applications.",
+      "source": {
+        "title": "Log4Shell (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Log4Shell"
+      }
+    },
+    {
+      "id": "sec-026",
+      "fact": "In 2024 Microsoft engineer Andres Freund was chasing a small performance slowdown, noticed SSH logins using unexpectedly high CPU, and uncovered a backdoor deliberately planted in the widely used xz compression tool.",
+      "q": "What first tipped off Andres Freund to the xz backdoor?",
+      "options": [
+        "An antivirus alert",
+        "A tip from the attacker",
+        "SSH logins were oddly slow and CPU-hungry"
+      ],
+      "answer": 2,
+      "why": "The attacker had spent years gaining trust as an open-source maintainer.",
+      "source": {
+        "title": "XZ Utils backdoor (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor"
+      }
+    },
+    {
+      "id": "sec-027",
+      "fact": "Meltdown and Spectre (2018) showed that CPUs' speed trick of guessing ahead, speculative execution, could leak secrets from memory that programs should never see.",
+      "q": "What CPU feature did Spectre and Meltdown exploit?",
+      "options": [
+        "Speculative execution",
+        "The cooling fan",
+        "Integrated graphics"
+      ],
+      "answer": 0,
+      "why": "A performance optimisation turned into a security hole in billions of chips.",
+      "source": {
+        "title": "Meltdown (security vulnerability) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Meltdown_(security_vulnerability)"
+      }
+    },
+    {
+      "id": "sec-028",
+      "fact": "Rowhammer: repeatedly reading the same rows of DRAM memory very fast can flip bits in neighbouring rows, which researchers turned into real attacks.",
+      "q": "What does a Rowhammer attack do?",
+      "options": [
+        "Overheats the CPU",
+        "Erases the hard drive",
+        "Flips bits in nearby memory rows"
+      ],
+      "answer": 2,
+      "why": "Memory cells are packed so closely that electrical interference leaks between them.",
+      "source": {
+        "title": "Row hammer (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Row_hammer"
+      }
+    },
+    {
+      "id": "sec-029",
+      "fact": "The 2016 Mirai botnet hijacked hundreds of thousands of cameras and routers still using default passwords and knocked major sites like Twitter and Netflix offline for many users.",
+      "q": "What made Mirai's devices easy to hijack?",
+      "options": [
+        "Factory default passwords",
+        "Quantum attacks",
+        "They had no internet connection"
+      ],
+      "answer": 0,
+      "why": "Its creators had originally aimed it at rival Minecraft servers.",
+      "source": {
+        "title": "Mirai (malware) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mirai_(malware)"
+      }
+    },
+    {
+      "id": "sec-030",
+      "fact": "In 2016 hackers used the SWIFT network to try to steal nearly $1 billion from Bangladesh's central bank account in New York; a payment was flagged partly because a recipient name was misspelled 'fandation'.",
+      "q": "What helped stop part of the Bangladesh Bank heist?",
+      "options": [
+        "A power cut",
+        "A spelling mistake",
+        "An AI fraud detector"
+      ],
+      "answer": 1,
+      "why": "About $81 million still vanished, much of it through casinos in the Philippines.",
+      "source": {
+        "title": "Bangladesh Bank robbery (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bangladesh_Bank_robbery"
+      }
+    },
+    {
+      "id": "sec-031",
+      "fact": "The EternalBlue exploit, developed by the NSA and leaked in 2017 by a group called the Shadow Brokers, powered both WannaCry and NotPetya.",
+      "q": "Who originally developed EternalBlue?",
+      "options": [
+        "The NSA",
+        "A teenage hacker",
+        "Microsoft"
+      ],
+      "answer": 0,
+      "why": "Stockpiled government exploits can cause havoc once they leak.",
+      "source": {
+        "title": "EternalBlue (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/EternalBlue"
+      }
+    },
+    {
+      "id": "sec-032",
+      "fact": "The one-time pad is mathematically proven unbreakable, provided the key is truly random, as long as the message, kept secret and never reused.",
+      "q": "When does a one-time pad stay unbreakable?",
+      "options": [
+        "If the message is short",
+        "If the random key is never reused",
+        "If it uses a computer"
+      ],
+      "answer": 1,
+      "why": "Reusing a pad even once can let attackers recover messages.",
+      "source": {
+        "title": "One-time pad (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/One-time_pad"
+      }
+    },
+    {
+      "id": "sec-033",
+      "fact": "In 2017 Google and CWI Amsterdam produced two different PDF files with the same SHA-1 hash, the first practical SHA-1 collision.",
+      "q": "What did the 2017 SHAttered attack produce?",
+      "options": [
+        "A faster SHA-1",
+        "A broken AES key",
+        "Two different files with the same SHA-1 hash"
+      ],
+      "answer": 2,
+      "why": "Hash functions must make collisions practically impossible; SHA-1 no longer does.",
+      "source": {
+        "title": "SHA-1 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/SHA-1"
+      }
+    },
+    {
+      "id": "sec-034",
+      "fact": "The Flame spy malware (2012) used an MD5 collision attack to forge a Microsoft code-signing certificate, letting it pose as a Windows update.",
+      "q": "How did Flame pass itself off as legitimate?",
+      "options": [
+        "Hid in a PDF",
+        "Forged a Microsoft certificate with an MD5 collision",
+        "Used a stolen employee badge"
+      ],
+      "answer": 1,
+      "why": "Weak hash functions can undermine the whole trust system.",
+      "source": {
+        "title": "Flame (malware) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Flame_(malware)"
+      }
+    },
+    {
+      "id": "sec-035",
+      "fact": "The 1998 CIH virus, also called Chernobyl, could overwrite a PC's BIOS chip, leaving some machines unable to boot at all.",
+      "q": "What made CIH especially destructive?",
+      "options": [
+        "It encrypted files for ransom",
+        "It sent spam",
+        "It could overwrite the BIOS"
+      ],
+      "answer": 2,
+      "why": "It was one of the first viruses to damage hardware-level firmware.",
+      "source": {
+        "title": "CIH (computer virus) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/CIH_(computer_virus)"
+      }
+    },
+    {
+      "id": "sec-036",
+      "fact": "The 1999 Melissa virus hid in a Word document posing as a list of website passwords; once opened in Outlook, it emailed itself to the first 50 people in the victim's address book.",
+      "q": "How did Melissa spread?",
+      "options": [
+        "Infected Word documents by email",
+        "Floppy disks",
+        "Bluetooth"
+      ],
+      "answer": 0,
+      "why": "Each victim sent it to 50 more, so infections multiplied fast, and messages seemed to come from friends.",
+      "source": {
+        "title": "Melissa (computer virus) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Melissa_(computer_virus)"
+      }
+    },
+    {
+      "id": "sec-037",
+      "fact": "The Code Red worm (2001) reached about 359,000 infected servers on 19 July 2001, six days after release, and was named after the Mountain Dew Code Red drink the researchers who analysed it were drinking.",
+      "q": "Why was the Code Red worm given its name?",
+      "options": [
+        "After a military alert",
+        "After its author",
+        "After a soft drink"
+      ],
+      "answer": 2,
+      "why": "It defaced websites with a 'Hacked By Chinese!' message.",
+      "source": {
+        "title": "Code Red (computer worm) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Code_Red_(computer_worm)"
+      }
+    },
+    {
+      "id": "sec-038",
+      "fact": "In 2003 the SQL Slammer worm, just 376 bytes long, infected most of its roughly 75,000 victims within 10 minutes.",
+      "q": "How small was SQL Slammer?",
+      "options": [
+        "376 bytes",
+        "37 megabytes",
+        "3.7 gigabytes"
+      ],
+      "answer": 0,
+      "why": "It fit in a single network packet, so it spread at blistering speed.",
+      "source": {
+        "title": "SQL Slammer (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/SQL_Slammer"
+      }
+    },
+    {
+      "id": "sec-039",
+      "fact": "SQL injection, where attackers sneak database commands into input fields, was first publicly documented in 1998 and still ranks among the most common web vulnerabilities.",
+      "q": "How does SQL injection work?",
+      "options": [
+        "Hackers inject liquid into servers",
+        "Input is treated as database commands",
+        "It breaks Wi-Fi encryption"
+      ],
+      "answer": 1,
+      "why": "Using parameterised queries instead of gluing strings together prevents it.",
+      "source": {
+        "title": "SQL injection (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/SQL_injection"
+      }
+    },
+    {
+      "id": "sec-040",
+      "fact": "NSO Group's Pegasus spyware has used 'zero-click' exploits that infect a phone without the owner tapping anything, for example via a crafted iMessage.",
+      "q": "What is a zero-click exploit?",
+      "options": [
+        "An attack needing no action from the victim",
+        "A free antivirus",
+        "A phishing link"
+      ],
+      "answer": 0,
+      "why": "Researchers found Pegasus on phones of journalists and activists.",
+      "source": {
+        "title": "Pegasus (spyware) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pegasus_(spyware)"
+      }
+    },
+    {
+      "id": "sec-041",
+      "fact": "In his 1984 Turing Award lecture, Ken Thompson showed that a compiler could be rigged to insert a backdoor into programs, including future copies of itself, leaving no trace in any source code.",
+      "q": "What did Ken Thompson warn could hide a backdoor?",
+      "options": [
+        "A monitor",
+        "A compiler",
+        "A keyboard"
+      ],
+      "answer": 1,
+      "why": "His talk 'Reflections on Trusting Trust' asks how far you can trust code you didn't write.",
+      "source": {
+        "title": "Backdoor (computing) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Backdoor_(computing)"
+      }
+    },
+    {
+      "id": "sec-042",
+      "fact": "Netscape launched one of the first bug bounty programs in 1995, paying people who found flaws in its browser.",
+      "q": "What does a bug bounty program do?",
+      "options": [
+        "Fines programmers for bugs",
+        "Sells malware",
+        "Pays people for reporting security flaws"
+      ],
+      "answer": 2,
+      "why": "Big tech firms now pay millions a year in bounties.",
+      "source": {
+        "title": "Bug bounty program (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bug_bounty_program"
+      }
+    },
+    {
+      "id": "sec-043",
+      "fact": "AES, the encryption standard protecting most of the world's data, was chosen by NIST in 2001 from an open contest; the winning design, Rijndael, came from Belgian cryptographers Joan Daemen and Vincent Rijmen.",
+      "q": "Where did the AES winning design come from?",
+      "options": [
+        "The NSA",
+        "Two Belgian cryptographers",
+        "IBM's research lab"
+      ],
+      "answer": 1,
+      "why": "Selecting it through a public contest built worldwide trust.",
+      "source": {
+        "title": "Advanced Encryption Standard (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
+      }
+    },
+    {
+      "id": "sec-044",
+      "fact": "In 1998 the Electronic Frontier Foundation built 'Deep Crack', a machine costing under $250,000 that found a DES encryption key in 56 hours, proving DES was too weak.",
+      "q": "What did Deep Crack prove?",
+      "options": [
+        "AES was broken",
+        "RSA was safe",
+        "DES keys could be brute-forced"
+      ],
+      "answer": 2,
+      "why": "DES's 56-bit key was simply too short.",
+      "source": {
+        "title": "EFF DES cracker (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/EFF_DES_cracker"
+      }
+    },
+    {
+      "id": "sec-045",
+      "fact": "The US government's 1993 Clipper chip would have given authorities a 'key escrow' backdoor to encrypted phone calls; public backlash and a flaw found by researcher Matt Blaze helped kill it.",
+      "q": "What did the Clipper chip include?",
+      "options": [
+        "A government backdoor via key escrow",
+        "A faster modem",
+        "A fingerprint reader"
+      ],
+      "answer": 0,
+      "why": "The debate over encryption backdoors continues today.",
+      "source": {
+        "title": "Clipper chip (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Clipper_chip"
+      }
+    },
+    {
+      "id": "sec-046",
+      "fact": "Shor's algorithm (1994) shows that a large enough quantum computer could factor huge numbers quickly, which would break RSA encryption.",
+      "q": "What could Shor's algorithm break?",
+      "options": [
+        "Hard drives",
+        "Wi-Fi signals",
+        "RSA encryption"
+      ],
+      "answer": 2,
+      "why": "This threat drives the switch to 'post-quantum' cryptography.",
+      "source": {
+        "title": "Shor's algorithm (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Shor's_algorithm"
+      }
+    },
+    {
+      "id": "sec-047",
+      "fact": "In August 2024 NIST published its first post-quantum cryptography standards, designed to resist attacks from future quantum computers.",
+      "q": "Why are post-quantum algorithms needed?",
+      "options": [
+        "Quantum computers could break today's public-key crypto",
+        "Classical computers are getting slower",
+        "The internet is running out of addresses"
+      ],
+      "answer": 0,
+      "why": "Data encrypted today could be stored and decrypted later.",
+      "source": {
+        "title": "Post-quantum cryptography (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography"
+      }
+    },
+    {
+      "id": "sec-048",
+      "fact": "Kerckhoffs's principle (1883): a cryptosystem should stay secure even if everything about it except the key is public.",
+      "q": "According to Kerckhoffs's principle, what must stay secret?",
+      "options": [
+        "The algorithm",
+        "Only the key",
+        "The inventor's name"
+      ],
+      "answer": 1,
+      "why": "'Security through obscurity' fails once the design leaks.",
+      "source": {
+        "title": "Kerckhoffs's principle (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kerckhoffs's_principle"
+      }
+    },
+    {
+      "id": "sec-049",
+      "fact": "In 1986 astronomer Clifford Stoll tracked down a spy ring selling secrets to the KGB, starting from a 75-cent accounting error on a Berkeley computer.",
+      "q": "What first led Clifford Stoll to a hacker?",
+      "options": [
+        "A 75-cent billing discrepancy",
+        "A virus alert",
+        "A phone call from the FBI"
+      ],
+      "answer": 0,
+      "why": "He told the story in his book The Cuckoo's Egg.",
+      "source": {
+        "title": "The Cuckoo's Egg (book) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/The_Cuckoo's_Egg_(book)"
+      }
+    },
+    {
+      "id": "sec-050",
+      "fact": "The 2014 Sony Pictures hack, attributed by the US to North Korea, leaked emails and unreleased films ahead of the comedy The Interview, which mocked Kim Jong-un.",
+      "q": "Which film was linked to the Sony Pictures hack?",
+      "options": [
+        "Avatar",
+        "The Interview",
+        "The Social Network"
+      ],
+      "answer": 1,
+      "why": "It was a rare case of a state-linked hack aimed at a film studio.",
+      "source": {
+        "title": "Sony Pictures hack (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sony_Pictures_hack"
+      }
+    },
+    {
+      "id": "sec-051",
+      "fact": "In July 2020 attackers hijacked about 130 high-profile Twitter accounts, including Barack Obama and Elon Musk, to push a bitcoin scam; the alleged mastermind was a 17-year-old from Florida.",
+      "q": "How did the 2020 Twitter attackers get in?",
+      "options": [
+        "Breaking HTTPS",
+        "Guessing celebrity passwords",
+        "Social engineering of Twitter employees"
+      ],
+      "answer": 2,
+      "why": "They tricked staff into giving access to internal admin tools.",
+      "source": {
+        "title": "2020 Twitter account hijacking (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2020_Twitter_account_hijacking"
+      }
+    },
+    {
+      "id": "sec-052",
+      "fact": "In 2021 a ransomware attack shut down Colonial Pipeline, which carries about 45% of the US East Coast's fuel; the firm paid about $4.4 million in bitcoin, most of which (in bitcoin terms) the US Justice Department later recovered.",
+      "q": "What did Colonial Pipeline carry?",
+      "options": [
+        "Internet traffic",
+        "Fuel for the US East Coast",
+        "Drinking water"
+      ],
+      "answer": 1,
+      "why": "It showed how ransomware can disrupt physical infrastructure.",
+      "source": {
+        "title": "Colonial Pipeline ransomware attack (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack"
+      }
+    },
+    {
+      "id": "sec-053",
+      "fact": "In the 2012 LinkedIn breach, nearly 6.5 million password hashes leaked, and because LinkedIn hadn't salted them they were easy to crack; in 2016 another 100 million hashed passwords surfaced.",
+      "q": "Why were LinkedIn's leaked passwords easy to crack?",
+      "options": [
+        "They were stored in plain sight on the homepage",
+        "They were all the same",
+        "They were unsalted fast hashes"
+      ],
+      "answer": 2,
+      "why": "Passwords should be salted and hashed with a slow algorithm like bcrypt.",
+      "source": {
+        "title": "2012 LinkedIn hack (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2012_LinkedIn_hack"
+      }
+    },
+    {
+      "id": "sec-054",
+      "fact": "Hackers stole about $1.5 billion in cryptocurrency from the exchange Bybit in February 2025, the largest crypto theft on record at the time; US investigators attributed it to North Korea.",
+      "q": "Who did US investigators blame for the Bybit hack?",
+      "options": [
+        "North Korea",
+        "A lone teenager",
+        "Bybit's own CEO"
+      ],
+      "answer": 0,
+      "why": "North Korean hackers have stolen billions in crypto.",
+      "source": {
+        "title": "Bybit (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bybit"
+      }
+    },
+    {
+      "id": "sec-055",
+      "fact": "Let's Encrypt began issuing free HTTPS certificates in 2015 with automated renewal, helping push encrypted web traffic from a minority to the large majority of page loads.",
+      "q": "What does Let's Encrypt give away?",
+      "options": [
+        "Free domain names",
+        "Free antivirus",
+        "Free TLS certificates"
+      ],
+      "answer": 2,
+      "why": "Removing cost and hassle made HTTPS the default.",
+      "source": {
+        "title": "Let's Encrypt (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Let's_Encrypt"
+      }
+    },
+    {
+      "id": "sec-056",
+      "fact": "In 'SIM swapping', criminals talk a phone company into moving your number to their SIM card, then intercept text-message login codes; even Twitter's CEO Jack Dorsey had his account hijacked this way in 2019.",
+      "q": "Why is SIM swapping dangerous?",
+      "options": [
+        "It lets attackers receive your SMS codes",
+        "It drains your battery",
+        "It breaks your screen"
+      ],
+      "answer": 0,
+      "why": "Authenticator apps or security keys are safer than SMS codes.",
+      "source": {
+        "title": "SIM swap scam (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/SIM_swap_scam"
+      }
+    },
+    {
+      "id": "sec-057",
+      "fact": "A 2016 casino slot machine in New York displayed a $42.9 million jackpot due to an integer overflow bug; the state gaming commission ruled the casino didn't have to pay.",
+      "q": "What caused the bogus $42.9 million jackpot?",
+      "options": [
+        "A hacker",
+        "An integer overflow bug",
+        "A typo by staff"
+      ],
+      "answer": 1,
+      "why": "$42,949,672.76 is suspiciously close to 2^32 cents, the limit of a 32-bit counter.",
+      "source": {
+        "title": "Integer overflow (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Integer_overflow"
+      }
+    }
+  ]
+}

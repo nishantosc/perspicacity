@@ -1,0 +1,965 @@
+{
+  "field": "ai",
+  "sparks": [
+    {
+      "id": "ai-001",
+      "fact": "In 1966 Joseph Weizenbaum's chatbot ELIZA mimicked a therapist using simple pattern matching, yet people confided in it so readily that his own secretary reportedly asked him to leave the room so she could talk to it in private.",
+      "q": "What did ELIZA actually use to hold conversations?",
+      "options": [
+        "Simple pattern matching and scripted replies",
+        "A large neural network",
+        "A human typing replies in secret"
+      ],
+      "answer": 0,
+      "why": "ELIZA had no understanding at all; it reflected your words back using keyword rules, which is why the 'ELIZA effect' is named after it.",
+      "source": {
+        "title": "ELIZA (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ELIZA"
+      }
+    },
+    {
+      "id": "ai-002",
+      "fact": "The phrase 'artificial intelligence' was coined by John McCarthy in a 1955 funding proposal for a summer workshop at Dartmouth College, held in 1956.",
+      "q": "Where was the 1956 workshop that gave AI its name?",
+      "options": [
+        "MIT",
+        "Dartmouth College",
+        "Bell Labs"
+      ],
+      "answer": 1,
+      "why": "The Dartmouth workshop is widely considered the founding event of AI as a field.",
+      "source": {
+        "title": "Dartmouth workshop (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop"
+      }
+    },
+    {
+      "id": "ai-003",
+      "fact": "IBM's Deep Blue beat world chess champion Garry Kasparov in a six-game match in 1997, searching around 200 million chess positions every second.",
+      "q": "Roughly how many positions per second could Deep Blue evaluate?",
+      "options": [
+        "About 200",
+        "About 200 thousand",
+        "About 200 million"
+      ],
+      "answer": 2,
+      "why": "Deep Blue won mostly by brute-force search on custom chess chips, not by 'thinking' like a human.",
+      "source": {
+        "title": "Deep Blue (chess computer) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)"
+      }
+    },
+    {
+      "id": "ai-004",
+      "fact": "In game 2 of its 2016 match against Lee Sedol, AlphaGo played 'Move 37', a stone placement so unusual that commentators first thought it was a mistake; AlphaGo went on to win the match 4–1.",
+      "q": "What was the final score of AlphaGo vs Lee Sedol?",
+      "options": [
+        "3–2 to Lee Sedol",
+        "4–1 to AlphaGo",
+        "5–0 to AlphaGo"
+      ],
+      "answer": 1,
+      "why": "Lee Sedol won one game (game 4), making him the only human to beat that version of AlphaGo in an official match.",
+      "source": {
+        "title": "AlphaGo versus Lee Sedol (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+      }
+    },
+    {
+      "id": "ai-005",
+      "fact": "Frank Rosenblatt's perceptron was more than software: the Mark I Perceptron, first publicly demonstrated in 1960, 'saw' through a 20×20 grid of 400 photocells wired to adjustable weights.",
+      "q": "What did the Mark I Perceptron use as its 'eye'?",
+      "options": [
+        "A television camera tube",
+        "Punched cards",
+        "A grid of photocells"
+      ],
+      "answer": 2,
+      "why": "Its 20×20 photocell grid fed an early learning machine, an ancestor of today's neural networks.",
+      "source": {
+        "title": "Perceptron (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Perceptron"
+      }
+    },
+    {
+      "id": "ai-006",
+      "fact": "Alan Turing's 1950 paper 'Computing Machinery and Intelligence' sidestepped the question 'Can machines think?' by proposing a party game he called the imitation game, now known as the Turing test.",
+      "q": "What did Turing originally call his test?",
+      "options": [
+        "The imitation game",
+        "The thinking game",
+        "The Turing trial"
+      ],
+      "answer": 0,
+      "why": "Turing replaced a vague philosophical question with a practical test: can a machine's text replies pass as human?",
+      "source": {
+        "title": "Turing test (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Turing_test"
+      }
+    },
+    {
+      "id": "ai-007",
+      "fact": "In 1973 the Lighthill report told the British government that AI had failed to deliver on its promises, and funding was slashed, helping trigger the first 'AI winter'.",
+      "q": "What is an 'AI winter'?",
+      "options": [
+        "An AI that runs only in cold data centres",
+        "A chess opening invented by computers",
+        "A period of cut funding and fading interest in AI"
+      ],
+      "answer": 2,
+      "why": "AI has gone through hype-and-bust cycles, with winters in the 1970s and late 1980s.",
+      "source": {
+        "title": "AI winter (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/AI_winter"
+      }
+    },
+    {
+      "id": "ai-008",
+      "fact": "The backpropagation method that trains almost every modern neural network was popularised by a 1986 paper in Nature by David Rumelhart, Geoffrey Hinton and Ronald Williams.",
+      "q": "What does backpropagation do?",
+      "options": [
+        "Sends the error backwards through the network to adjust each weight",
+        "Compresses images before training",
+        "Copies a trained network to new hardware"
+      ],
+      "answer": 0,
+      "why": "It uses the chain rule to work out how much each weight contributed to the error.",
+      "source": {
+        "title": "Backpropagation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Backpropagation"
+      }
+    },
+    {
+      "id": "ai-009",
+      "fact": "In 2012 AlexNet, a neural network trained on just two gaming GPUs, won the ImageNet image-recognition contest with a top-5 error of about 15% while the runner-up managed about 26%.",
+      "q": "What hardware was AlexNet trained on?",
+      "options": [
+        "A supercomputer of 10,000 CPUs",
+        "Two consumer Nvidia graphics cards",
+        "Google's first TPU"
+      ],
+      "answer": 1,
+      "why": "That huge win convinced the field that GPUs plus deep networks were the way forward.",
+      "source": {
+        "title": "AlexNet (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/AlexNet"
+      }
+    },
+    {
+      "id": "ai-010",
+      "fact": "The ImageNet dataset holds over 14 million hand-labelled images, and much of the labelling was done by crowd workers on Amazon Mechanical Turk.",
+      "q": "Who labelled most of ImageNet's images?",
+      "options": [
+        "Crowd workers paid per task online",
+        "An early AI model",
+        "Stanford students as homework"
+      ],
+      "answer": 0,
+      "why": "Crowdsourcing made it possible to label millions of images, which deep learning needed.",
+      "source": {
+        "title": "ImageNet (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ImageNet"
+      }
+    },
+    {
+      "id": "ai-011",
+      "fact": "The 2017 paper 'Attention Is All You Need' by eight Google researchers introduced the transformer, the architecture behind ChatGPT, Gemini and Claude.",
+      "q": "What architecture did 'Attention Is All You Need' introduce?",
+      "options": [
+        "The convolutional network",
+        "The transformer",
+        "The perceptron"
+      ],
+      "answer": 1,
+      "why": "Transformers use attention to let every word look at every other word, and they train well in parallel on GPUs.",
+      "source": {
+        "title": "Attention Is All You Need (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+      }
+    },
+    {
+      "id": "ai-012",
+      "fact": "The 'GPT' in ChatGPT stands for 'generative pre-trained transformer': it generates text, is first pre-trained on huge amounts of text, and uses the transformer design.",
+      "q": "What does the 'P' in GPT stand for?",
+      "options": [
+        "Probabilistic",
+        "Parallel",
+        "Pre-trained"
+      ],
+      "answer": 2,
+      "why": "The model is pre-trained on a large text corpus before being fine-tuned for chat.",
+      "source": {
+        "title": "Generative pre-trained transformer (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer"
+      }
+    },
+    {
+      "id": "ai-013",
+      "fact": "ChatGPT launched on 30 November 2022 and was estimated to reach 100 million users in about two months, making it the fastest-growing consumer app ever at the time.",
+      "q": "About how long did ChatGPT take to reach an estimated 100 million users?",
+      "options": [
+        "Two years",
+        "Two months",
+        "Two weeks"
+      ],
+      "answer": 1,
+      "why": "For comparison, popular social apps took many months or years to reach that number.",
+      "source": {
+        "title": "ChatGPT (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ChatGPT"
+      }
+    },
+    {
+      "id": "ai-014",
+      "fact": "MYCIN, a 1970s Stanford expert system with about 600 rules, picked antibiotics for blood infections as well as or better than medical faculty in a blind test, yet it was never used in practice.",
+      "q": "How did MYCIN 'know' medicine?",
+      "options": [
+        "It read millions of medical papers",
+        "It copied doctors' prescriptions in real time",
+        "About 600 hand-written if-then rules"
+      ],
+      "answer": 2,
+      "why": "Expert systems encoded human knowledge as rules; MYCIN was held back by practical integration issues, not accuracy.",
+      "source": {
+        "title": "MYCIN (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/MYCIN"
+      }
+    },
+    {
+      "id": "ai-015",
+      "fact": "The A* search algorithm, still used for pathfinding in games and maps, was invented in 1968 at SRI to help Shakey, the first robot that could reason about its own actions, plan routes.",
+      "q": "A* was originally created to help what?",
+      "options": [
+        "A robot called Shakey find paths",
+        "A chess computer",
+        "Early Google Maps"
+      ],
+      "answer": 0,
+      "why": "Shakey (1966–1972) combined vision, planning and movement, and gave us A* along the way.",
+      "source": {
+        "title": "A* search algorithm (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/A*_search_algorithm"
+      }
+    },
+    {
+      "id": "ai-016",
+      "fact": "In 1992 IBM's TD-Gammon taught itself backgammon largely by playing against itself and reached a level close to the best human players.",
+      "q": "How did TD-Gammon mostly learn?",
+      "options": [
+        "By memorising expert games",
+        "By rules typed in by champions",
+        "By playing games against itself"
+      ],
+      "answer": 2,
+      "why": "Self-play reinforcement learning, later used by AlphaGo Zero, was already working in 1992.",
+      "source": {
+        "title": "TD-Gammon (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/TD-Gammon"
+      }
+    },
+    {
+      "id": "ai-017",
+      "fact": "In 2011 IBM's Watson beat the two greatest champions of the US quiz show Jeopardy!, Ken Jennings and Brad Rutter, winning a $1 million prize.",
+      "q": "What kind of contest did IBM Watson win in 2011?",
+      "options": [
+        "A TV quiz show",
+        "A chess championship",
+        "A Go tournament"
+      ],
+      "answer": 0,
+      "why": "Watson had to understand puns and wordplay in natural-language clues, then answer fast.",
+      "source": {
+        "title": "IBM Watson (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/IBM_Watson"
+      }
+    },
+    {
+      "id": "ai-018",
+      "fact": "Arthur Samuel popularised the term 'machine learning' in 1959, describing a checkers program on an IBM computer that improved by playing against itself.",
+      "q": "What game did Arthur Samuel's learning program play?",
+      "options": [
+        "Chess",
+        "Checkers (draughts)",
+        "Tic-tac-toe"
+      ],
+      "answer": 1,
+      "why": "His program was one of the first to show a computer getting better through experience.",
+      "source": {
+        "title": "Arthur Samuel (computer scientist) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Arthur_Samuel_(computer_scientist)"
+      }
+    },
+    {
+      "id": "ai-019",
+      "fact": "Microsoft's Twitter chatbot Tay was shut down only about 16 hours after launch in 2016, because trolls taught it to post offensive tweets.",
+      "q": "Roughly how long did Tay stay online?",
+      "options": [
+        "About 16 hours",
+        "About 16 days",
+        "About 16 months"
+      ],
+      "answer": 0,
+      "why": "Tay learned from the people talking to it, and coordinated users fed it hateful content.",
+      "source": {
+        "title": "Tay (chatbot) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Tay_(chatbot)"
+      }
+    },
+    {
+      "id": "ai-020",
+      "fact": "The MNIST dataset of 70,000 handwritten digits has been used so widely to test learning algorithms that it is often called the 'hello world' of machine learning.",
+      "q": "What does MNIST contain?",
+      "options": [
+        "Photos of cats and dogs",
+        "Handwritten digits 0–9",
+        "Spoken numbers"
+      ],
+      "answer": 1,
+      "why": "Its small 28×28 grayscale images let anyone train a digit recogniser in minutes.",
+      "source": {
+        "title": "MNIST database (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/MNIST_database"
+      }
+    },
+    {
+      "id": "ai-021",
+      "fact": "DeepMind's AlphaFold predicts the 3D shape of proteins from their amino-acid sequence; Demis Hassabis and John Jumper shared the 2024 Nobel Prize in Chemistry for it.",
+      "q": "What does AlphaFold predict?",
+      "options": [
+        "Weather patterns",
+        "Stock prices",
+        "The 3D structure of proteins"
+      ],
+      "answer": 2,
+      "why": "Protein structure used to take years of lab work per protein; AlphaFold predicts it in minutes to hours.",
+      "source": {
+        "title": "AlphaFold (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/AlphaFold"
+      }
+    },
+    {
+      "id": "ai-022",
+      "fact": "The 2024 Nobel Prize in Physics went to John Hopfield and Geoffrey Hinton for foundational work that made machine learning with artificial neural networks possible.",
+      "q": "What field's Nobel Prize did Hinton win in 2024?",
+      "options": [
+        "Chemistry",
+        "Physics",
+        "Economics"
+      ],
+      "answer": 1,
+      "why": "Their networks drew on ideas from physics, such as energy-based models.",
+      "source": {
+        "title": "Geoffrey Hinton (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
+      }
+    },
+    {
+      "id": "ai-023",
+      "fact": "Yoshua Bengio, Geoffrey Hinton and Yann LeCun shared the 2018 Turing Award, computing's top honour, and are often called the 'godfathers of deep learning'.",
+      "q": "What is the Turing Award often compared to?",
+      "options": [
+        "An Oscar for coders",
+        "A gold medal in maths olympiads",
+        "The Nobel Prize of computing"
+      ],
+      "answer": 2,
+      "why": "The award comes with a $1 million prize and is computing's highest recognition.",
+      "source": {
+        "title": "Turing Award (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Turing_Award"
+      }
+    },
+    {
+      "id": "ai-024",
+      "fact": "Given only the rules, DeepMind's AlphaZero taught itself chess by self-play in 2017 and was beating the top engine Stockfish within hours of training.",
+      "q": "What did AlphaZero start with?",
+      "options": [
+        "Only the rules of the game",
+        "A database of grandmaster games",
+        "Stockfish's evaluation code"
+      ],
+      "answer": 0,
+      "why": "It learned everything else through millions of games against itself.",
+      "source": {
+        "title": "AlphaZero (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/AlphaZero"
+      }
+    },
+    {
+      "id": "ai-025",
+      "fact": "Google's 2013 word2vec turned words into lists of numbers so well that 'king − man + woman' landed closest to 'queen'.",
+      "q": "What does word2vec turn words into?",
+      "options": [
+        "Images",
+        "Sound waves",
+        "Vectors of numbers"
+      ],
+      "answer": 2,
+      "why": "Words used in similar contexts end up close together, so meaning becomes geometry.",
+      "source": {
+        "title": "Word2vec (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Word2vec"
+      }
+    },
+    {
+      "id": "ai-026",
+      "fact": "In 2023 two New York lawyers were fined $5,000 after filing a legal brief citing court cases that ChatGPT had simply invented.",
+      "q": "What is it called when an AI confidently makes things up?",
+      "options": [
+        "Hallucination",
+        "Overfitting",
+        "Tokenising"
+      ],
+      "answer": 0,
+      "why": "Language models predict plausible text, and plausible is not the same as true.",
+      "source": {
+        "title": "Hallucination (artificial intelligence) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+      }
+    },
+    {
+      "id": "ai-027",
+      "fact": "Moravec's paradox: skills that feel hard to humans, like chess or algebra, are relatively easy for computers, while things a toddler does, like walking and grabbing objects, are extremely hard.",
+      "q": "According to Moravec's paradox, which is hardest for a robot?",
+      "options": [
+        "Playing chess",
+        "Picking up an unfamiliar object",
+        "Solving equations"
+      ],
+      "answer": 1,
+      "why": "Perception and movement took evolution hundreds of millions of years to refine.",
+      "source": {
+        "title": "Moravec's paradox (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Moravec's_paradox"
+      }
+    },
+    {
+      "id": "ai-028",
+      "fact": "The 'Mechanical Turk', a chess-playing 'automaton' that toured Europe from 1770 and beat Napoleon, secretly had a human chess master hidden inside; Amazon named its crowdwork service after it.",
+      "q": "How did the 18th-century Mechanical Turk really play chess?",
+      "options": [
+        "A hidden human operator",
+        "Clockwork logic",
+        "Magnets guided by the audience"
+      ],
+      "answer": 0,
+      "why": "Amazon Mechanical Turk is a joke on the same idea: humans doing tasks computers can't.",
+      "source": {
+        "title": "Mechanical Turk (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mechanical_Turk"
+      }
+    },
+    {
+      "id": "ai-029",
+      "fact": "GPT-3, released in 2020, had 175 billion parameters, more than 100 times as many as its predecessor GPT-2 (1.5 billion).",
+      "q": "How many parameters did GPT-3 have?",
+      "options": [
+        "175 million",
+        "175 billion",
+        "175 trillion"
+      ],
+      "answer": 1,
+      "why": "Parameters are the adjustable numbers a network learns during training.",
+      "source": {
+        "title": "GPT-3 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/GPT-3"
+      }
+    },
+    {
+      "id": "ai-030",
+      "fact": "A generative adversarial network, invented by Ian Goodfellow and colleagues in 2014, trains two networks against each other: one forges images, the other tries to spot the fakes.",
+      "q": "In a GAN, what does the discriminator do?",
+      "options": [
+        "Generates new images",
+        "Labels images for humans",
+        "Tries to tell real data from fakes"
+      ],
+      "answer": 2,
+      "why": "The forger improves until the detective can no longer tell the difference.",
+      "source": {
+        "title": "Generative adversarial network (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Generative_adversarial_network"
+      }
+    },
+    {
+      "id": "ai-031",
+      "fact": "In 2018 Christie's auctioned 'Edmond de Belamy', a blurry portrait made with a GAN, for $432,500, more than 40 times its high estimate.",
+      "q": "How was the portrait 'Edmond de Belamy' created?",
+      "options": [
+        "By a robot arm copying Rembrandt",
+        "By a GAN",
+        "By a crowd of online voters"
+      ],
+      "answer": 1,
+      "why": "It was one of the first AI artworks sold by a major auction house.",
+      "source": {
+        "title": "Edmond de Belamy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Edmond_de_Belamy"
+      }
+    },
+    {
+      "id": "ai-032",
+      "fact": "In DARPA's first Grand Challenge for self-driving cars in 2004, no vehicle finished the desert course; the best one managed under 12 km. Just a year later, five vehicles finished, led by Stanford's 'Stanley'.",
+      "q": "What happened in the 2004 DARPA Grand Challenge?",
+      "options": [
+        "Stanford won easily",
+        "It was cancelled due to rain",
+        "No car finished the course"
+      ],
+      "answer": 2,
+      "why": "The rapid improvement from 2004 to 2005 kicked off the modern self-driving industry.",
+      "source": {
+        "title": "DARPA Grand Challenge (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/DARPA_Grand_Challenge"
+      }
+    },
+    {
+      "id": "ai-033",
+      "fact": "Waymo, which runs driverless robotaxis in several US cities, started life in 2009 as Google's self-driving car project.",
+      "q": "Waymo began as a project at which company?",
+      "options": [
+        "Google",
+        "Tesla",
+        "Uber"
+      ],
+      "answer": 0,
+      "why": "It was spun out as its own company under Alphabet in 2016.",
+      "source": {
+        "title": "Waymo (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Waymo"
+      }
+    },
+    {
+      "id": "ai-034",
+      "fact": "In 2007 Jonathan Schaeffer's team, creators of the program Chinook, published a proof in Science that checkers is a draw if both sides play perfectly.",
+      "q": "What did Schaeffer's team prove about checkers?",
+      "options": [
+        "The first player always wins",
+        "The second player always wins",
+        "Perfect play leads to a draw"
+      ],
+      "answer": 2,
+      "why": "Checkers became the most complex popular game ever 'weakly solved' at the time.",
+      "source": {
+        "title": "Chinook (computer program) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Chinook_(computer_program)"
+      }
+    },
+    {
+      "id": "ai-035",
+      "fact": "In 2017 Carnegie Mellon's poker AI Libratus beat four top professionals over 120,000 hands of heads-up no-limit Texas hold'em.",
+      "q": "Why was poker harder for AI than chess?",
+      "options": [
+        "Players can't see each other's cards",
+        "Poker has more pieces",
+        "Poker games are longer"
+      ],
+      "answer": 0,
+      "why": "Hidden information and bluffing make poker an 'imperfect information' game.",
+      "source": {
+        "title": "Libratus (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Libratus"
+      }
+    },
+    {
+      "id": "ai-036",
+      "fact": "In 2019 OpenAI Five, a team of five AI agents, beat OG, the reigning world champions of the video game Dota 2.",
+      "q": "What game did OpenAI Five master?",
+      "options": [
+        "StarCraft II",
+        "Dota 2",
+        "Minecraft"
+      ],
+      "answer": 1,
+      "why": "It learned by playing roughly the equivalent of thousands of years of games against itself.",
+      "source": {
+        "title": "OpenAI Five (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/OpenAI_Five"
+      }
+    },
+    {
+      "id": "ai-037",
+      "fact": "In 2017 Sophia, a humanoid robot made by Hanson Robotics, was granted citizenship by Saudi Arabia, the first robot given any country's citizenship.",
+      "q": "What did Saudi Arabia give the robot Sophia in 2017?",
+      "options": [
+        "Citizenship",
+        "A driver's licence",
+        "A university degree"
+      ],
+      "answer": 0,
+      "why": "The move was largely symbolic and drew criticism, but it was a world first.",
+      "source": {
+        "title": "Sophia (robot) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sophia_(robot)"
+      }
+    },
+    {
+      "id": "ai-038",
+      "fact": "Byte pair encoding, used to split text into tokens for models like GPT, was first described in 1994 by Philip Gage as a simple data-compression trick.",
+      "q": "What was byte pair encoding originally invented for?",
+      "options": [
+        "Encryption",
+        "Data compression",
+        "Spell checking"
+      ],
+      "answer": 1,
+      "why": "It repeatedly merges the most common pair of symbols, which also makes a good vocabulary for language models.",
+      "source": {
+        "title": "Byte pair encoding (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Byte_pair_encoding"
+      }
+    },
+    {
+      "id": "ai-039",
+      "fact": "The word 'deepfake' comes from a Reddit user called 'deepfakes' who in 2017 shared face-swapped videos made with deep learning.",
+      "q": "Where does the word 'deepfake' come from?",
+      "options": [
+        "A DARPA research program",
+        "A Hollywood film studio",
+        "A 2017 Reddit username"
+      ],
+      "answer": 2,
+      "why": "It blends 'deep learning' and 'fake'.",
+      "source": {
+        "title": "Deepfake (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Deepfake"
+      }
+    },
+    {
+      "id": "ai-040",
+      "fact": "In 1995 Carnegie Mellon's Navlab 5 drove from Pittsburgh to San Diego, about 2,850 miles, with the computer steering for 98.2% of the trip in a project called 'No Hands Across America'.",
+      "q": "What did Navlab 5's computer control on its 1995 trip?",
+      "options": [
+        "Only the radio",
+        "Steering",
+        "Nothing; it just recorded video"
+      ],
+      "answer": 1,
+      "why": "Humans still handled the throttle and brakes, but the steering was driven by a neural network.",
+      "source": {
+        "title": "Navlab (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Navlab"
+      }
+    },
+    {
+      "id": "ai-041",
+      "fact": "The Logic Theorist, written in 1956 by Allen Newell, Herbert Simon and Cliff Shaw, proved 38 of the first 52 theorems in Whitehead and Russell's Principia Mathematica, finding one proof more elegant than the original.",
+      "q": "What did the 1956 Logic Theorist do?",
+      "options": [
+        "Played checkers",
+        "Translated Russian",
+        "Proved mathematical theorems"
+      ],
+      "answer": 2,
+      "why": "It is often called the first artificial intelligence program.",
+      "source": {
+        "title": "Logic Theorist (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Logic_Theorist"
+      }
+    },
+    {
+      "id": "ai-042",
+      "fact": "Lisp, created by John McCarthy in 1958 and long the favourite language of AI research, is the second-oldest high-level programming language still in use, after Fortran.",
+      "q": "Which language is older than Lisp and still in use?",
+      "options": [
+        "Fortran",
+        "C",
+        "Python"
+      ],
+      "answer": 0,
+      "why": "Lisp introduced ideas like garbage collection and code-as-data.",
+      "source": {
+        "title": "Lisp (programming language) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lisp_(programming_language)"
+      }
+    },
+    {
+      "id": "ai-043",
+      "fact": "In 1982 Japan launched its Fifth Generation Computer Systems project, a decade-long national effort to build AI computers based on logic programming.",
+      "q": "What programming style was Japan's Fifth Generation project built around?",
+      "options": [
+        "Object-oriented programming",
+        "Assembly language",
+        "Logic programming"
+      ],
+      "answer": 2,
+      "why": "The project was ambitious but did not deliver the commercial breakthrough hoped for.",
+      "source": {
+        "title": "Fifth Generation Computer Systems (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems"
+      }
+    },
+    {
+      "id": "ai-044",
+      "fact": "The first mathematical model of an artificial neuron was published in 1943 by neurophysiologist Warren McCulloch and logician Walter Pitts, years before practical computers existed.",
+      "q": "In what year was the McCulloch–Pitts artificial neuron published?",
+      "options": [
+        "1943",
+        "1969",
+        "1986"
+      ],
+      "answer": 0,
+      "why": "Their simple on/off neuron model is the ancestor of every neural network.",
+      "source": {
+        "title": "Artificial neuron (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Artificial_neuron"
+      }
+    },
+    {
+      "id": "ai-045",
+      "fact": "The LSTM network, invented by Sepp Hochreiter and Jürgen Schmidhuber in 1997, added memory 'gates' that let neural networks remember information over long sequences.",
+      "q": "What problem did LSTM help solve?",
+      "options": [
+        "Computers overheating",
+        "Networks forgetting information over long sequences",
+        "Images being too large"
+      ],
+      "answer": 1,
+      "why": "LSTMs powered speech recognition and translation for years before transformers.",
+      "source": {
+        "title": "Long short-term memory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Long_short-term_memory"
+      }
+    },
+    {
+      "id": "ai-046",
+      "fact": "ResNet, which won the 2015 ImageNet competition, used 152 layers, made trainable by 'skip connections' that let signals jump past layers.",
+      "q": "What trick made very deep ResNets trainable?",
+      "options": [
+        "Skip (residual) connections",
+        "Fewer images",
+        "Removing all activation functions"
+      ],
+      "answer": 0,
+      "why": "Skip connections are now used in nearly every deep architecture, including transformers.",
+      "source": {
+        "title": "Residual neural network (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Residual_neural_network"
+      }
+    },
+    {
+      "id": "ai-047",
+      "fact": "In 2016 Google Translate switched from phrase-based statistics to a single neural network system, which cut translation errors sharply for many language pairs.",
+      "q": "What did Google Translate switch to in 2016?",
+      "options": [
+        "Human translators",
+        "Neural machine translation",
+        "Dictionary lookup"
+      ],
+      "answer": 1,
+      "why": "The Google Neural Machine Translation system translates whole sentences at once.",
+      "source": {
+        "title": "Google Neural Machine Translation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Google_Neural_Machine_Translation"
+      }
+    },
+    {
+      "id": "ai-048",
+      "fact": "In 1954 the Georgetown–IBM experiment translated more than 60 Russian sentences into English, and its creators predicted machine translation would be solved within three to five years.",
+      "q": "How accurate was the 1954 prediction about machine translation?",
+      "options": [
+        "It came true by 1960",
+        "It was too pessimistic",
+        "It was wildly optimistic"
+      ],
+      "answer": 2,
+      "why": "Good machine translation took about six more decades.",
+      "source": {
+        "title": "Georgetown–IBM experiment (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Georgetown%E2%80%93IBM_experiment"
+      }
+    },
+    {
+      "id": "ai-049",
+      "fact": "In 1980 philosopher John Searle's 'Chinese room' argued that a person following rules to answer Chinese questions could seem fluent without understanding a word, and so could a computer.",
+      "q": "What is the Chinese room argument about?",
+      "options": [
+        "How to translate Chinese efficiently",
+        "Whether symbol manipulation equals understanding",
+        "Why computers need more memory"
+      ],
+      "answer": 1,
+      "why": "It remains one of the most debated arguments in the philosophy of AI.",
+      "source": {
+        "title": "Chinese room (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Chinese_room"
+      }
+    },
+    {
+      "id": "ai-050",
+      "fact": "Indian-born Raj Reddy, a pioneer of speech recognition, won the 1994 Turing Award, becoming the first person of Asian origin to receive it.",
+      "q": "What area of AI is Raj Reddy known for?",
+      "options": [
+        "Chess engines",
+        "Self-driving cars",
+        "Speech recognition"
+      ],
+      "answer": 2,
+      "why": "He shared the award with Edward Feigenbaum for large-scale AI systems.",
+      "source": {
+        "title": "Raj Reddy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Raj_Reddy"
+      }
+    },
+    {
+      "id": "ai-051",
+      "fact": "Google designed its own AI chip, the Tensor Processing Unit, and revealed in 2016 that TPUs had already been running in its data centres for over a year.",
+      "q": "What is a TPU?",
+      "options": [
+        "A Google chip built for neural network maths",
+        "A type of monitor",
+        "A cloud storage format"
+      ],
+      "answer": 0,
+      "why": "TPUs speed up the matrix multiplications at the heart of deep learning.",
+      "source": {
+        "title": "Tensor Processing Unit (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Tensor_Processing_Unit"
+      }
+    },
+    {
+      "id": "ai-052",
+      "fact": "Nvidia's CUDA, released in 2007, let programmers use graphics cards for general computing, which later turned gaming GPUs into the main engines of AI.",
+      "q": "What did CUDA let developers do?",
+      "options": [
+        "Design CPUs",
+        "Stream video games",
+        "Run general-purpose code on GPUs"
+      ],
+      "answer": 2,
+      "why": "Deep learning took off partly because GPUs could be programmed this way.",
+      "source": {
+        "title": "CUDA (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/CUDA"
+      }
+    },
+    {
+      "id": "ai-053",
+      "fact": "Within days of its January 2025 release, the Chinese chatbot DeepSeek-R1 topped app charts and Nvidia's share price fell about 17–18% in one day on fears AI would need fewer chips.",
+      "q": "Why did DeepSeek-R1 rattle Nvidia investors?",
+      "options": [
+        "It seemed to show strong AI could be built more cheaply",
+        "It banned Nvidia chips",
+        "It was a cyberattack on Nvidia"
+      ],
+      "answer": 0,
+      "why": "DeepSeek claimed a far lower training cost than rival models.",
+      "source": {
+        "title": "DeepSeek (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/DeepSeek"
+      }
+    },
+    {
+      "id": "ai-054",
+      "fact": "Geoffrey Hinton quit Google in 2023 so that he could speak freely about the risks of the AI technology he had helped create.",
+      "q": "Why did Hinton leave Google in 2023?",
+      "options": [
+        "To start a chip company",
+        "To speak openly about AI risks",
+        "To retire to play chess"
+      ],
+      "answer": 1,
+      "why": "He has warned about misuse and loss of control of advanced AI.",
+      "source": {
+        "title": "Geoffrey Hinton (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Geoffrey_Hinton"
+      }
+    },
+    {
+      "id": "ai-055",
+      "fact": "Large language models are trained to do one simple thing over and over: predict the next token of text. Chat behaviour is then shaped by further fine-tuning, including learning from human feedback.",
+      "q": "What is a language model's core training task?",
+      "options": [
+        "Predicting the next token",
+        "Translating into binary",
+        "Ranking web pages"
+      ],
+      "answer": 0,
+      "why": "Reinforcement learning from human feedback (RLHF) later makes the model more helpful.",
+      "source": {
+        "title": "Large language model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Large_language_model"
+      }
+    },
+    {
+      "id": "ai-056",
+      "fact": "The ELIZA effect, people's tendency to read real understanding into a computer's output, was named after a 1966 chatbot and still describes how users relate to AI chatbots today.",
+      "q": "What is the ELIZA effect?",
+      "options": [
+        "AI forgetting old conversations",
+        "Attributing human understanding to programs",
+        "Chatbots running slower over time"
+      ],
+      "answer": 1,
+      "why": "Even simple systems can feel intelligent when their replies fit the conversation.",
+      "source": {
+        "title": "ELIZA effect (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ELIZA_effect"
+      }
+    },
+    {
+      "id": "ai-057",
+      "fact": "iRobot, maker of the Roomba robot vacuum launched in 2002, was co-founded by MIT roboticist Rodney Brooks, famous for behaviour-based robots built without elaborate world models.",
+      "q": "What was the Roomba?",
+      "options": [
+        "A chess robot",
+        "A Mars rover",
+        "A robot vacuum cleaner"
+      ],
+      "answer": 2,
+      "why": "Tens of millions of Roombas made them one of the most common robots in homes.",
+      "source": {
+        "title": "Roomba (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Roomba"
+      }
+    },
+    {
+      "id": "ai-058",
+      "fact": "Convolutional neural networks were inspired by Hubel and Wiesel's Nobel-winning studies of the cat visual cortex, where neurons respond to edges in small regions of what the eye sees.",
+      "q": "What inspired convolutional neural networks?",
+      "options": [
+        "Telephone switching",
+        "The visual cortex of animals",
+        "Spreadsheets"
+      ],
+      "answer": 1,
+      "why": "Each 'filter' looks at a small patch, much like those cortical cells.",
+      "source": {
+        "title": "Convolutional neural network (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Convolutional_neural_network"
+      }
+    },
+    {
+      "id": "ai-059",
+      "fact": "Stable Diffusion, released in 2022, made a powerful text-to-image model freely downloadable, so anyone with a good gaming GPU could generate images at home.",
+      "q": "What made Stable Diffusion's 2022 release unusual?",
+      "options": [
+        "It only worked on phones",
+        "It drew using a robot arm",
+        "Its model weights were publicly released"
+      ],
+      "answer": 2,
+      "why": "Open weights let a huge community build tools and fine-tunes on top of it.",
+      "source": {
+        "title": "Stable Diffusion (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Stable_Diffusion"
+      }
+    },
+    {
+      "id": "ai-060",
+      "fact": "A 'Bard' promo in February 2023 claimed the James Webb telescope took the first picture of a planet outside our solar system, which was wrong, and Alphabet's market value fell by about $100 billion that day.",
+      "q": "What caused Alphabet's big stock drop in February 2023?",
+      "options": [
+        "A factual error in a chatbot ad",
+        "A data centre fire",
+        "A lawsuit over search"
+      ],
+      "answer": 0,
+      "why": "One hallucinated fact in a demo shook investor confidence.",
+      "source": {
+        "title": "Gemini (chatbot) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gemini_(chatbot)"
+      }
+    }
+  ]
+}

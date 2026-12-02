@@ -1,0 +1,901 @@
+{
+  "field": "finance",
+  "sparks": [
+    {
+      "id": "fin-001",
+      "fact": "On 1 August 2012 Knight Capital lost about $440 million in roughly 45 minutes when a botched software deployment reactivated old, unused trading code.",
+      "q": "How long did it take Knight Capital to lose about $440 million?",
+      "options": [
+        "About 45 days",
+        "About 45 seconds",
+        "About 45 minutes"
+      ],
+      "answer": 2,
+      "why": "One server missed the update and began firing off unintended orders.",
+      "source": {
+        "title": "Knight Capital Group (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group"
+      }
+    },
+    {
+      "id": "fin-002",
+      "fact": "During the 6 May 2010 'Flash Crash', the Dow Jones index plunged about 1,000 points, roughly 9%, within minutes, then recovered most of the loss soon after.",
+      "q": "What was unusual about the 2010 Flash Crash?",
+      "options": [
+        "Prices plunged and recovered within minutes",
+        "Markets closed for a week",
+        "It only affected gold"
+      ],
+      "answer": 0,
+      "why": "Automated trading can amplify sudden selling.",
+      "source": {
+        "title": "2010 flash crash (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2010_flash_crash"
+      }
+    },
+    {
+      "id": "fin-003",
+      "fact": "On 22 May 2010 programmer Laszlo Hanyecz paid 10,000 bitcoins for two pizzas, the first known real-world purchase with bitcoin; at later prices those coins were worth hundreds of millions of dollars.",
+      "q": "What did Laszlo Hanyecz buy with 10,000 bitcoins?",
+      "options": [
+        "A car",
+        "Two pizzas",
+        "A house"
+      ],
+      "answer": 1,
+      "why": "22 May is now celebrated as 'Bitcoin Pizza Day'.",
+      "source": {
+        "title": "History of bitcoin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+      }
+    },
+    {
+      "id": "fin-004",
+      "fact": "Bitcoin's first block, mined in January 2009, contains a newspaper headline from The Times about a bank bailout, embedded by its mysterious creator Satoshi Nakamoto.",
+      "q": "What is hidden in bitcoin's first block?",
+      "options": [
+        "A newspaper headline about bank bailouts",
+        "Satoshi's real name",
+        "A picture of a cat"
+      ],
+      "answer": 0,
+      "why": "It timestamps the block and hints at a motive: distrust of banks.",
+      "source": {
+        "title": "Bitcoin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bitcoin"
+      }
+    },
+    {
+      "id": "fin-005",
+      "fact": "Bitcoin's code caps total supply at 21 million coins, and the reward for mining a block halves roughly every four years.",
+      "q": "What is bitcoin's maximum supply?",
+      "options": [
+        "21 billion coins",
+        "21 million coins",
+        "Unlimited"
+      ],
+      "answer": 1,
+      "why": "Scarcity is designed in; new supply slows over time.",
+      "source": {
+        "title": "Bitcoin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bitcoin"
+      }
+    },
+    {
+      "id": "fin-006",
+      "fact": "Mt. Gox, once handling about 70% of all bitcoin trades, collapsed in 2014 after reporting about 850,000 bitcoins missing (later revised to about 650,000); its name originally stood for 'Magic: The Gathering Online eXchange'.",
+      "q": "What was Mt. Gox originally built to trade?",
+      "options": [
+        "Gold coins",
+        "Airline miles",
+        "Magic: The Gathering cards"
+      ],
+      "answer": 2,
+      "why": "A card-trading site became the world's biggest bitcoin exchange, then its biggest failure.",
+      "source": {
+        "title": "Mt. Gox (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mt._Gox"
+      }
+    },
+    {
+      "id": "fin-007",
+      "fact": "In 1955 Bank of America unveiled ERMA, a computer built with SRI that processed cheques by reading account numbers printed in special magnetic ink (MICR).",
+      "q": "What did ERMA read?",
+      "options": [
+        "Fingerprints",
+        "Magnetic-ink numbers on cheques",
+        "Barcodes"
+      ],
+      "answer": 1,
+      "why": "It automated cheque processing that clerks had done by hand.",
+      "source": {
+        "title": "Electronic Recording Machine, Accounting (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Electronic_Recording_Machine,_Accounting"
+      }
+    },
+    {
+      "id": "fin-008",
+      "fact": "The world's first cash machine opened at a Barclays branch in Enfield, London, on 27 June 1967.",
+      "q": "Where was the first ATM installed?",
+      "options": [
+        "New York",
+        "Tokyo",
+        "London"
+      ],
+      "answer": 2,
+      "why": "Early machines used paper vouchers instead of plastic cards.",
+      "source": {
+        "title": "Automated teller machine (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Automated_teller_machine"
+      }
+    },
+    {
+      "id": "fin-009",
+      "fact": "India's UPI, launched in 2016 by the NPCI, processed about 20 billion transactions in August 2025 alone, averaging roughly 7,500 every second.",
+      "q": "About how many UPI transactions happened in August 2025?",
+      "options": [
+        "About 20 billion",
+        "About 20 million",
+        "About 200 billion"
+      ],
+      "answer": 0,
+      "why": "UPI is described as the largest real-time payment system in the world.",
+      "source": {
+        "title": "Unified Payments Interface (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Unified_Payments_Interface"
+      }
+    },
+    {
+      "id": "fin-010",
+      "fact": "The BHIM payments app, launched in India in 2016, is named after B. R. Ambedkar, chief architect of the Indian Constitution.",
+      "q": "Who is the BHIM app named after?",
+      "options": [
+        "Mahatma Gandhi",
+        "Vikram Sarabhai",
+        "B. R. Ambedkar"
+      ],
+      "answer": 2,
+      "why": "BHIM also stands for Bharat Interface for Money.",
+      "source": {
+        "title": "BHIM (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/BHIM"
+      }
+    },
+    {
+      "id": "fin-011",
+      "fact": "RuPay, India's own card network, was launched by the NPCI in 2012 as a domestic alternative to Visa and Mastercard.",
+      "q": "What is RuPay?",
+      "options": [
+        "India's domestic card payment network",
+        "A cryptocurrency",
+        "A stock exchange"
+      ],
+      "answer": 0,
+      "why": "Domestic processing lowers costs for Indian banks.",
+      "source": {
+        "title": "RuPay (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/RuPay"
+      }
+    },
+    {
+      "id": "fin-012",
+      "fact": "SWIFT, the messaging network banks use to send international payment instructions, was founded in 1973 and is based in Belgium; it moves messages, not money itself.",
+      "q": "What does SWIFT actually send?",
+      "options": [
+        "Physical cash",
+        "Payment messages between banks",
+        "Gold bars"
+      ],
+      "answer": 1,
+      "why": "Banks settle the money through their own accounts.",
+      "source": {
+        "title": "SWIFT (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/SWIFT"
+      }
+    },
+    {
+      "id": "fin-013",
+      "fact": "When Nasdaq opened in 1971 it was the world's first electronic stock market, quoting prices on computers instead of a trading floor.",
+      "q": "What made Nasdaq new in 1971?",
+      "options": [
+        "It was fully electronic",
+        "It traded only gold",
+        "It was open 24/7"
+      ],
+      "answer": 0,
+      "why": "Electronic trading later spread to nearly every exchange.",
+      "source": {
+        "title": "Nasdaq (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nasdaq"
+      }
+    },
+    {
+      "id": "fin-014",
+      "fact": "On Black Monday, 19 October 1987, the Dow Jones fell about 22.6% in a single day, the largest one-day percentage drop in its history; computerised 'portfolio insurance' trading was blamed for making it worse.",
+      "q": "How much did the Dow fall on Black Monday 1987?",
+      "options": [
+        "About 2.6%",
+        "About 22.6%",
+        "About 62%"
+      ],
+      "answer": 1,
+      "why": "Exchanges later added 'circuit breakers' to pause panicked trading.",
+      "source": {
+        "title": "Black Monday (1987) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Black_Monday_(1987)"
+      }
+    },
+    {
+      "id": "fin-015",
+      "fact": "US stock prices were quoted in fractions like 1/16 of a dollar until 2001, when the NYSE switched to decimal prices.",
+      "q": "Until 2001, how were US stock prices quoted?",
+      "options": [
+        "In whole dollars only",
+        "In euros",
+        "In fractions like 1/16"
+      ],
+      "answer": 2,
+      "why": "Decimal pricing narrowed spreads and saved investors money.",
+      "source": {
+        "title": "Decimalisation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Decimalisation"
+      }
+    },
+    {
+      "id": "fin-016",
+      "fact": "In 1958 Bank of America mailed about 65,000 unsolicited BankAmericard credit cards to residents of Fresno, California; that card program later became Visa.",
+      "q": "What did the 'Fresno Drop' create?",
+      "options": [
+        "The first ATM",
+        "The card that became Visa",
+        "PayPal"
+      ],
+      "answer": 1,
+      "why": "Mass mailing cards was risky but launched the credit card industry.",
+      "source": {
+        "title": "BankAmericard (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/BankAmericard"
+      }
+    },
+    {
+      "id": "fin-017",
+      "fact": "The Luhn algorithm, created by IBM scientist Hans Peter Luhn in 1954, uses a check digit so that most typos in credit card numbers are caught instantly.",
+      "q": "What does the Luhn algorithm do?",
+      "options": [
+        "Encrypts card numbers",
+        "Calculates interest",
+        "Catches typos in card numbers"
+      ],
+      "answer": 2,
+      "why": "It catches any single wrong digit and most swaps of neighbouring digits.",
+      "source": {
+        "title": "Luhn algorithm (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Luhn_algorithm"
+      }
+    },
+    {
+      "id": "fin-018",
+      "fact": "Kenya's M-Pesa, launched in 2007, let people send money by text message on basic phones and became a model for mobile money worldwide.",
+      "q": "What did M-Pesa use to send money?",
+      "options": [
+        "Basic mobile phones and SMS",
+        "Bitcoin",
+        "Paper cheques"
+      ],
+      "answer": 0,
+      "why": "Millions without bank accounts gained access to payments.",
+      "source": {
+        "title": "M-Pesa (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/M-Pesa"
+      }
+    },
+    {
+      "id": "fin-019",
+      "fact": "Ethereum, proposed by 19-year-old Vitalik Buterin in 2013, added programmable 'smart contracts' to the blockchain idea.",
+      "q": "What did Ethereum add to blockchains?",
+      "options": [
+        "Faster email",
+        "Physical coins",
+        "Programmable smart contracts"
+      ],
+      "answer": 2,
+      "why": "Smart contracts are code that runs on the blockchain itself.",
+      "source": {
+        "title": "Ethereum (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ethereum"
+      }
+    },
+    {
+      "id": "fin-020",
+      "fact": "In 2016 a bug in 'The DAO', an investment fund run by smart contracts, let an attacker drain about a third of its funds; Ethereum responded with a hard fork, splitting off Ethereum Classic.",
+      "q": "What split from Ethereum after the DAO hack?",
+      "options": [
+        "Ethereum Classic",
+        "Bitcoin Cash",
+        "Dogecoin"
+      ],
+      "answer": 0,
+      "why": "The community disagreed over whether to reverse the hack.",
+      "source": {
+        "title": "The DAO (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/The_DAO"
+      }
+    },
+    {
+      "id": "fin-021",
+      "fact": "Crypto exchange FTX collapsed in November 2022, and founder Sam Bankman-Fried was later convicted of fraud and sentenced to 25 years in prison.",
+      "q": "What happened to FTX's founder?",
+      "options": [
+        "Became a regulator",
+        "Convicted and sentenced to 25 years",
+        "Was never charged"
+      ],
+      "answer": 1,
+      "why": "Customer funds had been used by his trading firm.",
+      "source": {
+        "title": "FTX (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/FTX"
+      }
+    },
+    {
+      "id": "fin-022",
+      "fact": "High-frequency traders built microwave tower links between Chicago and New York because signals travel faster through air than through glass fibre.",
+      "q": "Why use microwaves instead of fibre for trading?",
+      "options": [
+        "Signals travel faster through air",
+        "Microwaves are cheaper to buy",
+        "Fibre is illegal"
+      ],
+      "answer": 0,
+      "why": "Saving a few milliseconds can be worth millions.",
+      "source": {
+        "title": "High-frequency trading (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/High-frequency_trading"
+      }
+    },
+    {
+      "id": "fin-023",
+      "fact": "Spread Networks spent about $300 million on a straighter fibre route between Chicago and New York, unveiled in 2010, to shave round-trip time to about 13 milliseconds.",
+      "q": "Why did Spread Networks build a new fibre line?",
+      "options": [
+        "To carry TV",
+        "To cut trading latency",
+        "To connect hospitals"
+      ],
+      "answer": 1,
+      "why": "A few milliseconds' edge was valuable to traders.",
+      "source": {
+        "title": "Spread Networks (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Spread_Networks"
+      }
+    },
+    {
+      "id": "fin-024",
+      "fact": "The Bloomberg Terminal, first released in 1982, has around 325,000 subscribers who pay tens of thousands of dollars per year each.",
+      "q": "About how many people subscribe to the Bloomberg Terminal?",
+      "options": [
+        "About 3 million",
+        "About 3,000",
+        "About 325,000"
+      ],
+      "answer": 2,
+      "why": "It made Michael Bloomberg a billionaire.",
+      "source": {
+        "title": "Bloomberg Terminal (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bloomberg_Terminal"
+      }
+    },
+    {
+      "id": "fin-025",
+      "fact": "VisiCalc, released in 1979, was the first spreadsheet program for personal computers, and many people bought an Apple II just to run it.",
+      "q": "Why was VisiCalc called a 'killer app'?",
+      "options": [
+        "It crashed computers",
+        "People bought computers just to use it",
+        "It was a video game"
+      ],
+      "answer": 1,
+      "why": "It turned PCs into business tools.",
+      "source": {
+        "title": "VisiCalc (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/VisiCalc"
+      }
+    },
+    {
+      "id": "fin-026",
+      "fact": "JPMorgan's 2012 'London Whale' trading loss grew to more than $6 billion, and US regulators found that spreadsheet miscalculations had caused large valuation errors along the way.",
+      "q": "What did regulators find among the London Whale problems?",
+      "options": [
+        "A power outage",
+        "A bank robbery",
+        "Spreadsheet miscalculations"
+      ],
+      "answer": 2,
+      "why": "Spreadsheet mistakes can hide huge risks; its risk-model approval was also found inadequate.",
+      "source": {
+        "title": "2012 JPMorgan Chase trading loss (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2012_JPMorgan_Chase_trading_loss"
+      }
+    },
+    {
+      "id": "fin-027",
+      "fact": "An influential 2010 economics paper on government debt contained an Excel error, discovered in 2013 by a graduate student, Thomas Herndon, that left some countries out of an average.",
+      "q": "Who found the error in the Reinhart–Rogoff paper?",
+      "options": [
+        "A graduate student",
+        "The authors' rival bank",
+        "An AI"
+      ],
+      "answer": 0,
+      "why": "Replication by students can catch mistakes experts miss.",
+      "source": {
+        "title": "Growth in a Time of Debt (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Growth_in_a_Time_of_Debt"
+      }
+    },
+    {
+      "id": "fin-028",
+      "fact": "During the 2020 pandemic several US states urgently sought COBOL programmers because their unemployment systems ran on decades-old COBOL code.",
+      "q": "Why were COBOL programmers in demand in 2020?",
+      "options": [
+        "COBOL became trendy",
+        "AI was written in COBOL",
+        "Unemployment systems ran on old COBOL"
+      ],
+      "answer": 2,
+      "why": "Huge amounts of financial code still use COBOL.",
+      "source": {
+        "title": "COBOL (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/COBOL"
+      }
+    },
+    {
+      "id": "fin-029",
+      "fact": "The National Stock Exchange of India, started in 1994, brought fully automated screen-based trading to India, replacing shouting on a trading floor.",
+      "q": "What did NSE introduce in India in 1994?",
+      "options": [
+        "Screen-based electronic trading",
+        "Paper share certificates",
+        "Gold coins"
+      ],
+      "answer": 0,
+      "why": "Electronic trading made Indian markets faster and more transparent.",
+      "source": {
+        "title": "National Stock Exchange of India (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/National_Stock_Exchange_of_India"
+      }
+    },
+    {
+      "id": "fin-030",
+      "fact": "The Bombay Stock Exchange, founded in 1875, is the oldest stock exchange in Asia, having begun with brokers meeting under a banyan tree.",
+      "q": "When was the Bombay Stock Exchange founded?",
+      "options": [
+        "1947",
+        "1875",
+        "1991"
+      ],
+      "answer": 1,
+      "why": "It moved from shouting brokers to electronic trading in 1995.",
+      "source": {
+        "title": "Bombay Stock Exchange (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bombay_Stock_Exchange"
+      }
+    },
+    {
+      "id": "fin-031",
+      "fact": "In 2001 a UBS Warburg trader in Tokyo sold 610,000 shares of Dentsu at ¥6 each instead of 6 shares at ¥610,000, costing the bank about $100 million.",
+      "q": "What kind of error did the UBS trader make?",
+      "options": [
+        "Swapped quantity and price",
+        "Bought the wrong company",
+        "Traded on a holiday"
+      ],
+      "answer": 0,
+      "why": "Such mistakes are called 'fat-finger' errors.",
+      "source": {
+        "title": "Fat-finger error (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fat-finger_error"
+      }
+    },
+    {
+      "id": "fin-032",
+      "fact": "In July 2025 Nvidia became the first company ever to be valued at $4 trillion, driven by demand for its AI chips.",
+      "q": "What drove Nvidia's record valuation?",
+      "options": [
+        "Selling smartphones",
+        "Demand for AI chips",
+        "Video streaming"
+      ],
+      "answer": 1,
+      "why": "Its GPUs power most AI training.",
+      "source": {
+        "title": "Nvidia (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Nvidia"
+      }
+    },
+    {
+      "id": "fin-033",
+      "fact": "Apple became the first US public company to reach a $1 trillion market value, in August 2018.",
+      "q": "Which company first reached a $1 trillion US market value?",
+      "options": [
+        "Microsoft",
+        "Amazon",
+        "Apple"
+      ],
+      "answer": 2,
+      "why": "Tech companies now dominate the most valuable firms.",
+      "source": {
+        "title": "Apple Inc. (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Apple_Inc."
+      }
+    },
+    {
+      "id": "fin-034",
+      "fact": "eBay bought PayPal in 2002 for $1.5 billion; PayPal's founders included Elon Musk and Peter Thiel, later nicknamed the 'PayPal Mafia'.",
+      "q": "Which company bought PayPal in 2002?",
+      "options": [
+        "Google",
+        "eBay",
+        "Amazon"
+      ],
+      "answer": 1,
+      "why": "Many founders went on to start other major firms.",
+      "source": {
+        "title": "PayPal (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/PayPal"
+      }
+    },
+    {
+      "id": "fin-035",
+      "fact": "Amazon was founded in 1994 from Jeff Bezos's home near Seattle as an online bookstore, and was first called 'Cadabra' before being renamed after the world's largest river.",
+      "q": "What did Amazon first sell?",
+      "options": [
+        "Electronics",
+        "Groceries",
+        "Books"
+      ],
+      "answer": 2,
+      "why": "Its website launched in July 1995, selling books sourced from wholesalers and publishers.",
+      "source": {
+        "title": "Amazon (company) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Amazon_(company)"
+      }
+    },
+    {
+      "id": "fin-036",
+      "fact": "The Nasdaq index peaked in March 2000 during the dot-com bubble, then fell about 78% by October 2002.",
+      "q": "How far did Nasdaq fall after the dot-com bubble?",
+      "options": [
+        "About 78%",
+        "About 7.8%",
+        "About 18%"
+      ],
+      "answer": 0,
+      "why": "Many internet startups with no profits went bust.",
+      "source": {
+        "title": "Dot-com bubble (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dot-com_bubble"
+      }
+    },
+    {
+      "id": "fin-037",
+      "fact": "Long-Term Capital Management, a hedge fund whose board included Nobel economists Myron Scholes and Robert Merton, collapsed in 1998 and needed a $3.6 billion rescue organised by the Federal Reserve.",
+      "q": "What was notable about LTCM's leaders?",
+      "options": [
+        "They were all teenagers",
+        "They used no computers",
+        "They included Nobel-winning economists"
+      ],
+      "answer": 2,
+      "why": "Brilliant models still failed when markets behaved unexpectedly.",
+      "source": {
+        "title": "Long-Term Capital Management (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Long-Term_Capital_Management"
+      }
+    },
+    {
+      "id": "fin-038",
+      "fact": "The Monte Carlo method, now used to price options and model risk, was devised by Stanislaw Ulam and John von Neumann in the 1940s and named after the Monaco casino.",
+      "q": "What is the Monte Carlo method named after?",
+      "options": [
+        "A casino",
+        "A mathematician",
+        "A racing car"
+      ],
+      "answer": 0,
+      "why": "It uses random sampling to estimate answers.",
+      "source": {
+        "title": "Monte Carlo method (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Monte_Carlo_method"
+      }
+    },
+    {
+      "id": "fin-039",
+      "fact": "In 1969 IBM engineer Forrest Parry couldn't get magnetic tape to stick to plastic cards until his wife, who was ironing, suggested melting it on with the iron; it worked.",
+      "q": "How was the first magnetic stripe attached?",
+      "options": [
+        "With glue",
+        "With a household iron",
+        "With a laser"
+      ],
+      "answer": 1,
+      "why": "Magnetic stripes made cards machine-readable.",
+      "source": {
+        "title": "Magnetic stripe card (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Magnetic_stripe_card"
+      }
+    },
+    {
+      "id": "fin-040",
+      "fact": "EMV, the chip standard in bank cards, stands for Europay, Mastercard and Visa, the three companies that created it.",
+      "q": "What does EMV stand for?",
+      "options": [
+        "Europay, Mastercard, Visa",
+        "Electronic Money Verification",
+        "Encrypted Merchant Value"
+      ],
+      "answer": 0,
+      "why": "Chips are much harder to clone than magnetic stripes.",
+      "source": {
+        "title": "EMV (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/EMV"
+      }
+    },
+    {
+      "id": "fin-041",
+      "fact": "Facebook's planned digital currency Libra, later renamed Diem, was abandoned in 2022 after pushback from regulators worldwide.",
+      "q": "What happened to Facebook's Libra/Diem?",
+      "options": [
+        "It replaced the dollar",
+        "It was abandoned",
+        "It became Bitcoin"
+      ],
+      "answer": 1,
+      "why": "Regulators feared a private global currency.",
+      "source": {
+        "title": "Diem (digital currency) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Diem_(digital_currency)"
+      }
+    },
+    {
+      "id": "fin-042",
+      "fact": "The Reserve Bank of India began piloting the digital rupee (e₹), a central bank digital currency, in late 2022.",
+      "q": "What is the e₹?",
+      "options": [
+        "A UPI app",
+        "A crypto token from a startup",
+        "India's central bank digital currency"
+      ],
+      "answer": 2,
+      "why": "Unlike bitcoin, it is issued by the central bank.",
+      "source": {
+        "title": "Digital rupee (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Digital_rupee"
+      }
+    },
+    {
+      "id": "fin-043",
+      "fact": "The GameStop short squeeze of January 2021, fuelled by Reddit's r/wallstreetbets, sent the stock up dramatically and caused big losses for hedge funds betting against it.",
+      "q": "Who drove the GameStop surge?",
+      "options": [
+        "The US government",
+        "Retail investors on Reddit",
+        "GameStop's CEO alone"
+      ],
+      "answer": 1,
+      "why": "Apps like Robinhood temporarily restricted buying.",
+      "source": {
+        "title": "GameStop short squeeze (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/GameStop_short_squeeze"
+      }
+    },
+    {
+      "id": "fin-044",
+      "fact": "Renaissance Technologies' Medallion fund, run by mathematicians and scientists, reportedly averaged about 66% annual returns before fees from 1988.",
+      "q": "What kind of people did Renaissance hire?",
+      "options": [
+        "Only former bankers",
+        "Celebrities",
+        "Mathematicians and scientists"
+      ],
+      "answer": 2,
+      "why": "Founder Jim Simons was a mathematician and former codebreaker.",
+      "source": {
+        "title": "Renaissance Technologies (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Renaissance_Technologies"
+      }
+    },
+    {
+      "id": "fin-045",
+      "fact": "Dogecoin was created in 2013 as a joke based on the 'Doge' Shiba Inu meme, but it later reached a market value of tens of billions of dollars.",
+      "q": "How did Dogecoin start?",
+      "options": [
+        "As a joke based on a meme",
+        "As a bank project",
+        "As a government currency"
+      ],
+      "answer": 0,
+      "why": "Online hype can drive real money.",
+      "source": {
+        "title": "Dogecoin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dogecoin"
+      }
+    },
+    {
+      "id": "fin-046",
+      "fact": "In 2021 El Salvador became the first country to make bitcoin legal tender.",
+      "q": "Which country first made bitcoin legal tender?",
+      "options": [
+        "Japan",
+        "Switzerland",
+        "El Salvador"
+      ],
+      "answer": 2,
+      "why": "The policy was scaled back in 2025 under an IMF agreement.",
+      "source": {
+        "title": "Bitcoin in El Salvador (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bitcoin_in_El_Salvador"
+      }
+    },
+    {
+      "id": "fin-047",
+      "fact": "Bitcoin mining uses electricity on the scale of a whole mid-sized country, because miners race to solve proof-of-work puzzles.",
+      "q": "Why does bitcoin use so much energy?",
+      "options": [
+        "Proof-of-work mining competition",
+        "It stores videos",
+        "Its servers are old"
+      ],
+      "answer": 0,
+      "why": "Ethereum cut its energy use by over 99% by switching to proof of stake in 2022.",
+      "source": {
+        "title": "Environmental impact of bitcoin (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Environmental_impact_of_bitcoin"
+      }
+    },
+    {
+      "id": "fin-048",
+      "fact": "In 1979 English inventor Michael Aldrich connected a TV to a transaction computer over a phone line, inventing an early form of online shopping.",
+      "q": "What did Michael Aldrich invent in 1979?",
+      "options": [
+        "The barcode",
+        "An early form of online shopping",
+        "The ATM"
+      ],
+      "answer": 1,
+      "why": "His teleshopping systems were used by businesses in the 1980s.",
+      "source": {
+        "title": "Online shopping (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Online_shopping"
+      }
+    },
+    {
+      "id": "fin-049",
+      "fact": "Diners Club, founded in 1950 as the world's first independent payment card company, has a legend: founder Frank McNamara forgot his wallet at dinner, then paid his next meal with a cardboard charge card; its own press agent later said the story was invented.",
+      "q": "What problem supposedly inspired Diners Club?",
+      "options": [
+        "Its founder forgot his wallet at dinner",
+        "A bank robbery",
+        "A lost cheque book on a train"
+      ],
+      "answer": 0,
+      "why": "The company calls that meal 'The First Supper', true or not.",
+      "source": {
+        "title": "Diners Club International (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Diners_Club_International"
+      }
+    },
+    {
+      "id": "fin-050",
+      "fact": "The ticker tape machine, invented in 1867, printed stock prices on paper strips; New York's 'ticker-tape parades' are named after the shredded tape thrown from windows.",
+      "q": "What are ticker-tape parades named after?",
+      "options": [
+        "A celebrity named Ticker",
+        "Strips of paper from stock tickers",
+        "Tape used in films"
+      ],
+      "answer": 1,
+      "why": "It was the first electrical stock price broadcasting system.",
+      "source": {
+        "title": "Ticker tape (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ticker_tape"
+      }
+    },
+    {
+      "id": "fin-051",
+      "fact": "India's 2016 demonetisation, which cancelled ₹500 and ₹1,000 notes overnight, gave a big push to digital payments like UPI and mobile wallets.",
+      "q": "What did India's 2016 demonetisation boost?",
+      "options": [
+        "Gold imports only",
+        "Cheque use",
+        "Digital payments"
+      ],
+      "answer": 2,
+      "why": "With cash scarce, millions tried digital payments for the first time.",
+      "source": {
+        "title": "2016 Indian banknote demonetisation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2016_Indian_banknote_demonetisation"
+      }
+    },
+    {
+      "id": "fin-052",
+      "fact": "The 2010 Flash Crash was later partly blamed on a British trader, Navinder Singh Sarao, who used 'spoofing' orders from his parents' home in London.",
+      "q": "What is spoofing in trading?",
+      "options": [
+        "Hacking an exchange",
+        "Placing orders you intend to cancel to move prices",
+        "Using fake money"
+      ],
+      "answer": 1,
+      "why": "Spoofing is illegal market manipulation.",
+      "source": {
+        "title": "Navinder Singh Sarao (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Navinder_Singh_Sarao"
+      }
+    },
+    {
+      "id": "fin-053",
+      "fact": "Algorithmic trading systems now account for a large share of trading volume in major stock markets, executing orders in microseconds.",
+      "q": "What is algorithmic trading?",
+      "options": [
+        "Trading only on weekends",
+        "Trading by phone calls",
+        "Computers placing trades by rules"
+      ],
+      "answer": 2,
+      "why": "Speed and automation replaced shouting traders.",
+      "source": {
+        "title": "Algorithmic trading (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Algorithmic_trading"
+      }
+    },
+    {
+      "id": "fin-054",
+      "fact": "Black–Scholes, a formula for pricing options published in 1973, earned Myron Scholes and Robert Merton the 1997 Nobel Prize in economics (Fischer Black had died in 1995).",
+      "q": "What does the Black–Scholes model price?",
+      "options": [
+        "Options",
+        "Houses",
+        "Bitcoin mining"
+      ],
+      "answer": 0,
+      "why": "It turned option pricing into maths that computers could run.",
+      "source": {
+        "title": "Black–Scholes model (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model"
+      }
+    },
+    {
+      "id": "fin-055",
+      "fact": "When you buy a share, the cash and stock don't swap instantly: under 'T+1' settlement they change hands one business day later. Indian exchanges began moving to T+1 in 2022, before the US made the switch in 2024.",
+      "q": "What does T+1 settlement mean?",
+      "options": [
+        "Trades take one year",
+        "Only one trade per day",
+        "Trades settle one day after the trade"
+      ],
+      "answer": 2,
+      "why": "Faster settlement reduces risk.",
+      "source": {
+        "title": "T+1 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/T+1"
+      }
+    },
+    {
+      "id": "fin-056",
+      "fact": "Credit card numbers start with an issuer prefix: Visa cards start with 4, and Mastercard numbers typically start with 5.",
+      "q": "Which digit do Visa card numbers start with?",
+      "options": [
+        "4",
+        "1",
+        "9"
+      ],
+      "answer": 0,
+      "why": "The first digits identify the card network and issuer.",
+      "source": {
+        "title": "Payment card number (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Payment_card_number"
+      }
+    }
+  ]
+}

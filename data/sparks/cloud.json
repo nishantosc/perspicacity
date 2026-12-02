@@ -1,0 +1,917 @@
+{
+  "field": "cloud",
+  "sparks": [
+    {
+      "id": "cld-001",
+      "fact": "Amazon Web Services launched its S3 storage service in March 2006 and EC2 rentable servers later that year, kick-starting the modern cloud industry.",
+      "q": "What did AWS's 2006 launches let anyone do?",
+      "options": [
+        "Rent storage and servers on demand",
+        "Buy cheap laptops",
+        "Stream films"
+      ],
+      "answer": 0,
+      "why": "Startups no longer had to buy their own servers up front.",
+      "source": {
+        "title": "Amazon Web Services (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Amazon_Web_Services"
+      }
+    },
+    {
+      "id": "cld-002",
+      "fact": "Undersea fibre-optic cables carry about 99% of the data traffic that crosses the oceans; satellites carry only a tiny share.",
+      "q": "How does most intercontinental internet traffic travel?",
+      "options": [
+        "Via satellites",
+        "Through undersea cables",
+        "Over radio towers"
+      ],
+      "answer": 1,
+      "why": "Fibre offers far more capacity and lower latency than satellites.",
+      "source": {
+        "title": "Submarine communications cable (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+      }
+    },
+    {
+      "id": "cld-003",
+      "fact": "A typical deep-sea internet cable is only about 25 mm across, roughly the thickness of a garden hose, yet carries terabits per second.",
+      "q": "About how thick is a deep-sea internet cable?",
+      "options": [
+        "About 2.5 metres",
+        "About 25 cm",
+        "About 25 mm"
+      ],
+      "answer": 2,
+      "why": "Cables near shore are armoured much more heavily.",
+      "source": {
+        "title": "Submarine communications cable (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+      }
+    },
+    {
+      "id": "cld-004",
+      "fact": "Sharks have been recorded biting undersea communication cables, though fishing nets and ship anchors cause far more damage.",
+      "q": "What causes most undersea cable damage?",
+      "options": [
+        "Sharks",
+        "Fishing and ship anchors",
+        "Earthquakes on Mars"
+      ],
+      "answer": 1,
+      "why": "Cables break more than 100 times a year, mostly from human activity.",
+      "source": {
+        "title": "Submarine communications cable (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Submarine_communications_cable"
+      }
+    },
+    {
+      "id": "cld-005",
+      "fact": "The first transatlantic telegraph cable worked for only about three weeks in 1858, and Queen Victoria's 98-word greeting to the US President took about 16 hours to send.",
+      "q": "How long did Queen Victoria's 1858 cable message take?",
+      "options": [
+        "About 16 seconds",
+        "About 16 days",
+        "About 16 hours"
+      ],
+      "answer": 2,
+      "why": "Still, it beat the roughly 10 days a ship took.",
+      "source": {
+        "title": "Transatlantic telegraph cable (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable"
+      }
+    },
+    {
+      "id": "cld-006",
+      "fact": "In 2008 damage to undersea cables in the Mediterranean disrupted internet service across the Middle East and India.",
+      "q": "What did the 2008 cable cuts show?",
+      "options": [
+        "How few cables some regions depend on",
+        "That satellites are faster",
+        "That Wi-Fi works underwater"
+      ],
+      "answer": 0,
+      "why": "Route diversity is now a major goal for cable builders.",
+      "source": {
+        "title": "2008 submarine cable disruption (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2008_submarine_cable_disruption"
+      }
+    },
+    {
+      "id": "cld-007",
+      "fact": "Data centres used about 1.5% of the world's electricity in 2024, roughly 415 terawatt-hours, and AI is pushing that figure up fast.",
+      "q": "About what share of global electricity did data centres use in 2024?",
+      "options": [
+        "About 15%",
+        "About 0.01%",
+        "About 1.5%"
+      ],
+      "answer": 2,
+      "why": "The IEA projects the figure could roughly double by 2030.",
+      "source": {
+        "title": "Data center (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Data_center"
+      }
+    },
+    {
+      "id": "cld-008",
+      "fact": "Microsoft's Project Natick sank a sealed data centre of 864 servers off Scotland's Orkney Islands from 2018 to 2020, showing that the servers could run dependably for two years cooled by seawater.",
+      "q": "Where did Microsoft test an underwater data centre?",
+      "options": [
+        "Off the Orkney Islands",
+        "In Lake Michigan",
+        "Off Mumbai"
+      ],
+      "answer": 0,
+      "why": "The sea gave free cooling, and the vessel ran on the local power grid.",
+      "source": {
+        "title": "Project Natick (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Project_Natick"
+      }
+    },
+    {
+      "id": "cld-009",
+      "fact": "The Domain Name System was created in 1983 by Paul Mockapetris; before that, every computer used a single HOSTS.TXT file of names and addresses, maintained at SRI.",
+      "q": "What did DNS replace?",
+      "options": [
+        "Telephone directories",
+        "A single shared text file of hostnames",
+        "IP addresses entirely"
+      ],
+      "answer": 1,
+      "why": "One file couldn't keep up as the network grew.",
+      "source": {
+        "title": "Domain Name System (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Domain_Name_System"
+      }
+    },
+    {
+      "id": "cld-010",
+      "fact": "There are only 13 named DNS root servers, A through M, but they are copied to well over a thousand physical locations worldwide using anycast.",
+      "q": "How can 13 root servers serve the whole internet?",
+      "options": [
+        "Each is replicated at many sites via anycast",
+        "They are very large computers",
+        "Most people don't use DNS"
+      ],
+      "answer": 0,
+      "why": "Anycast routes your query to the nearest copy.",
+      "source": {
+        "title": "Root name server (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Root_name_server"
+      }
+    },
+    {
+      "id": "cld-011",
+      "fact": "The first .com domain ever registered was symbolics.com, on 15 March 1985, by a computer maker.",
+      "q": "What was the first registered .com domain?",
+      "options": [
+        "google.com",
+        "symbolics.com",
+        "ibm.com"
+      ],
+      "answer": 1,
+      "why": "Symbolics made Lisp machines.",
+      "source": {
+        "title": "Symbolics (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Symbolics"
+      }
+    },
+    {
+      "id": "cld-012",
+      "fact": "IPv4 has about 4.3 billion addresses; the central pool of unallocated IPv4 addresses ran out in February 2011.",
+      "q": "Why did IPv4 addresses run out?",
+      "options": [
+        "They expire after 10 years",
+        "Governments banned them",
+        "Only about 4.3 billion exist"
+      ],
+      "answer": 2,
+      "why": "Tricks like NAT let many devices share one address.",
+      "source": {
+        "title": "IPv4 address exhaustion (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/IPv4_address_exhaustion"
+      }
+    },
+    {
+      "id": "cld-013",
+      "fact": "IPv6 has 2^128 addresses, about 340 undecillion (3.4 × 10^38), so many that running out is not a realistic concern.",
+      "q": "How many bits long is an IPv6 address?",
+      "options": [
+        "32",
+        "128",
+        "64"
+      ],
+      "answer": 1,
+      "why": "IPv4 addresses are only 32 bits.",
+      "source": {
+        "title": "IPv6 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/IPv6"
+      }
+    },
+    {
+      "id": "cld-014",
+      "fact": "HTTP status code 418 'I'm a teapot' comes from an April Fools' joke standard, published in 1998, for controlling coffee pots over the internet.",
+      "q": "Where does HTTP 418 'I'm a teapot' come from?",
+      "options": [
+        "A real kettle bug",
+        "A Google outage",
+        "A 1998 April Fools' joke"
+      ],
+      "answer": 2,
+      "why": "Many web frameworks still implement it for fun.",
+      "source": {
+        "title": "Hyper Text Coffee Pot Control Protocol (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hyper_Text_Coffee_Pot_Control_Protocol"
+      }
+    },
+    {
+      "id": "cld-015",
+      "fact": "The first webcam watched a coffee pot: Cambridge University's Trojan Room coffee pot, so researchers could check whether it was full without walking over; it went on the web in 1993.",
+      "q": "What did the first famous webcam show?",
+      "options": [
+        "A coffee pot",
+        "A fish tank",
+        "A parking lot"
+      ],
+      "answer": 0,
+      "why": "It stayed online until 2001.",
+      "source": {
+        "title": "Trojan Room coffee pot (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+      }
+    },
+    {
+      "id": "cld-016",
+      "fact": "On 1 January 1983 ARPANET switched over to TCP/IP in a single 'flag day', the protocols the internet still runs on.",
+      "q": "What happened on ARPANET's 1983 flag day?",
+      "options": [
+        "It was shut down",
+        "It added email",
+        "It switched to TCP/IP"
+      ],
+      "answer": 2,
+      "why": "Many count it as the birthday of the internet.",
+      "source": {
+        "title": "ARPANET (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ARPANET"
+      }
+    },
+    {
+      "id": "cld-017",
+      "fact": "Netflix built 'Chaos Monkey', a tool that randomly kills its own production servers, to make sure its systems survive failures.",
+      "q": "Why does Netflix randomly kill its own servers?",
+      "options": [
+        "To ensure systems survive failures",
+        "To save electricity",
+        "As a prank on engineers"
+      ],
+      "answer": 0,
+      "why": "This practice is now called chaos engineering.",
+      "source": {
+        "title": "Chaos engineering (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Chaos_engineering"
+      }
+    },
+    {
+      "id": "cld-018",
+      "fact": "Kubernetes comes from the Greek for 'helmsman', and is often shortened to K8s, the 8 counting the letters between K and s.",
+      "q": "What does 'K8s' mean?",
+      "options": [
+        "Version 8 of Kubernetes",
+        "Kubernetes, with 8 letters skipped",
+        "Eight Kubernetes servers"
+      ],
+      "answer": 1,
+      "why": "It grew out of Google's internal Borg system.",
+      "source": {
+        "title": "Kubernetes (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kubernetes"
+      }
+    },
+    {
+      "id": "cld-019",
+      "fact": "On 4 October 2021 Facebook, Instagram and WhatsApp vanished for about six hours after a faulty command withdrew its network routes, and staff reportedly struggled to get into buildings because badge systems were also down.",
+      "q": "What took Facebook offline in October 2021?",
+      "options": [
+        "Its network routes were withdrawn",
+        "A hacker attack",
+        "A data centre flood"
+      ],
+      "answer": 0,
+      "why": "Once routes vanished, DNS pointing to Facebook stopped working too.",
+      "source": {
+        "title": "2021 Facebook outage (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2021_Facebook_outage"
+      }
+    },
+    {
+      "id": "cld-020",
+      "fact": "In 2008 Pakistan tried to block YouTube domestically, but a routing announcement leaked onto the global internet and briefly made YouTube unreachable for much of the world.",
+      "q": "How did Pakistan accidentally take YouTube offline worldwide?",
+      "options": [
+        "Cutting an undersea cable",
+        "A leaked BGP routing announcement",
+        "Hacking YouTube's servers"
+      ],
+      "answer": 1,
+      "why": "BGP largely trusts what networks announce about themselves.",
+      "source": {
+        "title": "BGP hijacking (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/BGP_hijacking"
+      }
+    },
+    {
+      "id": "cld-021",
+      "fact": "Cloudflare's San Francisco lobby has a wall of about 100 lava lamps, filmed by a camera to help generate random numbers for encryption.",
+      "q": "Why does Cloudflare film lava lamps?",
+      "options": [
+        "For office decoration only",
+        "To test camera hardware",
+        "To help generate randomness"
+      ],
+      "answer": 2,
+      "why": "The idea, called Lavarand, was invented at Silicon Graphics in 1996.",
+      "source": {
+        "title": "Lavarand (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lavarand"
+      }
+    },
+    {
+      "id": "cld-022",
+      "fact": "The first four ARPANET nodes, connected in 1969, were UCLA, Stanford Research Institute, UC Santa Barbara and the University of Utah.",
+      "q": "Which was NOT one of the first four ARPANET nodes?",
+      "options": [
+        "UCLA",
+        "MIT",
+        "University of Utah"
+      ],
+      "answer": 1,
+      "why": "MIT joined soon after, but wasn't in the first four.",
+      "source": {
+        "title": "ARPANET (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ARPANET"
+      }
+    },
+    {
+      "id": "cld-023",
+      "fact": "Hadoop, the big-data system built on ideas from Google's MapReduce paper, is named after a yellow toy elephant belonging to creator Doug Cutting's son.",
+      "q": "What is Hadoop named after?",
+      "options": [
+        "A Norse god",
+        "An acronym",
+        "A child's toy elephant"
+      ],
+      "answer": 2,
+      "why": "That's why its logo is a yellow elephant.",
+      "source": {
+        "title": "Apache Hadoop (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Apache_Hadoop"
+      }
+    },
+    {
+      "id": "cld-024",
+      "fact": "The term 'cloud computing' comes from the cloud symbol engineers used in network diagrams to represent the internet or networks they didn't need to detail.",
+      "q": "Where does the 'cloud' in cloud computing come from?",
+      "options": [
+        "A cloud symbol in network diagrams",
+        "Data centres built on mountains",
+        "Weather satellites"
+      ],
+      "answer": 0,
+      "why": "It meant 'somewhere out there on the network'.",
+      "source": {
+        "title": "Cloud computing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Cloud_computing"
+      }
+    },
+    {
+      "id": "cld-025",
+      "fact": "AWS Lambda, launched in 2014, popularised 'serverless' computing, where you upload a function and pay only for the milliseconds it runs.",
+      "q": "What does 'serverless' really mean?",
+      "options": [
+        "No servers exist",
+        "It runs on your phone only",
+        "You don't manage servers yourself"
+      ],
+      "answer": 2,
+      "why": "The servers are still there; the provider handles them.",
+      "source": {
+        "title": "AWS Lambda (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/AWS_Lambda"
+      }
+    },
+    {
+      "id": "cld-026",
+      "fact": "Bluetooth is named after Harald 'Bluetooth' Gormsson, a 10th-century Danish king who united tribes, and its logo combines his runic initials.",
+      "q": "Who is Bluetooth named after?",
+      "options": [
+        "A Danish king",
+        "A dentist",
+        "An Intel engineer's dog"
+      ],
+      "answer": 0,
+      "why": "The idea: one standard uniting different devices.",
+      "source": {
+        "title": "Bluetooth (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bluetooth"
+      }
+    },
+    {
+      "id": "cld-027",
+      "fact": "The name 'Wi-Fi' was created by the branding firm Interbrand, hired to find something catchier than 'IEEE 802.11b Direct Sequence'.",
+      "q": "Who coined the name 'Wi-Fi'?",
+      "options": [
+        "A physicist",
+        "A branding agency",
+        "The IEEE committee"
+      ],
+      "answer": 1,
+      "why": "Marketing names matter: few would ask for '802.11b'.",
+      "source": {
+        "title": "Wi-Fi (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+      }
+    },
+    {
+      "id": "cld-028",
+      "fact": "Ethernet was invented at Xerox PARC in 1973 by Bob Metcalfe and colleagues, and named after the 'luminiferous aether' once thought to carry light.",
+      "q": "What is Ethernet named after?",
+      "options": [
+        "The luminiferous aether",
+        "A company called Ether",
+        "A Greek goddess"
+      ],
+      "answer": 0,
+      "why": "The cable was the 'ether' carrying signals to every station.",
+      "source": {
+        "title": "Ethernet (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ethernet"
+      }
+    },
+    {
+      "id": "cld-029",
+      "fact": "Light in optical fibre travels about a third slower than in a vacuum because glass has a refractive index of about 1.5.",
+      "q": "Why is fibre slower than light in vacuum?",
+      "options": [
+        "Cables are coiled",
+        "Glass slows light down",
+        "Data is compressed"
+      ],
+      "answer": 1,
+      "why": "That's why traders pay for straighter routes and microwave links.",
+      "source": {
+        "title": "Optical fiber (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Optical_fiber"
+      }
+    },
+    {
+      "id": "cld-030",
+      "fact": "The 2Africa undersea cable, funded by a consortium including Meta, is about 45,000 km long, the largest subsea cable in the world, looping around Africa to link it with Europe and Asia.",
+      "q": "Roughly how long is the 2Africa cable?",
+      "options": [
+        "About 4,500 km",
+        "About 450 km",
+        "About 45,000 km"
+      ],
+      "answer": 2,
+      "why": "That's longer than the Earth's circumference.",
+      "source": {
+        "title": "2Africa (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2Africa"
+      }
+    },
+    {
+      "id": "cld-031",
+      "fact": "The Internet Archive's Wayback Machine has saved hundreds of billions of web pages since 1996, letting anyone see how sites looked in the past.",
+      "q": "What does the Wayback Machine do?",
+      "options": [
+        "Speeds up the internet",
+        "Archives old versions of web pages",
+        "Blocks ads"
+      ],
+      "answer": 1,
+      "why": "Much of the early web would otherwise be lost.",
+      "source": {
+        "title": "Wayback Machine (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Wayback_Machine"
+      }
+    },
+    {
+      "id": "cld-032",
+      "fact": "Google announced Gmail on April Fools' Day 2004, offering 1 GB of storage per user, far more than rival webmail services of the time.",
+      "q": "How much storage did Gmail offer at launch?",
+      "options": [
+        "10 MB",
+        "1 TB",
+        "1 GB"
+      ],
+      "answer": 2,
+      "why": "The April 1 date plus the huge storage made it sound almost too good to be true.",
+      "source": {
+        "title": "Gmail (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Gmail"
+      }
+    },
+    {
+      "id": "cld-033",
+      "fact": "The ping network tool, written by Mike Muuss in 1983, is named after the sound of sonar, sending an echo request and timing the reply.",
+      "q": "What is 'ping' named after?",
+      "options": [
+        "Sonar echoes",
+        "Table tennis",
+        "A programmer's cat"
+      ],
+      "answer": 0,
+      "why": "Ping measures round-trip time to another host.",
+      "source": {
+        "title": "Ping (networking utility) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ping_(networking_utility)"
+      }
+    },
+    {
+      "id": "cld-034",
+      "fact": "Packet switching, the core idea of the internet, was developed independently by Paul Baran in the US and Donald Davies in the UK; Davies coined the word 'packet'.",
+      "q": "Who coined the word 'packet' for network data?",
+      "options": [
+        "Tim Berners-Lee",
+        "Vint Cerf",
+        "Donald Davies"
+      ],
+      "answer": 2,
+      "why": "Breaking data into packets lets networks share lines efficiently.",
+      "source": {
+        "title": "Packet switching (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Packet_switching"
+      }
+    },
+    {
+      "id": "cld-035",
+      "fact": "Folding@home, which uses volunteers' home computers to simulate proteins, became the first computing system to pass one exaflop in 2020 as people joined to fight COVID-19.",
+      "q": "What made Folding@home the first exascale system?",
+      "options": [
+        "Millions of volunteers' computers",
+        "A single giant supercomputer",
+        "Quantum chips"
+      ],
+      "answer": 0,
+      "why": "Distributed computing can beat the biggest supercomputers.",
+      "source": {
+        "title": "Folding@home (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Folding@home"
+      }
+    },
+    {
+      "id": "cld-036",
+      "fact": "Google's Spanner database uses GPS receivers and atomic clocks in its data centres to keep time precise enough to order transactions worldwide.",
+      "q": "What does Google Spanner use to keep time?",
+      "options": [
+        "Sundials",
+        "GPS and atomic clocks",
+        "Users' phones"
+      ],
+      "answer": 1,
+      "why": "Its TrueTime API exposes a bounded uncertainty in the clock.",
+      "source": {
+        "title": "Spanner (database) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Spanner_(database)"
+      }
+    },
+    {
+      "id": "cld-037",
+      "fact": "Google's PageRank algorithm, which ranked pages by the links pointing to them, is named after co-founder Larry Page, a nice pun on web pages.",
+      "q": "Who is PageRank named after?",
+      "options": [
+        "Larry Page",
+        "Web pages only",
+        "A Stanford professor named Page"
+      ],
+      "answer": 0,
+      "why": "A link from an important page counts for more.",
+      "source": {
+        "title": "PageRank (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/PageRank"
+      }
+    },
+    {
+      "id": "cld-038",
+      "fact": "The CAP theorem says a distributed database can't guarantee consistency, availability and partition tolerance all at once when the network splits.",
+      "q": "What does the CAP theorem say?",
+      "options": [
+        "Caches always help",
+        "You can't have all three of C, A and P",
+        "Clouds need power"
+      ],
+      "answer": 1,
+      "why": "When the network partitions, you must choose consistency or availability.",
+      "source": {
+        "title": "CAP theorem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/CAP_theorem"
+      }
+    },
+    {
+      "id": "cld-039",
+      "fact": "Starlink, SpaceX's satellite internet network, has launched thousands of satellites into low Earth orbit, far more than any other operator.",
+      "q": "Why does Starlink orbit low?",
+      "options": [
+        "It is cheaper to fall",
+        "To avoid the Moon",
+        "Lower orbits reduce delay"
+      ],
+      "answer": 2,
+      "why": "Low Earth orbit cuts latency compared with geostationary satellites.",
+      "source": {
+        "title": "Starlink (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Starlink"
+      }
+    },
+    {
+      "id": "cld-040",
+      "fact": "Content delivery networks keep copies of popular content on servers close to users; Akamai, one of the first, grew out of MIT research in 1998.",
+      "q": "Why do CDNs make websites faster?",
+      "options": [
+        "They compress the internet",
+        "Content is served from nearby servers",
+        "They block slow users"
+      ],
+      "answer": 1,
+      "why": "Physical distance still matters on the internet.",
+      "source": {
+        "title": "Content delivery network (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Content_delivery_network"
+      }
+    },
+    {
+      "id": "cld-041",
+      "fact": "The web's first site, info.cern.ch, went online at CERN in 1991, explaining what the World Wide Web was and how to use it.",
+      "q": "Where was the first website hosted?",
+      "options": [
+        "MIT",
+        "Stanford",
+        "CERN"
+      ],
+      "answer": 2,
+      "why": "CERN has since restored it at its original address.",
+      "source": {
+        "title": "World Wide Web (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/World_Wide_Web"
+      }
+    },
+    {
+      "id": "cld-042",
+      "fact": "Tim Berners-Lee's 1989 proposal for the web was marked 'Vague but exciting' by his boss at CERN, Mike Sendall.",
+      "q": "What did Berners-Lee's boss write on the web proposal?",
+      "options": [
+        "Vague but exciting",
+        "Rejected",
+        "Too expensive"
+      ],
+      "answer": 0,
+      "why": "That lukewarm note led to one of history's biggest inventions.",
+      "source": {
+        "title": "Tim Berners-Lee (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee"
+      }
+    },
+    {
+      "id": "cld-043",
+      "fact": "CERN put the World Wide Web software into the public domain in April 1993, so anyone could use it without paying royalties.",
+      "q": "What did CERN do with the web in 1993?",
+      "options": [
+        "Patented it",
+        "Sold it to IBM",
+        "Released it royalty-free"
+      ],
+      "answer": 2,
+      "why": "Free access is a big reason the web spread so fast.",
+      "source": {
+        "title": "World Wide Web (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/World_Wide_Web"
+      }
+    },
+    {
+      "id": "cld-044",
+      "fact": "The HTTP cookie was invented in 1994 by Lou Montulli at Netscape to remember online shopping carts; the name comes from the older programmer term 'magic cookie'.",
+      "q": "What problem were cookies first invented to solve?",
+      "options": [
+        "Remembering shopping carts",
+        "Tracking ads",
+        "Speeding up downloads"
+      ],
+      "answer": 0,
+      "why": "The web itself has no memory between requests.",
+      "source": {
+        "title": "HTTP cookie (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/HTTP_cookie"
+      }
+    },
+    {
+      "id": "cld-045",
+      "fact": "The '@' in email addresses was chosen by Ray Tomlinson in 1971 when he sent the first network email between two computers.",
+      "q": "Why did Ray Tomlinson pick '@'?",
+      "options": [
+        "It was the first key on the keyboard",
+        "It meant 'at' and wasn't used in names",
+        "His boss chose it"
+      ],
+      "answer": 1,
+      "why": "user@host reads naturally as 'user at host'.",
+      "source": {
+        "title": "Ray Tomlinson (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson"
+      }
+    },
+    {
+      "id": "cld-046",
+      "fact": "The first message over ARPANET, on 29 October 1969, was supposed to be 'LOGIN', but the system crashed after 'LO'.",
+      "q": "What was the first message sent over ARPANET?",
+      "options": [
+        "LO",
+        "HELLO",
+        "TEST"
+      ],
+      "answer": 0,
+      "why": "An accidentally poetic start to the internet.",
+      "source": {
+        "title": "ARPANET (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ARPANET"
+      }
+    },
+    {
+      "id": "cld-047",
+      "fact": "SETI@home, launched in 1999, let millions of people use their idle home computers to search radio telescope data for alien signals.",
+      "q": "What did SETI@home search for?",
+      "options": [
+        "Prime numbers",
+        "Signs of alien signals",
+        "Lost emails"
+      ],
+      "answer": 1,
+      "why": "It pioneered volunteer distributed computing.",
+      "source": {
+        "title": "SETI@home (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/SETI@home"
+      }
+    },
+    {
+      "id": "cld-048",
+      "fact": "Wikipedia runs as one of the world's most visited websites on a relatively small set of servers, supported mainly by donations rather than ads.",
+      "q": "How is Wikipedia funded?",
+      "options": [
+        "By ads",
+        "By government taxes",
+        "Mainly by donations"
+      ],
+      "answer": 2,
+      "why": "The Wikimedia Foundation is a non-profit.",
+      "source": {
+        "title": "Wikipedia (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Wikipedia"
+      }
+    },
+    {
+      "id": "cld-049",
+      "fact": "Hotmail, one of the first free webmail services, was co-founded by Indian-born Sabeer Bhatia and bought by Microsoft in the late 1990s for an estimated $400 million.",
+      "q": "Who co-founded Hotmail?",
+      "options": [
+        "Sundar Pichai",
+        "Sabeer Bhatia",
+        "Narayana Murthy"
+      ],
+      "answer": 1,
+      "why": "It showed webmail could reach millions.",
+      "source": {
+        "title": "Sabeer Bhatia (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Sabeer_Bhatia"
+      }
+    },
+    {
+      "id": "cld-050",
+      "fact": "Google's name comes from 'googol', the number 1 followed by 100 zeros, reflecting the huge amount of information it aimed to organise.",
+      "q": "What is a googol?",
+      "options": [
+        "A billion",
+        "A search robot",
+        "10^100"
+      ],
+      "answer": 2,
+      "why": "The spelling was reportedly a happy accident.",
+      "source": {
+        "title": "Google (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Google"
+      }
+    },
+    {
+      "id": "cld-051",
+      "fact": "'Yahoo' is often expanded as 'Yet Another Hierarchical Officious Oracle', but founders Jerry Yang and David Filo said they mainly picked it for its slang meaning: rude and uncouth.",
+      "q": "Why did Yahoo's founders say they chose the name?",
+      "options": [
+        "They liked its slang meaning, rude and uncouth",
+        "It was a real acronym from the start",
+        "It was a Stanford course code"
+      ],
+      "answer": 0,
+      "why": "The acronym is a backronym, fitted to the word afterwards; Yahoo began in 1994 as a web directory.",
+      "source": {
+        "title": "Yahoo (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Yahoo"
+      }
+    },
+    {
+      "id": "cld-052",
+      "fact": "Tonga lost almost all internet connection to the outside world in January 2022 when a huge undersea volcanic eruption severed its only international cable.",
+      "q": "What cut Tonga off from the internet in 2022?",
+      "options": [
+        "A cyberattack",
+        "A solar flare",
+        "A volcanic eruption severing its cable"
+      ],
+      "answer": 2,
+      "why": "Many island nations rely on a single cable.",
+      "source": {
+        "title": "2022 Hunga Tonga–Hunga Haʻapai eruption and tsunami (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2022_Hunga_Tonga%E2%80%93Hunga_Ha%CA%BBapai_eruption_and_tsunami"
+      }
+    },
+    {
+      "id": "cld-053",
+      "fact": "The Worldwide LHC Computing Grid links computers in over 40 countries to store and analyse the enormous data from CERN's Large Hadron Collider.",
+      "q": "Why does CERN use a worldwide computing grid?",
+      "options": [
+        "LHC data is too large for one site",
+        "To mine crypto",
+        "For email only"
+      ],
+      "answer": 0,
+      "why": "Tens of petabytes of data a year are spread across many centres.",
+      "source": {
+        "title": "Worldwide LHC Computing Grid (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Worldwide_LHC_Computing_Grid"
+      }
+    },
+    {
+      "id": "cld-054",
+      "fact": "Data centres often rely on large batteries and diesel generators so they can keep running for hours or days if the electrical grid fails.",
+      "q": "Why do data centres keep diesel generators?",
+      "options": [
+        "To heat the building",
+        "Backup power if the grid fails",
+        "To power cooling only on weekends"
+      ],
+      "answer": 1,
+      "why": "Uninterruptible power supplies bridge the seconds before generators start.",
+      "source": {
+        "title": "Data center (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Data_center"
+      }
+    },
+    {
+      "id": "cld-055",
+      "fact": "Edge computing moves processing closer to where data is created, such as cell towers or factories, to cut latency and bandwidth.",
+      "q": "What is the main point of edge computing?",
+      "options": [
+        "Process data closer to its source",
+        "Run only on laptops",
+        "Store data on tapes"
+      ],
+      "answer": 0,
+      "why": "Self-driving cars can't wait for a distant data centre.",
+      "source": {
+        "title": "Edge computing (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Edge_computing"
+      }
+    },
+    {
+      "id": "cld-056",
+      "fact": "Charles K. Kao shared the 2009 Nobel Prize in Physics for showing how light could travel long distances through glass fibres, the basis of today's internet backbone.",
+      "q": "What was Charles Kao's Nobel-winning work about?",
+      "options": [
+        "Inventing the transistor",
+        "Sending light through optical fibres",
+        "Designing Wi-Fi"
+      ],
+      "answer": 1,
+      "why": "He realised impurities in glass, not glass itself, caused most signal loss.",
+      "source": {
+        "title": "Charles K. Kao (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Charles_K._Kao"
+      }
+    },
+    {
+      "id": "cld-057",
+      "fact": "Vint Cerf and Bob Kahn, who designed the TCP/IP protocols the internet runs on, received the 2004 Turing Award.",
+      "q": "What did Cerf and Kahn design?",
+      "options": [
+        "HTML",
+        "Bluetooth",
+        "TCP/IP"
+      ],
+      "answer": 2,
+      "why": "TCP/IP lets very different networks link up into one internet.",
+      "source": {
+        "title": "Vint Cerf (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Vint_Cerf"
+      }
+    }
+  ]
+}

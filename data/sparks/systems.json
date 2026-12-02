@@ -1,0 +1,933 @@
+{
+  "field": "systems",
+  "sparks": [
+    {
+      "id": "sys-001",
+      "fact": "Many systems store time as a signed 32-bit count of seconds since 1970, which will overflow at 03:14:07 UTC on 19 January 2038 and wrap around to 1901.",
+      "q": "What is the Year 2038 problem?",
+      "options": [
+        "Leap years ending",
+        "32-bit Unix time overflowing",
+        "GPS satellites retiring"
+      ],
+      "answer": 1,
+      "why": "2^31 − 1 seconds after 1 January 1970 lands in January 2038.",
+      "source": {
+        "title": "Year 2038 problem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Year_2038_problem"
+      }
+    },
+    {
+      "id": "sys-002",
+      "fact": "Unix time counts seconds from the 'epoch', midnight UTC on 1 January 1970, which is why broken dates on computers often show up as 1 January 1970.",
+      "q": "What date is the Unix epoch?",
+      "options": [
+        "1 January 2000",
+        "1 January 1900",
+        "1 January 1970"
+      ],
+      "answer": 2,
+      "why": "A zero or missing timestamp gets displayed as the epoch itself.",
+      "source": {
+        "title": "Unix time (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Unix_time"
+      }
+    },
+    {
+      "id": "sys-003",
+      "fact": "The Y2K problem existed because older software stored years as two digits to save precious memory, so 2000 could be read as 1900; governments and companies spent hundreds of billions of dollars fixing it.",
+      "q": "Why was Y2K a problem?",
+      "options": [
+        "Years were stored with only two digits",
+        "Clocks couldn't count past midnight",
+        "Computers ran out of power"
+      ],
+      "answer": 0,
+      "why": "The fact that little broke is largely thanks to massive remediation work.",
+      "source": {
+        "title": "Year 2000 problem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Year_2000_problem"
+      }
+    },
+    {
+      "id": "sys-004",
+      "fact": "Ariane 5's first flight in 1996 self-destructed about 37 seconds after launch because software converting a 64-bit floating-point number into a 16-bit integer overflowed.",
+      "q": "What caused Ariane 5 Flight 501 to fail?",
+      "options": [
+        "A fuel leak",
+        "A lightning strike",
+        "A number too big for a 16-bit integer"
+      ],
+      "answer": 2,
+      "why": "The code was reused from Ariane 4, whose slower flight never produced such big values.",
+      "source": {
+        "title": "Ariane flight V88 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Ariane_flight_V88"
+      }
+    },
+    {
+      "id": "sys-005",
+      "fact": "Between 1985 and 1987 the Therac-25 radiation therapy machine gave massive overdoses to patients because of software race conditions; at least six accidents occurred, some fatal.",
+      "q": "What kind of bug was behind the Therac-25 overdoses?",
+      "options": [
+        "Race conditions in software",
+        "A broken screen",
+        "Wrong units on a dial"
+      ],
+      "answer": 0,
+      "why": "Earlier models had hardware safety locks; the Therac-25 trusted software alone.",
+      "source": {
+        "title": "Therac-25 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Therac-25"
+      }
+    },
+    {
+      "id": "sys-006",
+      "fact": "NASA's Mars Climate Orbiter was lost in 1999 because one team's software produced thrust data in pound-force seconds while another expected newton-seconds.",
+      "q": "What doomed the Mars Climate Orbiter?",
+      "options": [
+        "A meteor strike",
+        "A mix-up between imperial and metric units",
+        "A virus"
+      ],
+      "answer": 1,
+      "why": "Unit mismatches can turn correct numbers into disastrous ones.",
+      "source": {
+        "title": "Mars Climate Orbiter (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter"
+      }
+    },
+    {
+      "id": "sys-007",
+      "fact": "In 1991 a Patriot missile battery in Dhahran failed to intercept a Scud missile because its clock had drifted by about a third of a second after 100 hours of running; 28 US soldiers were killed.",
+      "q": "What caused the Patriot missile failure at Dhahran?",
+      "options": [
+        "Accumulated clock rounding error",
+        "Enemy jamming",
+        "Low battery"
+      ],
+      "answer": 0,
+      "why": "Tiny rounding errors added up over 100 hours of continuous operation.",
+      "source": {
+        "title": "MIM-104 Patriot (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/MIM-104_Patriot"
+      }
+    },
+    {
+      "id": "sys-008",
+      "fact": "Linus Torvalds announced Linux in 1991 as a hobby project, a free operating system he said would not be big or professional.",
+      "q": "How did Torvalds describe Linux when he announced it?",
+      "options": [
+        "As a Microsoft competitor",
+        "As just a hobby project",
+        "As a university assignment"
+      ],
+      "answer": 1,
+      "why": "Linux now runs most servers, Android phones and all top supercomputers.",
+      "source": {
+        "title": "Linux (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Linux"
+      }
+    },
+    {
+      "id": "sys-009",
+      "fact": "Since November 2017 every single machine on the TOP500 list of the world's fastest supercomputers has run Linux.",
+      "q": "What share of TOP500 supercomputers run Linux?",
+      "options": [
+        "About half",
+        "About 10%",
+        "100%"
+      ],
+      "answer": 2,
+      "why": "Its openness lets builders tune it for exotic hardware.",
+      "source": {
+        "title": "TOP500 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/TOP500"
+      }
+    },
+    {
+      "id": "sys-010",
+      "fact": "Gordon Moore predicted in 1965 that the number of components on a chip would double regularly; revised to every two years in 1975, the trend held for decades.",
+      "q": "What does Moore's law describe?",
+      "options": [
+        "CPU prices doubling yearly",
+        "Transistor counts doubling roughly every two years",
+        "Internet speed doubling monthly"
+      ],
+      "answer": 1,
+      "why": "It was an observation about economics and engineering, not a law of physics.",
+      "source": {
+        "title": "Moore's law (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Moore's_law"
+      }
+    },
+    {
+      "id": "sys-011",
+      "fact": "The Apollo Guidance Computer's programs were stored in 'core rope memory', woven by factory workers: a wire passing through a magnetic core meant 1, a wire bypassing it meant 0.",
+      "q": "How was Apollo's software stored?",
+      "options": [
+        "On floppy disks",
+        "On flash memory",
+        "Woven into core rope memory"
+      ],
+      "answer": 2,
+      "why": "Once woven, the software literally could not be changed.",
+      "source": {
+        "title": "Core rope memory (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Core_rope_memory"
+      }
+    },
+    {
+      "id": "sys-012",
+      "fact": "During the Apollo 11 landing the guidance computer threw '1202' alarms because it was overloaded, but its priority scheduling kept the critical landing tasks running.",
+      "q": "Why didn't the 1202 alarms abort the Moon landing?",
+      "options": [
+        "The software dropped low-priority tasks and kept going",
+        "Armstrong turned the computer off",
+        "Mission control fixed the code live"
+      ],
+      "answer": 0,
+      "why": "Robust design by Margaret Hamilton's team saved the landing.",
+      "source": {
+        "title": "Apollo Guidance Computer (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+      }
+    },
+    {
+      "id": "sys-013",
+      "fact": "Margaret Hamilton led the team that wrote Apollo's on-board flight software and helped popularise the term 'software engineering'.",
+      "q": "What did Margaret Hamilton's team build?",
+      "options": [
+        "The first web browser",
+        "The Unix operating system",
+        "Apollo on-board flight software"
+      ],
+      "answer": 2,
+      "why": "She received the Presidential Medal of Freedom in 2016.",
+      "source": {
+        "title": "Margaret Hamilton (software engineer) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Margaret_Hamilton_(software_engineer)"
+      }
+    },
+    {
+      "id": "sys-014",
+      "fact": "In 2024 NASA engineers fixed a memory fault on Voyager 1, launched in 1977, by relocating code to other parts of memory from over 24 billion km away.",
+      "q": "How did NASA fix Voyager 1's 2023–24 fault?",
+      "options": [
+        "Moved code around in its memory remotely",
+        "Sent a repair probe",
+        "Rebooted it from scratch"
+      ],
+      "answer": 0,
+      "why": "Each command took nearly a full day to reach the probe at light speed.",
+      "source": {
+        "title": "Voyager 1 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Voyager_1"
+      }
+    },
+    {
+      "id": "sys-015",
+      "fact": "In 1994 a math professor found that Intel's new Pentium chip sometimes divided numbers wrongly; the 'FDIV bug' led Intel to take a $475 million charge for replacements.",
+      "q": "What was wrong with the original Pentium?",
+      "options": [
+        "It overheated",
+        "Some floating-point divisions were wrong",
+        "It couldn't run DOS"
+      ],
+      "answer": 1,
+      "why": "A few missing entries in a lookup table caused the errors.",
+      "source": {
+        "title": "Pentium FDIV bug (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Pentium_FDIV_bug"
+      }
+    },
+    {
+      "id": "sys-016",
+      "fact": "On 19 July 2024 a faulty CrowdStrike security update crashed about 8.5 million Windows computers, grounding flights and disrupting hospitals and banks worldwide.",
+      "q": "What caused the July 2024 global IT outage?",
+      "options": [
+        "A faulty security software update",
+        "A cyberattack by a nation",
+        "A solar storm"
+      ],
+      "answer": 0,
+      "why": "One bad file pushed to millions of machines at once caused boot loops.",
+      "source": {
+        "title": "2024 CrowdStrike-related IT outages (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/2024_CrowdStrike-related_IT_outages"
+      }
+    },
+    {
+      "id": "sys-017",
+      "fact": "Linus Torvalds wrote Git in 2005 after Linux lost free use of its previous version-control tool, BitKeeper; the first version took only a few days.",
+      "q": "Why did Torvalds create Git?",
+      "options": [
+        "GitHub asked him to",
+        "Linux lost access to BitKeeper",
+        "Windows needed it"
+      ],
+      "answer": 1,
+      "why": "Git is now used by the vast majority of software developers.",
+      "source": {
+        "title": "Git (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Git"
+      }
+    },
+    {
+      "id": "sys-018",
+      "fact": "Quake III Arena used a famous hack to compute 1/√x fast: treat a float's bits as an integer and subtract it from the magic constant 0x5F3759DF.",
+      "q": "What did the Quake III 'magic number' trick compute?",
+      "options": [
+        "Random numbers",
+        "Network ping",
+        "Inverse square roots"
+      ],
+      "answer": 2,
+      "why": "It was vital for lighting calculations on 1990s hardware.",
+      "source": {
+        "title": "Fast inverse square root (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fast_inverse_square_root"
+      }
+    },
+    {
+      "id": "sys-019",
+      "fact": "Tony Hoare, who invented the null reference in 1965, later called it his 'billion-dollar mistake' because of the crashes and bugs it caused.",
+      "q": "What did Tony Hoare call his billion-dollar mistake?",
+      "options": [
+        "Inventing Quicksort",
+        "Inventing the null reference",
+        "Rejecting Java"
+      ],
+      "answer": 1,
+      "why": "Modern languages like Rust and Kotlin try to make null safe.",
+      "source": {
+        "title": "Null pointer (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Null_pointer"
+      }
+    },
+    {
+      "id": "sys-020",
+      "fact": "Tony Hoare invented Quicksort in 1959 while a visiting student in Moscow, working on machine translation of Russian.",
+      "q": "What was Hoare working on when he devised Quicksort?",
+      "options": [
+        "Missile guidance",
+        "Banking software",
+        "Machine translation"
+      ],
+      "answer": 2,
+      "why": "He needed to sort words before looking them up in a dictionary.",
+      "source": {
+        "title": "Quicksort (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quicksort"
+      }
+    },
+    {
+      "id": "sys-021",
+      "fact": "Edsger Dijkstra designed his famous shortest-path algorithm in about 20 minutes in 1956, while sitting at a café in Amsterdam with his fiancée, without pencil and paper.",
+      "q": "Where did Dijkstra invent his shortest-path algorithm?",
+      "options": [
+        "At a café in Amsterdam",
+        "In a NASA lab",
+        "During a lecture"
+      ],
+      "answer": 0,
+      "why": "Doing it in his head forced him to keep it simple.",
+      "source": {
+        "title": "Dijkstra's algorithm (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Dijkstra's_algorithm"
+      }
+    },
+    {
+      "id": "sys-022",
+      "fact": "Dijkstra's 1968 letter 'Go To Statement Considered Harmful' got its punchy title from the journal editor Niklaus Wirth, and spawned countless 'considered harmful' essays.",
+      "q": "Who gave 'Go To Statement Considered Harmful' its title?",
+      "options": [
+        "Dijkstra himself",
+        "Donald Knuth",
+        "Editor Niklaus Wirth"
+      ],
+      "answer": 2,
+      "why": "Dijkstra had submitted it under a much plainer title.",
+      "source": {
+        "title": "Considered harmful (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Considered_harmful"
+      }
+    },
+    {
+      "id": "sys-023",
+      "fact": "The tradition of 'Hello, world!' as the first program comes from Brian Kernighan's early Bell Labs tutorials and the 1978 book The C Programming Language.",
+      "q": "Where did 'Hello, world!' first become famous?",
+      "options": [
+        "Bell Labs C tutorials and the K&R book",
+        "A Java textbook",
+        "A NASA manual"
+      ],
+      "answer": 0,
+      "why": "It shows the minimal setup needed to print output.",
+      "source": {
+        "title": "\"Hello, World!\" program (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/%22Hello,_World!%22_program"
+      }
+    },
+    {
+      "id": "sys-024",
+      "fact": "Dennis Ritchie created the C language at Bell Labs in the early 1970s, and Unix was rewritten in C, making it one of the first operating systems not written in assembly.",
+      "q": "Why was C important to Unix?",
+      "options": [
+        "C was used only for its games",
+        "Unix was rewritten in C, making it portable",
+        "C replaced Unix"
+      ],
+      "answer": 1,
+      "why": "Portability let Unix spread to many kinds of machines.",
+      "source": {
+        "title": "C (programming language) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+      }
+    },
+    {
+      "id": "sys-025",
+      "fact": "Ken Thompson wrote the first Unix on a little-used PDP-7 at Bell Labs in 1969, after porting his game Space Travel to it.",
+      "q": "What game is tied to the birth of Unix?",
+      "options": [
+        "Space Travel",
+        "Pong",
+        "Tetris"
+      ],
+      "answer": 0,
+      "why": "The game helped Thompson learn the machine he later built Unix on.",
+      "source": {
+        "title": "Space Travel (video game) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Space_Travel_(video_game)"
+      }
+    },
+    {
+      "id": "sys-026",
+      "fact": "The first hard drive, IBM's 350 disk storage unit from 1956, held about 3.75 megabytes on fifty 24-inch platters.",
+      "q": "About how much did the first hard drive hold?",
+      "options": [
+        "3.75 gigabytes",
+        "3.75 megabytes",
+        "3.75 kilobytes"
+      ],
+      "answer": 1,
+      "why": "Today a microSD card holds hundreds of thousands of times more.",
+      "source": {
+        "title": "IBM 350 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/IBM_350"
+      }
+    },
+    {
+      "id": "sys-027",
+      "fact": "The words 'big-endian' and 'little-endian' for byte order come from Gulliver's Travels, where wars are fought over which end of a boiled egg to crack.",
+      "q": "Where do the terms big-endian and little-endian come from?",
+      "options": [
+        "A Monty Python sketch",
+        "Intel's marketing",
+        "Gulliver's Travels"
+      ],
+      "answer": 2,
+      "why": "Danny Cohen borrowed them in a 1980 essay on byte order.",
+      "source": {
+        "title": "Endianness (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Endianness"
+      }
+    },
+    {
+      "id": "sys-028",
+      "fact": "In most programming languages 0.1 + 0.2 does not exactly equal 0.3, because binary floating point can't represent 0.1 exactly.",
+      "q": "Why does 0.1 + 0.2 != 0.3 in many languages?",
+      "options": [
+        "The CPU is faulty",
+        "0.1 has no exact binary representation",
+        "Addition is done in base 3"
+      ],
+      "answer": 1,
+      "why": "Like 1/3 in decimal, 1/10 repeats forever in binary.",
+      "source": {
+        "title": "Floating-point arithmetic (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Floating-point_arithmetic"
+      }
+    },
+    {
+      "id": "sys-029",
+      "fact": "Python is named after the comedy group Monty Python, not the snake; Guido van Rossum began implementing it in December 1989 in the Netherlands.",
+      "q": "What is Python named after?",
+      "options": [
+        "The python snake",
+        "A Greek myth",
+        "Monty Python"
+      ],
+      "answer": 2,
+      "why": "Python docs often use 'spam' and 'eggs' as example names, in tribute.",
+      "source": {
+        "title": "Python (programming language) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+      }
+    },
+    {
+      "id": "sys-030",
+      "fact": "Java was first called Oak, after a tree outside James Gosling's office, then called Green, and finally renamed Java, after coffee from Indonesia.",
+      "q": "What was Java's original name?",
+      "options": [
+        "Oak",
+        "Coffee",
+        "Green"
+      ],
+      "answer": 0,
+      "why": "That's why the Java logo is a steaming coffee cup.",
+      "source": {
+        "title": "Java (programming language) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Java_(programming_language)"
+      }
+    },
+    {
+      "id": "sys-031",
+      "fact": "Brendan Eich created the first version of JavaScript in just 10 days in 1995 at Netscape; despite the name, it has little to do with Java.",
+      "q": "How long did the first JavaScript take to create?",
+      "options": [
+        "About 10 months",
+        "About 10 years",
+        "About 10 days"
+      ],
+      "answer": 2,
+      "why": "The name was largely a marketing move to ride Java's popularity.",
+      "source": {
+        "title": "JavaScript (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/JavaScript"
+      }
+    },
+    {
+      "id": "sys-032",
+      "fact": "Rust began in 2006 as Graydon Hoare's personal project, reportedly after a crashed elevator in his building, and is named after rust fungi, which are famously hardy.",
+      "q": "What is the Rust language named after?",
+      "options": [
+        "A type of hardy fungus",
+        "Corroded metal pipes",
+        "A city in Germany"
+      ],
+      "answer": 0,
+      "why": "Rust aims to prevent the memory bugs that cause crashes.",
+      "source": {
+        "title": "Rust (programming language) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Rust_(programming_language)"
+      }
+    },
+    {
+      "id": "sys-033",
+      "fact": "A leap second added on 30 June 2012 crashed systems at sites including Reddit and Qantas's booking system; in 2022 the world's metrology body voted to effectively stop adding leap seconds by 2035.",
+      "q": "What did the 2012 leap second do?",
+      "options": [
+        "Stopped GPS for a day",
+        "Crashed some computer systems",
+        "Changed the date line"
+      ],
+      "answer": 1,
+      "why": "An extra second confused software expecting time never to repeat.",
+      "source": {
+        "title": "Leap second (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Leap_second"
+      }
+    },
+    {
+      "id": "sys-034",
+      "fact": "The Dutch company ASML is the only maker of the extreme ultraviolet (EUV) lithography machines needed to produce the world's most advanced chips.",
+      "q": "What is unique about ASML?",
+      "options": [
+        "It is the sole supplier of EUV chip-making machines",
+        "It makes the most phones",
+        "It runs the largest data centre"
+      ],
+      "answer": 0,
+      "why": "Every cutting-edge chip from TSMC, Samsung and Intel depends on its machines.",
+      "source": {
+        "title": "ASML Holding (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ASML_Holding"
+      }
+    },
+    {
+      "id": "sys-035",
+      "fact": "The transistor was invented at Bell Labs in 1947 by John Bardeen, Walter Brattain and William Shockley, who shared the 1956 Nobel Prize in Physics.",
+      "q": "Where was the transistor invented?",
+      "options": [
+        "IBM",
+        "Bell Labs",
+        "Intel"
+      ],
+      "answer": 1,
+      "why": "Transistors replaced fragile, power-hungry vacuum tubes.",
+      "source": {
+        "title": "Transistor (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Transistor"
+      }
+    },
+    {
+      "id": "sys-036",
+      "fact": "The MOSFET transistor is the most manufactured device in human history, with an estimated 13 sextillion made by 2018.",
+      "q": "What is thought to be the most manufactured device ever?",
+      "options": [
+        "The paperclip",
+        "The light bulb",
+        "The MOSFET transistor"
+      ],
+      "answer": 2,
+      "why": "A single modern chip can contain tens of billions of them.",
+      "source": {
+        "title": "MOSFET (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/MOSFET"
+      }
+    },
+    {
+      "id": "sys-037",
+      "fact": "The Intel 4004 of 1971, the first commercial single-chip microprocessor, had about 2,300 transistors and was designed for a Japanese calculator company, Busicom.",
+      "q": "What was the Intel 4004 originally built for?",
+      "options": [
+        "The Apollo program",
+        "A Japanese calculator",
+        "A video game console"
+      ],
+      "answer": 1,
+      "why": "Today's chips have millions of times more transistors.",
+      "source": {
+        "title": "Intel 4004 (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Intel_4004"
+      }
+    },
+    {
+      "id": "sys-038",
+      "fact": "The first ARM chip worked correctly the very first time it was tested, on 26 April 1985; ARM began as the 'Acorn RISC Machine' at a small British computer company.",
+      "q": "What did ARM originally stand for?",
+      "options": [
+        "Advanced Reduced Memory",
+        "Apple RISC Module",
+        "Acorn RISC Machine"
+      ],
+      "answer": 2,
+      "why": "ARM designs now power nearly every smartphone.",
+      "source": {
+        "title": "ARM architecture family (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ARM_architecture_family"
+      }
+    },
+    {
+      "id": "sys-039",
+      "fact": "RISC-V, started at UC Berkeley in 2010, is an open instruction set anyone can use without paying licence fees.",
+      "q": "What makes RISC-V different from ARM or x86?",
+      "options": [
+        "It is an open, royalty-free instruction set",
+        "It only runs Linux",
+        "It is analog"
+      ],
+      "answer": 0,
+      "why": "Companies can design RISC-V chips without paying royalties.",
+      "source": {
+        "title": "RISC-V (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/RISC-V"
+      }
+    },
+    {
+      "id": "sys-040",
+      "fact": "Debian Linux names its releases after Toy Story characters, such as Buzz, Woody, Jessie and Bookworm.",
+      "q": "Debian release names come from which films?",
+      "options": [
+        "Star Wars",
+        "Lord of the Rings",
+        "Toy Story"
+      ],
+      "answer": 2,
+      "why": "The unstable branch is permanently called Sid, after the toy-breaking neighbour.",
+      "source": {
+        "title": "Debian version history (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Debian_version_history"
+      }
+    },
+    {
+      "id": "sys-041",
+      "fact": "Android versions were named after desserts in alphabetical order, from Cupcake to Pie, until Google dropped the names with Android 10 in 2019.",
+      "q": "What theme did Android version names follow?",
+      "options": [
+        "Desserts in alphabetical order",
+        "Planets",
+        "Cities"
+      ],
+      "answer": 0,
+      "why": "Q was the sticking point: few desserts start with Q.",
+      "source": {
+        "title": "Android version history (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Android_version_history"
+      }
+    },
+    {
+      "id": "sys-042",
+      "fact": "Bash stands for 'Bourne Again SHell', a pun on the earlier Bourne shell it replaced.",
+      "q": "What does 'Bash' stand for?",
+      "options": [
+        "Basic Shell",
+        "Bourne Again SHell",
+        "Binary Access Shell"
+      ],
+      "answer": 1,
+      "why": "Programmers love a pun.",
+      "source": {
+        "title": "Bash (Unix shell) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Bash_(Unix_shell)"
+      }
+    },
+    {
+      "id": "sys-043",
+      "fact": "GNU is a recursive acronym: 'GNU's Not Unix'.",
+      "q": "What does GNU stand for?",
+      "options": [
+        "GNU's Not Unix",
+        "General New Unix",
+        "Global Network Utility"
+      ],
+      "answer": 0,
+      "why": "The acronym contains itself, a classic hacker joke.",
+      "source": {
+        "title": "GNU (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/GNU"
+      }
+    },
+    {
+      "id": "sys-044",
+      "fact": "The Unix tool grep gets its name from a command in the ed text editor, g/re/p: globally search for a regular expression and print matching lines.",
+      "q": "Where does the name 'grep' come from?",
+      "options": [
+        "A person's initials",
+        "An ed editor command",
+        "A Greek word"
+      ],
+      "answer": 1,
+      "why": "It began as a quick way to search files.",
+      "source": {
+        "title": "Grep (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Grep"
+      }
+    },
+    {
+      "id": "sys-045",
+      "fact": "Background programs on Unix are called daemons, a name MIT programmers took from Maxwell's demon, a thought-experiment being that works tirelessly behind the scenes.",
+      "q": "What inspired the term 'daemon'?",
+      "options": [
+        "A horror film",
+        "A Unix creator's pet",
+        "Maxwell's demon from physics"
+      ],
+      "answer": 2,
+      "why": "Daemons quietly handle tasks like printing and networking.",
+      "source": {
+        "title": "Daemon (computing) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Daemon_(computing)"
+      }
+    },
+    {
+      "id": "sys-046",
+      "fact": "Because 'kilobyte' could mean 1,000 or 1,024 bytes, the IEC introduced units like kibibyte (KiB = 1,024 bytes) in 1998.",
+      "q": "How many bytes is a kibibyte?",
+      "options": [
+        "1,000",
+        "1,024",
+        "1,048"
+      ],
+      "answer": 1,
+      "why": "That's why a '1 TB' drive shows less space in some operating systems.",
+      "source": {
+        "title": "Binary prefix (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Binary_prefix"
+      }
+    },
+    {
+      "id": "sys-047",
+      "fact": "In a 2003 Belgian election, a candidate got exactly 4,096 extra votes, an error blamed on a single bit flipped in memory, possibly by a cosmic ray.",
+      "q": "Why was the number 4,096 a clue?",
+      "options": [
+        "It was the number of voters",
+        "It was the candidate's ID",
+        "It is a power of two, matching one flipped bit"
+      ],
+      "answer": 2,
+      "why": "4,096 = 2^12, exactly what one bit flip adds.",
+      "source": {
+        "title": "Single-event upset (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Single-event_upset"
+      }
+    },
+    {
+      "id": "sys-048",
+      "fact": "Scientists renamed 27 human genes, including SEPT1 and MARCH1, in 2020 partly because Microsoft Excel kept auto-converting them into dates.",
+      "q": "Why were genes like SEPT1 renamed?",
+      "options": [
+        "Excel turned them into dates",
+        "They were spelled wrong",
+        "They were patented"
+      ],
+      "answer": 0,
+      "why": "Changing the names was easier than changing scientists' spreadsheet habits.",
+      "source": {
+        "title": "Microsoft Excel (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Microsoft_Excel"
+      }
+    },
+    {
+      "id": "sys-049",
+      "fact": "Excel still treats 1900 as a leap year, a bug copied on purpose from Lotus 1-2-3 so spreadsheets would stay compatible.",
+      "q": "Why does Excel think 29 February 1900 existed?",
+      "options": [
+        "A recent update broke it",
+        "1900 really was a leap year",
+        "For compatibility with Lotus 1-2-3"
+      ],
+      "answer": 2,
+      "why": "1900 is divisible by 100 but not 400, so it wasn't a leap year.",
+      "source": {
+        "title": "Leap year problem (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Leap_year_problem"
+      }
+    },
+    {
+      "id": "sys-050",
+      "fact": "In 2015 the US aviation regulator required Boeing 787 operators to periodically reset its electrical system, because a counter would overflow after about 248 days of continuous power.",
+      "q": "What would happen to a Boeing 787 after about 248 days powered on?",
+      "options": [
+        "A software counter could overflow",
+        "The tyres would wear out",
+        "Its GPS would expire"
+      ],
+      "answer": 0,
+      "why": "2^31 hundredths of a second is about 248.5 days.",
+      "source": {
+        "title": "Integer overflow (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Integer_overflow"
+      }
+    },
+    {
+      "id": "sys-051",
+      "fact": "Pac-Man's level 256 is unplayable: an 8-bit counter overflows and the right half of the screen fills with garbled symbols.",
+      "q": "What breaks Pac-Man at level 256?",
+      "options": [
+        "The arcade running out of power",
+        "An 8-bit counter overflow",
+        "A deliberate ending screen"
+      ],
+      "answer": 1,
+      "why": "An 8-bit number can only count from 0 to 255.",
+      "source": {
+        "title": "Kill screen (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Kill_screen"
+      }
+    },
+    {
+      "id": "sys-052",
+      "fact": "India's first indigenous supercomputer, PARAM 8000, was delivered by C-DAC in 1991, after India had been refused a Cray supercomputer by the United States.",
+      "q": "Why did India build PARAM 8000?",
+      "options": [
+        "The US refused to export a Cray",
+        "IBM went bankrupt",
+        "To mine bitcoin"
+      ],
+      "answer": 0,
+      "why": "Denial of technology spurred home-grown supercomputing.",
+      "source": {
+        "title": "PARAM (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/PARAM"
+      }
+    },
+    {
+      "id": "sys-053",
+      "fact": "Aadhaar, India's 12-digit digital identity, has enrolled over 1.3 billion people using fingerprints, iris scans and photos, making it the world's largest biometric ID system.",
+      "q": "What makes Aadhaar notable?",
+      "options": [
+        "It is a social network",
+        "It is the world's largest biometric ID system",
+        "It is a search engine"
+      ],
+      "answer": 1,
+      "why": "It underpins services like bank KYC and welfare payments.",
+      "source": {
+        "title": "Aadhaar (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Aadhaar"
+      }
+    },
+    {
+      "id": "sys-054",
+      "fact": "QR codes were invented in 1994 by Denso Wave, a Toyota group company, to track car parts in factories.",
+      "q": "What were QR codes first used for?",
+      "options": [
+        "Paying for groceries",
+        "Airline boarding passes",
+        "Tracking car parts"
+      ],
+      "answer": 2,
+      "why": "Their fast-scanning square design now powers payments like UPI.",
+      "source": {
+        "title": "QR code (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/QR_code"
+      }
+    },
+    {
+      "id": "sys-055",
+      "fact": "GPS satellite clocks must be corrected for relativity: without adjustment they would drift by about 38 microseconds a day, enough to throw positions off by kilometres.",
+      "q": "Why do GPS clocks need correction?",
+      "options": [
+        "Space is cold",
+        "Relativity changes how fast they tick",
+        "Satellites are solar powered"
+      ],
+      "answer": 1,
+      "why": "Both special and general relativity affect orbiting clocks.",
+      "source": {
+        "title": "Global Positioning System (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Global_Positioning_System"
+      }
+    },
+    {
+      "id": "sys-056",
+      "fact": "ASCII, standardised in 1963, used 7 bits to encode 128 characters, enough for English but not for most of the world's scripts, which is why Unicode was created.",
+      "q": "How many characters could 7-bit ASCII encode?",
+      "options": [
+        "256",
+        "65,536",
+        "128"
+      ],
+      "answer": 2,
+      "why": "Unicode now covers well over 100,000 characters, including Devanagari and emoji.",
+      "source": {
+        "title": "ASCII (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ASCII"
+      }
+    },
+    {
+      "id": "sys-057",
+      "fact": "'Rubber duck debugging' means explaining your code line by line to a rubber duck, which often reveals the bug; the name comes from the book The Pragmatic Programmer.",
+      "q": "Why does rubber duck debugging work?",
+      "options": [
+        "Explaining code aloud exposes mistakes",
+        "Ducks absorb static",
+        "It slows the computer down"
+      ],
+      "answer": 0,
+      "why": "Saying what the code should do makes gaps obvious.",
+      "source": {
+        "title": "Rubber duck debugging (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Rubber_duck_debugging"
+      }
+    },
+    {
+      "id": "sys-058",
+      "fact": "Microsoft's Zune 30 GB music players all froze on 31 December 2008, because of a bug in handling the last day of a leap year.",
+      "q": "What froze Zune players on 31 December 2008?",
+      "options": [
+        "A virus",
+        "A battery recall",
+        "A leap year bug"
+      ],
+      "answer": 2,
+      "why": "The players recovered once the date rolled over to 1 January.",
+      "source": {
+        "title": "Zune (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Zune"
+      }
+    }
+  ]
+}
