@@ -1,0 +1,76 @@
+{
+  "id": "tsiolkovsky-rocket-equation",
+  "n": 41,
+  "year": 1903,
+  "title": "Exploration of outer space by means of reaction devices",
+  "authors": "Konstantin Tsiolkovsky",
+  "field": "space",
+  "hook": "Half a century before Sputnik, a nearly deaf schoolteacher in a small Russian town worked out the one equation every rocket still has to obey.",
+  "story": [
+    "Konstantin Tsiolkovsky lost most of his hearing to scarlet fever as a boy and was largely taught by books rather than schools. As a teenager in Moscow he spent his days in a public library, reading physics and mathematics on his own. He went on to spend most of his working life as a schoolteacher in the provincial town of Kaluga, building models, writing science fiction and filling notebooks with calculations about flight.",
+    "In the 1890s balloons were the only way up, and Tsiolkovsky showed in numbers why they would never leave the atmosphere. So he turned to a different idea: a machine that carries its own fuel and pushes itself by throwing gas out of the back. He worked out the mathematics of such a reaction machine in 1897 and published it in 1903 in a Russian journal called *Scientific Review*.",
+    "The article went far beyond one formula. It proposed liquid oxygen and liquid hydrogen as propellants, steering with vanes in the exhaust, cooling the engine walls with a circulating jacket, and even people living in space. He also guessed that steering by hand might be impossible, so the rocket would need automatic control: an early hint of flight software. Almost nobody outside Russia read it at the time. It became famous only decades later, after Robert Goddard in the United States and Hermann Oberth in Germany had independently reached many of the same conclusions.",
+    "Tsiolkovsky knew he had only started the job. In the paper he writes, in translation, that his aim was \"to arouse interest by pointing out its great future significance\". Today a large crater on the far side of the Moon carries his name."
+  ],
+  "idea": [
+    "A rocket gains speed by throwing mass backwards. Tsiolkovsky showed that the total speed change it can achieve depends on just two things: how fast the exhaust leaves the engine, and the ratio of the rocket's mass when full to its mass when empty.",
+    "The catch is in how that ratio enters. Speed change equals exhaust speed times the **natural logarithm** of full mass over empty mass. Logarithms grow slowly, so every extra kilometre per second demands a much bigger pile of fuel. This is the tyranny of the rocket equation.",
+    "Two escapes follow directly from the maths: make the exhaust faster with better propellants, and drop empty tanks along the way. The 1903 paper champions the first; decades later, in 1929, Tsiolkovsky wrote about \"rocket trains\", his name for what we now call **staging**."
+  ],
+  "why": [
+    "Every launch vehicle on Earth, from ISRO's PSLV and LVM3 to SpaceX's Falcon 9 and Starship, is designed around this equation. Mission planners speak in delta-v budgets, about 9.4 kilometres per second to reach low Earth orbit with losses included, and a few more to head for the Moon or Mars.",
+    "The equation explains why rockets are mostly fuel, why hydrogen engines are prized despite their bulky tanks, why rockets have stages, and why reusing a booster costs some payload. It also explains why missions like Mangalyaan used patient, fuel-saving trajectories instead of brute force.",
+    "It is also a lesson in thinking: a single clean model, written down by one curious teacher with a pencil, still sets the hard limits that billion-dollar engineering programmes must work within."
+  ],
+  "demo": "rocket-builder",
+  "demoIntro": "Stack one to three stages, set fuel and engine efficiency, and launch. Then try the challenge: reach Moon orbit with the lightest rocket you can.",
+  "read": {
+    "title": "English translation (NASA, Exploring the Unknown, Document I-5)",
+    "url": "https://web.stanford.edu/~cantwell/AA283_Course_Material/AA283_Resources/Tsiolkovsky,%20Exploration%20of%20the%20Universe%20with%20Reaction%20Machines%201898.pdf",
+    "note": "A NASA translation of the 1903 article, reprinted with an introduction in NASA's history series. Skip the balloon tables at the start; the rocket equation and the liquid hydrogen and oxygen idea are on pages 7 to 12 of the PDF, and the table of speeds for different fuel ratios is surprisingly readable."
+  },
+  "watch": [
+    { "yt": "Eg19L8LBgyk", "title": "The Rocket Equation: Why 95% Fuel Won't Cut It", "by": "YaleCourses (Marla Geha)", "mins": 12 },
+    { "yt": "uWjdnvYok4I", "title": "The tyranny of the rocket equation", "by": "Don Pettit (TEDxHouston)", "mins": 12 }
+  ],
+  "recall": [
+    {
+      "q": "According to the rocket equation, what limits a rocket's total speed change?",
+      "options": [
+        "The height of the launch pad",
+        "Only the number of engines",
+        "Exhaust speed and the ratio of full mass to empty mass",
+        "The weather on launch day"
+      ],
+      "answer": 2,
+      "why": "Speed change is exhaust speed times the logarithm of the mass ratio; nothing else enters the ideal equation."
+    },
+    {
+      "q": "Why did Tsiolkovsky's equation point towards multi-stage rockets?",
+      "options": [
+        "Dropping empty tanks and engines improves the mass ratio of what is left, so it can keep gaining speed",
+        "Stages make rockets look bigger",
+        "One large stage would be too fast",
+        "Stages are cheaper to paint"
+      ],
+      "answer": 0,
+      "why": "A single stage carries its empty structure all the way; staging sheds that dead weight so each stage starts fresh."
+    },
+    {
+      "q": "Why did Tsiolkovsky favour liquid hydrogen and liquid oxygen?",
+      "options": [
+        "They are easy to store at room temperature",
+        "They are the cheapest fuels",
+        "They make the rocket heavier and more stable",
+        "Burning them releases a great deal of energy per kilogram, giving very fast exhaust"
+      ],
+      "answer": 3,
+      "why": "Faster exhaust means more speed change for the same fuel, which is exactly what the equation rewards."
+    }
+  ],
+  "cards": [
+    { "front": "The rocket equation in words?", "back": "Speed change equals exhaust speed times the natural logarithm of full mass divided by empty mass." },
+    { "front": "What is the tyranny of the rocket equation?", "back": "Because speed grows only logarithmically with fuel, each extra bit of speed needs disproportionately more fuel, which itself must be carried." },
+    { "front": "Who was Konstantin Tsiolkovsky?", "back": "A mostly self-taught, nearly deaf Russian schoolteacher (1857 to 1935) whose 1903 article laid the mathematical foundations of spaceflight." }
+  ]
+}

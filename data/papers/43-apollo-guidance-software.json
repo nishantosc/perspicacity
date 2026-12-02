@@ -1,0 +1,75 @@
+{
+  "id": "apollo-guidance-software",
+  "n": 43,
+  "year": 1971,
+  "title": "The software effort: how MIT built the program that flew Apollo",
+  "authors": "Madeline S. Johnson with Donald R. Giller (MIT Draper Laboratory), documenting the flight software team led by Margaret Hamilton",
+  "field": "space",
+  "hook": "The computer that landed on the Moon had less memory than a single photo on your phone, and its software was woven into wire by hand; what saved Apollo 11 was not hardware but the way that software was designed to fail.",
+  "story": [
+    "A note on the source: there is no single famous Apollo software paper. This entry uses MIT's own official account, Volume V of the final report *MIT's Role in Project Apollo*, titled *The Software Effort* and dated March 1971. It was written by Madeline Johnson with Donald Giller to document the work of hundreds of engineers, and it is paired here with the well-documented story of Margaret Hamilton, who led the team that built the on-board flight software.",
+    "In August 1961, only weeks after President Kennedy committed the United States to landing on the Moon, MIT's Instrumentation Laboratory won the first major Apollo contract: to design the guidance and navigation system. Nobody yet knew how to write software for a spacecraft. The word software itself was new, and there were no courses, textbooks or tools for it.",
+    "Margaret Hamilton, a young mathematician who had taught herself programming on earlier MIT projects, came to lead the team writing the programs for the command module and lunar module computers. She cared intensely about what happens when things go wrong: how the software should detect errors, recover from them and tell the astronauts clearly. She began calling the work **software engineering**, to argue it deserved the same respect as hardware engineering. Hamilton died in 2026, at 90, after a career that helped make that phrase a real profession.",
+    "The finished programs, called COLOSSUS for the command module and LUMINARY for the lunar module, were tested on simulators again and again, then woven into **core rope memory**, where a wire passing through a tiny magnetic ring stored a 1 and a wire passing around it stored a 0. Once woven, the code could not be changed."
+  ],
+  "idea": [
+    "The Apollo Guidance Computer had about 2,048 words of erasable memory and 36,864 words of fixed memory. To fly a spacecraft with that, MIT's software ran many small **jobs** under an **Executive**, designed by Hal Laning, that always ran the most important job first. The report puts it simply: the scheme ensured that in times of heavy load the most critical computations would be processed first.",
+    "Each job borrowed a small block of working memory called a core set; there were only seven, or eight on the lunar module. If the computer was overloaded and ran out, it raised an alarm and performed a **restart**, rebuilding only the essential jobs from saved checkpoints and dropping the rest.",
+    "During the Apollo 11 landing a radar interface stole processing time and the computer ran out of core sets. It flashed 1202 and 1201 alarms, restarted, shed low-priority work and kept steering the lander. Mission Control, knowing what those alarms meant, called go, and the Eagle landed."
+  ],
+  "why": [
+    "Priority scheduling, graceful degradation and restart from checkpoints are now everyday ideas in operating systems, databases, phones and cars. Apollo was one of the first places they were proven where failure meant lives.",
+    "Apollo also helped turn programming into engineering: careful specifications, layers of simulation and testing, and formal control of every change. Today flight software teams at NASA, ISRO and SpaceX still live by those habits.",
+    "The original source code has been transcribed and published on GitHub, complete with the programmers' jokes in the comments, so you can read the code that landed on the Moon. Volunteer restorers have even brought a real Apollo Guidance Computer back to life and flown simulated landings on it."
+  ],
+  "read": {
+    "title": "MIT's Role in Project Apollo, Volume V: The Software Effort (1971)",
+    "url": "https://ocw.mit.edu/courses/sts-471j-engineering-apollo-the-moon-project-as-a-complex-system-spring-2007/ffd0887f372f6c432b11d396d9b1ae51_1_4_9_mit_role.pdf",
+    "note": "A long scanned report (hosted by MIT OpenCourseWare). Read the abstract and preface, then Section 2.1 on the Executive, Waitlist, program alarms and restarts, which explains exactly the machinery that saved Apollo 11. The rest is a deep dive into testing and mission support; skim the headings."
+  },
+  "watch": [
+    { "yt": "kYCZPXSVvOQ", "title": "NASA's first software engineer: Margaret Hamilton", "by": "TED-Ed", "mins": 5 },
+    { "yt": "kGD0zEbiDPQ", "title": "Apollo 11's \"1202 Alarm\" Explained", "by": "The Vintage Space", "mins": 7 },
+    { "yt": "9iavKBdPo4U", "title": "Apollo Guidance Computer Part 24: the restored AGC does Moon landings in front of its creators", "by": "CuriousMarc", "mins": 29 }
+  ],
+  "recall": [
+    {
+      "q": "What did the Apollo Guidance Computer's Executive do when the computer was overloaded?",
+      "options": [
+        "It froze until the astronauts rebooted it",
+        "It handed control to Mission Control",
+        "It restarted and kept only the most important jobs running, dropping low-priority work",
+        "It ran every job more slowly"
+      ],
+      "answer": 2,
+      "why": "Priority scheduling plus restart protection meant overload led to graceful shedding of work, not a crash."
+    },
+    {
+      "q": "What was core rope memory?",
+      "options": [
+        "Permanent memory where the program was woven as wires threaded through or around magnetic rings",
+        "A rope astronauts used to tie down equipment",
+        "Memory that could be rewritten in flight",
+        "A tape recorder for voice messages"
+      ],
+      "answer": 0,
+      "why": "Through a ring meant 1, around it meant 0; the software was physically built into the hardware."
+    },
+    {
+      "q": "What was Margaret Hamilton especially known for pushing in the Apollo software?",
+      "options": [
+        "Making the code as short as possible, whatever the risk",
+        "Planning for errors: detecting them, recovering, and alerting the crew with priority displays",
+        "Removing all alarms so astronauts would not be distracted",
+        "Writing everything in a single giant program"
+      ],
+      "answer": 1,
+      "why": "Her focus on error detection and recovery, including the priority displays, is part of why the 1202 alarms were survivable."
+    }
+  ],
+  "cards": [
+    { "front": "What saved the Apollo 11 landing when the 1202 alarms appeared?", "back": "Software designed to restart and keep only high-priority jobs, plus a Mission Control team that knew those alarms were safe to fly through." },
+    { "front": "What were COLOSSUS and LUMINARY?", "back": "The flight programs for Apollo's command module and lunar module computers, written at MIT." },
+    { "front": "Why did Hamilton use the term software engineering?", "back": "To argue that building software was a real engineering discipline, deserving the same rigour and respect as hardware." }
+  ]
+}

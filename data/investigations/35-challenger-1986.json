@@ -1,0 +1,94 @@
+{
+  "id": "challenger-1986",
+  "n": 35,
+  "date": "28 January 1986",
+  "title": "Challenger: the cold morning",
+  "field": "space",
+  "hook": "Seventy-three seconds after liftoff, the space shuttle Challenger broke apart in front of millions of viewers, and the warning that could have stopped it had been spoken out loud the night before.",
+  "setting": [
+    "Mission STS-51-L was the space shuttle's 25th flight and Challenger's tenth. Its crew of seven was commander Dick Scobee, pilot Michael Smith, mission specialists Judith Resnik, Ellison Onizuka and Ronald McNair, and payload specialists Gregory Jarvis and Christa McAuliffe, a schoolteacher chosen to be the first teacher in space. Schoolchildren across the United States were watching.",
+    "The shuttle was lifted by two solid rocket boosters strapped to a giant fuel tank. Each booster was built in segments, shipped by rail and stacked at the launch site. The joints between segments were sealed with two rubber rings, called O-rings, designed to stop hot gas leaking out.",
+    "NASA was under pressure to fly often: the shuttle had been sold as a reliable, frequent space truck, and this launch had already slipped several times. A cold front had brought freezing weather to Florida, and ice formed on the launch pad overnight."
+  ],
+  "timeline": [
+    { "t": "27 Jan, 5:45 pm", "text": "Engineers at Morton Thiokol, the company that built the boosters, raise concerns about the cold with NASA managers in a teleconference." },
+    { "t": "27 Jan, about 8:45 pm", "text": "A second teleconference. Thiokol engineers recommend not launching below 53 degrees Fahrenheit (about 12 C), the coldest O-ring temperature of any previous flight." },
+    { "t": "27 Jan, about 10:30 pm", "text": "Thiokol managers go off the line to talk privately. When the call resumes, the company reverses its position and recommends launch." },
+    { "t": "28 Jan, 11:38 am", "text": "Liftoff, at an air temperature of about 36 F (2 C), 15 degrees colder than any earlier launch. Puffs of dark grey smoke escape from a joint on the right booster in the first seconds." },
+    { "t": "T+59 s", "text": "Cameras catch a small flame from the same joint, growing as the shuttle passes through the strongest aerodynamic forces." },
+    { "t": "T+73 s", "text": "The external tank fails and Challenger breaks apart about 14 kilometres above the Atlantic. All seven crew members are lost." }
+  ],
+  "clues": [
+    "The smoke puffs at liftoff came from the lower joint of the right booster, where investigators later estimated the coldest point of the joint was around 28 F (about minus 2 C).",
+    "Inspections after earlier flights had found O-rings partly burned through and hot gas getting past the first ring. The worst case before Challenger was a January 1985 launch, the coldest until then.",
+    "Rubber gets stiff in the cold. A stiff O-ring springs back slowly, and in this joint it had only a fraction of a second to fill a gap that opened as the booster flexed under pressure.",
+    "The night before launch, Thiokol's engineers presented their data and recommended waiting for warmer weather. NASA managers pushed back hard, asking them to prove it was unsafe rather than prove it was safe.",
+    "The senior NASA officials who gave the final go later testified they had never been told about the engineers' objections."
+  ],
+  "question": "What destroyed Challenger, and why was it allowed to fly?",
+  "options": [
+    { "text": "A main engine exploded because of a manufacturing defect", "correct": false, "feedback": "The shuttle's main engines worked normally until the vehicle broke apart; the failure started in a booster joint." },
+    { "text": "Cold-stiffened O-rings failed to seal a booster joint, and warnings about the cold were overruled and never passed up the chain", "correct": true, "feedback": "Yes: a known, worsening seal problem met record cold, and the decision process filtered out the engineers' warning." },
+    { "text": "Strong wind shear tore the shuttle apart", "correct": false, "feedback": "Wind shear did stress the vehicle, but it stayed within design limits; it may have helped break a temporary seal, but it was not the cause." },
+    { "text": "Ice from the launch tower struck and damaged the wing", "correct": false, "feedback": "Ice was a real worry that morning, but investigators traced the failure to the right booster's lower joint seal." }
+  ],
+  "reveal": [
+    "In the cold, the O-rings in the right booster's aft field joint were too stiff to seal at ignition. Hot gas blew past them, leaving the puffs of smoke. Then, by luck, burned aluminium oxide from the propellant plugged the gap and acted as a temporary seal. Near the moment of maximum aerodynamic stress, that fragile plug broke. A jet of flame burned through, played on the strut holding the booster and on the external fuel tank, and the tank failed. The shuttle broke apart under aerodynamic forces.",
+    "The Rogers Commission, the presidential inquiry that included Neil Armstrong, Sally Ride and physicist Richard Feynman, found that the joint design was flawed and that O-ring damage had been seen on earlier flights. Instead of being treated as a warning, each damaged-but-survived flight had been taken as evidence the problem was acceptable. Feynman famously showed the effect at a televised hearing by dipping a piece of O-ring rubber in iced water and showing it no longer sprang back.",
+    "The commission also found a broken decision process. During the teleconference, a senior Thiokol manager told the head of engineering to take off his engineering hat and put on his management hat, and the recommendation flipped. NASA's booster managers then did not pass the engineers' objections to the people making the final call. Engineers Roger Boisjoly and Allan McDonald, who had fought to stop the launch, later spent years speaking about engineering ethics.",
+    "Shuttles did not fly again for two years and eight months, until boosters with redesigned joints launched on Discovery in September 1988. The sociologist Diane Vaughan later named the pattern behind the disaster the **normalization of deviance**: when a known problem keeps not causing a catastrophe, people slowly stop seeing it as a problem."
+  ],
+  "lessons": [
+    "A problem that has not caused a disaster yet is still a problem; luck is not a safety margin.",
+    "Never test outside your data: Challenger flew far colder than any previous launch.",
+    "Make dissent travel upwards: decision-makers must hear engineers' objections in full.",
+    "The burden of proof should be on showing a system is safe, not on proving it is unsafe."
+  ],
+  "impact": "Seven astronauts lost, the shuttle grounded for 32 months, and a lasting case study in engineering ethics and safety culture.",
+  "sources": [
+    { "title": "Space Shuttle Challenger disaster", "url": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster" },
+    { "title": "Rogers Commission report, Chapter IV: The Cause of the Accident", "url": "https://www.nasa.gov/history/rogersrep/v1ch4.htm" },
+    { "title": "Rogers Commission report, Chapter V: The Contributing Cause of the Accident", "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm" },
+    { "title": "Normalization of deviance", "url": "https://en.wikipedia.org/wiki/Normalization_of_deviance" }
+  ],
+  "recall": [
+    {
+      "q": "What physically failed on Challenger?",
+      "options": [
+        "The heat shield tiles",
+        "The O-ring seals in a joint of the right solid rocket booster",
+        "The main engine turbopump",
+        "The flight computer"
+      ],
+      "answer": 1,
+      "why": "Cold-stiffened O-rings let hot gas escape from the booster joint, and the flame breached the external tank."
+    },
+    {
+      "q": "What is the normalization of deviance?",
+      "options": [
+        "A statistics method for averaging test results",
+        "A rule that all launches must be normal",
+        "Slowly accepting a known flaw as normal because it has not yet caused a disaster",
+        "Training astronauts to deal with stress"
+      ],
+      "answer": 2,
+      "why": "Each flight that survived O-ring damage made the damage feel acceptable, until it was not."
+    },
+    {
+      "q": "What went wrong in the decision to launch?",
+      "options": [
+        "Engineers' warnings about the cold were overruled and never reached the officials who gave the final go",
+        "Nobody had any data about O-rings",
+        "The astronauts insisted on flying",
+        "The weather forecast was wrong"
+      ],
+      "answer": 0,
+      "why": "The information existed; the organisation filtered it out on the way up."
+    }
+  ],
+  "cards": [
+    { "front": "What caused the Challenger disaster?", "back": "Cold-stiffened O-rings failed to seal a joint in the right solid rocket booster, letting a flame breach the external tank." },
+    { "front": "What did Richard Feynman demonstrate?", "back": "Dipping O-ring rubber in iced water showed it lost its springiness in the cold, live at a televised hearing." },
+    { "front": "Lesson from Challenger for any engineer?", "back": "Treat unexplained damage as a warning, never fly outside your test data, and make sure dissent reaches the decision-makers." }
+  ]
+}

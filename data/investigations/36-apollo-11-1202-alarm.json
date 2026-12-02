@@ -1,0 +1,95 @@
+{
+  "id": "apollo-11-1202-alarm",
+  "n": 36,
+  "date": "20 July 1969",
+  "title": "Apollo 11: the 1202 alarm",
+  "field": "space",
+  "hook": "Minutes from the first Moon landing, the lander's computer began flashing alarm codes nobody on board recognised, and the mission came within one decision of being called off.",
+  "setting": [
+    "Neil Armstrong and Buzz Aldrin were riding the lunar module Eagle down towards the Sea of Tranquility, while Michael Collins orbited above in the command module Columbia. The descent was flown by the Apollo Guidance Computer, a 32-kilogram machine with about 2,048 words of erasable memory, steering the engine through a carefully planned braking burn.",
+    "The computer's software, written at MIT, ran many small jobs at once: guidance, navigation, steering the engine, updating the displays. A built-in scheduler, called the Executive, decided which job ran next, always favouring the most important.",
+    "In Houston, guidance officer Steve Bales watched the computer's health, backed up by a room of specialists. One of them was Jack Garman, a 24-year-old computer engineer. Any serious doubt about the guidance system meant one thing: abort, and the first Moon landing would not happen that day."
+  ],
+  "timeline": [
+    { "t": "102:33 GET", "text": "Eagle begins its powered descent to the Moon. (GET means time since launch, in hours, minutes and seconds.)" },
+    { "t": "102:38", "text": "Armstrong reports a program alarm. The display shows 1202. He asks Houston for a reading on it." },
+    { "t": "102:38:53", "text": "About 30 seconds later, capcom Charlie Duke relays the verdict from Bales and Garman: \"We're go on that alarm.\"" },
+    { "t": "102:39", "text": "Another 1202. Aldrin notices the alarms seem to come when he asks the computer to show a particular display of altitude data." },
+    { "t": "102:42", "text": "A 1201 alarm, then more alarms in quick succession as Eagle nears the surface. Houston answers each time: same type, go." },
+    { "t": "102:45:40", "text": "Armstrong, flying with partial manual control to avoid a boulder field, sets Eagle down. \"The Eagle has landed.\"" }
+  ],
+  "clues": [
+    "1202 meant Executive overflow, no core sets; 1201 meant no VAC areas. Both mean the computer ran out of the small blocks of working memory it hands to each job.",
+    "During this phase the guidance software normally used about 85 percent of the computer's time. The extra display Aldrin requested added roughly 10 percent more.",
+    "The rendezvous radar, used to find Columbia in an emergency, was switched on during the descent as a precaution. It should not have mattered to the landing at all.",
+    "After each alarm the computer restarted, but the engine kept firing and the guidance never stopped.",
+    "A few months earlier, in a training simulation, Bales had called an abort when a computer alarm appeared. Afterwards Garman wrote up what every alarm code meant and which ones were safe to fly through."
+  ],
+  "question": "Why did the computer keep raising alarms, and why was it safe to land anyway?",
+  "options": [
+    { "text": "A radar fed the computer a stream of bogus work, overloading it, and the software was designed to restart and keep only the vital jobs", "correct": true, "feedback": "Yes: overload triggered a deliberate, graceful restart that protected guidance, and Mission Control knew it." },
+    { "text": "A software bug crashed the computer, and the astronauts landed with the backup computer", "correct": false, "feedback": "The main computer never stopped guiding; it restarted in a fraction of a second and carried on." },
+    { "text": "Moon dust got into the electronics and caused random errors", "correct": false, "feedback": "Eagle was still high above the surface; the cause was electrical, inside the spacecraft." },
+    { "text": "The alarms were a test inserted by Mission Control", "correct": false, "feedback": "Test alarms were for simulations only; these were real and unexpected." }
+  ],
+  "reveal": [
+    "The rendezvous radar's interface was driven by an electrical reference that was locked in frequency but not in phase with the computer's. Because of that mismatch, the radar's angle counters jittered constantly, and each tiny jitter forced the computer to pause for one memory cycle to count it. This cycle stealing ate about 13 percent of the computer's time, work that did nothing useful. The mismatch traced back to an interface document that never required the phases to be synchronised; it had even been seen in ground testing of an earlier lunar module.",
+    "With normal work near 85 percent, the stolen time plus Aldrin's extra display pushed demand past 100 percent. The main guidance job could not finish before its next copy was scheduled, so unfinished copies piled up, each holding a core set. When the core sets or VAC areas ran out, the Executive raised 1202 or 1201 and triggered a restart.",
+    "That restart was the hero. Hal Laning's priority-based Executive and the restart protection built by Margaret Hamilton's software team meant a restart did not wipe the slate. The software resumed from saved checkpoints, rebuilt only the essential jobs and dropped low-priority work such as that extra display. Guidance and engine control continued, so the alarms were warnings, not failures.",
+    "The human side worked too. Thanks to the earlier simulation, Garman knew within seconds that these alarms were survivable as long as they did not come continuously, and Bales made the go call. Armstrong took partial manual control near the end to fly past a field of boulders, and Eagle landed with roughly 25 seconds of powered flight left before a land-or-abort call would have been forced."
+  ],
+  "lessons": [
+    "Design for overload: decide in advance what to drop so the critical work always runs.",
+    "Make recovery automatic and fast; a restart from checkpoints can turn a crash into a hiccup.",
+    "Interface specifications matter: an unstated assumption about two signals nearly cost a Moon landing.",
+    "Rehearse failures. The simulation that went wrong months earlier made the right call possible on the day."
+  ],
+  "impact": "A near-miss that went right: the first crewed Moon landing succeeded, and the AGC became a classic example of resilient real-time software.",
+  "sources": [
+    { "title": "Apollo 11 Lunar Surface Journal: the landing (annotated transcript)", "url": "https://apollojournals.org/alsj/a11/a11.landing.html" },
+    { "title": "Tales from the Lunar Module Guidance Computer, by Don Eyles", "url": "https://www.doneyles.com/LM/Tales.html" },
+    { "title": "Apollo Guidance Computer", "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer" },
+    { "title": "Jack Garman", "url": "https://en.wikipedia.org/wiki/Jack_Garman" },
+    { "title": "Steve Bales", "url": "https://en.wikipedia.org/wiki/Steve_Bales" }
+  ],
+  "recall": [
+    {
+      "q": "What did the 1202 alarm actually mean?",
+      "options": [
+        "The engine was about to fail",
+        "Fuel was running out",
+        "The radio link to Earth was lost",
+        "The computer had more work than it could fit, and had run out of working memory slots for jobs"
+      ],
+      "answer": 3,
+      "why": "Executive overflow: too many unfinished jobs were waiting, each holding one of the few core sets."
+    },
+    {
+      "q": "Why did the Apollo computer keep flying through the overload?",
+      "options": [
+        "Its priority scheduler and restart protection dropped unimportant jobs and kept guidance running",
+        "The astronauts took over completely and switched it off",
+        "A second computer took over",
+        "Mission Control steered the lander by radio"
+      ],
+      "answer": 0,
+      "why": "Graceful degradation: overload cost a display, never the guidance."
+    },
+    {
+      "q": "What was the root cause of the stolen computer time?",
+      "options": [
+        "A typo in the landing program",
+        "An electrical phase mismatch between the rendezvous radar's interface and the computer, which an interface document never ruled out",
+        "Too many astronauts typing at once",
+        "Heat from the Sun"
+      ],
+      "answer": 1,
+      "why": "The radar's counters jittered and each jitter stole a memory cycle, about 13 percent of the computer's time."
+    }
+  ],
+  "cards": [
+    { "front": "What were the 1201 and 1202 alarms?", "back": "Executive overflow alarms on Apollo 11: the computer ran out of working memory blocks because it was overloaded." },
+    { "front": "What is graceful degradation?", "back": "When a system under stress sheds less important work so the essential functions keep running, as the AGC did on Apollo 11." },
+    { "front": "Who made the go call on the alarms?", "back": "Guidance officer Steve Bales, advised by computer engineer Jack Garman, who knew which alarms were safe." }
+  ]
+}
