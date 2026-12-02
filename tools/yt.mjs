@@ -27,7 +27,12 @@ async function check(id) {
   const pd = html.match(/"publishDate":"([^"]+)"/)?.[1]?.slice(0, 10);
   const ps = html.match(/"playabilityStatus":\{"status":"(\w+)"/)?.[1];
   const emb = /"playableInEmbed":true/.test(html);
-  if (!t) return `${id} | NOT FOUND | status ${ps}`;
+  if (!t) {
+    // Watch page blocked (rate limit / consent wall): fall back to the official oEmbed endpoint.
+    const r = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
+    if (r.ok) { const o = await r.json(); return [id, o.title, o.author_name, '? min (oEmbed fallback)', '', 'OK', 'embeddable'].join(' | '); }
+    return `${id} | NOT FOUND | oEmbed HTTP ${r.status}${r.status === 401 ? ' (embedding disabled)' : ''}`;
+  }
   return [id, unesc(t[1]), unesc(a), Math.round(+t[2] / 60) + ' min', pd, ps, emb ? 'embeddable' : 'NOT embeddable'].join(' | ');
 }
 async function channel(handle) {
