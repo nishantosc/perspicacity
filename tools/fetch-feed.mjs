@@ -15,7 +15,7 @@ if (existsSync(libDir)) for (const f of readdirSync(libDir).filter(n => n.endsWi
   for (const c of lib.channels || []) if (/^UC[\w-]{22}$/.test(c.channelId || '')) channels.push({ ...c, field: lib.field });
 }
 
-const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const cutoff = Date.now() - MAX_AGE_DAYS * 864e5;
 const items = [];
 for (const c of channels) {
@@ -38,7 +38,7 @@ for (const c of channels) {
 }
 // RSS / Atom articles from data/rss.json
 const rssFile = join(data, 'rss.json');
-const strip = s => decode(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const strip = s => decode(decode(s || '')).replace(/<!\[CDATA\[|\]\]>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 if (existsSync(rssFile)) for (const src of JSON.parse(readFileSync(rssFile, 'utf8'))) {
   try {
     const res = await fetch(src.url, { headers: { 'user-agent': 'perspicacity-feed/1.0' } });
@@ -53,7 +53,7 @@ if (existsSync(rssFile)) for (const src of JSON.parse(readFileSync(rssFile, 'utf
       const img = b.match(/<media:(?:content|thumbnail)[^>]*url="([^"]+)"/)?.[1] || b.match(/<enclosure[^>]*url="([^"]+\.(?:jpg|jpeg|png|webp))"/i)?.[1] || null;
       const t = Date.parse(date);
       if (!title || !link || (t && t < cutoff)) continue;
-      items.push({ type: 'article', id: 'a-' + Buffer.from(link).toString('base64url').slice(-24), field: src.field, source: src.title, title, url: link, summary, image: img, published: t ? new Date(t).toISOString() : new Date().toISOString() });
+      items.push({ type: 'article', id: 'a-' + Buffer.from(link).toString('base64url').slice(-24), field: src.field, source: src.title, title, url: link, summary, image: img, published: t ? new Date(t).toISOString() : '2000-01-01T00:00:00.000Z' });
     }
   } catch (err) { console.warn(`skip ${src.title}: ${err.message}`); }
 }
