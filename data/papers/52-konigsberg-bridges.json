@@ -1,0 +1,71 @@
+{
+  "id": "konigsberg-bridges",
+  "n": 52,
+  "year": 1736,
+  "title": "Solutio problematis ad geometriam situs pertinentis (The solution of a problem relating to the geometry of position)",
+  "authors": "Leonhard Euler",
+  "field": "math",
+  "hook": "A Sunday-stroll puzzle about seven bridges looked too silly for a serious mathematician, until Euler threw away the map, kept only the connections, and invented graph theory.",
+  "story": [
+    "The Prussian city of Königsberg (today Kaliningrad in Russia) sat on the river Pregel. The river split around two islands, and seven bridges tied the islands to the two banks and to each other. A local puzzle went round: could you take a walk that crossed every bridge exactly once? Nobody could find such a route, but nobody could prove it was impossible either.",
+    "The puzzle reached Leonhard Euler, a young Swiss mathematician working at the Academy of Sciences in St Petersburg, through letters from Carl Ehler, the mayor of Danzig. At first Euler was unimpressed. He wrote back that the solution seemed to have little to do with mathematics, since it needed no measuring and no calculation, only reasoning.",
+    "Yet the puzzle nagged at him precisely because it had nothing to do with distance or size. Euler presented his solution to the St Petersburg Academy on 26 August 1735. It appeared in the Academy's journal in the volume for 1736, which was not printed until 1741. He called the subject the *geometry of position*, a kind of geometry where only arrangement matters.",
+    "Euler went on to become the most prolific mathematician in history, with 866 publications collected in his complete works. This short paper of about a dozen pages is one of the least technical, and one of the most influential."
+  ],
+  "idea": [
+    "**Forget the map.** Euler noticed that the shape of the land, the length of the bridges and the route between them do not matter at all. All that matters is which land areas are joined by which bridges. Today we draw that as a *graph*: a dot for each land area and a line for each bridge.",
+    "**Count the ends.** Euler labelled the four land areas A, B, C and D, and wrote any walk as a string of letters, one for each land area visited. Crossing seven bridges means a string of eight letters. But the island with five bridges must appear three times in any such walk, and each of the three other areas, with three bridges each, must appear twice: three plus two plus two plus two makes nine letters, not eight. So the walk is impossible.",
+    "**The general rule.** Every time you pass through a land area you use one bridge to arrive and one to leave, so bridges get used in pairs. Only the start and the finish can have a bridge left over. So a walk crossing every bridge exactly once is possible only if zero or two land areas have an odd number of bridges. In Königsberg all four were odd. Euler stated that these conditions are also enough for a walk to exist; Carl Hierholzer published the full proof in 1873."
+  ],
+  "why": [
+    "Euler's dots-and-lines picture became **graph theory**, one of the most useful ideas in computer science. Road maps, the web, social networks, the internet's routers, chip wiring and the links between functions in your code are all graphs. Shortest-path searches in map apps, PageRank and network routing all rest on it.",
+    "Walks that use every edge exactly once are now called **Eulerian paths**, and they still do real work: they help reassemble DNA sequences from millions of short fragments, plan the order of components in chip design, and plan routes for postal delivery, street sweepers and snowploughs that must cover every street.",
+    "The bigger lesson is a habit of mind: strip a messy real problem down to its essential structure, and a clean rule can appear. Euler's paper is also counted as one of the first steps towards *topology*, the study of the properties of shapes that survive stretching and bending."
+  ],
+  "demo": "bridges",
+  "demoIntro": "Try to walk Königsberg crossing every bridge once, count the bridges at each piece of land, then add one new bridge to fix the city.",
+  "read": { "title": "Euler's paper (E53) at the Euler Archive, with the Latin original and an English translation", "url": "https://scholarlycommons.pacific.edu/euler-works/53/", "note": "Short and surprisingly readable in translation. Read paragraphs 1 to 9 for the setup and the letter-counting argument, then skim to the final paragraphs for his general rule." },
+  "watch": [
+    { "yt": "nZwSo4vfw6c", "title": "How the Königsberg bridge problem changed mathematics", "by": "TED-Ed (Dan Van der Vieren)", "mins": 5 }
+  ],
+  "recall": [
+    {
+      "q": "What did Euler decide was the only thing that mattered in the bridge puzzle?",
+      "options": [
+        "The exact length of each bridge",
+        "Which land areas were connected to which, by how many bridges",
+        "The width of the river",
+        "The time of day of the walk"
+      ],
+      "answer": 1,
+      "why": "Throwing away distances and shapes and keeping only connections is the birth of graph theory."
+    },
+    {
+      "q": "When is a walk crossing every bridge exactly once possible?",
+      "options": [
+        "When there are fewer than ten bridges",
+        "When every land area has at least two bridges",
+        "When the number of land areas with an odd number of bridges is zero or two",
+        "Only when the river is straight"
+      ],
+      "answer": 2,
+      "why": "Passing through a place uses bridges in pairs, so only the start and the end may be odd."
+    },
+    {
+      "q": "Which modern task uses Eulerian paths?",
+      "options": [
+        "Piecing DNA sequences back together from short fragments",
+        "Sorting a list of numbers",
+        "Compressing photos",
+        "Encrypting passwords"
+      ],
+      "answer": 0,
+      "why": "In genome assembly, overlapping fragments become edges of a graph, and a path using each edge once spells out the sequence."
+    }
+  ],
+  "cards": [
+    { "front": "Why was the Königsberg walk impossible?", "back": "All four land areas touched an odd number of bridges (5, 3, 3, 3). A walk allows at most two odd places: its start and its end." },
+    { "front": "What is a graph, in Euler's sense?", "back": "Dots for places and lines for connections, ignoring distance and shape. It founded graph theory." },
+    { "front": "Eulerian path?", "back": "A route that uses every edge of a graph exactly once. It exists in a connected graph exactly when zero or two nodes have odd degree." }
+  ]
+}

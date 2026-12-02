@@ -1,0 +1,18 @@
+{
+  "id": "monty-hall",
+  "title": "Stay or switch?",
+  "field": "math",
+  "minutes": 6,
+  "hook": "Three doors, one car, two goats. The host opens a goat door and offers you a swap. Your gut says it makes no difference. Your gut is wrong.",
+  "demo": "monty-hall",
+  "learn": [
+    "When you first pick a door, you have a one in three chance of being right, and a two in three chance that the car is behind one of the other two doors. The host knows where the car is and always opens a goat door from the other two. That does not change the odds of your first pick, but it squeezes all of the two-thirds chance onto the single door he left closed. So staying wins one time in three, and switching wins two times in three. The 100-door version makes this obvious: a 1 in 100 first guess against a door the host carefully avoided.",
+    "Small samples are noisy, which is why a few rounds by hand can look like anything. Run a thousand games and the win rates settle down close to one third and two thirds. This settling down is the law of large numbers, and simulating is a powerful way for a programmer to check a probability argument they do not trust. When Marilyn vos Savant published the right answer in 1990, thousands of readers, many with PhDs, told her she was wrong; even the great mathematician Paul Erdős stayed unconvinced until he saw a computer simulation.",
+    "The birthday paradox is the same lesson in a different costume. With 23 people in a room, the chance that two share a birthday is just over 50 percent, because what matters is not your birthday but every possible pair, and 23 people make 253 pairs. Computer scientists meet this as hash collisions: with n possible hash values, collisions become likely after only about the square root of n items. In both puzzles the trick is to count all the ways something can happen, instead of trusting the first picture in your head."
+  ],
+  "cards": [
+    { "front": "Monty Hall: why does switching win two thirds of the time?", "back": "Your first pick is right only one time in three. The host, who knows where the car is, always shows a goat, so the remaining door holds the car the other two times." },
+    { "front": "Law of large numbers?", "back": "As you repeat a random experiment more times, the observed frequency gets closer to the true probability." },
+    { "front": "Birthday paradox?", "back": "Just 23 people give a better-than-even chance of a shared birthday, because there are 253 pairs. With 70 people the chance is over 99.9 percent." }
+  ]
+}

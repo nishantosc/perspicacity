@@ -1,0 +1,69 @@
+{
+  "id": "godel-incompleteness",
+  "n": 53,
+  "year": 1931,
+  "title": "On formally undecidable propositions of Principia Mathematica and related systems",
+  "authors": "Kurt Gödel",
+  "field": "math",
+  "hook": "A quiet 24-year-old in Vienna proved that every rule system strong enough to do arithmetic contains true statements it can never prove, and ended the dream of a perfect, complete mathematics.",
+  "story": [
+    "Around 1900, mathematics had a crisis of confidence. Paradoxes had been found at its foundations, and the great German mathematician David Hilbert proposed a rescue plan: write all of mathematics as a formal system, a fixed set of axioms and rules, then prove that the system was consistent (it never contradicts itself) and complete (every true statement can be proved). Bertrand Russell and Alfred North Whitehead had already tried to build such a foundation in their huge *Principia Mathematica*.",
+    "Kurt Gödel was born in 1906 in Brno and studied in Vienna, where he sat in on the famous Vienna Circle of philosophers. In September 1930, at a conference in Königsberg, he mentioned almost in passing, during a round-table discussion, that he had found true statements of arithmetic that could not be proved. Few people noticed. One who did was the brilliant John von Neumann, who took Gödel aside to talk.",
+    "The next day, in the same city, Hilbert gave a famous retirement address ending with the words 'We must know. We shall know.' They are now on his tombstone. Gödel had just shown that, in a precise sense, we cannot. His paper reached the journal *Monatshefte für Mathematik und Physik* on 17 November 1930 and was published in 1931, when he was 25.",
+    "Gödel later moved to the Institute for Advanced Study in Princeton, where his closest friend was Albert Einstein; the two often walked to and from work together. According to the economist Oskar Morgenstern, Einstein confided late in life that he came to the Institute mainly for the privilege of walking home with Gödel."
+  ],
+  "idea": [
+    "**Turn statements into numbers.** Gödel gave every symbol a code number, and then turned whole formulas and whole proofs into single, enormous numbers using prime factorisation. Now statements *about* proofs become statements about numbers, which arithmetic itself can talk about. This trick is called *Gödel numbering*.",
+    "**Build a sentence that talks about itself.** Using this coding, Gödel constructed a statement that, in effect, says: 'This statement cannot be proved in this system.' If the system could prove it, the system would be proving something false, so it would be inconsistent. So if the system is consistent, the statement cannot be proved, which is exactly what it says. It is true and unprovable. That is the **first incompleteness theorem**.",
+    "**No system can vouch for itself.** Gödel also showed, in the **second incompleteness theorem**, that such a system cannot prove its own consistency. Adding the true statement as a new axiom does not help: the new system has its own unprovable truth. Incompleteness is not a bug to be patched; it comes with any rule system powerful enough to do arithmetic."
+  ],
+  "why": [
+    "Gödel's coding of statements as numbers is a direct ancestor of the idea that **programs are data**. In 1936 Alan Turing used similar self-reference to prove that no program can decide, for every program, whether it will halt. That result sets hard limits on software: no perfect bug-finder, virus detector or program verifier can exist for all cases.",
+    "Incompleteness changed how mathematicians see their subject. Maths is still reliable, and almost all everyday mathematics is unaffected, but it is not a machine that can, even in principle, answer every question. Some statements, like the continuum hypothesis about the sizes of infinity, were later shown to be independent of the standard axioms: neither provable nor disprovable from them.",
+    "Today, proof assistants like Lean check proofs step by step, and AI systems help produce them, as with the Riemann hypothesis proof announced in November 2026. Gödel's theorems tell us what such systems can and cannot ever do: they can verify proofs inside a fixed set of rules, but no set of rules captures every mathematical truth."
+  ],
+  "read": { "title": "Gödel's Incompleteness Theorems (Stanford Encyclopedia of Philosophy)", "url": "https://plato.stanford.edu/entries/goedel-incompleteness/", "note": "The original paper is dense formal logic, best met in translation in Jean van Heijenoort's anthology From Frege to Gödel. Start instead with this encyclopedia entry: read the introduction and section 1 for the big picture." },
+  "watch": [
+    { "yt": "O4ndIDcDSGc", "title": "Gödel's Incompleteness Theorem", "by": "Numberphile", "mins": 14 }
+  ],
+  "recall": [
+    {
+      "q": "What is Gödel numbering?",
+      "options": [
+        "A way of ranking mathematicians",
+        "A code that turns symbols, statements and proofs into numbers, so arithmetic can talk about proofs",
+        "A method for counting primes",
+        "The page numbers of Principia Mathematica"
+      ],
+      "answer": 1,
+      "why": "Once proofs are numbers, a statement of arithmetic can refer to its own provability."
+    },
+    {
+      "q": "What does the second incompleteness theorem say?",
+      "options": [
+        "A consistent system strong enough for arithmetic cannot prove its own consistency",
+        "Every system eventually contradicts itself",
+        "Arithmetic is inconsistent",
+        "All unprovable statements are false"
+      ],
+      "answer": 0,
+      "why": "Mathematics cannot certify its own reliability from the inside."
+    },
+    {
+      "q": "How did Gödel's ideas shape computer science?",
+      "options": [
+        "They led to the invention of the transistor",
+        "They proved computers can solve every problem",
+        "Turing used similar self-reference to prove the halting problem is undecidable, setting limits on what programs can check",
+        "They showed that programs cannot store numbers"
+      ],
+      "answer": 2,
+      "why": "Treating programs as data and building self-referential cases is the heart of both proofs."
+    }
+  ],
+  "cards": [
+    { "front": "First incompleteness theorem?", "back": "Any consistent formal system that can do basic arithmetic contains true statements it cannot prove." },
+    { "front": "The Gödel sentence, in words?", "back": "'This statement cannot be proved in this system.' If the system is consistent, the sentence is true but unprovable." },
+    { "front": "What was Hilbert's programme, and what did Gödel do to it?", "back": "Hilbert hoped to put all of maths on a complete, consistent set of axioms and prove its consistency. Gödel showed both goals cannot be fully achieved." }
+  ]
+}

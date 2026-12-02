@@ -1,0 +1,99 @@
+{
+  "id": "sally-clark",
+  "n": 42,
+  "date": "November 1999 to January 2003",
+  "title": "Sally Clark: one in 73 million",
+  "field": "math",
+  "hook": "A mother who lost two baby sons was convicted of murdering them, helped by a single dramatic number. The number was wrong in two different ways.",
+  "setting": [
+    "Sally Clark was a solicitor living in Wilmslow, Cheshire, in England, with her husband Steve, also a solicitor. In December 1996 their first son, Christopher, died suddenly at about 11 weeks old. In January 1998 their second son, Harry, died at 8 weeks old. Both died suddenly at home.",
+    "Sudden infant death syndrome (SIDS), often called cot death, is the sudden, unexplained death of an apparently healthy baby. It is rare, but it is a recognised tragedy that happens to ordinary, loving families. Two such deaths in one family raised suspicion, and in February 1998 Sally and Steve Clark were arrested. Charges were brought against Sally alone.",
+    "At her trial in 1999 the medical evidence was complex and the experts disagreed. Then a famous paediatrician, Professor Sir Roy Meadow, gave the jury a number that was simple, memorable and devastating."
+  ],
+  "timeline": [
+    { "t": "13 Dec 1996", "text": "Christopher Clark dies suddenly at home, aged about 11 weeks." },
+    { "t": "26 Jan 1998", "text": "Harry Clark, born three weeks premature, dies at home aged 8 weeks." },
+    { "t": "23 Feb 1998", "text": "Sally and Steve Clark are arrested. Only Sally is charged with murder." },
+    { "t": "11 Oct 1999", "text": "Her trial begins at Chester Crown Court." },
+    { "t": "9 Nov 1999", "text": "Convicted of both murders by a 10 to 2 majority and given the mandatory life sentence." },
+    { "t": "Oct 2000", "text": "First appeal dismissed. The court accepts the statistics were handled badly but upholds the convictions." },
+    { "t": "Oct 2001", "text": "The Royal Statistical Society publicly says there is no statistical basis for the 1 in 73 million figure." },
+    { "t": "2002", "text": "The Criminal Cases Review Commission refers the case back to the Court of Appeal after undisclosed medical evidence comes to light." },
+    { "t": "29 Jan 2003", "text": "The Court of Appeal quashes both convictions. Sally Clark is freed after more than three years in prison." },
+    { "t": "March 2007", "text": "Sally Clark dies at home, aged 42. Her family says she never recovered from the ordeal." }
+  ],
+  "clues": [
+    "Meadow told the jury that the chance of one cot death in an affluent, non-smoking family like the Clarks was about 1 in 8,543, based on a large published study of infant deaths.",
+    "To get the chance of two cot deaths, he simply multiplied: 8,543 times 8,543 is about 73 million. So, he said, the chance was about 1 in 73 million, like backing an 80 to 1 outsider in the Grand National four years running and winning every time.",
+    "Multiplying chances like this is only valid if the two events are independent, like two separate coin tosses. But babies in the same family share genes, a home and a way of being cared for.",
+    "A one-in-many-millions figure sounds like the chance that Sally Clark was innocent. But double murder of babies by a mother is also extremely rare. Nobody in court compared the two.",
+    "Years later it emerged that a pathologist had not disclosed test results showing that Harry had a serious bacterial infection, Staphylococcus aureus, including in the fluid around his brain and spinal cord."
+  ],
+  "question": "What was wrong with the 1 in 73 million figure?",
+  "options": [
+    { "text": "The arithmetic was simply miscalculated: 8,543 times 8,543 is nowhere near 73 million", "correct": false, "feedback": "The multiplication itself was right, about 73 million. The problems were in why it was multiplied and how it was read." },
+    { "text": "It wrongly treated the two deaths as independent, and was then easily misread as the chance that she was innocent", "correct": true, "feedback": "Yes. Shared genetic and environmental risks make a second cot death far more likely than squaring suggests, and a rare explanation must be weighed against the rarity of the alternative, double murder." },
+    { "text": "The single-death figure came from another country, so it did not apply to a British family", "correct": false, "feedback": "The 1 in 8,543 figure came from a British study. The deeper errors were the independence assumption and the prosecutor's fallacy." },
+    { "text": "Nothing was wrong with the number; the conviction was overturned only because of a legal technicality", "correct": false, "feedback": "The convictions were quashed mainly because of undisclosed medical evidence, but statisticians and the appeal judges agreed the figure should never have been put to the jury as it was." }
+  ],
+  "reveal": [
+    "**Error one: false independence.** You may multiply probabilities only when events do not affect each other. Cot deaths are not like coin tosses: genetic factors and the shared home environment mean that a family that has suffered one cot death is at higher risk of another. The mathematician Ray Hill, analysing British data, estimated that after a first cot death the chance of a second is perhaps 5 to 10 times higher than for a random family. Squaring 1 in 8,543 therefore made two natural deaths look vastly rarer than they were.",
+    "**Error two: the prosecutor's fallacy.** Even a correct tiny number would not mean what the jury may have heard. 'The chance of two cot deaths in one family is tiny' is a different statement from 'the chance that this mother is innocent is tiny'. Once two babies have died, the real question is which explanation is more likely: two natural deaths, or two murders? Both are extremely rare. Hill estimated that, on the evidence of the deaths alone, two cot deaths were roughly 4.5 to 9 times more likely than two murders. This is Bayes' theorem at work: you must compare the competing explanations, not quote the rarity of one of them.",
+    "In October 2001 the Royal Statistical Society issued a public statement that the 1 in 73 million figure had 'no statistical basis', and in January 2002 its president wrote to the Lord Chancellor warning about the misuse of statistics in court. Meanwhile Steve Clark, working through hospital records obtained with the help of a lawyer, found evidence showing that the pathologist Alan Williams had not disclosed microbiology results revealing a Staphylococcus aureus infection in Harry's body. In January 2003 the Court of Appeal quashed both convictions, mainly because of this undisclosed evidence. In its full judgment the court also said the statistical evidence should never have been before the jury in the way that it was, and that the Grand National comparison may have had a major effect on their thinking.",
+    "The case triggered a review of hundreds of cases. Angela Cannings and Donna Anthony, also convicted after Meadow gave evidence, had their convictions quashed, and Trupti Patel was acquitted in 2003. In 2005 the General Medical Council found both Meadow and Williams guilty of serious professional misconduct; Meadow was struck off, but was reinstated on appeal in 2006 when the court ruled his conduct had not been serious enough for that penalty. Sally Clark was freed, but she never recovered from losing her sons and the years of being branded their murderer. She died in 2007."
+  ],
+  "lessons": [
+    "Never multiply probabilities unless the events really are independent; shared causes make 'rare' coincidences far more common.",
+    "The chance of the evidence if someone is innocent is not the chance they are innocent: always compare the competing explanations.",
+    "A single vivid number can overpower careful evidence, so statistical claims in court need qualified statisticians and clear limits.",
+    "Engineers make the same mistake when they assume two servers or two disks fail independently; correlated failures are what take systems down."
+  ],
+  "impact": "A wrongful conviction, more than three years in prison for a grieving mother, and a national review of expert evidence in cases of sudden infant death.",
+  "sources": [
+    { "title": "Sally Clark (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sally_Clark" },
+    { "title": "Prosecutor's fallacy (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Prosecutor%27s_fallacy" },
+    { "title": "R v Clark [2003] EWCA Crim 1020, the Court of Appeal judgment (National Archives)", "url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2003/1020" },
+    { "title": "Criminal Cases Review Commission: Sally Clark case summary", "url": "https://ccrc.gov.uk/decision/clark-sally" },
+    { "title": "Roy Meadow, 'A case of murder and the BMJ', BMJ 2002 (the expert's own account)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1121945" }
+  ],
+  "recall": [
+    {
+      "q": "Why was squaring the chance of one cot death a mistake?",
+      "options": [
+        "Because squaring is too complicated for a court",
+        "Because the deaths were not independent: shared genes and environment make a second cot death more likely",
+        "Because the chance of one cot death was zero",
+        "Because you should add probabilities, never multiply them"
+      ],
+      "answer": 1,
+      "why": "Multiplying only works for independent events, like separate coin tosses."
+    },
+    {
+      "q": "What is the prosecutor's fallacy in this case?",
+      "options": [
+        "Treating the tiny chance of two cot deaths as if it were the chance that Sally Clark was innocent",
+        "Letting the prosecutor speak first",
+        "Using any numbers at all in court",
+        "Asking a doctor for evidence"
+      ],
+      "answer": 0,
+      "why": "Double murder is also extremely rare; the right question is which rare explanation is more likely."
+    },
+    {
+      "q": "What was the main legal reason her convictions were quashed in 2003?",
+      "options": [
+        "A new law about statistics",
+        "A confession by someone else",
+        "Medical test results showing Harry had a serious infection had not been disclosed at trial",
+        "The jury had been bribed"
+      ],
+      "answer": 2,
+      "why": "The undisclosed microbiology evidence meant Harry's death might have been natural, which made both convictions unsafe."
+    }
+  ],
+  "cards": [
+    { "front": "Where did '1 in 73 million' come from?", "back": "An estimated 1 in 8,543 chance of a cot death in a family like the Clarks, simply squared. That assumed the two deaths were independent, which they were not." },
+    { "front": "Prosecutor's fallacy?", "back": "Confusing the probability of the evidence if someone is innocent with the probability that they are innocent given the evidence." },
+    { "front": "What did the Royal Statistical Society say in 2001?", "back": "That the 1 in 73 million figure had no statistical basis, and that statistical evidence in court should be handled by properly qualified experts." }
+  ]
+}
