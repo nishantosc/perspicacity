@@ -39,7 +39,7 @@ const CSS = `
 .ent .ent-cmp{display:grid;grid-template-columns:5.6rem 1fr;gap:.35rem .5rem;align-items:center;font-size:.85rem}
 .ent .ent-track{height:1.1rem;background:var(--surface-2);border-radius:6px;overflow:hidden;position:relative}
 .ent .ent-fill{height:100%;border-radius:6px;transition:width .25s}
-.ent .ent-track em{position:absolute;left:.4rem;top:0;font-style:normal;font-size:.75rem;line-height:1.1rem;color:var(--text)}
+.ent .ent-track em{position:absolute;left:.25rem;top:.1rem;font-style:normal;font-size:.72rem;line-height:.9rem;color:var(--text);background:var(--surface);border-radius:4px;padding:0 .3rem}
 .ent .ent-freq{display:grid;grid-template-columns:1.8rem 1fr 6.4rem;gap:.25rem .5rem;align-items:center;font-size:.82rem}
 .ent .ent-freq .mono{text-align:center}
 .ent .ent-freq .ent-track{height:.9rem}
