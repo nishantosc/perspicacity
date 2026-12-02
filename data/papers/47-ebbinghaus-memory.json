@@ -1,0 +1,74 @@
+{
+  "id": "ebbinghaus-memory",
+  "n": 47,
+  "year": 1885,
+  "title": "Memory: a contribution to experimental psychology",
+  "authors": "Hermann Ebbinghaus",
+  "field": "mind",
+  "hook": "A young German scholar spent years memorising thousands of meaningless syllables, with himself as the only test subject, and drew the curve that every flashcard app is built on.",
+  "story": [
+    "In the 1870s, most people believed memory was too mysterious and personal to measure. Philosophers wrote about it; nobody experimented on it. Hermann Ebbinghaus, a young doctor of philosophy, had been inspired by Gustav Fechner's work measuring sensations, and wondered whether the higher mind could be measured too.",
+    "His problem was that real words come loaded with meaning, so some would be easier to remember than others. His solution was to invent his own material: about 2,300 nonsense syllables, each a consonant, a vowel and a consonant, like DAX, BOK or YAT. He shuffled them into lists, read them aloud to the steady tick of a watch, two and a half syllables a second, and repeated each list until he could recite it from start to finish without hesitation.",
+    "Then came the clever part, the **savings method**. After a delay, from 20 minutes to a month, he relearned the same list and counted how much less time it took. Whatever time he saved was a measure of what memory still held, even when he could not consciously recall a single syllable. He ran his main series in 1879 and 1880, repeated checks in 1883 and 1884, and published the results in 1885. He was his only subject, which is a real weakness, but in 2015 a researcher in Amsterdam repeated the whole ordeal on himself and got a strikingly similar curve."
+  ],
+  "idea": [
+    "Forgetting is fast, then slow. Ebbinghaus found he had saved about 58 percent of the learning effort after 20 minutes, about 44 percent after an hour, about a third after a day, and about a fifth after a month. Plotted, this is the **forgetting curve**: a steep drop followed by a long, slowly sinking tail.",
+    "Repetition pays, and spacing pays more. The more times he repeated a list on day one, the more he saved the next day. And in one comparison, 38 repetitions spread over three days were as good as 68 crammed into a single day. This is the earliest measurement of the **spacing effect**.",
+    "He also noticed that items at the start and end of a list were remembered better than those in the middle, the **serial position effect**, and that meaningful material, like a stanza of poetry, was learned far faster than nonsense."
+  ],
+  "why": [
+    "Ebbinghaus showed that the mind could be studied with careful, repeatable experiments, helping turn psychology into a laboratory science. His results have been replicated many times; the spacing effect is now one of the most robust findings in all of psychology.",
+    "Every spaced-repetition system, from paper Leitner boxes to SuperMemo, Anki, Duolingo and the flashcards in this app, is an engineering answer to his curve: review each item just before you would forget it, then wait longer before the next review.",
+    "It also gives you a practical rule. Cramming the night before works for tomorrow and fails for next month. A few short, spaced reviews of the same material beat one long session, which is why this app brings cards back after one day, then three, then a week."
+  ],
+  "demo": "memory-lab",
+  "demoIntro": "Memorise a list of nonsense syllables, get tested right away and again after short delays, and watch your own forgetting curve appear. Then race massed against spaced review.",
+  "read": {
+    "title": "English translation by Ruger and Bussenius (1913), full text",
+    "url": "https://psychclassics.yorku.ca/Ebbinghaus/index.htm",
+    "note": "Public domain and surprisingly readable. Start with chapter 3 (his method) and chapter 7 (retention over time, the forgetting curve). A scan of the 1913 book is also on the Internet Archive: https://archive.org/details/memorycontributi00ebbiuoft"
+  },
+  "watch": [
+    { "yt": "Za-Rtrnj-Z0", "title": "Hermann Ebbinghaus: the forgetting curve", "by": "Bite Sized Psychology", "mins": 8 }
+  ],
+  "recall": [
+    {
+      "q": "Why did Ebbinghaus use nonsense syllables instead of real words?",
+      "options": [
+        "They were shorter to write",
+        "So that existing meanings and associations would not make some items easier than others",
+        "Because he did not speak German well",
+        "They were more fun"
+      ],
+      "answer": 1,
+      "why": "Meaningless material let him measure memory itself on a level playing field."
+    },
+    {
+      "q": "What did the savings method measure?",
+      "options": [
+        "How much faster he could relearn a list after a delay, even when he could recall nothing",
+        "How many syllables he could write down from memory",
+        "How long he could stay awake",
+        "How many lists he could learn in a day"
+      ],
+      "answer": 0,
+      "why": "Faster relearning revealed memory traces too weak to recall but still present."
+    },
+    {
+      "q": "What does the forgetting curve look like?",
+      "options": [
+        "A straight line down to zero",
+        "Flat for a week, then a sudden drop",
+        "A steep fall in the first hours, then a slow, flattening decline",
+        "It rises over time"
+      ],
+      "answer": 2,
+      "why": "Much of the loss happens within a day; what survives fades slowly."
+    }
+  ],
+  "cards": [
+    { "front": "What is the forgetting curve?", "back": "Ebbinghaus's finding that memory drops steeply soon after learning, then levels off: about half the effort saved after an hour, a third after a day." },
+    { "front": "What is the savings method?", "back": "Measuring memory by how much less time it takes to relearn something. It detects memories you cannot consciously recall." },
+    { "front": "What did Ebbinghaus find about spacing?", "back": "Repetitions spread over several days were far more efficient than the same work crammed into one: 38 spaced repetitions matched 68 massed ones." }
+  ]
+}

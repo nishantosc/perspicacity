@@ -1,0 +1,92 @@
+{
+  "id": "heuristics-and-biases",
+  "n": 46,
+  "year": 1974,
+  "title": "Judgment under uncertainty: heuristics and biases",
+  "authors": "Amos Tversky and Daniel Kahneman",
+  "field": "mind",
+  "hook": "Two psychologists in Jerusalem spun a rigged wheel of fortune, asked a silly question about Africa, and showed that the human mind takes shortcuts you can predict, measure and exploit.",
+  "story": [
+    "Daniel Kahneman and Amos Tversky were opposites. Kahneman was a cautious, self-doubting psychologist who had studied perception and attention; Tversky was a confident, brilliant mathematical psychologist who seemed to enjoy winning every argument. Both taught at the Hebrew University of Jerusalem, and in 1969 Kahneman invited Tversky to speak at his seminar. They argued about whether ordinary people are natural statisticians, and soon they were spending hours a day together, inventing puzzles, testing them on themselves, and laughing.",
+    "Their method was simple. They wrote short questions where a perfectly rational statistician would give one answer, and noticed the answer their own gut wanted to give instead. Then they handed the questions to students, and later to experts, to see if everyone's gut erred in the same direction. It did, again and again.",
+    "In September 1974 they summarised years of these experiments in an eight-page article in *Science*. It was written for scientists in every field, not just psychologists, and it became one of the most cited papers in social science. Tversky died in 1996. In 2002 Kahneman received the Nobel prize in economics for the work they had done together."
+  ],
+  "idea": [
+    "When we judge how likely something is, we rarely calculate. We use **heuristics**, mental shortcuts that usually work but go wrong in predictable ways. The paper names three.",
+    "**Representativeness**: we judge by resemblance. Told that shy, tidy Steve loves detail, people say he is probably a librarian, ignoring that farmers vastly outnumber librarians. People also expect small samples to look like the whole population, and mistake chance **regression to the mean** for cause and effect. **Availability**: we judge frequency by how easily examples come to mind, so vivid or recent events seem more common than they are.",
+    "**Anchoring and adjustment**: we start from a number and adjust too little. People who watched a wheel of fortune stop at 10 guessed that 25 percent of African countries were in the United Nations; those who saw 65 guessed 45 percent. Asked to estimate 8×7×6×5×4×3×2×1 in five seconds, people gave a median of 2,250; written the other way round, starting from 1, the median was 512. The true answer is 40,320."
+  ],
+  "why": [
+    "The paper launched the heuristics and biases programme and, through Tversky and Kahneman's later work on prospect theory, behavioural economics. Governments now run 'nudge units', and everyday designs, such as automatic enrolment in pension plans, are built on its insights.",
+    "Its ideas are everywhere you look: the crossed-out 'original price' on a sale tag is an anchor; fear of flying after news of a crash is availability; trusting a hot streak is representativeness. Doctors, judges, engineers and investors have all been shown to fall for the same shortcuts.",
+    "For a CS student it matters twice. Your own debugging, estimates and code reviews run on these heuristics, and the systems you build, from recommendation feeds to AI models trained on human judgements, inherit human biases unless you design against them."
+  ],
+  "read": {
+    "title": "Original paper (Science, 1974)",
+    "url": "https://doi.org/10.1126/science.185.4157.1124",
+    "note": "Very readable for a science paper: eight pages of puzzles and experiments with almost no maths. Read the sections on representativeness and on anchoring; try answering each question before reading on. The publisher page may require access through a library; the paper is widely available through university libraries."
+  },
+  "watch": [
+    {
+      "yt": "3IjIVD-KYF4",
+      "title": "Kahneman and Tversky: how heuristics impact our judgment",
+      "by": "Intermittent Diversion",
+      "mins": 5
+    },
+    {
+      "yt": "ReFqFPJHLhA",
+      "title": "Heuristics and biases in decision making, explained",
+      "by": "Learn Liberty",
+      "mins": 4
+    }
+  ],
+  "recall": [
+    {
+      "q": "What is a heuristic?",
+      "options": [
+        "A mental shortcut that usually works but leads to predictable errors",
+        "A random mistake that nobody can predict",
+        "A formal rule of probability",
+        "A personality type"
+      ],
+      "answer": 0,
+      "why": "Heuristics save effort; the biases they cause are systematic, which is what makes them predictable."
+    },
+    {
+      "q": "Why did people who saw the wheel stop at 65 give higher estimates than those who saw 10?",
+      "options": [
+        "They knew more geography",
+        "The wheel was a clue to the right answer",
+        "They started from the number they had just seen and adjusted too little",
+        "They misheard the question"
+      ],
+      "answer": 2,
+      "why": "Even an obviously random number acted as an anchor, pulling estimates towards it."
+    },
+    {
+      "q": "Steve is shy and loves detail. Why is 'he is probably a librarian' a weak judgement?",
+      "options": [
+        "Librarians are never shy",
+        "It ignores the base rate: there are far more farmers than librarians",
+        "Personality cannot be described",
+        "Steve is a made-up name"
+      ],
+      "answer": 1,
+      "why": "Judging by resemblance alone neglects how common each job is to begin with."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What are the three heuristics in Tversky and Kahneman's 1974 paper?",
+      "back": "Representativeness, availability, and anchoring and adjustment."
+    },
+    {
+      "front": "What is the availability heuristic?",
+      "back": "Judging how common or likely something is by how easily examples come to mind, so vivid or recent events seem more frequent."
+    },
+    {
+      "front": "What did the multiplication experiment show?",
+      "back": "People estimating 8×7×...×1 guessed far higher (median 2,250) than those given 1×2×...×8 (median 512): the first few steps anchor the guess. The answer is 40,320."
+    }
+  ]
+}

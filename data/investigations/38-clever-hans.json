@@ -1,0 +1,92 @@
+{
+  "id": "clever-hans",
+  "n": 38,
+  "date": "1904 to 1907",
+  "title": "Clever Hans: the horse who could count",
+  "field": "mind",
+  "hook": "A horse in Berlin answered arithmetic questions by tapping his hoof, fooled a panel of experts, and was finally unmasked by a young psychologist who discovered that the real genius was in the human audience.",
+  "setting": [
+    "In a courtyard in Berlin around 1904, crowds gathered to watch a stallion called Hans. His owner, Wilhelm von Osten, a retired mathematics teacher and passionate horseman, had spent about four years tutoring him like a schoolboy. Asked to add, subtract, tell the time or name the date, Hans tapped out the answer with his right front hoof. He could apparently even spell, tapping out letters from a chart.",
+    "Von Osten charged no admission and seemed sincerely convinced his horse could think. Newspapers in Germany and as far away as New York reported on the wonder. Sceptics suspected a trick, perhaps a secret signal, so in September 1904 a commission of 13 people, including a circus manager, a cavalry officer, schoolteachers, a veterinarian and the director of the Berlin zoo, watched Hans closely. They found no trickery.",
+    "The case passed to the psychologist Carl Stumpf, and his student Oskar Pfungst began a series of careful experiments. The question was simple and enormous: was this an animal with a human-like mind, a clever fraud, or something else entirely?"
+  ],
+  "timeline": [
+    { "t": "About 1900", "text": "Von Osten begins tutoring Hans with numbers, letters and objects, rewarding him with bread and carrots." },
+    { "t": "Summer 1904", "text": "Hans becomes a sensation in Berlin newspapers. Sceptics and believers argue in print." },
+    { "t": "12 Sep 1904", "text": "A 13-member commission reports that it found no tricks and no intentional signals." },
+    { "t": "Autumn 1904", "text": "Oskar Pfungst runs controlled tests: different questioners, blinders, and questions whose answers the questioner does not know." },
+    { "t": "9 Dec 1904", "text": "Carl Stumpf issues a second report announcing the explanation." },
+    { "t": "1907", "text": "Pfungst publishes his full account as a book. An English translation follows in 1911." }
+  ],
+  "clues": [
+    "Hans still answered correctly when strangers asked the questions, even with von Osten absent. So it was not a deliberate trick by his owner.",
+    "Numbers on cards were shown to Hans so that nobody present could see them. When the questioner knew the answer, Hans was right 98 percent of the time; when nobody knew it, he was right 8 percent of the time.",
+    "With large blinders on, Hans strained and twisted to catch sight of the questioner. When he clearly could not see the person, he got 6 percent right; when he could, 89 percent.",
+    "Hans began tapping whenever the questioner bent slightly forward, even if no question had been asked, and kept tapping until the person straightened up.",
+    "Pfungst later played the horse himself, tapping with his hand while 25 people silently thought of numbers. Almost all of them gave away the answer without knowing it."
+  ],
+  "question": "How did Clever Hans get the right answers?",
+  "options": [
+    { "text": "He really understood arithmetic, but got nervous with strangers and blinders", "correct": false, "feedback": "He did fine with strangers; what mattered was whether someone who knew the answer was visible to him." },
+    { "text": "Von Osten secretly signalled the answers with a hidden code", "correct": false, "feedback": "Hans answered correctly for other questioners with von Osten absent, and the commission found no deliberate signals." },
+    { "text": "He read tiny, unconscious movements of the questioner: a slight lean to start tapping and a small upward jerk of the head to stop", "correct": true, "feedback": "Yes: the humans were cueing him without knowing it, and Hans was a superb reader of body language." },
+    { "text": "He heard the answer whispered by people in the crowd", "correct": false, "feedback": "Tests were moved away from spectators, and Hans still failed whenever the questioner did not know the answer or could not be seen." }
+  ],
+  "reveal": [
+    "Pfungst found that as soon as a questioner asked a problem, they bent their head and body very slightly forward to watch the hoof. That was Hans's signal to start tapping. As the count reached the right number, the questioner's tension released in a tiny upward jerk of the head, sometimes just raised eyebrows or flared nostrils. That was the signal to stop. The movements were so small that observers called them minimal, and they were made unconsciously by sincere people, including scientists who were trying hard not to give anything away.",
+    "Pfungst proved it by controlling the horse himself. By deliberately leaning and straightening, he could make Hans tap any number he liked, whatever question had been asked. When he told Hans to tap 13 but stayed bent forward until 20, Hans tapped 20. In the lab, he reversed the roles: he tapped with his hand while volunteers silently thought of a number, and almost all of them signalled the stopping point with the same involuntary head movements, without ever noticing.",
+    "So Hans was clever, but not in the way anyone thought. He was extraordinarily good at reading people, and he had learned, through years of rewards, that the right stopping moment earned a treat. Von Osten never accepted the conclusion. He died in 1909. Hans passed through other owners and is thought to have been taken as a military horse in the First World War, where he died around 1916."
+  ],
+  "lessons": [
+    "The person running an experiment can leak the answer without knowing it, so whoever tests the subject should not know the right answer: this is blind testing.",
+    "Sincere, intelligent observers are not immune; a panel of 13 experts missed what a controlled test revealed.",
+    "Change one thing at a time (questioner, visibility, knowledge) and see which change makes the effect vanish.",
+    "AI researchers now use 'Clever Hans' for models that score well by exploiting hidden cues in the data instead of solving the real task."
+  ],
+  "impact": "The Clever Hans effect became a textbook warning, helping make blind and double-blind designs standard in psychology, medicine and animal research.",
+  "sources": [
+    { "title": "Clever Hans (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Clever_Hans" },
+    { "title": "Oskar Pfungst, Clever Hans (The Horse of Mr. von Osten), 1911 English translation, full text (Internet Archive copy of the Project Gutenberg edition)", "url": "https://archive.org/details/cleverhansthehor33936gut" },
+    { "title": "Observer-expectancy effect (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Observer-expectancy_effect" }
+  ],
+  "recall": [
+    {
+      "q": "What was the key test that exposed how Hans worked?",
+      "options": [
+        "Asking him harder maths problems",
+        "Making sure the questioner did not know the answer, or that Hans could not see them",
+        "Testing him at night",
+        "Changing his food"
+      ],
+      "answer": 1,
+      "why": "When no visible person knew the answer, Hans's success collapsed, revealing that he relied on human cues."
+    },
+    {
+      "q": "What is the Clever Hans effect?",
+      "options": [
+        "Animals being smarter than we think",
+        "Horses learning faster with rewards",
+        "An experimenter unconsciously cueing a subject towards the expected answer",
+        "Crowds making better guesses than individuals"
+      ],
+      "answer": 2,
+      "why": "It is a form of observer-expectancy effect, and the reason careful experiments keep testers blind."
+    },
+    {
+      "q": "Why do modern experiments use double-blind designs?",
+      "options": [
+        "So that neither the participants nor the people running the test know who got what, preventing unconscious cues and expectations",
+        "To save money",
+        "Because participants prefer it",
+        "So results come out faster"
+      ],
+      "answer": 0,
+      "why": "If the tester does not know the expected answer, they cannot leak it, just as Hans showed."
+    }
+  ],
+  "cards": [
+    { "front": "How did Clever Hans 'count'?", "back": "He started tapping when the questioner leaned slightly forward and stopped at a tiny upward movement of their head, cues people gave without knowing it." },
+    { "front": "What is a double-blind experiment?", "back": "One where neither the subjects nor the experimenters interacting with them know the expected answer or who is in which group." },
+    { "front": "What does 'Clever Hans' mean in AI?", "back": "A model that seems to solve a task but is really exploiting an accidental cue in the data, such as a watermark or background." }
+  ]
+}
