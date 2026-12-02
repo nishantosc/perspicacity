@@ -184,3 +184,10 @@ canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;z-index:29;point
 .year-out{font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}
 .toy-stage{padding:.75rem}
 .reduce-motion .bar>div,.reduce-motion .claim{animation:none}
+
+.c-star.on{animation:twinkle 3s ease-in-out infinite}
+.c-star.on:nth-of-type(3n){animation-delay:1s}.c-star.on:nth-of-type(3n+1){animation-delay:2s}
+@keyframes twinkle{50%{opacity:.55}}
+.reduce-motion .c-star.on{animation:none}
+
+.studio-btn{border-color:color-mix(in srgb,#ffc94d 60%,var(--border));color:#b07a00}

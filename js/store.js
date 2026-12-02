@@ -11,7 +11,7 @@ const DEFAULT = () => ({
     missionsPerDay: 1, papersPerWeek: 1, casesPerWeek: 1,
     requireRecall: true, showJournal: true, showSide: true,
     autoplay: true, videoSpeed: 1, autoMarkWatched: true,
-    sessionSize: 20, rate: 1, voice: '',
+    sessionSize: 20, rate: 1, voice: '', voiceEngine: 'ask', studioVoice: 'af_heart',
     rotation: null,
   },
   done: {},        // itemKey -> date done. Keys: day:<track>:<n>, paper:<id>, inv:<id>, lib:<field>:<kind>:<i>, feed:<id>, demo:<id>

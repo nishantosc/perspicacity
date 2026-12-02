@@ -2,7 +2,8 @@ import { h, icon, md, toast, todayKey, addDays, FIELDS, fieldChip, fmtMins, esc 
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { deckStats } from '../srs.js';
-import { voices, canSpeak, speakOnce, listenBar } from '../listen.js';
+import { voices, canSpeak, speakOnce, listenBar, rankedVoices, voiceScore } from '../listen.js';
+import { STUDIO_VOICES, loadStudio, studioSupported } from '../studio-voice.js';
 import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
 
 // ---------- You: level, heatmap, map of computing, links ----------
@@ -28,6 +29,7 @@ export async function youView(root) {
     ['#/journal', 'notebook', 'Journal', `${store.get().journal.length} entries`],
     ['#/settings', 'settings', 'Settings', 'Theme, pace, sync between devices'],
   ];
+  if (window.__installPrompt && !matchMedia('(display-mode: standalone)').matches) root.append(h('button', { class: 'btn primary', onclick: async () => { const p = window.__installPrompt; p.prompt(); await p.userChoice; window.__installPrompt = null; } }, icon('device-mobile'), 'Install Perspicacity as an app'));
   root.append(h('div', { class: 'grid2' }, links.map(([href, ic, t, d]) => h('a', { class: 'card tile', href }, h('h3', {}, icon(ic), ' ', t), h('p', { class: 'muted small' }, d)))));
   root.append(h('p', { class: 'muted small center' }, `${Object.keys(store.get().done).length} things finished · ${st.total} cards · started ${store.get().created}`));
 }
@@ -257,7 +259,7 @@ export function settingsView(root) {
       toggle('Autoplay when you tap a video', 'autoplay'),
       choice('Playback speed', 'videoSpeed', [[0.75, '0.75×'], [1, '1×'], [1.25, '1.25×'], [1.5, '1.5×'], [1.75, '1.75×'], [2, '2×']], 'Applied when an embedded video starts.'),
       toggle('Mark as watched when a video ends', 'autoMarkWatched')),
-    canSpeak() ? listenSettings() : null,
+    canSpeak() || studioSupported() ? listenSettings() : null,
     sec('Recall deck',
       choice('Cards per session', 'sessionSize', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [0, 'All due cards']], 'How many due cards one Recall session shows.')),
     sec('Catch-up order and fields', h('p', { class: 'muted small' }, 'Tracks run one field at a time in this order. Untick a field to skip its track, papers and cases.'), orderList),
@@ -284,11 +286,14 @@ export function settingsView(root) {
 }
 function listenSettings() {
   const sel = h('select', { 'aria-label': 'Voice', onchange: e => store.update(st => { st.settings.voice = e.target.value; }) });
-  const fill = () => { const vs = voices(); sel.replaceChildren(h('option', { value: '' }, 'Automatic (best available)'), ...vs.map(v => h('option', { value: v.name, selected: store.get().settings.voice === v.name }, `${v.name} (${v.lang})`))); };
+  const fill = () => { const vs = rankedVoices(); sel.replaceChildren(h('option', { value: '' }, 'Automatic (best available)'), ...vs.map(v => h('option', { value: v.name, selected: store.get().settings.voice === v.name }, `${voiceScore(v) >= 40 ? '★ ' : ''}${v.name} (${v.lang})`))); };
   fill(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = fill;
   return h('section', { class: 'card stack settings' }, h('h2', {}, 'Listen mode'),
-    h('p', { class: 'muted small' }, 'Papers, cases and daily missions have a Listen button that reads the text aloud with your device’s voices. Natural or Online voices sound best; on Android, Google voices; on iPhone, download an enhanced voice in Settings › Accessibility › Spoken content.'),
-    h('label', { class: 'row' }, 'Voice ', sel),
+    h('p', { class: 'muted small' }, 'Papers, cases, missions, the library and the timeline have a Listen button. For the most natural sound pick Studio voice. For device voices: on Edge choose an Online (Natural) voice; on Android use Google voices; on iPhone download an Enhanced or Premium voice in Settings, Accessibility, Spoken content.'),
+    choice('Voice engine', 'voiceEngine', [['studio', 'Studio voice (natural, neural)'], ['device', 'Device voice (built in)'], ['ask', 'Device voice, offer Studio']], 'Studio runs a neural voice model on your device: about 90 MB once, then offline and free. Device voices depend on your phone or browser (★ marks the better ones).'),
+    choice('Studio voice', 'studioVoice', STUDIO_VOICES, 'Used when the engine is Studio.'),
+    h('div', { class: 'set-row' }, h('div', {}, 'Device voice'), sel),
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Downloading…'; loadStudio(p => { b.textContent = `Downloading ${p}%`; }).then(() => { b.textContent = 'Studio voice ready'; toast('Studio voice downloaded'); }).catch(err => { b.disabled = false; b.textContent = 'Retry download'; toast('Download failed: ' + (err.message || err)); }); } }, icon('download'), 'Download studio voice now')),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speakOnce('This is how Perspicacity will sound when it reads to you.') }, icon('volume'), 'Test voice')));
 }
 export function applyTheme() {

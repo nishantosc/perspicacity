@@ -1,6 +1,7 @@
 // Listen mode: reads a page's text aloud with the device's built-in voices (Web Speech API).
 import { h, icon, toast } from './util.js';
 import { store } from './store.js';
+import { loadStudio, studioSpeak, studioStop, studioReady, studioSupported } from './studio-voice.js';
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
 export const canSpeak = () => !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -14,19 +15,35 @@ const SAY = [
 export const speakable = t => SAY.reduce((s, [re, rep]) => s.replace(re, rep), t).trim();
 
 export function voices() { return canSpeak() ? synth.getVoices().filter(v => /^en/i.test(v.lang)) : []; }
-function pickVoice() {
-  const want = store.get().settings.voice, vs = voices();
-  return vs.find(v => v.name === want) || vs.find(v => /en-IN/i.test(v.lang) && /natural|online|google/i.test(v.name))
-    || vs.find(v => /natural|online/i.test(v.name)) || vs.find(v => /en-(GB|US)/i.test(v.lang)) || vs[0] || null;
+// Rank device voices: modern neural/online voices first, old robotic desktop voices last.
+export function voiceScore(v) {
+  const n = v.name;
+  let s = 0;
+  if (/natural|neural/i.test(n)) s += 60;
+  if (/online/i.test(n)) s += 30;
+  if (/premium|enhanced|siri/i.test(n)) s += 45;
+  if (/google/i.test(n)) s += 35;
+  if (/samantha|ava|allison|serena|daniel|karen|moira|rishi|veena/i.test(n)) s += 15;
+  if (/desktop|espeak|zira|david|mark|hazel|george|susan/i.test(n) && !/natural|online/i.test(n)) s -= 40;
+  if (/en-(IN|GB|US|AU)/i.test(v.lang)) s += 6;
+  if (/en-IN/i.test(v.lang)) s += 4;
+  return s;
 }
+export const rankedVoices = () => voices().slice().sort((a, b) => voiceScore(b) - voiceScore(a));
+function pickVoice() {
+  const want = store.get().settings.voice;
+  return voices().find(v => v.name === want) || rankedVoices()[0] || null;
+}
+export const engine = () => (store.get().settings.voiceEngine === 'studio' && studioSupported()) ? 'studio' : 'device';
+export function stopAll() { synth?.cancel(); studioStop(); }
 
 let current = null; // the active player, so only one reads at a time
-export function stopSpeaking() { if (current) current.stop(); else synth?.cancel(); }
+export function stopSpeaking() { if (current) current.stop(); else stopAll(); }
 
 // A player bar for a container. Reads h1–h3, p and li elements that are visible,
 // skipping quizzes, buttons and anything marked data-nolisten.
 export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
-  if (!canSpeak()) return h('div');
+  if (!canSpeak() && !studioSupported()) return h('div');
   let blocks = [], i = 0, playing = false;
   const rate = () => store.get().settings.rate || 1;
   const btnPlay = h('button', { class: 'btn small primary', 'aria-label': 'Play' }, icon('player-play'), label);
@@ -35,7 +52,10 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const btnStop = h('button', { class: 'btn small', 'aria-label': 'Stop' }, icon('player-stop'));
   const speed = h('button', { class: 'btn small', 'aria-label': 'Reading speed' }, `${rate()}×`);
   const pos = h('span', { class: 'muted small' });
-  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, pos);
+  const upgrade = h('button', { class: 'btn small studio-btn', title: 'A natural-sounding neural voice that runs on your device (one-time download, about 90 MB)' }, icon('sparkles'), 'Studio voice');
+  upgrade.hidden = engine() === 'studio' || !studioSupported() || store.get().settings.voiceEngine === 'device';
+  upgrade.onclick = () => { store.update(s => { s.settings.voiceEngine = 'studio'; }); upgrade.hidden = true; if (playing) speakFrom(i); else btnPlay.click(); };
+  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, upgrade, pos);
 
   const collect = () => {
     const root = getRoot();
@@ -46,7 +66,7 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const refresh = () => {
     btnPlay.replaceChildren(icon(playing ? 'player-pause' : 'player-play'), playing ? 'Pause' : (i > 0 ? 'Resume' : label));
     btnPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    pos.textContent = blocks.length ? `${Math.min(i + 1, blocks.length)} / ${blocks.length}` : '';
+    pos.textContent = blocks.length ? `${Math.min(i + 1, blocks.length)} / ${blocks.length}${engine() === 'studio' ? ' · studio' : ''}` : '';
   };
   // Chrome cuts long utterances short, so each paragraph is spoken in sentence-sized chunks.
   const chunks = text => (text.match(/[^.!?;:]+[.!?;:]*\s*/g) || [text]).reduce((acc, part) => {
@@ -55,7 +75,7 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   }, []).map(x => x.trim()).filter(Boolean);
   let token = 0, lastEl = null;
   function speakFrom(k) {
-    synth.cancel();
+    stopAll();
     const my = ++token;
     if (k >= blocks.length) {
       const fresh = collect();                     // content may have appeared (e.g. a case's reveal)
@@ -66,22 +86,32 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     i = k; const el = blocks[i]; mark(el);
     const prefix = el.dataset.say ? el.dataset.say + '. ' : '';
     const parts = chunks(prefix + speakable(el.textContent));
+    const nextBlock = () => { if (playing && my === token) setTimeout(() => { if (playing && my === token) speakFrom(i + 1); }, /^H/.test(el.tagName) ? 450 : 220); };
+    if (engine() === 'studio') {
+      if (!studioReady()) pos.textContent = 'Preparing studio voice…';
+      loadStudio(pct => { if (my === token) pos.textContent = `Downloading studio voice ${pct}% (one time only)`; })
+        .then(() => { if (my !== token) return; refresh(); studioSpeak(parts, { voice: store.get().settings.studioVoice || 'af_heart', speed: rate(), onEnd: nextBlock,
+          onError: e => { toast('Studio voice failed, using device voice: ' + (e.message || e)); store.update(s => { s.settings.voiceEngine = 'device'; }); if (playing && my === token) speakFrom(i); } }); })
+        .catch(e => { if (my !== token) return; toast('Could not load the studio voice (' + (e.message || 'network') + '). Using your device voice.'); store.update(s => { s.settings.voiceEngine = 'device'; }); speakFrom(i); });
+      refresh();
+      return;
+    }
     const v = pickVoice();
     parts.forEach((t, j) => {
       const u = new SpeechSynthesisUtterance(t);
       if (v) { u.voice = v; u.lang = v.lang; }
       u.rate = rate();
-      if (j === parts.length - 1) u.onend = () => { if (playing && my === token) speakFrom(i + 1); };
+      u.pitch = 1; if (j === parts.length - 1) u.onend = nextBlock;
       u.onerror = e => { if (my === token && e.error !== 'interrupted' && e.error !== 'canceled') { playing = false; refresh(); toast('Speech stopped: ' + e.error); } };
       synth.speak(u);
     });
     refresh();
   }
   const player = {
-    stop() { playing = false; synth.cancel(); i = 0; mark(null); refresh(); if (current === player) current = null; },
+    stop() { playing = false; stopAll(); i = 0; mark(null); refresh(); if (current === player) current = null; },
   };
   btnPlay.onclick = () => {
-    if (playing) { playing = false; synth.cancel(); refresh(); return; }
+    if (playing) { playing = false; token++; stopAll(); refresh(); return; }
     if (current && current !== player) current.stop();
     onStart?.();
     store.update(s => { s.stats ||= {}; s.stats.listens = (s.stats.listens || 0) + 1; });
@@ -117,8 +147,9 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
 
 // Read one short piece of text (used on flashcards).
 export function speakOnce(text) {
-  if (!canSpeak()) return;
   stopSpeaking();
+  if (engine() === 'studio') { studioSpeak([speakable(text)], { voice: store.get().settings.studioVoice || 'af_heart', speed: store.get().settings.rate || 1, onError: () => { } }); return; }
+  if (!canSpeak()) return;
   const u = new SpeechSynthesisUtterance(speakable(text));
   const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
   u.rate = store.get().settings.rate || 1;

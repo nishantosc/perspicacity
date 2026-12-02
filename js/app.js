@@ -78,6 +78,7 @@ store.onChange(s => {
   badgeTimer = setTimeout(() => { checkBadges().forEach((b, i) => setTimeout(() => badgeToast(b), 900 + i * 1600)); updateBadge(); }, 300);
 });
 noteTimeOfDay();
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installPrompt = e; });
 startSky();
 setInterval(() => { applyTheme(); }, 5 * 60 * 1000); // follow the sky as the day moves on
 window.addEventListener('hashchange', render);
