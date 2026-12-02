@@ -3,17 +3,22 @@
 import { readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
+
+// --tracked: list only files committed or staged in git (use before publishing).
+const tracked = process.argv.includes('--tracked') ? new Set(execSync('git ls-files data', { cwd: join(dirname(fileURLToPath(import.meta.url)), '..') }).toString().split(/\r?\n/).filter(Boolean)) : null;
+const inGit = p => !tracked || tracked.has(p);
 
 const data = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
-const list = dir => existsSync(join(data, dir)) ? readdirSync(join(data, dir)).filter(f => f.endsWith('.json')).sort() : [];
+const list = dir => existsSync(join(data, dir)) ? readdirSync(join(data, dir)).filter(f => f.endsWith('.json') && inGit(`data/${dir}/${f}`)).sort() : [];
 const index = {
   generated: new Date().toISOString(),
   tracks: list('tracks'),
   papers: list('papers'),
   investigations: list('investigations'),
   library: list('library'),
-  timeline: existsSync(join(data, 'timeline.json')),
-  feed: existsSync(join(data, 'feed.json')),
+  timeline: existsSync(join(data, 'timeline.json')) && inGit('data/timeline.json'),
+  feed: existsSync(join(data, 'feed.json')) && inGit('data/feed.json'),
 };
 mkdirSync(data, { recursive: true });
 writeFileSync(join(data, 'index.json'), JSON.stringify(index, null, 2) + '\n');

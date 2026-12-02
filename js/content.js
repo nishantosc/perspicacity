@@ -5,35 +5,39 @@ async function getJSON(path) {
   return cache.get(path);
 }
 
+// A missing or broken file is skipped (logged) instead of breaking the whole page.
+const safe = p => getJSON(p).catch(e => { console.warn('skipped', p, e.message); return null; });
+const ok = arr => arr.filter(Boolean);
+
 let indexP = null;
 export const index = () => (indexP ||= getJSON('data/index.json'));
 
 export async function tracks() {
   const ix = await index();
-  return Promise.all(ix.tracks.map(f => getJSON(`data/tracks/${f}`)));
+  return ok(await Promise.all(ix.tracks.map(f => safe(`data/tracks/${f}`))));
 }
 export async function track(id) { return (await tracks()).find(t => t.id === id); }
 
 export async function papers() {
   const ix = await index();
-  const all = await Promise.all(ix.papers.map(f => getJSON(`data/papers/${f}`)));
+  const all = ok(await Promise.all(ix.papers.map(f => safe(`data/papers/${f}`))));
   return all.sort((a, b) => a.n - b.n);
 }
 export async function paper(id) { return (await papers()).find(p => p.id === id); }
 
 export async function investigations() {
   const ix = await index();
-  const all = await Promise.all(ix.investigations.map(f => getJSON(`data/investigations/${f}`)));
+  const all = ok(await Promise.all(ix.investigations.map(f => safe(`data/investigations/${f}`))));
   return all.sort((a, b) => a.n - b.n);
 }
 export async function investigation(id) { return (await investigations()).find(x => x.id === id); }
 
 export async function library() {
   const ix = await index();
-  return Promise.all((ix.library || []).map(f => getJSON(`data/library/${f}`)));
+  return ok(await Promise.all((ix.library || []).map(f => safe(`data/library/${f}`))));
 }
-export async function timeline() { const ix = await index(); return ix.timeline ? getJSON('data/timeline.json') : []; }
-export async function feed() { const ix = await index(); return ix.feed ? getJSON('data/feed.json') : { updated: null, items: [] }; }
+export async function timeline() { const ix = await index(); return ix.timeline ? (await safe('data/timeline.json')) || [] : []; }
+export async function feed() { const ix = await index(); return (ix.feed && await safe('data/feed.json')) || { updated: null, items: [] }; }
 
 // Flatten a track into an ordered list of days with stable keys.
 export function trackDays(t) {
