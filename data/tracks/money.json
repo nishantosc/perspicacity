@@ -1,0 +1,2272 @@
+{
+  "id": "money",
+  "title": "Money, investing and startups",
+  "field": "money",
+  "blurb": "Four weeks on personal finance, investing basics, how the economy works and how startups are funded, with an Indian lens. This is education to help you think clearly, never personal financial advice or stock tips.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Money basics",
+      "days": [
+        {
+          "day": 1,
+          "title": "What money is, and why prices creep up",
+          "items": [
+            {
+              "type": "video",
+              "yt": "XNu5ppFZbHo",
+              "title": "What gives a dollar bill its value?",
+              "by": "TED-Ed",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "YCN2aTlocOw",
+              "title": "Finance: The History of Money",
+              "by": "OpenLearn from The Open University",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "Qx3YMdcLTZo",
+              "title": "What is inflation and what causes it?",
+              "by": "Zerodha Varsity",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "zIbNJCSCEjk",
+              "title": "Inflation, explained in 6 minutes",
+              "by": "Johnny Harris",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "cDNSNX48Kmo",
+              "title": "How commercial banks really create money",
+              "by": "Money & Macro",
+              "mins": 13
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why does a paper rupee note have value at all?",
+              "options": [
+                "It is backed by an equal weight of gold in the RBI vault",
+                "People trust that others will accept it, and the state stands behind it",
+                "The paper and ink are expensive to make",
+                "Banks are legally required to swap it for silver"
+              ],
+              "answer": 1,
+              "why": "Modern money is fiat money: its value rests on shared trust and the authority of the government and central bank, not on a metal."
+            },
+            {
+              "q": "If your savings earn 4 percent a year and inflation is 6 percent, what happens to your buying power?",
+              "options": [
+                "It shrinks by roughly 2 percent a year",
+                "It doubles every six years",
+                "It grows by 10 percent",
+                "It stays exactly the same"
+              ],
+              "answer": 0,
+              "why": "What matters is the real return: your return minus inflation. Here it is negative, so the money buys less each year."
+            },
+            {
+              "q": "Where does most of the money in a modern economy come from?",
+              "options": [
+                "The government mint printing coins",
+                "Gold mining",
+                "Foreign tourists",
+                "Commercial banks creating deposits when they make loans"
+              ],
+              "answer": 3,
+              "why": "When a bank lends, it creates a new deposit in the borrower's account; most money in the system is this kind of bank deposit, not printed cash."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is inflation?",
+              "back": "A general rise in prices over time, so each rupee buys a little less. India tracks it mainly with the Consumer Price Index."
+            },
+            {
+              "front": "Nominal vs real return?",
+              "back": "Nominal is the headline percentage. Real return is roughly nominal return minus inflation, and it is what actually changes your buying power."
+            },
+            {
+              "front": "What is fiat money?",
+              "back": "Money that has value because people trust it and the state declares it legal tender, not because it can be swapped for gold."
+            }
+          ],
+          "prompt": "Ask an older relative what three everyday things cost when they were your age. How many times more do they cost now?"
+        },
+        {
+          "day": 2,
+          "title": "Compounding: the eighth wonder, minus the myth",
+          "items": [
+            {
+              "type": "video",
+              "yt": "Rm6UdfRs3gw",
+              "title": "Compound interest introduction",
+              "by": "Khan Academy",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "MhvjCWfy-lw",
+              "title": "The time value of money",
+              "by": "TED-Ed",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "kF2ZYeE6XfE",
+              "title": "What is the rule of 72",
+              "by": "Marko - WhiteBoard Finance",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "qoY2lz5IOGs",
+              "title": "Basic personal finance math",
+              "by": "Zerodha Varsity",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "NVBCKPNqH8o",
+              "title": "Why saving money is important: save early, save better",
+              "by": "Zerodha Varsity",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "W_dd4PIFBXI",
+              "title": "How to create wealth? When to start investing",
+              "by": "Zerodha Varsity",
+              "mins": 9
+            }
+          ],
+          "recall": [
+            {
+              "q": "What makes compound growth different from simple interest?",
+              "options": [
+                "It only works on amounts above one lakh",
+                "You earn returns only on the money you first put in",
+                "Your returns also start earning returns, so growth speeds up over time",
+                "The bank pays you a fixed bonus every year"
+              ],
+              "answer": 2,
+              "why": "With compounding, each year's gains are added to the pile, and next year the whole bigger pile grows."
+            },
+            {
+              "q": "Using the rule of 72, roughly how long does money take to double at 8 percent a year?",
+              "options": [
+                "About 18 years",
+                "About 9 years",
+                "About 72 years",
+                "About 4 years"
+              ],
+              "answer": 1,
+              "why": "Divide 72 by the yearly rate: 72 divided by 8 is about 9 years."
+            },
+            {
+              "q": "Why is a rupee today worth more than a rupee promised in ten years?",
+              "options": [
+                "Today's rupee can be invested and grow, and inflation erodes future rupees",
+                "Old notes become illegal after ten years",
+                "Banks charge a fee to hold money",
+                "It is not; they are always worth the same"
+              ],
+              "answer": 0,
+              "why": "This is the time value of money: money now has earning power, and future money loses buying power to inflation."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Rule of 72",
+              "back": "Divide 72 by the yearly growth rate to estimate the years needed to double. At 12 percent it is about 6 years."
+            },
+            {
+              "front": "Why does starting early matter so much?",
+              "back": "Time is the strongest input to compounding. Money invested in your twenties gets decades more to multiply than money invested in your forties."
+            },
+            {
+              "front": "Compounding works against you too. How?",
+              "back": "Debt that charges interest on unpaid interest, like a credit card balance, grows the same way an investment does."
+            }
+          ],
+          "prompt": "Open the \"Two lives, one SIP\" toy in the Playground. What surprised you most about the gap between starting at 20 and at 30?"
+        },
+        {
+          "day": 3,
+          "title": "Budgets and the emergency fund",
+          "items": [
+            {
+              "type": "video",
+              "yt": "6sq2o1atWLY",
+              "title": "Beginners guide to personal finance",
+              "by": "Zerodha Varsity",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "sVKQn2I4HDM",
+              "title": "Budgeting basics!",
+              "by": "Two Cents",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "jNUbhmB8zw8",
+              "title": "How to start following the 50/30/20 rule",
+              "by": "The Financial Diet",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "-OAUpu9nhMU",
+              "title": "Everything you need to know about emergency funds",
+              "by": "The Financial Diet",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "vO2KGm8NM8E",
+              "title": "What is an emergency fund? How to build it?",
+              "by": "Zerodha Varsity",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "vftjBTjFlzI",
+              "title": "Why you need an emergency fund!",
+              "by": "Two Cents",
+              "mins": 7
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does \"pay yourself first\" mean?",
+              "options": [
+                "Ask your employer for an advance",
+                "Keep all your money in cash at home",
+                "Spend on treats before paying bills",
+                "Move savings out as soon as money arrives, then live on what is left"
+              ],
+              "answer": 3,
+              "why": "Saving first, automatically, beats trying to save whatever is left at the end of the month, which is usually nothing."
+            },
+            {
+              "q": "Where should an emergency fund usually live?",
+              "options": [
+                "In a single volatile stock",
+                "In a lottery ticket",
+                "Somewhere safe and quick to reach, like a savings account or liquid fund",
+                "Locked in a 15-year scheme"
+              ],
+              "answer": 2,
+              "why": "An emergency fund must be there, at full value, the week you need it, so safety and access matter more than returns."
+            },
+            {
+              "q": "What is the main job of an emergency fund?",
+              "options": [
+                "To pay for holidays",
+                "To impress lenders",
+                "To stop a job loss or medical bill from forcing you into debt or selling investments at a bad time",
+                "To beat the stock market"
+              ],
+              "answer": 2,
+              "why": "It is a shock absorber: it protects your long-term plans from short-term surprises."
+            }
+          ],
+          "cards": [
+            {
+              "front": "The 50/30/20 rule",
+              "back": "A simple starting split of take-home pay: about half for needs, under a third for wants, at least a fifth for saving and paying off debt. Adjust it to your life."
+            },
+            {
+              "front": "How big is an emergency fund?",
+              "back": "A common guideline is several months of essential expenses, often three to six. It depends on how stable your income is."
+            },
+            {
+              "front": "Why track spending for a month?",
+              "back": "You cannot change what you cannot see. Most people underestimate small daily spends like food delivery and subscriptions."
+            }
+          ],
+          "prompt": "Write down every rupee you spend for the next three days. Which one category surprised you?"
+        },
+        {
+          "day": 4,
+          "title": "Debt, interest rates and your credit score",
+          "items": [
+            {
+              "type": "video",
+              "yt": "ozbGWLtZdoY",
+              "title": "What goes into your credit score?",
+              "by": "Two Cents",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "f2ortkJfTKw",
+              "title": "What is a credit score? Kal Penn explains",
+              "by": "Mashable",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "sY33CMZWfO8",
+              "title": "Plan for a better CIBIL score",
+              "by": "Zero1 by Zerodha",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "vb40abxV_KU",
+              "title": "Credit cards explained: the traps, rewards, and hidden truths",
+              "by": "Explains 101",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "VrOB35_7QCE",
+              "title": "How to build credit from scratch!",
+              "by": "Two Cents",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "zhViwFVl6R0",
+              "title": "Should you consolidate your debt?",
+              "by": "Two Cents",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What usually hurts a credit score the most?",
+              "options": [
+                "Missing or delaying repayments",
+                "Having a savings account",
+                "Paying your card bill in full",
+                "Checking your own score"
+              ],
+              "answer": 0,
+              "why": "Repayment history is the biggest ingredient; late payments signal risk to every future lender."
+            },
+            {
+              "q": "You pay only the \"minimum due\" on a credit card. What happens?",
+              "options": [
+                "Nothing, as long as you pay next year",
+                "The rest is forgiven",
+                "Your score jumps up",
+                "Interest is charged on the remaining balance, often at a very high yearly rate"
+              ],
+              "answer": 3,
+              "why": "Minimum due keeps the account in good standing but the unpaid balance keeps compounding at card interest rates, which are among the highest in consumer lending."
+            },
+            {
+              "q": "What is a CIBIL score in India?",
+              "options": [
+                "Your income tax rate",
+                "A government ID number",
+                "The interest rate set by the RBI",
+                "A three-digit number summarising how reliably you have repaid credit"
+              ],
+              "answer": 3,
+              "why": "Credit bureaus like TransUnion CIBIL turn your borrowing history into a score that lenders use to decide on loans and rates."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Good debt vs bad debt (a rough rule)",
+              "back": "Debt that funds something likely to grow your income or assets, at a sensible rate, can be useful. Expensive debt for things that lose value quickly is the dangerous kind."
+            },
+            {
+              "front": "Credit utilisation",
+              "back": "How much of your available credit limit you are using. Keeping it low, and paying in full, generally helps your score."
+            },
+            {
+              "front": "Buy now, pay later",
+              "back": "It is still borrowing. Missed payments can bring fees and can hurt your credit record."
+            }
+          ],
+          "prompt": "Look at one loan or card offer around you (an ad, an app). What is the true yearly interest rate, and where was it hidden?"
+        },
+        {
+          "day": 5,
+          "title": "Insurance in plain words: term and health",
+          "items": [
+            {
+              "type": "video",
+              "yt": "3ctoSEQsY54",
+              "title": "How does insurance work?",
+              "by": "Concerning Reality",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "QMiurjfSU_s",
+              "title": "Do I need life insurance or health insurance?",
+              "by": "Zerodha Varsity",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "FTipNuw9q5U",
+              "title": "Common mistakes while buying life and health insurance",
+              "by": "Zerodha Varsity",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "uLomQGPliWw",
+              "title": "Are you mixing insurance with investments? Endowment plan vs term insurance",
+              "by": "Zerodha Varsity",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "2hF7RtAVt8Y",
+              "title": "Health insurance 101: basics everyone should know",
+              "by": "Ditto Insurance",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "AwjfNX2tDAA",
+              "title": "Your corporate health insurance is not enough!",
+              "by": "Zerodha Varsity",
+              "mins": 10
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does term life insurance do?",
+              "options": [
+                "Pays a large sum to your dependents if you die during the term, and nothing otherwise",
+                "Guarantees you high investment returns",
+                "Pays your hospital bills",
+                "Returns all premiums with a bonus at the end"
+              ],
+              "answer": 0,
+              "why": "Term insurance is pure protection: low premiums, big cover, and no maturity payout, which is why it is cheap."
+            },
+            {
+              "q": "Why do many experts warn against mixing insurance and investment in one product?",
+              "options": [
+                "Insurance companies cannot invest money",
+                "Mixed plans have no tax rules",
+                "Such plans are illegal in India",
+                "They often give low cover and low returns, with high costs hidden inside"
+              ],
+              "answer": 3,
+              "why": "Separating the two, cheap protection plus a transparent investment, usually gives more cover and more clarity."
+            },
+            {
+              "q": "A student with no dependents most likely needs which first?",
+              "options": [
+                "A large term life policy",
+                "An endowment plan",
+                "Health insurance, so one hospital stay does not wipe out savings",
+                "Travel insurance for every trip"
+              ],
+              "answer": 2,
+              "why": "Life cover matters when someone depends on your income; health cover matters for almost everyone."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Premium, sum insured, claim",
+              "back": "The premium is what you pay. The sum insured is the maximum the insurer pays out. A claim is your request for payment when something happens."
+            },
+            {
+              "front": "Why is insurance a pooling trick?",
+              "back": "Many people pay small premiums so the few who face a big loss can be paid. You are buying protection from rare, expensive events."
+            },
+            {
+              "front": "Why is employer health cover not always enough?",
+              "back": "It usually ends when you leave the job, and the amount may be small. Many people add a personal policy too."
+            }
+          ],
+          "prompt": "If a hospital bill of a few lakh rupees landed on your family tomorrow, how would it be paid? Who could you ask to find out?"
+        },
+        {
+          "day": 6,
+          "title": "Taxes in India, the basics",
+          "items": [
+            {
+              "type": "video",
+              "yt": "FolG1WsCsi8",
+              "title": "Who should file an ITR? How are taxes calculated? Old vs new regime",
+              "by": "Zerodha Varsity",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "MQpbxF_RngI",
+              "title": "Indian tax system explained",
+              "by": "Aaditya Iyengar",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "ZprzYoTK-UM",
+              "title": "Which is the best tax regime for you?",
+              "by": "Zero1 by Zerodha",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "a-0Y2XxuiuU",
+              "title": "Before filing your ITR, watch this",
+              "by": "Zerodha Varsity",
+              "mins": 17
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the difference between direct and indirect tax?",
+              "options": [
+                "Indirect tax is optional",
+                "There is no difference",
+                "Direct tax is paid only by companies",
+                "Direct tax, like income tax, is paid on what you earn; indirect tax, like GST, is built into prices you pay"
+              ],
+              "answer": 3,
+              "why": "You see income tax on your payslip, but you pay GST every time you buy most goods and services."
+            },
+            {
+              "q": "What does a slab system mean?",
+              "options": [
+                "Everyone pays the same flat amount",
+                "Different slices of your income are taxed at rising rates, so only the top slice faces the top rate",
+                "Tax depends on your age only",
+                "Your whole income is taxed at your highest rate"
+              ],
+              "answer": 1,
+              "why": "Moving into a higher slab only raises the rate on the extra income, not on everything you earn."
+            },
+            {
+              "q": "India offers an old and a new tax regime. What is the basic trade-off?",
+              "options": [
+                "They are identical",
+                "The old one allows more deductions with higher rates; the new one has lower rates with fewer deductions",
+                "The new one is only for companies",
+                "The old one has no tax at all"
+              ],
+              "answer": 1,
+              "why": "Which is better depends on how many deductions you actually claim. Rates and rules change in budgets, so check the current rules each year."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is an ITR?",
+              "back": "An income tax return: the yearly form where you report income and tax paid. Filing builds a record that helps with loans and visas, even when little tax is due."
+            },
+            {
+              "front": "What is TDS?",
+              "back": "Tax deducted at source: tax cut by the payer, like your employer or bank, before money reaches you, and later matched against your return."
+            },
+            {
+              "front": "Why say \"check the current rules\"?",
+              "back": "Slabs, deductions and limits change in Union Budgets. Learn the structure, then look up the latest numbers on the income tax department's site."
+            }
+          ],
+          "prompt": "Find one payslip, rent receipt or bill at home. Which taxes can you spot on it?"
+        },
+        {
+          "day": 7,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Make a one-page money map for yourself: monthly income, a simple budget split, a target emergency fund, and one question about insurance or tax you still have."
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Investing without gambling",
+      "days": [
+        {
+          "day": 8,
+          "title": "Stocks, bonds and mutual funds",
+          "items": [
+            {
+              "type": "video",
+              "yt": "qIw-yFC-HNU",
+              "title": "The basics of investing (stocks, bonds, mutual funds)",
+              "by": "Professor Dave Explains",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "V-fg5phkl1g",
+              "title": "Bonds: using debt to invest",
+              "by": "The Plain Bagel",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "rjgUetAKILA",
+              "title": "What are government bonds and how to invest in them?",
+              "by": "Zerodha",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "OuYvU5m2rhQ",
+              "title": "How do mutual funds work?",
+              "by": "Zerodha Varsity",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "HghsQN89w9k",
+              "title": "Mutual fund and ETF keywords and what they mean",
+              "by": "The Plain Bagel",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "7jLip-C8SQs",
+              "title": "Getting started with debt mutual funds",
+              "by": "Zerodha Varsity",
+              "mins": 8
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the core difference between a stock and a bond?",
+              "options": [
+                "A stock is part-ownership of a company; a bond is a loan to a company or government",
+                "Both are exactly the same thing",
+                "Bonds can only be bought by banks",
+                "A stock is a loan; a bond is ownership"
+              ],
+              "answer": 0,
+              "why": "Shareholders own a slice and share the ups and downs; bondholders lent money and expect interest plus repayment."
+            },
+            {
+              "q": "What does a mutual fund do?",
+              "options": [
+                "Pools money from many investors and invests it in a basket of securities",
+                "Guarantees a fixed return",
+                "Lends money to students",
+                "Buys only gold"
+              ],
+              "answer": 0,
+              "why": "A fund lets small investors own a diversified basket and pays a manager, or an index-tracking process, to run it for a fee."
+            },
+            {
+              "q": "When interest rates rise, what typically happens to the price of existing bonds?",
+              "options": [
+                "It falls",
+                "It doubles",
+                "It rises",
+                "It never changes"
+              ],
+              "answer": 0,
+              "why": "Old bonds paying lower interest become less attractive than new ones, so their prices drop."
+            }
+          ],
+          "cards": [
+            {
+              "front": "NAV",
+              "back": "Net asset value: the value of one unit of a mutual fund, worked out from the fund's holdings at the end of each day."
+            },
+            {
+              "front": "Expense ratio",
+              "back": "The yearly fee a fund charges, as a percentage of your money. Small differences compound into big ones over decades."
+            },
+            {
+              "front": "Equity vs debt fund",
+              "back": "Equity funds mainly hold shares and swing more. Debt funds mainly hold bonds and similar loans and usually swing less."
+            }
+          ],
+          "prompt": "If you lent money to a friend versus bought a slice of their business, how would your risks and rewards differ?"
+        },
+        {
+          "day": 9,
+          "title": "Index funds, and why most active funds lag",
+          "items": [
+            {
+              "type": "video",
+              "yt": "5A4lp_oZ5zg",
+              "title": "Stock indices and index fund investing",
+              "by": "The Plain Bagel",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "z21PrHuEkKg",
+              "title": "What is a stock market index?",
+              "by": "Zerodha Varsity",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "wTzciLaCksA",
+              "title": "The active vs passive investing debate",
+              "by": "The Plain Bagel",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "Nv5CiRSCVxA",
+              "title": "The case for index funds",
+              "by": "Ben Felix",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "ibCMPzt01MA",
+              "title": "Buffett's $1 million bet: index funds vs hedge funds",
+              "by": "The Wall Street Journal",
+              "mins": 5
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does an index fund try to do?",
+              "options": [
+                "Pick the best stocks each month",
+                "Copy an index, like the Nifty 50, at low cost",
+                "Avoid all large companies",
+                "Trade every minute"
+              ],
+              "answer": 1,
+              "why": "Instead of trying to beat the market, an index fund aims to match it, which keeps costs and guesswork low."
+            },
+            {
+              "q": "Why do most actively managed funds trail their index over long periods?",
+              "options": [
+                "Index funds are given secret information",
+                "Regulators forbid active funds from winning",
+                "Higher fees and trading costs eat into returns, and beating other skilled investors consistently is very hard",
+                "Fund managers are lazy"
+              ],
+              "answer": 2,
+              "why": "Before costs, active investors as a group earn the market return; after costs, the average active investor must earn less."
+            },
+            {
+              "q": "What did Warren Buffett's ten-year bet show?",
+              "options": [
+                "Gold beats stocks",
+                "Bonds are risk-free",
+                "A simple, low-cost S&P 500 index fund beat a selection of hedge fund portfolios",
+                "Hedge funds always win"
+              ],
+              "answer": 2,
+              "why": "Buffett bet that an index fund would beat hand-picked hedge funds over 2008 to 2017, and it did by a wide margin."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Passive vs active investing",
+              "back": "Passive means owning the whole market through an index at low cost. Active means paying someone to pick investments in the hope of beating it."
+            },
+            {
+              "front": "What is the Nifty 50?",
+              "back": "An index of 50 large companies listed on India's National Stock Exchange, used as a snapshot of the large-company market."
+            },
+            {
+              "front": "Why is past performance a weak guide?",
+              "back": "Funds that topped the charts in one period often fail to repeat it. Luck and skill are hard to separate over a few years."
+            }
+          ],
+          "prompt": "Why might a simple, boring strategy beat a clever one? Where else in life have you seen that happen?"
+        },
+        {
+          "day": 10,
+          "title": "SIPs and rupee-cost averaging",
+          "items": [
+            {
+              "type": "video",
+              "yt": "C2z6mFoJ_-g",
+              "title": "Best investment approach: SIP or lump sum?",
+              "by": "Zerodha Varsity",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "bONYNSeD5IE",
+              "title": "What is rupee cost averaging?",
+              "by": "Kuvera",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "KwR3nxojS0g",
+              "title": "Dollar cost averaging vs lump sum investing",
+              "by": "Ben Felix",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "H9BnFbXnCa4",
+              "title": "Why your mutual fund SIP return is different from the fund's return",
+              "by": "Zerodha Varsity",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "vElgDX5JF80",
+              "title": "How to get started with mutual funds? How many funds to have?",
+              "by": "Zerodha Varsity",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "thOejbtcBjo",
+              "title": "Important mutual fund metrics when picking mutual funds",
+              "by": "Zerodha Varsity",
+              "mins": 9
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is an SIP?",
+              "options": [
+                "A government lottery",
+                "A fixed amount invested automatically at regular intervals, often monthly",
+                "A one-time bet on a single stock",
+                "A type of bank loan"
+              ],
+              "answer": 1,
+              "why": "A systematic investment plan turns investing into a habit, like a subscription that buys fund units every month."
+            },
+            {
+              "q": "What does rupee-cost averaging mean?",
+              "options": [
+                "A fixed amount buys more units when prices are low and fewer when they are high",
+                "Your returns are guaranteed",
+                "The fund refunds losses",
+                "You always buy at the lowest price"
+              ],
+              "answer": 0,
+              "why": "Because the rupee amount is fixed, falling prices automatically buy more units, which smooths your average cost."
+            },
+            {
+              "q": "If you already have a lump sum, what does research usually say?",
+              "options": [
+                "Investing it all at once has historically come out ahead more often, though spreading it out can feel easier",
+                "Spreading it out always wins",
+                "Keeping it in cash forever is best",
+                "It makes no difference ever"
+              ],
+              "answer": 0,
+              "why": "Markets rise more often than they fall, so time in the market tends to help; staggering is mainly a way to manage regret."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why do SIPs suit students and new earners?",
+              "back": "Most people earn monthly, so investing monthly matches income. Automation removes the temptation to time the market."
+            },
+            {
+              "front": "XIRR",
+              "back": "A way to measure return when money goes in at different times, as in an SIP. A simple percentage on the total can mislead."
+            },
+            {
+              "front": "Does an SIP remove risk?",
+              "back": "No. It spreads your buying over time, but the investment itself can still fall in value."
+            }
+          ],
+          "prompt": "What is the smallest monthly amount you could invest without noticing? What habit would you need to keep it going for ten years?"
+        },
+        {
+          "day": 11,
+          "title": "Risk, return and diversification",
+          "items": [
+            {
+              "type": "video",
+              "yt": "TETSZeSoAlk",
+              "title": "Risk: understanding investment uncertainty",
+              "by": "The Plain Bagel",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "XQ1h-meP_rw",
+              "title": "Diversification explained in one minute",
+              "by": "One Minute Economics",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "MZchH0Ddzn8",
+              "title": "What is diversification?",
+              "by": "Fidelity Investments",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "LTe0xl8LZuA",
+              "title": "What is asset allocation?",
+              "by": "Zerodha Varsity",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "7gkQHSW3hkE",
+              "title": "Asset allocation",
+              "by": "Ben Felix",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "1FXuMs6YRCY",
+              "title": "International diversification",
+              "by": "Ben Felix",
+              "mins": 11
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why do riskier investments tend to offer higher expected returns?",
+              "options": [
+                "Risky companies are always better",
+                "They do not; risk and return are unrelated",
+                "Regulators require it",
+                "Investors demand extra reward for accepting bigger swings and the chance of loss"
+              ],
+              "answer": 3,
+              "why": "Nobody would take on more uncertainty without the hope of more reward, so prices adjust until riskier assets offer higher expected returns."
+            },
+            {
+              "q": "What does diversification protect you from?",
+              "options": [
+                "All losses of every kind",
+                "The damage one company or sector can do to your whole portfolio",
+                "Inflation completely",
+                "Paying taxes"
+              ],
+              "answer": 1,
+              "why": "Spreading money across many holdings shrinks the impact of any single failure, though it cannot remove market-wide risk."
+            },
+            {
+              "q": "What is asset allocation?",
+              "options": [
+                "Timing the market each week",
+                "A tax form",
+                "Choosing how to split money between kinds of assets like equity, debt and cash",
+                "Picking the hottest stock"
+              ],
+              "answer": 2,
+              "why": "How much you hold in each broad asset type drives most of your portfolio's ups and downs."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Volatility",
+              "back": "How much and how quickly a price swings. High volatility means a bumpy ride, even if the long-term direction is up."
+            },
+            {
+              "front": "Why is putting everything in your employer's stock risky?",
+              "back": "If the company struggles, you could lose your job and your savings at the same time."
+            },
+            {
+              "front": "Time horizon",
+              "back": "How long until you need the money. Money needed soon should not sit in assets that can fall sharply."
+            }
+          ],
+          "prompt": "List three ways your own life is already diversified (skills, friends, income sources). Which one is least diversified?"
+        },
+        {
+          "day": 12,
+          "title": "Your brain is the biggest risk: FOMO and panic",
+          "items": [
+            {
+              "type": "video",
+              "yt": "ktzmnP-KeZk",
+              "title": "Morgan Housel: The Psychology of Money",
+              "by": "SALT",
+              "mins": 40
+            },
+            {
+              "type": "video",
+              "yt": "ordixI8HIew",
+              "title": "Loss aversion",
+              "by": "McCombs School of Business",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "NFvX5rDigIY",
+              "title": "Behavioral biases of investing",
+              "by": "HDFC Mutual Fund",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "0KJ99BYxcfU",
+              "title": "SEBI's F&O study: new entrants decline, net loss per trader narrows",
+              "by": "CNBC-TV18",
+              "mins": 5
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is loss aversion?",
+              "options": [
+                "Feeling the pain of a loss more strongly than the pleasure of an equal gain",
+                "Avoiding all investments",
+                "A tax rule on losses",
+                "Enjoying losses"
+              ],
+              "answer": 0,
+              "why": "Research by Kahneman and Tversky found losses loom larger than gains, which pushes people into poor decisions like panic selling."
+            },
+            {
+              "q": "Why is panic selling during a crash often costly?",
+              "options": [
+                "Markets never recover",
+                "It locks in losses and often means missing the recovery",
+                "Brokers charge a panic fee",
+                "It is illegal"
+              ],
+              "answer": 1,
+              "why": "Some of the best days in markets come soon after the worst ones; selling at the bottom turns a paper loss into a real one."
+            },
+            {
+              "q": "What have SEBI's studies found about individual traders in futures and options?",
+              "options": [
+                "The large majority lost money",
+                "Exactly half won and half lost",
+                "No individuals trade options",
+                "Most made steady profits"
+              ],
+              "answer": 0,
+              "why": "SEBI's studies found that roughly nine in ten individual F&O traders lost money over the periods examined."
+            }
+          ],
+          "cards": [
+            {
+              "front": "FOMO",
+              "back": "Fear of missing out: rushing into something because everyone else seems to be getting rich. It often peaks near the top of a bubble."
+            },
+            {
+              "front": "Recency bias",
+              "back": "Assuming whatever happened lately will keep happening. A hot year makes people expect more hot years."
+            },
+            {
+              "front": "A simple defence against your own biases",
+              "back": "Decide your plan in calm times, write it down, and automate it, so you are not deciding in a panic."
+            }
+          ],
+          "prompt": "Think of a time you followed the crowd and regretted it. What would a written rule have told you to do?"
+        },
+        {
+          "day": 13,
+          "title": "EPF, PPF, NPS and the power of starting early",
+          "items": [
+            {
+              "type": "video",
+              "yt": "MeO3_H2At70",
+              "title": "What is Voluntary Provident Fund? VPF vs PPF",
+              "by": "Zerodha Varsity",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "Ku59xjAtWZw",
+              "title": "Everything about PPF: a 14-point guide",
+              "by": "Shankar Nath",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "exz2TQs4eIE",
+              "title": "Retire with NPS: 12 key features",
+              "by": "Zerodha Varsity",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "tHxwyWnNu0c",
+              "title": "How to start investing in your 20s",
+              "by": "CA Rachana Ranade",
+              "mins": 13
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is EPF?",
+              "options": [
+                "A retirement savings scheme where salaried employees and employers both contribute each month",
+                "A credit card",
+                "A stock index",
+                "A health insurance plan"
+              ],
+              "answer": 0,
+              "why": "The Employees' Provident Fund builds a retirement pot from regular contributions by you and your employer."
+            },
+            {
+              "q": "Why are schemes like PPF and NPS long lock-ins?",
+              "options": [
+                "Because banks need the money for a week",
+                "They are not; you can withdraw any day",
+                "To punish savers",
+                "They are designed for long-term goals like retirement, often with tax benefits, so early withdrawals are restricted"
+              ],
+              "answer": 3,
+              "why": "Lock-ins protect the money from impulse spending and let compounding run; exact rules change, so check the current ones."
+            },
+            {
+              "q": "Why does retirement saving at 22 beat starting at 35, for the same monthly amount?",
+              "options": [
+                "Interest rates are higher for young people",
+                "The early money compounds for many more years",
+                "Young people pay no tax",
+                "It does not"
+              ],
+              "answer": 1,
+              "why": "An extra decade or more of compounding can matter more than the amount you add later."
+            }
+          ],
+          "cards": [
+            {
+              "front": "PPF in one line",
+              "back": "A long-term government-backed savings scheme with a lock-in and a rate set by the government each quarter. Check current limits and rates."
+            },
+            {
+              "front": "NPS in one line",
+              "back": "A market-linked national pension scheme where you choose a mix of equity and debt, with rules on how much you can withdraw at retirement."
+            },
+            {
+              "front": "Why compare EPF, PPF and NPS?",
+              "back": "They differ in risk, lock-in, flexibility and tax treatment. The right mix depends on your job, goals and the current rules."
+            }
+          ],
+          "prompt": "Imagine yourself at 60. Write three sentences about the life you want, then one sentence on what your 20-year-old self can do about it."
+        },
+        {
+          "day": 14,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Explain to a friend, in under two minutes, why an index fund SIP is boring and why boring might be good. Then list two risks it does not remove."
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "How the economy works",
+      "days": [
+        {
+          "day": 15,
+          "title": "Central banks, the RBI and interest rates",
+          "items": [
+            {
+              "type": "video",
+              "yt": "vUvIzshYyv8",
+              "title": "What is a central bank?",
+              "by": "IMF",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "1dq7mMort9o",
+              "title": "Monetary policy and the Federal Reserve: Crash Course Economics #10",
+              "by": "CrashCourse",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "Tu7G4btt4WU",
+              "title": "How central banks control the money supply with interest rates",
+              "by": "Money & Macro",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "R8VBRCs2jTU",
+              "title": "How does raising interest rates control inflation?",
+              "by": "The Economist",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "ApJEE8_OI1Q",
+              "title": "How does RBI control your loan rates, inflation and growth?",
+              "by": "ET Now",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "0TBAJb-O2Oo",
+              "title": "The controversial rise of central banking",
+              "by": "Money & Macro",
+              "mins": 18
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the repo rate?",
+              "options": [
+                "The rate a bank pays on your savings account",
+                "A tax on imports",
+                "The rate at which the RBI lends short-term money to banks",
+                "The GST rate on loans"
+              ],
+              "answer": 2,
+              "why": "By moving the repo rate, the RBI nudges the cost of money across the whole banking system."
+            },
+            {
+              "q": "Why does a central bank raise interest rates when inflation is high?",
+              "options": [
+                "To make borrowing costlier and saving more attractive, cooling spending and price rises",
+                "To print more money",
+                "To raise taxes",
+                "To make borrowing cheaper"
+              ],
+              "answer": 0,
+              "why": "Higher rates slow demand, which over time eases pressure on prices, at the cost of slower growth."
+            },
+            {
+              "q": "Who decides India's policy repo rate?",
+              "options": [
+                "The stock exchanges",
+                "The Finance Minister alone",
+                "SEBI",
+                "The RBI's Monetary Policy Committee"
+              ],
+              "answer": 3,
+              "why": "India uses an inflation-targeting framework, with a committee voting on the policy rate at regular meetings."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Three jobs of the RBI",
+              "back": "Managing monetary policy and inflation, regulating banks, and issuing currency and running payment systems."
+            },
+            {
+              "front": "How a rate change reaches you",
+              "back": "Repo rate changes ripple into the rates banks charge on loans and pay on deposits, sometimes with a delay."
+            },
+            {
+              "front": "Inflation targeting",
+              "back": "A framework where the central bank aims to keep inflation near a target band, set by law in India."
+            }
+          ],
+          "prompt": "If home-loan EMIs went up next month, who in your family would feel it first? What might they cut back on?"
+        },
+        {
+          "day": 16,
+          "title": "GDP, recessions and the economic machine",
+          "items": [
+            {
+              "type": "video",
+              "yt": "PHe0bXAIuk0",
+              "title": "How the economic machine works",
+              "by": "Principles by Ray Dalio",
+              "mins": 31
+            },
+            {
+              "type": "video",
+              "yt": "Rgr1vRjxzFg",
+              "title": "Components of GDP",
+              "by": "Khan Academy",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "lBDT2w5Wl84",
+              "title": "Real GDP and nominal GDP",
+              "by": "Khan Academy",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "SwaCg7Gwtzw",
+              "title": "What causes an economic recession?",
+              "by": "TED-Ed",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "BHw4NStQsT8",
+              "title": "Recession, hyperinflation, and stagflation: Crash Course Economics #13",
+              "by": "CrashCourse",
+              "mins": 10
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does GDP measure?",
+              "options": [
+                "The government's bank balance",
+                "The number of companies listed",
+                "Average happiness",
+                "The total value of final goods and services produced in a country over a period"
+              ],
+              "answer": 3,
+              "why": "GDP adds up what an economy produces; growth in real GDP means more is being produced after removing inflation."
+            },
+            {
+              "q": "In Ray Dalio's picture, what drives short-term booms and busts?",
+              "options": [
+                "The weather",
+                "Credit expanding and then contracting",
+                "Changes in the national anthem",
+                "Stock splits"
+              ],
+              "answer": 1,
+              "why": "Borrowing lets spending rise faster than income for a while; when debts must be repaid, spending falls and the economy slows."
+            },
+            {
+              "q": "What is stagflation?",
+              "options": [
+                "A stock market term for flat prices",
+                "A tax holiday",
+                "Fast growth with falling prices",
+                "High inflation combined with weak growth and high unemployment"
+              ],
+              "answer": 3,
+              "why": "Stagflation is painful because the usual medicine for inflation, higher rates, also hurts growth."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Real vs nominal GDP",
+              "back": "Nominal GDP uses current prices. Real GDP removes inflation, so it shows whether the economy actually produced more."
+            },
+            {
+              "front": "Recession (common rule of thumb)",
+              "back": "A significant, broad decline in economic activity. Some use two quarters of falling real GDP as a quick marker."
+            },
+            {
+              "front": "One person's spending is another's income",
+              "back": "Dalio's core idea: when people cut spending at the same time, everyone's income falls together."
+            }
+          ],
+          "prompt": "Name one way a recession in the US or Europe could reach a student in India."
+        },
+        {
+          "day": 17,
+          "title": "Bubbles and crashes: tulips to dot-com to 1992",
+          "items": [
+            {
+              "type": "video",
+              "yt": "T8-85cZRI9o",
+              "title": "Inflation and bubbles and tulips: Crash Course Economics #7",
+              "by": "CrashCourse",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "I5ZR0jMlxX0",
+              "title": "What causes economic bubbles?",
+              "by": "TED-Ed",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "QL5-YbvmYLE",
+              "title": "The world's first financial bubble? Tulip mania, part 1",
+              "by": "Extra History",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "Mg-hst8igEo",
+              "title": "The South Sea Bubble: 5 minute history lesson",
+              "by": "The Plain Bagel",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "25_WjiZnvQk",
+              "title": "The dot-com bubble: 5 minute history lesson",
+              "by": "The Plain Bagel",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "nhNYUWq9v2Q",
+              "title": "Harshad Mehta scam explained: 5 minute history lesson",
+              "by": "Investment Academy",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is a financial bubble?",
+              "options": [
+                "Prices rising far above what fundamentals justify, driven by the expectation of selling to someone else at a higher price",
+                "Any rise in prices",
+                "A type of bond",
+                "A bank holiday"
+              ],
+              "answer": 0,
+              "why": "In a bubble people buy because prices are rising, not because of the value underneath, until buyers run out."
+            },
+            {
+              "q": "What did the dot-com crash teach about new technology?",
+              "options": [
+                "Only old companies survive crashes",
+                "Internet stocks are banned",
+                "New technology never matters",
+                "A technology can be real and world-changing while many companies built on it are still overpriced"
+              ],
+              "answer": 3,
+              "why": "The internet did change everything, but most dot-com companies failed and prices took years to recover."
+            },
+            {
+              "q": "What did the 1992 Harshad Mehta scam exploit?",
+              "options": [
+                "A bug in a trading app",
+                "Fake gold coins",
+                "Cryptocurrency",
+                "Weak controls in the money market between banks, which let bank funds flow into the stock market"
+              ],
+              "answer": 3,
+              "why": "Funds moved through loopholes in bank securities transactions, inflating a stock rally that collapsed when exposed and led to stronger regulation."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Signs of a bubble",
+              "back": "Prices rising fast, stories that \"this time is different\", easy borrowing, and people buying mainly because others are getting rich."
+            },
+            {
+              "front": "Why bubbles keep happening",
+              "back": "Human nature does not change: greed, imitation and short memories repeat in every era, from tulips to tech."
+            },
+            {
+              "front": "After 1992, what changed in India?",
+              "back": "SEBI got stronger statutory powers, and the push for screen-based trading and the National Stock Exchange gathered pace."
+            }
+          ],
+          "prompt": "Pick something people are excited about right now. Write one argument that it is a bubble and one that it is not."
+        },
+        {
+          "day": 18,
+          "title": "What is a company worth? P/E and cash flows",
+          "items": [
+            {
+              "type": "video",
+              "yt": "znmQ7oMiQrM",
+              "title": "Session 1: Introduction to valuation",
+              "by": "Aswath Damodaran",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "8vYQpWXQ5hE",
+              "title": "Session 2: Intrinsic value, foundation",
+              "by": "Aswath Damodaran",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "dJPw1XmKA7Q",
+              "title": "PE ratio explained simply",
+              "by": "Investing & Retirement",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "42iyR6Geqiw",
+              "title": "Session 15: PE ratios",
+              "by": "Aswath Damodaran",
+              "mins": 17
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does a P/E ratio of 40 roughly tell you?",
+              "options": [
+                "Profits will grow 40 percent",
+                "Investors pay 40 rupees for every 1 rupee of yearly profit",
+                "The company has 40 employees",
+                "The share costs 40 rupees"
+              ],
+              "answer": 1,
+              "why": "Price divided by earnings shows how much the market is paying for current profits, often because it expects growth."
+            },
+            {
+              "q": "What is the core idea of intrinsic or discounted cash flow valuation?",
+              "options": [
+                "A business is worth its office furniture",
+                "Value equals last year's share price",
+                "Value equals the number of followers",
+                "A business is worth the cash it will generate in the future, adjusted for time and risk"
+              ],
+              "answer": 3,
+              "why": "Future cash is worth less than cash today, so it is discounted back to a present value."
+            },
+            {
+              "q": "Why can two smart investors value the same company very differently?",
+              "options": [
+                "One must be cheating",
+                "Valuation depends on assumptions about growth, risk and the future, which are uncertain",
+                "Prices are random",
+                "Accounting rules forbid agreement"
+              ],
+              "answer": 1,
+              "why": "Damodaran stresses that a valuation is a story turned into numbers; different stories give different values."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Price vs value",
+              "back": "Price is what the market pays today. Value is an estimate of what the business is worth. They can differ for a long time."
+            },
+            {
+              "front": "Relative vs intrinsic valuation",
+              "back": "Relative compares multiples like P/E to similar companies. Intrinsic estimates future cash flows and discounts them."
+            },
+            {
+              "front": "Why a high P/E is not automatically bad",
+              "back": "It may reflect strong expected growth. It becomes dangerous when the growth story is unrealistic."
+            }
+          ],
+          "prompt": "Pick a company you use every day. What would have to be true for it to be worth twice as much in ten years?"
+        },
+        {
+          "day": 19,
+          "title": "Reading an annual report's three statements",
+          "items": [
+            {
+              "type": "video",
+              "yt": "Fi1wkUczuyk",
+              "title": "Financial statements: all the basics in 8 mins",
+              "by": "Accounting Stuff",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "pwF84tPRQu4",
+              "title": "How to read the annual report of a company",
+              "by": "Zerodha Varsity",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "ukdZxF2qWfI",
+              "title": "Understanding the P&L statement",
+              "by": "Zerodha Varsity",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "iH3ODZ5PYU4",
+              "title": "Understanding balance sheet",
+              "by": "Zerodha Varsity",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "uJG3SVrWzlQ",
+              "title": "The cash flow statement",
+              "by": "Zerodha Varsity",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "s7mgGbKzs2k",
+              "title": "The connection between balance sheet, P&L statement and cash flow statement",
+              "by": "Zerodha Varsity",
+              "mins": 5
+            }
+          ],
+          "recall": [
+            {
+              "q": "Which statement shows revenue, costs and profit over a year?",
+              "options": [
+                "The share certificate",
+                "The tax return",
+                "The profit and loss statement",
+                "The balance sheet"
+              ],
+              "answer": 2,
+              "why": "The P&L, or income statement, is a video of the year: money earned, money spent, profit left."
+            },
+            {
+              "q": "What does the balance sheet show?",
+              "options": [
+                "Only this year's sales",
+                "What the company owns and owes at one moment in time",
+                "The CEO's salary",
+                "Future profits"
+              ],
+              "answer": 1,
+              "why": "Assets equal liabilities plus shareholders' equity: a snapshot of the company on one date."
+            },
+            {
+              "q": "Why can a profitable company still run out of money?",
+              "options": [
+                "Banks seize all profits",
+                "It cannot happen",
+                "Profit is illegal",
+                "Profit on paper is not the same as cash; customers may pay late while bills come due now"
+              ],
+              "answer": 3,
+              "why": "The cash flow statement reveals this gap, which is why many investors say cash is king."
+            }
+          ],
+          "cards": [
+            {
+              "front": "The three statements",
+              "back": "Profit and loss: performance over a period. Balance sheet: a snapshot of what is owned and owed. Cash flow: where cash actually came from and went."
+            },
+            {
+              "front": "Assets = liabilities + equity",
+              "back": "Everything a company owns was paid for either by borrowing or by owners' money and retained profits."
+            },
+            {
+              "front": "Where to find annual reports in India",
+              "back": "On the company's investor relations page and on the NSE and BSE websites."
+            }
+          ],
+          "prompt": "Download the annual report of a company you like. Find revenue, profit and cash from operations. Did profit and cash agree?"
+        },
+        {
+          "day": 20,
+          "title": "Currencies: why the rupee moves",
+          "items": [
+            {
+              "type": "video",
+              "yt": "-7ZSav8xvMU",
+              "title": "How exchange rates are determined",
+              "by": "Money & Macro",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "QF3Nsbl3i_o",
+              "title": "The balance of payments explained",
+              "by": "Money & Macro",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "Lb1xklckCTI",
+              "title": "Why the Indian rupee falls against the US dollar?",
+              "by": "Zerodha Varsity",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "jsDwMGH5E8U",
+              "title": "How global trade runs on US dollars",
+              "by": "The Wall Street Journal",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "lzWOsS3D0l4",
+              "title": "The battle of 1991: how India's economy was reformed and saved",
+              "by": "The Quint",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "OWXzenA6UUw",
+              "title": "The history of the Indian currency",
+              "by": "National Geographic India",
+              "mins": 3
+            }
+          ],
+          "recall": [
+            {
+              "q": "What tends to push the rupee down against the dollar?",
+              "options": [
+                "Higher demand for dollars, for example to pay for oil imports or when foreign investors pull money out",
+                "Lower inflation in India",
+                "A big export boom",
+                "More foreign investment flowing into India"
+              ],
+              "answer": 0,
+              "why": "Exchange rates move with supply and demand for each currency; more demand for dollars makes each dollar cost more rupees."
+            },
+            {
+              "q": "Why does so much world trade happen in US dollars?",
+              "options": [
+                "The US prints dollars for everyone",
+                "It is required by the UN",
+                "The dollar is widely trusted, easy to trade and backed by deep financial markets",
+                "The dollar never changes value"
+              ],
+              "answer": 2,
+              "why": "The dollar's role as the main reserve currency comes from trust, liquidity and history since the mid-twentieth century."
+            },
+            {
+              "q": "What happened in India's 1991 crisis?",
+              "options": [
+                "The rupee was replaced by the dollar",
+                "The stock market was closed for a year",
+                "India stopped all imports permanently",
+                "Foreign exchange reserves ran dangerously low, leading to emergency borrowing and major economic reforms"
+              ],
+              "answer": 3,
+              "why": "With reserves enough for only a few weeks of imports, India pledged gold, devalued the rupee and opened its economy."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Depreciation",
+              "back": "When a currency buys less of another currency. A weaker rupee makes imports like oil and phones costlier and helps exporters."
+            },
+            {
+              "front": "Forex reserves",
+              "back": "Foreign currency and gold held by the RBI. They pay for imports in a crisis and let the RBI smooth sharp swings in the rupee."
+            },
+            {
+              "front": "Why the RBI cannot simply fix the rupee forever",
+              "back": "Defending a level costs reserves. India lets the rupee move with the market, while the RBI steps in to reduce volatility."
+            }
+          ],
+          "prompt": "Find one thing you own that was imported. How would its price change if the rupee weakened by 10 percent?"
+        },
+        {
+          "day": 21,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Draw a chain from an RBI rate hike to your own life: loans, jobs, the stock market, the rupee. Where are you unsure about the arrows?"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "Startup money",
+      "days": [
+        {
+          "day": 22,
+          "title": "How startups get money: bootstrapping to Series C",
+          "items": [
+            {
+              "type": "video",
+              "yt": "D81y-kh11oI",
+              "title": "Should your startup bootstrap or raise venture capital?",
+              "by": "Y Combinator",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "5GXx5c53c5s",
+              "title": "Startup funding explained: Series A vs seed",
+              "by": "Slidebean",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "zBUhQPPS9AY",
+              "title": "How startup fundraising works",
+              "by": "Y Combinator",
+              "mins": 28
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is bootstrapping?",
+              "options": [
+                "Building a company with your own money and customer revenue, without outside investors",
+                "Borrowing from a venture fund",
+                "Listing on the stock market early",
+                "Selling the company in its first month"
+              ],
+              "answer": 0,
+              "why": "Bootstrappers keep full ownership and control but must grow at the pace their revenue allows."
+            },
+            {
+              "q": "Roughly what does a seed round usually fund?",
+              "options": [
+                "Paying dividends to founders",
+                "Buying a competitor",
+                "A company already earning thousands of crores",
+                "Turning an early idea or prototype into a product people want"
+              ],
+              "answer": 3,
+              "why": "Seed money buys time to find product-market fit; later rounds, A, B, C, fund growth once something works."
+            },
+            {
+              "q": "Why is venture capital not right for every business?",
+              "options": [
+                "VCs only fund restaurants",
+                "VC money expects very fast growth toward a huge outcome, which many good businesses cannot or do not want to chase",
+                "VC money is free",
+                "It is illegal in India"
+              ],
+              "answer": 1,
+              "why": "A profitable local business can be wonderful without ever fitting the VC model of a few giant wins."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Angel investor",
+              "back": "An individual who invests their own money in very early startups, often before any venture fund."
+            },
+            {
+              "front": "Seed, Series A, B, C",
+              "back": "Successive funding rounds as a startup grows. Each is usually larger, at a higher valuation, with investors expecting more proof."
+            },
+            {
+              "front": "SAFE",
+              "back": "A simple agreement for future equity: early money now that converts into shares at a later priced round. Popularised by Y Combinator."
+            }
+          ],
+          "prompt": "Think of a startup idea. Would you bootstrap it or raise venture money? Write down why."
+        },
+        {
+          "day": 23,
+          "title": "How venture capital works: the power law",
+          "items": [
+            {
+              "type": "video",
+              "yt": "a4aUX5u90oA",
+              "title": "If you know nothing about venture capital, watch this first",
+              "by": "Forbes",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "u8fDxtfw9RI",
+              "title": "What do venture capitalists actually do?",
+              "by": "Good Work",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "I6iQU4355Ng",
+              "title": "Quick study: how venture capitalists make decisions",
+              "by": "Stanford Graduate School of Business",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "Ip367-BMHQQ",
+              "title": "This changed my view on venture capital: the power law",
+              "by": "Mike Stokes",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "VIOhMFw5DXY",
+              "title": "How to understand and choose a venture investor",
+              "by": "a16z",
+              "mins": 27
+            }
+          ],
+          "recall": [
+            {
+              "q": "Where does a venture fund's money mainly come from?",
+              "options": [
+                "Startup founders",
+                "Customer deposits",
+                "Limited partners such as pension funds, endowments and wealthy families",
+                "The government printing press"
+              ],
+              "answer": 2,
+              "why": "VC firms are general partners who invest money raised from limited partners and share in the profits."
+            },
+            {
+              "q": "What does the power law mean in venture capital?",
+              "options": [
+                "A tiny number of huge winners produce most of a fund's returns",
+                "Bigger startups always win",
+                "Investors need permission from the power company",
+                "Every investment returns about the same"
+              ],
+              "answer": 0,
+              "why": "Because most startups fail or return little, one outlier can return the whole fund, so VCs hunt for companies that could become enormous."
+            },
+            {
+              "q": "Why do VCs ask \"could this be a 100x outcome?\"",
+              "options": [
+                "They only invest in public companies",
+                "They are greedy and nothing else",
+                "With most bets failing, only giant wins can make the whole fund profitable",
+                "Regulations require it"
+              ],
+              "answer": 2,
+              "why": "If one investment in a portfolio must make up for many losses, small successes are not enough."
+            }
+          ],
+          "cards": [
+            {
+              "front": "GP and LP",
+              "back": "General partners run the fund and pick investments. Limited partners supply most of the money and stay passive."
+            },
+            {
+              "front": "2 and 20",
+              "back": "A common fee structure: about 2 percent of the fund a year for running costs, plus about 20 percent of profits, called carry."
+            },
+            {
+              "front": "Fund life",
+              "back": "A venture fund typically invests over a few years and aims to return money within about ten years, which shapes its patience."
+            }
+          ],
+          "prompt": "If you had to pick 20 startups knowing only one would succeed, what would you look for?"
+        },
+        {
+          "day": 24,
+          "title": "Term sheets, valuation, dilution and cap tables",
+          "items": [
+            {
+              "type": "video",
+              "yt": "BPm7Uu5xuBw",
+              "title": "What is a cap table?",
+              "by": "Carta",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "Eafn_qxCjQM",
+              "title": "The ultimate guide to understanding cap tables",
+              "by": "VCPete",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "PtTDmeU-Kok",
+              "title": "How SAFEs and convertible notes work",
+              "by": "Carta",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "W01Qm64kvSs",
+              "title": "Startup term sheet explained by a lawyer, part 1",
+              "by": "Carta",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "dykglIXyZ-k",
+              "title": "What is a liquidation preference?",
+              "by": "VCPete",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "wQ9KHm9A0R4",
+              "title": "How to build a cap table (and not get screwed)",
+              "by": "Slidebean",
+              "mins": 25
+            }
+          ],
+          "recall": [
+            {
+              "q": "An investor puts 5 crore into a startup at a 20 crore pre-money valuation. What do they own?",
+              "options": [
+                "20 percent",
+                "5 percent",
+                "50 percent",
+                "25 percent"
+              ],
+              "answer": 0,
+              "why": "Post-money is 20 plus 5, which is 25 crore, and 5 divided by 25 is 20 percent."
+            },
+            {
+              "q": "What is dilution?",
+              "options": [
+                "When the company loses customers",
+                "When new shares are issued, so each existing owner's percentage shrinks",
+                "When the share price is printed smaller",
+                "When founders sell to each other"
+              ],
+              "answer": 1,
+              "why": "Founders accept owning a smaller slice in exchange for money that should make the whole company more valuable."
+            },
+            {
+              "q": "What does a 1x liquidation preference protect?",
+              "options": [
+                "Employees from layoffs",
+                "The company's brand",
+                "The founders' salaries",
+                "The investor's right to get their money back first in a sale before ordinary shareholders"
+              ],
+              "answer": 3,
+              "why": "In a modest exit, preferences can leave founders and employees with far less than their percentage suggests."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Pre-money vs post-money",
+              "back": "Pre-money is the agreed value before new money. Post-money is pre-money plus the new investment."
+            },
+            {
+              "front": "Term sheet",
+              "back": "A short, mostly non-binding document listing the key terms of an investment: valuation, amount, preferences, board seats and more."
+            },
+            {
+              "front": "Cap table",
+              "back": "The table of who owns what: founders, employees through the option pool, and each investor round."
+            }
+          ],
+          "prompt": "Play the \"Found it, fund it, keep it\" toy. Which lever protected founder ownership the most: valuation, raise size or the option pool?"
+        },
+        {
+          "day": 25,
+          "title": "Unit economics: CAC, LTV, burn and runway",
+          "items": [
+            {
+              "type": "video",
+              "yt": "aDM8CNnCOwk",
+              "title": "How do you calculate burn rate, runway and growth rate?",
+              "by": "Y Combinator (Tim Brady)",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "NsywHNH9I2k",
+              "title": "How to calculate burn rate and runway",
+              "by": "THE CFO",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "AMKgcBzK7cg",
+              "title": "Unit economics for startups",
+              "by": "Eric Andrews",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "fdD4y4Civp4",
+              "title": "Consumer startup metrics",
+              "by": "Y Combinator",
+              "mins": 22
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is runway?",
+              "options": [
+                "How long the company can survive on its cash at the current burn rate",
+                "The length of the office corridor",
+                "The time until an IPO is guaranteed",
+                "The number of customers"
+              ],
+              "answer": 0,
+              "why": "Runway equals cash in the bank divided by monthly net burn; when it hits zero, you must raise, cut or close."
+            },
+            {
+              "q": "A startup spends 2,000 rupees to win a customer who brings 1,500 rupees of profit over their lifetime. What is wrong?",
+              "options": [
+                "The numbers are too small to matter",
+                "It needs a new logo",
+                "Nothing, growth fixes everything",
+                "Each new customer loses money, so growing faster loses money faster"
+              ],
+              "answer": 3,
+              "why": "If lifetime value is below acquisition cost, scaling up multiplies losses; many delivery and quick-commerce companies wrestled with exactly this."
+            },
+            {
+              "q": "What is CAC?",
+              "options": [
+                "Cash after collection",
+                "Company annual capital",
+                "A government tax",
+                "Customer acquisition cost: what you spend on average to win one paying customer"
+              ],
+              "answer": 3,
+              "why": "CAC includes marketing, discounts and sales effort; comparing it with lifetime value shows whether growth creates or destroys value."
+            }
+          ],
+          "cards": [
+            {
+              "front": "LTV",
+              "back": "Lifetime value: the profit a customer brings over the whole time they stay. Healthy businesses aim for LTV comfortably above CAC."
+            },
+            {
+              "front": "Gross burn vs net burn",
+              "back": "Gross burn is total monthly spending. Net burn is spending minus revenue, the cash actually lost each month."
+            },
+            {
+              "front": "Contribution margin",
+              "back": "What is left from each order after the direct costs of fulfilling it. If it is negative, every sale loses money."
+            }
+          ],
+          "prompt": "Pick an app that gives big discounts. Guess its CAC and LTV. Does the business make sense without the discounts?"
+        },
+        {
+          "day": 26,
+          "title": "ESOPs: what your stock options are really worth",
+          "items": [
+            {
+              "type": "video",
+              "yt": "55QjwlsQS6g",
+              "title": "What are stock options, and how do they work?",
+              "by": "Carta",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "jjcTcYK3MQI",
+              "title": "Startup stock options explained",
+              "by": "Slidebean",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "uxHtiYZ5pRA",
+              "title": "Everything you need to know about ESOPs",
+              "by": "Zero1 by Zerodha",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "kYyJ9qcG4E0",
+              "title": "How these employees became rich (ESOP)",
+              "by": "Wint Wealth",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "_XiKfWpUoGk",
+              "title": "Sizing your option pool",
+              "by": "Carta",
+              "mins": 9
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does vesting mean?",
+              "options": [
+                "Options can only be sold to the government",
+                "You earn the right to your options gradually over time, often over four years",
+                "You get all options on day one",
+                "Options expire on your first day"
+              ],
+              "answer": 1,
+              "why": "Vesting rewards people for staying; a common pattern is a one-year cliff, then monthly or quarterly vesting."
+            },
+            {
+              "q": "What does exercising an option mean?",
+              "options": [
+                "Paying the strike price to turn options into actual shares",
+                "Selling the company",
+                "Cancelling your options",
+                "Going to the gym with colleagues"
+              ],
+              "answer": 0,
+              "why": "Options are a right to buy shares at a fixed price; exercising usually costs money and can trigger tax, so plan ahead."
+            },
+            {
+              "q": "Why should you not value ESOPs at the latest funding valuation without a second thought?",
+              "options": [
+                "They are always worthless",
+                "They may be illiquid for years, can be diluted, sit behind investor preferences, and the company may never exit",
+                "They are taxed at 100 percent",
+                "Valuations are secret"
+              ],
+              "answer": 1,
+              "why": "ESOPs can be life-changing, as at Flipkart and Zomato, but treat them as a lottery ticket with good odds only if the company truly wins."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Strike price",
+              "back": "The fixed price at which you can buy shares under your option grant."
+            },
+            {
+              "front": "Cliff",
+              "back": "A period, often one year, before any options vest. Leave before the cliff and you usually get none."
+            },
+            {
+              "front": "Liquidity event",
+              "back": "A moment when shares can be turned into cash: an acquisition, an IPO, or a company-run buyback."
+            }
+          ],
+          "prompt": "If a startup offered you a lower salary plus ESOPs, what three questions would you ask before saying yes?"
+        },
+        {
+          "day": 27,
+          "title": "India's startup story: Flipkart, Zomato and the funding winter",
+          "items": [
+            {
+              "type": "video",
+              "yt": "G4THeHb0OPM",
+              "title": "How Flipkart built India's largest online store",
+              "by": "Lastly",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "fTuVWwTQegQ",
+              "title": "How could Zomato become profitable?",
+              "by": "Think School",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "s8NWNIGObjU",
+              "title": "What's happening to Byju's? Business case study",
+              "by": "Think School",
+              "mins": 21
+            },
+            {
+              "type": "video",
+              "yt": "jf8x1ADYcn4",
+              "title": "What is funding winter for startups?",
+              "by": "Mint",
+              "mins": 1
+            }
+          ],
+          "recall": [
+            {
+              "q": "What did Walmart do with Flipkart in 2018?",
+              "options": [
+                "Listed it on the BSE",
+                "Lent it a small loan",
+                "Bought a majority stake in one of the largest deals in Indian startup history",
+                "Closed it down"
+              ],
+              "answer": 2,
+              "why": "Walmart's purchase of about three-quarters of Flipkart gave early investors and many employees a rare large exit."
+            },
+            {
+              "q": "What was the \"funding winter\" that followed the 2021 boom?",
+              "options": [
+                "A season of cheap, easy money",
+                "A sharp drop in venture funding as interest rates rose and investors demanded profits over growth",
+                "A government ban on startups",
+                "A cold-weather marketing campaign"
+              ],
+              "answer": 1,
+              "why": "After record funding in 2021, money became scarce in 2022 and 2023, and many startups cut costs, laid off staff or shut down."
+            },
+            {
+              "q": "What is a common lesson from Byju's rapid rise and fall?",
+              "options": [
+                "Raising money guarantees success",
+                "Valuations only go up",
+                "Growth at any cost, weak governance and heavy debt can sink even the most valuable startup",
+                "Education companies cannot succeed"
+              ],
+              "answer": 2,
+              "why": "Byju's went from India's most valuable startup to legal and financial turmoil, showing that valuation is not the same as a healthy business."
+            }
+          ],
+          "cards": [
+            {
+              "front": "Unicorn",
+              "back": "A private startup valued at one billion US dollars or more. India produced a record number of them in 2021."
+            },
+            {
+              "front": "Why 2021 was a boom",
+              "back": "Near-zero global interest rates pushed investors toward risky, high-growth bets, inflating startup valuations worldwide."
+            },
+            {
+              "front": "Profitability turn",
+              "back": "After the boom, companies like Zomato focused on cutting losses and proving their unit economics to public market investors."
+            }
+          ],
+          "prompt": "Choose one Indian startup you admire. Was its growth funded by customers, investors or debt? What could go wrong next?"
+        },
+        {
+          "day": 28,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Write a one-page pitch for an imaginary startup: problem, customer, unit economics guess, how much you would raise at seed and what you would give away. Then list the biggest risk in your own plan."
+        }
+      ]
+    }
+  ]
+}
