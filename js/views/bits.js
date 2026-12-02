@@ -1,144 +1,311 @@
-// Bits: an endless vertical feed of bite-size learning, built to replace reels.
-// Mixes sparks, flashcards, history moments, paper and case teasers, toys and short videos.
-import { h, icon, md, shuffle, fieldChip, FIELDS, todayKey, toast } from '../util.js';
+// Bits: an endless, curated short-form feed that never loses anything.
+// A bit stays in your feed (as "Still waiting") until you finish it. Finished bits leave the feed
+// and come back later as spaced "Review" bits. Modes: For you, Watch, Read, Stories, Review, Saved.
+import { h, icon, md, shuffle, fieldChip, FIELDS, todayKey, addDays, toast } from '../util.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
-import { sfx, buzz } from '../fx.js';
+import { sfx, buzz, confetti } from '../fx.js';
 import { speakOnce } from '../listen.js';
 
-const DAILY_XP_CAP = 60;
+const DAILY_XP_CAP = 80;
+const REVIEW_GAPS = [3, 9, 27, 81, 240]; // days until a finished bit comes back for review
 
+// ---------- State ----------
+const st = () => (store.get().bitState ||= {});
+const stateOf = id => st()[id] || null;
+const isDue = s => s?.done && s.due && s.due <= todayKey();
+function noteSeen(id) {
+  if (stateOf(id)?.seen) return;
+  const d = todayKey();
+  store.update(s => { (s.bitState ||= {})[id] = { ...(s.bitState[id] || {}), seen: d }; s.bitsDay ||= {}; s.bitsDay[d] = (s.bitsDay[d] || 0) + 1; });
+}
+export function completeBit(id, quiet) {
+  const d = todayKey();
+  const prev = stateOf(id);
+  const reviewing = isDue(prev);
+  store.update(s => {
+    const b = { ...(s.bitState?.[id] || {}) };
+    const box = reviewing ? Math.min((b.box || 0) + 1, REVIEW_GAPS.length - 1) : 0;
+    Object.assign(b, { seen: b.seen || d, done: d, box, due: addDays(d, REVIEW_GAPS[box]) });
+    (s.bitState ||= {})[id] = b;
+    s.bitsDone ||= {}; s.bitsDone[d] = (s.bitsDone[d] || 0) + 1;
+    if ((s.bitsDone[d] || 0) <= DAILY_XP_CAP) s.xp += reviewing ? 2 : 3;
+    s.activity[d] = (s.activity[d] || 0) + 1;
+  });
+  if (!quiet) { sfx.right(); buzz(8); }
+}
+function forgotBit(id) { store.update(s => { const b = s.bitState?.[id]; if (b) { b.box = 0; b.due = addDays(todayKey(), 1); } }); sfx.tap(); }
+
+// ---------- Pool ----------
+let poolP = null;
 async function buildPool() {
-  const [sparks, tracks, papers, cases, toys, tl, feed] = await Promise.all([C.sparks(), C.tracks(), C.papers(), C.investigations(), C.playground(), C.timeline(), C.feed()]);
-  const out = { spark: [], card: [], moment: [], paper: [], case: [], toy: [], video: [] };
-  sparks.forEach(s => out.spark.push({ type: 'spark', id: 'sp:' + s.id, field: s.field, s }));
-  for (const t of tracks) for (const d of C.trackDays(t)) {
-    C.cardsOf(d.key, d.cards || []).forEach(c => out.card.push({ type: 'card', id: 'cd:' + c.id, field: t.field, c, src: `${t.title} · ${d.title}` }));
-    (d.items || []).filter(it => it.type === 'video' && it.mins && it.mins <= 8 && !it.start).forEach(it => out.video.push({ type: 'video', id: 'vd:' + it.yt, field: t.field, v: it }));
-  }
-  papers.forEach(p => { out.paper.push({ type: 'paper', id: 'pp:' + p.id, field: p.field, p }); C.cardsOf('paper:' + p.id, p.cards).forEach(c => out.card.push({ type: 'card', id: 'cd:' + c.id, field: p.field, c, src: p.title })); });
-  cases.forEach(x => out.case.push({ type: 'case', id: 'cs:' + x.id, field: x.field, x }));
-  toys.forEach(t => out.toy.push({ type: 'toy', id: 'ty:' + t.id, field: t.field, t }));
-  tl.forEach((e, i) => out.moment.push({ type: 'moment', id: 'tl:' + i, field: e.field, e }));
-  (feed.items || []).slice(0, 30).forEach(f => out.video.push({ type: 'video', id: 'vd:' + f.id, field: f.field, v: { yt: f.id, title: f.title, by: f.source, mins: 0 }, fresh: true }));
-  return out;
-}
-
-// Interleave types so the feed always feels varied; unseen items come first.
-function deal(pool) {
-  const seen = store.get().bitsSeen || {};
-  const weights = { spark: 4, card: 3, moment: 2, video: 2, paper: 1, case: 1, toy: 1 };
-  const queues = {};
-  for (const [k, arr] of Object.entries(pool)) { const s = shuffle(arr); queues[k] = [...s.filter(x => !seen[x.id]), ...s.filter(x => seen[x.id])]; }
-  const bag = Object.entries(weights).flatMap(([k, w]) => Array(w).fill(k));
+  const [sparks, tracks, papers, cases, toys, tl, feed, stories, shorts, wiki] = await Promise.all([
+    C.sparks(), C.tracks(), C.papers(), C.investigations(), C.playground(), C.timeline(), C.feed(), C.stories(), C.shorts(), C.wiki()]);
   const out = [];
-  let guard = 0;
-  while (guard++ < 5000) {
+  const vids = new Set();
+  const addVideo = (v, field, tag) => { if (!v?.yt || vids.has(v.yt)) return; vids.add(v.yt); out.push({ type: 'video', id: 'vd:' + v.yt, field, v, tag }); };
+  sparks.forEach(s => out.push({ type: 'spark', id: 'sp:' + s.id, field: s.field, s }));
+  stories.forEach(x => { out.push({ type: 'story', id: 'st:' + x.id, field: x.field, x }); });
+  shorts.forEach(v => addVideo(v, v.field, 'Hand-picked'));
+  stories.forEach(x => x.watch && addVideo(x.watch, x.field, 'Story video'));
+  for (const t of tracks) for (const d of C.trackDays(t)) {
+    C.cardsOf(d.key, d.cards || []).forEach(c => out.push({ type: 'card', id: 'cd:' + c.id, field: t.field, c, src: `${t.title} · ${d.title}` }));
+    (d.items || []).filter(it => it.type === 'video' && it.mins && it.mins <= 12 && !it.start).forEach(it => addVideo(it, t.field, 'From the tracks'));
+  }
+  papers.forEach(p => { out.push({ type: 'paper', id: 'pp:' + p.id, field: p.field, p }); C.cardsOf('paper:' + p.id, p.cards).forEach(c => out.push({ type: 'card', id: 'cd:' + c.id, field: p.field, c, src: p.title })); });
+  cases.forEach(x => out.push({ type: 'case', id: 'cs:' + x.id, field: x.field, x }));
+  toys.forEach(t => out.push({ type: 'toy', id: 'ty:' + t.id, field: t.field, t }));
+  tl.forEach((e, i) => out.push({ type: 'moment', id: 'tl:' + e.year + ':' + i, field: e.field, e }));
+  wiki.forEach(w => out.push({ type: 'wiki', id: 'wk:' + w.t, field: w.field, w }));
+  (feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: f }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: 0 }, f.field, 'Fresh this week'));
+  return out;
+}
+const pool = () => (poolP ||= buildPool());
+
+// "On this day" from Wikipedia: fresh history every day.
+async function onThisDay() {
+  const d = new Date(), mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+  const key = `pp.otd.${mm}${dd}`;
+  try {
+    const cached = sessionStorage.getItem(key);
+    const data = cached ? JSON.parse(cached) : await (await fetch(`https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected/${mm}/${dd}`)).json();
+    if (!cached) sessionStorage.setItem(key, JSON.stringify(data));
+    return (data.selected || []).slice(0, 8).map((e, i) => ({ type: 'otd', id: `od:${mm}${dd}:${e.year}:${i}`, field: 'ideas', e }));
+  } catch { return []; }
+}
+
+// ---------- Ordering ----------
+const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
+const TYPES = { watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card'], stories: ['story'] };
+function arrange(all, mode) {
+  const saved = store.get().savedBits || {};
+  if (mode === 'saved') return all.filter(b => saved[b.id]);
+  if (mode === 'review') return shuffle(all.filter(b => isDue(stateOf(b.id))));
+  const items = TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type)) : all;
+  const due = [], waiting = [], fresh = [];
+  for (const b of items) { const s = stateOf(b.id); if (isDue(s)) due.push(b); else if (s?.done) continue; else if (s?.seen) waiting.push(b); else fresh.push(b); }
+  // Weighted mix for "For you" so every scroll feels varied.
+  const mixed = mode === 'for' ? weave(fresh) : shuffle(fresh);
+  const out = [], w = shuffle(waiting), r = shuffle(due);
+  // Still-waiting bits come back first (a few), reviews sprinkled in, then new things.
+  let i = 0;
+  while (w.length || r.length || mixed.length) {
+    if (w.length && (i < 3 || i % 4 === 0)) out.push(w.shift());
+    else if (r.length && i % 6 === 5) out.push(r.shift());
+    else if (mixed.length) out.push(mixed.shift());
+    else out.push((w.length ? w : r).shift());
+    i++;
+  }
+  return out;
+}
+function weave(items) {
+  const weights = { spark: 4, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1 };
+  const q = {};
+  for (const b of shuffle(items)) (q[b.type] ||= []).push(b);
+  const bag = Object.entries(weights).flatMap(([k, n]) => Array(n).fill(k));
+  const out = []; let guard = 0, last = '';
+  while (guard++ < 20000 && Object.values(q).some(a => a.length)) {
     const k = bag[Math.floor(Math.random() * bag.length)];
-    if (queues[k]?.length) out.push(queues[k].shift());
-    if (Object.values(queues).every(q => !q.length)) break;
+    if (k === last && Object.keys(q).filter(t => q[t].length).length > 1) continue;
+    if (q[k]?.length) { out.push(q[k].shift()); last = k; }
   }
   return out;
 }
 
-export async function bitsView(root) {
+// ---------- View ----------
+export async function bitsView(root, modeArg) {
   root.classList.add('bits-view');
-  const pool = await buildPool();
-  let deck = deal(pool), shown = 0;
-  const feed = h('div', { class: 'bits-feed', tabindex: 0, 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
-  root.append(feed);
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    const el = en.target;
-    if (en.isIntersecting && en.intersectionRatio > .6) el._t = setTimeout(() => markSeen(el.dataset.id), 1200);
-    else clearTimeout(el._t);
-    if (en.isIntersecting && el === feed.lastElementChild?.previousElementSibling) more();
-  }), { root: null, threshold: [0, .6, 1] });
+  let mode = modeArg || sessionStorage.getItem('pp.bitsMode') || 'for';
+  const all = [...await pool(), ...await onThisDay()];
+  const chips = h('div', { class: 'bits-modes', role: 'tablist' });
+  const randomBtn = h('button', { class: 'btn primary bits-random', onclick: () => randomVideos(all) }, icon('dice-5'), 'Random video');
+  const stats = h('div', { class: 'muted tiny bits-stats' });
+  const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), randomBtn), chips, stats);
+  const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
+  root.append(head, feed);
+  let deck = [], io = null, onScroll = null;
+
+  const drawStats = () => {
+    const s = st(), vals = Object.values(s), t = todayKey();
+    const due = all.filter(b => isDue(s[b.id])).length, waiting = all.filter(b => s[b.id]?.seen && !s[b.id]?.done).length;
+    stats.textContent = `${(store.get().bitsDone || {})[t] || 0} finished today · ${waiting} waiting for you · ${due} to review · ${vals.filter(v => v.done).length} learned in total`;
+  };
+  const drawChips = () => chips.replaceChildren(...MODES.map(([k, ic, label]) => h('button', { class: 'chip-btn' + (k === mode ? ' on' : ''), role: 'tab', 'aria-selected': k === mode, onclick: () => { mode = k; sessionStorage.setItem('pp.bitsMode', k); start(); } }, icon(ic), label)));
+
+  function start() {
+    drawChips(); drawStats();
+    io?.disconnect(); feed.replaceChildren(); scrollTo({ top: 0 });
+    deck = arrange(all, mode);
+    if (!deck.length) {
+      feed.append(h('div', { class: 'card center bits-empty' }, icon(mode === 'review' ? 'mood-happy' : 'bookmark'),
+        h('p', {}, mode === 'review' ? 'Nothing to review right now. Finished bits come back here on a spaced schedule.' : mode === 'saved' ? 'Nothing saved yet. Tap the bookmark on any bit to keep it here.'
+          : (TYPES[mode] && !all.some(b => TYPES[mode].includes(b.type))) ? 'Coming soon: this mode is being stocked.' : 'You’ve finished everything in this mode. New bits arrive every week.')));
+      return;
+    }
+    io = new IntersectionObserver(entries => entries.forEach(en => {
+      const el = en.target;
+      if (en.isIntersecting && en.intersectionRatio > .6) el._t = setTimeout(() => { noteSeen(el.dataset.id); }, 1500);
+      else clearTimeout(el._t);
+    }), { threshold: [0, .6] });
+    more(10);
+  }
   function more(n = 8) {
     for (let k = 0; k < n; k++) {
-      if (!deck.length) deck = deal(pool); // never runs out: reshuffle and go again
-      const b = deck.shift(); if (!b) return;
-      const el = render(b); el.dataset.id = b.id; feed.append(el); io.observe(el); shown++;
+      if (!deck.length) { if (mode === 'for') deck = arrange(all, mode).filter(b => !feed.querySelector(`[data-id="${CSS.escape(b.id)}"]`)); if (!deck.length) return; }
+      const b = deck.shift();
+      const el = render(b, () => { drawStats(); });
+      el.dataset.id = b.id; feed.append(el); io.observe(el);
     }
   }
-  more(10);
-  // Fallback for the observer: load more whenever we're within two screens of the end.
-  const onScroll = () => { if (!feed.isConnected) { removeEventListener('scroll', onScroll); return; } if (scrollY + innerHeight * 3 > document.documentElement.scrollHeight) more(6); };
+  onScroll = () => { if (!feed.isConnected) { removeEventListener('scroll', onScroll); return; } if (scrollY + innerHeight * 3 > document.documentElement.scrollHeight) more(6); };
   addEventListener('scroll', onScroll, { passive: true });
-  // Keyboard on laptop: J/K or arrows move one bit
   const onKey = e => {
     if (!feed.isConnected) { removeEventListener('keydown', onKey); return; }
-    if (e.target.closest?.('input, textarea, select')) return;
+    if (e.target.closest?.('input, textarea, select') || document.querySelector('.theatre')) return;
     const k = e.key.toLowerCase();
-    if (['arrowdown', 'j', 'arrowup', 'k'].includes(k)) { e.preventDefault(); const dir = (k === 'arrowdown' || k === 'j') ? 1 : -1; scrollBy({ top: dir * innerHeight * .8, behavior: 'smooth' }); }
+    if (['arrowdown', 'j', 'arrowup', 'k'].includes(k)) { e.preventDefault(); scrollBy({ top: (k === 'arrowdown' || k === 'j' ? 1 : -1) * innerHeight * .8, behavior: 'smooth' }); }
+    if (k === 'v') randomVideos(all);
   };
   addEventListener('keydown', onKey);
-  return () => { io.disconnect(); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); root.classList.remove('bits-view'); };
+  start();
+  return () => { io?.disconnect(); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); root.classList.remove('bits-view'); };
 }
 
-function markSeen(id) {
-  const s = store.get();
-  if (s.bitsSeen?.[id]) return;
-  const d = todayKey();
-  store.update(st => {
-    st.bitsSeen ||= {}; st.bitsSeen[id] = d;
-    st.bitsDay ||= {}; st.bitsDay[d] = (st.bitsDay[d] || 0) + 1;
-    st.activity[d] = (st.activity[d] || 0) + (st.bitsDay[d] % 5 === 0 ? 1 : 0);
-    if (st.bitsDay[d] <= DAILY_XP_CAP) st.xp += 1;
-  });
+// Random video: a shuffled, unwatched-first stream of the best short videos, autoplaying full screen.
+async function randomVideos(all) {
+  const vids = all.filter(b => b.type === 'video');
+  const unwatched = shuffle(vids.filter(b => !stateOf(b.id)?.done)), watched = shuffle(vids.filter(b => stateOf(b.id)?.done));
+  const list = [...unwatched, ...watched].slice(0, 40);
+  if (!list.length) { toast('No videos yet'); return; }
+  const { openPlayer } = await import('../player.js');
+  openPlayer(list.map(b => b.v), 0, { title: 'Random videos', onWatched: i => completeBit(list[i].id, true) });
 }
 
-function shell(b, kind, ic, ...body) {
+// ---------- Rendering ----------
+function shell(b, kind, ic, onDone, ...body) {
+  const s = stateOf(b.id), due = isDue(s);
+  const tag = due ? h('span', { class: 'bit-tag review' }, icon('repeat'), 'Review') : s?.seen && !s?.done ? h('span', { class: 'bit-tag wait' }, icon('hourglass'), 'Still waiting for you') : h('span', { class: 'bit-tag new' }, 'New');
   const saved = !!(store.get().savedBits || {})[b.id];
   const save = h('button', { class: 'btn ghost bit-act' + (saved ? ' on' : ''), 'aria-label': 'Save', onclick: e => {
     const on = !(store.get().savedBits || {})[b.id];
-    store.update(s => { s.savedBits ||= {}; if (on) s.savedBits[b.id] = todayKey(); else delete s.savedBits[b.id]; });
-    e.currentTarget.classList.toggle('on', on); sfx.tap(); buzz(6); toast(on ? 'Saved' : 'Removed');
+    store.update(x => { x.savedBits ||= {}; if (on) x.savedBits[b.id] = todayKey(); else delete x.savedBits[b.id]; });
+    e.currentTarget.classList.toggle('on', on); sfx.tap(); buzz(6); toast(on ? 'Saved' : 'Removed from saved');
   } }, icon('bookmark'));
   const say = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Read aloud', onclick: e => speakOnce(e.currentTarget.closest('.bit').querySelector('.bit-body').innerText) }, icon('volume'));
-  return h('article', { class: `bit bit-${b.type}`, style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } },
-    h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field)),
-    h('div', { class: 'bit-body stack' }, ...body),
+  const art = h('article', { class: `bit bit-${b.type}` + (s?.done && !due ? ' is-done' : ''), style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } });
+  const footer = h('div', { class: 'bit-foot row' });
+  const finish = () => { art.classList.add('is-done'); footer.replaceChildren(h('span', { class: 'good small' }, icon('circle-check'), due ? ' Reviewed. See you later.' : ' Learned. It will come back for review.')); onDone?.(); };
+  if (due) footer.append(h('button', { class: 'btn small', onclick: () => { forgotBit(b.id); footer.replaceChildren(h('span', { class: 'muted small' }, 'No worries, it’s back tomorrow.')); } }, icon('refresh'), 'Forgot'),
+    h('button', { class: 'btn small primary', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Remembered'));
+  else if (!s?.done) footer.append(h('button', { class: 'btn small bit-done', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Got it'));
+  art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id); finish(); } };
+  art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag),
+    h('div', { class: 'bit-body stack' }, ...body), footer,
     h('div', { class: 'bit-side' }, save, say),
     h('div', { class: 'bit-swipe muted tiny' }, icon('chevrons-up'), ' swipe'));
+  return art;
 }
 
-function quiz(q, options, answer, why) {
-  const opts = h('div', { class: 'stack opts' }); const w = h('p', { class: 'small bit-why', hidden: true });
+function quiz(q, options, answer, why, onAnswered) {
+  const opts = h('div', { class: 'stack opts' }); const w = h('p', { class: 'small bit-why', hidden: true, html: md(why || '') });
   options.forEach((o, i) => opts.append(h('button', { class: 'btn opt', onclick: () => {
     [...opts.children].forEach((x, j) => { x.disabled = true; x.classList.toggle('right', j === answer); x.classList.toggle('wrong', j === i && i !== answer); });
-    if (i === answer) { sfx.right(); buzz(8); store.update(s => { s.xp += 1; }); } else sfx.wrong();
-    w.hidden = false;
+    if (i === answer) { sfx.right(); buzz(8); } else sfx.wrong();
+    w.hidden = false; onAnswered?.(i === answer);
   } }, o)));
-  w.innerHTML = md(why || '');
   return [h('p', { class: 'bit-q' }, q), opts, w];
 }
 
-function render(b) {
+function render(b, onDone) {
+  let el;
+  const done = () => el._finish();
   switch (b.type) {
-    case 'spark': return shell(b, 'Spark', 'bolt', h('p', { class: 'bit-big', html: md(b.s.fact) }), ...quiz(b.s.q, b.s.options, b.s.answer, b.s.why + (b.s.source ? ` <a href="${b.s.source.url}" target="_blank" rel="noopener">Source</a>` : '')));
+    case 'spark': el = shell(b, 'Spark', 'bolt', onDone, h('p', { class: 'bit-big', html: md(b.s.fact) }),
+      ...quiz(b.s.q, b.s.options, b.s.answer, b.s.why + (b.s.source ? ` <a href="${b.s.source.url}" target="_blank" rel="noopener">Source</a>` : ''), () => done())); break;
     case 'card': {
       const back = h('p', { class: 'bit-big bit-back', hidden: true, html: md(b.c.back) });
-      return shell(b, 'Flashcard', 'cards', h('p', { class: 'bit-big', html: md(b.c.front) }), back,
-        h('button', { class: 'btn', onclick: e => { back.hidden = false; e.currentTarget.remove(); sfx.tap(); } }, icon('eye'), 'Reveal'),
-        h('p', { class: 'muted tiny' }, b.src));
+      el = shell(b, 'Flashcard', 'cards', onDone, h('p', { class: 'bit-big', html: md(b.c.front) }), back,
+        h('button', { class: 'btn', onclick: e => { back.hidden = false; e.currentTarget.remove(); sfx.tap(); } }, icon('eye'), 'Reveal'), h('p', { class: 'muted tiny' }, b.src));
+      break;
     }
-    case 'moment': return shell(b, 'Moment in history', 'hourglass', h('div', { class: 'bit-year' }, String(b.e.year)), h('p', { class: 'bit-big' }, b.e.title), h('p', { html: md(b.e.text) }));
-    case 'paper': return shell(b, 'Landmark paper', 'file-text', h('p', { class: 'muted small' }, `${b.p.year} · ${b.p.authors}`), h('p', { class: 'bit-big' }, b.p.title), h('p', { html: md(b.p.hook) }),
-      h('a', { class: 'btn primary', href: `#/paper/${b.p.id}` }, icon('book'), b.p.demo ? 'Read and play the demo' : 'Read the story'));
-    case 'case': return shell(b, 'Unsolved mystery', 'fingerprint', h('p', { class: 'muted small' }, b.x.date), h('p', { class: 'bit-big' }, b.x.title), h('p', { html: md(b.x.hook) }),
-      h('a', { class: 'btn primary', href: `#/case/${b.x.id}` }, icon('search'), store.isDone('inv:' + b.x.id) ? 'Revisit the case' : 'Can you solve it?'));
-    case 'toy': return shell(b, 'Toy', 'hand-click', h('p', { class: 'bit-big' }, b.t.title), h('p', { html: md(b.t.hook) }), h('a', { class: 'btn primary', href: `#/toy/${b.t.id}` }, icon('player-play'), 'Play'));
+    case 'moment': el = shell(b, 'Moment in history', 'hourglass', onDone, h('div', { class: 'bit-year' }, String(b.e.year)), h('p', { class: 'bit-big' }, b.e.title), h('p', { html: md(b.e.text) })); break;
+    case 'otd': {
+      const p = b.e.pages?.[0];
+      el = shell(b, 'On this day', 'calendar-event', onDone, h('div', { class: 'bit-year' }, String(b.e.year)),
+        p?.thumbnail ? h('img', { class: 'bit-img', src: p.thumbnail.source, alt: '', loading: 'lazy' }) : null,
+        h('p', { class: 'bit-big' }, b.e.text), p ? h('a', { href: p.content_urls?.mobile?.page || p.content_urls?.desktop?.page, target: '_blank', rel: 'noopener', class: 'small' }, icon('external-link'), ` ${p.normalizedtitle || p.title} on Wikipedia`) : null,
+        h('p', { class: 'muted tiny' }, 'From Wikipedia’s “On this day”'));
+      break;
+    }
+    case 'wiki': {
+      const img = h('div', { class: 'bit-img-wrap' }), body = h('p', { class: 'bit-extract' }, 'Loading…'), title = h('p', { class: 'bit-big' }, b.w.t.replace(/_/g, ' '));
+      const link = h('a', { href: `https://en.wikipedia.org/wiki/${encodeURIComponent(b.w.t)}`, target: '_blank', rel: 'noopener', class: 'small' }, icon('external-link'), ' Read the full article');
+      el = shell(b, 'Rabbit hole', 'world', onDone, img, title, h('p', { class: 'small accent' }, b.w.why), body, link);
+      wikiSummary(b.w.t).then(s => {
+        if (!s) { body.textContent = ''; return; }
+        title.textContent = s.title; body.textContent = s.extract;
+        if (s.thumbnail?.source) img.append(h('img', { class: 'bit-img', src: s.thumbnail.source, alt: '', loading: 'lazy' }));
+      });
+      break;
+    }
+    case 'article': el = shell(b, 'Fresh read', 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: '', loading: 'lazy' }) : null,
+      h('p', { class: 'bit-big' }, b.a.title), b.a.summary ? h('p', { class: 'small' }, b.a.summary) : null,
+      h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`)); break;
+    case 'paper': el = shell(b, 'Landmark paper', 'file-text', onDone, h('p', { class: 'muted small' }, `${b.p.year} · ${b.p.authors}`), h('p', { class: 'bit-big' }, b.p.title), h('p', { html: md(b.p.hook) }),
+      h('a', { class: 'btn primary', href: `#/paper/${b.p.id}` }, icon('book'), b.p.demo ? 'Read and play the demo' : 'Read the story')); break;
+    case 'case': el = shell(b, 'Unsolved mystery', 'fingerprint', onDone, h('p', { class: 'muted small' }, b.x.date), h('p', { class: 'bit-big' }, b.x.title), h('p', { html: md(b.x.hook) }),
+      h('a', { class: 'btn primary', href: `#/case/${b.x.id}` }, icon('search'), store.isDone('inv:' + b.x.id) ? 'Revisit the case' : 'Can you solve it?')); break;
+    case 'toy': el = shell(b, 'Toy', 'hand-click', onDone, h('p', { class: 'bit-big' }, b.t.title), h('p', { html: md(b.t.hook) }), h('a', { class: 'btn primary', href: `#/toy/${b.t.id}` }, icon('player-play'), 'Play')); break;
+    case 'story': el = storyBit(b, onDone); break;
     case 'video': {
       const poster = h('button', { class: 'video-poster bit-video', 'aria-label': 'Play ' + b.v.title, onclick: async () => {
         const { openPlayer } = await import('../player.js');
-        const feed = poster.closest('.bits-feed');
-        const list = [...feed.querySelectorAll('.bit-video')].map(x => x._v);
-        const i = list.indexOf(b.v);
-        openPlayer(list.slice(i), 0, { title: 'Bits' });
+        const items = [...poster.closest('.bits-feed').querySelectorAll('.bit-video')];
+        const i = items.indexOf(poster), list = items.slice(i);
+        openPlayer(list.map(x => x._b.v), 0, { title: 'Bits', onWatched: j => { const art = list[j]?.closest('.bit'); art?._finish ? art._finish() : completeBit(list[j]._b.id, true); } });
       } }, h('img', { src: `https://i.ytimg.com/vi/${b.v.yt}/mqdefault.jpg`, alt: '', loading: 'lazy' }), h('span', { class: 'play' }, icon('player-play')));
-      poster._v = b.v;
-      return shell(b, b.fresh ? 'Fresh this week' : 'Short watch', 'player-play', h('div', { class: 'video-frame' }, poster), h('p', { class: 'bit-big' }, b.v.title), h('p', { class: 'muted small' }, [b.v.by, b.v.mins ? `${b.v.mins} min` : ''].filter(Boolean).join(' · ')));
+      poster._b = b;
+      el = shell(b, b.tag || 'Watch', 'player-play', onDone, h('div', { class: 'video-frame' }, poster), h('p', { class: 'bit-big' }, b.v.title),
+        h('p', { class: 'muted small' }, [b.v.by, b.v.mins ? `${b.v.mins} min` : ''].filter(Boolean).join(' · ')), b.v.why ? h('p', { class: 'small' }, b.v.why) : null);
+      break;
     }
+    default: el = h('div');
   }
-  return h('div');
+  return el;
+}
+
+// A swipeable mini-story: slides, optional video, then a one-tap check.
+function storyBit(b, onDone) {
+  const x = b.x; let i = 0;
+  const slideBox = h('div', { class: 'story-slide' }), dots = h('div', { class: 'story-dots' });
+  const end = h('div', { class: 'stack', hidden: true });
+  const draw = () => {
+    const sl = x.slides[i];
+    slideBox.replaceChildren(h('h3', {}, sl.h), h('p', { html: md(sl.text) }));
+    slideBox.classList.remove('in'); void slideBox.offsetWidth; slideBox.classList.add('in');
+    dots.replaceChildren(...x.slides.map((_, k) => h('span', { class: k === i ? 'on' : '' })));
+    end.hidden = i < x.slides.length - 1;
+  };
+  const go = d => { const n = i + d; if (n < 0 || n >= x.slides.length) return; i = n; sfx.tap(); draw(); };
+  let x0 = null;
+  slideBox.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  slideBox.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); else go(1); });
+  const el = shell(b, 'Story', 'slideshow', onDone,
+    h('p', { class: 'muted small' }, x.date), h('p', { class: 'bit-big' }, x.title), h('p', { class: 'small', html: md(x.hook) }),
+    slideBox, h('div', { class: 'row between' }, h('button', { class: 'btn small', 'aria-label': 'Previous slide', onclick: () => go(-1) }, icon('chevron-left')), dots, h('button', { class: 'btn small', 'aria-label': 'Next slide', onclick: () => go(1) }, icon('chevron-right'))),
+    end);
+  end.append(h('p', { class: 'small accent', html: md(x.why || '') }));
+  if (x.watch) end.append(h('button', { class: 'btn', onclick: async () => { const { openPlayer } = await import('../player.js'); openPlayer([x.watch], 0, { title: x.title }); } }, icon('player-play'), `Watch: ${x.watch.title}`));
+  if (x.q) end.append(...quiz(x.q, x.options, x.answer, '', () => el._finish()));
+  if (x.sources?.length) end.append(h('p', { class: 'muted tiny' }, 'Sources: ', x.sources.map((s, k) => [k ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
+  draw();
+  return el;
+}
+
+const wikiCache = new Map();
+function wikiSummary(t) {
+  if (wikiCache.has(t)) return wikiCache.get(t);
+  const p = fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+  wikiCache.set(t, p);
+  return p;
 }
