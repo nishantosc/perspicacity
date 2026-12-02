@@ -1,0 +1,93 @@
+{
+  "id": "unix",
+  "n": 16,
+  "year": 1974,
+  "title": "The UNIX time-sharing system",
+  "authors": "Dennis M. Ritchie and Ken Thompson",
+  "field": "systems",
+  "hook": "Two programmers on a cast-off minicomputer built an operating system so small and sensible that its descendants now run most of the world’s devices.",
+  "story": [
+    "In 1969 Bell Labs pulled out of Multics, an ambitious project with MIT and General Electric to build a giant time-sharing system that many people could use at once. Ken Thompson and Dennis Ritchie missed the interactive computing it had given them. Thompson found a little-used PDP-7 minicomputer and, with Ritchie, started building something smaller and simpler.",
+    "To get a better machine, the group promised Bell Labs a system for preparing documents. They got a PDP-11, and the patent department, typing up patent applications, became the system’s first real users.",
+    "In 1973 they rewrote the system in C, a new language Ritchie designed, which made it far easier to move to other computers. That October they presented it at an ACM symposium, and the paper appeared in Communications of the ACM in July 1974. They noted proudly that it ran on hardware costing as little as $40,000, and that less than two man-years had gone into the main system software.",
+    "Because AT&T, Bell Labs’ owner, was a regulated monopoly barred from selling computer products, it licensed Unix to universities cheaply. A generation of students learned on it, Berkeley built its own version (BSD), and its ideas spread everywhere."
+  ],
+  "idea": [
+    "Everything is a file: documents, folders, disks, terminals and printers all look like streams of bytes you open, read and write, arranged in one tree of directories.",
+    "New processes are made by copying an existing one (`fork`) and loading a new program into the copy (`exec`). The shell, the program that reads your commands, is just an ordinary program, not part of the system’s core.",
+    "Small programs that each do one job can be chained together with **pipes**, which feed one program’s output straight into the next one’s input."
+  ],
+  "why": [
+    "Unix’s descendants are everywhere. Linux runs most web servers, the cloud, every one of the world’s top 500 supercomputers and the core of Android; macOS and iOS are built on Darwin, a Unix descendant.",
+    "Every terminal you will ever open speaks its language: `ls`, `cd`, `cat`, `grep`, pipes, file permissions, the `/` directory tree. Learning the command line means learning 1970s Bell Labs ideas that still work.",
+    "Its philosophy of simple tools that combine, with plain text as the common format, shaped C, the early internet’s software, and modern habits like command-line tooling and small cooperating services."
+  ],
+  "read": {
+    "title": "The UNIX time-sharing system, on Dennis Ritchie’s Bell Labs pages",
+    "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html",
+    "note": "Ritchie’s own copy of the lightly revised 1978 version of the 1974 paper. Very readable for a systems paper: read the introduction, the file system section and the section on processes (fork, exec and pipes); skim the implementation details and statistics."
+  },
+  "watch": [
+    {
+      "yt": "tc4ROCJYbm0",
+      "title": "AT&T Archives: The UNIX operating system",
+      "by": "AT&T Tech Channel",
+      "mins": 27
+    },
+    {
+      "yt": "bKzonnwoR2I",
+      "title": "Unix pipeline (Brian Kernighan)",
+      "by": "Computerphile",
+      "mins": 5
+    }
+  ],
+  "recall": [
+    {
+      "q": "What does 'everything is a file' mean in Unix?",
+      "options": [
+        "All data must be saved to disk",
+        "Devices, folders and documents are all accessed the same way, as streams of bytes",
+        "Programs cannot use memory",
+        "Every user gets one file"
+      ],
+      "answer": 1,
+      "why": "One simple interface for disks, terminals and documents made Unix small and easy to combine."
+    },
+    {
+      "q": "What does a Unix pipe do?",
+      "options": [
+        "Connects the computer to the network",
+        "Encrypts files",
+        "Speeds up the processor",
+        "Feeds one program's output directly into another program's input"
+      ],
+      "answer": 3,
+      "why": "Pipes let small single-purpose tools be chained into powerful commands."
+    },
+    {
+      "q": "Why did Unix spread so widely in the 1970s and 80s?",
+      "options": [
+        "AT&T licensed it cheaply to universities and it was rewritten in portable C",
+        "It was the only operating system available",
+        "It was required by law",
+        "It came with free computers"
+      ],
+      "answer": 0,
+      "why": "Cheap licences put it in front of students, and C made it easy to move to new machines."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What do fork and exec do?",
+      "back": "fork copies the running process; exec replaces the copy’s program with a new one. Together they start every program in Unix."
+    },
+    {
+      "front": "What is the Unix philosophy?",
+      "back": "Write small programs that do one thing well and work together, usually through plain text and pipes."
+    },
+    {
+      "front": "Why was rewriting Unix in C important?",
+      "back": "It made the operating system portable: it could move to new hardware by recompiling rather than rewriting."
+    }
+  ]
+}

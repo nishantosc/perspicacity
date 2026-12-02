@@ -1,0 +1,87 @@
+{
+  "id": "lamport-clocks",
+  "n": 19,
+  "year": 1978,
+  "title": "Time, clocks, and the ordering of events in a distributed system",
+  "authors": "Leslie Lamport",
+  "field": "cloud",
+  "hook": "In a network of computers there is no single ‘now’, so Leslie Lamport borrowed an idea from Einstein to decide what happened first.",
+  "story": [
+    "In the mid-1970s Leslie Lamport read a note by Paul Johnson and Bob Thomas about keeping copies of a database in step on different computers, using timestamps on messages. Lamport had an unusually deep feel for Einstein’s special relativity, and he saw at once what they were really trying to do, and that their algorithm could let effects come before their causes.",
+    "The problem is that computers’ clocks drift, and messages take unpredictable time. If one machine says an event happened at 10:00:01 and another says 10:00:00, you cannot trust that the second came first. Relativity has the same problem: there is no universal ‘now’, and observers agree on only one kind of order, namely that if one event could have caused another, it came first.",
+    "So Lamport defined ‘happened before’ using only cause and effect, and gave each computer a simple counter that ticks with every event and jumps ahead whenever a message arrives carrying a bigger number. Sorting events by these numbers gives one order everybody can agree on, and it never contradicts cause and effect.",
+    "Published in Communications of the ACM in July 1978, it became his most cited paper. Lamport likes to point out that most readers miss its real point: with an agreed order of requests, any number of computers can run the same ‘state machine’ and stay in sync. He received the 2013 Turing Award."
+  ],
+  "idea": [
+    "Forget real time. ‘A happened before B’ means A could have influenced B: A came earlier in the same process, or A sent a message that B’s process received, or there is a chain of such steps.",
+    "Give every process a counter, a **logical clock**. Add one at each event, stamp every message with it, and when a message arrives, jump your counter past the stamp. Now if A happened before B, A’s number is smaller.",
+    "Use those numbers, plus a tie-breaker such as the process name, to put all events in one agreed order. If every machine applies the same commands in that order, they all end up in the same state."
+  ],
+  "why": [
+    "Every system where many machines must agree, such as cloud databases, collaborative editors, bank ledgers and chat apps ordering messages, relies on this way of reasoning about order without trusting clocks.",
+    "Logical clocks grew into vector clocks and version vectors, used to detect conflicting updates in databases such as Amazon’s Dynamo and Riak, and into hybrid logical clocks, which mix in real time, in databases such as CockroachDB.",
+    "The state-machine idea led to consensus algorithms like Paxos (also Lamport’s) and Raft, which keep systems such as etcd, the store behind Kubernetes, consistent even when machines fail."
+  ],
+  "read": {
+    "title": "Lamport 1978 (PDF, Lamport’s site)",
+    "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+    "note": "Lamport’s own copy, 8 pages and clear. Read the first half on ‘happened before’ and logical clocks; skim the mutual exclusion example; the section on physical clocks is optional. His publications page has an entertaining note on how the paper came about."
+  },
+  "watch": [
+    {
+      "yt": "x-D8iFU1d-o",
+      "title": "Distributed systems 4.1: logical time",
+      "by": "Martin Kleppmann",
+      "mins": 24
+    }
+  ],
+  "recall": [
+    {
+      "q": "Why can't distributed systems simply use each computer's clock to order events?",
+      "options": [
+        "Clocks drift and messages take unpredictable time, so timestamps can contradict cause and effect",
+        "Computers do not have clocks",
+        "Time zones make it illegal",
+        "Clocks are too precise to compare"
+      ],
+      "answer": 0,
+      "why": "Physical timestamps from different machines cannot be trusted to reflect what could have caused what."
+    },
+    {
+      "q": "What does 'A happened before B' mean in Lamport's sense?",
+      "options": [
+        "A has an earlier wall-clock time",
+        "A could have influenced B, through the same process or a chain of messages",
+        "A ran on a faster computer",
+        "A comes first alphabetically"
+      ],
+      "answer": 1,
+      "why": "The relation captures possible cause and effect, not clock readings."
+    },
+    {
+      "q": "What does a process do with its logical clock when a message arrives?",
+      "options": [
+        "Resets it to zero",
+        "Ignores the message's stamp",
+        "Moves it past the larger of its own value and the message's stamp",
+        "Asks a time server for the real time"
+      ],
+      "answer": 2,
+      "why": "Jumping ahead guarantees that the receipt is numbered after the sending."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a Lamport (logical) clock?",
+      "back": "A counter each process increments at every event and moves past any timestamp it receives. It orders events consistently with cause and effect."
+    },
+    {
+      "front": "What is the 'happened before' relation?",
+      "back": "A happened before B if A could have influenced B: same process earlier, or linked by a chain of messages."
+    },
+    {
+      "front": "What is state machine replication?",
+      "back": "Many computers apply the same commands in the same agreed order, so they all reach the same state. It is the core of Paxos and Raft."
+    }
+  ]
+}

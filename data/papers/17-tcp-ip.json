@@ -1,0 +1,87 @@
+{
+  "id": "tcp-ip",
+  "n": 17,
+  "year": 1974,
+  "title": "A protocol for packet network intercommunication",
+  "authors": "Vinton G. Cerf and Robert E. Kahn",
+  "field": "cloud",
+  "hook": "By 1973 there were computer networks that could not talk to each other; two engineers designed the glue, and the result became the internet.",
+  "story": [
+    "By the early 1970s ARPANET linked dozens of research computers across the US. Bob Kahn, at the Pentagon’s research agency DARPA, was also funding a packet radio network for mobile units and a satellite network across the Atlantic. Each worked differently, with different packet sizes, speeds and ways of failing, and a message could not cross from one to another.",
+    "In 1973 Kahn teamed up with Vint Cerf, a Stanford professor who as a UCLA graduate student had helped write ARPANET’s original host protocol. They worked on the design through 1973, and their paper appeared in IEEE Transactions on Communications in May 1974.",
+    "Their key decision was not to force the networks to become the same. Leave each network alone and join them with *gateways* (today we call them routers) that pass packets along. Make the computers at the ends responsible for reliability: numbering the data, confirming receipt, resending what gets lost and putting pieces back in order. The network in between just does its best.",
+    "The single protocol they described, TCP, was later split in two: IP to get packets across the networks, and TCP to turn them into a reliable stream. On 1 January 1983 ARPANET switched to TCP/IP for good. Cerf and Kahn shared the 2004 Turing Award."
+  ],
+  "idea": [
+    "Connect different networks without changing them, by putting gateways between them that forward packets, and give every machine an address in one shared scheme.",
+    "Keep the network simple and put the smarts at the edges: the sending and receiving computers number the data, acknowledge it, resend lost pieces and reorder them, so a reliable conversation runs over unreliable links.",
+    "Control the flow with a **window**, the amount of unacknowledged data allowed in flight, so a fast sender never floods a slow receiver."
+  ],
+  "why": [
+    "This is the internet’s skeleton. Every web page, video call and cloud API request still travels as IP packets through routers, mostly made reliable by TCP or its modern cousin QUIC, which keeps the same ideas.",
+    "The ‘simple network, smart ends’ principle is why the internet grew from a few networks to billions of devices, and why new inventions like the web, streaming and online games could appear without anyone changing the network.",
+    "Some choices aged. IPv4, the addressing that grew out of this work, has about 4.3 billion addresses, which seemed endless in the 1970s and ran out in the 2010s; IPv6, with vastly more, is the slow fix still rolling out."
+  ],
+  "read": {
+    "title": "Cerf and Kahn 1974 (PDF, Princeton course copy)",
+    "url": "https://www.cs.princeton.edu/courses/archive/fall06/cos561/papers/cerf74.pdf",
+    "note": "12 two-column pages, readable without a networking background. Read the introduction and the sections on gateways and the process-level protocol; skim the details of retransmission and windows."
+  },
+  "watch": [
+    {
+      "yt": "UZomljVNNak",
+      "title": "Vinton Gray Cerf and Robert Kahn: inventors of Internet Protocol",
+      "by": "The Franklin Institute",
+      "mins": 4
+    }
+  ],
+  "recall": [
+    {
+      "q": "What problem did Cerf and Kahn set out to solve?",
+      "options": [
+        "Making computers faster",
+        "Letting different, incompatible packet networks work together as one",
+        "Encrypting messages",
+        "Building the very first network"
+      ],
+      "answer": 1,
+      "why": "ARPANET, packet radio and satellite networks couldn't talk to each other; TCP joined them into an internetwork."
+    },
+    {
+      "q": "Where does TCP put the job of making delivery reliable?",
+      "options": [
+        "In the routers in the middle",
+        "In a central control server",
+        "In the computers at each end",
+        "In the cables"
+      ],
+      "answer": 2,
+      "why": "The ends number, acknowledge and resend data, so the network itself can stay simple."
+    },
+    {
+      "q": "What is a gateway in the paper?",
+      "options": [
+        "A machine joining two networks that forwards packets between them",
+        "A password system",
+        "A type of cable",
+        "A web browser"
+      ],
+      "answer": 0,
+      "why": "Gateways, today's routers, let packets hop from one network to the next."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a packet?",
+      "back": "A small chunk of data with an address on it. Messages are split into packets that travel independently and are reassembled at the end."
+    },
+    {
+      "front": "How do IP and TCP divide the work?",
+      "back": "IP moves packets from network to network on a best-effort basis; TCP turns them into a reliable, ordered stream."
+    },
+    {
+      "front": "What does 'smart ends, simple network' mean?",
+      "back": "Reliability and features live in the end computers, not the routers, so the network can grow and new apps can appear freely."
+    }
+  ]
+}

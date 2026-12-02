@@ -1,0 +1,95 @@
+{
+  "id": "turing-computable-numbers",
+  "n": 9,
+  "year": 1936,
+  "title": "On computable numbers, with an application to the Entscheidungsproblem",
+  "authors": "Alan Turing",
+  "field": "history",
+  "hook": "To prove that some questions can never be answered by any method, a 23-year-old invented the computer on paper.",
+  "story": [
+    "In 1928 the great mathematician David Hilbert asked a bold question, the *Entscheidungsproblem* or 'decision problem': is there a mechanical method that can decide, for any statement in mathematical logic, whether it can be proved? Hilbert hoped the answer was yes. In 1935 Alan Turing, a young fellow of King's College, Cambridge, heard Max Newman lecture on the problem, and one phrase stuck with him: a 'mechanical process'.",
+    "Nobody had ever pinned down what 'mechanical' meant. Back then a 'computer' was a person who did sums by following rules. Turing imagined such a clerk with pencil and paper and stripped the job down to its bones: a strip of tape divided into squares, a head that reads one symbol at a time, a small number of 'states of mind', and a table of rules saying what to write, which way to move and which state to go to next. Anything the clerk could do by rote, he argued, this machine could do too.",
+    "Then came two twists. First, he described a single *universal* machine that reads another machine's rule table from its tape and imitates it: one machine, any program. Second, he showed that some questions about machines cannot be answered by any machine at all, such as whether a given machine will ever print a certain symbol. So Hilbert's dream was impossible.",
+    "Shortly before, Alonzo Church at Princeton had reached the same answer with a very different tool, his lambda calculus. But Turing's machines were so convincing that Church himself, reviewing the paper, coined the name 'Turing machine'. The paper was received by the London Mathematical Society on 28 May 1936, and Turing went to Princeton to do his PhD with Church."
+  ],
+  "idea": [
+    "A computation is just a long run of tiny, dumb steps: read a symbol, write a symbol, move one square, change state. Anything a person can work out by following rules, a machine with a tape and a rule table can work out too.",
+    "A **universal machine** can read the description of any other machine and imitate it, so one fixed piece of hardware can run any program. That is the seed of software.",
+    "Some questions have no mechanical answer at all. In the modern form of Turing's argument, the **halting problem**: no program can look at every program and input and correctly say whether it will ever finish."
+  ],
+  "why": [
+    "Every laptop, phone and smart fridge is a universal machine in Turing's sense: the hardware stays the same and the program is just data you load. 'Turing complete' is still the test of whether a language can compute everything computable, and even spreadsheet formulas and Minecraft redstone circuits pass it.",
+    "The halting problem lives on in everyday tools. A compiler cannot warn you about every infinite loop, an antivirus cannot flag every malicious program, and bug-finding tools can only ever approximate. These are not missing features; they are mathematically impossible to do perfectly.",
+    "Turing's 'clerk with pencil and paper' gave us the Church–Turing thesis, the working assumption behind all of computer science: anything that can be computed at all can be computed by a Turing machine."
+  ],
+  "demo": "turing-machine",
+  "demoIntro": "Pick a machine, press Step to watch the head read, write and move by its rule table, then run the busy beaver.",
+  "read": {
+    "title": "Turing 1936, scanned journal pages (PDF)",
+    "url": "https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf",
+    "note": "36 pages with dense notation in the middle. Read section 1 (the machine) and section 9, where Turing justifies his definition by imagining a human clerk; skim section 6 on the universal machine and skip the machine tables in sections 4, 5 and 7."
+  },
+  "watch": [
+    {
+      "yt": "dNRDvLACg5Q",
+      "title": "Turing machines explained",
+      "by": "Computerphile",
+      "mins": 5
+    },
+    {
+      "yt": "Kzx88YBF7dY",
+      "title": "Understanding the halting problem",
+      "by": "Spanning Tree",
+      "mins": 7
+    }
+  ],
+  "recall": [
+    {
+      "q": "What did Turing's universal machine show?",
+      "options": [
+        "Computers must be built from electronics",
+        "One machine can imitate any other machine by reading its description",
+        "Every mathematical question can be decided",
+        "Machines can think like people"
+      ],
+      "answer": 1,
+      "why": "A universal machine runs any program given as data, which is exactly what every modern computer does."
+    },
+    {
+      "q": "What does the halting problem say?",
+      "options": [
+        "Every program eventually stops",
+        "Well-written code never loops forever",
+        "No program can correctly decide, for every program and input, whether it will stop",
+        "Programs halt when memory runs out"
+      ],
+      "answer": 2,
+      "why": "Any claimed perfect checker can be fooled by a program that does the opposite of whatever the checker predicts about it."
+    },
+    {
+      "q": "Why did Turing model his machine on a clerk with pencil and paper?",
+      "options": [
+        "To give a precise definition of a 'mechanical procedure'",
+        "Because electricity was too expensive",
+        "To build a faster calculator for the war",
+        "To prove humans are smarter than machines"
+      ],
+      "answer": 0,
+      "why": "Hilbert's question needed an exact meaning for 'mechanical', and Turing captured what a rule-following person can do."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a Turing machine?",
+      "back": "A tape of squares, a head that reads and writes one symbol at a time, a current state and a rule table. Simple to define, yet able to compute anything computable."
+    },
+    {
+      "front": "What is a universal Turing machine?",
+      "back": "A machine that reads another machine's rule table from its tape and imitates it. It is the idea behind stored programs and software."
+    },
+    {
+      "front": "What is the halting problem?",
+      "back": "No program can decide, for every program and input, whether it will eventually stop. Some questions about programs have no mechanical answer."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "goto-considered-harmful",
+  "n": 15,
+  "year": 1968,
+  "title": "Go to statement considered harmful",
+  "authors": "Edsger W. Dijkstra",
+  "field": "systems",
+  "hook": "A two-page letter about one keyword started a programming war, and the winning side shaped how every programmer writes code today.",
+  "story": [
+    "In the 1960s most programs were written in assembly language, FORTRAN or early ALGOL, where the *go to* statement, meaning jump to any labelled line, was a main way to steer a program. As programs grew, control leapt back and forth until no one could follow it. People called the result spaghetti code.",
+    "Edsger Dijkstra, a Dutch computer scientist at the Technological University in Eindhoven, had already co-written one of the first ALGOL 60 compilers and invented the shortest-path algorithm that route planners still build on. He had noticed something: the quality of programmers seemed to fall as the density of go to statements in their programs rose.",
+    "He sent a short paper titled ‘A case against the GO TO statement’ to Communications of the ACM. The editor, Niklaus Wirth, ran it as a letter to speed things up and gave it a punchier headline: ‘Go To Statement Considered Harmful’ (March 1968). The fight that followed lasted decades, and the title became a template, inspiring countless ‘... considered harmful’ essays, including a 1987 reply called ‘\"GOTO Considered Harmful\" Considered Harmful’."
+  ],
+  "idea": [
+    "Programmers write static text, but what matters is the process that unfolds in time when it runs, and people are far better at grasping static things. So the shape of the code should mirror what happens when it runs.",
+    "With plain sequence, if/else, loops and procedure calls, you can always say where a running program is with a few simple markers: a line, which pass of each loop, which call. Unrestricted jumps destroy those markers, so you can no longer say what a variable means at a given point.",
+    "So remove go to from high-level languages and build programs from a few well-behaved blocks. This became known as **structured programming**."
+  ],
+  "why": [
+    "Every modern language is built around structured blocks: if, while, for, functions, plus controlled exits such as break, return and exceptions. Python and Rust have no general go to at all.",
+    "Go to has not vanished. C programmers, including Linux kernel developers, use it for tidy error clean-up. But misused jumps still bite: Apple’s 2014 ‘goto fail’ bug, a single duplicated `goto fail;` line, made iPhones and Macs skip a crucial check on secure web connections.",
+    "Above all it changed how we think about code: programs are written for humans to reason about, not just for machines to run. That idea sits behind readable style guides, code review and proofs of correctness."
+  ],
+  "read": {
+    "title": "A case against the GO TO statement (EWD215, Dijkstra Archive)",
+    "url": "https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html",
+    "note": "Two pages and very readable. This is Dijkstra’s own manuscript under his original title, from the University of Texas Dijkstra archive; the version published in CACM in March 1968 is nearly identical. The argument about describing where a running process is takes a careful second read."
+  },
+  "recall": [
+    {
+      "q": "What was Dijkstra's main argument against go to?",
+      "options": [
+        "It made programs run slower",
+        "It made it hard to relate the program text to what happens when it runs",
+        "Compilers could not handle it",
+        "It used too much memory"
+      ],
+      "answer": 1,
+      "why": "Unrestricted jumps break the link between the static text and the running process, so reasoning about the program becomes hard."
+    },
+    {
+      "q": "What is structured programming?",
+      "options": [
+        "Keeping all code in one file",
+        "Using only global variables",
+        "Building programs from sequence, choices, loops and procedures instead of arbitrary jumps",
+        "Programming with punched cards"
+      ],
+      "answer": 2,
+      "why": "A few well-behaved building blocks keep code understandable, which is what Dijkstra argued for."
+    },
+    {
+      "q": "What does Apple's 2014 'goto fail' bug show?",
+      "options": [
+        "A single misplaced jump can silently skip important code",
+        "go to makes programs faster",
+        "Structured languages cannot have bugs",
+        "Encryption is unbreakable"
+      ],
+      "answer": 0,
+      "why": "One duplicated jump line skipped a security check, exactly the kind of hidden control flow Dijkstra warned about."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is spaghetti code?",
+      "back": "Code whose control flow jumps around so much that it is nearly impossible to follow. Heavy use of go to was the classic cause."
+    },
+    {
+      "front": "What is structured programming?",
+      "back": "Writing programs only with sequence, selection (if), iteration (loops) and procedures, so the text mirrors the running process."
+    },
+    {
+      "front": "Who gave Dijkstra's letter its famous title?",
+      "back": "The CACM editor Niklaus Wirth. Dijkstra had called it 'A case against the GO TO statement'."
+    }
+  ]
+}

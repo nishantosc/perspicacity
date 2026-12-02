@@ -1,0 +1,79 @@
+{
+  "id": "edvac-report",
+  "n": 10,
+  "year": 1945,
+  "title": "First draft of a report on the EDVAC",
+  "authors": "John von Neumann",
+  "field": "systems",
+  "hook": "An unfinished memo with one name on the cover set the blueprint for almost every computer since, and started one of computing’s bitterest fights over credit.",
+  "story": [
+    "In 1944 the ENIAC was taking shape at the University of Pennsylvania’s Moore School, built by J. Presper Eckert and John Mauchly for the US Army to calculate artillery tables. It could do thousands of additions a second, but changing its program meant re-plugging cables and setting switches by hand, a job that could take days.",
+    "That summer the mathematician John von Neumann, already a consultant on the atomic bomb project at Los Alamos, met Herman Goldstine, the Army’s liaison to the ENIAC team, on a railway platform and heard about the machine. Von Neumann was soon joining the team’s discussions about its successor, the EDVAC, which would keep its program in memory instead of in wiring.",
+    "In spring 1945 von Neumann wrote the design up as a *first draft*, with blank spaces where references should go. Goldstine had it typed and circulated it, dated 30 June 1945, with only von Neumann’s name on it. It spread quickly among scientists in the US and Britain. Eckert and Mauchly, who had been working on stored programs before von Neumann arrived, were furious, and because the report counted as a publication, the ideas could no longer be patented.",
+    "The report described the machine using idealised neurons borrowed from the brain models of McCulloch and Pitts rather than specific vacuum tubes, so it read like clean logic rather than engineering. Within a few years machines built on its ideas were running in Britain: the Manchester Baby in 1948 and EDSAC at Cambridge in 1949."
+  ],
+  "idea": [
+    "Split the computer into a few parts with clear jobs: an arithmetic unit, a control unit, a memory, and input and output.",
+    "Store the program in the same memory as the data, as numbers. To run a different program you load different numbers instead of rewiring the machine.",
+    "Work in binary, and do one simple operation at a time: fetch an instruction from memory, carry it out, then fetch the next."
+  ],
+  "why": [
+    "The **von Neumann architecture** is still the basic layout of your laptop and phone: a processor fetching instructions from memory one after another (with a lot of clever overlapping inside). Installing an app is just copying numbers into storage, which is exactly the report’s point.",
+    "Because programs are data, programs can write, translate and move other programs: compilers, operating systems, app stores and updates all depend on it. So do many attacks, which trick a computer into running data as code.",
+    "The design has a famous weak spot. In his 1977 Turing Award lecture John Backus named the *von Neumann bottleneck*: the processor often sits waiting for the narrow path to memory. Caches, and today’s push to compute inside or next to memory for AI chips, are all fights against it."
+  ],
+  "read": {
+    "title": "Original 1945 mimeograph, scanned (Internet Archive)",
+    "url": "https://archive.org/details/firstdraftofrepo00vonn",
+    "note": "A scan of an original copy from the Smithsonian Libraries. Long, unfinished and old-fashioned in style: read sections 1 and 2, which define the machine and list its main parts, and flip through the rest for the neuron-style diagrams."
+  },
+  "recall": [
+    {
+      "q": "What was the key change from ENIAC to the EDVAC design?",
+      "options": [
+        "Using vacuum tubes",
+        "Using decimal arithmetic",
+        "Storing the program in memory alongside the data",
+        "Running several programs at once"
+      ],
+      "answer": 2,
+      "why": "ENIAC was programmed by rewiring; EDVAC would load its program into memory as numbers."
+    },
+    {
+      "q": "Why does storing programs as data matter so much?",
+      "options": [
+        "It lets a computer switch programs by loading numbers, and lets programs like compilers create other programs",
+        "It makes arithmetic more accurate",
+        "It makes computers immune to viruses",
+        "It removes the need for memory"
+      ],
+      "answer": 0,
+      "why": "Once a program is just data, loading, copying, translating and updating software all become ordinary operations."
+    },
+    {
+      "q": "What is the 'von Neumann bottleneck'?",
+      "options": [
+        "A limit on how many programs fit on a disk",
+        "A shortage of vacuum tubes",
+        "A patent dispute over the design",
+        "The processor waiting on the narrow path to memory"
+      ],
+      "answer": 3,
+      "why": "Instructions and data share one route to memory, so a fast processor is often left waiting."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a stored-program computer?",
+      "back": "A computer that keeps its instructions in memory as numbers, just like its data. Changing the program means loading new numbers, not rewiring."
+    },
+    {
+      "front": "What are the main parts in the von Neumann architecture?",
+      "back": "An arithmetic unit, a control unit, memory, and input and output. The processor fetches instructions from memory and executes them one at a time."
+    },
+    {
+      "front": "What is the von Neumann bottleneck?",
+      "back": "The limit set by the single path between processor and memory. Caches and memory-centred designs exist to work around it."
+    }
+  ]
+}

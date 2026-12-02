@@ -1,0 +1,93 @@
+{
+  "id": "perceptron",
+  "n": 14,
+  "year": 1958,
+  "title": "The perceptron: a probabilistic model for information storage and organization in the brain",
+  "authors": "Frank Rosenblatt",
+  "field": "ai",
+  "hook": "In 1958 newspapers promised a Navy machine that would one day walk, talk and know it existed; inside was a single layer of adjustable connections that learned from its mistakes.",
+  "story": [
+    "Frank Rosenblatt was a psychologist at the Cornell Aeronautical Laboratory in Buffalo, New York, fascinated by a basic question: how does a brain store what it learns? There were two camps. One said memories are stored as coded pictures, like files. The other said there are no pictures at all, just a web of connections between neurons that grow stronger or weaker. Rosenblatt bet on connections.",
+    "His *perceptron* was a model brain built on that bet: light sensors wired, partly at random, to a layer of association units, which fed response units through connections whose strengths could change. Show it examples; when it answers wrong, adjust the connections a little. Over time it learns to tell patterns apart, and nobody ever writes down the rule.",
+    "In July 1958 the US Office of Naval Research showed off a version simulated on an IBM 704, which learned to tell cards marked on the left from cards marked on the right. The press went wild, and the New York Times reported the Navy expected such machines to walk, talk, see and even be conscious of their own existence. By 1960 Rosenblatt had built the Mark I Perceptron, with a 20-by-20 grid of light sensors and motor-driven dials as its adjustable weights.",
+    "In 1969 Marvin Minsky and Seymour Papert published *Perceptrons*, proving that a single layer of adjustable weights cannot learn some simple patterns, like XOR (exactly one of two inputs on). Funding for neural networks dried up for over a decade. Rosenblatt died in a boating accident in 1971, on his 43rd birthday, long before multi-layer networks proved how far his idea could go."
+  ],
+  "idea": [
+    "Model a neuron as a unit that adds up its weighted inputs and fires if the total passes a threshold.",
+    "Learn from mistakes: when the output is wrong, nudge the weights towards the right answer. Knowledge ends up stored in connection strengths, not in any explicit rule or picture.",
+    "If the categories can be split by a straight line (or a flat plane), this simple rule is guaranteed to find a split. If they cannot, like XOR, one layer is not enough."
+  ],
+  "why": [
+    "Every modern neural network, from photo tagging to large language models, is made of billions of perceptron-like units stacked in many layers. The core recipe of weighted sums, a threshold-like step, and weights nudged to reduce errors is Rosenblatt’s.",
+    "The perceptron’s rise and fall is AI’s classic hype cycle: huge promises, a sharp critique, an AI winter, and a comeback decades later once data, computing power and backpropagation (a way to train many layers) arrived.",
+    "It made a deep idea mainstream in both neuroscience and AI: memory can be spread across the strengths of many connections rather than stored in any one place."
+  ],
+  "read": {
+    "title": "Psychological Review, 1958 (PDF)",
+    "url": "https://www.ling.upenn.edu/courses/cogs501/Rosenblatt1958.pdf",
+    "note": "A university course copy of the 23-page original. Written for psychologists, not programmers, and heavy going: read the first few pages for the two theories of memory and the outline of the perceptron, then jump to the conclusions. Do not expect the tidy textbook learning rule."
+  },
+  "watch": [
+    {
+      "yt": "Ip6RIHwi21c",
+      "title": "Perceptrons: the first trainable neural networks",
+      "by": "Spanning Tree",
+      "mins": 12
+    },
+    {
+      "yt": "e5dVSygXbAE",
+      "title": "The first neural networks",
+      "by": "Asianometry",
+      "mins": 19
+    }
+  ],
+  "recall": [
+    {
+      "q": "Where does a perceptron store what it has learned?",
+      "options": [
+        "In a list of rules",
+        "In the strengths (weights) of its connections",
+        "In stored copies of the training images",
+        "In its light sensors"
+      ],
+      "answer": 1,
+      "why": "Learning changes the weights, so knowledge is spread across connection strengths."
+    },
+    {
+      "q": "What does a perceptron do when it gets an answer wrong?",
+      "options": [
+        "Nudges its weights towards the correct answer",
+        "Deletes the example",
+        "Adds a new layer of neurons",
+        "Stops training"
+      ],
+      "answer": 0,
+      "why": "Error-driven weight updates are the heart of the perceptron and of modern neural networks."
+    },
+    {
+      "q": "What limitation did Minsky and Papert highlight?",
+      "options": [
+        "Perceptrons were too slow",
+        "Perceptrons needed too much memory",
+        "A single layer cannot learn patterns like XOR that no straight line can separate",
+        "Perceptrons only work on images"
+      ],
+      "answer": 2,
+      "why": "One layer can only draw a straight dividing line; harder patterns need more layers."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a perceptron?",
+      "back": "A model neuron that sums weighted inputs and fires above a threshold. It learns by adjusting its weights when it makes mistakes."
+    },
+    {
+      "front": "Why can a single-layer perceptron not learn XOR?",
+      "back": "XOR cases cannot be separated by one straight line, and a single layer can only draw one line. Hidden layers fix this."
+    },
+    {
+      "front": "How did the perceptron story shape AI?",
+      "back": "Hype, then a critique in 1969, then a long neural-network winter, then a comeback with deep learning. A pattern worth remembering."
+    }
+  ]
+}

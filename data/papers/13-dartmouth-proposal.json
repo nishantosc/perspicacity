@@ -1,0 +1,79 @@
+{
+  "id": "dartmouth-proposal",
+  "n": 13,
+  "year": 1955,
+  "title": "A proposal for the Dartmouth summer research project on artificial intelligence",
+  "authors": "John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon",
+  "field": "ai",
+  "hook": "Four scientists asked for money to spend one summer cracking intelligence, and in the process gave a new field its name.",
+  "story": [
+    "In 1955 John McCarthy was a young mathematics professor at Dartmouth College in New Hampshire. A handful of researchers scattered across the US were thinking about machines that could think, and McCarthy wanted them in one room. He recruited Marvin Minsky from Harvard, Nathaniel Rochester, who had designed IBM’s first scientific computer, and Claude Shannon of Bell Labs, whose fame helped open doors.",
+    "Their proposal to the Rockefeller Foundation, dated 31 August 1955, asked for $13,500 to fund a 2-month, 10-man study the following summer. It rested on one sweeping conjecture: that every aspect of learning, or any other feature of intelligence, can in principle be described so precisely that a machine can be made to simulate it. McCarthy chose the name *artificial intelligence*, partly to set the new field apart from cybernetics.",
+    "The proposal listed the problems to attack: programming computers to use language, networks of artificial neurons, how much computation a problem needs, machines that improve themselves, forming abstractions, and the role of randomness in creativity. The authors believed a significant advance could be made if a carefully chosen group worked on it together for a summer.",
+    "The summer of 1956 was looser than planned, with people drifting in and out. Allen Newell and Herbert Simon arrived with the Logic Theorist, a program that proved theorems from a classic logic textbook. No breakthrough came that summer, but its attendees went on to found the great early AI labs at MIT, Stanford and Carnegie Mellon."
+  ],
+  "idea": [
+    "Intelligence is not magic: if you can describe what a mind does precisely enough, you can program a computer to do it.",
+    "Break the grand goal into concrete research problems, such as language, abstraction, learning and self-improvement, and attack them with the new digital computers.",
+    "A small, focused group could make fast progress. The ambition proved right; the timetable was wildly optimistic."
+  ],
+  "why": [
+    "It gave the field its name and its founding bet. Today’s chatbots, image generators and recommendation systems all pursue the agenda in these few pages, and the list of problems still reads like a modern roadmap: language, neural networks, abstraction, self-improvement.",
+    "It is also the first example of AI’s recurring pattern: brilliant people predict a big advance soon, the problems turn out much harder, and funding collapses into an *AI winter*. That history is worth remembering when you read today’s forecasts.",
+    "Some of its hunches were remarkably prescient. The suggestion that creative thinking needs a controlled dose of randomness has a modern echo in the temperature setting that makes language models less predictable."
+  ],
+  "read": {
+    "title": "The proposal, on John McCarthy’s Stanford site",
+    "url": "https://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html",
+    "note": "Short and very readable. The first page states the whole idea; the rest lists the seven problem areas, short biographies of the authors, the budget and their individual research plans, which are worth skimming."
+  },
+  "recall": [
+    {
+      "q": "What was the central conjecture of the Dartmouth proposal?",
+      "options": [
+        "Machines will never truly think",
+        "Every feature of intelligence can in principle be described precisely enough for a machine to simulate it",
+        "The brain works exactly like a digital computer",
+        "Intelligence requires consciousness"
+      ],
+      "answer": 1,
+      "why": "The whole field was founded on the bet that intelligence can be specified and therefore programmed."
+    },
+    {
+      "q": "What lesson does the Dartmouth project’s timeline teach?",
+      "options": [
+        "The main problems were solved that summer",
+        "Research works best without funding",
+        "Neural networks were rejected outright",
+        "AI problems often turn out far harder than experts expect"
+      ],
+      "answer": 3,
+      "why": "They hoped for a big advance in one summer; many of their problems took over 60 years."
+    },
+    {
+      "q": "What did the proposal give the field?",
+      "options": [
+        "Its name and its research agenda",
+        "Its first neural network chip",
+        "The Turing test",
+        "Its first commercial product"
+      ],
+      "answer": 0,
+      "why": "McCarthy coined 'artificial intelligence' here and the listed problems set the agenda for decades."
+    }
+  ],
+  "cards": [
+    {
+      "front": "Where did the term 'artificial intelligence' come from?",
+      "back": "John McCarthy coined it for the 1955 Dartmouth proposal. The workshop ran in summer 1956."
+    },
+    {
+      "front": "What was the Dartmouth conjecture?",
+      "back": "That every aspect of learning or intelligence can in principle be described so precisely that a machine can simulate it."
+    },
+    {
+      "front": "What is an AI winter?",
+      "back": "A period when hype outruns results and funding and interest collapse. AI has had several since the 1950s."
+    }
+  ]
+}

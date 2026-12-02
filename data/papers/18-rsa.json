@@ -1,0 +1,89 @@
+{
+  "id": "rsa",
+  "n": 18,
+  "year": 1978,
+  "title": "A method for obtaining digital signatures and public-key cryptosystems",
+  "authors": "Ron Rivest, Adi Shamir and Leonard Adleman",
+  "field": "security",
+  "hook": "After a Passover dinner in 1977, Ron Rivest could not sleep, and by morning he had a lock that anyone can close but only one person can open.",
+  "story": [
+    "In 1976 Whitfield Diffie and Martin Hellman published the idea of public-key cryptography: a key you can safely publish so anyone can send you secrets that only you can read. They showed how two people could agree on a shared key, but not yet how to encrypt and sign messages directly. At MIT, the computer scientists Ron Rivest and Adi Shamir and the mathematician Leonard Adleman set out to find a way.",
+    "For months Rivest and Shamir proposed schemes and Adleman broke them, again and again. In April 1977, after a Passover seder at a student’s home, Rivest lay awake and worked out a scheme built on multiplying two large prime numbers. He wrote it up overnight. Adleman felt he had done too little to be named, then agreed to go last: hence R, S, A.",
+    "In August 1977 Martin Gardner described the method in his Scientific American column, with a challenge message locked with a 129-digit number. Cracking it took until 1994 and around 600 volunteers sharing their computers over the internet. The full paper appeared in Communications of the ACM in February 1978, and it is also where the now-famous Alice and Bob first appeared.",
+    "There was a secret twist. At GCHQ, the British signals intelligence agency, Clifford Cocks had found essentially the same method in 1973. It stayed classified until 1997."
+  ],
+  "idea": [
+    "Pick two large secret primes and multiply them to get a public number n. Multiplying is easy; splitting n back into its primes, called **factoring**, is believed to be extremely hard when n is hundreds of digits long.",
+    "From the primes you build two keys: a public key anyone can use to scramble a message, and a private key, which needs the secret primes to compute, that unscrambles it.",
+    "Run it the other way and you get a **digital signature**: transform a message with your private key, and anyone can check with your public key that only you could have done it."
+  ],
+  "why": [
+    "RSA made public-key cryptography practical. For decades it secured the padlock in your browser, and RSA signatures are still common in the certificates that prove a website really is your bank, in software updates and in signed email.",
+    "Signatures may be its biggest legacy: the idea that maths can prove who wrote something underlies code signing on your phone, secure boot on your laptop, and cryptocurrencies, which today mostly use newer elliptic-curve signatures.",
+    "Its clock is ticking. A large quantum computer running Shor’s algorithm could factor quickly. None exists yet, but governments and tech companies are already moving to post-quantum algorithms, the first of which the US standards body NIST published in 2024."
+  ],
+  "demo": "rsa",
+  "demoIntro": "Pick two primes, watch the keys get built, encrypt a word, sign a message, then see why big keys are so hard to crack.",
+  "read": {
+    "title": "Rivest, Shamir and Adleman 1978 (PDF, Rivest’s site)",
+    "url": "https://people.csail.mit.edu/rivest/Rsapaper.pdf",
+    "note": "Ron Rivest’s own copy, 15 pages and surprisingly readable. Sections I to V explain public keys, privacy and signatures in plain words with Alice and Bob; the maths after that uses only remainders and primes. Skim the parts on finding large primes."
+  },
+  "watch": [
+    {
+      "yt": "JD72Ry60eP4",
+      "title": "Prime numbers and RSA encryption algorithm",
+      "by": "Computerphile",
+      "mins": 15
+    }
+  ],
+  "recall": [
+    {
+      "q": "What makes RSA hard to break?",
+      "options": [
+        "The algorithm is kept secret",
+        "Factoring a huge number back into its two primes is extremely slow",
+        "Messages are sent very fast",
+        "The keys change every second"
+      ],
+      "answer": 1,
+      "why": "The method is public; its security rests on how hard factoring large numbers is."
+    },
+    {
+      "q": "In RSA, who can encrypt a message that only you can read?",
+      "options": [
+        "Only you",
+        "Only people who know your private key",
+        "Anyone, using your public key",
+        "Only your internet provider"
+      ],
+      "answer": 2,
+      "why": "The public key locks; only the matching private key unlocks."
+    },
+    {
+      "q": "How does an RSA digital signature work?",
+      "options": [
+        "You transform the message with your private key, and anyone checks it with your public key",
+        "You encrypt it with the receiver's public key",
+        "You attach a scan of a handwritten signature",
+        "You send your private key along with the message"
+      ],
+      "answer": 0,
+      "why": "Only the private-key holder can produce something that the public key turns back into the message."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What are public and private keys?",
+      "back": "A matched pair: the public key is shared and used to encrypt or verify; the private key stays secret and is used to decrypt or sign."
+    },
+    {
+      "front": "Why does RSA rely on factoring?",
+      "back": "Multiplying two big primes is easy, but recovering them from the product is believed to be impractically slow. The private key needs those primes."
+    },
+    {
+      "front": "What is a digital signature?",
+      "back": "Data made with a private key that anyone can check with the public key. It proves who made a message and that it was not changed."
+    }
+  ]
+}

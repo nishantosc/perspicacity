@@ -1,0 +1,89 @@
+{
+  "id": "shannon-switching-circuits",
+  "n": 11,
+  "year": 1938,
+  "title": "A symbolic analysis of relay and switching circuits",
+  "authors": "Claude Shannon",
+  "field": "systems",
+  "hook": "A 21-year-old student noticed that clicking electrical switches obey the same rules as a forgotten 19th-century logic, and digital design was born.",
+  "story": [
+    "In 1936 Claude Shannon arrived at MIT from the University of Michigan with degrees in both electrical engineering and mathematics. His job was tending Vannevar Bush’s differential analyzer, a room-sized mechanical computer of shafts and gears, run by a complicated circuit of electromagnetic relays: switches that open and close when a current tells them to.",
+    "Designing relay circuits was an art. Engineers sketched, built, tested and patched by intuition, and no one could say whether a circuit was the simplest possible. Shannon remembered something from a philosophy class at Michigan: George Boole’s algebra of logic from 1854, where statements are true or false and combine with AND, OR and NOT. As he later put it, he just happened to be the one person familiar with both fields.",
+    "The match was exact. Two switches in series behave like AND; two in parallel behave like OR. Any circuit could be written as an equation, simplified with algebra, and turned back into a cheaper circuit with fewer relays. Shannon wrote it up as his master’s thesis in 1937 and published it in 1938 in the Transactions of the American Institute of Electrical Engineers.",
+    "The thesis ends with example designs, including an electric combination lock and a circuit that adds binary numbers. The psychologist Howard Gardner later called it possibly the most important master’s thesis of the century. Ten years later Shannon went on to found information theory."
+  ],
+  "idea": [
+    "A switch has two states, so it can stand for true or false, 1 or 0. (Shannon actually used 0 for a closed circuit, meaning zero resistance to current; today we usually flip it, but the algebra is the same.)",
+    "Switches in series act like **AND**, switches in parallel act like **OR**, and a relay can invert a signal for **NOT**. So every switching circuit is an expression in Boole’s algebra, and every expression can be built as a circuit.",
+    "That means circuits can be designed, checked and simplified on paper, and that logic and arithmetic, including adding binary numbers, can be done by electricity."
+  ],
+  "why": [
+    "Every chip is Shannon’s idea scaled up: billions of transistor switches combined into logic gates. Chip designers describe circuits in languages like Verilog, and software simplifies the logic automatically, the way Shannon did by hand.",
+    "It made binary the natural language of machines. Once switches can do logic, base-2 arithmetic follows, and the binary adder in Shannon’s thesis is the ancestor of the adder in every processor.",
+    "It is the bridge between the abstract and the physical. Boole and Turing described what reasoning and computing are; Shannon showed how to build them out of whatever switches you have, from relays to vacuum tubes to transistors."
+  ],
+  "demo": "logic-gates",
+  "demoIntro": "Flip the input switches, watch each gate light up and its truth table fill in, then build up to a 2-bit adder.",
+  "read": {
+    "title": "Shannon’s thesis at MIT (DSpace)",
+    "url": "https://dspace.mit.edu/handle/1721.1/11173",
+    "note": "MIT lists it under 1940, the year the degree was formally awarded. Very readable for a thesis: the first sections set up the algebra with simple series and parallel circuits; skim the proofs and jump to the final section of example circuits, including the binary adder."
+  },
+  "watch": [
+    {
+      "yt": "VPw9vPN-3ac",
+      "title": "XOR and the half adder",
+      "by": "Computerphile",
+      "mins": 10
+    }
+  ],
+  "recall": [
+    {
+      "q": "What was Shannon's key insight?",
+      "options": [
+        "Relays are faster than vacuum tubes",
+        "Switching circuits follow the rules of Boolean logic, so they can be designed with algebra",
+        "Computers should use decimal numbers",
+        "Telephone lines can carry data"
+      ],
+      "answer": 1,
+      "why": "Series is AND, parallel is OR, so circuits and logical expressions are two views of the same thing."
+    },
+    {
+      "q": "Two switches wired in series light a lamp when...",
+      "options": [
+        "either switch is closed",
+        "neither switch is closed",
+        "both switches are closed",
+        "the switches differ"
+      ],
+      "answer": 2,
+      "why": "Current must pass through both, which is the AND operation."
+    },
+    {
+      "q": "Why does this 1937 thesis matter for a modern processor?",
+      "options": [
+        "Processors are built from logic gates, which are switches combined by Boolean algebra",
+        "Processors still use relays",
+        "It invented the transistor",
+        "It defined the internet"
+      ],
+      "answer": 0,
+      "why": "Every gate on a chip is a transistor version of the switch logic Shannon described."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What do series and parallel switches compute?",
+      "back": "Series switches compute AND; parallel switches compute OR. That is the heart of Shannon’s thesis."
+    },
+    {
+      "front": "What is Boolean algebra?",
+      "back": "George Boole’s 1854 algebra of true and false values combined with AND, OR and NOT. Shannon showed circuits obey it."
+    },
+    {
+      "front": "What is a half adder?",
+      "back": "Two gates that add two bits: XOR gives the sum digit and AND gives the carry. Chained adders let circuits add whole numbers."
+    }
+  ]
+}

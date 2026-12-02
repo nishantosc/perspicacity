@@ -1,0 +1,86 @@
+{
+  "id": "trusting-trust",
+  "n": 20,
+  "year": 1984,
+  "title": "Reflections on trusting trust",
+  "authors": "Ken Thompson",
+  "field": "security",
+  "hook": "Accepting computing’s highest prize, the co-creator of Unix explained how to plant a backdoor that appears in no source code anywhere.",
+  "story": [
+    "In 1983 Ken Thompson and Dennis Ritchie received the Turing Award for Unix. Thompson’s acceptance lecture, published in Communications of the ACM in August 1984, ran to just three pages. Instead of a victory lap, he walked the audience through a trick he was clearly proud of.",
+    "Step one: a program that prints its own source code. Step two: compilers are usually written in the language they compile, and a compiler can ‘learn’ something that then disappears from its own source. Step three: put a Trojan horse in the C compiler. When it compiles the Unix login program, it quietly adds a secret password that always works. When it compiles a new copy of the compiler, it re-inserts both tricks. Then delete the bad lines from the compiler’s source.",
+    "Now the source code of login and of the compiler is spotless, yet every compiler built from it carries the backdoor for ever. Reading the code proves nothing. Thompson credited the idea to a US Air Force critique of the security of Multics.",
+    "His moral: \"You can’t trust code that you did not totally create yourself.\" He added that the same trick could hide in an assembler, a loader, or even the microcode inside the hardware."
+  ],
+  "idea": [
+    "A compiler can be made to recognise particular programs while compiling them, and secretly insert malicious code into what it produces.",
+    "If the compiler also recognises itself and re-inserts the trick, the attack survives even after every malicious line is removed from all source code. It lives only in the binaries.",
+    "So inspecting source code is not enough. You are trusting every tool that built your tools, all the way down."
+  ],
+  "why": [
+    "It described **supply-chain attacks** decades before the term caught on. In 2015 XcodeGhost, a tampered copy of Apple’s developer tools, slipped malware into popular App Store apps, including WeChat. In 2020 attackers inside SolarWinds’ build system planted a backdoor in software updates sent to around 18,000 customers, including US government agencies.",
+    "In 2024 a backdoor was found hidden in the build files of xz, a compression tool inside most Linux systems, after an attacker spent years earning the maintainers’ trust. It was caught almost by luck, by an engineer who noticed that remote logins had become half a second slower.",
+    "The defences follow Thompson’s warning: reproducible builds (anyone can rebuild the source and get identical bytes), diverse double-compiling to catch a poisoned compiler, signed build pipelines, and software bills of materials that list every ingredient."
+  ],
+  "read": {
+    "title": "Reflections on trusting trust (ACM Digital Library)",
+    "url": "https://dl.acm.org/doi/10.1145/358198.358210",
+    "note": "ACM’s official page with a free PDF. Just 3 pages and one of the most readable papers in computing: the three stages take ten minutes. The closing remarks on hackers and the law are a period piece."
+  },
+  "watch": [
+    {
+      "yt": "SJ7lOus1FzQ",
+      "title": "Reflections on trusting trust",
+      "by": "Computerphile",
+      "mins": 12
+    }
+  ],
+  "recall": [
+    {
+      "q": "What makes Thompson's compiler backdoor so hard to find?",
+      "options": [
+        "It is encrypted",
+        "Once set up, it exists only in compiled binaries, not in any source code",
+        "It only runs at night",
+        "It deletes the login program"
+      ],
+      "answer": 1,
+      "why": "The poisoned compiler re-inserts the trick into each new compiler, so the source can be perfectly clean."
+    },
+    {
+      "q": "What is the lecture's main lesson?",
+      "options": [
+        "Always write in assembly language",
+        "Open-source code is automatically safe",
+        "Trust depends on every tool and person in the chain that built your software"
+      ],
+      "answer": 2,
+      "why": "Reading source is not enough if the tools that compiled it could be compromised."
+    },
+    {
+      "q": "Which modern defence lets anyone check that a binary really came from its published source?",
+      "options": [
+        "Reproducible builds",
+        "Longer passwords",
+        "Faster compilers",
+        "Screen locks"
+      ],
+      "answer": 0,
+      "why": "If independent rebuilds produce identical bytes, a hidden insertion would show up as a difference."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a Trojan horse in software?",
+      "back": "Code that looks harmless or is hidden inside something trusted, but secretly does something malicious, such as accepting a backdoor password."
+    },
+    {
+      "front": "What is a software supply-chain attack?",
+      "back": "Compromising the tools, libraries or build systems that produce software, so the malware ships inside trusted updates. SolarWinds and xz are examples."
+    },
+    {
+      "front": "What are reproducible builds?",
+      "back": "Builds where anyone compiling the same source gets bit-for-bit identical output, so tampering in the build can be detected."
+    }
+  ]
+}

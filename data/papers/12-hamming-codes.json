@@ -1,0 +1,89 @@
+{
+  "id": "hamming-codes",
+  "n": 12,
+  "year": 1950,
+  "title": "Error detecting and error correcting codes",
+  "authors": "Richard Hamming",
+  "field": "systems",
+  "hook": "Furious that a computer kept throwing away his weekend jobs, Richard Hamming taught machines to find and fix their own mistakes.",
+  "story": [
+    "In the late 1940s Richard Hamming was a mathematician at Bell Labs with access to one of the company’s relay computers only at weekends. The machine read its instructions from punched paper tape, and it could detect certain errors. On weekdays an operator would fix the problem and restart. At weekends, with no operator, the machine simply dumped the job and moved on to the next.",
+    "More than once Hamming came back on Monday to find his work abandoned. His frustration, as he told it later, came down to one question: if the machine can tell that an error happened, why can’t it work out where the error is and fix it?",
+    "The standard trick was a single parity bit: count the 1s and add one more bit so the total is even. That reveals that one bit flipped, but not which one. Hamming’s idea was to use several overlapping checks, each covering a different group of positions, arranged so the pattern of failed checks spells out, in binary, the position of the bad bit.",
+    "Bell Labs held the paper back while it filed a patent, so it appeared in the Bell System Technical Journal only in April 1950. By then Claude Shannon had already mentioned Hamming’s 7-bit code in his 1948 paper founding information theory."
+  ],
+  "idea": [
+    "Add a few extra parity bits, each checking an overlapping group of positions, chosen so that every position is covered by a unique combination of checks.",
+    "When one bit flips, the checks that fail form a binary number: the position of the flipped bit. The receiver flips it back without asking for a resend.",
+    "The cost is small: **Hamming(7,4)** sends 7 bits to carry 4 and fixes any single error. Add one more overall parity bit and it can also detect, though not fix, two errors."
+  ],
+  "why": [
+    "ECC memory in servers and workstations uses Hamming-style codes (single-error correcting, double-error detecting) to quietly repair bits flipped by electrical noise or cosmic rays. Large studies of data-centre memory have found such errors are far from rare.",
+    "Hamming’s paper launched the whole field of error-correcting codes, and its descendants are everywhere. Reed–Solomon codes let a QR code scan even when part of it is torn and let scratched CDs play; LDPC codes protect Wi-Fi, 5G and SSDs; and deep-space probes such as Voyager use strong codes to recover faint signals from billions of kilometres away.",
+    "The paper also introduced what we now call **Hamming distance**, the number of positions in which two strings differ. It is used today in everything from spell checkers to DNA comparison."
+  ],
+  "demo": "hamming",
+  "demoIntro": "Set a 4-bit message, tap a received bit to flip it, and watch the three checks point at the culprit. Then try two flips.",
+  "read": {
+    "title": "Bell System Technical Journal, April 1950 (Internet Archive)",
+    "url": "https://archive.org/details/bstj29-2-147",
+    "note": "About 14 pages and readable for its era, with little heavy maths. The first few pages explain the problem and the single-error-correcting code; skim the geometric section on distances."
+  },
+  "watch": [
+    {
+      "yt": "X8jsijhllIA",
+      "title": "But what are Hamming codes? The origin of error correction",
+      "by": "3Blue1Brown",
+      "mins": 20
+    }
+  ],
+  "recall": [
+    {
+      "q": "How does a Hamming code find which bit flipped?",
+      "options": [
+        "It asks the sender to resend and compares",
+        "The pattern of failed parity checks spells out the position",
+        "It counts the total number of 1s",
+        "It guesses the most likely bit"
+      ],
+      "answer": 1,
+      "why": "Each position is covered by a unique set of checks, so the failing checks act like a binary address."
+    },
+    {
+      "q": "What happens if two bits flip in a Hamming(7,4) word?",
+      "options": [
+        "Both are fixed",
+        "The two flips always cancel out",
+        "The code may fix the wrong bit and deliver a wrong message",
+        "The message is always thrown away"
+      ],
+      "answer": 2,
+      "why": "Hamming(7,4) is built for single errors; two flips point at a third, innocent position."
+    },
+    {
+      "q": "Where do Hamming-style codes protect you today?",
+      "options": [
+        "ECC memory in servers",
+        "Password storage",
+        "Video compression",
+        "Processor clock speed"
+      ],
+      "answer": 0,
+      "why": "ECC memory uses Hamming-style codes to correct single flipped bits on the fly."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a parity bit?",
+      "back": "An extra bit that makes the count of 1s even (or odd). It can detect a single flipped bit but not say which one."
+    },
+    {
+      "front": "What does Hamming(7,4) do?",
+      "back": "It sends 4 data bits with 3 parity bits. Any single flipped bit can be located and corrected."
+    },
+    {
+      "front": "What is Hamming distance?",
+      "back": "The number of positions in which two strings of equal length differ. A code whose words are far apart can survive errors."
+    }
+  ]
+}
