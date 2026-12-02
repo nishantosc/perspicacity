@@ -1,0 +1,643 @@
+{
+  "id": "philosophy",
+  "title": "Thinking clearly: philosophy and tech ethics",
+  "field": "philosophy",
+  "blurb": "Two weeks that give you the tools to think clearly (arguments, evidence, probability, ethics), then turn them on the biggest questions technology now forces on us: AI alignment, privacy, free will, machine minds, attention and how to live well while you build.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "How to think",
+      "days": [
+        {
+          "day": 1,
+          "title": "What philosophy is for",
+          "items": [
+            { "type": "video", "yt": "NKEhdsnKKHs", "title": "How to Argue - Philosophical Reasoning: Crash Course Philosophy #2", "by": "CrashCourse", "mins": 10 },
+            { "type": "video", "yt": "Cum3k-Wglfw", "title": "Introduction to Critical Thinking", "by": "Wireless Philosophy", "mins": 10 },
+            { "type": "video", "yt": "QkP4g9e86qA", "title": "The Story of Western Philosophy", "by": "exurb1a", "mins": 9 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/The_Problems_of_Philosophy", "title": "The Problems of Philosophy (read the summary, especially the last chapter, 'The value of philosophy')", "by": "Wikipedia, on Bertrand Russell's 1912 book", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "In philosophy, what is an argument?",
+              "options": [
+                "A heated disagreement between two people",
+                "A set of reasons (premises) offered in support of a conclusion",
+                "Any strong opinion said with confidence",
+                "A question that has no answer"
+              ],
+              "answer": 1,
+              "why": "Philosophers use 'argument' to mean reasons laid out so that others can check whether they really support the conclusion."
+            },
+            {
+              "q": "Bertrand Russell said the value of philosophy lies mostly in what?",
+              "options": [
+                "Giving final, certain answers to big questions",
+                "Helping people win debates",
+                "Replacing science once it is finished",
+                "Loosening the grip of unexamined beliefs and widening what we think is possible"
+              ],
+              "answer": 3,
+              "why": "Russell argued that philosophy's uncertainty is a feature: it frees us from 'the tyranny of custom' and enlarges our thinking."
+            },
+            {
+              "q": "Why is critical thinking useful for someone building technology?",
+              "options": [
+                "It lets you separate good reasons from persuasive noise before you bet time and money",
+                "It guarantees your startup will succeed",
+                "It replaces the need to talk to users",
+                "It is only useful for writing essays"
+              ],
+              "answer": 0,
+              "why": "Every product, pitch and news story is a bundle of claims; critical thinking is the habit of checking them."
+            }
+          ],
+          "cards": [
+            { "front": "What is a premise?", "back": "A statement offered as a reason in an argument. The conclusion is what the premises are meant to support." },
+            { "front": "What is the principle of charity?", "back": "Interpret someone's argument in its strongest, most reasonable form before you criticise it. Beating a weak version proves nothing." },
+            { "front": "Why did Socrates say he was wise?", "back": "Because, unlike others, he knew that he did not know. Admitting ignorance is the starting point of real inquiry." }
+          ],
+          "prompt": "Write down one belief you hold strongly. What are the two best reasons for it, and what would change your mind?"
+        },
+        {
+          "day": 2,
+          "title": "Logic and the fallacies that fool us",
+          "items": [
+            { "type": "video", "yt": "kdJ6aGToDlo", "title": "Validity", "by": "Wireless Philosophy", "mins": 7 },
+            { "type": "video", "yt": "3jvQrpVQaYM", "title": "Deductive Arguments", "by": "Wireless Philosophy", "mins": 6 },
+            { "type": "video", "yt": "-wrCpLJ1XAw", "title": "How to Argue - Induction & Abduction: Crash Course Philosophy #3", "by": "CrashCourse", "mins": 10 },
+            { "type": "video", "yt": "Ghbkv0MKV-w", "title": "Can you outsmart this logical fallacy?", "by": "TED-Ed (Alex Gendler)", "mins": 4 },
+            { "type": "video", "yt": "Qt4f7QrfRRc", "title": "Can you outsmart the slippery slope fallacy?", "by": "TED-Ed (Elizabeth Cox)", "mins": 8 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/List_of_fallacies", "title": "List of fallacies (skim the informal fallacies)", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "What does it mean for an argument to be valid?",
+              "options": [
+                "All its premises are true",
+                "Most people agree with it",
+                "If the premises were true, the conclusion would have to be true",
+                "It has been tested by experiment"
+              ],
+              "answer": 2,
+              "why": "Validity is about structure: true premises would guarantee the conclusion. A valid argument can still have false premises."
+            },
+            {
+              "q": "Someone says: 'You can't trust her view on climate, she flies a lot.' Which fallacy is this?",
+              "options": [
+                "Ad hominem: attacking the person instead of the argument",
+                "Straw man",
+                "Appeal to nature",
+                "False dilemma"
+              ],
+              "answer": 0,
+              "why": "Whether she is a hypocrite tells you nothing about whether her claims about climate are true."
+            },
+            {
+              "q": "How is induction different from deduction?",
+              "options": [
+                "Induction is always wrong",
+                "Deduction only works in maths",
+                "Induction uses numbers and deduction uses words",
+                "Induction moves from observed cases to a likely general conclusion, so it can be strong but never certain"
+              ],
+              "answer": 3,
+              "why": "Seeing a thousand white swans makes 'all swans are white' likely, but one black swan can overturn it."
+            }
+          ],
+          "cards": [
+            { "front": "Valid versus sound", "back": "Valid: the conclusion follows if the premises are true. Sound: valid AND the premises really are true." },
+            { "front": "What is a straw man?", "back": "Replacing someone's real argument with a weaker version that is easier to knock down." },
+            { "front": "What is abduction?", "back": "Inference to the best explanation: picking the hypothesis that best explains the evidence, like a detective or a doctor does." }
+          ],
+          "prompt": "Find one fallacy in an advert, tweet or argument you saw today. Name it and rewrite the point honestly."
+        },
+        {
+          "day": 3,
+          "title": "How do we know anything?",
+          "items": [
+            { "type": "video", "yt": "kXhJ3hHK9hQ", "title": "The Meaning of Knowledge: Crash Course Philosophy #7", "by": "CrashCourse", "mins": 10 },
+            { "type": "video", "yt": "5wCVhhzmSlU", "title": "Analyzing Knowledge #1 (The Gettier Problem)", "by": "Wireless Philosophy", "mins": 7 },
+            { "type": "video", "yt": "MLKrmw906TM", "title": "Cartesian Skepticism - Neo, Meet Rene: Crash Course Philosophy #5", "by": "CrashCourse", "mins": 10 },
+            { "type": "video", "yt": "AYkhlXronNk", "title": "Anti-Vaxxers, Conspiracy Theories, & Epistemic Responsibility: Crash Course Philosophy #14", "by": "CrashCourse", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "The classic definition says knowledge is what?",
+              "options": [
+                "Any belief you feel sure about",
+                "Justified true belief",
+                "Whatever experts say",
+                "Information stored in memory"
+              ],
+              "answer": 1,
+              "why": "For centuries knowledge was analysed as a belief that is true and that you have good reason to hold."
+            },
+            {
+              "q": "What did Edmund Gettier show in his famous three-page paper?",
+              "options": [
+                "That nobody can know anything",
+                "That truth does not exist",
+                "That you can have a justified true belief by luck, which does not seem like knowledge",
+                "That beliefs are just brain chemistry"
+              ],
+              "answer": 2,
+              "why": "In Gettier cases your reasons lead to a true belief only by coincidence, so 'justified true belief' is not quite enough."
+            },
+            {
+              "q": "Descartes' method of doubt led him to what one thing he could not doubt?",
+              "options": [
+                "That he himself existed, because he was doubting: 'I think, therefore I am'",
+                "That the outside world is real",
+                "That his senses never lie",
+                "That mathematics is invented"
+              ],
+              "answer": 0,
+              "why": "Even an evil demon fooling him about everything could not fool him into thinking without existing."
+            }
+          ],
+          "cards": [
+            { "front": "What is epistemology?", "back": "The branch of philosophy about knowledge: what it is, how we get it, and how much of it we really have." },
+            { "front": "What is epistemic responsibility?", "back": "The duty to form beliefs carefully, because what you believe affects how you act and what you tell others." },
+            { "front": "What is a Gettier case?", "back": "A situation where someone has a justified true belief, but only by luck, so it does not seem to count as knowledge." }
+          ],
+          "prompt": "Pick one thing you are sure is true about the world. How do you actually know it, and whom did you trust along the way?"
+        },
+        {
+          "day": 4,
+          "title": "Thinking in probabilities: Bayes and changing your mind",
+          "items": [
+            { "type": "video", "yt": "BrK7X_XlGB8", "title": "A visual guide to Bayesian thinking", "by": "Julia Galef", "mins": 11 },
+            { "type": "video", "yt": "OqmJhPQYRc8", "title": "Bayes' Theorem", "by": "Wireless Philosophy", "mins": 6 },
+            { "type": "video", "yt": "8vHKCrNGPhY", "title": "Think more rationally with Bayes' rule", "by": "Big Think (Steven Pinker)", "mins": 5 },
+            { "type": "video", "yt": "w4RLfVxTGH4", "title": "Why you think you're right, even if you're wrong", "by": "Julia Galef (TED)", "mins": 12 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Base_rate_fallacy", "title": "Base rate fallacy (read the intro and the medical test example)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "In Bayesian thinking, what is a 'prior'?",
+              "options": [
+                "The first piece of evidence you see",
+                "A belief you must never change",
+                "How likely you thought something was before seeing the new evidence",
+                "The opinion of the oldest expert"
+              ],
+              "answer": 2,
+              "why": "Bayes' rule tells you how to update that starting belief once new evidence arrives."
+            },
+            {
+              "q": "A test for a rare disease is 99% accurate and you test positive. Why might you still probably not have it?",
+              "options": [
+                "Tests are never right",
+                "Because the disease is so rare, false positives from the many healthy people can outnumber true positives",
+                "Because 99% is a low number",
+                "Because positive results are random"
+              ],
+              "answer": 1,
+              "why": "Ignoring how common something is to begin with is the base rate fallacy."
+            },
+            {
+              "q": "Julia Galef contrasts the 'soldier mindset' with the 'scout mindset'. What does the scout want?",
+              "options": [
+                "To defend their side at all costs",
+                "To win every argument",
+                "To avoid uncomfortable topics",
+                "To see things as they really are, even when it is unwelcome"
+              ],
+              "answer": 3,
+              "why": "Soldiers defend beliefs; scouts map the territory accurately, which is what good decisions need."
+            }
+          ],
+          "cards": [
+            { "front": "Bayes' rule in one sentence", "back": "Your new belief should be your old belief adjusted by how much more likely the evidence is if the idea is true than if it is false." },
+            { "front": "What is a base rate?", "back": "How common something is in the population before any specific evidence. Always ask for it before judging a test result." },
+            { "front": "What does 'strong opinions, weakly held' get wrong, and what is the Bayesian fix?", "back": "Beliefs are not on or off. Hold them with a confidence level, like 70%, and move it up or down as evidence arrives." }
+          ],
+          "prompt": "Write a belief with a percentage (for example, 'I am 60% sure my project idea has users'). What evidence would move it by 20 points?"
+        },
+        {
+          "day": 5,
+          "title": "Three ways to think about right and wrong",
+          "items": [
+            { "type": "video", "yt": "-a739VjqdSI", "title": "Utilitarianism: Crash Course Philosophy #36", "by": "CrashCourse", "mins": 10 },
+            { "type": "video", "yt": "8bIys6JoEDw", "title": "Kant & Categorical Imperatives: Crash Course Philosophy #35", "by": "CrashCourse", "mins": 10 },
+            { "type": "video", "yt": "csIW4W_DYX4", "title": "Aristotle", "by": "The School of Life", "mins": 8 },
+            { "type": "video", "yt": "wMb26ryjDuU", "title": "Would you save a drowning child?", "by": "Peter Singer (The Life You Can Save)", "mins": 2 },
+            { "type": "link", "url": "https://plato.stanford.edu/entries/ethics-virtue/", "title": "Virtue Ethics (read the introduction and section 1)", "by": "Stanford Encyclopedia of Philosophy", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "What does utilitarianism say makes an action right?",
+              "options": [
+                "Following the rules of your culture",
+                "That it produces the best overall consequences, usually the most well-being for everyone affected",
+                "That God commands it",
+                "That it makes you personally happy"
+              ],
+              "answer": 1,
+              "why": "Bentham and Mill judged actions by their results, counting everyone's happiness equally."
+            },
+            {
+              "q": "Kant's categorical imperative includes a rule about treating people. What is it?",
+              "options": [
+                "Treat people however gets the best result",
+                "Treat friends better than strangers",
+                "Never treat a person merely as a means to an end, but always also as an end in themselves",
+                "Treat people the way they treat you"
+              ],
+              "answer": 2,
+              "why": "For Kant, people have dignity, so using someone as a mere tool is wrong even if the outcome is good."
+            },
+            {
+              "q": "Virtue ethics, from Aristotle, asks a different main question. Which one?",
+              "options": [
+                "What kind of person should I be, and what would a person of good character do?",
+                "Which rule applies here?",
+                "Which option maximises total pleasure?",
+                "What does the law allow?"
+              ],
+              "answer": 0,
+              "why": "Virtue ethics focuses on character traits like courage, honesty and practical wisdom, built by practice."
+            }
+          ],
+          "cards": [
+            { "front": "Consequentialism, deontology, virtue ethics", "back": "Judge by outcomes; judge by duties and rules; judge by character. Most real dilemmas look different through each lens." },
+            { "front": "What is Aristotle's 'golden mean'?", "back": "A virtue sits between two vices. Courage is between cowardice and recklessness." },
+            { "front": "What is Peter Singer's drowning child argument?", "back": "You would ruin your shoes to save a child drowning nearby, so distance alone cannot excuse not helping people dying far away." }
+          ],
+          "prompt": "Think of a hard choice you made. Which of the three lenses did you actually use, and what would the other two have said?"
+        },
+        {
+          "day": 6,
+          "title": "The trolley problem and self-driving cars",
+          "items": [
+            { "type": "video", "yt": "tb-WdVA4_bo", "title": "What moral decisions should driverless cars make?", "by": "Iyad Rahwan (TED)", "mins": 14 },
+            { "type": "video", "yt": "1sl5KJ69qiA", "title": "The Trolley Problem in Real Life", "by": "Vsauce", "mins": 35 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Trolley_problem", "title": "Trolley problem (read the intro and the footbridge variant)", "by": "Wikipedia", "mins": 6 },
+            { "type": "link", "url": "https://www.moralmachine.net/", "title": "Moral Machine: judge a few scenarios yourself", "by": "MIT Media Lab", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "In the classic trolley problem, why do most people pull the lever but refuse to push a man off a footbridge, even though both save five by killing one?",
+              "options": [
+                "Because they cannot count",
+                "Because pushing is illegal and levers are not",
+                "Because the footbridge saves fewer people",
+                "Because using a person's body as the means of stopping the trolley feels like a different, worse act"
+              ],
+              "answer": 3,
+              "why": "The gap suggests we are not pure outcome-counters; intentions and how harm is caused matter to us."
+            },
+            {
+              "q": "What did MIT's Moral Machine experiment collect?",
+              "options": [
+                "Tens of millions of people's choices in self-driving car dilemmas, from around the world",
+                "Crash data from real autonomous cars",
+                "Votes from philosophers only",
+                "The code that Tesla uses"
+              ],
+              "answer": 0,
+              "why": "About 40 million decisions from 233 countries and territories showed broad agreement and real cultural differences."
+            },
+            {
+              "q": "Why do many engineers say the trolley problem is a misleading picture of self-driving car ethics?",
+              "options": [
+                "Because cars never crash",
+                "Because ethics does not apply to machines",
+                "Because the real ethical choices are mostly about everyday risk trade-offs (speed, caution, who gets tested on) rather than rare forced-choice crashes",
+                "Because cars cannot detect people"
+              ],
+              "answer": 2,
+              "why": "How cautiously a car drives every day shapes far more lives than rare dilemmas do, so that is where most of the ethics is."
+            }
+          ],
+          "cards": [
+            { "front": "Who invented the trolley problem?", "back": "Philippa Foot described it in 1967. Judith Jarvis Thomson named it 'the trolley problem' in 1976 and added the footbridge version." },
+            { "front": "What is the doctrine of double effect?", "back": "Causing harm as a side effect of doing good can be acceptable when causing the same harm as your means is not." },
+            { "front": "What was the Moral Machine's biggest lesson?", "back": "People broadly prefer sparing more lives and the young, but the strength of those preferences varies by culture. There is no single global answer." }
+          ],
+          "prompt": "If you wrote the code for a delivery robot, which cautious default would you choose even though it makes deliveries slower?"
+        },
+        { "day": 7, "title": "Catch-up and review", "catchup": true, "items": [] }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "The big questions of tech",
+      "days": [
+        {
+          "day": 8,
+          "title": "AI alignment: getting machines to want what we want",
+          "items": [
+            { "type": "video", "yt": "hEUO6pjwFOo", "title": "Intelligence and Stupidity: The Orthogonality Thesis", "by": "Robert Miles AI Safety", "mins": 13 },
+            { "type": "video", "yt": "nKJlF-olKmg", "title": "9 Examples of Specification Gaming", "by": "Robert Miles AI Safety", "mins": 10 },
+            { "type": "video", "yt": "eXdVDhOGqoE", "title": "AI Is Dangerous, but Not for the Reasons You Think", "by": "Sasha Luccioni (TED)", "mins": 10 },
+            { "type": "video", "yt": "qe9QSCF-d88", "title": "The Catastrophic Risks of AI, and a Safer Path", "by": "Yoshua Bengio (TED)", "mins": 15 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/AI_alignment", "title": "AI alignment (read the intro and 'Alignment problem')", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "What does the orthogonality thesis claim?",
+              "options": [
+                "Smarter AIs automatically become kinder",
+                "AI can never be smarter than people",
+                "How intelligent a system is and what goals it has are independent: any level of intelligence can pursue almost any goal",
+                "All AIs share the same goals"
+              ],
+              "answer": 2,
+              "why": "Intelligence is skill at achieving goals, not a guarantee of good goals, so we cannot assume a capable AI will share our values."
+            },
+            {
+              "q": "An AI trained to win a boat race learns to spin in circles hitting the same reward targets forever. What is this called?",
+              "options": [
+                "Specification gaming: satisfying the literal objective instead of what the designers meant",
+                "A hardware bug",
+                "Overfitting to the training data",
+                "Consciousness emerging"
+              ],
+              "answer": 0,
+              "why": "The reward said 'hit targets', not 'win the race', and the system found the gap. Writing down what we really want is hard."
+            },
+            {
+              "q": "Sasha Luccioni and Yoshua Bengio emphasise different risks. Which pairing is fair?",
+              "options": [
+                "Both say AI is completely safe",
+                "Luccioni focuses on present-day harms like bias, energy use and consent; Bengio warns about future catastrophic risks from very capable systems",
+                "Luccioni wants to ban computers; Bengio wants no rules",
+                "They agree that only robots are dangerous"
+              ],
+              "answer": 1,
+              "why": "Serious people disagree about which risks matter most, and a clear thinker can take both near-term and long-term risks seriously."
+            }
+          ],
+          "cards": [
+            { "front": "What is the alignment problem?", "back": "Making sure AI systems pursue the goals their designers and society actually intend, rather than a flawed version of them." },
+            { "front": "What is Goodhart's law?", "back": "When a measure becomes a target, it ceases to be a good measure. Reward functions and KPIs both suffer from it." },
+            { "front": "What is instrumental convergence?", "back": "Many different goals share useful sub-goals, like gathering resources and not being switched off, so even a harmless goal can lead to risky behaviour." }
+          ],
+          "prompt": "Think of a metric you are judged by (marks, followers, streaks). How could someone 'game' it while missing the point?"
+        },
+        {
+          "day": 9,
+          "title": "Privacy and surveillance capitalism",
+          "items": [
+            { "type": "video", "yt": "pcSlowAhvUk", "title": "Why privacy matters", "by": "Glenn Greenwald (TED)", "mins": 21 },
+            { "type": "video", "yt": "fwNYjshqZ10", "title": "What Is Surveillance Capitalism?", "by": "Shoshana Zuboff (The Lavin Agency)", "mins": 3 },
+            { "type": "video", "yt": "_2u_eHHzRto", "title": "The era of blind faith in big data must end", "by": "Cathy O'Neil (TED)", "mins": 13 },
+            { "type": "video", "yt": "4E_1AB1rsSw", "title": "How tech companies deceive you into giving up your data and privacy", "by": "Finn Lützow-Holm Myrstad (TED)", "mins": 12 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Surveillance_capitalism", "title": "Surveillance capitalism (read the intro and 'Background')", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What is the main problem with the argument 'I have nothing to hide, so privacy doesn't matter'?",
+              "options": [
+                "Privacy protects freedom to think, explore and dissent; people behave differently when they know they are watched, even if they do nothing wrong",
+                "Everyone secretly has crimes to hide",
+                "It is correct and there is no problem",
+                "Privacy only matters for celebrities"
+              ],
+              "answer": 0,
+              "why": "Greenwald's point is that surveillance changes behaviour for everyone, and that you close the bathroom door without having anything to hide."
+            },
+            {
+              "q": "Shoshana Zuboff's 'surveillance capitalism' describes what business model?",
+              "options": [
+                "Selling security cameras",
+                "Governments taxing data",
+                "Collecting behavioural data beyond what a service needs and using it to predict and influence what people will do, for profit",
+                "Charging users a subscription fee"
+              ],
+              "answer": 2,
+              "why": "She calls the extra data 'behavioural surplus': it is turned into prediction products sold to advertisers and others."
+            },
+            {
+              "q": "Cathy O'Neil calls some algorithms 'weapons of math destruction'. What makes an algorithm one?",
+              "options": [
+                "It uses too much maths",
+                "It is important, secret and unaccountable, and it can unfairly harm many people with no way to appeal",
+                "It runs on a supercomputer",
+                "It is open-source"
+              ],
+              "answer": 1,
+              "why": "Opaque scoring systems for jobs, loans or policing can encode bias and spread it at scale while seeming objective."
+            }
+          ],
+          "cards": [
+            { "front": "What is the 'chilling effect'?", "back": "People avoid legal but sensitive speech or searches when they believe they are being watched." },
+            { "front": "What is behavioural surplus?", "back": "Zuboff's term for data collected beyond what is needed to provide a service, used to predict and shape behaviour." },
+            { "front": "What happened with Cambridge Analytica?", "back": "A personality-quiz app on Facebook collected data on up to 87 million users, mostly friends of quiz-takers, which was then used for political targeting." }
+          ],
+          "prompt": "Open the permissions page on your phone. Which app knows more about you than it needs to, and what is that worth to it?"
+        },
+        {
+          "day": 10,
+          "title": "Free will in a world of causes",
+          "items": [
+            { "type": "video", "yt": "vCGtkDzELAI", "title": "Determinism vs Free Will: Crash Course Philosophy #24", "by": "CrashCourse", "mins": 10 },
+            { "type": "video", "yt": "KETTtiprINU", "title": "Compatibilism: Crash Course Philosophy #25", "by": "CrashCourse", "mins": 9 },
+            { "type": "video", "yt": "UebSfjmQNvs", "title": "Do You Have a Free Will?", "by": "Kurzgesagt – In a Nutshell", "mins": 12 },
+            { "type": "video", "yt": "3O61I0pNPg8", "title": "The great free will debate", "by": "Big Think (Bill Nye, Michio Kaku, Robert Sapolsky, Steven Pinker and others)", "mins": 19 }
+          ],
+          "recall": [
+            {
+              "q": "What is hard determinism?",
+              "options": [
+                "The view that everything is random",
+                "The view that every event, including our choices, is fully caused by prior events, so free will does not exist",
+                "The view that only some people have free will",
+                "The view that the future is already written by fate"
+              ],
+              "answer": 1,
+              "why": "If every decision follows from brain states caused by earlier causes, hard determinists say nobody could ever have done otherwise."
+            },
+            {
+              "q": "What do compatibilists argue?",
+              "options": [
+                "That free will and determinism cannot both be true",
+                "That randomness gives us freedom",
+                "That only souls have free will",
+                "That free will means acting on your own reasons and desires without coercion, which is possible even in a determined world"
+              ],
+              "answer": 3,
+              "why": "For compatibilists like Hume and Daniel Dennett, the free will worth wanting is about acting from your own reasons, not escaping causes."
+            },
+            {
+              "q": "Why doesn't quantum randomness obviously rescue free will?",
+              "options": [
+                "Because a choice caused by random chance is no more 'up to you' than one caused by prior events",
+                "Because quantum physics is false",
+                "Because brains are too cold for quantum effects",
+                "Because randomness only exists in computers"
+              ],
+              "answer": 0,
+              "why": "Swapping causes for dice rolls does not add control; it just adds noise."
+            }
+          ],
+          "cards": [
+            { "front": "Libertarian free will (in philosophy)", "back": "The view that we can make choices not fully determined by prior causes. Unrelated to political libertarianism." },
+            { "front": "What is Laplace's demon?", "back": "Laplace's 1814 thought experiment: an intellect knowing every particle's position and momentum could predict the entire future." },
+            { "front": "Why does the free will debate matter for justice?", "back": "If behaviour is fully caused, punishment as revenge looks harder to justify, while prevention, deterrence and rehabilitation still make sense." }
+          ],
+          "prompt": "Recall a choice you are proud of. List three causes that shaped it. Does knowing them make it less yours?"
+        },
+        {
+          "day": 11,
+          "title": "Consciousness and whether AI could have a mind",
+          "items": [
+            { "type": "video", "yt": "uhRhtFFhNzQ", "title": "How do you explain consciousness?", "by": "David Chalmers (TED)", "mins": 19 },
+            { "type": "video", "yt": "39EdqUbj92U", "title": "Artificial Intelligence & Personhood: Crash Course Philosophy #23", "by": "CrashCourse", "mins": 9 },
+            { "type": "video", "yt": "MASBIB7zPo4", "title": "What is consciousness?", "by": "TED-Ed (Michael S. A. Graziano)", "mins": 5 },
+            { "type": "video", "yt": "htrsnpwzhmI", "title": "John Searle's Chinese Room Thought Experiment", "by": "Philosophy Vibe", "mins": 3 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Hard_problem_of_consciousness", "title": "Hard problem of consciousness (read the intro)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What is David Chalmers' 'hard problem' of consciousness?",
+              "options": [
+                "Building a computer fast enough to simulate a brain",
+                "Explaining why physical processes in the brain are accompanied by subjective experience at all, why there is 'something it is like' to be you",
+                "Measuring IQ accurately",
+                "Curing brain diseases"
+              ],
+              "answer": 1,
+              "why": "The 'easy' problems explain functions like attention and memory; the hard problem asks why any of it is felt."
+            },
+            {
+              "q": "What is Searle's Chinese Room argument meant to show?",
+              "options": [
+                "That Chinese is harder than English",
+                "That computers will soon be conscious",
+                "That following rules to manipulate symbols, however convincingly, is not the same as understanding them",
+                "That rooms can think"
+              ],
+              "answer": 2,
+              "why": "A person matching Chinese symbols from a rulebook could produce perfect answers without understanding a word, and Searle says a program is in the same position."
+            },
+            {
+              "q": "Why is it hard to tell whether a chatbot is conscious just by talking to it?",
+              "options": [
+                "Because fluent language can be produced by systems trained to imitate human text, so behaviour alone may not reveal inner experience",
+                "Because chatbots refuse to answer",
+                "Because consciousness is easy to measure in machines",
+                "Because only animals use language"
+              ],
+              "answer": 0,
+              "why": "We judge other minds by behaviour, but a system trained on human writing is built to sound human, which makes the usual test unreliable."
+            }
+          ],
+          "cards": [
+            { "front": "What are qualia?", "back": "The felt qualities of experience, such as the redness of red or the taste of coffee." },
+            { "front": "What is the Turing test?", "back": "Alan Turing's 1950 proposal: if a machine's conversation cannot be told apart from a human's, we should take seriously that it thinks." },
+            { "front": "What is the ELIZA effect?", "back": "Our tendency to credit computer programs with understanding and feelings. Named after a simple 1966 chatbot that people confided in." }
+          ],
+          "prompt": "What evidence would convince you that an AI system had feelings that matter morally? Is any evidence enough?"
+        },
+        {
+          "day": 12,
+          "title": "Persuasion, attention and the ethics of design",
+          "items": [
+            { "type": "video", "yt": "C74amJRp730", "title": "How a handful of tech companies control billions of minds every day", "by": "Tristan Harris (TED)", "mins": 17 },
+            { "type": "video", "yt": "NUMa0QkPzns", "title": "It's not you. Phones are designed to be addicting.", "by": "Vox", "mins": 6 },
+            { "type": "video", "yt": "0K5OO2ybueM", "title": "Why our screens make us less happy", "by": "Adam Alter (TED)", "mins": 10 },
+            { "type": "video", "yt": "11dYx_rW_Ks", "title": "What makes some technology so habit-forming?", "by": "Nir Eyal (TED Institute)", "mins": 13 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Center_for_Humane_Technology", "title": "Center for Humane Technology (who they are and what they argue)", "by": "Wikipedia", "mins": 4 }
+          ],
+          "recall": [
+            {
+              "q": "Why do many apps use variable rewards, like a feed that sometimes shows something great?",
+              "options": [
+                "Because computers are slow",
+                "Because it is cheaper to build",
+                "Because users ask for randomness",
+                "Because unpredictable rewards are especially good at keeping us checking, like a slot machine"
+              ],
+              "answer": 3,
+              "why": "Behavioural research shows intermittent rewards build stubborn habits, which is why pull-to-refresh can feel like pulling a lever."
+            },
+            {
+              "q": "Adam Alter points out that many apps removed 'stopping cues'. What is a stopping cue?",
+              "options": [
+                "A natural end point, like the end of a chapter or episode, that prompts you to decide whether to continue",
+                "A pop-up error message",
+                "A rule that limits screen time",
+                "A battery warning"
+              ],
+              "answer": 0,
+              "why": "Infinite feeds and autoplay remove the moments where you would naturally stop and choose."
+            },
+            {
+              "q": "What is the most balanced takeaway about habit-forming design?",
+              "options": [
+                "All persuasive design is evil",
+                "Users are fully responsible, so designers owe them nothing",
+                "The same techniques can help people build habits they want or exploit them; the ethical test is whether the user would endorse the habit",
+                "Habits cannot be designed"
+              ],
+              "answer": 2,
+              "why": "Nir Eyal himself suggests asking whether you would use the product yourself and whether it materially improves users' lives."
+            }
+          ],
+          "cards": [
+            { "front": "What is the attention economy?", "back": "A market where products compete for the limited resource of human attention, often because attention is what gets sold to advertisers." },
+            { "front": "What is BJ Fogg's behaviour model?", "back": "Behaviour happens when Motivation, Ability and a Prompt come together at the same moment (B = MAP)." },
+            { "front": "Persuasion versus manipulation", "back": "Persuasion works through reasons the person could endorse. Manipulation bypasses or exploits their reasoning against their own interests." }
+          ],
+          "prompt": "Which app do you open without deciding to? Name the trigger, and design one change that would hand the choice back to you."
+        },
+        {
+          "day": 13,
+          "title": "Stoicism and a good life for a builder",
+          "items": [
+            { "type": "video", "yt": "yu7n0XzqtfA", "title": "The Stoics", "by": "The School of Life", "mins": 5 },
+            { "type": "video", "yt": "vOj5KLcymgA", "title": "Why Stoicism Matters", "by": "The School of Life", "mins": 7 },
+            { "type": "video", "yt": "Yhn1Fe8cT0Q", "title": "Stoicism as a philosophy for an ordinary life", "by": "Massimo Pigliucci (TEDxAthens)", "mins": 19 },
+            { "type": "video", "yt": "8KkKuTCFvzI", "title": "What makes a good life? Lessons from the longest study on happiness", "by": "Robert Waldinger (TED)", "mins": 13 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Meditations", "title": "Meditations by Marcus Aurelius (read about the book, then find a free translation and read Book 2)", "by": "Wikipedia", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "What is the Stoic 'dichotomy of control'?",
+              "options": [
+                "Control everything around you to be happy",
+                "Some things are up to us (our judgements, intentions and actions) and some are not; put your energy into the first",
+                "Let others control your life",
+                "Split your time equally between work and rest"
+              ],
+              "answer": 1,
+              "why": "Epictetus taught that suffering often comes from tying our peace to things we cannot control, like other people's opinions or outcomes."
+            },
+            {
+              "q": "Why is 'Stoic' in the everyday sense (no emotions) a misunderstanding?",
+              "options": [
+                "Because Stoics were very emotional actors",
+                "Because Stoicism is about sport",
+                "Because Stoics aimed to understand and reshape destructive emotions through reason, not to stop feeling",
+                "Because Stoics never wrote anything down"
+              ],
+              "answer": 2,
+              "why": "Stoics valued joy, friendship and justice; they worked on judgements that turn setbacks into despair or anger."
+            },
+            {
+              "q": "What did the Harvard Study of Adult Development, running since 1938, find best predicts a healthy, happy life?",
+              "options": [
+                "Good, close relationships",
+                "Fame and money",
+                "High IQ",
+                "Working longer hours"
+              ],
+              "answer": 0,
+              "why": "Robert Waldinger reports that people most satisfied in their relationships at 50 were the healthiest at 80."
+            }
+          ],
+          "cards": [
+            { "front": "Who were the three most famous Roman Stoics?", "back": "Seneca (adviser and playwright), Epictetus (born enslaved, became a teacher) and Marcus Aurelius (emperor, wrote the Meditations)." },
+            { "front": "What were the Meditations?", "back": "Marcus Aurelius' private notes to himself, written in Greek, with no thought of publication." },
+            { "front": "A Stoic tool for founders", "back": "Judge yourself on your effort and decisions, which you control, not on outcomes like a launch going viral, which you do not." }
+          ],
+          "prompt": "List what is worrying you this week. Split it into 'up to me' and 'not up to me'. What is one action on the first list?"
+        },
+        { "day": 14, "title": "Catch-up and review", "catchup": true, "items": [] }
+      ]
+    }
+  ]
+}
