@@ -1,0 +1,18 @@
+{
+  "id": "order-book",
+  "title": "Run a stock exchange",
+  "field": "finance",
+  "minutes": 6,
+  "hook": "Step onto a live order book, haggle with a crowd of simulated traders, and try to make money as the market maker.",
+  "demo": "order-book",
+  "learn": [
+    "A stock exchange is a matching machine. Buyers post bids (the most they will pay) and sellers post asks (the least they will take), and the exchange keeps them in a ladder called the order book. When a bid meets an ask, a trade happens. Orders at the same price are served first come, first served. The gap between the best bid and the best ask is the spread, and the price you see quoted is usually just where the last trade happened.",
+    "A limit order names your price and waits, so you may get a bargain or no trade at all. A market order trades immediately at whatever the book offers. If you want more shares than the best level holds, a market order eats through level after level, each one worse: that cost is called slippage, and it is why big investors split up their orders.",
+    "Market makers stand on both sides, buying on the bid and selling on the ask, and earn the spread on each round trip. The danger is holding a pile of shares when the price moves against them, so they lean their quotes to keep their position small. Today most market making is done by computer programs reacting in microseconds, but the job is the one you just tried."
+  ],
+  "cards": [
+    { "front": "What is the bid-ask spread?", "back": "The gap between the highest price a buyer is offering and the lowest price a seller will accept." },
+    { "front": "What is the difference between a limit order and a market order?", "back": "A limit order sets a price and waits in the book; a market order trades right away at the best prices available." },
+    { "front": "How does a market maker make money, and what is the risk?", "back": "By buying on the bid and selling on the ask to earn the spread. The risk is holding inventory when the price moves against them." }
+  ]
+}

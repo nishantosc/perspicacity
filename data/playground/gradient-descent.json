@@ -1,0 +1,18 @@
+{
+  "id": "gradient-descent",
+  "title": "Roll the ball downhill",
+  "field": "ai",
+  "minutes": 5,
+  "hook": "Every AI model is trained by a ball rolling downhill. Drop yours, tune the step size, and try not to fling it off the map.",
+  "demo": "gradient-descent",
+  "learn": [
+    "Training a model means searching for the settings with the lowest loss. Gradient descent does it like a hiker in fog: it cannot see the whole landscape, only the slope under its feet, so it takes a step downhill and checks again. The learning rate is the length of that step. Too small and you crawl; too large and you jump clean over the valley, land higher on the far wall, and bounce or fly away. That is what diverging looks like.",
+    "A plain ball stops in the first dip it finds, a local minimum, even if a deeper valley is next door. Momentum gives the ball memory: each step keeps part of the previous one, so it builds speed on long slopes and can coast over small ridges. Too much momentum, though, and it overshoots and circles for ages before settling.",
+    "Real models have millions or billions of dimensions instead of two, so nobody can draw the landscape. But the tools are the ones you just used: a learning rate, momentum (built into popular optimisers such as Adam), and patience. High-dimensional landscapes behave differently from this bumpy map, and in practice gradient descent finds good settings far more often than the toy suggests."
+  ],
+  "cards": [
+    { "front": "What does the learning rate control in gradient descent?", "back": "The size of each step taken against the slope. Too small is slow; too large overshoots and can diverge." },
+    { "front": "What is a local minimum?", "back": "A dip where every direction is uphill, but which is not the lowest point overall. Plain gradient descent stops there." },
+    { "front": "How does momentum help gradient descent?", "back": "Each step keeps a fraction of the previous step, so the ball builds speed and can roll over small ridges and through flat stretches." }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "neural-playground",
+  "title": "Train a tiny brain",
+  "field": "ai",
+  "minutes": 6,
+  "hook": "Watch a network of a few dozen numbers teach itself to untangle a spiral, live, right under your thumb.",
+  "demo": "neural-playground",
+  "learn": [
+    "Each hidden unit in the network can only draw one straight cut across the board, then softly squash everything on either side. The output unit adds those cuts together with different weights. With one unit you get a single line; with a few you can box in a circle; with a second layer the network can combine its cuts into the bends a spiral needs. More units and layers means more ways to bend the boundary.",
+    "Training is gradient descent. The loss measures how confidently wrong the network is on the coloured points. After every pass, each weight is nudged a tiny step in whichever direction lowers the loss. Nobody tells the network where the boundary goes: it emerges from thousands of small nudges. The learning rate sets the step size, which is why a huge one makes the loss jump around instead of settling.",
+    "The same recipe, scaled up to billions of weights and enormous piles of examples, trains the models behind image recognition and chatbots. They are still functions with knobs, tuned downhill on a loss. And they share the toy's weakness: they only know what their training points showed them, which is why the background colour far away from any point is really a guess."
+  ],
+  "cards": [
+    { "front": "What does a single hidden unit contribute to a classifier?", "back": "One straight-line cut through the input space, softened at the edges. The network combines many such cuts into curved boundaries." },
+    { "front": "Why can't a network with no hidden layer solve XOR?", "back": "Without hidden units it can only draw one straight line, and no single line separates XOR's opposite corners." },
+    { "front": "What happens if the learning rate is too high?", "back": "Each update overshoots the low point of the loss, so the loss bounces around or blows up instead of decreasing." }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "phishing-spotter",
+  "title": "Phish or legit?",
+  "field": "security",
+  "minutes": 6,
+  "hook": "Fifteen messages, some honest, some out to steal your password. Swipe to judge, then see the tells you missed. Every company, person and web address in this game is made up; any resemblance to a real one is coincidence.",
+  "demo": "phishing-spotter",
+  "learn": [
+    "Phishing works on people, not computers. Most attacks pull the same few levers: urgency (act within 24 hours), fear (your account is locked, a strange payment), greed (a refund, a prize), authority (the boss, the bank, the tax office) and secrecy (keep this between us). If a message makes you feel rushed, that feeling is itself a tell.",
+    "The most reliable technical check is the real domain. Read a web address from the right: the name just before the first single slash is who owns the page, so cloudnest.com-secure-login.app belongs to com-secure-login.app. Sender names, logos and even sender addresses can be faked, and the padlock only means the connection is encrypted, not that the site is honest. Lookalike letters can fool anyone, which is one more reason to use a password manager: it will not fill your password into the wrong site.",
+    "The habit that beats almost every phish is to never act from inside the message. If your bank texts you, open the bank's app or call the number on your card. If your boss asks for gift cards, ask them another way. Legitimate messages survive that check; scams do not."
+  ],
+  "cards": [
+    {
+      "front": "How do you find who really owns a web address?",
+      "back": "Read from the right: the name just before the first single slash is the owner, so login.example.com.evil.app belongs to evil.app."
+    },
+    {
+      "front": "Does a padlock in the address bar mean a site is safe?",
+      "back": "No. It only means the connection is encrypted. Scam sites get padlocks too."
+    },
+    {
+      "front": "What is the safest response to an alarming message from your bank?",
+      "back": "Do not use its links or numbers. Open the bank's app yourself, or call the number printed on your card."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "cache-sim",
+  "title": "Beat the cache",
+  "field": "systems",
+  "minutes": 5,
+  "hook": "Two loops that compute the same answer, one of them many times slower. Find out why, one red square at a time.",
+  "demo": "cache-sim",
+  "learn": [
+    "A processor can do arithmetic far faster than main memory can feed it, so it keeps a small, very fast cache of recently used data. Fetching from the nearest cache takes around a nanosecond; going out to RAM takes something like a hundred. A program whose data is usually in cache can run many times faster than one that keeps missing, even though both do the same work.",
+    "Memory moves in lines, chunks of neighbouring bytes (64 bytes on most modern CPUs; 4 numbers in the toy). Reading one value pulls in its neighbours for free, so walking memory in order is fast. That is spatial locality. A two-dimensional array in languages like C is stored row after row, which is why looping row by row beats looping column by column. Reusing data while it is still in cache is temporal locality.",
+    "Programmers and compilers exploit both. They choose loop orders that follow memory, process big arrays in small tiles that fit in cache (a key trick behind fast matrix multiplication), and fuse loops so data is reused while it is hot. None of this changes the answer, only the speed, which is exactly why it is easy to miss."
+  ],
+  "cards": [
+    { "front": "Why is looping over a 2D array row by row usually faster than column by column?", "back": "Rows are stored next to each other in memory, so each cache line fetched is fully used before moving on." },
+    { "front": "What is spatial locality?", "back": "Using data stored close to data you just used. Cache lines bring in neighbours, so they come almost for free." },
+    { "front": "What is loop tiling (blocking)?", "back": "Working on a small block of data that fits in the cache, using it fully before moving on, to avoid repeated trips to slow memory." }
+  ]
+}
