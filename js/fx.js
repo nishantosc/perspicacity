@@ -29,7 +29,13 @@ export function resolvedDark() {
 }
 
 // ---------- Living background ----------
-let cvs, ctx, raf = 0, stars = [], motes = [], shooting = null, lastT = 0;
+let cvs, ctx, raf = 0, stars = [], motes = [], shooting = null, lastT = 0, ptr = { x: -999, y: -999 }, sparkles = [];
+addEventListener('pointermove', e => { ptr = { x: e.clientX, y: e.clientY }; }, { passive: true });
+addEventListener('pointerdown', e => {
+  if (e.target.closest?.('button, a, input, textarea, select, iframe, .theatre, canvas:not(.sky)')) return;
+  if (reduced()) return;
+  for (let i = 0; i < 14; i++) { const a = Math.random() * 6.283, v = 1 + Math.random() * 2.5; sparkles.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue: Math.floor(Math.random() * 360) }); }
+}, { passive: true });
 export function startSky() {
   if (!cvs) {
     cvs = h('canvas', { class: 'sky', 'aria-hidden': 'true' });
@@ -87,12 +93,14 @@ function loop(t = 0) {
   }
   // Floating motes (dust in light, fireflies at night)
   for (const m of motes) {
-    if (!still) { m.x += m.vx; m.y += m.vy; if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; } if (m.x < -10) m.x = W + 10; if (m.x > W + 10) m.x = -10; }
+    if (!still) { const dx = m.x - ptr.x, dy = m.y - ptr.y, d2 = dx * dx + dy * dy; if (d2 < 12000) { const f = (12000 - d2) / 12000 * 1.6; m.x += dx / Math.sqrt(d2 + 1) * f; m.y += dy / Math.sqrt(d2 + 1) * f; } m.x += m.vx; m.y += m.vy; if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; } if (m.x < -10) m.x = W + 10; if (m.x > W + 10) m.x = -10; }
     const tw = still ? 1 : .6 + .4 * Math.sin(time * 1.3 + m.x);
     ctx.globalAlpha = m.a * tw; ctx.fillStyle = dark ? '#c9f5a8' : '#ffffff';
     ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.283); ctx.fill();
   }
   ctx.globalAlpha = 1;
+  for (const p of sparkles) { p.x += p.vx; p.y += p.vy; p.vy += .03; p.life -= .025; ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = `hsl(${p.hue},90%,70%)`; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 6.283); ctx.fill(); }
+  sparkles = sparkles.filter(p => p.life > 0); ctx.globalAlpha = 1;
   if (!still) raf = requestAnimationFrame(loop);
 }
 

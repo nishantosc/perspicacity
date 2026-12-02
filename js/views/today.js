@@ -34,6 +34,7 @@ export async function todayView(root) {
   else if (!total) root.append(h('section', { class: 'card mission' }, h('h2', {}, 'Welcome'), h('p', { class: 'muted' }, 'Your daily missions will appear here as soon as the first track is published.')));
   else root.append(await rotationCard());
 
+  root.append(await balanceCard());
   root.append(h('div', { class: 'row center' }, h('button', { class: 'btn surprise-btn', onclick: async () => (await import('./random.js')).surprise() }, icon('dice-5'), 'Surprise me: open something random')));
   if (s.settings.showSide !== false) {
     const side = h('div', { class: 'grid2' });
@@ -68,7 +69,8 @@ export async function missionCard(day, index, total, doneCount, root) {
   const list = h('div', { class: 'stack' });
   const mins = day.items.reduce((a, it) => a + (it.mins || 0), 0);
   list.append(h('p', { class: 'muted small' }, icon('clock'), ` About ${fmtMins(mins)}`));
-  day.items.forEach((it, i) => list.append(itemBlock(it, key, i, checks[i])));
+  const vids = day.items.map((it, i) => ({ it, i })).filter(x => x.it.type === 'video');
+  day.items.forEach((it, i) => list.append(itemBlock(it, key, i, checks[i], vids, day.title)));
   card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '1'), 'Watch'), list);
 
   const status = h('p', { class: 'muted small' });
@@ -95,12 +97,15 @@ export async function missionCard(day, index, total, doneCount, root) {
   return card;
 }
 
-function itemBlock(it, key, i, checked) {
+function itemBlock(it, key, i, checked, vids = [], dayTitle = '') {
   const tick = h('label', { class: 'tick' }, h('input', {
     type: 'checkbox', checked: !!checked, onchange: e => store.update(s => { (s.checks[key] ||= [])[i] = e.target.checked; }),
   }), i >= 0 ? 'Watched' : 'Optional');
   if (it.type === 'video') {
+    const vi = vids.findIndex(x => x.i === i);
     const v = videoBlock(it, {
+      playlist: vids.length ? vids.map(x => x.it) : null, index: Math.max(0, vi), title: dayTitle,
+      onWatchedAt: vids.length ? (j => { const itemIdx = vids[j]?.i; if (itemIdx == null || store.get().settings.autoMarkWatched === false) return; store.update(s => { (s.checks[key] ||= [])[itemIdx] = true; }); const cb = document.querySelectorAll('.mission .tick input')[itemIdx]; if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); } }) : null,
       onWatched: () => { if (i < 0 || store.get().settings.autoMarkWatched === false) return; const cb = tick.querySelector('input'); if (!cb.checked) { cb.checked = true; store.update(s => { (s.checks[key] ||= [])[i] = true; }); cb.dispatchEvent(new Event('change', { bubbles: true })); toast('Marked as watched'); } },
     });
     v.append(tick);
@@ -140,6 +145,26 @@ async function rotationCard() {
   else card.append(h('p', {}, 'Nothing new in the feed for this field yet. Browse the ', h('a', { href: '#/library' }, 'library'), ' instead.'));
   card.append(journalBox('rot:' + new Date().toISOString().slice(0, 10), 'What did you learn today?'));
   return card;
+}
+
+// Never miss a field: point at the one you've neglected longest.
+async function balanceCard() {
+  const s = store.get(), today = new Date().toISOString().slice(0, 10);
+  const ts = (await C.tracks()).filter(t => !(s.settings.skipFields || []).includes(t.field));
+  let pick = null;
+  for (const t of ts) {
+    const days = C.trackDays(t), next = days.find(d => !store.isDone(d.key) && !d.catchup);
+    if (!next) continue;
+    const last = days.map(d => s.done[d.key]).filter(Boolean).sort().pop();
+    const gap = last ? Math.round((new Date(today) - new Date(last)) / 864e5) : 999;
+    if (!pick || gap > pick.gap) pick = { t, next, gap, last };
+  }
+  if (!pick) return h('span');
+  const f = FIELDS[pick.t.field];
+  const msg = pick.last ? `You haven't visited ${f?.name || pick.t.title} in ${pick.gap} day${pick.gap === 1 ? '' : 's'}.` : `You haven't started ${pick.t.title} yet.`;
+  return h('a', { class: 'card tile balance', href: `#/day/${pick.t.id}/${pick.next.day}`, style: { '--hue': f?.hue } },
+    h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('scale'), 'Keep it balanced'), fieldChip(pick.t.field)),
+    h('h3', {}, msg), h('p', { class: 'muted small' }, `Next up: ${pick.next.title}`));
 }
 
 async function paperCard() {

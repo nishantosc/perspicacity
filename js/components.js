@@ -58,7 +58,7 @@ function loadYT() {
 const activePlayers = new Set();
 export function stopAllVideos() { activePlayers.forEach(p => { try { p.cleanup(); } catch { } }); activePlayers.clear(); }
 
-export function videoBlock(item, { onWatched } = {}) {
+export function videoBlock(item, { onWatched, playlist, index = 0, onWatchedAt, title } = {}) {
   const resumeKey = item.yt + (item.start ? '@' + item.start : '');
   const saved = store.get().video[resumeKey];
   const startAt = Math.max(item.start || 0, saved || 0);
@@ -75,6 +75,12 @@ export function videoBlock(item, { onWatched } = {}) {
     h('a', { class: 'btn ghost small', href: `https://www.youtube.com/watch?v=${item.yt}${startAt ? `&t=${Math.floor(startAt)}s` : ''}`, target: '_blank', rel: 'noopener' }, icon('external-link'), 'YouTube')));
 
   poster.onclick = async () => {
+    if (store.get().settings.theatre !== false) {
+      const { openPlayer } = await import('./player.js');
+      const list = playlist || [item];
+      openPlayer(list, playlist ? index : 0, { title, onWatched: i => { if (onWatchedAt) onWatchedAt(i); else if (i === (playlist ? index : 0)) onWatched?.(); } });
+      return;
+    }
     const holder = h('div', { id: 'yt-' + Math.random().toString(36).slice(2) });
     frame.replaceChildren(holder);
     try {

@@ -18,6 +18,7 @@ export async function playView(root) {
   if (sp) root.append(sparkCard(sp));
 
   root.append(h('div', { class: 'row center' }, h('button', { class: 'btn surprise-btn big', onclick: async () => (await import('./random.js')).surprise() }, icon('dice-5'), 'Surprise me')));
+  root.append(h('a', { class: 'card tile', href: '#/recall' }, h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('cards'), 'Recall deck')), h('p', { class: 'muted small' }, 'Swipe through the cards that are due today.')));
   root.append(questsCard());
 
   root.append(h('h2', { class: 'section-title' }, icon('device-gamepad-2'), ' Arcade'));

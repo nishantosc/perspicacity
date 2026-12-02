@@ -10,12 +10,17 @@ import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
 import { playView, toyView, arcadeView, learnView } from './views/play.js';
 import { dayView, talkView, surprise } from './views/random.js';
+import { bitsView } from './views/bits.js';
+import { showSplash } from './splash.js';
+import { startMusic, stopMusic, musicPlaying } from './music.js';
+import { period } from './fx.js';
 import { startSky, xpPop, levelUp, badgeToast } from './fx.js';
 import { checkBadges, noteTimeOfDay } from './game.js';
 
 const routes = [
   [/^\/?$/, todayView, 'today'],
   [/^\/learn$/, learnView, 'learn'],
+  [/^\/bits$/, bitsView, 'bits'],
   [/^\/day\/([\w-]+)\/(\d+)$/, dayView, 'learn'],
   [/^\/talk\/([\w-]+)\/(\d+)$/, talkView, 'learn'],
   [/^\/random$/, async root => { root.append(h('p', { class: 'muted center' }, 'Rolling the dice…')); setTimeout(surprise, 50); }, ''],
@@ -26,7 +31,7 @@ const routes = [
   [/^\/paper\/([\w-]+)$/, paperView, 'learn'],
   [/^\/cases$/, casesView, 'learn'],
   [/^\/case\/([\w-]+)$/, caseView, 'learn'],
-  [/^\/recall$/, recallView, 'recall'],
+  [/^\/recall$/, recallView, 'play'],
   [/^\/you$/, youView, 'you'],
   [/^\/tracks$/, tracksView, 'learn'],
   [/^\/tracks\/([\w-]+)$/, tracksView, 'learn'],
@@ -64,7 +69,7 @@ async function render() {
 }
 
 function updateBadge() {
-  const n = dueIds().length, b = document.querySelector('.tabbar [data-tab=recall] .badge');
+  const n = dueIds().length, b = document.querySelector('.tabbar [data-tab=play] .badge');
   if (b) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; }
 }
 
@@ -82,6 +87,11 @@ store.onChange(s => {
   badgeTimer = setTimeout(() => { checkBadges().forEach((b, i) => setTimeout(() => badgeToast(b), 900 + i * 1600)); updateBadge(); }, 300);
 });
 noteTimeOfDay();
+showSplash();
+const musicBtn = document.getElementById('music');
+const drawMusic = () => { musicBtn?.replaceChildren(Object.assign(document.createElement('i'), { className: 'ti ti-' + (musicPlaying() ? 'music' : 'music-off') })); };
+musicBtn?.addEventListener('click', () => { if (musicPlaying()) stopMusic(); else { store.update(s => { s.settings.music = true; }); startMusic(() => period()); } setTimeout(drawMusic, 50); });
+setInterval(drawMusic, 3000);
 document.getElementById('dice')?.addEventListener('click', surprise);
 addEventListener('keydown', e => { if (e.key === 'r' && !e.target.closest?.('input, textarea, select') && !e.ctrlKey && !e.metaKey && !e.altKey) surprise(); });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installPrompt = e; });
