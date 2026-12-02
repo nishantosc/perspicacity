@@ -109,7 +109,7 @@ export async function tracksView(root, id) {
       const key = `day:${t.id}:${d.day}`, done = store.isDone(key);
       const mins = (d.items || []).reduce((a, i) => a + (i.mins || 0), 0);
       sec.append(h('details', { class: 'dayrow' + (done ? ' done' : '') },
-        h('summary', {}, done ? icon('circle-check') : icon('circle'), ` Day ${d.day}: ${d.title}`, mins ? h('span', { class: 'muted small' }, ` · ${fmtMins(mins)}`) : null),
+        h('summary', {}, done ? icon('circle-check') : icon('circle'), ' ', h('a', { href: `#/day/${t.id}/${d.day}` }, `Day ${d.day}: ${d.title}`), mins ? h('span', { class: 'muted small' }, ` · ${fmtMins(mins)}`) : null),
         h('ul', { class: 'small' }, (d.items || []).map(it => h('li', {}, h('a', { href: it.type === 'video' ? `https://www.youtube.com/watch?v=${it.yt}${it.start ? `&t=${it.start}s` : ''}` : it.url, target: '_blank', rel: 'noopener' }, it.title), ` · ${it.by || ''}`)))));
     });
     root.append(sec);

@@ -34,6 +34,7 @@ export async function todayView(root) {
   else if (!total) root.append(h('section', { class: 'card mission' }, h('h2', {}, 'Welcome'), h('p', { class: 'muted' }, 'Your daily missions will appear here as soon as the first track is published.')));
   else root.append(await rotationCard());
 
+  root.append(h('div', { class: 'row center' }, h('button', { class: 'btn surprise-btn', onclick: async () => (await import('./random.js')).surprise() }, icon('dice-5'), 'Surprise me: open something random')));
   if (s.settings.showSide !== false) {
     const side = h('div', { class: 'grid2' });
     const sp = G.sparkOfDay(await C.sparks());
@@ -46,7 +47,7 @@ export async function todayView(root) {
   }
 }
 
-async function missionCard(day, index, total, doneCount, root) {
+export async function missionCard(day, index, total, doneCount, root) {
   const card = h('section', { class: 'card mission' });
   const key = day.key;
   const head = h('div', { class: 'mission-head' },

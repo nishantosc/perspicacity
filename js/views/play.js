@@ -17,6 +17,7 @@ export async function playView(root) {
   const sp = G.sparkOfDay(sparks);
   if (sp) root.append(sparkCard(sp));
 
+  root.append(h('div', { class: 'row center' }, h('button', { class: 'btn surprise-btn big', onclick: async () => (await import('./random.js')).surprise() }, icon('dice-5'), 'Surprise me')));
   root.append(questsCard());
 
   root.append(h('h2', { class: 'section-title' }, icon('device-gamepad-2'), ' Arcade'));

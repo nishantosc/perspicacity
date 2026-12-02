@@ -9,12 +9,16 @@ import { youView, tracksView, libraryView, timelineView, journalView, settingsVi
 import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
 import { playView, toyView, arcadeView, learnView } from './views/play.js';
+import { dayView, talkView, surprise } from './views/random.js';
 import { startSky, xpPop, levelUp, badgeToast } from './fx.js';
 import { checkBadges, noteTimeOfDay } from './game.js';
 
 const routes = [
   [/^\/?$/, todayView, 'today'],
   [/^\/learn$/, learnView, 'learn'],
+  [/^\/day\/([\w-]+)\/(\d+)$/, dayView, 'learn'],
+  [/^\/talk\/([\w-]+)\/(\d+)$/, talkView, 'learn'],
+  [/^\/random$/, async root => { root.append(h('p', { class: 'muted center' }, 'Rolling the dice…')); setTimeout(surprise, 50); }, ''],
   [/^\/play$/, playView, 'play'],
   [/^\/toy\/([\w-]+)$/, toyView, 'play'],
   [/^\/arcade\/([\w-]+)$/, arcadeView, 'play'],
@@ -78,6 +82,8 @@ store.onChange(s => {
   badgeTimer = setTimeout(() => { checkBadges().forEach((b, i) => setTimeout(() => badgeToast(b), 900 + i * 1600)); updateBadge(); }, 300);
 });
 noteTimeOfDay();
+document.getElementById('dice')?.addEventListener('click', surprise);
+addEventListener('keydown', e => { if (e.key === 'r' && !e.target.closest?.('input, textarea, select') && !e.ctrlKey && !e.metaKey && !e.altKey) surprise(); });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installPrompt = e; });
 startSky();
 setInterval(() => { applyTheme(); }, 5 * 60 * 1000); // follow the sky as the day moves on

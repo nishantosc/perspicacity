@@ -191,3 +191,8 @@ canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;z-index:29;point
 .reduce-motion .c-star.on{animation:none}
 
 .studio-btn{border-color:color-mix(in srgb,#ffc94d 60%,var(--border));color:#b07a00}
+
+.surprise-btn{border-style:dashed;border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
+.surprise-btn .ti,.dice .ti{transition:transform .4s}.surprise-btn:hover .ti,.dice:hover .ti{transform:rotate(180deg)}
+.dice .ti{font-size:1.25rem}
+@media(min-width:900px){.topbar .row .btn[aria-label=Settings]{display:none}.topbar .dice{margin-right:26rem}}
