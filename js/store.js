@@ -12,7 +12,7 @@ const DEFAULT = () => ({
     requireRecall: true, showJournal: true, showSide: true,
     autoplay: true, videoSpeed: 1, autoMarkWatched: true, theatre: true, videoFullscreen: true, autoplayNext: true,
     music: true, musicVolume: 0.6, splash: true, name: '',
-    sessionSize: 20, rate: 1, voice: '', voiceEngine: 'ask', studioVoice: 'af_heart', studioDevice: 'cpu', studioQuality: 'q8',
+    sessionSize: 20, rate: 1, voice: '', voiceEngine: 'device', studioVoice: 'af_heart', studioDevice: 'cpu', studioQuality: 'q8',
     rotation: null,
   },
   done: {},        // itemKey -> date done. Keys: day:<track>:<n>, paper:<id>, inv:<id>, lib:<field>:<kind>:<i>, feed:<id>, demo:<id>
@@ -34,6 +34,7 @@ function load() {
     const raw = JSON.parse(localStorage.getItem(KEY));
     if (raw && raw.v === 1) {
       const st = { ...DEFAULT(), ...raw, settings: { ...DEFAULT().settings, ...raw.settings } };
+      if (st.settings.voiceEngine === 'ask') st.settings.voiceEngine = 'device';
       if (raw.settings?.weeklyPace === false && raw.settings.papersPerWeek == null) { st.settings.papersPerWeek = 0; st.settings.casesPerWeek = 0; }
       return st;
     }

@@ -53,7 +53,7 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const speed = h('button', { class: 'btn small', 'aria-label': 'Reading speed' }, `${rate()}×`);
   const pos = h('span', { class: 'muted small' });
   const upgrade = h('button', { class: 'btn small studio-btn', title: 'A natural-sounding neural voice that runs on your device (one-time download, about 90 MB)' }, icon('sparkles'), 'Studio voice');
-  upgrade.hidden = engine() === 'studio' || !studioSupported() || store.get().settings.voiceEngine === 'device';
+  upgrade.hidden = true; // Studio voice stays available in Settings
   upgrade.onclick = () => { store.update(s => { s.settings.voiceEngine = 'studio'; }); upgrade.hidden = true; if (playing) speakFrom(i); else btnPlay.click(); };
   const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, upgrade, pos);
 
@@ -115,6 +115,10 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     if (current && current !== player) current.stop();
     onStart?.();
     store.update(s => { s.stats ||= {}; s.stats.listens = (s.stats.listens || 0) + 1; });
+    if (engine() === 'device' && !store.get().settings.voiceTipShown && !rankedVoices().some(v => voiceScore(v) >= 40)) {
+      store.update(s => { s.settings.voiceTipShown = true; });
+      toast(/Edg\//.test(navigator.userAgent) ? 'Tip: pick an Online (Natural) voice in Settings for the best sound.' : 'Tip: open this site in Microsoft Edge for free, natural-sounding voices.');
+    }
     current = player; blocks = collect(); playing = true;
     if (!blocks.length) { playing = false; toast('Nothing to read here yet'); return; }
     // Finished earlier and new text has appeared since (e.g. a case's reveal)? Continue from there.
