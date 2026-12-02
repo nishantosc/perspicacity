@@ -250,3 +250,12 @@ html:has(.bits-feed){scroll-snap-type:y mandatory}
 .bit-swipe{position:absolute;bottom:.5rem;left:50%;transform:translateX(-50%);opacity:.6}
 .bit .video-frame{border-radius:14px}
 .balance{border-left:4px solid var(--hue)!important;border-radius:var(--radius)}
+
+/* Performance: frosted glass is expensive while scrolling on phones, so cards use solid tints there */
+@media (max-width:700px),(prefers-reduced-transparency:reduce){
+  html[data-ambience=full] .card,html[data-ambience=still] .card,html[data-ambience=full] .stat,html[data-ambience=still] .stat,.bit{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--surface) 92%,transparent)}
+  .bit{background:linear-gradient(165deg,color-mix(in srgb,var(--hue) 14%,var(--surface)),var(--surface))}
+  .bar>div{animation:none}
+}
+.card,.bit{contain:layout paint}
+.bit{content-visibility:auto;contain-intrinsic-size:auto 640px}

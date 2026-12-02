@@ -135,7 +135,7 @@ function render(b) {
         const list = [...feed.querySelectorAll('.bit-video')].map(x => x._v);
         const i = list.indexOf(b.v);
         openPlayer(list.slice(i), 0, { title: 'Bits' });
-      } }, h('img', { src: `https://i.ytimg.com/vi/${b.v.yt}/hqdefault.jpg`, alt: '', loading: 'lazy' }), h('span', { class: 'play' }, icon('player-play')));
+      } }, h('img', { src: `https://i.ytimg.com/vi/${b.v.yt}/mqdefault.jpg`, alt: '', loading: 'lazy' }), h('span', { class: 'play' }, icon('player-play')));
       poster._v = b.v;
       return shell(b, b.fresh ? 'Fresh this week' : 'Short watch', 'player-play', h('div', { class: 'video-frame' }, poster), h('p', { class: 'bit-big' }, b.v.title), h('p', { class: 'muted small' }, [b.v.by, b.v.mins ? `${b.v.mins} min` : ''].filter(Boolean).join(' · ')));
     }

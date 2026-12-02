@@ -45,11 +45,12 @@ export function startSky() {
   }
   size(); seed(); cancelAnimationFrame(raf); loop();
 }
-function size() { if (!cvs) return; const dpr = Math.min(devicePixelRatio || 1, 2); cvs.width = innerWidth * dpr; cvs.height = innerHeight * dpr; ctx = cvs.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+let bgCache = null, bgKey = '';
+function size() { if (!cvs) return; bgCache = null; const dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.25 : 1.5); cvs.width = innerWidth * dpr; cvs.height = innerHeight * dpr; ctx = cvs.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
 function seed() {
-  const n = Math.round(innerWidth * innerHeight / 9000);
+  const n = Math.round(innerWidth * innerHeight / (innerWidth < 700 ? 14000 : 9000));
   stars = Array.from({ length: n }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight * .8, r: Math.random() * 1.3 + .2, p: Math.random() * 6.28, s: .5 + Math.random() * 1.5 }));
-  motes = Array.from({ length: 26 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1 + Math.random() * 2.6, vx: (Math.random() - .5) * .15, vy: -.05 - Math.random() * .2, a: .15 + Math.random() * .3 }));
+  motes = Array.from({ length: innerWidth < 700 ? 16 : 26 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: 1 + Math.random() * 2.6, vx: (Math.random() - .5) * .15, vy: -.05 - Math.random() * .2, a: .15 + Math.random() * .3 }));
 }
 const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 const rgb = c => `rgb(${c.join(',')})`;
@@ -59,21 +60,27 @@ function loop(t = 0) {
   if (level === 'off') { cvs.style.display = 'none'; return; }
   cvs.style.display = '';
   const still = reduced() || level === 'still';
-  if (!still && t - lastT < 33) { raf = requestAnimationFrame(loop); return; } // ~30 fps
+  if (document.body.classList.contains('no-scroll') && document.querySelector('.theatre')) { raf = requestAnimationFrame(loop); return; } // paused under the video player
+  if (!still && t - lastT < (innerWidth < 700 ? 50 : 33)) { raf = requestAnimationFrame(loop); return; } // ~20-30 fps
   lastT = t;
   const W = innerWidth, H = innerHeight, p = period(), sky = SKIES[p], dark = resolvedDark();
   let top = sky.top, mid = sky.mid, bot = sky.bot;
   if (dark && !sky.dark) { top = mix(top, [10, 12, 30], .82); mid = mix(mid, [18, 20, 44], .85); bot = mix(bot, [26, 24, 52], .85); }
   if (!dark && sky.dark) { top = mix(top, [236, 232, 255], .8); mid = mix(mid, [248, 240, 246], .82); bot = mix(bot, [255, 244, 232], .85); }
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, rgb(top)); g.addColorStop(.55, rgb(mid)); g.addColorStop(1, rgb(bot));
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // The sky gradient and glow are drawn once into a cache and reused every frame.
+  const key = [W, H, p, dark].join('|');
+  if (!bgCache || bgKey !== key) {
+    bgKey = key; bgCache = document.createElement('canvas'); bgCache.width = cvs.width; bgCache.height = cvs.height;
+    const b = bgCache.getContext('2d'); b.scale(cvs.width / W, cvs.height / H);
+    const g = b.createLinearGradient(0, 0, 0, H); g.addColorStop(0, rgb(top)); g.addColorStop(.55, rgb(mid)); g.addColorStop(1, rgb(bot));
+    b.fillStyle = g; b.fillRect(0, 0, W, H);
+    const gx = W * (p === 'dawn' ? .15 : p === 'dusk' ? .85 : .78), gy = H * (p === 'day' ? .08 : p === 'night' ? .12 : .32);
+    const rg0 = b.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * .45);
+    rg0.addColorStop(0, dark ? 'rgba(170,160,255,.20)' : 'rgba(255,240,200,.55)'); rg0.addColorStop(1, 'rgba(255,255,255,0)');
+    b.fillStyle = rg0; b.fillRect(0, 0, W, H);
+  }
+  ctx.drawImage(bgCache, 0, 0, W, H);
   const time = t / 1000;
-  // Sun or moon glow
-  const glowX = W * (p === 'dawn' ? .15 : p === 'dusk' ? .85 : .78), glowY = H * (p === 'day' ? .08 : p === 'night' ? .12 : .32);
-  const rg = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, Math.max(W, H) * .45);
-  rg.addColorStop(0, dark ? 'rgba(170,160,255,.20)' : 'rgba(255,240,200,.55)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
-  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
   if (dark) {
     for (const s of stars) {
       const a = still ? .6 : .35 + .45 * Math.sin(time * s.s + s.p);

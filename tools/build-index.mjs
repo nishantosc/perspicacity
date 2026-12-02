@@ -1,6 +1,6 @@
 // Generates data/index.json, the list of content files the app loads.
 // Run after adding or renaming content: node tools/build-index.mjs
-import { readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readdirSync, existsSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
@@ -23,5 +23,18 @@ const index = {
   feed: existsSync(join(data, 'feed.json')) && inGit('data/feed.json'),
 };
 mkdirSync(data, { recursive: true });
+// One bundle with every content file: one request instead of ~150 (GitHub Pages gzips it).
+const read = (dir, f) => JSON.parse(readFileSync(join(data, dir, f), 'utf8'));
+const bundle = {
+  tracks: index.tracks.map(f => read('tracks', f)),
+  papers: index.papers.map(f => read('papers', f)),
+  investigations: index.investigations.map(f => read('investigations', f)),
+  library: index.library.map(f => read('library', f)),
+  playground: index.playground.map(f => read('playground', f)),
+  sparks: index.sparks.map(f => read('sparks', f)),
+  timeline: index.timeline ? JSON.parse(readFileSync(join(data, 'timeline.json'), 'utf8')) : [],
+};
+writeFileSync(join(data, 'bundle.json'), JSON.stringify(bundle));
+index.bundle = true;
 writeFileSync(join(data, 'index.json'), JSON.stringify(index, null, 2) + '\n');
 console.log(`index.json: ${index.tracks.length} tracks, ${index.papers.length} papers, ${index.investigations.length} investigations, ${index.library.length} library files, timeline ${index.timeline}, feed ${index.feed}`);

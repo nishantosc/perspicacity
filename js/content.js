@@ -9,43 +9,31 @@ async function getJSON(path) {
 const safe = p => getJSON(p).catch(e => { console.warn('skipped', p, e.message); return null; });
 const ok = arr => arr.filter(Boolean);
 
-let indexP = null;
+let indexP = null, bundleP = null;
 export const index = () => (indexP ||= getJSON('data/index.json'));
-
-export async function tracks() {
+// Prefer the single bundle; fall back to individual files if it's missing.
+const bundle = () => (bundleP ||= index().then(ix => ix.bundle ? getJSON('data/bundle.json').catch(() => null) : null));
+async function part(key, dir) {
+  const b = await bundle();
+  if (b && b[key]) return b[key];
   const ix = await index();
-  return ok(await Promise.all(ix.tracks.map(f => safe(`data/tracks/${f}`))));
+  return ok(await Promise.all((ix[key] || []).map(f => safe(`data/${dir}/${f}`))));
 }
+
+export async function tracks() { return part('tracks', 'tracks'); }
 export async function track(id) { return (await tracks()).find(t => t.id === id); }
 
-export async function papers() {
-  const ix = await index();
-  const all = ok(await Promise.all(ix.papers.map(f => safe(`data/papers/${f}`))));
-  return all.sort((a, b) => a.n - b.n);
-}
+export async function papers() { return (await part('papers', 'papers')).slice().sort((a, b) => a.n - b.n); }
 export async function paper(id) { return (await papers()).find(p => p.id === id); }
 
-export async function investigations() {
-  const ix = await index();
-  const all = ok(await Promise.all(ix.investigations.map(f => safe(`data/investigations/${f}`))));
-  return all.sort((a, b) => a.n - b.n);
-}
+export async function investigations() { return (await part('investigations', 'investigations')).slice().sort((a, b) => a.n - b.n); }
 export async function investigation(id) { return (await investigations()).find(x => x.id === id); }
 
-export async function library() {
-  const ix = await index();
-  return ok(await Promise.all((ix.library || []).map(f => safe(`data/library/${f}`))));
-}
-export async function playground() {
-  const ix = await index();
-  return ok(await Promise.all((ix.playground || []).map(f => safe(`data/playground/${f}`))));
-}
-export async function sparks() {
-  const ix = await index();
-  const files = ok(await Promise.all((ix.sparks || []).map(f => safe(`data/sparks/${f}`))));
-  return files.flatMap(f => (f.sparks || []).map(x => ({ ...x, field: f.field })));
-}
-export async function timeline() { const ix = await index(); return ix.timeline ? (await safe('data/timeline.json')) || [] : []; }
+export async function library() { return part('library', 'library'); }
+export async function playground() { return part('playground', 'playground'); }
+let sparksFlat = null;
+export async function sparks() { return (sparksFlat ||= (await part('sparks', 'sparks')).flatMap(f => (f.sparks || []).map(x => ({ ...x, field: f.field })))); }
+export async function timeline() { const b = await bundle(); if (b) return b.timeline || []; const ix = await index(); return ix.timeline ? (await safe('data/timeline.json')) || [] : []; }
 export async function feed() { const ix = await index(); return (ix.feed && await safe('data/feed.json')) || { updated: null, items: [] }; }
 
 // Flatten a track into an ordered list of days with stable keys.

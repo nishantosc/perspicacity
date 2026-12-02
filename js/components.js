@@ -66,7 +66,7 @@ export function videoBlock(item, { onWatched, playlist, index = 0, onWatchedAt, 
   const frame = h('div', { class: 'video-frame' });
   const range = item.start || item.end ? ` · ${fmtTime(item.start || 0)} → ${item.end ? fmtTime(item.end) : 'end'}` : '';
   const poster = h('button', { class: 'video-poster', 'aria-label': `Play ${item.title}` },
-    h('img', { src: `https://i.ytimg.com/vi/${item.yt}/hqdefault.jpg`, alt: '', loading: 'lazy' }),
+    h('img', { src: `https://i.ytimg.com/vi/${item.yt}/mqdefault.jpg`, alt: '', loading: 'lazy' }),
     h('span', { class: 'play' }, icon('player-play')),
     saved ? h('span', { class: 'resume chip' }, `Resume at ${fmtTime(saved)}`) : null);
   frame.append(poster);

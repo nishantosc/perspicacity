@@ -1,16 +1,10 @@
 import { h, icon } from './util.js';
 import { store } from './store.js';
 import { stopAllVideos } from './components.js';
-import { todayView } from './views/today.js';
-import { papersView, paperView } from './views/papers.js';
-import { casesView, caseView } from './views/cases.js';
-import { recallView } from './views/recall.js';
-import { youView, tracksView, libraryView, timelineView, journalView, settingsView, applyTheme } from './views/you.js';
+import { applyTheme } from './theme.js';
 import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
-import { playView, toyView, arcadeView, learnView } from './views/play.js';
-import { dayView, talkView, surprise } from './views/random.js';
-import { bitsView } from './views/bits.js';
+const surprise = async () => (await import('./views/random.js')).surprise();
 import { showSplash } from './splash.js';
 import { startMusic, stopMusic, musicPlaying } from './music.js';
 import { period } from './fx.js';
@@ -18,27 +12,27 @@ import { startSky, xpPop, levelUp, badgeToast } from './fx.js';
 import { checkBadges, noteTimeOfDay } from './game.js';
 
 const routes = [
-  [/^\/?$/, todayView, 'today'],
-  [/^\/learn$/, learnView, 'learn'],
-  [/^\/bits$/, bitsView, 'bits'],
-  [/^\/day\/([\w-]+)\/(\d+)$/, dayView, 'learn'],
-  [/^\/talk\/([\w-]+)\/(\d+)$/, talkView, 'learn'],
+  [/^\/?$/, (...a) => import('./views/today.js').then(m => m.todayView(...a)), 'today'],
+  [/^\/learn$/, (...a) => import('./views/play.js').then(m => m.learnView(...a)), 'learn'],
+  [/^\/bits$/, (...a) => import('./views/bits.js').then(m => m.bitsView(...a)), 'bits'],
+  [/^\/day\/([\w-]+)\/(\d+)$/, (...a) => import('./views/random.js').then(m => m.dayView(...a)), 'learn'],
+  [/^\/talk\/([\w-]+)\/(\d+)$/, (...a) => import('./views/random.js').then(m => m.talkView(...a)), 'learn'],
   [/^\/random$/, async root => { root.append(h('p', { class: 'muted center' }, 'Rolling the dice…')); setTimeout(surprise, 50); }, ''],
-  [/^\/play$/, playView, 'play'],
-  [/^\/toy\/([\w-]+)$/, toyView, 'play'],
-  [/^\/arcade\/([\w-]+)$/, arcadeView, 'play'],
-  [/^\/papers$/, papersView, 'learn'],
-  [/^\/paper\/([\w-]+)$/, paperView, 'learn'],
-  [/^\/cases$/, casesView, 'learn'],
-  [/^\/case\/([\w-]+)$/, caseView, 'learn'],
-  [/^\/recall$/, recallView, 'play'],
-  [/^\/you$/, youView, 'you'],
-  [/^\/tracks$/, tracksView, 'learn'],
-  [/^\/tracks\/([\w-]+)$/, tracksView, 'learn'],
-  [/^\/library$/, libraryView, 'learn'],
-  [/^\/timeline$/, timelineView, 'learn'],
-  [/^\/journal$/, journalView, 'you'],
-  [/^\/settings$/, settingsView, 'you'],
+  [/^\/play$/, (...a) => import('./views/play.js').then(m => m.playView(...a)), 'play'],
+  [/^\/toy\/([\w-]+)$/, (...a) => import('./views/play.js').then(m => m.toyView(...a)), 'play'],
+  [/^\/arcade\/([\w-]+)$/, (...a) => import('./views/play.js').then(m => m.arcadeView(...a)), 'play'],
+  [/^\/papers$/, (...a) => import('./views/papers.js').then(m => m.papersView(...a)), 'learn'],
+  [/^\/paper\/([\w-]+)$/, (...a) => import('./views/papers.js').then(m => m.paperView(...a)), 'learn'],
+  [/^\/cases$/, (...a) => import('./views/cases.js').then(m => m.casesView(...a)), 'learn'],
+  [/^\/case\/([\w-]+)$/, (...a) => import('./views/cases.js').then(m => m.caseView(...a)), 'learn'],
+  [/^\/recall$/, (...a) => import('./views/recall.js').then(m => m.recallView(...a)), 'play'],
+  [/^\/you$/, (...a) => import('./views/you.js').then(m => m.youView(...a)), 'you'],
+  [/^\/tracks$/, (...a) => import('./views/you.js').then(m => m.tracksView(...a)), 'learn'],
+  [/^\/tracks\/([\w-]+)$/, (...a) => import('./views/you.js').then(m => m.tracksView(...a)), 'learn'],
+  [/^\/library$/, (...a) => import('./views/you.js').then(m => m.libraryView(...a)), 'learn'],
+  [/^\/timeline$/, (...a) => import('./views/you.js').then(m => m.timelineView(...a)), 'learn'],
+  [/^\/journal$/, (...a) => import('./views/you.js').then(m => m.journalView(...a)), 'you'],
+  [/^\/settings$/, (...a) => import('./views/you.js').then(m => m.settingsView(...a)), 'you'],
 ];
 
 const main = document.getElementById('main');

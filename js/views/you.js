@@ -5,6 +5,7 @@ import { deckStats } from '../srs.js';
 import { voices, canSpeak, speakOnce, listenBar, rankedVoices, voiceScore } from '../listen.js';
 import { STUDIO_VOICES, loadStudio, studioSupported } from '../studio-voice.js';
 import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
+import { applyTheme } from '../theme.js';
 
 // ---------- You: level, heatmap, map of computing, links ----------
 export async function youView(root) {
@@ -299,14 +300,9 @@ function listenSettings() {
     h('p', { class: 'muted small' }, 'Papers, cases, missions, the library and the timeline have a Listen button. For the most natural sound pick Studio voice. For device voices: on Edge choose an Online (Natural) voice; on Android use Google voices; on iPhone download an Enhanced or Premium voice in Settings, Accessibility, Spoken content.'),
     choice('Voice engine', 'voiceEngine', [['studio', 'Studio voice (natural, neural)'], ['device', 'Device voice (built in)'], ['ask', 'Device voice, offer Studio']], 'Studio runs a neural voice model on your device: about 90 MB once, then offline and free. Device voices depend on your phone or browser (★ marks the better ones).'),
     choice('Studio voice', 'studioVoice', STUDIO_VOICES, 'Used when the engine is Studio.'),
+    choice('Studio engine', 'studioDevice', [['auto', 'Automatic (graphics card, falls back if it crackles)'], ['cpu', 'Processor (most reliable)'], ['gpu', 'Graphics card (fastest)']], 'If the studio voice crackles, choose Processor. Takes effect after reloading the page.'),
     h('div', { class: 'set-row' }, h('div', {}, 'Device voice'), sel),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Downloading…'; loadStudio(p => { b.textContent = `Downloading ${p}%`; }).then(() => { b.textContent = 'Studio voice ready'; toast('Studio voice downloaded'); }).catch(err => { b.disabled = false; b.textContent = 'Retry download'; toast('Download failed: ' + (err.message || err)); }); } }, icon('download'), 'Download studio voice now')),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speakOnce('This is how Perspicacity will sound when it reads to you.') }, icon('volume'), 'Test voice')));
 }
-export function applyTheme() {
-  const st = store.get().settings, el = document.documentElement;
-  if (st.theme === 'auto') delete el.dataset.theme; else el.dataset.theme = st.theme === 'time' ? (resolvedDark() ? 'dark' : 'light') : st.theme;
-  el.dataset.ambience = st.ambience || 'full';
-  el.dataset.text = st.textSize || 'normal';
-  el.classList.toggle('reduce-motion', !!st.reduceMotion);
-}
+export { applyTheme } from '../theme.js';

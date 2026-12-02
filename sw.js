@@ -1,18 +1,20 @@
-// Offline support: app shell cached on install, content cached as it is used.
-const VERSION = 'v7';
+// Offline support and speed: serve from cache instantly, refresh from the network in the background.
+const VERSION = 'v8';
 const SHELL = ['./', 'index.html', 'css/app.css', 'css/layout.css', 'js/app.js', 'js/util.js', 'js/store.js', 'js/srs.js', 'js/content.js', 'js/plan.js',
-  'js/components.js', 'js/listen.js', 'js/studio-voice.js', 'js/fx.js', 'js/game.js', 'js/views/play.js', 'js/views/random.js', 'js/views/bits.js', 'js/player.js', 'js/music.js', 'js/splash.js', 'data/quotes.json', 'js/views/today.js', 'js/views/papers.js', 'js/views/cases.js', 'js/views/recall.js', 'js/views/you.js', 'icon.svg', 'manifest.webmanifest'];
-
+  'js/components.js', 'js/listen.js', 'js/fx.js', 'js/game.js', 'js/music.js', 'js/splash.js', 'js/studio-voice.js', 'js/tts-worker.js', 'js/player.js',
+  'js/views/today.js', 'icon.svg', 'manifest.webmanifest', 'data/index.json', 'data/bundle.json', 'data/quotes.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET') return;
-  if (/youtube|ytimg|googlevideo|huggingface|hf\.co|kokoro-js|transformers/.test(url.hostname + url.pathname)) return; // videos and the voice model handle their own caching
-  // Network first for our own files (so updates show up), falling back to cache offline.
-  e.respondWith(fetch(e.request).then(res => {
-    if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); }
-    return res;
-  }).catch(() => caches.match(e.request).then(r => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
+  const req = e.request, url = new URL(req.url);
+  if (req.method !== 'GET') return;
+  if (/youtube|ytimg|googlevideo|huggingface|hf\.co|kokoro-js|transformers/.test(url.hostname + url.pathname)) return;
+  const fresh = fetch(req).then(res => { if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; });
+  // Pages and the content index: network first (so new content shows up), cache when offline.
+  if (req.mode === 'navigate' || url.pathname.endsWith('/data/index.json')) {
+    e.respondWith(fresh.catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
+    return;
+  }
+  // Everything else: cached copy immediately, refreshed in the background.
+  e.respondWith(caches.match(req).then(hit => { if (hit) { e.waitUntil(fresh.catch(() => { })); return hit; } return fresh; }));
 });
