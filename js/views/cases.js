@@ -3,6 +3,7 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { recallQuiz, journalBox } from '../components.js';
 import { ensureCards } from '../srs.js';
+import { listenBar } from '../listen.js';
 
 export async function casesView(root) {
   const list = await C.investigations();
@@ -22,7 +23,7 @@ export async function caseView(root, id) {
   const key = 'inv:' + x.id;
   root.append(h('a', { class: 'back', href: '#/cases' }, icon('arrow-left'), 'Investigations'),
     h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('search'), `Case ${x.n}`), fieldChip(x.field), h('span', { class: 'muted small' }, x.date)),
-    h('h1', {}, x.title), h('p', { class: 'lead', html: md(x.hook) }));
+    h('h1', {}, x.title), h('p', { class: 'lead', html: md(x.hook) }), listenBar(() => root, { label: 'Listen to this case', onStart: () => { shown = x.clues.length; renderClues(); } }));
 
   root.append(h('section', { class: 'card prose' }, h('h2', {}, icon('map-pin'), ' The setting'), ...paras(x.setting)));
   root.append(h('section', { class: 'card' }, h('h2', {}, icon('clock'), ' Timeline'),
@@ -47,7 +48,7 @@ export async function caseView(root, id) {
   const err = h('p', { class: 'bad small', hidden: true });
   const revealSec = h('div', { class: 'stack' });
   let chosen = s.invGuess[x.id];
-  x.options.forEach((o, i) => opts.append(h('label', { class: 'opt-radio card' }, h('input', { type: 'radio', name: 'guess', value: i, checked: chosen === i, onchange: () => { chosen = i; err.hidden = true; } }), h('span', { html: md(o.text) }))));
+  x.options.forEach((o, i) => opts.append(h('label', { class: 'opt-radio card say', 'data-say': 'Option ' + (i + 1) }, h('input', { type: 'radio', name: 'guess', value: i, checked: chosen === i, onchange: () => { chosen = i; err.hidden = true; } }), h('span', { html: md(o.text) }))));
   const submit = h('button', { class: 'btn primary' }, icon('gavel'), 'Lock in my answer');
   submit.onclick = () => {
     if (chosen == null) { err.textContent = 'Pick an answer first'; err.hidden = false; return; }

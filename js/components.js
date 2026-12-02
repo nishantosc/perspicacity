@@ -2,6 +2,7 @@
 import { h, md, icon, fmtMins, fmtTime, shuffle, toast } from './util.js';
 import { store } from './store.js';
 import { grade } from './srs.js';
+import { speakOnce, canSpeak } from './listen.js';
 
 // ---------- Recall quiz: answers persist per owner key ----------
 export function recallQuiz(ownerKey, questions, onAllAnswered) {
@@ -120,7 +121,8 @@ export function swipeDeck(cards, { onEmpty } = {}) {
     const card = h('div', { class: 'flash card', tabindex: 0, role: 'button', 'aria-label': 'Flip card' },
       h('div', { class: 'face front', html: md(c.front) }),
       h('div', { class: 'face back', html: md(c.back) }),
-      c.src ? h('div', { class: 'src muted small' }, c.src) : null);
+      c.src ? h('div', { class: 'src muted small' }, c.src) : null,
+      canSpeak() ? h('button', { class: 'btn ghost small speak', 'aria-label': 'Read card aloud', onpointerdown: e => e.stopPropagation(), onclick: e => { e.stopPropagation(); speakOnce(flipped ? c.back : c.front); } }, icon('volume')) : null);
     let x0 = null, dx = 0;
     card.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; card.setPointerCapture(e.pointerId); });
     card.addEventListener('pointermove', e => { if (x0 == null) return; dx = e.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`; card.dataset.lean = dx > 40 ? 'yes' : dx < -40 ? 'no' : ''; });

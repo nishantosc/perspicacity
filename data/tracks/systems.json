@@ -1,0 +1,1468 @@
+{
+  "id": "systems",
+  "title": "Systems and hardware",
+  "field": "systems",
+  "blurb": "Three weeks from a single transistor to Apple silicon, the chip war and high-frequency trading: how computers really work, how software drives them, and what makes code fast.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "How a computer really works",
+      "days": [
+        {
+          "day": 1,
+          "title": "From switches to logic",
+          "items": [
+            {
+              "type": "video",
+              "yt": "IcrBqCFLHIY",
+              "title": "How Does a Transistor Work?",
+              "by": "Veritasium",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "sTu3LwpF6XI",
+              "title": "Making logic gates from transistors",
+              "by": "Ben Eater",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "HjneAhCy2N4",
+              "title": "HOW TRANSISTORS RUN CODE?",
+              "by": "Core Dumped",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "_Pqfjer8-O4",
+              "title": "How do Transistors Build into a CPU? How do Transistors Work?",
+              "by": "Branch Education",
+              "mins": 27
+            }
+          ],
+          "recall": [
+            {
+              "q": "At heart, what does a transistor in a computer chip do?",
+              "options": [
+                "Stores a whole byte of data",
+                "Acts as a tiny switch that one signal can turn on or off",
+                "Generates the clock signal",
+                "Converts light into electricity"
+              ],
+              "answer": 1,
+              "why": "A transistor is an electrically controlled switch, and billions of them switching on and off are what a chip is."
+            },
+            {
+              "q": "How do we get logic like AND, OR and NOT out of transistors?",
+              "options": [
+                "By wiring a few transistors together in series or in parallel",
+                "By programming each transistor with software",
+                "By heating them to different temperatures",
+                "By using a different material for each gate"
+              ],
+              "answer": 0,
+              "why": "Two switches in series give AND, two in parallel give OR, and one arranged to invert gives NOT."
+            },
+            {
+              "q": "Why can simple gates add numbers and run programs?",
+              "options": [
+                "Each gate secretly contains a tiny CPU",
+                "Gates understand decimal numbers directly",
+                "Any calculation on binary numbers can be built by combining enough simple gates",
+                "They cannot; the operating system does the maths"
+              ],
+              "answer": 2,
+              "why": "Layering gates builds adders, then arithmetic units, then whole processors: complexity comes from combination."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a transistor, in one line?",
+              "back": "A tiny switch with no moving parts: a small voltage on one terminal lets current flow (or not) through the other two."
+            },
+            {
+              "front": "What is a logic gate?",
+              "back": "A few transistors wired so the output is a simple rule of the inputs, such as AND, OR or NOT."
+            },
+            {
+              "front": "Why is binary used inside computers?",
+              "back": "Two states (on and off) are easy to build reliably with switches and hard to confuse with each other, even with electrical noise."
+            }
+          ],
+          "prompt": "Which everyday object would you explain a transistor with, and why does the analogy break down?"
+        },
+        {
+          "day": 2,
+          "title": "How a CPU runs your code",
+          "items": [
+            {
+              "type": "video",
+              "yt": "FZGugFqdr60",
+              "title": "The Central Processing Unit (CPU): Crash Course Computer Science #7",
+              "by": "CrashCourse",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "GYlNoAMBY6o",
+              "title": "CRAFTING A CPU TO RUN PROGRAMS",
+              "by": "Core Dumped",
+              "mins": 20
+            },
+            {
+              "type": "video",
+              "yt": "16zrEPOsIcI",
+              "title": "The Engineering that Runs the Digital World: How do CPUs Work?",
+              "by": "Branch Education",
+              "mins": 36
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the basic loop every CPU repeats?",
+              "options": [
+                "Compile, link, run",
+                "Fetch an instruction, decode it, execute it",
+                "Read the disk, write the screen",
+                "Boot, sleep, wake"
+              ],
+              "answer": 1,
+              "why": "The fetch-decode-execute cycle is the heartbeat of every processor, repeated billions of times a second."
+            },
+            {
+              "q": "What is the job of the ALU (arithmetic logic unit)?",
+              "options": [
+                "Storing files",
+                "Talking to the network",
+                "Doing the actual arithmetic and logic on numbers",
+                "Choosing which program runs next"
+              ],
+              "answer": 2,
+              "why": "The ALU is the calculator inside the CPU; the control unit tells it what to do with which registers."
+            },
+            {
+              "q": "What does the clock do in a CPU?",
+              "options": [
+                "Keeps track of the date",
+                "Ticks to tell every part when to move to the next step together",
+                "Measures how hot the chip gets",
+                "Counts how many programs are open"
+              ],
+              "answer": 1,
+              "why": "The clock is a steady pulse that keeps billions of transistors marching in step; GHz means billions of ticks per second."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a machine instruction?",
+              "back": "A small binary command the CPU understands directly, like \"add these two registers\" or \"jump to this address\"."
+            },
+            {
+              "front": "What are registers?",
+              "back": "A handful of tiny, ultra-fast storage slots inside the CPU that hold the numbers it is working on right now."
+            },
+            {
+              "front": "What is the program counter?",
+              "back": "A register that holds the address of the next instruction to fetch; jumps and loops work by changing it."
+            }
+          ],
+          "prompt": "Write the fetch-decode-execute cycle in your own words as if you were the CPU reading a recipe."
+        },
+        {
+          "day": 3,
+          "title": "Memory and caches",
+          "items": [
+            {
+              "type": "video",
+              "yt": "TfhL5kBiQVI",
+              "title": "How does Computer Cache, Memory, and Storage Work?",
+              "by": "Branch Education",
+              "mins": 27
+            },
+            {
+              "type": "video",
+              "yt": "SAk-6gVkio0",
+              "title": "How CPU Memory & Caches Work - Computerphile",
+              "by": "Computerphile",
+              "mins": 35
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why do CPUs have caches at all?",
+              "options": [
+                "Main memory is far slower than the CPU, so a small fast copy of recent data saves waiting",
+                "Caches make the CPU cheaper to build",
+                "RAM cannot store numbers",
+                "Caches replace the hard drive"
+              ],
+              "answer": 0,
+              "why": "The CPU can do many operations in the time one trip to main memory takes, so caches hide that delay."
+            },
+            {
+              "q": "What is the memory hierarchy?",
+              "options": [
+                "A ranking of which programs get the most RAM",
+                "Layers of storage where each step is bigger but slower: registers, caches, RAM, then disk",
+                "The order in which a computer boots",
+                "A list of memory brands"
+              ],
+              "answer": 1,
+              "why": "Fast memory is small and expensive, big memory is slow and cheap, so computers stack layers of both."
+            },
+            {
+              "q": "Why does DRAM need constant refreshing?",
+              "options": [
+                "It is written by a timer",
+                "The operating system deletes it every second",
+                "Each bit is a tiny charge in a capacitor that slowly leaks away",
+                "It is stored on a spinning disk"
+              ],
+              "answer": 2,
+              "why": "DRAM stores bits as leaky charges, so the memory controller rewrites them many times a second."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a cache hit and a cache miss?",
+              "back": "A hit means the data was already in the fast cache. A miss means the CPU has to wait for slower memory to fetch it."
+            },
+            {
+              "front": "What is the difference between RAM and storage?",
+              "back": "RAM is fast working memory that forgets when power goes off. Storage (SSD or disk) is slower but keeps data permanently."
+            },
+            {
+              "front": "Why are caches organised in lines of 64 bytes or so?",
+              "back": "Fetching a chunk at a time pays off because programs usually use nearby data next."
+            }
+          ],
+          "prompt": "Where in your own life do you keep a small \"cache\" of things close at hand instead of fetching them every time?"
+        },
+        {
+          "day": 4,
+          "title": "How chips are made",
+          "items": [
+            {
+              "type": "video",
+              "yt": "dX9CGRZwD-w",
+              "title": "How are Microchips Made? CPU Manufacturing Process Steps",
+              "by": "Branch Education",
+              "mins": 28
+            },
+            {
+              "type": "video",
+              "yt": "B2482h_TNwg",
+              "title": "The $200M Machine that Prints Microchips: The EUV Photolithography System",
+              "by": "Branch Education",
+              "mins": 39
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does photolithography do in chip making?",
+              "options": [
+                "Polishes the finished chip",
+                "Uses light shining through a pattern to print circuit shapes onto the wafer",
+                "Tests each transistor with a probe",
+                "Cuts the wafer into individual chips"
+              ],
+              "answer": 1,
+              "why": "Light projects the circuit pattern onto a light-sensitive coating, a bit like printing a photograph, layer after layer."
+            },
+            {
+              "q": "Why did the industry move to extreme ultraviolet (EUV) light?",
+              "options": [
+                "It is cheaper than ordinary light",
+                "It makes chips glow",
+                "It is safer for workers",
+                "Its much shorter wavelength can print far smaller features"
+              ],
+              "answer": 3,
+              "why": "You cannot draw lines much finer than the wavelength you print with, so smaller transistors needed shorter light."
+            },
+            {
+              "q": "Why are chips made in ultra-clean rooms?",
+              "options": [
+                "A single speck of dust can ruin the tiny circuits on a chip",
+                "To keep workers cool",
+                "Because the machines are radioactive",
+                "To stop people copying the designs"
+              ],
+              "answer": 0,
+              "why": "Features are far smaller than a dust particle, so cleanrooms filter the air to remove almost all particles."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a silicon wafer?",
+              "back": "A thin, polished disc of ultra-pure silicon on which hundreds of chips are built at once and later cut apart."
+            },
+            {
+              "front": "What is EUV lithography?",
+              "back": "Printing chip patterns with extreme ultraviolet light; the machines are so complex that only one company, ASML, makes them."
+            },
+            {
+              "front": "Why does a chip take months to make?",
+              "back": "It is built up in dozens of layers, each needing many steps of printing, etching, depositing and cleaning."
+            }
+          ],
+          "prompt": "Which step of chip making surprised you most, and what does that tell you about why so few companies can do it?"
+        },
+        {
+          "day": 5,
+          "title": "TSMC, ASML and the chip business",
+          "items": [
+            {
+              "type": "video",
+              "yt": "mN7CWi1tbH4",
+              "title": "The Birth of Taiwan’s Semiconductor Industry",
+              "by": "Asianometry",
+              "mins": 20
+            },
+            {
+              "type": "video",
+              "yt": "Ml54fLhMXGg",
+              "title": "The Early Years at TSMC",
+              "by": "Asianometry",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "jJIO7aRXUCg",
+              "title": "How ASML Builds a $150 Million EUV Machine",
+              "by": "Asianometry",
+              "mins": 15
+            }
+          ],
+          "recall": [
+            {
+              "q": "What was new about TSMC’s business model?",
+              "options": [
+                "It designed and sold its own phones",
+                "It only made memory chips",
+                "It manufactured chips designed by other companies and never competed with them",
+                "It gave chips away for free"
+              ],
+              "answer": 2,
+              "why": "As a pure-play foundry, TSMC let companies like Apple and Nvidia design chips without owning a factory."
+            },
+            {
+              "q": "What is a \"fabless\" chip company?",
+              "options": [
+                "A company that designs chips but pays a foundry to make them",
+                "A company that makes chips without designs",
+                "A company that only recycles chips",
+                "A company banned from making chips"
+              ],
+              "answer": 0,
+              "why": "Nvidia, AMD and Apple design chips but rely on foundries such as TSMC to build them."
+            },
+            {
+              "q": "Why is ASML so important to the whole industry?",
+              "options": [
+                "It owns most chip designs",
+                "It sells the most phones",
+                "It runs the world’s biggest data centres",
+                "It is the only maker of EUV lithography machines needed for the most advanced chips"
+              ],
+              "answer": 3,
+              "why": "Every leading-edge chip today passes through an ASML EUV machine, which makes it a single point of the supply chain."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a foundry?",
+              "back": "A factory company that manufactures chips for other companies; TSMC is the largest."
+            },
+            {
+              "front": "Who are TSMC and ASML?",
+              "back": "TSMC (Taiwan) makes most of the world’s most advanced chips. ASML (Netherlands) makes the lithography machines they use."
+            },
+            {
+              "front": "Why does the foundry model help innovation?",
+              "back": "Designers do not need to build a multi-billion-dollar fab, so small teams can create new chips."
+            }
+          ],
+          "prompt": "Why do you think the most advanced chip making ended up concentrated in so few places?"
+        },
+        {
+          "day": 6,
+          "title": "Moore’s law and its slowing",
+          "items": [
+            {
+              "type": "video",
+              "yt": "nRJgvX6P8dI",
+              "title": "Why Moore’s Law Matters",
+              "by": "Asianometry",
+              "mins": 24
+            },
+            {
+              "type": "video",
+              "yt": "7p8ZeSbblec",
+              "title": "The End of Dennard Scaling",
+              "by": "Asianometry",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "Qnl7--MvNAM",
+              "title": "Jim Keller - Not Dead Yet: Moore’s Law and the Future of Computers",
+              "by": "Creative Destruction Lab",
+              "mins": 21
+            }
+          ],
+          "recall": [
+            {
+              "q": "What did Moore’s law originally observe?",
+              "options": [
+                "CPU speed doubles every year forever",
+                "Computers halve in price every month",
+                "The number of transistors that fit on a chip doubles roughly every two years",
+                "Memory gets slower over time"
+              ],
+              "answer": 2,
+              "why": "It was an observation about transistor counts and economics, not a law of physics."
+            },
+            {
+              "q": "Why did clock speeds stop climbing in the mid-2000s?",
+              "options": [
+                "Shrinking transistors no longer kept power and heat in check, so faster clocks would melt chips",
+                "Programmers asked for slower chips",
+                "Laws banned faster chips",
+                "Silicon ran out"
+              ],
+              "answer": 0,
+              "why": "This is the end of Dennard scaling: power density rose, so the industry turned to multiple cores instead."
+            },
+            {
+              "q": "What is the main response when single cores stop getting much faster?",
+              "options": [
+                "Use bigger fans only",
+                "Go back to vacuum tubes",
+                "Stop writing new software",
+                "Add more cores and specialised chips like GPUs and AI accelerators"
+              ],
+              "answer": 3,
+              "why": "Progress continues through parallelism and specialisation rather than raw single-core speed."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is Moore’s law?",
+              "back": "Gordon Moore’s 1965 observation (revised in 1975) that transistor counts on chips double about every two years."
+            },
+            {
+              "front": "What was Dennard scaling?",
+              "back": "The rule that smaller transistors used proportionally less power, so chips could get faster without getting hotter. It broke down around 2005."
+            },
+            {
+              "front": "Why did multicore CPUs appear?",
+              "back": "Once clocks could not rise without overheating, extra transistors were spent on more cores working in parallel."
+            }
+          ],
+          "prompt": "If transistors stopped shrinking tomorrow, where do you think the next big speed-ups would come from?"
+        },
+        {
+          "day": 7,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Rewatch the video you found hardest this week, then explain in five lines how a transistor becomes a running program."
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Software meets hardware",
+      "days": [
+        {
+          "day": 8,
+          "title": "What an operating system does",
+          "items": [
+            {
+              "type": "video",
+              "yt": "26QPDBe-NB8",
+              "title": "Operating Systems: Crash Course Computer Science #18",
+              "by": "CrashCourse",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "MtxP2pyCvYA",
+              "title": "Every operating system concept in one video…",
+              "by": "Fireship",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "54BrU82ANww",
+              "title": "Program, Interrupted - Computerphile",
+              "by": "Computerphile",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "7ge7u5VUSbE",
+              "title": "A PROGRAM is not a PROCESS.",
+              "by": "Core Dumped",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "tadUeiNe5-g",
+              "title": "How CPUs Interact with So Many Different Devices",
+              "by": "Core Dumped",
+              "mins": 23
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the main job of an operating system?",
+              "options": [
+                "To make the screen look nice",
+                "To share the hardware safely and fairly between many programs",
+                "To compile code",
+                "To connect to the internet only"
+              ],
+              "answer": 1,
+              "why": "The OS manages CPU time, memory, files and devices so programs do not have to and cannot trample each other."
+            },
+            {
+              "q": "What is the difference between a program and a process?",
+              "options": [
+                "A program is the code on disk; a process is a running instance of it with its own memory and state",
+                "They are the same thing",
+                "A process is a smaller program",
+                "A program runs only on servers"
+              ],
+              "answer": 0,
+              "why": "Open the same app twice and you have one program but two processes."
+            },
+            {
+              "q": "What is an interrupt?",
+              "options": [
+                "A bug that crashes the computer",
+                "A message from the user",
+                "A signal that makes the CPU pause what it is doing and handle an event, like a key press",
+                "A type of virus"
+              ],
+              "answer": 2,
+              "why": "Interrupts let hardware get the CPU’s attention instead of the CPU constantly checking every device."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is the kernel?",
+              "back": "The core of the operating system that runs with full control of the hardware and serves requests from programs."
+            },
+            {
+              "front": "What is a system call?",
+              "back": "The doorway a program uses to ask the kernel to do something privileged, like reading a file or opening a network connection."
+            },
+            {
+              "front": "What is a device driver?",
+              "back": "Code in or near the kernel that knows how to talk to one kind of hardware, such as a keyboard or a GPU."
+            }
+          ],
+          "prompt": "Name three things your phone’s operating system did for you today without you noticing."
+        },
+        {
+          "day": 9,
+          "title": "Processes, threads and scheduling",
+          "items": [
+            {
+              "type": "video",
+              "yt": "M9HHWFp84f0",
+              "title": "Why Are Threads Needed On Single Core Processors",
+              "by": "Core Dumped",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "O2tV9q6784k",
+              "title": "The Fancy Algorithms That Make Your Computer Feel Smoother",
+              "by": "Core Dumped",
+              "mins": 45
+            }
+          ],
+          "recall": [
+            {
+              "q": "How can one CPU core seem to run many programs at once?",
+              "options": [
+                "It runs them all at exactly the same instant",
+                "It switches between them very quickly, giving each a short turn",
+                "It runs only one program per day",
+                "It asks the user to choose"
+              ],
+              "answer": 1,
+              "why": "Time slicing and fast context switches create the illusion of everything running together."
+            },
+            {
+              "q": "What is a thread?",
+              "options": [
+                "A separate computer",
+                "A network cable",
+                "A file on disk",
+                "An independent path of execution inside a process that shares its memory"
+              ],
+              "answer": 3,
+              "why": "Threads in a process share memory, which makes them cheap to create but means they must coordinate carefully."
+            },
+            {
+              "q": "What is a scheduler trying to balance?",
+              "options": [
+                "Fairness, responsiveness for interactive apps and overall throughput",
+                "Only the colour of windows",
+                "How many files are on disk",
+                "The price of the CPU"
+              ],
+              "answer": 0,
+              "why": "Good schedulers keep the system feeling snappy while still getting background work done."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a context switch?",
+              "back": "Saving the state of the running task and loading another, so the CPU can move between processes or threads."
+            },
+            {
+              "front": "Thread vs process?",
+              "back": "Processes have separate memory spaces. Threads live inside one process and share its memory."
+            },
+            {
+              "front": "What is preemption?",
+              "back": "The OS forcibly pausing a running task (using a timer interrupt) so others get a turn."
+            }
+          ],
+          "prompt": "When your laptop feels slow, what do you think the scheduler is struggling with?"
+        },
+        {
+          "day": 10,
+          "title": "Virtual memory",
+          "items": [
+            {
+              "type": "video",
+              "yt": "fGP6VHxqkIM",
+              "title": "Virtual Memory Explained (including Paging)",
+              "by": "BitLemon",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "5lFnKYCZT5o",
+              "title": "What's Virtual Memory? - Computerphile",
+              "by": "Computerphile",
+              "mins": 23
+            },
+            {
+              "type": "video",
+              "yt": "Zmtxl7LZwjQ",
+              "title": "Why Can't Programs Access Each Other's Memory?",
+              "by": "Core Dumped",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "ioJkA7Mw2-U",
+              "title": "WHY IS THE HEAP SO SLOW?",
+              "by": "Core Dumped",
+              "mins": 18
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is virtual memory?",
+              "options": [
+                "Memory stored in the cloud",
+                "Each process sees its own private address space, which the hardware maps onto real memory",
+                "A RAM upgrade",
+                "Memory used only by games"
+              ],
+              "answer": 1,
+              "why": "Programs use virtual addresses; the CPU and OS translate them to physical memory behind the scenes."
+            },
+            {
+              "q": "How does virtual memory keep programs from reading each other’s data?",
+              "options": [
+                "It encrypts everything",
+                "It deletes data after use",
+                "Each process has its own page table, so its addresses simply cannot point at another process’s memory",
+                "It asks the user for permission"
+              ],
+              "answer": 2,
+              "why": "Isolation is a side effect of translation: if a page is not mapped for you, you cannot reach it."
+            },
+            {
+              "q": "What happens on a page fault?",
+              "options": [
+                "The computer always crashes",
+                "The CPU traps to the OS, which loads or allocates the missing page and lets the program continue",
+                "The program is deleted",
+                "The screen turns off"
+              ],
+              "answer": 1,
+              "why": "Page faults are normal; they let the OS load pages lazily or swap them in from disk."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a page?",
+              "back": "A fixed-size block of memory (often 4 KB) that the OS maps between virtual and physical addresses."
+            },
+            {
+              "front": "What is the MMU?",
+              "back": "The memory management unit, hardware in the CPU that translates virtual addresses to physical ones on every access."
+            },
+            {
+              "front": "Stack vs heap?",
+              "back": "The stack holds short-lived function data and grows and shrinks automatically. The heap holds data you ask for explicitly, which is more flexible but slower to manage."
+            }
+          ],
+          "prompt": "Explain to a friend why two programs can both use \"address 1000\" without clashing."
+        },
+        {
+          "day": 11,
+          "title": "Files and storage",
+          "items": [
+            {
+              "type": "video",
+              "yt": "KN8YgJnShPM",
+              "title": "Files & File Systems: Crash Course Computer Science #20",
+              "by": "CrashCourse",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "wtdnatmVdIg",
+              "title": "How do Hard Disk Drives Work?",
+              "by": "Branch Education",
+              "mins": 15
+            },
+            {
+              "type": "video",
+              "yt": "5Mh3o886qpg",
+              "title": "How do SSDs Work? How does your Smartphone store data?",
+              "by": "Branch Education",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "YtBysgPOKx4",
+              "title": "How does NAND Flash Work? Reading from TLC: Triple Level Cells",
+              "by": "Branch Education",
+              "mins": 13
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does a file system do?",
+              "options": [
+                "Makes files smaller",
+                "Organises raw storage blocks into named files and folders and tracks where each piece lives",
+                "Speeds up the CPU",
+                "Connects to Wi-Fi"
+              ],
+              "answer": 1,
+              "why": "Underneath, a disk is just numbered blocks; the file system turns them into the folders you see."
+            },
+            {
+              "q": "Why are SSDs so much faster than hard drives for random reads?",
+              "options": [
+                "They spin faster",
+                "They use bigger magnets",
+                "They have no moving parts, so there is no arm to move or platter to wait for",
+                "They store less data"
+              ],
+              "answer": 2,
+              "why": "A hard drive must physically move its head and wait for the platter; flash reads electronically."
+            },
+            {
+              "q": "How does flash memory store a bit?",
+              "options": [
+                "As a magnetised spot",
+                "As a hole punched in plastic",
+                "As trapped electric charge in a special transistor cell",
+                "As a beam of light"
+              ],
+              "answer": 2,
+              "why": "Flash cells trap electrons, and the amount of trapped charge encodes one or more bits."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is NAND flash?",
+              "back": "The memory inside SSDs and phones: cells that trap charge to store bits and keep them without power."
+            },
+            {
+              "front": "Why do SSD cells wear out?",
+              "back": "Each write and erase slightly damages the cell, so controllers spread writes evenly (wear levelling)."
+            },
+            {
+              "front": "What is metadata in a file system?",
+              "back": "Data about files, such as their name, size, permissions and which blocks hold their contents."
+            }
+          ],
+          "prompt": "Your phone holds more storage than a 1990s data centre. What would you have done with that much space ten years ago?"
+        },
+        {
+          "day": 12,
+          "title": "How code becomes machine code",
+          "items": [
+            {
+              "type": "video",
+              "yt": "RU1u-js7db8",
+              "title": "The First Programming Languages: Crash Course Computer Science #11",
+              "by": "CrashCourse",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "8VsiYWW9r48",
+              "title": "Machine Code Explained - Computerphile",
+              "by": "Computerphile",
+              "mins": 21
+            },
+            {
+              "type": "video",
+              "yt": "lJf2i87jgFA",
+              "title": "Self Compiling Compilers - Computerphile",
+              "by": "Computerphile",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "d7KHAVaX_Rs",
+              "title": "Just In Time (JIT) Compilers - Computerphile",
+              "by": "Computerphile",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "kvMqdLf4URI",
+              "title": "The Compiler Explorer Story",
+              "by": "Matt Godbolt",
+              "mins": 11
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does a compiler do?",
+              "options": [
+                "Runs your code line by line as you type",
+                "Translates a whole program from a human-friendly language into machine code ahead of time",
+                "Fixes all your bugs",
+                "Uploads code to the internet"
+              ],
+              "answer": 1,
+              "why": "A compiler reads your source and produces instructions the CPU can execute directly."
+            },
+            {
+              "q": "How is a just-in-time (JIT) compiler different?",
+              "options": [
+                "It compiles while the program is running, often focusing on the parts used most",
+                "It only compiles once a year",
+                "It never produces machine code",
+                "It runs only on GPUs"
+              ],
+              "answer": 0,
+              "why": "JITs, used in Java and JavaScript engines, watch the running program and compile its hot paths."
+            },
+            {
+              "q": "Why were high-level languages such a big step?",
+              "options": [
+                "They made computers cheaper",
+                "They removed the need for CPUs",
+                "They let people write programs in terms of the problem, and the same code could run on different machines",
+                "They made programs longer"
+              ],
+              "answer": 2,
+              "why": "Before them, every program was written for one specific machine’s instructions."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is assembly language?",
+              "back": "A human-readable spelling of machine instructions, one line per instruction, like \"add\" or \"jmp\"."
+            },
+            {
+              "front": "Compiled vs interpreted?",
+              "back": "Compiled code is translated to machine code before it runs. Interpreted code is read and executed by another program as it runs."
+            },
+            {
+              "front": "What does \"self-hosting\" mean for a compiler?",
+              "back": "The compiler is written in the very language it compiles, built up from an earlier, simpler version."
+            }
+          ],
+          "prompt": "Paste a tiny C++ function from your competitive programming into Compiler Explorer (godbolt.org). What surprised you in the output?"
+        },
+        {
+          "day": 13,
+          "title": "Unix, Linux and open source",
+          "items": [
+            {
+              "type": "video",
+              "yt": "tc4ROCJYbm0",
+              "title": "AT&T Archives: The UNIX Operating System",
+              "by": "AT&T Tech Channel",
+              "mins": 27
+            },
+            {
+              "type": "video",
+              "yt": "ShcR4Zfc6Dw",
+              "title": "Why so many distros? The Weird History of Linux",
+              "by": "Fireship",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "o8NPllzkFhE",
+              "title": "The Mind Behind Linux | Linus Torvalds | TED",
+              "by": "TED",
+              "mins": 22
+            }
+          ],
+          "recall": [
+            {
+              "q": "What big idea did Unix popularise?",
+              "options": [
+                "Small tools that each do one thing well, chained together with pipes",
+                "One giant program that does everything",
+                "Graphical interfaces only",
+                "Computers without files"
+              ],
+              "answer": 0,
+              "why": "The Unix philosophy is to combine simple, focused programs rather than build monoliths."
+            },
+            {
+              "q": "How did Linux start?",
+              "options": [
+                "As a government project",
+                "As a student’s hobby kernel posted online in 1991 that thousands of people then improved",
+                "As a product from Microsoft",
+                "As a fork of Windows"
+              ],
+              "answer": 1,
+              "why": "Linus Torvalds shared his kernel freely, and open collaboration turned it into the backbone of servers, phones and supercomputers."
+            },
+            {
+              "q": "Why are there so many Linux distributions?",
+              "options": [
+                "Linux is illegal in some countries",
+                "Each one is a different kernel",
+                "Anyone may package the open-source kernel and tools in their own way for different needs",
+                "Each computer brand requires its own"
+              ],
+              "answer": 2,
+              "why": "Open-source licences let anyone combine the pieces, so distros differ in tools, defaults and goals."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is open source?",
+              "back": "Software whose source code anyone can read, change and share, under a licence that guarantees those rights."
+            },
+            {
+              "front": "What is a Linux distribution?",
+              "back": "The Linux kernel bundled with tools, a package manager and defaults, such as Ubuntu, Debian or Arch."
+            },
+            {
+              "front": "Where does Linux run today?",
+              "back": "Most web servers and cloud machines, every Android phone, and all of the top 500 supercomputers."
+            }
+          ],
+          "prompt": "Linux was built by strangers who mostly never met. What made that kind of collaboration work?"
+        },
+        {
+          "day": 14,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Catch up on anything missed, then try one Linux command you have never used (man, top, strace, or ls -l /proc) and note what it shows about the OS."
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Performance and the frontier",
+      "days": [
+        {
+          "day": 15,
+          "title": "Why some code is fast",
+          "items": [
+            {
+              "type": "video",
+              "yt": "6JpLD3PUAZk",
+              "title": "Why do CPUs Need Caches? - Computerphile",
+              "by": "Computerphile",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "247cXLkYt2M",
+              "title": "Memory, Cache Locality, and why Arrays are Fast (Data Structures and Optimization)",
+              "by": "SimonDev",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "EmzdmqUWq3o",
+              "title": "C++ cache locality and branch predictability",
+              "by": "mCoding",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "nczJ58WvtYo",
+              "title": "How Branch Prediction Works in CPUs - Computerphile",
+              "by": "Computerphile",
+              "mins": 26
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why is looping over an array usually faster than walking a linked list?",
+              "options": [
+                "Arrays use less electricity",
+                "Array elements sit next to each other, so each cache line fetched brings in the next items too",
+                "Linked lists are always buggy",
+                "Compilers refuse to optimise lists"
+              ],
+              "answer": 1,
+              "why": "Linked-list nodes can be scattered across memory, causing a cache miss at almost every step."
+            },
+            {
+              "q": "What does a branch predictor do?",
+              "options": [
+                "Guesses which way an if-statement will go so the CPU can keep working ahead instead of waiting",
+                "Deletes unused code",
+                "Picks which program runs next",
+                "Predicts when the computer will crash"
+              ],
+              "answer": 0,
+              "why": "Modern CPUs work on many instructions at once, so guessing the path of a branch keeps the pipeline full."
+            },
+            {
+              "q": "Why can sorting data first make a loop with an if-statement run faster?",
+              "options": [
+                "Sorted data takes less memory",
+                "The CPU skips sorted numbers",
+                "The branch becomes predictable, so the CPU rarely has to throw away work from a wrong guess",
+                "It cannot; sorting always makes it slower"
+              ],
+              "answer": 2,
+              "why": "With sorted input, the branch goes one way for a long run, then the other, which predictors handle almost perfectly."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is cache locality?",
+              "back": "Using data that is close in memory (spatial) or recently used (temporal), so it is likely already in the cache."
+            },
+            {
+              "front": "What is a branch misprediction?",
+              "back": "When the CPU guessed the wrong path of an if-statement and must discard the work it did speculatively, costing many cycles."
+            },
+            {
+              "front": "What is CPU pipelining?",
+              "back": "Overlapping the stages of many instructions, like an assembly line, so a new one can start every cycle."
+            }
+          ],
+          "prompt": "Think of a solution you wrote that got TLE. Could memory access patterns, not just Big-O, have been part of the problem?"
+        },
+        {
+          "day": 16,
+          "title": "GPUs vs CPUs",
+          "items": [
+            {
+              "type": "video",
+              "yt": "_cyVDoyI6NE",
+              "title": "CPU vs GPU (What's the Difference?) - Computerphile",
+              "by": "Computerphile",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "h9Z4oGN89MU",
+              "title": "How do Graphics Cards Work? Exploring GPU Architecture",
+              "by": "Branch Education",
+              "mins": 29
+            },
+            {
+              "type": "video",
+              "yt": "pPStdjuYzSI",
+              "title": "Nvidia CUDA in 100 Seconds",
+              "by": "Fireship",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "GuV-HyslPxk",
+              "title": "How Nvidia Won AI",
+              "by": "Asianometry",
+              "mins": 18
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the key design difference between a CPU and a GPU?",
+              "options": [
+                "GPUs have no memory",
+                "A CPU has a few powerful cores for varied tasks; a GPU has thousands of simpler cores doing the same operation on lots of data",
+                "CPUs are only for games",
+                "GPUs cannot do maths"
+              ],
+              "answer": 1,
+              "why": "CPUs are built for fast decisions on one thread; GPUs for massive parallel throughput."
+            },
+            {
+              "q": "Why are GPUs so good for training neural networks?",
+              "options": [
+                "Neural networks are mostly huge batches of the same multiply-and-add operations, which run in parallel",
+                "GPUs are cheaper than CPUs",
+                "Neural networks need graphics",
+                "GPUs store more files"
+              ],
+              "answer": 0,
+              "why": "Matrix maths splits naturally into thousands of independent pieces, which is exactly what GPUs do well."
+            },
+            {
+              "q": "What was CUDA’s role in Nvidia’s success?",
+              "options": [
+                "It made GPUs smaller",
+                "It was a new display cable",
+                "It let programmers use GPUs for general computing, not just graphics, building a software moat",
+                "It replaced the CPU"
+              ],
+              "answer": 2,
+              "why": "CUDA made GPU programming practical for scientists and later for deep learning, locking in developers."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a GPU?",
+              "back": "A processor with thousands of small cores built to run the same operation on many pieces of data at once."
+            },
+            {
+              "front": "What is CUDA?",
+              "back": "Nvidia’s platform for writing general-purpose programs that run on its GPUs."
+            },
+            {
+              "front": "Throughput vs latency?",
+              "back": "Throughput is how much work gets done per second overall. Latency is how long one task takes. GPUs optimise throughput, CPUs latency."
+            }
+          ],
+          "prompt": "Which problems you have solved could split into thousands of identical pieces, and which could not?"
+        },
+        {
+          "day": 17,
+          "title": "ARM vs x86 and Apple silicon",
+          "items": [
+            {
+              "type": "video",
+              "yt": "g16wZWKcao4",
+              "title": "RISC vs CISC - Is it Still a Thing?",
+              "by": "Gary Explains",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "BSpZQRY-SjE",
+              "title": "How Arm Powers Chips By Apple, Amazon, Google And More",
+              "by": "CNBC",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "vqs_0W-MSB0",
+              "title": "How a CPU Works in 100 Seconds // Apple Silicon M1 vs Intel i9",
+              "by": "Fireship",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "NKfW8ijmRQ4",
+              "title": "How do Smartphone CPUs Work? Inside the System on a Chip",
+              "by": "Branch Education",
+              "mins": 25
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is an instruction set architecture (ISA)?",
+              "options": [
+                "The shape of the chip",
+                "The list of instructions a CPU understands, which software is compiled for",
+                "A brand of motherboard",
+                "A cooling system"
+              ],
+              "answer": 1,
+              "why": "x86 and ARM are different ISAs, so a program compiled for one will not run natively on the other."
+            },
+            {
+              "q": "How does Arm make money?",
+              "options": [
+                "It manufactures most of the world’s chips",
+                "It sells phones",
+                "It licenses its instruction set and core designs to companies that build their own chips",
+                "It runs app stores"
+              ],
+              "answer": 2,
+              "why": "Apple, Qualcomm, Amazon and others license Arm designs and then have chips made by foundries."
+            },
+            {
+              "q": "What is a system on a chip (SoC)?",
+              "options": [
+                "A chip that combines CPU, GPU, memory controllers and more in one package",
+                "A chip with only one transistor",
+                "A chip used only in servers",
+                "A software emulator"
+              ],
+              "answer": 0,
+              "why": "Phones and Apple silicon Macs put many components on one chip to save power and space."
+            }
+          ],
+          "cards": [
+            {
+              "front": "RISC vs CISC?",
+              "back": "RISC uses a smaller set of simple instructions (ARM). CISC has many complex instructions (x86). Modern chips blur the line internally."
+            },
+            {
+              "front": "Why did Apple switch Macs to its own ARM chips?",
+              "back": "To get much better performance per watt and to design CPU, GPU and other parts together for its products."
+            },
+            {
+              "front": "Why is power efficiency so important now?",
+              "back": "Phones run on batteries and data centres pay huge electricity and cooling bills, so work per watt decides winners."
+            }
+          ],
+          "prompt": "Your phone and a laptop now use similar chips. What does that make possible that was not before?"
+        },
+        {
+          "day": 18,
+          "title": "The chip war",
+          "items": [
+            {
+              "type": "video",
+              "yt": "o9g49L-MmeE",
+              "title": "Semiconductors explained in 16 mins | Chris Miller",
+              "by": "Big Think Clips",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "M_rJX-OUzEw",
+              "title": "Chip War 2.0: The Global Battle for Semiconductor Supremacy",
+              "by": "World Knowledge Forum",
+              "mins": 40
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why have semiconductors become a geopolitical issue?",
+              "options": [
+                "They are made from rare gold",
+                "Every modern economy and military depends on chips, and advanced production is concentrated in a few places",
+                "They are only used in games",
+                "Governments want to ban computers"
+              ],
+              "answer": 1,
+              "why": "Chips are in everything from cars to missiles, and the supply chain has very few chokepoints."
+            },
+            {
+              "q": "What does a \"chokepoint\" in the chip supply chain mean?",
+              "options": [
+                "A step that only one or a few companies or countries can do, so controlling it gives leverage",
+                "A broken factory",
+                "A slow internet connection",
+                "A chip that overheats"
+              ],
+              "answer": 0,
+              "why": "EUV machines, leading-edge fabs and design software are examples where a handful of firms dominate."
+            },
+            {
+              "q": "Why do export controls on advanced chips matter for AI?",
+              "options": [
+                "AI needs no chips",
+                "Chips are too slow for AI",
+                "Training frontier AI models needs huge numbers of advanced accelerators, so limiting access limits capability",
+                "Export controls make chips cheaper"
+              ],
+              "answer": 2,
+              "why": "Compute is a core input to AI, which is why governments treat advanced chips as strategic goods."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is Chip War about?",
+              "back": "Chris Miller’s history of how semiconductors shaped the Cold War and how the US, China, Taiwan and others now compete over them."
+            },
+            {
+              "front": "Why is Taiwan central to the chip story?",
+              "back": "TSMC, based there, makes the large majority of the world’s most advanced logic chips."
+            },
+            {
+              "front": "What is a supply-chain chokepoint?",
+              "back": "A step with very few suppliers, which makes the whole system depend on them."
+            }
+          ],
+          "prompt": "India is building its first big fabs and assembly plants. What would it take for India to become a real chip power?"
+        },
+        {
+          "day": 19,
+          "title": "Low-latency systems: trading at light speed",
+          "items": [
+            {
+              "type": "video",
+              "yt": "CjMDBm8r2S8",
+              "title": "The $300 Million Cable Between New York and Chicago",
+              "by": "Half as Interesting",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "NH1Tta7purM",
+              "title": "CppCon 2017: Carl Cook “When a Microsecond Is an Eternity: High Performance Trading Systems in C++”",
+              "by": "CppCon",
+              "mins": 60
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why would a trading firm pay for a straighter cable or microwave towers?",
+              "options": [
+                "Because shorter paths and faster signals shave milliseconds, and being first to react can be worth a lot",
+                "Because cables look nicer",
+                "Because laws require it",
+                "To save electricity"
+              ],
+              "answer": 0,
+              "why": "In high-frequency trading, reacting faster than rivals to price changes is the business."
+            },
+            {
+              "q": "Why can microwave links beat fibre-optic cable over land?",
+              "options": [
+                "Microwaves carry more data",
+                "Fibre is illegal between cities",
+                "Signals travel faster through air than through glass, and towers can follow a straighter line",
+                "Microwaves never get interrupted by weather"
+              ],
+              "answer": 2,
+              "why": "Light in glass moves at about two-thirds of its speed in air, so radio through air wins on latency."
+            },
+            {
+              "q": "What is a common trick in ultra-low-latency software?",
+              "options": [
+                "Allocating lots of memory in the hot path",
+                "Keeping the hot path free of slow operations like memory allocation and system calls, and keeping data in cache",
+                "Adding more logging",
+                "Using the slowest compiler settings"
+              ],
+              "answer": 1,
+              "why": "When microseconds matter, anything that touches the OS or misses the cache is too slow."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is high-frequency trading?",
+              "back": "Automated trading where computers buy and sell in microseconds, so speed of networks and code decides profit."
+            },
+            {
+              "front": "What is the \"hot path\"?",
+              "back": "The small part of the code that runs on every important event and must be as fast as possible."
+            },
+            {
+              "front": "Why does the speed of light matter in finance?",
+              "back": "Over long distances, even light takes milliseconds, so physical routes and media set a hard limit on how fast prices can travel."
+            }
+          ],
+          "prompt": "Where else besides trading does shaving a millisecond matter, and where would it be pointless?"
+        },
+        {
+          "day": 20,
+          "title": "Quantum computing: a reality check",
+          "items": [
+            {
+              "type": "video",
+              "yt": "-UrdExQW0cs",
+              "title": "What makes quantum computers SO powerful?",
+              "by": "Veritasium",
+              "mins": 24
+            },
+            {
+              "type": "video",
+              "yt": "RQWpF2Gb-gU",
+              "title": "But what is quantum computing? (Grover's Algorithm)",
+              "by": "3Blue1Brown",
+              "mins": 37
+            },
+            {
+              "type": "video",
+              "yt": "yZ8WRLC2RT8",
+              "title": "Quantum Computing - Hype vs. reality | Field Notes",
+              "by": "Google Research",
+              "mins": 4
+            }
+          ],
+          "recall": [
+            {
+              "q": "Is a quantum computer just a much faster version of a normal computer?",
+              "options": [
+                "Yes, it runs every program faster",
+                "Yes, but only for games",
+                "No, it only beats ordinary computers on certain problems with special structure",
+                "No, it is always slower"
+              ],
+              "answer": 2,
+              "why": "Quantum speed-ups exist for specific tasks like factoring or simulating molecules, not for everyday software."
+            },
+            {
+              "q": "Why is Shor’s algorithm a worry for security?",
+              "options": [
+                "It could break widely used public-key encryption like RSA on a large enough quantum computer",
+                "It can guess any password instantly",
+                "It deletes data",
+                "It makes the internet slower"
+              ],
+              "answer": 0,
+              "why": "RSA relies on factoring being hard, which Shor’s algorithm makes easy for a big, reliable quantum computer."
+            },
+            {
+              "q": "What is the biggest practical obstacle to useful quantum computers today?",
+              "options": [
+                "There is not enough electricity",
+                "Qubits are fragile and noisy, so errors must be corrected using many physical qubits per useful one",
+                "Nobody knows how to program them at all",
+                "They are illegal"
+              ],
+              "answer": 1,
+              "why": "Decoherence and noise destroy quantum states quickly, so error correction is the main engineering challenge."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a qubit?",
+              "back": "The quantum version of a bit, which can be in a combination (superposition) of 0 and 1 until it is measured."
+            },
+            {
+              "front": "What is post-quantum cryptography?",
+              "back": "New encryption methods designed to resist attacks from future quantum computers, already being rolled out."
+            },
+            {
+              "front": "Why is \"tries every answer at once\" misleading?",
+              "back": "Measuring gives one random result; quantum algorithms work by arranging interference so wrong answers cancel out."
+            }
+          ],
+          "prompt": "Write one sentence you would say to a friend who claims quantum computers will soon replace laptops."
+        },
+        {
+          "day": 21,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Look back over the three weeks: draw (on paper) the path from a transistor to a running app, and mark where caches, the OS and the compiler fit in."
+        }
+      ]
+    }
+  ]
+}

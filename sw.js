@@ -1,7 +1,7 @@
 // Offline support: app shell cached on install, content cached as it is used.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = ['./', 'index.html', 'css/app.css', 'css/layout.css', 'js/app.js', 'js/util.js', 'js/store.js', 'js/srs.js', 'js/content.js', 'js/plan.js',
-  'js/components.js', 'js/views/today.js', 'js/views/papers.js', 'js/views/cases.js', 'js/views/recall.js', 'js/views/you.js', 'icon.svg', 'manifest.webmanifest'];
+  'js/components.js', 'js/listen.js', 'js/views/today.js', 'js/views/papers.js', 'js/views/cases.js', 'js/views/recall.js', 'js/views/you.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

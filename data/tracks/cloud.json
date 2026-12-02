@@ -1,0 +1,1605 @@
+{
+  "id": "cloud",
+  "title": "Cloud and distributed systems",
+  "field": "cloud",
+  "blurb": "Three weeks from a single packet to WhatsApp-scale systems: how the internet moves data, what is really inside \"the cloud\", and how giant services stay up (and why they sometimes fall over).",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "How the internet works",
+      "days": [
+        {
+          "day": 1,
+          "title": "Packets, IP and TCP",
+          "items": [
+            {
+              "type": "video",
+              "yt": "3QhU9jd03a0",
+              "title": "Computer Networks: Crash Course Computer Science #28",
+              "by": "CrashCourse",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "AEaKrq3SpW8",
+              "title": "The Internet: Crash Course Computer Science #29",
+              "by": "CrashCourse",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "eelvWAURfdI",
+              "title": "Network Layers Model (Networking Basics) - Computerphile",
+              "by": "Computerphile",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "IADOV8UZO34",
+              "title": "TCP a : Ensuring Your Data Gets There & in the Right Order! - Computerphile",
+              "by": "Computerphile",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "bW_BILl7n0Y",
+              "title": "What is the TCP 3-Way Handshake and Why Backend Engineers should understand it",
+              "by": "Hussein Nasser",
+              "mins": 12
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why does the internet split data into packets?",
+              "options": [
+                "So many conversations can share the same links, and each packet can take whatever route is free",
+                "Because cables can only carry one letter at a time",
+                "To make data secret",
+                "Because the internet was designed for email only"
+              ],
+              "answer": 0,
+              "why": "Packet switching shares the network efficiently and routes around failures, instead of reserving a whole line per call."
+            },
+            {
+              "q": "What is IP responsible for?",
+              "options": [
+                "Guaranteeing every packet arrives in order",
+                "Addressing packets and getting them, hop by hop, towards the right machine",
+                "Encrypting web pages",
+                "Showing web pages on screen"
+              ],
+              "answer": 1,
+              "why": "IP is best effort: it addresses and forwards packets but does not promise delivery."
+            },
+            {
+              "q": "What does TCP add on top of IP?",
+              "options": [
+                "Faster cables",
+                "Colourful web pages",
+                "Reliable, in-order delivery by numbering packets, acknowledging them and resending lost ones",
+                "Domain names"
+              ],
+              "answer": 2,
+              "why": "TCP turns an unreliable packet service into a dependable stream of bytes."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a packet?",
+              "back": "A small chunk of data with a header saying where it is from and where it is going."
+            },
+            {
+              "front": "What is the TCP three-way handshake?",
+              "back": "SYN, SYN-ACK, ACK: the client and server agree to talk and sync their starting sequence numbers before sending data."
+            },
+            {
+              "front": "TCP vs UDP?",
+              "back": "TCP is reliable and ordered but adds delay. UDP just sends packets with no guarantees, which suits live video, games and calls."
+            }
+          ],
+          "prompt": "Explain packet switching using a real-world analogy, such as sending a book chapter by chapter in separate envelopes."
+        },
+        {
+          "day": 2,
+          "title": "DNS: the internet’s phone book",
+          "items": [
+            {
+              "type": "video",
+              "yt": "UVR9lhUGAyU",
+              "title": "DNS Explained in 100 Seconds",
+              "by": "Fireship",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "uOfonONtIuk",
+              "title": "How DNS Works - Computerphile",
+              "by": "Computerphile",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "27r4Bzuj5NQ",
+              "title": "Everything You Need to Know About DNS: Crash Course System Design #4",
+              "by": "ByteByteGo",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "NiQTs9DbtW4",
+              "title": "What is DNS? (and how it makes the Internet work)",
+              "by": "NetworkChuck",
+              "mins": 24
+            },
+            {
+              "type": "video",
+              "yt": "7MT1F0O3_Yw",
+              "title": "DNS Cache Poisoning - Computerphile",
+              "by": "Computerphile",
+              "mins": 11
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does DNS do?",
+              "options": [
+                "Encrypts traffic",
+                "Turns human-friendly names like example.com into IP addresses computers can route to",
+                "Stores web pages",
+                "Speeds up your Wi-Fi"
+              ],
+              "answer": 1,
+              "why": "DNS is a giant distributed lookup system from names to addresses."
+            },
+            {
+              "q": "Why is DNS organised as a hierarchy (root, .com, example.com)?",
+              "options": [
+                "So no single server has to know every name; each level points to the next",
+                "To make names longer",
+                "Because computers like trees",
+                "To charge more money"
+              ],
+              "answer": 0,
+              "why": "Delegation spreads the work and the responsibility across millions of servers."
+            },
+            {
+              "q": "Why is caching so important in DNS?",
+              "options": [
+                "It makes names shorter",
+                "It hides your IP address",
+                "Most lookups are answered from a nearby cache instead of asking the root and other servers every time",
+                "It is not used in DNS"
+              ],
+              "answer": 2,
+              "why": "Caches with a time-to-live (TTL) keep DNS fast and stop the top-level servers from being swamped."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a DNS resolver?",
+              "back": "The server (often your ISP’s, or one like 1.1.1.1 or 8.8.8.8) that does the lookup chain on your behalf and caches the answers."
+            },
+            {
+              "front": "What is a TTL in DNS?",
+              "back": "Time to live: how long a DNS answer may be cached before it must be looked up again."
+            },
+            {
+              "front": "What is DNS cache poisoning?",
+              "back": "Tricking a resolver into caching a fake answer so users are sent to the wrong (attacker’s) address."
+            }
+          ],
+          "prompt": "Run \"nslookup\" or \"dig\" on a site you use daily. What did you learn about where it lives?"
+        },
+        {
+          "day": 3,
+          "title": "The cables under the sea",
+          "items": [
+            {
+              "type": "video",
+              "yt": "XE_FPEFpHt4",
+              "title": "Andrew Blum: What is the Internet, really?",
+              "by": "TED",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "aNuj1_8NDEc",
+              "title": "How Optical Fiber Connected the World",
+              "by": "Asianometry",
+              "mins": 18
+            },
+            {
+              "type": "video",
+              "yt": "AFt9le2ytW0",
+              "title": "The Hazardous Life of an Undersea Cable",
+              "by": "Asianometry",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "Pz5XRyo5fiw",
+              "title": "How A Million Miles Of Undersea Cables Power The Internet — And Now AI",
+              "by": "CNBC",
+              "mins": 22
+            }
+          ],
+          "recall": [
+            {
+              "q": "How does most internet traffic cross oceans?",
+              "options": [
+                "Through satellites",
+                "Through undersea fibre-optic cables",
+                "Through radio towers on ships",
+                "Through the power grid"
+              ],
+              "answer": 1,
+              "why": "Submarine cables carry the overwhelming majority of intercontinental data; satellites carry a small share."
+            },
+            {
+              "q": "How does an optical fibre carry data?",
+              "options": [
+                "As pulses of light bouncing along a thin strand of glass",
+                "As sound waves",
+                "As electric current in copper",
+                "As magnetic fields"
+              ],
+              "answer": 0,
+              "why": "Light kept inside the glass by total internal reflection carries data over thousands of kilometres with amplifiers along the way."
+            },
+            {
+              "q": "What most often damages undersea cables?",
+              "options": [
+                "Sharks biting them",
+                "Lightning",
+                "Ship anchors and fishing gear, plus earthquakes and landslides",
+                "Solar flares"
+              ],
+              "answer": 2,
+              "why": "Most faults are accidental damage from human activity near the coast, and special repair ships fix them."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a submarine cable?",
+              "back": "A fibre-optic cable laid on the seabed that links continents; a few hundred of them carry most international internet traffic."
+            },
+            {
+              "front": "What is a cable landing station?",
+              "back": "The building on the coast where an undersea cable comes ashore and connects to land networks."
+            },
+            {
+              "front": "Why does the internet feel \"wireless\" but is not?",
+              "back": "Wi-Fi and mobile only cover the last few hundred metres; everything beyond runs over fibre."
+            }
+          ],
+          "prompt": "India has landing stations in Mumbai and Chennai. Why might a country want many cables landing in many places?"
+        },
+        {
+          "day": 4,
+          "title": "The journey of a web request",
+          "items": [
+            {
+              "type": "video",
+              "yt": "AlkDbnbv7dk",
+              "title": "What happens when you type a URL into your browser?",
+              "by": "ByteByteGo",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "guvsH5OFizE",
+              "title": "The World Wide Web: Crash Course Computer Science #30",
+              "by": "CrashCourse",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "K2qV6VpfR7I",
+              "title": "The Journey of an HTTP request to the Backend | Backend Engineering Show",
+              "by": "Hussein Nasser",
+              "mins": 37
+            }
+          ],
+          "recall": [
+            {
+              "q": "What usually happens first when you type a new URL and press Enter?",
+              "options": [
+                "The page appears from your hard drive",
+                "The browser looks up the domain name with DNS to find the server’s IP address",
+                "The server sends you an email",
+                "Your computer restarts"
+              ],
+              "answer": 1,
+              "why": "Before anything can be sent, the browser needs to know which address to connect to."
+            },
+            {
+              "q": "What is HTTP?",
+              "options": [
+                "A programming language",
+                "A type of cable",
+                "The request-and-response protocol browsers and servers use to ask for and send web pages and data",
+                "A brand of router"
+              ],
+              "answer": 2,
+              "why": "A browser sends a request like GET /index.html and the server replies with a status code and content."
+            },
+            {
+              "q": "What does the S in HTTPS add?",
+              "options": [
+                "Speed",
+                "Encryption and proof of the server’s identity using TLS",
+                "Search",
+                "Social media links"
+              ],
+              "answer": 1,
+              "why": "TLS encrypts the conversation and uses certificates so you know you are really talking to that site."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a URL made of?",
+              "back": "A scheme (https), a host name (example.com), and a path (/page), plus optional query parameters."
+            },
+            {
+              "front": "What is an HTTP status code?",
+              "back": "A number in the response that says how it went: 200 OK, 404 not found, 500 server error."
+            },
+            {
+              "front": "What is TLS?",
+              "back": "Transport Layer Security: the protocol that encrypts web traffic and checks the server’s certificate."
+            }
+          ],
+          "prompt": "Open your browser’s developer tools, load a page, and count the requests. What surprised you?"
+        },
+        {
+          "day": 5,
+          "title": "CDNs: bringing content closer",
+          "items": [
+            {
+              "type": "video",
+              "yt": "RI9np1LWzqw",
+              "title": "What Is A CDN? How Does It Work?",
+              "by": "ByteByteGo",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "b4_6thkYZXs",
+              "title": "What is a CDN (Content Delivery Network)?",
+              "by": "Gaurav Sen",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "sExZim0S8nk",
+              "title": "Quick Guide: What Is Netflix Open Connect",
+              "by": "Netflix",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "djyt_mG3S60",
+              "title": "CDNs 101: An Introduction to Content Delivery Networks - Jake Ginnivan - NDC Oslo 2023",
+              "by": "NDC Conferences",
+              "mins": 53
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the main idea of a CDN?",
+              "options": [
+                "Keep copies of content on servers close to users, so data travels a shorter distance",
+                "Compress every website into one file",
+                "Replace DNS",
+                "Store data only in one huge central server"
+              ],
+              "answer": 0,
+              "why": "Distance means delay, so CDNs cache content at the edge, near the people requesting it."
+            },
+            {
+              "q": "Besides speed, what else do CDNs help with?",
+              "options": [
+                "Writing code",
+                "Absorbing traffic spikes and attacks so the origin server is not overwhelmed",
+                "Making screens brighter",
+                "Charging phones"
+              ],
+              "answer": 1,
+              "why": "Spreading load across many edge servers protects the origin and keeps sites up during surges or DDoS attacks."
+            },
+            {
+              "q": "Why does Netflix place its own servers inside internet providers’ networks?",
+              "options": [
+                "To spy on users",
+                "Because it is required by law",
+                "So popular shows stream from very close to viewers, saving long-distance bandwidth",
+                "To sell hardware"
+              ],
+              "answer": 2,
+              "why": "Open Connect boxes hold copies of popular titles right inside ISPs, so most streaming never crosses the wider internet."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a CDN?",
+              "back": "A content delivery network: many servers around the world that cache copies of content close to users."
+            },
+            {
+              "front": "What is the \"origin\" server?",
+              "back": "The original source of the content, which the CDN fetches from when its cache does not have something."
+            },
+            {
+              "front": "What is an edge location?",
+              "back": "A CDN data centre near users, often in the same city, that serves cached content."
+            }
+          ],
+          "prompt": "Why might a cricket match stream fine for millions in India while a small website crashes with a few thousand visitors?"
+        },
+        {
+          "day": 6,
+          "title": "Routing: how networks find each other",
+          "items": [
+            {
+              "type": "video",
+              "yt": "O6tCoD5c_U0",
+              "title": "BGP: Border Gateway Protocol - Computerphile",
+              "by": "Computerphile",
+              "mins": 16
+            },
+            {
+              "type": "video",
+              "yt": "BQEuD-o3vqg",
+              "title": "Internet Exchange Points (IX / IXP) - What are they and why should you care?",
+              "by": "Chris Grundemann",
+              "mins": 20
+            },
+            {
+              "type": "video",
+              "yt": "nKVML4YaBqs",
+              "title": "TCP b : Additive Increase Multiplicative Decrease & 'Slow Start' - Computerphile",
+              "by": "Computerphile",
+              "mins": 26
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does BGP do?",
+              "options": [
+                "Encrypts emails",
+                "Lets the separate networks that make up the internet announce which addresses they can reach",
+                "Assigns domain names",
+                "Speeds up hard drives"
+              ],
+              "answer": 1,
+              "why": "BGP is how tens of thousands of independent networks tell each other \"send traffic for these addresses to me\"."
+            },
+            {
+              "q": "What is an internet exchange point (IXP)?",
+              "options": [
+                "A shop that sells routers",
+                "A place where many networks connect directly to swap traffic locally instead of sending it the long way",
+                "A type of cable",
+                "A government website"
+              ],
+              "answer": 1,
+              "why": "IXPs keep local traffic local, which cuts cost and latency."
+            },
+            {
+              "q": "How does TCP avoid overloading the network?",
+              "options": [
+                "It sends everything as fast as possible",
+                "It asks the user to wait",
+                "It starts slowly, speeds up while things go well, and backs off sharply when packets are lost",
+                "It never resends lost data"
+              ],
+              "answer": 2,
+              "why": "Congestion control lets millions of connections share links without the whole internet collapsing."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is an autonomous system (AS)?",
+              "back": "A network run by one organisation, such as an ISP or a big company, that uses BGP to connect to others."
+            },
+            {
+              "front": "Why is BGP said to run on trust?",
+              "back": "Networks largely believe each other’s announcements, so a mistake or a lie can misdirect traffic for large parts of the internet."
+            },
+            {
+              "front": "What is congestion control?",
+              "back": "TCP’s way of adjusting its sending rate to what the network can handle, backing off when packets are lost."
+            }
+          ],
+          "prompt": "The internet has no central controller. What keeps it working anyway?"
+        },
+        {
+          "day": 7,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Catch up on anything missed, then run \"traceroute\" (tracert on Windows) to a website abroad and see how many hops your packets take."
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Inside the cloud",
+      "days": [
+        {
+          "day": 8,
+          "title": "What cloud computing really is",
+          "items": [
+            {
+              "type": "video",
+              "yt": "4Wa5DivljOM",
+              "title": "Why you're addicted to cloud computing",
+              "by": "Fireship",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "phLPKVx3Cl4",
+              "title": "What is Cloud Architecture? Understanding SaaS, IaaS, Cloud Delivery Models & More",
+              "by": "IBM Technology",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "sUoeVhbp4cQ",
+              "title": "What is Hybrid Cloud?",
+              "by": "IBM Technology",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "JIbIYCM48to",
+              "title": "Top 50+ AWS Services Explained in 10 Minutes",
+              "by": "Fireship",
+              "mins": 12
+            },
+            {
+              "type": "video",
+              "yt": "1pBuwKwaHp0",
+              "title": "Cloud Computing in the Year 2020",
+              "by": "Fireship",
+              "mins": 13
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is cloud computing, at its simplest?",
+              "options": [
+                "Storing data in the sky",
+                "Renting computing, storage and services over the internet from someone else’s data centres, paying for what you use",
+                "A new kind of CPU",
+                "Free software"
+              ],
+              "answer": 1,
+              "why": "\"The cloud is just someone else’s computer\", rented on demand instead of bought up front."
+            },
+            {
+              "q": "What is the difference between IaaS and SaaS?",
+              "options": [
+                "IaaS rents you raw machines and storage; SaaS gives you a finished app like Gmail",
+                "They are the same",
+                "SaaS is only for hardware",
+                "IaaS is only for phones"
+              ],
+              "answer": 0,
+              "why": "The higher up the stack, the more the provider manages for you."
+            },
+            {
+              "q": "Why did startups love the cloud?",
+              "options": [
+                "It is always cheaper in every case",
+                "Servers became illegal to own",
+                "They could start small with no hardware and scale up in minutes when users arrived",
+                "It removed the need for programmers"
+              ],
+              "answer": 2,
+              "why": "Turning big up-front hardware costs into small pay-as-you-go bills lowered the barrier to starting."
+            }
+          ],
+          "cards": [
+            {
+              "front": "IaaS, PaaS, SaaS?",
+              "back": "Infrastructure (rent virtual machines), Platform (deploy code, provider runs the rest), Software (use a finished app)."
+            },
+            {
+              "front": "What is elasticity?",
+              "back": "Being able to add or remove computing capacity quickly as demand changes."
+            },
+            {
+              "front": "What is a region in the cloud?",
+              "back": "A geographic area (like Mumbai) with one or more data centres where you choose to run your services."
+            }
+          ],
+          "prompt": "Which apps on your phone do you think run in the cloud, and what would break if it went down?"
+        },
+        {
+          "day": 9,
+          "title": "Inside a data centre",
+          "items": [
+            {
+              "type": "video",
+              "yt": "Amow8BJm5Go",
+              "title": "What is a Data Center?",
+              "by": "Google Cloud Tech",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "zDAYZU4A3w0",
+              "title": "Google Data Center 360° Tour",
+              "by": "Google Cloud Tech",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "kd33UVZhnAA",
+              "title": "Google Data Center Security: 6 Layers Deep",
+              "by": "Google Cloud Tech",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "Y_8P3wzxsqY",
+              "title": "Data Center Power Flow: From Utility Grid to Server Rack",
+              "by": "MEP Academy",
+              "mins": 8
+            },
+            {
+              "type": "video",
+              "yt": "z0o9xwV-Ohg",
+              "title": "How AI Data Centers Work GPUs Power and Cooling Explained",
+              "by": "MEP Academy",
+              "mins": 14
+            },
+            {
+              "type": "video",
+              "yt": "tJYSzc7YkY0",
+              "title": "The Big Data Center Water Problem",
+              "by": "Asianometry",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "Ag2L5RY9CHI",
+              "title": "Why Microsoft left dozens of servers on the ocean floor for two years",
+              "by": "CNET",
+              "mins": 6
+            }
+          ],
+          "recall": [
+            {
+              "q": "What are the two biggest physical challenges of running a data centre?",
+              "options": [
+                "Paint and furniture",
+                "Getting enough power in and getting the heat out",
+                "Finding enough keyboards",
+                "Choosing a logo"
+              ],
+              "answer": 1,
+              "why": "Every watt a server uses becomes heat, so power and cooling dominate data centre design."
+            },
+            {
+              "q": "Why do data centres have batteries and generators?",
+              "options": [
+                "To keep servers running through a power cut until backup power takes over",
+                "To charge staff phones",
+                "To power the lights only",
+                "Because servers run on batteries"
+              ],
+              "answer": 0,
+              "why": "UPS batteries bridge the seconds until diesel generators start, so servers never lose power."
+            },
+            {
+              "q": "Why are AI data centres pushing toward liquid cooling?",
+              "options": [
+                "Liquid is cheaper than air",
+                "It looks impressive",
+                "Racks full of GPUs produce so much heat that air alone cannot carry it away fast enough",
+                "Regulations forbid fans"
+              ],
+              "answer": 2,
+              "why": "Liquid carries heat far better than air, which matters as power per rack climbs."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a rack?",
+              "back": "A tall metal frame holding dozens of servers, with power and network cables, lined up in rows in a data centre."
+            },
+            {
+              "front": "What is PUE?",
+              "back": "Power usage effectiveness: total facility power divided by power used by computers. Closer to 1.0 is better."
+            },
+            {
+              "front": "Why are data centres built near cheap power and cool climates?",
+              "back": "Electricity and cooling are their biggest running costs."
+            }
+          ],
+          "prompt": "Data centres are being built fast in India. What would you check before choosing where to put one?"
+        },
+        {
+          "day": 10,
+          "title": "Virtual machines and containers",
+          "items": [
+            {
+              "type": "video",
+              "yt": "GIdVRB5yNsk",
+              "title": "Virtual Machines Power the Cloud - Computerphile",
+              "by": "Computerphile",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "LMAEbB2a50M",
+              "title": "What is a Hypervisor?",
+              "by": "IBM Technology",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "Gjnup-PuquQ",
+              "title": "Docker in 100 Seconds",
+              "by": "Fireship",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "wW9CAH9nSLs",
+              "title": "The future of Linux Containers",
+              "by": "dotcloudtv",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "8fi7uSYlOdc",
+              "title": "Containers From Scratch • Liz Rice • GOTO 2018",
+              "by": "GOTO Conferences",
+              "mins": 43
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does a hypervisor do?",
+              "options": [
+                "Speeds up the internet",
+                "Lets one physical machine run several virtual machines, each thinking it has its own hardware",
+                "Compiles code",
+                "Stores passwords"
+              ],
+              "answer": 1,
+              "why": "Virtualisation is what lets cloud providers slice big servers into many rentable machines."
+            },
+            {
+              "q": "How is a container different from a virtual machine?",
+              "options": [
+                "Containers share the host’s operating system kernel, so they are much lighter and start in moments",
+                "Containers include a full separate operating system",
+                "Containers only run on Windows",
+                "There is no difference"
+              ],
+              "answer": 0,
+              "why": "A VM virtualises hardware; a container just isolates processes on a shared kernel."
+            },
+            {
+              "q": "What problem did Docker make easy to solve?",
+              "options": [
+                "Making laptops faster",
+                "Writing CSS",
+                "\"It works on my machine\": packaging an app with everything it needs so it runs the same anywhere",
+                "Sending email"
+              ],
+              "answer": 2,
+              "why": "A container image bundles the code and its dependencies, so dev, test and production behave alike."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a virtual machine?",
+              "back": "A software-made computer with its own operating system, running on shared physical hardware."
+            },
+            {
+              "front": "What is a container image?",
+              "back": "A packaged snapshot of an app and its dependencies that can be started as a container anywhere."
+            },
+            {
+              "front": "What Linux features make containers work?",
+              "back": "Namespaces (what a process can see) and cgroups (how much CPU and memory it can use)."
+            }
+          ],
+          "prompt": "When would you choose a full virtual machine over a container?"
+        },
+        {
+          "day": 11,
+          "title": "Kubernetes in plain words",
+          "items": [
+            {
+              "type": "video",
+              "yt": "PziYflu8cB8",
+              "title": "Kubernetes Explained in 100 Seconds",
+              "by": "Fireship",
+              "mins": 2
+            },
+            {
+              "type": "video",
+              "yt": "3I9PkvZ80BQ",
+              "title": "The Illustrated Children's Guide to Kubernetes",
+              "by": "CNCF [Cloud Native Computing Foundation]",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "BE77h7dmoQU",
+              "title": "Kubernetes: The Documentary [PART 1]",
+              "by": "CultRepo",
+              "mins": 25
+            },
+            {
+              "type": "video",
+              "yt": "318elIq37PE",
+              "title": "Kubernetes: The Documentary [PART 2]",
+              "by": "CultRepo",
+              "mins": 31
+            }
+          ],
+          "recall": [
+            {
+              "q": "What problem does Kubernetes solve?",
+              "options": [
+                "Writing code for you",
+                "Running and managing many containers across many machines: placing them, restarting them and scaling them",
+                "Replacing the internet",
+                "Designing chips"
+              ],
+              "answer": 1,
+              "why": "Once you have hundreds of containers, you need a system to schedule and heal them automatically."
+            },
+            {
+              "q": "What does it mean that Kubernetes is \"declarative\"?",
+              "options": [
+                "You describe the state you want, and it keeps working to make reality match",
+                "You must type every command by hand",
+                "It only reads documentation",
+                "It cannot be changed once set up"
+              ],
+              "answer": 0,
+              "why": "You say \"I want 5 copies running\"; if one dies, Kubernetes notices and starts another."
+            },
+            {
+              "q": "Where did Kubernetes come from?",
+              "options": [
+                "A university assignment",
+                "Amazon’s retail site",
+                "Google, inspired by its internal cluster system Borg, and released as open source",
+                "Microsoft Windows"
+              ],
+              "answer": 2,
+              "why": "Google open-sourced it in 2014, and it is now run by the Cloud Native Computing Foundation."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a pod?",
+              "back": "The smallest unit Kubernetes runs: one or more containers that share a network address and storage."
+            },
+            {
+              "front": "What is container orchestration?",
+              "back": "Automatically deploying, scaling, networking and healing containers across a cluster of machines."
+            },
+            {
+              "front": "What is a cluster?",
+              "back": "A group of machines (nodes) managed together, with a control plane deciding what runs where."
+            }
+          ],
+          "prompt": "Why do you think Google gave Kubernetes away for free?"
+        },
+        {
+          "day": 12,
+          "title": "Serverless",
+          "items": [
+            {
+              "type": "video",
+              "yt": "vxJobGtqKVM",
+              "title": "What is Serverless?",
+              "by": "IBM Technology",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "W_VV2Fx32_Y",
+              "title": "Serverless Computing in 100 Seconds",
+              "by": "Fireship",
+              "mins": 17
+            },
+            {
+              "type": "video",
+              "yt": "BIRv2FnHJAg",
+              "title": "How AWS’s Firecracker virtual machines work",
+              "by": "Amazon Science",
+              "mins": 21
+            },
+            {
+              "type": "video",
+              "yt": "qQk94CjRvIs",
+              "title": "Serverless was a big mistake... says Amazon",
+              "by": "Fireship",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "SCIfWhAheVw",
+              "title": "when your serverless computing bill goes parabolic...",
+              "by": "Fireship",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "yOP5-3_WFus",
+              "title": "Is \"edge\" computing really faster?",
+              "by": "Fireship",
+              "mins": 8
+            }
+          ],
+          "recall": [
+            {
+              "q": "Does \"serverless\" mean there are no servers?",
+              "options": [
+                "Yes, code runs in the user’s browser only",
+                "No, there are servers, but the provider manages them and you just upload functions",
+                "Yes, it runs on satellites",
+                "No, you must buy your own servers"
+              ],
+              "answer": 1,
+              "why": "Serverless hides the servers: you pay per request and the provider handles scaling."
+            },
+            {
+              "q": "What is a \"cold start\"?",
+              "options": [
+                "The delay when a function has to be started fresh because no warm copy is ready",
+                "A server that overheats",
+                "Turning on a computer in winter",
+                "A type of database"
+              ],
+              "answer": 0,
+              "why": "If a function has not run recently, the platform must spin up an environment first, adding latency."
+            },
+            {
+              "q": "When can serverless become a bad deal?",
+              "options": [
+                "For tiny hobby projects",
+                "Never; it is always cheapest",
+                "For steady, heavy workloads, where always-on servers can be much cheaper than paying per call",
+                "When you use HTTPS"
+              ],
+              "answer": 2,
+              "why": "Pay-per-use is great for spiky or small loads but can cost more than reserved machines for constant traffic."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is serverless computing?",
+              "back": "Running code as small functions triggered by events, with the provider handling servers and scaling. AWS Lambda is the classic example."
+            },
+            {
+              "front": "What is Firecracker?",
+              "back": "AWS’s lightweight virtual machine technology that starts tiny, isolated VMs fast enough to run Lambda functions."
+            },
+            {
+              "front": "What is edge computing?",
+              "back": "Running code on servers close to users, such as in CDN locations, to cut latency."
+            }
+          ],
+          "prompt": "Think of a small app you would like to build. Would you use serverless for it? Why or why not?"
+        },
+        {
+          "day": 13,
+          "title": "How AWS was born",
+          "items": [
+            {
+              "type": "video",
+              "yt": "moECYs9sH4g",
+              "title": "AWS re:Invent 2024 - Andy Jassy Returns to re:Invent and its Origin Story",
+              "by": "Amazon Web Services",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "APvj15_YCqk",
+              "title": "Amazon Web Services",
+              "by": "Acquired",
+              "mins": 60,
+              "start": 0,
+              "end": 3600
+            }
+          ],
+          "recall": [
+            {
+              "q": "Where did the idea for AWS come from?",
+              "options": [
+                "A government contract",
+                "Amazon’s own struggle to build infrastructure quickly, which led it to turn shared internal services into a product",
+                "A university lab",
+                "A bet with Google"
+              ],
+              "answer": 1,
+              "why": "Amazon realised its teams kept rebuilding the same plumbing, and other companies had the same problem."
+            },
+            {
+              "q": "Which early AWS services set the pattern for the cloud?",
+              "options": [
+                "Email and chat",
+                "Games and music",
+                "S3 for storage and EC2 for renting virtual servers",
+                "Maps and search"
+              ],
+              "answer": 2,
+              "why": "Storage and compute on demand, paid by usage, launched in 2006 and defined the industry."
+            },
+            {
+              "q": "Why was AWS such a big deal for Amazon’s business?",
+              "options": [
+                "It became a very large and profitable business in its own right",
+                "It replaced the online store",
+                "It made books cheaper",
+                "It was a loss Amazon hid"
+              ],
+              "answer": 0,
+              "why": "AWS grew into the world’s largest cloud provider and a major source of Amazon’s operating profit."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is S3?",
+              "back": "Amazon Simple Storage Service: store any amount of files (\"objects\") over the internet, paying per gigabyte. Launched in 2006."
+            },
+            {
+              "front": "What is EC2?",
+              "back": "Elastic Compute Cloud: rent virtual servers by the hour (now by the second). Launched in 2006."
+            },
+            {
+              "front": "Who are the big three cloud providers?",
+              "back": "Amazon Web Services, Microsoft Azure and Google Cloud."
+            }
+          ],
+          "prompt": "AWS began as internal tools. What tool you use in competitive programming or college could become a product for others?"
+        },
+        {
+          "day": 14,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Catch up on anything missed. Then install Docker (or try an online playground) and run \"docker run hello-world\"; write down what happened step by step."
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Scale",
+      "days": [
+        {
+          "day": 15,
+          "title": "WhatsApp and Discord: tiny teams, huge scale",
+          "items": [
+            {
+              "type": "video",
+              "yt": "c12cYAUTXXs",
+              "title": "Erlang Factory 2014 - That's 'Billion' with a 'B': Scaling to the Next Level at WhatsApp",
+              "by": "Erlang Solutions",
+              "mins": 49
+            },
+            {
+              "type": "video",
+              "yt": "R7t7zca8SyM",
+              "title": "Elixir in 100 Seconds",
+              "by": "Fireship",
+              "mins": 3
+            },
+            {
+              "type": "video",
+              "yt": "O3PwuzCvAjI",
+              "title": "How Discord Stores TRILLIONS of Messages",
+              "by": "ByteByteGo",
+              "mins": 7
+            }
+          ],
+          "recall": [
+            {
+              "q": "What helped WhatsApp serve hundreds of millions of users with a very small engineering team?",
+              "options": [
+                "Hiring thousands of contractors",
+                "Simple design, a few powerful servers each holding huge numbers of connections, and Erlang’s built-in support for concurrency",
+                "Running everything on phones only",
+                "Avoiding servers entirely"
+              ],
+              "answer": 1,
+              "why": "Keeping the system simple and choosing tools built for massive concurrency let a tiny team scale far."
+            },
+            {
+              "q": "Why is Erlang (and Elixir, which runs on the same virtual machine) suited to chat systems?",
+              "options": [
+                "It was designed for telephone switches, with lightweight processes and recovery from failures built in",
+                "It is the fastest language for maths",
+                "It only runs on Macs",
+                "It has no bugs"
+              ],
+              "answer": 0,
+              "why": "Erlang came from Ericsson’s phone systems, where millions of concurrent calls and staying up were the goal."
+            },
+            {
+              "q": "What usually forces a company like Discord to change databases?",
+              "options": [
+                "The logo changes",
+                "Developers get bored",
+                "Growth makes the old system too slow or hard to operate at the new scale",
+                "Databases expire after five years"
+              ],
+              "answer": 2,
+              "why": "Systems that work fine at one scale often hit limits in latency or maintenance at a hundred times the load."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is concurrency?",
+              "back": "Handling many tasks that are in progress at the same time, such as millions of open chat connections."
+            },
+            {
+              "front": "Why does Erlang say \"let it crash\"?",
+              "back": "Small isolated processes are allowed to fail and are restarted by supervisors, instead of trying to prevent every error."
+            },
+            {
+              "front": "Why do chat apps keep connections open?",
+              "back": "So the server can push new messages instantly instead of the phone asking again and again."
+            }
+          ],
+          "prompt": "WhatsApp had about 50 engineers when Facebook bought it. What does that tell you about simplicity versus team size?"
+        },
+        {
+          "day": 16,
+          "title": "Netflix: designing for failure",
+          "items": [
+            {
+              "type": "video",
+              "yt": "CZ3wIuvmHeM",
+              "title": "Mastering Chaos - A Netflix Guide to Microservices",
+              "by": "InfoQ",
+              "mins": 53
+            },
+            {
+              "type": "video",
+              "yt": "TByRaraQqW4",
+              "title": "How Search Really Works",
+              "by": "ByteByteGo",
+              "mins": 9
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the idea behind Netflix’s Chaos Monkey?",
+              "options": [
+                "Testing new shows on random users",
+                "Deliberately killing servers in production so engineers are forced to build systems that survive failures",
+                "Encrypting video files",
+                "Choosing thumbnails automatically"
+              ],
+              "answer": 1,
+              "why": "If failure is routine, systems get designed to handle it, so real outages hurt less."
+            },
+            {
+              "q": "What are microservices?",
+              "options": [
+                "An app built as many small services that each do one job and talk over the network",
+                "Very small computers",
+                "Services that cost very little",
+                "Apps for smartwatches"
+              ],
+              "answer": 0,
+              "why": "Microservices let many teams deploy independently, at the cost of more network calls and failure modes."
+            },
+            {
+              "q": "What does a search engine build so it can answer queries in milliseconds?",
+              "options": [
+                "A copy of every page sorted by date",
+                "A list of every user",
+                "An index that maps words to the pages containing them, built ahead of time from crawled pages",
+                "Nothing; it reads the whole web each time"
+              ],
+              "answer": 2,
+              "why": "Crawling and indexing happen in advance, so a query only has to look up and rank precomputed lists."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is chaos engineering?",
+              "back": "Deliberately injecting failures into systems to find weaknesses before real outages do."
+            },
+            {
+              "front": "What is a cascading failure?",
+              "back": "One part failing and overloading others, which then fail too, spreading through the system."
+            },
+            {
+              "front": "What is a circuit breaker in software?",
+              "back": "A pattern that stops calling a failing service for a while so the failure does not spread."
+            }
+          ],
+          "prompt": "Would you dare to break your own production system on purpose? What would you need in place first?"
+        },
+        {
+          "day": 17,
+          "title": "Databases and the CAP idea",
+          "items": [
+            {
+              "type": "video",
+              "yt": "kkeFE6iRfMM",
+              "title": "How To Choose The Right Database?",
+              "by": "ByteByteGo",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "_1IKwnbscQU",
+              "title": "7 Must-know Strategies to Scale Your Database",
+              "by": "ByteByteGo",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "5faMjKuB9bc",
+              "title": "What is DATABASE SHARDING?",
+              "by": "Gaurav Sen",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "zaRkONvyGr8",
+              "title": "What is CONSISTENT HASHING and Where is it used?",
+              "by": "Gaurav Sen",
+              "mins": 11
+            },
+            {
+              "type": "video",
+              "yt": "BHqjEjzAicA",
+              "title": "CAP Theorem Simplified",
+              "by": "ByteByteGo",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "oeycOVX70aE",
+              "title": "Distributed Systems 8.2: Google's Spanner",
+              "by": "Martin Kleppmann",
+              "mins": 19
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does the CAP idea say about a distributed database during a network partition?",
+              "options": [
+                "It can be fast and cheap",
+                "It must choose between staying consistent and staying available",
+                "It must shut down completely",
+                "It automatically fixes the network"
+              ],
+              "answer": 1,
+              "why": "When nodes cannot talk, you either refuse some requests (consistency) or answer with possibly stale data (availability)."
+            },
+            {
+              "q": "What is sharding?",
+              "options": [
+                "Splitting a big database across many machines, each holding part of the data",
+                "Deleting old data",
+                "Encrypting a database",
+                "Backing up to tape"
+              ],
+              "answer": 0,
+              "why": "Sharding spreads data and load, so no single machine has to hold or serve everything."
+            },
+            {
+              "q": "Why use consistent hashing to place data on servers?",
+              "options": [
+                "It makes data secret",
+                "It sorts data alphabetically",
+                "When a server is added or removed, only a small fraction of keys need to move",
+                "It doubles storage"
+              ],
+              "answer": 2,
+              "why": "Ordinary modulo hashing reshuffles almost everything when the server count changes; consistent hashing does not."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is replication?",
+              "back": "Keeping copies of the same data on several machines for safety and to serve more reads."
+            },
+            {
+              "front": "SQL vs NoSQL in one line?",
+              "back": "SQL databases use tables with strict schemas and powerful joins; NoSQL databases trade some of that for flexible data models and easier horizontal scaling."
+            },
+            {
+              "front": "What is a network partition?",
+              "back": "When parts of a distributed system cannot reach each other, even though each part is still running."
+            }
+          ],
+          "prompt": "Your bank balance and your Instagram like count: which one needs strong consistency, and why?"
+        },
+        {
+          "day": 18,
+          "title": "Caching and load balancing",
+          "items": [
+            {
+              "type": "video",
+              "yt": "dGAgxozNWFE",
+              "title": "Cache Systems Every Developer Should Know",
+              "by": "ByteByteGo",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "wh98s0XhMmQ",
+              "title": "Caching Pitfalls Every Developer Should Know",
+              "by": "ByteByteGo",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "z_NbVtbgBJw",
+              "title": "What Is Redis Really About? Why Is It So Popular?",
+              "by": "ByteByteGo",
+              "mins": 9
+            },
+            {
+              "type": "video",
+              "yt": "LQuuoHTyYz8",
+              "title": "What is a LOAD BALANCER really about?",
+              "by": "ByteByteGo",
+              "mins": 7
+            },
+            {
+              "type": "video",
+              "yt": "xo5V9g9joFs",
+              "title": "Proxy vs Reverse Proxy vs Load Balancer | Simply Explained",
+              "by": "TechWorld with Nana",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "K0Ta65OqQkY",
+              "title": "What is LOAD BALANCING?",
+              "by": "Gaurav Sen",
+              "mins": 14
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why put a cache like Redis in front of a database?",
+              "options": [
+                "To make the database bigger",
+                "To answer frequent requests from fast memory instead of hitting the slower database every time",
+                "To encrypt data",
+                "To replace backups"
+              ],
+              "answer": 1,
+              "why": "Caches serve hot data in microseconds and take most of the read load off the database."
+            },
+            {
+              "q": "What is the hardest part of caching?",
+              "options": [
+                "Buying memory",
+                "Knowing when cached data is stale and must be updated or thrown away",
+                "Choosing a name",
+                "Writing the first version"
+              ],
+              "answer": 1,
+              "why": "Cache invalidation is famously hard: serve stale data and users see wrong answers."
+            },
+            {
+              "q": "What does a load balancer do?",
+              "options": [
+                "Spreads incoming requests across many servers and stops sending to ones that are unhealthy",
+                "Balances the weight of server racks",
+                "Measures electricity",
+                "Compresses images"
+              ],
+              "answer": 0,
+              "why": "Load balancers let you add servers horizontally and survive individual server failures."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a cache stampede?",
+              "back": "When a popular cached item expires and many requests hit the database at once to rebuild it."
+            },
+            {
+              "front": "What is a reverse proxy?",
+              "back": "A server that sits in front of your backend servers and receives client requests on their behalf, often doing load balancing, TLS and caching."
+            },
+            {
+              "front": "Horizontal vs vertical scaling?",
+              "back": "Vertical: buy a bigger machine. Horizontal: add more machines and spread the load."
+            }
+          ],
+          "prompt": "Where have you used caching in competitive programming (memoisation)? How is it like caching in web systems?"
+        },
+        {
+          "day": 19,
+          "title": "Famous outages",
+          "items": [
+            {
+              "type": "video",
+              "yt": "-wMU8vmfaYo",
+              "title": "Why was Facebook down for five hours?",
+              "by": "Ben Eater",
+              "mins": 31
+            },
+            {
+              "type": "video",
+              "yt": "4yDm6xNeYas",
+              "title": "Some bad code just broke a billion Windows machines",
+              "by": "Fireship",
+              "mins": 4
+            },
+            {
+              "type": "video",
+              "yt": "ey0HsdZSpoc",
+              "title": "How a Tiny Bug Crashed AWS | DynamoDB us-east-1 Outage Explained",
+              "by": "ByteMonk",
+              "mins": 13
+            },
+            {
+              "type": "video",
+              "yt": "tF_4baiIUiQ",
+              "title": "The entire internet just crashed... again",
+              "by": "Fireship",
+              "mins": 3
+            }
+          ],
+          "recall": [
+            {
+              "q": "In the 2021 Facebook outage, what went wrong at the network level?",
+              "options": [
+                "A hacker stole the servers",
+                "A configuration change cut Facebook’s data centres off and its routes vanished from BGP, so the rest of the internet could not find it",
+                "All its hard drives failed at once",
+                "The domain name expired"
+              ],
+              "answer": 1,
+              "why": "With its routes withdrawn, Facebook’s DNS servers became unreachable and its apps disappeared from the internet."
+            },
+            {
+              "q": "What made the 2024 CrowdStrike incident so widespread?",
+              "options": [
+                "A faulty update to security software running deep in the Windows kernel was pushed to millions of machines at once",
+                "A virus spread by email",
+                "A power cut in one city",
+                "An undersea cable was cut"
+              ],
+              "answer": 0,
+              "why": "Code running in the kernel can crash the whole machine, and a simultaneous global rollout meant no gradual warning."
+            },
+            {
+              "q": "What is a common lesson from big cloud outages?",
+              "options": [
+                "Never use computers",
+                "Outages only happen to small companies",
+                "Roll changes out gradually and avoid hidden single points of failure that many services quietly depend on",
+                "Always deploy on Fridays"
+              ],
+              "answer": 2,
+              "why": "Staged rollouts and understanding shared dependencies (like one region or one DNS system) limit the blast radius."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is a single point of failure?",
+              "back": "One component whose failure brings down the whole system."
+            },
+            {
+              "front": "What is a staged (canary) rollout?",
+              "back": "Releasing a change to a small slice of machines or users first, watching for problems, then expanding."
+            },
+            {
+              "front": "What is blast radius?",
+              "back": "How much of a system or how many users are affected when something fails."
+            }
+          ],
+          "prompt": "Pick one outage from today. If you were the engineer, what single safeguard would you have added?"
+        },
+        {
+          "day": 20,
+          "title": "How to think about system design",
+          "items": [
+            {
+              "type": "video",
+              "yt": "i7twT3x5yv8",
+              "title": "System Design Interview: A Step-By-Step Guide",
+              "by": "ByteByteGo",
+              "mins": 10
+            },
+            {
+              "type": "video",
+              "yt": "BTjxUS_PylA",
+              "title": "8 Most Important System Design Concepts You Should Know",
+              "by": "ByteByteGo",
+              "mins": 6
+            },
+            {
+              "type": "video",
+              "yt": "lTAcCNbJ7KE",
+              "title": "What Are Microservices Really All About? (And When Not To Use It)",
+              "by": "ByteByteGo",
+              "mins": 5
+            },
+            {
+              "type": "video",
+              "yt": "SVOrURyOu_U",
+              "title": "Designing Data-intensive Applications with Martin Kleppmann",
+              "by": "The Pragmatic Engineer",
+              "mins": 40,
+              "start": 0,
+              "end": 2400
+            }
+          ],
+          "recall": [
+            {
+              "q": "What should you do first when designing a system?",
+              "options": [
+                "Pick the trendiest database",
+                "Clarify the requirements and rough scale: who uses it, how much, and what matters most",
+                "Draw the logo",
+                "Write all the code"
+              ],
+              "answer": 1,
+              "why": "Design follows from requirements: a chat app for 100 people and one for a billion are different problems."
+            },
+            {
+              "q": "Why is \"it depends\" the honest answer to many design questions?",
+              "options": [
+                "Every choice trades something off, such as consistency against availability or simplicity against scale",
+                "Engineers do not know anything",
+                "There is always one perfect answer",
+                "Computers are random"
+              ],
+              "answer": 0,
+              "why": "Good design is about choosing which trade-offs fit the problem, and saying why."
+            },
+            {
+              "q": "When are microservices usually a bad idea?",
+              "options": [
+                "For huge companies",
+                "For any company using the cloud",
+                "For a small team and a young product, where a single well-structured app is simpler to build and run",
+                "Never"
+              ],
+              "answer": 2,
+              "why": "Microservices solve organisational scaling problems and add complexity that small teams rarely need."
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is back-of-the-envelope estimation?",
+              "back": "Rough calculations of users, requests per second and storage to see what scale a design must handle."
+            },
+            {
+              "front": "What are the three goals Kleppmann names for data systems?",
+              "back": "Reliability (works correctly even when things fail), scalability (copes with growth) and maintainability (easy to change)."
+            },
+            {
+              "front": "Monolith vs microservices?",
+              "back": "A monolith is one deployable app. Microservices split it into many small services that are deployed independently."
+            }
+          ],
+          "prompt": "Sketch how you would design a simple contest leaderboard for 100,000 participants. Where are the bottlenecks?"
+        },
+        {
+          "day": 21,
+          "title": "Catch-up day",
+          "catchup": true,
+          "items": [],
+          "prompt": "Look back over the three weeks: trace a WhatsApp message from your phone to your friend’s, naming every layer you now know (packets, DNS, cables, data centres, servers, databases)."
+        }
+      ]
+    }
+  ]
+}

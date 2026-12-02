@@ -7,6 +7,7 @@ import { casesView, caseView } from './views/cases.js';
 import { recallView } from './views/recall.js';
 import { youView, tracksView, libraryView, timelineView, journalView, settingsView, applyTheme } from './views/you.js';
 import { dueIds } from './srs.js';
+import { stopSpeaking } from './listen.js';
 
 const routes = [
   [/^\/?$/, todayView, 'today'],
@@ -33,6 +34,7 @@ async function render() {
   if (typeof cleanup === 'function') { try { cleanup(); } catch { } }
   cleanup = null;
   stopAllVideos();
+  stopSpeaking();
   const match = routes.map(([re, view, tab]) => [path.match(re), view, tab]).find(([m]) => m);
   const root = h('div', { class: 'view' });
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === (match?.[2] || '')));

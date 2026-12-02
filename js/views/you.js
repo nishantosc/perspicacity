@@ -2,6 +2,7 @@ import { h, icon, md, toast, todayKey, addDays, FIELDS, fieldChip, fmtMins, esc 
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { deckStats } from '../srs.js';
+import { voices, canSpeak, speakOnce } from '../listen.js';
 
 // ---------- You: level, heatmap, map of computing, links ----------
 export async function youView(root) {
@@ -216,6 +217,7 @@ export function settingsView(root) {
   const code = h('textarea', { 'aria-label': 'Progress code', placeholder: 'Paste a progress code here to import it' });
   root.append(h('a', { class: 'back', href: '#/you' }, icon('arrow-left'), 'You'), h('h1', {}, 'Settings'),
     h('section', { class: 'card stack' }, h('h2', {}, 'Look'), h('label', { class: 'row' }, 'Theme ', theme)),
+    canSpeak() ? listenSettings() : null,
     h('section', { class: 'card stack' }, h('h2', {}, 'Pace'), h('label', { class: 'row' }, pace, 'Weekly pace for papers and cases (one a week)'),
       h('p', { class: 'muted small' }, 'Catch-up order (one field at a time):'), orderList),
     h('section', { class: 'card stack' }, h('h2', {}, 'Move progress between devices'),
@@ -227,6 +229,15 @@ export function settingsView(root) {
     h('section', { class: 'card stack' }, h('h2', {}, 'Danger zone'),
       h('button', { class: 'btn', onclick: () => { if (confirm('Erase all progress on this device? This cannot be undone.')) { store.reset(); toast('Progress erased'); location.hash = '#/'; } } }, icon('trash'), 'Erase all progress')),
     h('p', { class: 'muted small center' }, 'Perspicacity · content verified by hand · ', h('a', { href: 'https://github.com/nishantosc/perspicacity', target: '_blank', rel: 'noopener' }, 'source')));
+}
+function listenSettings() {
+  const sel = h('select', { 'aria-label': 'Voice', onchange: e => store.update(st => { st.settings.voice = e.target.value; }) });
+  const fill = () => { const vs = voices(); sel.replaceChildren(h('option', { value: '' }, 'Automatic (best available)'), ...vs.map(v => h('option', { value: v.name, selected: store.get().settings.voice === v.name }, `${v.name} (${v.lang})`))); };
+  fill(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = fill;
+  return h('section', { class: 'card stack' }, h('h2', {}, 'Listen mode'),
+    h('p', { class: 'muted small' }, 'Papers, cases and daily missions have a Listen button that reads the text aloud with your device’s voices. Natural or Online voices sound best; on Android, Google voices; on iPhone, download an enhanced voice in Settings › Accessibility › Spoken content.'),
+    h('label', { class: 'row' }, 'Voice ', sel),
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speakOnce('This is how Perspicacity will sound when it reads to you.') }, icon('volume'), 'Test voice')));
 }
 export function applyTheme() {
   const t = store.get().settings.theme;

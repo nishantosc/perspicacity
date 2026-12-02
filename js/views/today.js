@@ -4,6 +4,7 @@ import * as P from '../plan.js';
 import * as C from '../content.js';
 import { recallQuiz, quizComplete, videoBlock, journalBox } from '../components.js';
 import { ensureCards, deckStats } from '../srs.js';
+import { listenBar } from '../listen.js';
 
 export async function todayView(root) {
   const s = store.get();
@@ -37,7 +38,7 @@ async function missionCard(day, index, total, doneCount, root) {
     h('h2', {}, day.title),
     h('p', { class: 'muted small' }, `${day.weekTitle} · overall ${doneCount + 1} of ${total}`),
     h('div', { class: 'bar thin' }, h('div', { style: { width: `${Math.round(100 * doneCount / total)}%` } })));
-  card.append(head);
+  card.append(head, listenBar(() => card, { label: 'Listen' }));
 
   if (day.catchup) {
     card.append(h('p', {}, day.prompt || 'Catch-up day: finish anything you skipped, or rewatch the video that confused you most.'));
