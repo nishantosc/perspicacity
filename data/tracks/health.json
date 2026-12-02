@@ -1,0 +1,963 @@
+{
+  "id": "health",
+  "title": "Health and performance",
+  "field": "health",
+  "blurb": "Three weeks on how your body actually works and what the evidence says about sleep, exercise, food, stress, posture and screens, so you can grind hard without wrecking yourself. This is education, not medical advice: for anything personal, talk to a doctor.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "How your body works",
+      "days": [
+        {
+          "day": 1,
+          "title": "Calories, metabolism and the exercise paradox",
+          "items": [
+            { "type": "video", "yt": "VEQaH4LruUo", "title": "What is a calorie?", "by": "TED-Ed (Emma Bryce)", "mins": 4 },
+            { "type": "video", "yt": "vSSkDos2hzo", "title": "We need to rethink exercise", "by": "Kurzgesagt", "mins": 13 },
+            { "type": "video", "yt": "TA7Rn7jSYf4", "title": "How does exercise impact how many calories you burn?", "by": "Marc Bubbs with Herman Pontzer", "mins": 8 },
+            { "type": "video", "yt": "_X834O9MaCM", "title": "Can exercise actually boost your metabolism?", "by": "TED (Body Stuff with Dr Jen Gunter)", "mins": 4 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Basal_metabolic_rate", "title": "Basal metabolic rate (read the intro)", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "Where does most of the energy you use in a day go, for a typical person?",
+              "options": [
+                "Workouts and sport",
+                "Digesting food",
+                "Simply keeping you alive: brain, heart, liver, kidneys and keeping warm",
+                "Thinking hard during exams"
+              ],
+              "answer": 2,
+              "why": "Your basal metabolism, the cost of running your organs at rest, is the biggest slice of daily energy use for most people."
+            },
+            {
+              "q": "Herman Pontzer found that Hadza hunter-gatherers, who walk many kilometres a day, burn about how much energy compared with office workers of similar size?",
+              "options": [
+                "About the same",
+                "About three times as much",
+                "About half as much",
+                "Ten times as much"
+              ],
+              "answer": 0,
+              "why": "Daily energy use seems to be partly constrained: very active bodies cut back spending elsewhere, which is the exercise paradox."
+            },
+            {
+              "q": "If exercise does not burn as many extra calories as people think, why bother?",
+              "options": [
+                "There is no reason; diet is all that matters",
+                "Only to look good",
+                "Because it makes you hungry",
+                "Because it strongly benefits the heart, muscles, brain, mood and long-term health, whatever it does to weight"
+              ],
+              "answer": 3,
+              "why": "For weight, food matters more; for health, exercise is one of the most powerful things you can do."
+            }
+          ],
+          "cards": [
+            { "front": "What is a food calorie?", "back": "A kilocalorie: the energy needed to warm one kilogram of water by one degree Celsius. Food labels call it a Calorie or kcal." },
+            { "front": "What is basal metabolic rate?", "back": "The energy your body uses at complete rest just to stay alive. It is the largest part of daily energy use for most people." },
+            { "front": "What is the exercise paradox?", "back": "Very active people often burn only a little more energy per day than inactive people, because the body seems to compensate by spending less elsewhere." }
+          ],
+          "prompt": "Write down what you believed about 'burning off' food before today. What changed?"
+        },
+        {
+          "day": 2,
+          "title": "The heart, VO2 max and why cardio matters",
+          "items": [
+            { "type": "video", "yt": "ruM4Xxhx32U", "title": "How the heart actually pumps blood", "by": "TED-Ed (Edmond Hui)", "mins": 4 },
+            { "type": "video", "yt": "OM-AeVyW1kk", "title": "How the heart changes with exercise", "by": "Institute of Human Anatomy", "mins": 19 },
+            { "type": "video", "yt": "wqA5rpQZuvE", "title": "Best predictor for living longer: why VO2 max matters", "by": "Institute of Human Anatomy", "mins": 13 },
+            { "type": "video", "yt": "KpCkJs6DKCw", "title": "Why VO2 max is such a strong predictor of lifespan", "by": "Peter Attia", "mins": 6 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/VO2_max", "title": "VO2 max (read the intro and the section on training)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What does VO2 max measure?",
+              "options": [
+                "How much air your lungs can hold",
+                "The most oxygen your body can take in and use per minute during hard exercise",
+                "Your resting heart rate",
+                "How much blood your heart holds"
+              ],
+              "answer": 1,
+              "why": "VO2 max depends on lungs, heart, blood and muscles working together, which is why it is such a good summary of cardiovascular fitness."
+            },
+            {
+              "q": "Why do trained endurance athletes often have a low resting heart rate?",
+              "options": [
+                "Their hearts are weaker",
+                "They need less oxygen than other people",
+                "Their heart pumps more blood with each beat, so it needs fewer beats",
+                "Exercise damages the heart's electrical system"
+              ],
+              "answer": 2,
+              "why": "Training enlarges the heart's chambers and strengthens its walls, raising stroke volume, so fewer beats deliver the same blood."
+            },
+            {
+              "q": "Studies link higher cardiorespiratory fitness with lower risk of death. What is the careful way to read this?",
+              "options": [
+                "It is a strong, consistent association; part may be because healthier people are fitter, but trials show training improves many risk factors",
+                "It proves that each extra point of VO2 max adds exactly one year of life",
+                "It means fitness does not matter after age 30",
+                "It only applies to professional athletes"
+              ],
+              "answer": 0,
+              "why": "Most of this evidence is observational, so it cannot by itself prove cause, but it fits with what training is known to do to the heart and blood vessels."
+            }
+          ],
+          "cards": [
+            { "front": "What is VO2 max?", "back": "The maximum rate at which your body can take in and use oxygen, usually given in millilitres per kilogram per minute. It rises with aerobic training and falls with age." },
+            { "front": "What is stroke volume?", "back": "The amount of blood the heart pumps with each beat. Endurance training increases it, which is why fit people have lower resting heart rates." },
+            { "front": "Why is cardio called cardiovascular exercise?", "back": "It trains the heart (cardio) and blood vessels (vascular) to deliver oxygen to working muscles." }
+          ],
+          "prompt": "When did you last get properly out of breath? What is one way you could do that twice a week?"
+        },
+        {
+          "day": 3,
+          "title": "Muscle: why strength training is for everyone",
+          "items": [
+            { "type": "video", "yt": "VVL-8zr2hk4", "title": "How your muscular system works", "by": "TED-Ed (Emma Bryce)", "mins": 5 },
+            { "type": "video", "yt": "2tM1LFFxeKg", "title": "What makes muscles grow?", "by": "TED-Ed (Jeffrey Siegel)", "mins": 4 },
+            { "type": "video", "yt": "lu_BObG6dj8", "title": "How to build muscle, explained in 5 levels", "by": "Jeff Nippard", "mins": 22 },
+            { "type": "video", "yt": "Y9M_NtX_qnc", "title": "What is the minimum exercise to maintain muscle?", "by": "Physionic", "mins": 4 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Sarcopenia", "title": "Sarcopenia: muscle loss with age (read the intro and prevention)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What is the main signal that tells a muscle to grow?",
+              "options": [
+                "Drinking protein shakes",
+                "Being sore the next day",
+                "Stretching before a workout",
+                "Working it hard against a load it is not used to, then recovering"
+              ],
+              "answer": 3,
+              "why": "Challenging mechanical tension, repeated and gradually increased, is the core stimulus; food and sleep supply the materials and time to rebuild."
+            },
+            {
+              "q": "What is progressive overload?",
+              "options": [
+                "Gradually asking more of a muscle over time, with more weight, reps or sets",
+                "Lifting the heaviest weight possible every single day",
+                "Training until you are injured",
+                "Doing a different random workout each day"
+              ],
+              "answer": 0,
+              "why": "Muscles adapt to what they do, so the challenge has to creep up for them to keep adapting."
+            },
+            {
+              "q": "Why does strength training matter even for people who do not care about big muscles?",
+              "options": [
+                "It doesn't; cardio is enough for everyone",
+                "Muscle and strength support blood sugar control, bones, balance and independence, and we lose them with age unless we use them",
+                "It is only useful for athletes",
+                "It burns more calories than any other activity"
+              ],
+              "answer": 1,
+              "why": "Age-related muscle loss, sarcopenia, is slowed by resistance training, which is why the WHO recommends muscle-strengthening work on two or more days a week."
+            }
+          ],
+          "cards": [
+            { "front": "What is hypertrophy?", "back": "Growth of muscle fibres in size, mainly from repeated hard training plus enough protein, food and sleep." },
+            { "front": "What is sarcopenia?", "back": "The gradual loss of muscle mass and strength with age. Resistance training is the best-supported way to slow it." },
+            { "front": "Is soreness a sign of a good workout?", "back": "Not necessarily. Soreness mostly reflects unfamiliar exercise; progress in strength over weeks is the better sign." }
+          ],
+          "prompt": "List three movements you could do at home with no equipment. Which one could you get stronger at this month?"
+        },
+        {
+          "day": 4,
+          "title": "The gut and the microbiome: hype vs evidence",
+          "items": [
+            { "type": "video", "yt": "i-icXZ2tMRM", "title": "How our microbes make us who we are", "by": "TED (Rob Knight)", "mins": 17 },
+            { "type": "video", "yt": "1sISguPDlhY", "title": "How the food you eat affects your gut", "by": "TED-Ed (Shilpa Ravella)", "mins": 5 },
+            { "type": "video", "yt": "ykpITcKqWCo", "title": "Foods that actually help your gut (not probiotics)", "by": "Nutrition Made Simple! (Gil Carvalho)", "mins": 18 },
+            { "type": "link", "url": "https://www.nccih.nih.gov/health/probiotics-what-you-need-to-know", "title": "Probiotics: what you need to know", "by": "US National Institutes of Health (NCCIH)", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "What is the best-supported everyday way to feed a healthy gut microbiome?",
+              "options": [
+                "Expensive probiotic capsules",
+                "Detox teas",
+                "Plenty of fibre from varied plant foods: dal, beans, whole grains, vegetables, fruit, nuts",
+                "Avoiding all carbohydrates"
+              ],
+              "answer": 2,
+              "why": "Gut bacteria ferment fibre that we cannot digest, producing short-chain fatty acids that help the gut lining."
+            },
+            {
+              "q": "Many headlines link the microbiome to mood, weight and disease. Why be careful?",
+              "options": [
+                "Because gut bacteria do not exist",
+                "Because much of the evidence comes from mice or links seen in people, so cause and effect are often unclear",
+                "Because the microbiome never changes",
+                "Because all such studies are fraudulent"
+              ],
+              "answer": 1,
+              "why": "It is an exciting field, but correlation in small or animal studies is a long way from proven treatments in humans."
+            },
+            {
+              "q": "What is the old claim about bacteria and human cells, and what is the newer estimate?",
+              "options": [
+                "Bacteria were said to outnumber our cells 10 to 1; newer estimates put it closer to 1 to 1",
+                "Human cells were said to outnumber bacteria 10 to 1; it is actually 100 to 1",
+                "Bacteria were said to be absent from the gut; they are present",
+                "There was never any claim"
+              ],
+              "answer": 0,
+              "why": "A 2016 recount estimated roughly 38 trillion bacteria and 30 trillion human cells in a typical adult; older talks often still quote 10 to 1, but it is still a lot of microbes."
+            }
+          ],
+          "cards": [
+            { "front": "What is the gut microbiome?", "back": "The trillions of bacteria and other microbes living mainly in your large intestine. They digest fibre, make some vitamins and interact with your immune system." },
+            { "front": "Where is the evidence for probiotics strongest and weakest?", "back": "Some strains help in specific cases, such as some kinds of diarrhoea, but for healthy people the evidence for general benefits is weak and products vary a lot." },
+            { "front": "What is a prebiotic?", "back": "Food for your gut bacteria, mostly types of fibre found in plants like onions, oats, bananas and legumes." }
+          ],
+          "prompt": "Count the different plant foods you ate yesterday. Is there one easy one to add?"
+        },
+        {
+          "day": 5,
+          "title": "Hormones, stress and cortisol",
+          "items": [
+            { "type": "video", "yt": "v-t1Z5-oPtU", "title": "How stress affects your body", "by": "TED-Ed (Sharon Horesh Bergquist)", "mins": 5 },
+            { "type": "video", "yt": "l5PLid7gbB0", "title": "Cortisol, the stress hormone, in 2 minutes", "by": "Dr Matt and Dr Mike", "mins": 3 },
+            { "type": "video", "yt": "T5ScIqPnqf8", "title": "Stress physiology: cortisol (deeper lecture)", "by": "Dr Matt and Dr Mike", "mins": 30 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Adrenal_fatigue", "title": "Adrenal fatigue: why it is not a real diagnosis", "by": "Wikipedia", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "What does cortisol mainly do during a stressful moment?",
+              "options": [
+                "Puts you to sleep",
+                "Lowers blood sugar",
+                "Shuts down the brain",
+                "Makes energy available, for example by raising blood sugar, so you can cope with the challenge"
+              ],
+              "answer": 3,
+              "why": "Cortisol is a useful hormone that mobilises fuel; problems arise when stress is relentless and the system never switches off."
+            },
+            {
+              "q": "When are cortisol levels usually highest in a healthy person?",
+              "options": [
+                "In the early morning, rising soon after waking",
+                "At midnight",
+                "Right after lunch",
+                "They are flat all day"
+              ],
+              "answer": 0,
+              "why": "Cortisol follows a daily rhythm with a peak around waking, helping you get going, and a low point late at night."
+            },
+            {
+              "q": "Wellness websites sell supplements for 'adrenal fatigue'. What does the science say?",
+              "options": [
+                "It is the most common hormone disease",
+                "It is caused by too much coffee",
+                "There is no good evidence it exists as a condition; real adrenal insufficiency is rare and diagnosed with medical tests",
+                "It only affects students"
+              ],
+              "answer": 2,
+              "why": "Endocrinologists do not recognise adrenal fatigue; feeling exhausted is real, but the cause needs proper medical assessment, not supplements."
+            }
+          ],
+          "cards": [
+            { "front": "What is the HPA axis?", "back": "Hypothalamus, pituitary and adrenal glands: the chain that releases cortisol in response to stress and to the time of day." },
+            { "front": "Is all stress bad?", "back": "No. Short bursts help you rise to a challenge. Chronic stress with no recovery is what wears the body down." },
+            { "front": "What is the cortisol awakening response?", "back": "A rise in cortisol in the first half hour or so after waking, part of the body's daily rhythm." }
+          ],
+          "prompt": "Think of your last exam week. What did stress feel like in your body, and what helped it settle?"
+        },
+        {
+          "day": 6,
+          "title": "The immune system, day to day",
+          "items": [
+            { "type": "video", "yt": "GIJK3dwCWCw", "title": "Immune system, part 1", "by": "CrashCourse Anatomy and Physiology", "mins": 9 },
+            { "type": "video", "yt": "xDiVRsBskuo", "title": "How your immune system actually works", "by": "Institute of Human Anatomy", "mins": 22 },
+            { "type": "link", "url": "https://www.health.harvard.edu/staying-healthy/how-to-boost-your-immune-system", "title": "How to boost your immune system (and why that phrase is misleading)", "by": "Harvard Health Publishing", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "What is the difference between innate and adaptive immunity?",
+              "options": [
+                "Innate is learned, adaptive is inborn",
+                "Innate responds fast and generally to any invader; adaptive is slower but targets a specific germ and remembers it",
+                "They are two names for the same thing",
+                "Innate immunity only exists in children"
+              ],
+              "answer": 1,
+              "why": "Vaccines work by training the adaptive system so that it remembers a germ before you ever meet it."
+            },
+            {
+              "q": "Why is 'boosting' your immune system a misleading idea?",
+              "options": [
+                "Because the immune system cannot change",
+                "Because only medicines affect immunity",
+                "Because an overactive immune system causes problems too, like allergies and autoimmune disease; what you want is a well-regulated one",
+                "Because immunity is purely genetic"
+              ],
+              "answer": 2,
+              "why": "The goal is balance, which is supported by basics like sleep, activity, adequate nutrition and vaccination, not by a supplement that 'revs it up'."
+            },
+            {
+              "q": "Which of these has the best evidence for supporting immune defences?",
+              "options": [
+                "Getting enough sleep and staying up to date with vaccines",
+                "Megadoses of vitamin C",
+                "Immunity-boosting juices",
+                "Avoiding all germs completely"
+              ],
+              "answer": 0,
+              "why": "Short sleep is linked to catching colds more easily and to weaker responses to vaccines; vaccines directly train immunity."
+            }
+          ],
+          "cards": [
+            { "front": "What is innate immunity?", "back": "Your first-line, general defences: skin, mucus, fever, inflammation and cells like neutrophils and macrophages that attack anything foreign." },
+            { "front": "What is adaptive immunity?", "back": "B cells and T cells that learn to recognise a specific germ, attack it and keep a memory, so the next infection is fought faster." },
+            { "front": "Why is inflammation both good and bad?", "back": "Short-term it helps fight infection and heal injury. Long-lasting, low-grade inflammation is linked to many chronic diseases." }
+          ],
+          "prompt": "Have you ever bought something to 'boost immunity'? What would you check now before buying it again?"
+        },
+        { "day": 7, "title": "Catch-up: how your body works", "catchup": true, "items": [] }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "The big levers",
+      "days": [
+        {
+          "day": 8,
+          "title": "Sleep for performance: clocks, light and caffeine",
+          "items": [
+            { "type": "video", "yt": "Y8ZXOfWUbms", "title": "How does your body know what time it is?", "by": "TED-Ed (Marco A. Sotomayor)", "mins": 5 },
+            { "type": "video", "yt": "foLf5Bi9qXs", "title": "How does caffeine keep us awake?", "by": "TED-Ed (Hanan Qasim)", "mins": 5 },
+            { "type": "video", "yt": "KQ9FfzMKBNc", "title": "How caffeine and alcohol affect your sleep", "by": "TED (Sleeping with Science)", "mins": 5 },
+            { "type": "video", "yt": "WDv4AWk0J3U", "title": "Morning light and your body clock", "by": "Huberman Lab Clips", "mins": 7 },
+            { "type": "video", "yt": "fQUeDdaVoWo", "title": "Do you really need 8 hours of sleep every night?", "by": "TED (Body Stuff with Dr Jen Gunter)", "mins": 4 },
+            { "type": "video", "yt": "wGnRcX53XBQ", "title": "What blue light actually does to your body", "by": "Doctor Mike", "mins": 7 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Circadian_rhythm", "title": "Circadian rhythm (read the intro and the human section)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What is the strongest signal that sets your body clock each day?",
+              "options": [
+                "Bright light, especially daylight in the morning",
+                "The time you eat dinner",
+                "Your phone's alarm sound",
+                "Room temperature"
+              ],
+              "answer": 0,
+              "why": "Special light-sensing cells in the eye report to the brain's master clock; morning light shifts the clock earlier, late-night light pushes it later."
+            },
+            {
+              "q": "How does caffeine make you feel less sleepy?",
+              "options": [
+                "It adds energy like food",
+                "It blocks adenosine, the chemical that builds up while you are awake and creates sleep pressure",
+                "It raises melatonin",
+                "It repairs tired neurons"
+              ],
+              "answer": 1,
+              "why": "Caffeine hides the sleepiness signal rather than removing it, which is why the tiredness can hit when it wears off."
+            },
+            {
+              "q": "Caffeine's half-life in adults is roughly three to seven hours. What does that mean for a 5 pm coffee?",
+              "options": [
+                "It is fully gone by 6 pm",
+                "It only affects you if you drink it on an empty stomach",
+                "Half of it may still be in your blood around bedtime, which can make sleep lighter or later",
+                "Coffee after 5 pm improves sleep"
+              ],
+              "answer": 2,
+              "why": "Even if you can fall asleep, leftover caffeine can reduce deep sleep, so many people do better keeping it to the morning and early afternoon."
+            }
+          ],
+          "cards": [
+            { "front": "What are the two processes that control sleep?", "back": "Sleep pressure, which builds the longer you are awake (adenosine), and the circadian clock, a roughly 24-hour rhythm set mainly by light." },
+            { "front": "What is the suprachiasmatic nucleus?", "back": "A tiny cluster of neurons above where the optic nerves cross: the brain's master clock, reset each day by light." },
+            { "front": "What does melatonin do?", "back": "It rises in the evening as darkness falls and signals 'night' to the body. Bright light at night suppresses it." }
+          ],
+          "prompt": "Write down when you had caffeine and when you slept for the last three days. See a pattern?"
+        },
+        {
+          "day": 9,
+          "title": "A minimum effective exercise routine for busy students",
+          "items": [
+            { "type": "video", "yt": "G2HU4NJ_M3c", "title": "How much exercise should you get each week, according to the research?", "by": "JAMA Network", "mins": 3 },
+            { "type": "video", "yt": "eMjyvIQbn9M", "title": "The best science-based minimalist workout plan", "by": "Jeff Nippard", "mins": 13 },
+            { "type": "video", "yt": "eEWa7cpiyD8", "title": "Do you really need to take 10,000 steps a day?", "by": "TED-Ed (Shannon Odell)", "mins": 5 },
+            { "type": "video", "yt": "n6AwsVGJDOY", "title": "Harvard professor debunks the biggest exercise myths", "by": "Big Think (Daniel Lieberman)", "mins": 5 },
+            { "type": "video", "yt": "e47ktb22fLU", "title": "The simplest way to live longer", "by": "Stronger By Science", "mins": 10 },
+            { "type": "link", "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity", "title": "Physical activity fact sheet (read the recommendations for adults)", "by": "World Health Organization", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What do the WHO guidelines recommend for adults each week?",
+              "options": [
+                "At least 150 to 300 minutes of moderate activity (or 75 to 150 vigorous), plus muscle-strengthening on 2 or more days",
+                "Exactly 10,000 steps every day and nothing else",
+                "One hour of running every single day",
+                "Exercise is only needed after age 40"
+              ],
+              "answer": 0,
+              "why": "The guidelines combine aerobic activity with strength work, and say that some activity is better than none."
+            },
+            {
+              "q": "Where did the famous 10,000 steps target come from?",
+              "options": [
+                "A large clinical trial",
+                "A WHO committee",
+                "A 1960s Japanese pedometer marketed with a catchy round number",
+                "The average steps of ancient hunters"
+              ],
+              "answer": 2,
+              "why": "Later studies found health benefits begin well below 10,000 steps and tend to level off in the high thousands, depending on age."
+            },
+            {
+              "q": "Why can a short, minimalist routine work well for a busy student?",
+              "options": [
+                "Because results only come from very long sessions",
+                "Because most of the benefit comes from showing up consistently and working hard on a few key exercises",
+                "Because short workouts burn more calories",
+                "Because rest days are harmful"
+              ],
+              "answer": 1,
+              "why": "The first hours of exercise each week give the biggest returns; consistency beats the perfect plan you never follow."
+            }
+          ],
+          "cards": [
+            { "front": "What counts as moderate-intensity activity?", "back": "Effort where you can talk but not sing, like brisk walking or easy cycling." },
+            { "front": "What is a minimum effective dose?", "back": "The smallest amount of training that still produces most of the benefit. For beginners it is surprisingly small if done consistently." },
+            { "front": "Does exercise have to be done in one block?", "back": "No. Current guidelines count activity of any length; stairs, walking to class and short sessions all add up." }
+          ],
+          "prompt": "Design a weekly plan that fits your real timetable: two strength sessions and some cardio. Where will each go?"
+        },
+        {
+          "day": 10,
+          "title": "Nutrition basics: protein, fibre and ultra-processed food",
+          "items": [
+            { "type": "video", "yt": "3YwepUU7pPc", "title": "How to put together a healthy diet in 3 simple steps", "by": "Nutrition Made Simple! (Gil Carvalho)", "mins": 15 },
+            { "type": "video", "yt": "I2uejPpWk3c", "title": "How much protein do we really need?", "by": "Nutrition Made Simple! (Gil Carvalho)", "mins": 23 },
+            { "type": "video", "yt": "J_03EXyhYS8", "title": "Why can't we stop eating certain foods?", "by": "BBC", "mins": 9 },
+            { "type": "link", "url": "https://pubmed.ncbi.nlm.nih.gov/31105044/", "title": "Hall et al. 2019: ultra-processed diets cause excess calorie intake (abstract)", "by": "Cell Metabolism, via PubMed", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "In Kevin Hall's 2019 trial, people lived in a clinic and ate as much as they liked from two diets matched for calories, sugar, fat and fibre on offer. What happened on the ultra-processed diet?",
+              "options": [
+                "They ate about the same and lost weight",
+                "They ate roughly 500 more calories a day and gained weight",
+                "They felt too full to finish meals",
+                "Nothing measurable changed"
+              ],
+              "answer": 1,
+              "why": "It was small (20 people, two weeks per diet) but it was a randomised trial, which is rare in nutrition and makes the result hard to dismiss."
+            },
+            {
+              "q": "What is the standard recommended protein intake for adults, and what do many studies suggest for people doing strength training?",
+              "options": [
+                "About 3 grams per kilogram for everyone",
+                "Protein is not needed by adults",
+                "About 0.8 grams per kilogram of body weight per day, with benefits for muscle gain up to roughly 1.6 grams per kilogram in lifters",
+                "Exactly 200 grams a day for everyone"
+              ],
+              "answer": 2,
+              "why": "The 0.8 figure is set to cover nearly all healthy adults; extra protein helps muscle growth up to a point, after which benefits fade."
+            },
+            {
+              "q": "Why does fibre matter?",
+              "options": [
+                "It feeds gut bacteria, keeps digestion regular and is linked to lower risk of heart disease, type 2 diabetes and bowel cancer",
+                "It provides most of our protein",
+                "It has no known benefit",
+                "It is only found in supplements"
+              ],
+              "answer": 0,
+              "why": "Large reviews find people eating more fibre, around 25 to 30 grams a day or more, tend to have lower rates of several diseases; most people eat less than that."
+            }
+          ],
+          "cards": [
+            { "front": "What is ultra-processed food?", "back": "Industrial products made mostly from extracted ingredients and additives, like packaged snacks, sugary drinks and instant noodles. Defined by the NOVA classification." },
+            { "front": "What are everyday protein sources in Indian food?", "back": "Dal and other legumes, chana, rajma, curd, milk, paneer, eggs, soy, fish and chicken." },
+            { "front": "Why is the Hall 2019 study important?", "back": "It was one of the first randomised trials to show that ultra-processed food can make people eat more, not just that the two are linked." }
+          ],
+          "prompt": "Look at your last day of meals. Where was the protein, where was the fibre, and what was ultra-processed?"
+        },
+        {
+          "day": 11,
+          "title": "Hydration: myths, thirst and heat",
+          "items": [
+            { "type": "video", "yt": "i0h7N1ukZ4A", "title": "Why you don't need 8 glasses of water a day", "by": "TED (Body Stuff with Dr Jen Gunter)", "mins": 4 },
+            { "type": "video", "yt": "wqj_LYJ7JUI", "title": "'You need 8 glasses of water a day': myth or fact?", "by": "Nutrition Made Simple! (Gil Carvalho)", "mins": 22 },
+            { "type": "link", "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/", "title": "Water, drinks and hydration", "by": "NHS", "mins": 5 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Oral_rehydration_therapy", "title": "Oral rehydration therapy (read the intro and history)", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "Do tea, coffee and the water in food count towards your daily fluids?",
+              "options": [
+                "No, only plain water counts",
+                "Yes; tea, coffee, milk and the water in foods like dal, fruit and vegetables all contribute",
+                "Only if drunk cold",
+                "Coffee actually removes more water than it adds"
+              ],
+              "answer": 1,
+              "why": "Caffeine has only a mild diuretic effect at normal doses; the water in a cup of tea or coffee still counts."
+            },
+            {
+              "q": "For a healthy person in normal conditions, what is a sensible guide to how much to drink?",
+              "options": [
+                "Thirst, plus drinking more in heat or during long, sweaty exercise",
+                "Exactly 8 glasses, no matter what",
+                "As much as possible; more is always better",
+                "Only drink when you feel dizzy"
+              ],
+              "answer": 0,
+              "why": "The body's thirst system is good at its job; needs rise a lot in hot weather, illness or heavy sweating."
+            },
+            {
+              "q": "Why is oral rehydration solution (water with the right amounts of salt and sugar) so effective for diarrhoea?",
+              "options": [
+                "Sugar kills the germs",
+                "It tastes better than water",
+                "Glucose helps the gut absorb sodium, and water follows, so fluid is taken up even when the gut is losing it",
+                "Salt stops the diarrhoea instantly"
+              ],
+              "answer": 2,
+              "why": "This simple mechanism made ORS one of the most important medical advances of the twentieth century, saving millions of lives."
+            }
+          ],
+          "cards": [
+            { "front": "Is the '8 glasses a day' rule evidence-based?", "back": "No. Its origin is unclear and fluid needs vary with size, activity and climate. Food and all drinks count." },
+            { "front": "What is hyponatremia?", "back": "Dangerously low sodium in the blood, which can happen when someone drinks huge amounts of plain water in a short time, for example during endurance events." },
+            { "front": "What is oral rehydration solution?", "back": "Clean water with specific amounts of salt and glucose. It treats dehydration from diarrhoea and was pioneered partly in Bangladesh and India." }
+          ],
+          "prompt": "On a hot day in your city, what are the signs you are not drinking enough? What could you carry?"
+        },
+        {
+          "day": 12,
+          "title": "Sunlight, vitamin D and the Indian paradox",
+          "items": [
+            { "type": "video", "yt": "iLDYbSX5MLA", "title": "Why you need vitamin D and how you get it from the sun", "by": "Institute of Human Anatomy", "mins": 13 },
+            { "type": "video", "yt": "4VlXGA1FnSk", "title": "How does our skin turn sunlight into vitamin D?", "by": "Seeker", "mins": 4 },
+            { "type": "video", "yt": "6EMQTlGOXzA", "title": "490 million Indians suffer from vitamin D deficiency", "by": "NDTV", "mins": 4 },
+            { "type": "link", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3942730/", "title": "Vitamin D deficiency in India (review: read the abstract and the causes section)", "by": "Journal of Family Medicine and Primary Care, via PMC", "mins": 10 },
+            { "type": "link", "url": "https://pubmed.ncbi.nlm.nih.gov/30415629/", "title": "The VITAL trial: vitamin D supplements and prevention of cancer and heart disease (abstract)", "by": "New England Journal of Medicine, via PubMed", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "How does the body make vitamin D?",
+              "options": [
+                "UVB rays in sunlight convert a cholesterol-like molecule in the skin, and the liver and kidneys then activate it",
+                "It comes only from milk",
+                "The eyes make it from bright light",
+                "It is produced by gut bacteria"
+              ],
+              "answer": 0,
+              "why": "Sunlight on skin is the main natural source; few foods contain much vitamin D unless they are fortified."
+            },
+            {
+              "q": "India is sunny, yet surveys find vitamin D deficiency very common. Which reasons does the evidence point to?",
+              "options": [
+                "Indians cannot make vitamin D at all",
+                "The sun in India has no UVB",
+                "Indoor lifestyles, covered skin, darker skin needing more exposure, air pollution and diets low in vitamin D",
+                "Eating too much rice"
+              ],
+              "answer": 2,
+              "why": "Darker skin, little midday sun on bare skin, smog and few fortified foods all add up; definitions of 'deficiency' are also debated."
+            },
+            {
+              "q": "What did the large VITAL trial find about giving vitamin D supplements to generally healthy adults?",
+              "options": [
+                "They halved the risk of all diseases",
+                "They did not lower the overall rate of cancer or major heart and stroke events",
+                "They caused serious harm",
+                "They cured depression"
+              ],
+              "answer": 1,
+              "why": "Vitamin D matters for bones and treating real deficiency matters, but supplements are not a cure-all; testing and dosing are a doctor's call."
+            }
+          ],
+          "cards": [
+            { "front": "What is vitamin D's best-established job?", "back": "Helping the gut absorb calcium, which keeps bones strong. Severe deficiency causes rickets in children and soft bones in adults." },
+            { "front": "Why can't you rely on a window for vitamin D?", "back": "Ordinary glass blocks most UVB, the part of sunlight that makes vitamin D in skin." },
+            { "front": "What is the catch with sun exposure?", "back": "UV also damages skin and raises skin cancer risk, so the aim is regular, sensible exposure without burning." }
+          ],
+          "prompt": "How many minutes of daylight on your skin did you get this week? Was any of it outdoors rather than through glass?"
+        },
+        {
+          "day": 13,
+          "title": "How to read health claims and studies",
+          "items": [
+            { "type": "video", "yt": "GtV-VYdNt_g", "title": "Correlation doesn't equal causation", "by": "CrashCourse Statistics", "mins": 12 },
+            { "type": "video", "yt": "h4MhbkWJzKk", "title": "Battling bad science", "by": "TED (Ben Goldacre)", "mins": 14 },
+            { "type": "video", "yt": "5vTSSxcNK4s", "title": "What doctors don't know about the drugs they prescribe", "by": "TED-Ed (Ben Goldacre)", "mins": 13 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Hierarchy_of_evidence", "title": "Hierarchy of evidence (read the intro)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "A study finds that people who drink green tea live longer. What is the first question to ask?",
+              "options": [
+                "How much does green tea cost?",
+                "Could something else explain it, like green tea drinkers being wealthier, more active or less likely to smoke?",
+                "Was the tea organic?",
+                "How famous are the researchers?"
+              ],
+              "answer": 1,
+              "why": "A confounder is a hidden factor that drives both things; observational studies try to adjust for them but can never rule them all out."
+            },
+            {
+              "q": "Why does a randomised controlled trial give stronger evidence of cause than an observational study?",
+              "options": [
+                "Because it is always bigger",
+                "Because it is always run by a government",
+                "Because chance, not people's own choices, decides who gets the treatment, so the groups are alike in everything else on average",
+                "Because it uses animals"
+              ],
+              "answer": 2,
+              "why": "Randomisation spreads known and unknown confounders evenly between groups, so a difference in outcome points to the treatment."
+            },
+            {
+              "q": "What is publication bias?",
+              "options": [
+                "Studies with positive or exciting results are more likely to be published than ones that find nothing, which skews the evidence",
+                "Journals only publish studies from rich countries",
+                "Scientists publish too slowly",
+                "Newspapers prefer short articles"
+              ],
+              "answer": 0,
+              "why": "If the 'no effect' trials stay in drawers, the published record makes treatments look better than they are."
+            }
+          ],
+          "cards": [
+            { "front": "What is a confounder?", "back": "A third factor linked to both the supposed cause and the effect, creating a misleading correlation. Summer drives both ice cream sales and drownings." },
+            { "front": "Relative risk vs absolute risk?", "back": "'Doubles your risk' may mean going from 1 in 10,000 to 2 in 10,000. Always ask for the absolute numbers." },
+            { "front": "What is a meta-analysis?", "back": "A study that combines the results of many studies on the same question, giving a more reliable overall answer if the included studies are good." }
+          ],
+          "prompt": "Find one health headline today. Is it about mice, a correlation, or a trial in people? What are the absolute numbers?"
+        },
+        { "day": 14, "title": "Catch-up: the big levers", "catchup": true, "items": [] }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "The desk-worker's body",
+      "days": [
+        {
+          "day": 15,
+          "title": "Sitting, posture myths and the truth about back pain",
+          "items": [
+            { "type": "video", "yt": "wUEl8KrMz14", "title": "Why sitting is bad for you", "by": "TED-Ed (Murat Dalkilinç)", "mins": 5 },
+            { "type": "video", "yt": "TiQGyKLj2Ds", "title": "Doctors debunk 11 myths about posture and back pain", "by": "Insider Science", "mins": 11 },
+            { "type": "video", "yt": "j94q-jjVpaY", "title": "5 things you should know about back pain", "by": "TED (Body Stuff with Dr Jen Gunter)", "mins": 5 },
+            { "type": "video", "yt": "rZv7S_Rxibw", "title": "This is what's causing your back pain", "by": "Institute of Human Anatomy", "mins": 21 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Low_back_pain", "title": "Low back pain (read the intro and management sections)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "For most episodes of ordinary low back pain, what does the evidence recommend?",
+              "options": [
+                "Strict bed rest for two weeks",
+                "An MRI scan straight away",
+                "Staying gently active; most cases improve within weeks",
+                "Surgery as a first step"
+              ],
+              "answer": 2,
+              "why": "Bed rest tends to slow recovery; warning signs like numbness, weakness or bladder problems are the exception and need a doctor quickly."
+            },
+            {
+              "q": "Scans of people with no back pain often show disc bulges and 'wear'. What does that teach us?",
+              "options": [
+                "Many scan findings are normal parts of ageing and do not by themselves explain pain",
+                "Everyone with a disc bulge needs surgery",
+                "Scanners are broken",
+                "Pain is always caused by visible damage"
+              ],
+              "answer": 0,
+              "why": "Pain is shaped by many things including sensitivity, stress and sleep, not just structure, which is why routine scans for simple back pain are discouraged."
+            },
+            {
+              "q": "What is the best-supported idea about posture at a desk?",
+              "options": [
+                "There is one perfect posture you must hold all day",
+                "Slouching causes permanent spine damage",
+                "Standing desks fix all back pain",
+                "No single posture is best; changing position often and breaking up long sitting matters more"
+              ],
+              "answer": 3,
+              "why": "Physiotherapists say 'your best posture is your next posture': variety and movement beat rigid positions."
+            }
+          ],
+          "cards": [
+            { "front": "What is non-specific low back pain?", "back": "Back pain without a clear single cause such as a fracture or infection. It is the most common kind and usually improves within weeks." },
+            { "front": "What are back pain red flags?", "back": "Numbness in the groin area, new bladder or bowel problems, leg weakness, fever, or pain after serious injury. These need urgent medical care." },
+            { "front": "What breaks the harm of long sitting?", "back": "Large studies suggest regular physical activity offsets much of the risk linked to sitting, and short movement breaks help too." }
+          ],
+          "prompt": "How long was your longest unbroken sit yesterday? What cue could make you stand up every 30 to 45 minutes?"
+        },
+        {
+          "day": 16,
+          "title": "Eyes and screens: 20-20-20 and the myopia boom",
+          "items": [
+            { "type": "video", "yt": "LAkFtka3UFw", "title": "Why so many people need glasses now", "by": "Vox", "mins": 7 },
+            { "type": "video", "yt": "vbCobKbLJls", "title": "Screens are not the reason kids need glasses", "by": "MinuteEarth", "mins": 3 },
+            { "type": "video", "yt": "Birz7e0M_8Y", "title": "Prevent eye strain from digital screens with the 20-20-20 rule", "by": "CBS Mornings", "mins": 3 },
+            { "type": "video", "yt": "6heko6BFWbU", "title": "Why are so many Indian kids becoming short-sighted?", "by": "Ask Your Optometrist", "mins": 9 },
+            { "type": "video", "yt": "5v0Zf-UqCDw", "title": "Blue light glasses: scam or science?", "by": "Doctor Eye Health", "mins": 13 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Myopia", "title": "Myopia (read the epidemiology and prevention sections)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What is the best-supported protective factor against children developing myopia?",
+              "options": [
+                "Eating carrots",
+                "Wearing blue-light glasses",
+                "Spending more time outdoors in daylight",
+                "Sitting closer to the board"
+              ],
+              "answer": 2,
+              "why": "Trials in East Asia found that adding outdoor time at school reduced how many children became short-sighted, probably because of bright light and distant viewing."
+            },
+            {
+              "q": "What is the 20-20-20 rule?",
+              "options": [
+                "Every 20 minutes, look at something about 20 feet (6 metres) away for 20 seconds",
+                "Use screens for only 20 minutes a day",
+                "Sit 20 centimetres from the screen",
+                "Blink 20 times every 20 seconds"
+              ],
+              "answer": 0,
+              "why": "Close focus and reduced blinking cause digital eye strain; regular distance breaks relax focusing muscles and remind you to blink."
+            },
+            {
+              "q": "What did a 2023 Cochrane review conclude about blue-light filtering glasses for computer eye strain?",
+              "options": [
+                "They prevent all eye disease",
+                "They probably make little or no difference to eye strain in the short term",
+                "They double reading speed",
+                "They are dangerous"
+              ],
+              "answer": 1,
+              "why": "The evidence was limited, but it did not support the big marketing claims; breaks, blinking and good lighting are cheaper bets."
+            }
+          ],
+          "cards": [
+            { "front": "What is myopia?", "back": "Short-sightedness: the eyeball grows slightly too long, so distant objects focus in front of the retina and look blurry." },
+            { "front": "What causes digital eye strain?", "back": "Long close focus, reduced blinking, glare and poor screen position. It is uncomfortable but temporary." },
+            { "front": "How common has myopia become in parts of East Asia?", "back": "In some places a large majority of young adults, often quoted at 70 to 90 percent, are short-sighted, far higher than a few generations ago." }
+          ],
+          "prompt": "Set a 20-minute timer during your next study session. How did your eyes feel with distance breaks?"
+        },
+        {
+          "day": 17,
+          "title": "Hands and wrists: RSI and keyboard ergonomics",
+          "items": [
+            { "type": "video", "yt": "K88q_oEwRS8", "title": "9 tips for a healthy ergonomic workstation", "by": "Mayo Clinic", "mins": 3 },
+            { "type": "video", "yt": "Q0W8PzVj9cA", "title": "Ergonomic recommendations for working from home", "by": "Mayo Clinic", "mins": 2 },
+            { "type": "video", "yt": "y5rcORVH1E4", "title": "Benefits of an active workstation", "by": "Mayo Clinic", "mins": 1 },
+            { "type": "video", "yt": "an3-rZUMmqw", "title": "How repetitive strain injuries occur and how to fix them", "by": "1HP", "mins": 10 },
+            { "type": "video", "yt": "ijpn_AJg5E0", "title": "Repetitive stress injuries: everything you need to know", "by": "TRI PT Brooklyn", "mins": 8 },
+            { "type": "link", "url": "https://www.nhs.uk/conditions/repetitive-strain-injury-rsi/", "title": "Repetitive strain injury (RSI)", "by": "NHS", "mins": 5 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Repetitive_strain_injury", "title": "Repetitive strain injury (read causes and prevention)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What usually drives repetitive strain injury in desk work?",
+              "options": [
+                "A single sudden accident",
+                "Repeating the same movements for long periods with little rest, often with awkward positions or tension, sometimes plus stress",
+                "Typing too slowly",
+                "Using a dark-mode screen"
+              ],
+              "answer": 1,
+              "why": "Tissues adapt to load given recovery; RSI tends to build when load is relentless and recovery is short."
+            },
+            {
+              "q": "Which set-up tip is commonly recommended for a laptop worker?",
+              "options": [
+                "Raise the screen so its top is near eye level and use a separate keyboard and mouse",
+                "Keep the laptop on your lap with your neck bent",
+                "Rest your wrists on a hard edge while typing",
+                "Lean forward towards the screen"
+              ],
+              "answer": 0,
+              "why": "A laptop forces a choice between a good screen height and a good keyboard height; separating them fixes both."
+            },
+            {
+              "q": "When should wrist or hand symptoms be checked by a doctor or physiotherapist?",
+              "options": [
+                "Never; they always go away",
+                "Only if both hands hurt",
+                "If pain, numbness, tingling or weakness keeps coming back or does not settle with rest and changes",
+                "Only after a year"
+              ],
+              "answer": 2,
+              "why": "Early attention helps; persistent numbness or weakness can mean a nerve is involved, as in carpal tunnel syndrome."
+            }
+          ],
+          "cards": [
+            { "front": "What is RSI?", "back": "An umbrella term for pain in muscles, tendons and nerves from repetitive movements and overuse, often in the hands, wrists, arms, neck and shoulders." },
+            { "front": "What is a neutral wrist?", "back": "A wrist kept roughly straight, not bent up, down or sideways, while typing or using a mouse." },
+            { "front": "Why do micro-breaks help?", "back": "Short pauses to move and relax let tissues recover and break up static muscle tension. Movement variety is protective." }
+          ],
+          "prompt": "Take a photo of your study set-up from the side. What one change would make your neck or wrists happier?"
+        },
+        {
+          "day": 18,
+          "title": "Stress, burnout and recovery",
+          "items": [
+            { "type": "video", "yt": "PrJAX-iQ-O4", "title": "The cure for burnout (hint: it isn't self-care)", "by": "TED (Emily and Amelia Nagoski)", "mins": 18 },
+            { "type": "video", "yt": "cFjK5WLpSHE", "title": "What happens to cause burnout?", "by": "Headspace", "mins": 6 },
+            { "type": "video", "yt": "MZGxYBsUXgU", "title": "The science of burnout", "by": "Kati Morton with Dr Barry Lieberman", "mins": 17 },
+            { "type": "link", "url": "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases", "title": "Burn-out an 'occupational phenomenon': International Classification of Diseases", "by": "World Health Organization", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "How does the WHO's ICD-11 describe burn-out?",
+              "options": [
+                "As a mental illness that needs medication",
+                "As an occupational phenomenon from chronic workplace stress that has not been managed well, not as a medical condition",
+                "As a hormone disorder",
+                "As laziness"
+              ],
+              "answer": 1,
+              "why": "The WHO lists it as a factor influencing health status, tied specifically to work, with three dimensions."
+            },
+            {
+              "q": "What are the three dimensions of burn-out in the WHO description?",
+              "options": [
+                "Hunger, thirst and tiredness",
+                "Anger, sadness and fear",
+                "Exhaustion, mental distance or cynicism towards the work, and reduced effectiveness",
+                "Headache, back pain and eye strain"
+              ],
+              "answer": 2,
+              "why": "Feeling drained, detached and ineffective together is the pattern, which is different from just being tired after a hard week."
+            },
+            {
+              "q": "What does recovery research suggest helps people bounce back from demanding work?",
+              "options": [
+                "Real mental switch-off from work, relaxation, enjoyable challenges outside work and a sense of control over free time",
+                "Checking messages constantly so nothing piles up",
+                "Working through weekends to get ahead",
+                "Sleeping less to fit in more"
+              ],
+              "answer": 0,
+              "why": "Psychological detachment, relaxation, mastery and control are the recovery experiences most linked to well-being."
+            }
+          ],
+          "cards": [
+            { "front": "Is burn-out the same as depression?", "back": "No, though they overlap. Burn-out is tied to work or study stress; if low mood spreads to all of life or lasts weeks, talk to a professional." },
+            { "front": "What is psychological detachment?", "back": "Genuinely switching off from work or study in your downtime, not just being away from your desk. It predicts better recovery." },
+            { "front": "Where can someone in India get free mental health support?", "back": "Tele MANAS, the government's free 24-hour helpline: dial 14416 or 1-800-891-4416." }
+          ],
+          "prompt": "What does 'switching off' look like for you? Plan one evening this week with no study and no guilt."
+        },
+        {
+          "day": 19,
+          "title": "Breathing and meditation: what the evidence says",
+          "items": [
+            { "type": "video", "yt": "lBJ2z4PxVt0", "title": "How cyclic breathing can relieve stress", "by": "Stanford Medicine", "mins": 4 },
+            { "type": "video", "yt": "q0DMYs4b2Yw", "title": "How does meditation change the brain?", "by": "Scientific American", "mins": 2 },
+            { "type": "video", "yt": "m8rRzTtP7Tc", "title": "How meditation can reshape our brains", "by": "TEDxCambridge (Sara Lazar)", "mins": 9 },
+            { "type": "link", "url": "https://pubmed.ncbi.nlm.nih.gov/36630953/", "title": "Balban et al. 2023: brief structured respiration practices enhance mood (abstract)", "by": "Cell Reports Medicine, via PubMed", "mins": 6 },
+            { "type": "link", "url": "https://pubmed.ncbi.nlm.nih.gov/24395196/", "title": "Goyal et al. 2014: meditation programs for psychological stress, a meta-analysis (abstract)", "by": "JAMA Internal Medicine, via PubMed", "mins": 6 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Effects_of_meditation", "title": "Effects of meditation (read the intro and the section on research quality)", "by": "Wikipedia", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "What is cyclic sighing?",
+              "options": [
+                "Holding your breath as long as possible",
+                "Breathing fast through the mouth",
+                "Two inhales through the nose, the second topping up the first, then a long, slow exhale, repeated for a few minutes",
+                "Sighing loudly when annoyed"
+              ],
+              "answer": 2,
+              "why": "Long exhales are linked to calming the body; in a 2023 Stanford study, five minutes a day improved mood a little more than mindfulness meditation."
+            },
+            {
+              "q": "The 2014 Goyal meta-analysis of meditation trials found what?",
+              "options": [
+                "Meditation cures all anxiety",
+                "Moderate evidence that mindfulness programmes improve anxiety, depression and pain, with weaker or no evidence for other outcomes",
+                "No effect on anything",
+                "Meditation works only for monks"
+              ],
+              "answer": 1,
+              "why": "Effects were real but modest, comparable to other active treatments, not the miracle some apps suggest."
+            },
+            {
+              "q": "Why should we be a bit cautious about brain-scan studies of meditation?",
+              "options": [
+                "Many were small, with few participants, and some findings have been hard to replicate",
+                "Brain scanners cannot see the brain",
+                "Meditation stops the brain working",
+                "They were all done on animals"
+              ],
+              "answer": 0,
+              "why": "Interesting early findings need bigger, better-controlled studies; the practice can still be worth trying for stress."
+            }
+          ],
+          "cards": [
+            { "front": "Why might a long exhale calm you?", "back": "Breathing out slowly is linked to a slower heart rate and to the body's rest-and-digest side, which helps settle arousal." },
+            { "front": "What is mindfulness meditation?", "back": "Practising paying attention to the present moment, such as the breath, and gently returning when the mind wanders." },
+            { "front": "How strong is the evidence for meditation?", "back": "Moderate for reducing anxiety, stress and depressive symptoms; weaker for many other claims. Effects are modest but real." }
+          ],
+          "prompt": "Try five minutes of cyclic sighing before studying today. Rate your calm from 1 to 10 before and after."
+        },
+        {
+          "day": 20,
+          "title": "Longevity science with a sceptic's eye",
+          "items": [
+            { "type": "video", "yt": "GASaqPv0t0g", "title": "Why do our bodies age?", "by": "TED-Ed (Monica Menesini)", "mins": 5 },
+            { "type": "video", "yt": "B_CqKVU19ec", "title": "The science of super longevity", "by": "Big Think (Morgan Levine)", "mins": 7 },
+            { "type": "video", "yt": "sQfW21Dq5og", "title": "Nobel laureate alarmed by over-hyped longevity research (first 25 minutes)", "by": "LIVE LONG (Venki Ramakrishnan)", "mins": 25, "end": 1500 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Blue_zone", "title": "Blue zone (read the criticism sections)", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "Many longevity products are promoted on the basis of experiments in worms, flies and mice. Why be careful?",
+              "options": [
+                "Because animals do not age",
+                "Because results in short-lived lab animals often fail to carry over to humans, and human trials on ageing are slow and rare",
+                "Because mice live longer than people",
+                "Because all animal research is fake"
+              ],
+              "answer": 1,
+              "why": "Promising mechanisms are not the same as proven treatments; very few anti-ageing pills have human evidence for longer, healthier life."
+            },
+            {
+              "q": "What did critics find when they examined the famous 'blue zones' of exceptionally long-lived people?",
+              "options": [
+                "Every claim was confirmed",
+                "That the people there never eat",
+                "Problems with age records and birth registries in some places, and no controlled studies linking the lifestyle to the longevity",
+                "That they all took supplements"
+              ],
+              "answer": 2,
+              "why": "Extreme old-age claims depend on accurate records, which are often missing; the healthy habits may still be good, but the story was oversold."
+            },
+            {
+              "q": "Which habits have the strongest, most consistent evidence for a longer, healthier life?",
+              "options": [
+                "Not smoking, regular physical activity, decent sleep, a mostly whole-food diet, moderate or no alcohol and social connection",
+                "Expensive blood tests every month",
+                "Cold plunges and supplements",
+                "Fasting for a week every month"
+              ],
+              "answer": 0,
+              "why": "The boring basics are backed by huge bodies of evidence; most flashy longevity hacks are not."
+            }
+          ],
+          "cards": [
+            { "front": "Lifespan vs healthspan?", "back": "Lifespan is how long you live. Healthspan is how long you live in good health, which most experts argue matters more." },
+            { "front": "Why are longevity claims hard to test?", "back": "Human lives are long, so trials would take decades. Researchers rely on animal studies and biomarkers, which may not predict real outcomes." },
+            { "front": "What is a red flag in a longevity product ad?", "back": "Claims based only on mice or cells, a founder selling the product, testimonials instead of trials, and words like 'reverse ageing'." }
+          ],
+          "prompt": "Pick one longevity claim you have seen online. What kind of evidence is it based on: cells, mice, correlations or human trials?"
+        },
+        { "day": 21, "title": "Catch-up: build your sustainable routine", "catchup": true, "items": [], "prompt": "Write your own minimum routine for a normal week and for exam week: sleep window, caffeine cut-off, two strength sessions, some cardio, daylight, movement breaks and one switch-off evening. Keep it small enough to survive a bad week." }
+      ]
+    }
+  ]
+}

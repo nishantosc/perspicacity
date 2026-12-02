@@ -1,0 +1,74 @@
+{
+  "id": "doll-hill-smoking",
+  "n": 55,
+  "year": 1950,
+  "title": "Smoking and carcinoma of the lung",
+  "authors": "Richard Doll and A. Bradford Hill",
+  "field": "health",
+  "hook": "Two London researchers expected to blame car exhaust and road tar for a terrifying rise in lung cancer, and instead found the culprit in almost every pocket in Britain.",
+  "story": [
+    "In the quarter century between 1922 and 1947, the number of deaths from lung cancer recorded each year in England and Wales rose from 612 to 9,287, roughly fifteenfold. Better diagnosis could explain some of it, but not that much. Two suspects were in the frame: the general pollution of the air from things like motor exhaust, gas works and tarred roads, and the habit of smoking, especially cigarettes, which had soared since the start of the century.",
+    "The Medical Research Council asked Austin Bradford Hill, a statistician who had just run the first modern randomised trial (of streptomycin for tuberculosis), and Richard Doll, a young doctor, to find out. Between 1948 and 1949, twenty London hospitals told them whenever a patient was admitted with cancer of the lung, stomach or bowel. Specially trained almoners, early medical social workers, interviewed each patient with a set questionnaire. For every lung cancer patient they also interviewed a patient without cancer, of the same sex and roughly the same age, in the same hospital.",
+    "At first, Doll suspected the new tarmac on the roads, or motor car fumes. The data said otherwise. Of 649 men with lung cancer, just 2 had never been smokers. Among 649 matched men without cancer, 27 were non-smokers. And the more a man smoked, the more likely he was to be in the lung cancer group. The paper appeared in the *British Medical Journal* on 30 September 1950. Doll, a smoker, gave up."
+  ],
+  "idea": [
+    "Doll and Hill used a **case-control study**: start with people who have the disease (cases), find similar people who do not (controls), and compare what they were exposed to in the past. It is a fast way to study a disease that takes decades to develop.",
+    "The clever part was attacking their own result. Could interviewers have nudged the answers? They checked patients who were *thought* to have lung cancer but turned out not to: those people smoked like everyone else, not like the real cases. Smoking also showed no link with the stomach and bowel cancers they studied alongside, and the habit always started long before the illness. They found a **dose-response**: risk climbed steadily with the amount smoked, perhaps about 50 times higher for the heaviest smokers.",
+    "Their conclusion was carefully worded: smoking is \"a factor, and an important factor\" in the production of lung cancer. In 1951 they began the British Doctors Study, recording the habits of tens of thousands of doctors and following them for fifty years, which confirmed the link and showed that stopping smoking helps."
+  ],
+  "why": [
+    "This paper, together with a similar American study by Ernst Wynder and Evarts Graham published the same year, began the end of smoking as a harmless habit. Smoking rates in many countries have since fallen a long way, and the decline has prevented millions of early deaths. India's own tobacco warnings and smoke-free laws rest on this line of evidence.",
+    "It also showed how to reason about cause when a trial is impossible. In 1965 Bradford Hill set out the questions he used, now called the Bradford Hill criteria: how strong is the link, does it repeat, does the cause come first, is there a dose-response, does it make biological sense? They are still taught everywhere from medicine to data science.",
+    "The tobacco industry spent decades funding doubt, and even the great statistician Ronald Fisher argued that a hidden genetic factor might cause both smoking and cancer. Each objection was answered with more evidence. That playbook of manufactured doubt has since been seen again in other fields, so learning to spot it is a lifelong skill."
+  ],
+  "demo": "correlation-lab",
+  "demoIntro": "Guess whether each pattern is cause or a hidden third factor, reveal the confounder, run a mini study with and without randomisation, then see how Doll and Hill built their case.",
+  "read": {
+    "title": "Doll and Hill 1950, British Medical Journal, full text (PubMed Central)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2038856/",
+    "note": "Free scanned PDF of the original. Very readable: start with the introduction, then Table IV (non-smokers among cases and controls), the section on interviewer bias (Tables XII and XIII) and the discussion. The PubMed record is at https://pubmed.ncbi.nlm.nih.gov/14772469/"
+  },
+  "watch": [
+    { "yt": "VBWGM630zG0", "title": "Richard Doll: the man who stopped smoking", "by": "The BMJ", "mins": 10 }
+  ],
+  "recall": [
+    {
+      "q": "What kind of study did Doll and Hill run in 1950?",
+      "options": [
+        "A randomised trial where people were assigned to smoke",
+        "A case-control study comparing the past smoking of lung cancer patients with similar patients without cancer",
+        "A study of mice exposed to smoke",
+        "An online survey"
+      ],
+      "answer": 1,
+      "why": "Starting from the disease and looking back at exposures is fast and suits illnesses that take decades to appear."
+    },
+    {
+      "q": "How did they test whether interviewers had biased the results?",
+      "options": [
+        "They checked patients wrongly believed to have lung cancer: their smoking looked like other patients', not like the real cases",
+        "They asked the interviewers if they were biased",
+        "They used a lie detector",
+        "They did not check"
+      ],
+      "answer": 0,
+      "why": "If interviewers had been inflating answers, the misdiagnosed patients would have looked like heavy smokers too."
+    },
+    {
+      "q": "Why was the dose-response pattern so persuasive?",
+      "options": [
+        "Because heavy smokers were rare",
+        "Because it proved smoking was pleasant",
+        "Because risk rose steadily with the amount smoked, which is hard to explain by a hidden factor or by chance",
+        "Because it showed air pollution was harmless"
+      ],
+      "answer": 2,
+      "why": "A cause that does more harm in bigger doses fits the pattern you expect from a real biological effect."
+    }
+  ],
+  "cards": [
+    { "front": "What did Doll and Hill find in 1950?", "back": "Only 2 of 649 men with lung cancer were non-smokers, against 27 of 649 matched controls, and risk rose with the amount smoked." },
+    { "front": "What is a case-control study?", "back": "A study that compares people who have a disease (cases) with similar people who don't (controls), looking back at what they were exposed to." },
+    { "front": "What are the Bradford Hill criteria?", "back": "Questions for judging whether a link is causal, set out by Bradford Hill in 1965: strength, consistency, specificity, timing, dose-response, plausibility and more." }
+  ]
+}
