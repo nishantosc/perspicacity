@@ -1,0 +1,144 @@
+{
+  "id": "google-auth-outage-2020",
+  "n": 25,
+  "date": "14 December 2020",
+  "title": "Google: the service that reported zero",
+  "field": "cloud",
+  "hook": "For about 47 minutes, people around the world could not sign in to Gmail, YouTube or Google Docs, because an automated system decided a vital service needed almost no capacity.",
+  "setting": [
+    "Almost everything you do with a Google account starts with a quiet question: who is this? Google answers it with an internal identity system. One key part, the User ID Service, keeps track of accounts and hands out the credentials that let you use Gmail, Drive, YouTube, Calendar and Google Cloud.",
+    "Google runs vast numbers of services that share the same machines. To stop any one of them from hogging resources, an automated quota system gives each service a limit based on how much it uses. If a service uses less, its quota can shrink, freeing capacity for others.",
+    "In October 2020, Google began moving the User ID Service to a new quota system. Migrations like this are routine at large companies, and they often happen in steps, with old and new systems running side by side for a while."
+  ],
+  "timeline": [
+    {
+      "t": "October 2020",
+      "text": "Engineers start migrating the User ID Service to a new quota system. Parts of the old system are left in place."
+    },
+    {
+      "t": "Weeks later",
+      "text": "A grace period on quota enforcement expires. Automated systems begin cutting the User ID Service's quota."
+    },
+    {
+      "t": "03:43 PT",
+      "text": "Capacity alerts fire."
+    },
+    {
+      "t": "03:46 PT",
+      "text": "The User ID Service starts failing. Sign-ins and account lookups fail around the world; most authenticated traffic gets errors. Engineers are paged two minutes later."
+    },
+    {
+      "t": "04:08 PT",
+      "text": "Engineers identify the cause and a likely fix."
+    },
+    {
+      "t": "04:22 PT",
+      "text": "Quota enforcement is turned off in one data centre."
+    },
+    {
+      "t": "04:27 PT",
+      "text": "The same fix is applied in every data centre."
+    },
+    {
+      "t": "04:33 PT",
+      "text": "Error rates return to normal, 47 minutes after they began."
+    }
+  ],
+  "clues": [
+    "Google services that did not need you to be signed in mostly kept working; YouTube still played in private browsing windows.",
+    "The quota system had been told that the User ID Service was using zero resources.",
+    "That zero came from leftover parts of the old quota system after the migration.",
+    "The User ID Service stores its account data in a database that agrees on writes using a leader, and the leader suddenly could not write.",
+    "Google's existing safety checks did not cover the case of a single service reporting zero usage."
+  ],
+  "question": "Why did Google sign-in fail worldwide?",
+  "options": [
+    {
+      "text": "A cyberattack flooded Google's login servers",
+      "correct": false,
+      "feedback": "No attack was involved; Google's own automation took capacity away from the service."
+    },
+    {
+      "text": "A fibre cable cut isolated Google's main data centre",
+      "correct": false,
+      "feedback": "The failure hit every region at once and was fixed by changing quota enforcement, not network repairs."
+    },
+    {
+      "text": "A bad Gmail software update crashed every Google product",
+      "correct": false,
+      "feedback": "Gmail was a victim, not the cause; everything that needed sign-in failed together."
+    },
+    {
+      "text": "An automated quota system, fed a false zero usage figure, cut the identity service's capacity",
+      "correct": true,
+      "feedback": "Right: leftover parts of an old system reported zero, and automation trusted it."
+    }
+  ],
+  "reveal": [
+    "During the migration, parts of the old quota system stayed registered and kept reporting that the User ID Service was using nothing. While a grace period lasted, that wrong number did no harm. When the grace period ran out, automated quota management did exactly what it was built to do: it reduced the resources given to a service that apparently was not using them.",
+    "The User ID Service's account database uses a consensus protocol called Paxos, where one elected leader handles writes. With its quota slashed, the leader could no longer write. Reads soon became out of date, and the service, designed to reject stale data rather than risk handing out wrong answers, began refusing requests. Every product that needed to check who you were started failing.",
+    "Engineers found the cause about 20 minutes in and turned off quota enforcement, first in one data centre, then everywhere. Google's report listed fixes including reviewing its quota automation so it cannot make fast global changes, better monitoring for wrong configurations, better tools for posting status updates during internal outages, and making the database more resilient to write failures."
+  ],
+  "lessons": [
+    "Automation that removes capacity should be cautious and slow, especially when the number it acts on looks extreme.",
+    "Treat a reading of exactly zero for a busy service as suspicious, not as truth.",
+    "Finish migrations cleanly: leftover pieces of an old system can feed bad data into a new one.",
+    "Shared foundations like identity are single points of failure for everything built on top."
+  ],
+  "impact": "About 47 minutes in which most Google services requiring sign-in failed for users worldwide, with some lingering effects for longer.",
+  "sources": [
+    {
+      "title": "Google Cloud incident report, Incident 20013 (December 14, 2020)",
+      "url": "https://status.cloud.google.com/incident/zall/20013"
+    },
+    {
+      "title": "Google services outages, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Google_services_outages"
+    }
+  ],
+  "recall": [
+    {
+      "q": "What did the automated quota system act on?",
+      "options": [
+        "A false report that the identity service used zero resources",
+        "A spike in YouTube traffic",
+        "An engineer's manual command",
+        "A power failure"
+      ],
+      "answer": 0,
+      "why": "Leftover parts of the old system reported zero usage."
+    },
+    {
+      "q": "Why did services like Gmail and YouTube fail together?",
+      "options": [
+        "They share one web server",
+        "They all depend on the same identity service to check who you are",
+        "They were updated at the same moment",
+        "They use the same domain name"
+      ],
+      "answer": 1,
+      "why": "Identity is a shared foundation: when it fails, everything that needs sign-in fails."
+    },
+    {
+      "q": "Which safeguard was missing?",
+      "options": [
+        "A firewall",
+        "Backups of email",
+        "A check against acting on a single service suddenly reporting zero load",
+        "Encryption"
+      ],
+      "answer": 2,
+      "why": "Google said its existing safety checks did not cover that case."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a quota system in a large cloud?",
+      "back": "Automation that limits how many resources each service may use, based on measured demand. If the measurement is wrong, it can starve a vital service."
+    },
+    {
+      "front": "What happened in Google's December 2020 outage?",
+      "back": "A migration left old quota parts reporting zero usage for the User ID Service. Automation cut its capacity and sign-ins failed worldwide for about 47 minutes."
+    }
+  ]
+}

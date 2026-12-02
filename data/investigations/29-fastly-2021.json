@@ -1,0 +1,61 @@
+{
+  "id": "fastly-2021",
+  "n": 29,
+  "date": "8 June 2021",
+  "title": "Fastly: one customer, one setting, half the news",
+  "field": "cloud",
+  "hook": "On a Tuesday morning in Europe, the BBC, the Guardian, Reddit, Amazon and the UK government's website all showed error pages at once. The trigger was one customer changing a perfectly valid setting.",
+  "setting": [
+    "Fastly is a content delivery network, or CDN. It runs servers in cities around the world that keep copies of websites close to visitors, so pages load quickly and the original servers are not overwhelmed. Many of the world's biggest news sites, shops and government services use it.",
+    "Fastly's customers can configure how their own content is handled, and push those changes out across the network themselves within seconds. That flexibility is a big part of what they pay for.",
+    "Because so many large sites share the same CDN, the network is a kind of hidden common ground for the web. When it works, nobody notices it is there."
+  ],
+  "timeline": [
+    { "t": "12 May", "text": "Fastly begins deploying new software across its network. Hidden inside it is a bug that only certain conditions will trigger." },
+    { "t": "8 Jun, 09:47 UTC", "text": "A customer pushes a valid configuration change. Within moments, about 85 percent of Fastly's network starts returning errors." },
+    { "t": "09:48", "text": "Fastly's monitoring detects the global disruption, about a minute after it begins." },
+    { "t": "09:58", "text": "Fastly posts on its status page." },
+    { "t": "10:27", "text": "Engineers identify the customer configuration that triggered the problem." },
+    { "t": "10:36", "text": "After the configuration is disabled, services begin to recover. Within 49 minutes of the start, 95 percent of the network is operating normally." },
+    { "t": "17:25", "text": "Fastly begins deploying a permanent fix for the bug." }
+  ],
+  "clues": [
+    "The customer did nothing wrong: the setting they changed was allowed and correctly formed.",
+    "The software containing the problem had been running across the network for almost four weeks without trouble.",
+    "Errors appeared almost everywhere at once, not in one city or region.",
+    "Fixing it started with finding and disabling one customer's configuration, not with repairing hardware.",
+    "Fastly later asked why the bug had not been caught in testing."
+  ],
+  "question": "What took down so much of Fastly's network at once?",
+  "options": [
+    { "text": "A large cyberattack targeted Fastly's servers", "correct": false, "feedback": "Fastly said the cause was a software bug triggered by a customer's valid change, not an attack." },
+    { "text": "A customer uploaded an invalid configuration that should have been rejected", "correct": false, "feedback": "The configuration was valid; the fault was in Fastly's software, which mishandled it." },
+    { "text": "A latent software bug, deployed weeks earlier, was triggered by one customer's valid configuration change", "correct": true, "feedback": "Right: a hidden bug waited until a specific, legitimate setting set it off across the network." },
+    { "text": "A major data centre lost power", "correct": false, "feedback": "A single site going down would not make 85 percent of a global network fail within moments." }
+  ],
+  "reveal": [
+    "On 12 May Fastly began rolling out a software update that contained an undiscovered bug. For almost four weeks nothing happened, because the bug needed a particular kind of customer configuration to wake it. Early on 8 June, a customer pushed exactly such a change. It was valid and within the rules, but it triggered the bug, and about 85 percent of Fastly's network began returning errors.",
+    "Because configuration spreads across the network quickly, the failure was global almost instantly. Fastly's monitoring noticed within a minute. It took engineers about 40 minutes to identify the configuration responsible; once it was disabled, servers recovered quickly, and 95 percent of the network was back to normal within 49 minutes of the start. In its public summary, Fastly stressed that the customer's change had been valid.",
+    "Fastly committed to deploying the bug fix, reviewing why its testing had missed the bug, finding ways to recover faster, and building more isolation into its platform so one problem cannot spread so widely. For many people, it was a startling reminder that a large share of the web depends on a few shared providers."
+  ],
+  "lessons": [
+    "Latent bugs can sit quietly for weeks until the right input arrives; test with a wide variety of real configurations.",
+    "Isolate customers from each other so one configuration cannot affect everyone.",
+    "Fast global configuration changes are powerful but also spread failures fast.",
+    "Good monitoring helps, but you also need a quick way to find and undo the trigger."
+  ],
+  "impact": "About an hour of errors on many of the world's major websites, including news outlets, shops and government services.",
+  "sources": [
+    { "title": "Fastly, Summary of June 8 outage", "url": "https://www.fastly.com/blog/summary-of-june-8-outage" },
+    { "title": "Fastly, Wikipedia", "url": "https://en.wikipedia.org/wiki/Fastly" }
+  ],
+  "recall": [
+    { "q": "What does a content delivery network do?", "options": ["Writes website code", "Keeps copies of sites on servers near visitors so pages load fast", "Sells domain names", "Encrypts email"], "answer": 1, "why": "CDNs sit between visitors and websites' own servers." },
+    { "q": "What triggered the Fastly outage?", "options": ["An invalid file from a hacker", "A power cut", "A valid customer configuration change that set off a hidden bug", "A cable cut under the sea"], "answer": 2, "why": "The bug had been deployed weeks earlier and waited for a specific setting." },
+    { "q": "What is a latent bug?", "options": ["A flaw that stays hidden until particular conditions trigger it", "A bug that only appears late at night", "A bug in old hardware", "A deliberate backdoor"], "answer": 0, "why": "Fastly's bug sat unnoticed for almost four weeks." }
+  ],
+  "cards": [
+    { "front": "Why can one CDN failure break many famous sites at once?", "back": "Many big sites share the same CDN. If its network fails, all of them fail together, even though their own servers are fine." },
+    { "front": "What happened at Fastly on 8 June 2021?", "back": "A valid customer setting triggered a bug deployed weeks earlier, and about 85 percent of Fastly's network returned errors. Most service was back within an hour." }
+  ]
+}

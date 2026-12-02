@@ -1,0 +1,62 @@
+{
+  "id": "uber-2016-breach",
+  "n": 26,
+  "date": "Late 2016, revealed November 2017",
+  "title": "Uber: the breach that was paid to disappear",
+  "field": "security",
+  "hook": "Hackers stole data on about 57 million Uber riders and drivers. The bigger scandal was what happened next: the company paid them 100,000 dollars and kept quiet for a year.",
+  "setting": [
+    "By 2016 Uber was one of the most valuable startups in the world, storing names, emails and phone numbers for tens of millions of riders and drivers. Like many tech companies, it kept much of that data in Amazon Web Services, a cloud platform where files sit in storage buckets reached with secret access keys.",
+    "Uber's engineers kept their code on GitHub, a site for storing and sharing code. Repositories can be public or private, and private ones feel safe. But code often contains more than code: configuration files, test scripts and, sometimes, passwords and keys.",
+    "Uber was also already under scrutiny. The US Federal Trade Commission was investigating an earlier breach from 2014, and the company had been asked about how it protected people's data."
+  ],
+  "timeline": [
+    { "t": "2016", "text": "Attackers log in to a private GitHub repository used by Uber engineers, using usernames and passwords exposed in earlier breaches elsewhere." },
+    { "t": "Inside the repo", "text": "They find an access key for Uber's Amazon cloud storage, written into the code." },
+    { "t": "November 2016", "text": "Using the key, they download files with data on riders and drivers, then contact Uber demanding payment." },
+    { "t": "Weeks later", "text": "Uber pays the hackers 100,000 dollars through its bug bounty programme, which normally rewards people who report flaws responsibly, on their promise to delete the data." },
+    { "t": "Throughout 2017", "text": "Uber does not tell the public, regulators or affected drivers, even as the FTC investigation into the 2014 breach continues." },
+    { "t": "21 Nov 2017", "text": "New chief executive Dara Khosrowshahi discloses the breach and apologises. Chief security officer Joe Sullivan leaves the company." },
+    { "t": "October 2022", "text": "A jury convicts Sullivan of obstructing the FTC and concealing a felony. In May 2023 he is sentenced to three years of probation." }
+  ],
+  "clues": [
+    "The attackers did not break any clever encryption. They logged in with passwords that had leaked from other websites.",
+    "The private repository held a working key to Uber's cloud storage.",
+    "Uber's highest normal bug bounty at the time was 10,000 dollars; this payment was ten times that.",
+    "The hackers had not reported a flaw for fixing; they had taken data and asked for money.",
+    "When Uber finally disclosed the breach, it had been over a year, and it was still answering an FTC inquiry about data security."
+  ],
+  "question": "What turned a break-in into a scandal and a criminal case?",
+  "options": [
+    { "text": "Hackers broke Uber's encryption, and Uber reported it to police immediately", "correct": false, "feedback": "Nothing was decrypted; the attackers used leaked passwords and a key found in code, and Uber did not report it for a year." },
+    { "text": "A secret key in a private repo opened the data, and the payout was disguised as a bug bounty and hidden for a year", "correct": true, "feedback": "Right: a careless secret let them in, and treating extortion as a bug bounty while staying silent became the crime." },
+    { "text": "A rogue Uber employee sold customer data", "correct": false, "feedback": "The attackers were outsiders; an employee's mistake was leaving a key in the code, not selling data." },
+    { "text": "Amazon's cloud was hacked, exposing many companies including Uber", "correct": false, "feedback": "Amazon's systems were not broken into; the attackers used Uber's own valid key." }
+  ],
+  "reveal": [
+    "The technical chain was short. Usernames and passwords that had leaked from other sites still worked on a private GitHub repository, and an engineer had put an Amazon access key into code in a repository. With that key, the attackers downloaded files containing about 57 million riders' and drivers' names, email addresses and phone numbers, including about 600,000 names and driver's licence numbers of US drivers.",
+    "The response is what made the case famous. Instead of treating it as a breach, which would have meant telling regulators and, in many places, notifying the drivers whose licence numbers were taken, Uber routed a 100,000 dollar payment through its bug bounty programme as if the hackers were helpful researchers. The breach stayed secret until a new chief executive disclosed it in November 2017.",
+    "Uber agreed a 148 million dollar settlement with US states in 2018 and an expanded settlement with the FTC. Two of the hackers pleaded guilty in 2019. In October 2022 a jury convicted former security chief Joe Sullivan of obstructing the FTC investigation and of misprision of a felony, which means concealing a crime from authorities. In May 2023 he was sentenced to three years of probation and community service; prosecutors had asked for prison time. It was widely seen as a landmark: a security executive held criminally responsible for covering up a breach."
+  ],
+  "lessons": [
+    "Never put secrets like access keys in code, even in a private repository; use a secrets manager.",
+    "Protect developer accounts with multi-factor authentication so leaked passwords are not enough.",
+    "A breach handled honestly is a security incident; a breach covered up can become a crime.",
+    "Bug bounties are for people who report flaws, not a channel for paying off extortion."
+  ],
+  "impact": "Data on about 57 million people exposed, a 148 million dollar settlement with US states, and a rare criminal conviction of a company security chief for concealing a breach.",
+  "sources": [
+    { "title": "US Federal Trade Commission, Uber agrees to expanded settlement with FTC (April 2018)", "url": "https://www.ftc.gov/news-events/news/press-releases/2018/04/uber-agrees-expanded-settlement-ftc-related-privacy-security-claims" },
+    { "title": "The Register, Ex-Uber CSO gets probation for covering up theft of data on millions of people", "url": "https://www.theregister.com/2023/05/04/uber_cso_joe_sullivan_sentenced/" },
+    { "title": "Uber, Wikipedia (2016 data breach section)", "url": "https://en.wikipedia.org/wiki/Uber" }
+  ],
+  "recall": [
+    { "q": "How did the attackers first get into Uber's private code repository?", "options": ["They guessed an encryption key", "They used passwords leaked from other breaches", "They bribed an engineer", "They hacked GitHub's servers"], "answer": 1, "why": "Reused, leaked passwords opened the account." },
+    { "q": "What gave them access to the rider and driver data?", "options": ["A cloud access key written into the code", "A stolen laptop", "A weakness in the Uber app", "A phone call to support"], "answer": 0, "why": "Secrets in code can unlock everything they protect." },
+    { "q": "What was Joe Sullivan convicted of?", "options": ["Stealing the data himself", "Selling data to advertisers", "Hacking a rival", "Obstructing the FTC and concealing a felony"], "answer": 3, "why": "The crime was the cover-up, not the breach." }
+  ],
+  "cards": [
+    { "front": "Why are secrets in code dangerous?", "back": "Anyone who can read the code can use the secret. At Uber, a cloud key in a private repository let attackers download data on millions." },
+    { "front": "What was unusual about Uber's 2016 breach response?", "back": "Uber paid the hackers 100,000 dollars through its bug bounty programme and hid the breach for a year. Its former security chief was later convicted over the cover-up." }
+  ]
+}

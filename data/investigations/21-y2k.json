@@ -1,0 +1,63 @@
+{
+  "id": "y2k",
+  "n": 21,
+  "date": "1 January 2000",
+  "title": "Y2K: the disaster that did not happen",
+  "field": "history",
+  "hook": "The world spent hundreds of billions of dollars on a bug that seemed to vanish at midnight. Was it a hoax, or the most successful repair job in computing history?",
+  "setting": [
+    "In the 1960s and 1970s, computer memory and storage were very expensive. To save space, programmers stored years as two digits: 1968 became 68. Everyone knew the century was 19, so why waste room writing it down? The habit spread into banking systems, payroll, airline bookings, power stations and the tiny chips buried inside machines.",
+    "The trouble was arithmetic. A program that subtracts 68 from 99 gets a sensible age of 31. But on 1 January 2000 the year would become 00, and many programs would treat it as 1900. Interest could be calculated over minus 99 years, records could look a century out of date, and systems that checked dates might simply refuse to run.",
+    "As the 1990s went on, governments and companies realised how much old code depended on those two digits. Newspapers warned of planes falling from the sky and power grids going dark. The deadline could not be moved: it would arrive at midnight, time zone by time zone, all around the world."
+  ],
+  "timeline": [
+    { "t": "1958", "text": "Programmer Bob Bemer notices the two-digit year problem while working on genealogy software, and spends years urging others to use four-digit years." },
+    { "t": "1993", "text": "Peter de Jager publishes an article in Computerworld titled Doomsday 2000, bringing the problem to a wide audience." },
+    { "t": "1998", "text": "The United States passes a law encouraging companies to share Y2K readiness information. National coordinators from over 120 countries meet at the United Nations." },
+    { "t": "1999", "text": "Organisations around the world test and repair code, replace equipment and set up command centres for the night of the rollover." },
+    { "t": "31 Dec 1999", "text": "A patch meant to prevent a Y2K glitch crashes a ground station for American spy satellites. Engineers work around it within hours." },
+    { "t": "1 Jan 2000", "text": "Midnight sweeps across the time zones. Hundreds of glitches are reported, but they are minor: cash registers printing 1900, taxi meters and breathalysers failing, a website showing the year 19100." },
+    { "t": "29 Feb 2000", "text": "A second, smaller test: some software wrongly thinks 2000 is not a leap year. Again, problems are mostly minor." }
+  ],
+  "clues": [
+    "Estimates of worldwide spending on Y2K preparation run to around 300 billion dollars.",
+    "The glitches that did appear, such as receipts dated 1900 and a newborn in Denmark recorded as 100 years old, were exactly the kind of error the experts had predicted.",
+    "Some of the most serious incidents happened during testing or because of a rushed fix, not on the night itself.",
+    "Countries and organisations that spent far less than the United States also saw few major failures.",
+    "A US Senate committee that studied the effort concluded, weeks after the rollover, that the money had been well spent."
+  ],
+  "question": "Why did the year 2000 pass with so few serious failures?",
+  "options": [
+    { "text": "The bug was never real; it was invented by consultants to sell work", "correct": false, "feedback": "The bug was real and well understood: the minor failures on the night were exactly the predicted kind, in systems that had not been fully fixed." },
+    { "text": "Computers automatically corrected the dates once the year changed", "correct": false, "feedback": "Computers do only what their code says; a two-digit year stays ambiguous unless someone changes the code or the data." },
+    { "text": "Years of testing and repair fixed most critical systems, though how much each dollar mattered is still debated", "correct": true, "feedback": "Right: a huge remediation effort removed most of the danger, and the leftover glitches showed what an unfixed system did." },
+    { "text": "Governments switched off critical computers over the New Year", "correct": false, "feedback": "Power grids, banks and hospitals kept running through the night; the effort went into fixing them beforehand, not turning them off." }
+  ],
+  "reveal": [
+    "The Year 2000 problem was real. Any program that stored years as two digits and did date arithmetic or comparisons could misbehave once 99 rolled over to 00. Fixing it was slow, unglamorous work: find every place a date was stored or used, often in decades-old code whose authors had moved on, then change it and test it.",
+    "Teams used two main fixes. Date expansion meant changing programs, files and databases to hold four-digit years, the cleanest answer but expensive and risky. Date windowing kept two digits but taught the program to guess the century, for example treating 00 to 49 as the 2000s. It was cheaper and quicker, but only pushed the problem decades into the future.",
+    "The few failures on the night matched the predictions: Greek cash registers printing 1900, taxi meters stopping in Singapore, a Japanese nuclear plant's radiation monitors failing briefly with no danger to the public. Some notable problems came from the repairs themselves, like the spy satellite ground station crashed by a Y2K patch, and a 1999 test at a US nuclear plant that accidentally changed the live computer's date and shut down its systems for hours.",
+    "Critics argue that places which did little to prepare also fared fine, so the danger was smaller than claimed. Supporters reply that the critical systems had been fixed, and the glitches that did appear show what unrepaired code did. Both can be partly true. What is clear is that the bug existed, a coordinated effort tackled it, and many organisations ended up with an inventory of their systems and modernised software. The success is also why many people now remember Y2K as a joke."
+  ],
+  "lessons": [
+    "Shortcuts that save resources today, like two-digit years, can become very expensive debts later.",
+    "Prevention is invisible: when a fix works, people may decide the problem was never real.",
+    "Testing and patching carry their own risks; plan and rehearse them carefully.",
+    "Know what systems you have: an inventory is the first step in fixing anything at scale."
+  ],
+  "impact": "Hundreds of billions of dollars spent worldwide; only minor failures on the night, and a lasting debate about how much of the effort was needed.",
+  "sources": [
+    { "title": "Year 2000 problem, Wikipedia", "url": "https://en.wikipedia.org/wiki/Year_2000_problem" },
+    { "title": "Computerworld, Senate: Y2K fixes worth the billions spent", "url": "https://www.computerworld.com/article/1377517/senate-y2k-fixes-worth-the-billions-spent.html" }
+  ],
+  "recall": [
+    { "q": "What was the core of the Y2K bug?", "options": ["Clocks running too fast", "Years stored as two digits, so 2000 could be read as 1900", "Computers unable to count past 1999 seconds", "A virus timed for midnight"], "answer": 1, "why": "Saving space with two-digit years made 00 ambiguous." },
+    { "q": "What is date windowing?", "options": ["Keeping two-digit years but guessing the century from a fixed range", "Removing dates from all records", "Running computers only in daylight", "Storing years as words"], "answer": 0, "why": "Windowing is cheaper than expanding to four digits, but only delays the problem." },
+    { "q": "Why do many people wrongly remember Y2K as a hoax?", "options": ["Nobody ever found a two-digit year", "Governments admitted it was fake", "Successful prevention left little visible damage", "The bug only affected games"], "answer": 2, "why": "When remediation works, the disaster it prevented is invisible." }
+  ],
+  "cards": [
+    { "front": "What was the Y2K problem?", "back": "Old software stored years as two digits, so the year 2000 could be read as 1900 and break date calculations. Years of repair work fixed most critical systems." },
+    { "front": "What is the prevention paradox?", "back": "When preventive work succeeds, nothing bad happens, so people may conclude the danger was never real. Y2K is the classic example." },
+    { "front": "Date expansion versus date windowing?", "back": "Expansion stores four-digit years: clean but costly. Windowing keeps two digits and infers the century: cheap but only delays the problem." }
+  ]
+}

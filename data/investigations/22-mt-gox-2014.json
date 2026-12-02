@@ -1,0 +1,63 @@
+{
+  "id": "mt-gox-2014",
+  "n": 22,
+  "date": "February 2014",
+  "title": "Mt. Gox: the vanishing bitcoins",
+  "field": "finance",
+  "hook": "The world's biggest bitcoin exchange froze withdrawals and blamed a flaw in bitcoin itself. Then about 850,000 bitcoins turned out to be missing.",
+  "setting": [
+    "Mt. Gox began life as a site for trading Magic: The Gathering cards, which is where its name came from. In 2010 it became a bitcoin exchange, and in 2011 it was bought by a French developer living in Tokyo, Mark Karpelès. By 2013 it handled more than 70 percent of the world's bitcoin trading.",
+    "An exchange like Mt. Gox holds its customers' coins. Bitcoins are controlled by secret keys: whoever has the key can spend the coins. Exchanges usually keep a small amount in a hot wallet, whose keys sit on internet-connected servers for everyday withdrawals, and the rest in cold storage, kept offline and safer from hackers.",
+    "In early 2014, customers were already complaining about withdrawals that took weeks. Bitcoin was young, there was little regulation, and nobody outside the company could check whether the coins it claimed to hold actually existed."
+  ],
+  "timeline": [
+    { "t": "June 2011", "text": "Mt. Gox is hacked: a user database leaks and an attacker briefly crashes the bitcoin price on the exchange to one cent." },
+    { "t": "Late 2011", "text": "Bitcoins begin quietly leaving the exchange's hot wallet without matching withdrawal records, as later analysis would show." },
+    { "t": "7 Feb 2014", "text": "Mt. Gox halts all bitcoin withdrawals." },
+    { "t": "10 Feb 2014", "text": "A press release blames transaction malleability, a quirk in bitcoin that lets someone alter a transaction's ID so a payment appears not to have gone through." },
+    { "t": "24 Feb 2014", "text": "Trading is suspended and the website goes blank." },
+    { "t": "28 Feb 2014", "text": "Mt. Gox files for bankruptcy protection in Tokyo, saying about 750,000 customer bitcoins and 100,000 of its own are gone." },
+    { "t": "March 2014", "text": "The company says it found 199,999.99 bitcoins in an old wallet, cutting the missing total to about 650,000." }
+  ],
+  "clues": [
+    "Transaction malleability was a real weakness, but researchers who studied over a year of bitcoin network data found no widespread use of malleability attacks before Mt. Gox closed.",
+    "Bitcoin records every transaction publicly, so investigators could trace where the exchange's coins went.",
+    "Independent analysts found coins leaving the hot wallet steadily from late 2011, with no matching customer withdrawals in the logs.",
+    "The exchange's cold storage was not continuously checked, and staff may have kept topping up a leaking hot wallet.",
+    "The same analysts concluded the exchange had been insolvent since at least 2012, long before the February 2014 freeze."
+  ],
+  "question": "What really emptied Mt. Gox?",
+  "options": [
+    { "text": "A single massive hack in February 2014 that drained everything at once", "correct": false, "feedback": "The losses built up over years; by early 2014 the exchange had long been running on far fewer coins than it owed." },
+    { "text": "Transaction malleability attacks, as the company announced", "correct": false, "feedback": "Malleability existed, but analysis of network data showed it could not explain losses on anything like this scale." },
+    { "text": "Years of theft from the hot wallet, hidden by weak key management and poor bookkeeping", "correct": true, "feedback": "Right: coins were stolen gradually from late 2011, and the exchange's records and checks never caught it." },
+    { "text": "A crash in the price of bitcoin that wiped out the exchange's value", "correct": false, "feedback": "A falling price changes what coins are worth, not how many there are; the coins themselves were missing." }
+  ],
+  "reveal": [
+    "When Mt. Gox blamed transaction malleability, it pointed at a genuine bitcoin quirk. Someone could alter a transaction's ID before it was confirmed, so a careless exchange might think a withdrawal had failed and send the coins again. But researchers at ETH Zurich analysed more than a year of network data before the collapse and found no widespread use of such attacks.",
+    "The bigger story came from the blockchain itself. In 2015, a group of independent investigators called WizSec traced Mt. Gox's coins and concluded that most or all of the missing bitcoins had been stolen straight out of the hot wallet over time, beginning in late 2011. They estimated the exchange had been insolvent since at least 2012 and was nearly out of bitcoins by mid-2013, while it went on trading as normal.",
+    "Poor key management and bookkeeping let this happen. Cold storage was not continuously monitored, internal transfers were messy, and the books did not reconcile what the exchange held against what it owed customers. The US Justice Department later named Alexander Vinnik, operator of the BTC-e exchange, as a key figure in laundering coins stolen from Mt. Gox.",
+    "Mark Karpelès was arrested in Japan in 2015. In 2019 a Tokyo court convicted him of falsifying data to inflate the exchange's holdings and gave him a suspended prison sentence, but acquitted him of embezzlement. Customers waited years for partial repayment through a court-run rehabilitation process."
+  ],
+  "lessons": [
+    "Reconcile constantly: compare what you actually hold with what your records say you owe.",
+    "Guard secret keys like the money they are, and keep most funds offline.",
+    "Be wary of a convenient explanation that blames someone else's technology; check it against the evidence.",
+    "Public records like a blockchain make it possible to verify claims, so use them."
+  ],
+  "impact": "About 650,000 bitcoins still missing after the bankruptcy; the largest exchange collapse of bitcoin's early years and a decade of creditor proceedings.",
+  "sources": [
+    { "title": "Mt. Gox, Wikipedia", "url": "https://en.wikipedia.org/wiki/Mt._Gox" },
+    { "title": "WizSec, The missing MtGox bitcoins (2015)", "url": "https://blog.wizsec.jp/2015/04/the-missing-mtgox-bitcoins.html" },
+    { "title": "Decker and Wattenhofer, Bitcoin transaction malleability and MtGox (arXiv)", "url": "https://arxiv.org/abs/1403.6676" }
+  ],
+  "recall": [
+    { "q": "What did investigators conclude was the main cause of Mt. Gox's losses?", "options": ["Transaction malleability attacks", "Gradual theft from the hot wallet over years", "A power cut that erased its records", "Customers withdrawing too fast"], "answer": 1, "why": "Blockchain analysis showed coins leaving the hot wallet from late 2011." },
+    { "q": "What is a hot wallet?", "options": ["A wallet whose keys are on internet-connected servers for quick withdrawals", "A paper wallet locked in a safe", "A wallet that holds only fake coins", "A hardware device that overheats"], "answer": 0, "why": "Hot wallets are convenient but more exposed to theft than cold storage." },
+    { "q": "Which practice would most likely have revealed the problem early?", "options": ["Faster servers", "A new logo", "Regularly reconciling coins held against customer balances", "Lower trading fees"], "answer": 2, "why": "Comparing holdings with liabilities would have shown coins going missing." }
+  ],
+  "cards": [
+    { "front": "What is transaction malleability?", "back": "A former bitcoin quirk that let someone change a transaction's ID before confirmation. Mt. Gox blamed it, but data showed it could not explain the losses." },
+    { "front": "Hot wallet versus cold storage?", "back": "A hot wallet's keys sit online for everyday withdrawals; cold storage keeps keys offline. Most funds should be cold, and both should be checked constantly." }
+  ]
+}

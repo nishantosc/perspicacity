@@ -1,0 +1,62 @@
+{
+  "id": "left-pad-2016",
+  "n": 24,
+  "date": "22 March 2016",
+  "title": "left-pad: eleven lines that broke the internet",
+  "field": "systems",
+  "hook": "One developer deleted his code from a public registry, and builds at companies around the world started failing over a function that added spaces to the start of a string.",
+  "setting": [
+    "Modern JavaScript projects are built from packages: small, reusable pieces of code that other people publish. npm is the main public registry for them. When you build a project, a tool downloads every package it depends on, and every package those packages depend on, often hundreds or thousands in total.",
+    "One of those packages was left-pad. It was about 11 lines long and did one simple job: pad a piece of text on the left with spaces or zeros until it reaches a certain length. It had been downloaded over two million times in the previous month, mostly not by people who chose it, but by tools pulling it in deep inside other packages.",
+    "At the time, npm let authors unpublish their packages, removing them from the registry entirely. Few people thought about what would happen if a widely used one simply disappeared."
+  ],
+  "timeline": [
+    { "t": "Before March 2016", "text": "The messaging company Kik asks developer Azer Koçulu to give up the name of his npm package called kik. He refuses." },
+    { "t": "The week before", "text": "Kik contacts npm, which decides the name should go to the company." },
+    { "t": "22 March", "text": "In protest, Koçulu unpublishes all 273 of his packages from npm, including left-pad." },
+    { "t": "About 2:30 pm Pacific", "text": "npm starts seeing hundreds of failures per minute as projects try and fail to download left-pad." },
+    { "t": "Within 10 minutes", "text": "Another developer publishes a functionally identical left-pad as version 1.0.0, but many projects ask specifically for the old version 0.0.3, so failures continue." },
+    { "t": "4:05 pm", "text": "npm announces it will take the unprecedented step of restoring the original version from a backup." },
+    { "t": "4:55 pm", "text": "left-pad 0.0.3 is back. The disruption has lasted about two and a half hours." }
+  ],
+  "clues": [
+    "Very few of the broken projects had ever listed left-pad as something they needed.",
+    "Popular tools such as the Babel compiler depended on left-pad indirectly, through another package.",
+    "Projects that had saved copies of their dependencies kept building fine.",
+    "The new left-pad published by someone else did not fix many builds, because their dependency lists asked for exact older versions.",
+    "Nothing was hacked: the registry did exactly what its rules allowed."
+  ],
+  "question": "Why could deleting one tiny package break so many builds?",
+  "options": [
+    { "text": "left-pad contained malicious code that corrupted other packages", "correct": false, "feedback": "The code was harmless; the problem was that it suddenly was not there at all." },
+    { "text": "Thousands of projects depended on it indirectly, and the registry let it vanish without warning", "correct": true, "feedback": "Right: deep, invisible dependency chains plus the power to unpublish turned one deletion into a worldwide failure." },
+    { "text": "npm's servers crashed under heavy load that day", "correct": false, "feedback": "npm was running fine; it was correctly reporting that the package no longer existed." },
+    { "text": "A JavaScript language update broke the way text padding worked", "correct": false, "feedback": "No language change was involved; builds failed because a download returned not found." }
+  ],
+  "reveal": [
+    "Package managers resolve dependencies as a tree. Your project needs package A, which needs B, which needs left-pad. Most developers never see the lower branches. When left-pad disappeared, every build that reached it got a not found error and stopped, including builds of Babel and other projects used across the industry.",
+    "Speed made it worse. Within minutes someone published a replacement, but dependency lists often pinned exact versions such as 0.0.3, so the replacement did not satisfy them. npm decided to restore the original version from a backup, something its rules normally did not allow. Its chief technology officer said the company picked the needs of the many.",
+    "Afterwards npm changed its rules: authors could no longer freely unpublish a package that others depended on once it had been out for more than a day. It also took steps to stop strangers from taking over abandoned package names, after people grabbed some of Koçulu's old names. The episode became a famous warning about how much modern software rests on tiny pieces maintained by individuals."
+  ],
+  "lessons": [
+    "Know your whole dependency tree, not just the packages you chose directly.",
+    "Keep copies or a lock and cache of dependencies so a registry change cannot break your build.",
+    "Shared infrastructure needs rules that protect everyone who depends on it.",
+    "Weigh whether a tiny dependency is worth the risk compared with writing a few lines yourself."
+  ],
+  "impact": "About two and a half hours of failed builds for projects worldwide, and lasting changes to npm's unpublish policy.",
+  "sources": [
+    { "title": "npm blog, kik, left-pad, and npm", "url": "https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm" },
+    { "title": "The Register, How one developer just broke Node, Babel and thousands of projects in 11 lines of JavaScript", "url": "https://www.theregister.com/2016/03/23/npm_left_pad_chaos/" },
+    { "title": "npm left-pad incident, Wikipedia", "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident" }
+  ],
+  "recall": [
+    { "q": "Why did most broken projects not know they used left-pad?", "options": ["It was hidden in the operating system", "It was renamed", "They depended on it indirectly through other packages", "It was part of the browser"], "answer": 2, "why": "Transitive dependencies sit deep in the tree, out of sight." },
+    { "q": "Why didn't a quick replacement package fix everything?", "options": ["Many projects asked for an exact old version number", "It was written in another language", "npm blocked it", "It was too slow"], "answer": 0, "why": "Pinned versions such as 0.0.3 were not satisfied by a new 1.0.0." },
+    { "q": "What rule did npm change afterwards?", "options": ["Packages must be at least 100 lines", "Packages that others depend on can no longer be freely unpublished after a day", "Only companies may publish", "All packages must be paid for"], "answer": 1, "why": "Limiting unpublishing protects everyone downstream." }
+  ],
+  "cards": [
+    { "front": "What is a transitive dependency?", "back": "A package your project needs only because another package you use needs it. Most of a project's dependencies are usually transitive." },
+    { "front": "Why did left-pad matter?", "back": "An 11-line package vanished from npm and broke builds worldwide, showing how fragile deep dependency chains can be." }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "id": "github-2018-outage",
+  "n": 27,
+  "date": "21 October 2018",
+  "title": "GitHub: 43 seconds, 24 hours",
+  "field": "cloud",
+  "hook": "A network link dropped for less than a minute. GitHub then spent more than a day untangling its databases, because its automation had moved them across the country.",
+  "setting": [
+    "GitHub hosts code for millions of developers. Behind the website sit MySQL databases holding things like issues, pull requests and user data. Each database cluster has one primary that accepts writes and several replicas that copy it, some in other data centres, so the site can survive losing a machine or a building.",
+    "Choosing a new primary when the old one disappears is the job of a tool called Orchestrator. Its nodes run in several locations and vote, using a consensus method called Raft, on whether a primary is really gone. If enough of them agree, Orchestrator promotes a replica somewhere else and points the application at it, automatically and quickly.",
+    "GitHub's main data centre was on the US East Coast, with another on the West Coast. The round trip between the coasts adds about 60 milliseconds, which is tiny for a human but a long time for an application making many database calls per page."
+  ],
+  "timeline": [
+    {
+      "t": "22:52 UTC",
+      "text": "Routine maintenance to replace failing optical network equipment cuts the link between GitHub's East Coast network hub and its primary East Coast data centre."
+    },
+    {
+      "t": "43 seconds later",
+      "text": "The link comes back. In that gap, Orchestrator nodes on the West Coast and in a public cloud have voted the East Coast primaries gone and promoted West Coast replicas."
+    },
+    {
+      "t": "Moments later",
+      "text": "The application starts writing to the new West Coast primaries. The East Coast databases also hold a few seconds of writes that never reached the West."
+    },
+    {
+      "t": "22:54 onward",
+      "text": "Monitoring floods with alerts. Engineers find that many database clusters now have their primaries on the West Coast."
+    },
+    {
+      "t": "23:19 UTC",
+      "text": "GitHub pauses webhooks and GitHub Pages builds to protect data while it works out a recovery plan."
+    },
+    {
+      "t": "22 Oct, morning",
+      "text": "Restoring East Coast databases from backups and re-syncing them takes hours; the site is slow and partly out of date."
+    },
+    {
+      "t": "22 Oct, 23:03 UTC",
+      "text": "After working through a backlog of over five million webhook events and 80,000 Pages builds, GitHub returns to normal: 24 hours and 11 minutes after the partition began."
+    }
+  ],
+  "clues": [
+    "The network problem itself lasted only 43 seconds.",
+    "Afterwards, the East Coast and West Coast databases each held writes the other did not have.",
+    "Once the application was talking to West Coast databases from the East Coast, every page needed many slow cross-country round trips.",
+    "GitHub could have switched back quickly, but only by throwing away some users' data.",
+    "Orchestrator was allowed to promote a primary in a different region, far from the applications using it."
+  ],
+  "question": "Why did a 43-second network blip cause a day of degraded service?",
+  "options": [
+    {
+      "text": "Automated failover moved primaries across the country, leaving two divergent copies that could not be safely merged quickly",
+      "correct": true,
+      "feedback": "Right: both coasts had unique writes, and GitHub chose slow, careful repair over losing data."
+    },
+    {
+      "text": "The network equipment kept failing all day",
+      "correct": false,
+      "feedback": "Connectivity was restored after 43 seconds; the long tail came from the databases, not the network."
+    },
+    {
+      "text": "A hacker deleted GitHub's databases during the outage",
+      "correct": false,
+      "feedback": "No attack occurred; the data was there, just split inconsistently between two coasts."
+    },
+    {
+      "text": "Backups had never been taken, so data had to be rebuilt by hand",
+      "correct": false,
+      "feedback": "Backups existed and were used; restoring that much data from them simply took hours."
+    }
+  ],
+  "reveal": [
+    "During the 43-second partition, the Orchestrator nodes that could still talk to each other, on the West Coast and in a public cloud, formed a majority and decided the East Coast primaries were gone. They promoted West Coast replicas. When the link came back, the application began writing to the West Coast, while the East Coast held a short burst of writes that had never been copied across. Now neither side had the full picture.",
+    "Switching straight back to the East Coast would have thrown away the nearly 40 minutes of writes the West Coast had accepted. Staying put meant the application, still in the East, had to cross the continent for every query, making the site painfully slow. GitHub chose to protect data integrity over speed of recovery: it paused webhooks and Pages builds, restored East Coast replicas from backups, let them catch up, and moved the primaries home.",
+    "Restoring multiple terabytes from backups and replaying changes took many hours, and then the queued work had to drain. GitHub later said it would reconcile the small number of writes that existed only on the East Coast, contacting users where needed. Its fixes included stopping Orchestrator from promoting primaries across regions, building better status reporting, and investing in designs and chaos testing that tolerate the loss of a whole facility."
+  ],
+  "lessons": [
+    "Automated failover must understand geography: the fastest fix can be the wrong one.",
+    "A short failure can create a long recovery if it splits your data into two versions.",
+    "Decide in advance whether you prefer availability or consistency, and be ready to explain the trade.",
+    "Test failure scenarios, including partitions, before they happen for real."
+  ],
+  "impact": "24 hours and 11 minutes of degraded service on GitHub, with stale data, delayed webhooks and paused Pages builds.",
+  "sources": [
+    {
+      "title": "GitHub blog, October 21 post-incident analysis",
+      "url": "https://github.blog/2018-10-30-oct21-post-incident-analysis/"
+    },
+    {
+      "title": "The Register, report on GitHub's 43-second network loss and day-long outage",
+      "url": "https://www.theregister.com/2018/10/31/github_lost_a_network_link_for_43_seconds_went_titsup_for_a_day/"
+    }
+  ],
+  "recall": [
+    {
+      "q": "What did Orchestrator do during the 43-second partition?",
+      "options": [
+        "Shut the site down",
+        "Promoted West Coast replicas to be primaries",
+        "Deleted the East Coast data",
+        "Restarted the network"
+      ],
+      "answer": 1,
+      "why": "The surviving majority voted the East Coast primaries gone."
+    },
+    {
+      "q": "Why couldn't GitHub just switch back to the East Coast right away?",
+      "options": [
+        "The East Coast building was damaged",
+        "Engineers were asleep",
+        "Both coasts held writes the other lacked, so switching back would lose data",
+        "The software licence had expired"
+      ],
+      "answer": 2,
+      "why": "Divergent copies had to be reconciled to keep users' data."
+    },
+    {
+      "q": "Which fix addressed the root of the problem?",
+      "options": [
+        "Preventing automated promotion of primaries across regions",
+        "Buying more optical equipment",
+        "Turning off webhooks permanently",
+        "Moving everything to one data centre"
+      ],
+      "answer": 0,
+      "why": "Cross-region promotion created the split and the slow cross-country traffic."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a network partition?",
+      "back": "When parts of a system can no longer talk to each other, though each may still be running. Each side may then act as if the other is dead."
+    },
+    {
+      "front": "What is split brain in databases?",
+      "back": "Two copies each accept writes the other lacks, so neither is complete. Merging them safely can take far longer than the failure that caused it."
+    }
+  ]
+}

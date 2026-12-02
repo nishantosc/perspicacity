@@ -1,0 +1,140 @@
+{
+  "id": "leap-second-2012",
+  "n": 28,
+  "date": "30 June 2012",
+  "title": "The leap second: one extra tick",
+  "field": "systems",
+  "hook": "At midnight, the world's clocks added a single second. Within minutes, Reddit stumbled, Mozilla's servers spun out of control and airline check-in in Australia went back to pen and paper.",
+  "setting": [
+    "The Earth's rotation is not perfectly steady; it slows very slightly over time. To keep official time, called UTC, in step with the sun, timekeepers occasionally add a leap second. Instead of going from 23:59:59 straight to midnight, the clock reads 23:59:60 for one extra second.",
+    "Servers keep their clocks accurate using the Network Time Protocol, which also announces upcoming leap seconds. On Linux, the operating system kernel handles the leap itself, stepping the clock back by one second at the right moment.",
+    "Leap seconds are rare and irregular. Before June 2012, the last one had been at the end of 2008. Code that only runs once every few years is code that almost never gets tested in real life."
+  ],
+  "timeline": [
+    {
+      "t": "Early 2012",
+      "text": "A leap second is scheduled for the end of 30 June 2012."
+    },
+    {
+      "t": "23:59:60 UTC",
+      "text": "The leap second is inserted. Linux kernels around the world step their clocks back by one second."
+    },
+    {
+      "t": "Minutes later",
+      "text": "Servers running Java programs and databases suddenly show processors near full load while doing no useful work."
+    },
+    {
+      "t": "That night",
+      "text": "Reddit goes down. Mozilla's Hadoop and ElasticSearch servers misbehave. LinkedIn, Yelp, Foursquare and others report problems."
+    },
+    {
+      "t": "1 July, Australia",
+      "text": "Amadeus's Altea reservation system, used by Qantas and Virgin Australia, fails. Staff check in passengers by hand for about an hour while it is restored."
+    },
+    {
+      "t": "Following days",
+      "text": "Kernel developers pin down the bug, and Red Hat and other Linux distributions ship fixes."
+    }
+  ],
+  "clues": [
+    "The affected machines were not crashed; their processors were busy, running at or near 100 percent.",
+    "Many different programs were hit, including Java applications and databases, but they all ran on Linux.",
+    "The problems began right at the leap second, worldwide, regardless of time zone.",
+    "The busy programs relied heavily on high-resolution timers, which wake a program after a short delay.",
+    "After the leap, the kernel's timer system and its main clock disagreed by exactly one second."
+  ],
+  "question": "Why did one added second send Linux servers into a spin?",
+  "options": [
+    {
+      "text": "A kernel bug left timers one second ahead of the clock, so short timers fired instantly and repeatedly",
+      "correct": true,
+      "feedback": "Right: timers set for less than a second kept expiring immediately, and programs looped on them, burning CPU."
+    },
+    {
+      "text": "Java could not represent the time 23:59:60 and crashed",
+      "correct": false,
+      "feedback": "Java was among the victims, but the root cause was below it in the Linux kernel, which is why unrelated programs failed too."
+    },
+    {
+      "text": "Time servers sent the wrong date, making computers think it was 1970",
+      "correct": false,
+      "feedback": "The clocks showed the right date and time; the trouble was a mismatch inside the kernel's timekeeping."
+    },
+    {
+      "text": "A wave of cyberattacks was timed to the leap second",
+      "correct": false,
+      "feedback": "No attack was involved; the trigger was an ordinary, announced change to official time."
+    }
+  ],
+  "reveal": [
+    "When Linux inserted the leap second, it set the system clock back by one second. But the kernel's high-resolution timer system, called hrtimers, keeps its own sense of time that must be told whenever the clock is changed. The leap second code failed to tell it. From that moment, hrtimers were running one second ahead of the real clock.",
+    "Any program that asked to be woken in less than a second found that, from the timer system's point of view, the time had already passed. The timer fired at once. Many programs, including Java applications and databases, use short timed waits in a loop, so they woke, saw nothing to do, set another short timer, and woke again immediately, over and over. Processors spun at full power doing nothing useful, a state sometimes called a livelock.",
+    "Because the code path ran only on leap seconds, it had gone years without being exercised and no regular test covered it. Sites recovered by working around the problem, for example by restarting machines or resetting the clock, and the kernel was patched to update the timers properly. Google had already sidestepped the jump on its own systems by smearing the leap second, adding it gradually through small adjustments so no clock ever has to step back; other large companies later adopted the idea."
+  ],
+  "lessons": [
+    "Rare events need deliberate testing; code that runs every few years is effectively untested.",
+    "Time is harder than it looks: any change to the clock must be shared with everything that depends on it.",
+    "A bug deep in shared infrastructure, like the kernel, can make many unrelated applications fail at once.",
+    "Spreading a change out gently, like a leap smear, can avoid sudden jumps that software never expects."
+  ],
+  "impact": "Outages and slowdowns at Reddit, Mozilla, LinkedIn and other sites, and about an hour of manual check-in for Qantas and Virgin Australia passengers.",
+  "sources": [
+    {
+      "title": "LWN.net, analysis of the 2012 leap second kernel bug",
+      "url": "https://lwn.net/Articles/504744/"
+    },
+    {
+      "title": "The Register, leap second bug hits airline systems and websites (July 2012)",
+      "url": "https://www.theregister.com/2012/07/02/leap_second_crashes_airlines/"
+    },
+    {
+      "title": "Leap second, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Leap_second"
+    }
+  ],
+  "recall": [
+    {
+      "q": "What is a leap second?",
+      "options": [
+        "A second removed every year",
+        "An extra second occasionally added to UTC to keep it in step with the Earth's rotation",
+        "A bug in old clocks",
+        "The time it takes to reboot a server"
+      ],
+      "answer": 1,
+      "why": "The Earth's rotation varies, so official time is occasionally adjusted."
+    },
+    {
+      "q": "What was wrong inside the Linux kernel after the leap?",
+      "options": [
+        "The date jumped to 1970",
+        "The network stopped",
+        "The high-resolution timers ran one second ahead of the clock",
+        "Memory was erased"
+      ],
+      "answer": 2,
+      "why": "The leap second code did not update the timer system, so short timers fired at once."
+    },
+    {
+      "q": "Why had the bug not been caught?",
+      "options": [
+        "The leap second code path ran only every few years and was not regularly tested",
+        "Nobody uses Linux on servers",
+        "It only affected phones",
+        "It was introduced on the day"
+      ],
+      "answer": 0,
+      "why": "Rare code paths need deliberate tests."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is a leap smear?",
+      "back": "Spreading a leap second over many hours through tiny clock adjustments, so no clock ever jumps. Google used it in 2012, and others adopted it later."
+    },
+    {
+      "front": "What is a livelock?",
+      "back": "Programs stay busy, using CPU, but make no progress. In 2012, timers that fired instantly kept programs waking in an endless loop."
+    }
+  ]
+}

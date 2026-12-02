@@ -1,0 +1,63 @@
+{
+  "id": "tsb-migration-2018",
+  "n": 30,
+  "date": "20 to 22 April 2018",
+  "title": "TSB: the weekend the bank moved house",
+  "field": "finance",
+  "hook": "A British bank moved millions of customers to a brand new computer system over one weekend. On Monday, many of them could not get into their accounts, and some could see other people's.",
+  "setting": [
+    "TSB is a British high street bank with about 5.2 million customers. It had been split off from Lloyds Banking Group and, after being bought by the Spanish bank Sabadell in 2015, it still ran on IT systems rented from Lloyds. The plan was to move everything onto a new platform built for TSB by Sabis, Sabadell's IT company.",
+    "Moving a bank between computer systems is like moving house with everyone still living in it. Accounts, balances, payments, cards, branches, phone banking and apps all have to keep working. Planning for this migration started years in advance, with earlier stages moving smaller systems first.",
+    "The main event was scheduled for a single weekend in April 2018, when customer data would be moved across in one go and the new system switched on."
+  ],
+  "timeline": [
+    { "t": "Before 2018", "text": "TSB and Sabis spend years building and preparing the new platform, and move some systems such as cards, mortgages and the mobile app in earlier stages." },
+    { "t": "20 April 2018", "text": "The main migration begins. Online services are taken offline for the weekend while customer data moves to the new platform." },
+    { "t": "22 April", "text": "The new system goes live. The data has moved, but problems appear almost immediately." },
+    { "t": "Following days", "text": "Customers are locked out of online and mobile banking, see wrong balances, or in some cases see other customers' accounts. Branch and phone lines are overwhelmed." },
+    { "t": "26 April", "text": "Chief executive Paul Pester says about one million customers still cannot reliably use online banking." },
+    { "t": "September 2018", "text": "Pester resigns. TSB does not return to business as usual until December 2018." },
+    { "t": "November 2019", "text": "An independent review by the law firm Slaughter and May, commissioned by TSB's board, is published." },
+    { "t": "December 2022", "text": "UK regulators fine TSB a combined 48.65 million pounds over the migration." }
+  ],
+  "clues": [
+    "The data itself was moved successfully; the failures came after the new platform switched on.",
+    "The new platform ran in two data centres that were meant to be identical, but in some areas they were not configured the same way, and testing did not catch it.",
+    "Almost all customers were moved in one large event rather than in small batches.",
+    "TSB relied heavily on its supplier, Sabis, but the review found its checks on whether Sabis could deliver were not good enough.",
+    "Customer support capacity planned for problems was quickly overwhelmed."
+  ],
+  "question": "Why did TSB's migration go so badly wrong?",
+  "options": [
+    { "text": "Hackers attacked the bank during the switchover", "correct": false, "feedback": "There was no attack; the failures came from the new system itself and how it was readied." },
+    { "text": "Customer data was lost or corrupted while being copied", "correct": false, "feedback": "Regulators said the data migrated successfully; the new platform failed once it was running." },
+    { "text": "A new platform that was not ready went live in one big switchover, with weak testing and weak oversight of the supplier", "correct": true, "feedback": "Right: configuration gaps and defects surfaced all at once, for nearly every customer." },
+    { "text": "Lloyds switched off the old systems early", "correct": false, "feedback": "The problems came from the new platform after the planned switchover, not from the old one being withdrawn." }
+  ],
+  "reveal": [
+    "When the new platform went live, it immediately had technical failures. TSB itself later pointed to causes including the two data centres being configured inconsistently despite being specified as identical, along with coding and capacity problems. Because nearly every customer had been moved in a single event, these problems hit almost everyone at once, across online, mobile, phone and branch banking.",
+    "Slaughter and May's independent review found that the new platform was not ready to support TSB's full customer base, and that Sabis was not ready to run it. It criticised how testing was done, questioned the choice of a largely single big bang migration, and said the board should have challenged management harder. TSB's board said it disagreed with some aspects of the report, arguing that other reviews highlighted factors it did not fully reflect.",
+    "In 2022 the Financial Conduct Authority and the Prudential Regulation Authority fined TSB a combined 48.65 million pounds for failing to organise and control the migration and to manage the risks of relying on a critical outsourced supplier. TSB paid about 32.7 million pounds in redress to customers who suffered harm. In 2023 the PRA also fined the bank's former chief information officer."
+  ],
+  "lessons": [
+    "Avoid big bang cutovers when you can; migrate in small groups that can be rolled back.",
+    "Test in conditions as close to real life as possible, and verify that supposedly identical environments really are identical.",
+    "Outsourcing a system does not outsource the responsibility for it; check that suppliers can deliver.",
+    "Plan for failure: have enough support capacity and a clear way to go back if the new system struggles."
+  ],
+  "impact": "A large share of TSB's 5.2 million customers disrupted for weeks, months before full recovery, a chief executive's resignation and 48.65 million pounds in regulatory fines.",
+  "sources": [
+    { "title": "Financial Conduct Authority, TSB fined 48.65m pounds for operational resilience failings", "url": "https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings" },
+    { "title": "TSB, publication of the Slaughter and May independent review", "url": "https://www.tsb.co.uk/news-releases/slaughter-and-may/" },
+    { "title": "TSB Bank (United Kingdom), Wikipedia", "url": "https://en.wikipedia.org/wiki/TSB_Bank_(United_Kingdom)" }
+  ],
+  "recall": [
+    { "q": "What is a big bang migration?", "options": ["Moving all users to a new system in one event", "Moving users gradually over years", "Deleting an old system without replacing it", "A migration done at night"], "answer": 0, "why": "TSB moved almost all customers in a single weekend." },
+    { "q": "Which technical cause did TSB itself point to?", "options": ["A virus", "Two data centres meant to be identical were configured differently", "A flood", "Expired passwords"], "answer": 1, "why": "Testing did not catch the inconsistency between the two data centres." },
+    { "q": "What did regulators say TSB failed to manage besides the programme itself?", "options": ["Its advertising", "Its branch opening hours", "The risks of relying on an outsourced IT supplier", "Interest rates"], "answer": 2, "why": "Outsourcing a system does not remove responsibility for it." }
+  ],
+  "cards": [
+    { "front": "Why are big bang migrations risky?", "back": "Every user moves at once, so any hidden problem hits everyone together and rolling back is hard. Smaller batches limit the damage." },
+    { "front": "What went wrong at TSB in April 2018?", "back": "A new banking platform went live before it was ready, in a single switchover. Millions of customers had problems, and regulators later fined the bank 48.65 million pounds." }
+  ]
+}

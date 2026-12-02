@@ -1,0 +1,136 @@
+{
+  "id": "optus-2023",
+  "n": 31,
+  "date": "8 November 2023",
+  "title": "Optus: the morning Australia went quiet",
+  "field": "cloud",
+  "hook": "Before dawn, Australia's second-largest phone company vanished from the network. Phones, internet, hospital systems and train services went down, and thousands of people could not reach emergency services.",
+  "setting": [
+    "Optus is one of Australia's biggest telecommunications companies, owned by Singapore's Singtel. It carries mobile calls, home internet and business connections for millions of people, and other brands resell its network.",
+    "The internet is a network of networks. Big networks tell each other which destinations they can reach using the Border Gateway Protocol, or BGP. Each router keeps a table of these routes and updates it as news arrives. To protect themselves, routers have limits: if they receive too many route changes too fast, they can shut down the connection or themselves to avoid being overwhelmed.",
+    "Optus's core network connected to the wider internet partly through a Singtel internet exchange overseas. Like all large networks, it depended on routers trusting that the information arriving from neighbours would be sensible in volume."
+  ],
+  "timeline": [
+    {
+      "t": "About 04:05 AEDT",
+      "text": "After a software upgrade at a Singtel internet exchange in North America, a flood of routing changes reaches Optus's network."
+    },
+    {
+      "t": "Moments later",
+      "text": "About 90 of Optus's routers, overwhelmed beyond their default safety thresholds, disconnect to protect themselves. Mobile and internet services fail nationwide."
+    },
+    {
+      "t": "Morning",
+      "text": "Over 10 million people and about 400,000 businesses are cut off. Hospitals, banks, train services and card payments are disrupted. Many calls to the emergency number, triple zero, fail."
+    },
+    {
+      "t": "Through the day",
+      "text": "Engineers restore more than 100 devices at 14 sites, some needing staff on site. About 11 percent of services are back by 11:30 and most by early evening."
+    },
+    {
+      "t": "20 Nov 2023",
+      "text": "Optus chief executive Kelly Bayer Rosmarin resigns."
+    },
+    {
+      "t": "November 2024",
+      "text": "The communications regulator, ACMA, announces Optus has paid a 12 million dollar penalty over emergency call failures during the outage."
+    }
+  ],
+  "clues": [
+    "Optus said early on that the outage was not a cyberattack.",
+    "Monitoring showed a huge burst of route announcements from one source: hundreds of thousands in an hour, against a usual few thousand.",
+    "Routers had shut themselves down on purpose, because of safety limits set to their manufacturer's defaults.",
+    "With the core network down, engineers struggled to reach some equipment remotely and had to send people to sites.",
+    "Singtel said its software upgrade was not the root cause, and the regulator later said Optus should have configured its routers for this situation."
+  ],
+  "question": "What took the Optus network down nationwide?",
+  "options": [
+    {
+      "text": "A cyberattack by a foreign hacking group",
+      "correct": false,
+      "feedback": "Optus said there was no attack; the routers shut themselves down in response to routing information."
+    },
+    {
+      "text": "A fire at Optus's main data centre",
+      "correct": false,
+      "feedback": "No physical damage occurred; equipment across many sites was working but had disconnected itself."
+    },
+    {
+      "text": "An undersea cable to Australia was cut",
+      "correct": false,
+      "feedback": "A cable cut would affect international traffic, not stop calls between two Optus phones in the same city."
+    },
+    {
+      "text": "A flood of routing updates triggered routers' default safety limits, and about 90 key routers disconnected at once",
+      "correct": true,
+      "feedback": "Right: a protective mechanism, left at default settings, turned a burst of routing changes into a national outage."
+    }
+  ],
+  "reveal": [
+    "After a software upgrade at a Singtel internet exchange in North America, Optus's routers received a sudden flood of routing information. Optus's routers were set with default safety thresholds supplied by their manufacturer. When the volume of updates exceeded those limits, about 90 routers disconnected themselves as a protective measure. Because they formed part of Optus's core, mobile, internet and landline services across the country went down together.",
+    "Recovery was slow because the failure also cut off many of the tools engineers would normally use to manage the network. More than 100 devices at 14 sites had to be restored, some with people physically present. Services came back gradually through the day, but for some customers the problems lasted into the next day.",
+    "The most serious harm involved emergency calls. Normally, a mobile on a failed network should be able to reach triple zero through another carrier, but many calls failed. The regulator, ACMA, found that 2,145 people were unable to reach emergency services and that Optus did not carry out required welfare checks on 369 of them. It said Optus should have configured its routers to cope with an unexpected surge of routing information and needed better independent ways to manage its network in an outage, concluding the outage should have been preventable. A Senate inquiry and a government-commissioned review followed."
+  ],
+  "lessons": [
+    "Safety limits matter: default settings may not suit your network, so tune them deliberately.",
+    "Keep an independent, out-of-band way to reach and repair your equipment when the main network is down.",
+    "Treat emergency call access as a critical service and test what happens when your whole network fails.",
+    "Upstream changes you do not control can still hit you; design to withstand unexpected input from neighbours."
+  ],
+  "impact": "More than 10 million people and about 400,000 businesses cut off for much of a day; 2,145 people unable to reach emergency services; a 12 million dollar penalty.",
+  "sources": [
+    {
+      "title": "2023 Optus outage, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2023_Optus_outage"
+    },
+    {
+      "title": "iTnews, Optus penalised 12m dollars for Triple Zero failures",
+      "url": "https://www.itnews.com.au/news/optus-penalised-12m-for-triple-zero-failures-612931"
+    }
+  ],
+  "recall": [
+    {
+      "q": "Why did Optus's routers disconnect?",
+      "options": [
+        "They were hacked",
+        "They overheated",
+        "A flood of routing updates exceeded their default safety thresholds",
+        "Their software licences expired"
+      ],
+      "answer": 2,
+      "why": "A protective limit, left at default settings, shut them down."
+    },
+    {
+      "q": "What is BGP used for?",
+      "options": [
+        "Large networks telling each other which destinations they can reach",
+        "Encrypting phone calls",
+        "Charging customers",
+        "Storing text messages"
+      ],
+      "answer": 0,
+      "why": "BGP is how networks exchange routes across the internet."
+    },
+    {
+      "q": "Which capability did the regulator say Optus lacked for managing an outage?",
+      "options": [
+        "A bigger call centre",
+        "Sufficient out-of-band access to diagnose and manage its network",
+        "More shops",
+        "A second logo"
+      ],
+      "answer": 1,
+      "why": "Without an independent path, engineers struggled to reach equipment when the core was down."
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is out-of-band management?",
+      "back": "A separate, independent connection used to reach and fix network equipment. It keeps working when the main network fails."
+    },
+    {
+      "front": "What caused the 2023 Optus outage?",
+      "back": "A surge of routing information after an upstream software upgrade tripped default safety limits, and about 90 key routers disconnected. Over 10 million people lost service."
+    }
+  ]
+}
