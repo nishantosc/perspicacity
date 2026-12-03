@@ -575,3 +575,71 @@ body:has(.bits-view) main{max-width:1320px!important}
 .bits-view .bit{content-visibility:visible;margin:0}
 .bit-body p{hyphens:manual}
 .bit-img{max-height:min(46vh,340px)}
+
+/* ================= Glass v5: frosted cards, hairline edges, aurora glow ================= */
+:root{--glass-bg:rgba(255,255,255,.74);--glass-edge:rgba(0,0,0,.08);--glass-hi:rgba(255,255,255,.7);--glass-shadow:rgba(30,50,70,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--glass-bg:rgba(13,20,29,.64);--glass-edge:rgba(255,255,255,.075);--glass-hi:rgba(255,255,255,.075);--glass-shadow:rgba(0,0,0,.7)}}
+:root[data-theme=dark]{--glass-bg:rgba(13,20,29,.64);--glass-edge:rgba(255,255,255,.075);--glass-hi:rgba(255,255,255,.075);--glass-shadow:rgba(0,0,0,.7)}
+:root[data-theme=light]{--glass-bg:rgba(255,255,255,.74);--glass-edge:rgba(0,0,0,.08);--glass-hi:rgba(255,255,255,.7);--glass-shadow:rgba(30,50,70,.28)}
+/* Cards are frosted glass with a hairline edge: no bright outline, just a soft inner highlight and a deep shadow */
+html .card,html .bit,html[data-ambience] .card,html[data-ambience] .bit{
+  background:var(--glass-bg)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.5)!important;backdrop-filter:blur(16px) saturate(1.5)!important;
+  border:1px solid var(--glass-edge)!important;
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 44px -26px var(--glass-shadow)!important}
+/* Each Bit takes a faint glow from its field's colour in the top-left corner */
+html .bit,html[data-ambience] .bit{background-image:radial-gradient(130% 70% at 0% 0%,color-mix(in srgb,var(--hue) 13%,transparent),transparent 62%)!important}
+.bit::before{display:none}
+/* Glass for tabs, section chips and the dock */
+.chip-btn,.sub-btn{background:rgba(255,255,255,.05)!important;border:1px solid var(--glass-edge)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-theme=light] .chip-btn,:root[data-theme=light] .sub-btn{background:rgba(255,255,255,.6)!important}
+.chip-btn.on{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,#38bdf8))!important;border-color:transparent!important}
+.sub-btn.on{background:color-mix(in srgb,var(--accent) 18%,transparent)!important}
+.tabbar{background:var(--glass-bg)!important;border:1px solid var(--glass-edge)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6)!important;backdrop-filter:blur(22px) saturate(1.6)!important;box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 50px -20px var(--glass-shadow)!important}
+.gdrawer,.browse-box{background:var(--glass-bg)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--glass-edge)!important}
+/* A soft teal and blue aurora behind everything, with a gentle vignette, on top of the sky */
+body::after{background:radial-gradient(55% 45% at 12% 8%,rgba(45,212,191,.15),transparent 62%),radial-gradient(48% 42% at 88% 16%,rgba(56,189,248,.12),transparent 62%),radial-gradient(60% 50% at 55% 100%,rgba(16,185,129,.09),transparent 65%),radial-gradient(130% 90% at 50% -10%,transparent 50%,rgba(0,0,0,.3))}
+:root[data-theme=light] body::after{background:radial-gradient(55% 45% at 12% 8%,rgba(45,212,191,.18),transparent 62%),radial-gradient(48% 42% at 88% 16%,rgba(56,189,248,.14),transparent 62%)}
+/* Respect people who want less transparency */
+@media (prefers-reduced-transparency:reduce){html .card,html .bit,.tabbar,.chip-btn,.sub-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--surface)!important}}
+
+/* ===== Layout option 2: Focus, one large and easy-to-read card at a time ===== */
+.bits-view[data-layout=focus] .bits-feed{display:block}
+.bits-view[data-layout=focus] .bit{max-width:700px;margin:0 auto 18px;padding:1.35rem 1.5rem;gap:.9rem}
+.bits-view[data-layout=focus] .bit-big{font-size:calc(1.5rem * var(--read-scale,1));line-height:1.3}
+.bits-view[data-layout=focus] .bit-body p.small{font-size:calc(1.08rem * var(--read-scale,1));line-height:1.75}
+.bits-view[data-layout=focus] .bit.clamped:not(.open) .bit-body{max-height:none;-webkit-mask-image:none;mask-image:none}
+.bits-view[data-layout=focus] .bit-more{display:none}
+.bits-view[data-layout=focus] .bit-img{max-height:min(52vh,460px)}
+@media(min-width:900px){.bits-view[data-layout=focus] .reel-nav{display:grid!important}}
+.layout-ctl .btn{min-width:34px}
+
+/* ===== Full-screen reader: the card lifts into a dimmed, blurred view ===== */
+.bits-view .bit{cursor:pointer}
+.bit-ghost{visibility:hidden}
+body.reader-open{overflow:hidden}
+.reader{position:fixed;inset:0;z-index:70;background:radial-gradient(80% 60% at 50% 0%,rgba(45,212,191,.10),transparent 60%),rgba(3,6,10,.84);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);overflow:auto;display:grid;place-items:center;padding:5vh 4vw;animation:fade .22s}
+.reader-stage{width:min(800px,100%);margin:auto}
+.bit.in-reader{cursor:default;max-width:800px;margin:0 auto;padding:2rem 2.2rem 1.8rem;gap:1.1rem;animation:readerIn .4s cubic-bezier(.2,.8,.2,1) both;box-shadow:inset 0 1px 0 var(--glass-hi),0 50px 140px -30px rgba(0,0,0,.95),0 0 90px -24px color-mix(in srgb,var(--hue) 45%,transparent)!important}
+.bit.in-reader .bit-big{font-size:calc(1.9rem * var(--read-scale,1));line-height:1.28}
+.bit.in-reader .bit-body p.small{font-size:calc(1.14rem * var(--read-scale,1));line-height:1.8;max-width:none}
+.bit.in-reader.clamped .bit-body{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+.bit.in-reader .bit-more{display:none}
+.bit.in-reader .bit-img{max-height:58vh}
+.reader-x{position:fixed;top:18px;right:20px;width:46px;height:46px;border-radius:50%;padding:0;z-index:2}
+.reader-nav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;padding:0;z-index:2}
+.reader-nav.prev{left:max(14px,calc(50% - 480px))}.reader-nav.next{right:max(14px,calc(50% - 480px))}
+@keyframes readerIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:700px){.reader{padding:2vh 3vw}.bit.in-reader{padding:1.3rem 1.2rem}.bit.in-reader .bit-big{font-size:calc(1.5rem * var(--read-scale,1))}.reader-nav{display:none}}
+/* The tutor, mini-player and image viewer stay above the reader */
+.gdrawer,.gem-fab,.rbar,.gem-sheet,.gchat{z-index:90}
+.lightbox{z-index:95}
+
+/* Top bar: brand on the left, a tidy glass pill of icons on the right (the old 26rem gap is gone) */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.topbar .row{margin-left:auto;gap:.15rem;padding:.2rem;border-radius:14px;background:var(--glass-bg);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.topbar .row .btn{border-radius:10px;min-width:38px;min-height:38px;padding:0 .5rem}
+@media(min-width:900px){.topbar .dice{margin-right:0!important}.topbar .row .btn[aria-label=Settings]{display:inline-flex!important}}
+/* The reading card is almost solid so nothing behind it shows through; the backdrop is darker */
+html .bit.in-reader,html[data-ambience] .bit.in-reader{background-color:color-mix(in srgb,var(--surface) 96%,transparent)!important}
+.reader{background:radial-gradient(80% 60% at 50% 0%,rgba(45,212,191,.10),transparent 60%),rgba(3,6,10,.9)}

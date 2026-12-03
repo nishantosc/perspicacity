@@ -176,6 +176,11 @@ export async function bitsView(root, modeArg) {
   const ro = new ResizeObserver(es => es.forEach(en => fit(en.target)));
   const watch = n => { if (n.nodeType === 1 && n.classList.contains('bit')) { ro.observe(n); fit(n); } };
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(watch))).observe(feed, { childList: true });
+  feed.addEventListener('click', e => {
+    const card = e.target.closest('.bit');
+    if (!card || card.classList.contains('in-reader') || e.target.closest('button, a, input, textarea, select, audio, video, img, label, .gem-inline, .opts, .story-slide, .video-poster')) return;
+    openReader(card);
+  });
   // Reels-style navigation: up/down buttons on the laptop, and the arrow keys or J and K.
   const cards = () => [...feed.querySelectorAll('.bit')];
   const current = () => { const mid = innerHeight / 2; let best = 0, bd = Infinity; cards().forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
@@ -245,6 +250,16 @@ export async function bitsView(root, modeArg) {
   const applyRead = () => { document.documentElement.style.setProperty('--read-scale', String(+localStorage.getItem('pp.readScale') || 1)); document.documentElement.toggleAttribute('data-contrast', localStorage.getItem('pp.contrast') === '1'); };
   applyRead();
   const bump = d => { localStorage.setItem('pp.readScale', Math.min(1.4, Math.max(0.85, (+localStorage.getItem('pp.readScale') || 1) + d)).toFixed(2)); applyRead(); };
+  // Two layouts with the same polish: Grid (many compact cards at once) and Focus (one large, calm reading column).
+  const layoutCtl = h('div', { class: 'read-ctl layout-ctl', role: 'group', 'aria-label': 'Layout' });
+  const drawLayout = () => {
+    const cur = localStorage.getItem('pp.layout') === 'focus' ? 'focus' : 'grid';
+    root.dataset.layout = cur;
+    layoutCtl.replaceChildren(...[['grid', 'layout-dashboard', 'Grid: many cards at once'], ['focus', 'layout-rows', 'Focus: one large card at a time']].map(([k, ic, label]) =>
+      h('button', { class: 'btn small ' + (cur === k ? 'primary' : 'ghost'), 'aria-label': label, 'aria-pressed': String(cur === k), title: label, onclick: () => { localStorage.setItem('pp.layout', k); drawLayout(); } }, icon(ic))));
+  };
+  drawLayout();
+  head.firstChild.lastChild.prepend(layoutCtl);
   head.firstChild.lastChild.prepend(h('div', { class: 'read-ctl', role: 'group', 'aria-label': 'Reading comfort' },
     h('button', { class: 'btn small ghost', 'aria-label': 'Smaller text', title: 'Smaller text', onclick: () => bump(-0.08) }, 'A−'),
     h('button', { class: 'btn small ghost', 'aria-label': 'Larger text', title: 'Larger text', onclick: () => bump(0.08) }, 'A+'),
@@ -332,11 +347,12 @@ function shell(b, kind, ic, onDone, ...body) {
     h('button', { class: 'btn small primary', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Remembered'));
   else if (!s?.done) footer.append(h('button', { class: 'btn small bit-done', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Got it'));
   art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id); finish(); } };
+  const expand = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Open in reader', title: 'Open in full-screen reader', onclick: () => openReader(art) }, icon('arrows-maximize'));
   const bodyEl = h('div', { class: 'bit-body stack' }, ...body);
   const words = (bodyEl.textContent || '').trim().split(' ').length, secs = Math.max(10, Math.round(words / 3.3));
   const readTime = h('span', { class: 'bit-time muted tiny', title: 'Estimated reading time' }, icon('clock'), secs < 90 ? `${secs} s` : `${Math.round(secs / 60)} min`);
   const more = h('button', { class: 'btn ghost small bit-more', onclick: () => { const on = art.classList.toggle('open'); more.textContent = on ? 'Show less' : 'Show more'; } }, 'Show more');
-  art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag, readTime, h('div', { class: 'bit-side' }, save, say, ask)), bodyEl, footer);
+  art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag, readTime, h('div', { class: 'bit-side' }, save, say, ask, expand)), bodyEl, footer);
   footer.append(more);
   // Long text cards show a preview with a fade; quizzes, flashcards and videos always show in full.
   requestAnimationFrame(() => requestAnimationFrame(() => { if (bodyEl.scrollHeight > 232 && !['spark', 'card', 'video', 'story'].includes(b.type)) art.classList.add('clamped'); else more.hidden = true; }));
@@ -357,6 +373,34 @@ function quiz(q, options, answer, why, onAnswered, source) {
 // The feed's full text is used only when it reads like an article; page menus and footers fall back to the summary.
 const JUNK = /skip to content|contact us|subscribe|sign up|cookie|all topics|rss/i;
 const cleanText = a => (a.text && !JUNK.test(a.text.slice(0, 400))) ? a.text : (a.summary || '');
+
+function openReader(card) {
+  if (document.querySelector('.reader')) return;
+  const nextBit = (el, dir) => { let n = dir > 0 ? el.nextElementSibling : el.previousElementSibling; while (n && !n.classList.contains('bit')) n = dir > 0 ? n.nextElementSibling : n.previousElementSibling; return n; };
+  const ghost = h('div', { class: 'bit-ghost', style: { height: card.getBoundingClientRect().height + 'px', gridRowEnd: card.style.gridRowEnd } });
+  card.before(ghost);
+  let wrap;
+  const close = (after) => {
+    removeEventListener('keydown', onKey);
+    card.classList.remove('in-reader'); ghost.replaceWith(card); wrap.remove(); document.body.classList.remove('reader-open');
+    if (after) openReader(after);
+  };
+  const go = dir => { const n = nextBit(ghost, dir); if (n) close(n); };
+  const onKey = e => {
+    if (e.target.closest?.('input, textarea, select')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); go(-1); }
+  };
+  wrap = h('div', { class: 'reader', role: 'dialog', 'aria-label': 'Reader', onclick: e => { if (e.target === wrap || e.target.classList.contains('reader-stage')) close(); } },
+    h('button', { class: 'reader-x btn', 'aria-label': 'Close reader', onclick: () => close() }, icon('x')),
+    h('button', { class: 'reader-nav prev btn', 'aria-label': 'Previous card', onclick: () => go(-1) }, icon('chevron-left')),
+    h('button', { class: 'reader-nav next btn', 'aria-label': 'Next card', onclick: () => go(1) }, icon('chevron-right')),
+    h('div', { class: 'reader-stage' }, card));
+  card.classList.add('in-reader');
+  document.body.append(wrap); document.body.classList.add('reader-open');
+  addEventListener('keydown', onKey);
+}
 
 function openLightbox(src) {
   const box = h('div', { class: 'lightbox', role: 'dialog', 'aria-label': 'Image', onclick: () => box.remove() }, h('img', { src, alt: '' }), h('button', { class: 'btn small lightbox-x', 'aria-label': 'Close' }, '✕'));
