@@ -79,13 +79,19 @@ async function onThisDay() {
 }
 
 // ---------- Ordering ----------
-const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
-const TYPES = { watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card', 'note'], stories: ['story'] };
+const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
+const TYPES = { fresh: ['article', 'note'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card', 'note'], stories: ['story'] };
 function arrange(all, mode) {
   const saved = store.get().savedBits || {};
   if (mode === 'saved') return all.filter(b => saved[b.id]);
   if (mode === 'review') return shuffle(all.filter(b => isDue(stateOf(b.id))));
   const items = TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type)) : all;
+  const stamp = b => (b.a?.published || b.published || '');
+  if (mode === 'fresh') {
+    const live = items.filter(b => { const s = stateOf(b.id); return !s?.done || isDue(s); });
+    const special = b => ['Word of the day', 'Image of the day'].includes(b.a?.kind) ? 1 : 0;
+    return live.sort((x, y) => special(y) - special(x) || stamp(y).localeCompare(stamp(x)));
+  }
   const due = [], waiting = [], fresh = [];
   for (const b of items) { const s = stateOf(b.id); if (isDue(s)) due.push(b); else if (s?.done) continue; else if (s?.seen) waiting.push(b); else fresh.push(b); }
   // Weighted mix for "For you" so every scroll feels varied.
@@ -99,6 +105,12 @@ function arrange(all, mode) {
     else if (mixed.length) out.push(mixed.shift());
     else out.push((w.length ? w : r).shift());
     i++;
+  }
+  if (mode === 'for') {
+    // Today's special items (Word of the day, Image of the day) come first so they are never missed.
+    const week = new Date(Date.now() - 4 * 864e5).toISOString();
+    const specials = out.filter(b => b.type === 'article' && ['Word of the day', 'Image of the day'].includes(b.a?.kind) && stamp(b) > week).sort((x, y) => stamp(y).localeCompare(stamp(x))).slice(0, 3);
+    return [...specials, ...out.filter(b => !specials.includes(b))];
   }
   return out;
 }
@@ -184,7 +196,7 @@ async function randomVideos(all) {
   const list = [...unwatched, ...watched].slice(0, 40);
   if (!list.length) { toast('No videos yet'); return; }
   const { openPlayer } = await import('../player.js');
-  openPlayer(list.map(b => b.v), 0, { title: 'Random videos', onWatched: i => completeBit(list[i].id, true) });
+  openPlayer(list.map(b => b.v), 0, { title: 'Random videos', maxMins: 30, onWatched: i => completeBit(list[i].id, true) });
 }
 
 // ---------- Rendering ----------
@@ -222,6 +234,10 @@ function quiz(q, options, answer, why, onAnswered, source) {
   return [h('p', { class: 'bit-q' }, q), opts, w];
 }
 
+// The feed's full text is used only when it reads like an article; page menus and footers fall back to the summary.
+const JUNK = /skip to content|contact us|subscribe|sign up|cookie|all topics|rss/i;
+const cleanText = a => (a.text && !JUNK.test(a.text.slice(0, 400))) ? a.text : (a.summary || '');
+
 function render(b, onDone) {
   let el;
   const done = () => el._finish();
@@ -255,7 +271,7 @@ function render(b, onDone) {
       break;
     }
     case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: '', loading: 'lazy' }) : null,
-      h('p', { class: 'bit-big' }, b.a.title), (b.a.text || b.a.summary) ? h('p', { class: 'small' }, b.a.text || b.a.summary) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
+      h('p', { class: 'bit-big' }, b.a.title), (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
       h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`)); break;
     case 'note': {
       const flag = h('button', { class: 'btn ghost small', onclick: () => { const f = JSON.parse(localStorage.getItem('pp.flagged') || '[]'); f.push(b.id); localStorage.setItem('pp.flagged', JSON.stringify(f)); toast('Thanks, it will not show again'); el.remove(); } }, icon('flag'), 'Report wrong');
@@ -275,7 +291,7 @@ function render(b, onDone) {
         const { openPlayer } = await import('../player.js');
         const items = [...poster.closest('.bits-feed').querySelectorAll('button.bit-video')];
         const i = items.indexOf(poster), list = items.slice(i);
-        openPlayer(list.map(x => x._b.v), 0, { title: 'Bits', onWatched: j => { const art = list[j]?.closest('.bit'); art?._finish ? art._finish() : completeBit(list[j]._b.id, true); } });
+        openPlayer(list.map(x => x._b.v), 0, { title: 'Bits', maxMins: 30, onWatched: j => { const art = list[j]?.closest('.bit'); art?._finish ? art._finish() : completeBit(list[j]._b.id, true); } });
       } }, h('img', { src: `https://i.ytimg.com/vi/${b.v.yt}/mqdefault.jpg`, alt: '', loading: 'lazy' }), h('span', { class: 'play' }, icon('player-play')));
       poster._b = b;
       el = shell(b, b.tag || 'Watch', 'player-play', onDone, h('div', { class: 'video-frame' }, poster), h('p', { class: 'bit-big' }, b.v.title),

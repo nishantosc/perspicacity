@@ -444,3 +444,9 @@ body.chrome-hidden .gdrawer{bottom:calc(14px + env(safe-area-inset-bottom))}
 .listen-bar .muted{white-space:nowrap}
 .bit-audio{width:100%;margin-top:.2rem}
 .bit-audio{width:100%;margin-top:.2rem}
+
+/* Gemini action chips wrap onto several rows instead of running off the side */
+.gem-compact .gem-btns{flex-wrap:wrap;overflow:visible;gap:.35rem}
+.gem-compact .gem-btns .btn{flex:0 1 auto;min-height:34px;padding:.3rem .7rem;font-size:.85rem}
+.gem-actions-row{flex-wrap:wrap}
+.gem-out{max-height:55vh}

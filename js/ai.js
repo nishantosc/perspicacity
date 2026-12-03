@@ -178,7 +178,7 @@ export function settingsBlock(onChange) {
 // Each button builds a ready-made prompt around the text on screen. Length comes from the Reply length setting.
 export const BUTTONS = [
   ['Explain simpler', 'Explain this in plain words for a curious adult, with one analogy.', true],
-  ['Deep dive', 'Go one level deeper: the mechanism, one worked example, and three things to read next.', true],
+  ['Deep dive', 'Write a proper deep dive on this, as a short article of about 700 to 900 words. Use short bold section titles and cover, in this order: what it really is; how it works, step by step; where it came from and the key people or moments; the best real-world examples with concrete numbers; the common misconceptions; the open debates or limits; and why it matters. Be specific and concrete, never vague. End with 3 things worth learning next.', false],
   ['Latest developments', 'What has changed recently on this topic? Give dated bullet points, and say when your knowledge may be out of date.', true],
   ['Quiz me', 'Write three multiple-choice questions (four options each, with the answer marked) that test understanding of this. Plain text, numbered.', false],
   ['Why it matters', 'Explain why this matters today and what it changed.', true],

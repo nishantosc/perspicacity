@@ -23,7 +23,7 @@ export const playerOpen = () => !!open;
 export function closePlayer() { open?.close(); }
 
 // items: [{yt, title, by, mins, start?, end?}], onWatched(index)
-export async function openPlayer(items, startIndex = 0, { onWatched, title = '' } = {}) {
+export async function openPlayer(items, startIndex = 0, { onWatched, title = '', maxMins = 0 } = {}) {
   if (open) open.close();
   const st = () => store.get().settings;
   let idx = startIndex, player = null, timer = null, countdown = null;
@@ -79,6 +79,9 @@ export async function openPlayer(items, startIndex = 0, { onWatched, title = '' 
     clearInterval(timer);
     const it = items[idx];
     if (e.data === YT.PlayerState.PLAYING) {
+      // A video whose length was unknown is skipped if it turns out to be longer than the limit.
+      const dur = (() => { try { return player.getDuration?.() || 0; } catch { return 0; } })();
+      if (maxMins && !it.mins && dur > maxMins * 60 && idx < items.length - 1) { toast(`Skipped a video over ${maxMins} minutes`); go(idx + 1); return; }
       const sp = st().videoSpeed || 1; try { if (player.getPlaybackRate() !== sp) player.setPlaybackRate(sp); } catch { }
       timer = setInterval(() => { store.get().video[resumeKey(it)] = player.getCurrentTime?.() || 0; try { localStorage.setItem('perspicacity.v1', JSON.stringify(store.get())); } catch { } }, 5000);
     }
