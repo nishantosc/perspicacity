@@ -92,11 +92,13 @@ export async function tracksView(root, id) {
   if (!id) {
     root.append(h('h1', {}, 'Tracks'), h('p', { class: 'muted' }, 'The catch-up phase goes one field at a time, in this order. Change the order in settings.'));
     const sorted = [...ts].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+    const grid = h('div', { class: 'track-grid' });
     sorted.forEach(t => {
       const ds = C.trackDays(t); const done = ds.filter(d => store.isDone(d.key)).length;
-      root.append(h('a', { class: 'card tile', href: '#/tracks/' + t.id }, h('div', { class: 'row' }, fieldChip(t.field), h('span', { class: 'muted small' }, `${t.weeks.length} weeks · ${ds.length} days`)),
+      grid.append(h('a', { class: 'card tile track-card', href: '#/tracks/' + t.id, style: { '--hue': FIELDS[t.field]?.hue || 'var(--accent)' } }, h('div', { class: 'row' }, fieldChip(t.field), h('span', { class: 'muted small' }, `${t.weeks.length} weeks · ${ds.length} days`)),
         h('h3', {}, t.title), h('p', { class: 'muted small' }, t.blurb), h('div', { class: 'bar thin' }, h('div', { style: { width: `${Math.round(100 * done / ds.length)}%` } }))));
     });
+    root.append(grid);
     const planned = order.filter(o => !ts.find(t => t.id === o));
     if (planned.length) root.append(h('p', { class: 'muted small' }, `Coming: ${planned.map(p => FIELDS[p]?.name || p).join(', ')}.`));
     return;

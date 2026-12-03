@@ -319,3 +319,18 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media(max-width:899px){.gem-fab{bottom:calc(84px + env(safe-area-inset-bottom))}}
 /* The Fact card sits below the sticky header, never inside it. */
 .bits-head > .fact-card{display:none}
+
+/* ---- Navigation: left sidebar on desktop, bottom bar on phones ---- */
+.track-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.9rem;margin-top:.8rem}
+.track-card{border-top:3px solid var(--hue);display:flex;flex-direction:column;gap:.4rem;transition:transform .15s cubic-bezier(.2,.7,.2,1),box-shadow .15s}
+.track-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px -18px var(--hue)}
+@media(min-width:900px){
+  .tabbar{position:fixed;top:52px;bottom:0;left:0;right:auto;width:212px;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.2rem;padding:.9rem .6rem;background:var(--surface);border-right:1px solid var(--border);border-top:0;z-index:5}
+  .tabbar a{flex:none;flex-direction:row;justify-content:flex-start;gap:.65rem;font-size:.95rem;padding:.6rem .8rem;border-radius:10px}
+  .tabbar a .ti{font-size:1.15rem}
+  .tabbar a:hover{background:var(--surface-2)}
+  .topbar{padding-left:232px}
+  main{max-width:860px;margin:0 auto 0 232px;padding:1.2rem 2rem 3rem}
+  .gem-fab{bottom:1.5rem;right:1.5rem}
+}
+@media(max-width:899px){main{margin:0 auto}}
