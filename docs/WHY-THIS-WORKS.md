@@ -1,12 +1,12 @@
 # Perspicacity: why this is better than how most people learn
 
-*A plain-language case for the app: what it replaces, what it gives you, and why it compounds.*
+*Updated 2026-12-04. A plain-language case for the app: what it replaces, what it gives you, and why it compounds.*
 
 ---
 
 ## In one paragraph
 
-Most people learn from whatever a feed decides to show them next. Perspicacity flips that. **You choose the sources, nothing is tuned to keep you watching, and every piece comes with tools to understand it, remember it and go deeper.** A nightly AI factory keeps it fresh, a natural voice reads it to you, and an AI tutor sits inside every card. It's a personal learning engine that belongs to you.
+Most people learn from whatever a feed decides to show them next. Perspicacity flips that. **You choose the sources, nothing is tuned to keep you watching, and every piece comes with tools to understand it, remember it and go deeper.** A nightly AI factory keeps it fresh, a natural voice reads it to you, an AI tutor sits inside every card, and a calm full-screen reader and five looks make it a place you want to be. It's a personal learning engine that belongs to you.
 
 ---
 
@@ -23,8 +23,51 @@ Most people learn from whatever a feed decides to show them next. Perspicacity f
 | Interactive toys and games | **19** |
 | One-tap Gemini actions on every card | **7** (Explain simpler, Deep dive, Latest developments, Quiz me, Why it matters, Go deeper, Go sideways) |
 | Fields covered | **17**, from AI and security to space, money, mind and history |
+| Bits tabs | **10**: For you, Watch, Read, Fresh, AI-made, Images, Words, Stories, Review, Saved |
+| Layouts | **2**: Grid (many cards at once) and Focus (one calm column) |
+| Looks | **5**: Sky, Mono (black and white), Paper, Ember, Deep sea |
 
 At 25 bits a day, the starting pool alone lasts about **half a year**, and the nightly factory means it doesn't run out.
+
+---
+
+## Everything it does, at a glance
+
+**Daily learning**
+- **One mission a day** with a finish line: **Watch** (a hand-picked video), **Recall** (three questions on what you learned), **One line** (a journal sentence in your own words). Finishing is never blocked.
+- **364-day curriculum** across **16 tracks**, one field at a time in an order you choose, with about 1,000 videos and 920 flashcards inside. After the catch-up, each weekday brings fresh content from one field (the stay-current rotation).
+- **Morning brief** from Gemini, once a day, plus a daily **spark** (fact and quiz) and **Fact of the moment**.
+- **Streaks, levels and XP**, **35 achievement badges** (first step, a week in, centurion, scholar, detective, sharp eye, tinkerer, total recall and more), and **weekly quests**. Little chimes, optional calm music that follows the time of day, and a welcome screen with a greeting and quote. All can be switched off.
+
+**Learn**
+- **Tracks:** a card grid with progress for every track and day.
+- **Landmark papers** told as stories, many with a small demo to play with.
+- **Investigations:** 43 real disasters as detective cases. Name the root cause and see how close you were.
+- **Library:** 151 books, 56 podcasts, 101 blogs, 72 talks and 127 YouTube channels, searchable.
+- **Timeline** of 100 moments in technology and ideas.
+- **Journal:** your daily lines, searchable and synced.
+
+**Play**
+- **Arcade:** Spark blitz (60-second quick-fire), True or false, Guess the year, and Root-cause rapid, each with a personal best.
+- **Playground:** 19 interactive toys that teach by playing.
+- **Achievements** wall.
+
+**Remember**
+- **Recall deck:** flashcards from everything you've learned, with spaced review and a configurable session size.
+- **Your map:** progress across fields, showing strengths and thin spots.
+- **Review tab** in Bits for anything due again.
+
+**Bits (the feed):** ten tabs, Got it to clear cards, Save, a Browse search, Wildcard and Random video, two layouts, and the full-screen reader. Today's Fact of the moment is pinned first.
+
+**Gemini tutor on every card:** explain simpler, deep dive, latest developments, quiz me, why it matters, go deeper, go sideways. Pick the reply length, chat with memory, copy or listen. It keeps trying other models automatically if one is busy.
+
+**Read aloud:** natural Gemini voice with device-voice fallback, content only, with a mini-player on every page, plus a voice test page.
+
+**Looks and comfort:** five looks (Sky, Mono, Paper, Ember, Deep sea), a living animated background you can turn still or off, text size and contrast controls, light and dark themes that follow the sky, the device or your choice, reduced-motion support, and glass-style cards that stay readable.
+
+**Yours everywhere:** installable on phone and laptop, works offline for the core app, syncs progress, saved bits and journal across devices through your own private gist, and keeps your keys only on your device.
+
+**Always fresh:** 49 live feeds (including Word of the Day with audio, NASA and Smithsonian), 127 YouTube channels with a length limit, and a nightly AI factory adding 30 to 55 fact-checked, labelled bits a night.
 
 ---
 
@@ -34,11 +77,12 @@ At 25 bits a day, the starting pool alone lasts about **half a year**, and the n
 |---|---|---|---|---|
 | **Who decides what you see?** | A recommendation system you can't inspect | Editors and trending lists | Your next click, plus ads and hype | **You**: every source is one you picked |
 | **What is it optimised for?** | Engagement and watch time | Clicks and attention | Neither, but nothing guides you | **Your understanding** |
-| **Does it ever end?** | No, it keeps going | No | No | **Yes**: daily missions have a finish line |
+| **Does it ever end?** | No, it keeps going | No | No | **Yes**: daily missions have a finish line, and tapping **Got it** clears a card from your feed |
 | **Helps you remember?** | No | No | No | **Yes**: recall questions, flashcards, spaced review |
 | **Can you go deeper on demand?** | Search again, start over | Follow links, hope | Follow links | **One tap**: deep dive, simpler version, latest news, quiz |
 | **Reads aloud, content only?** | Autoplay | Sometimes | Rarely | **Yes**: natural voice, no menus or links, with a mini-player |
 | **Shows where it came from?** | Often unclear | Usually | Citations | **Yes**: source links, AI-written labels, a Report button |
+| **Pleasant to read?** | Built for scrolling, not reading | Ads and clutter | Dense pages | **A distraction-free full-screen reader: reading themes, fonts, spacing, focus mode, two columns, fixed controls** |
 | **Covers your whole curiosity?** | Whatever it thinks you will watch | A news cycle | Whatever you search | **17 fields**, from NASA photos to word origins |
 | **Your data** | Collected and used to target you | Collected | Mostly anonymous | **Yours**: stays on your devices, synced through your own private gist |
 | **Cost** | Free, paid with attention | Often paywalled | Free | **Free tier of everything** |
@@ -71,6 +115,15 @@ After a few months you walk into most conversations with a story, a number or a 
 ### 6. It meets you in the way you like to learn
 Read it, hear it, watch a short clip, play a toy, or chat about it. Text, audio and interaction together make ideas easier to hold than any one of them alone.
 
+### 7. It is built to be read, not scrolled past
+Tap any card and it opens in a full-screen reader over a darkened, blurred background, with one fixed bar for previous, next, Got it and listen. You can change the reading theme, font, spacing and size, switch to a focus mode or two columns, and see progress and time left. Choose **Grid** to see a lot at once or **Focus** for one calm column.
+
+### 8. It feels like yours
+Five looks change the whole app: the living **Sky**, a minimal black-and-white **Mono** with slow drifting light, warm **Paper** for long reading, **Ember** and **Deep sea**. Switch from the palette icon any time. Pleasant surroundings make a habit easier to keep.
+
+### 9. Every day has a small surprise
+Today's **Fact of the moment** appears first in your feed as a normal card. Tap Got it and it's gone, and tomorrow brings a new one. The Fresh, Images and Words tabs add the Word of the Day, NASA photos and live articles, while everything the AI wrote lives in its own **AI-made** tab so your main feed stays the way you like it.
+
 ---
 
 ## What it can look like over time
@@ -96,8 +149,8 @@ Read it, hear it, watch a short clip, play a toy, or chat about it. Text, audio 
 
 ## Guardrails that keep it healthy
 
-- **A finish line.** Daily missions end. You decide when a session is over.
-- **Labelled AI content.** Anything written by the AI is marked, fact-checked by a second pass, and can be reported.
+- **A finish line.** Daily missions end, and Got it clears cards from your feed. You decide when a session is over.
+- **Labelled AI content.** Anything written by the AI is marked, fact-checked by a second pass, and can be reported. It lives in its own AI-made tab.
 - **Source links.** Fresh bits point to where they came from.
 - **Your own key and data.** The AI key lives on your device. Progress syncs through a private gist in your own account.
 - **A free-tier design.** The nightly factory uses roughly 20 AI calls a night, which is a small share of the free allowance.
@@ -109,9 +162,10 @@ Read it, hear it, watch a short clip, play a toy, or chat about it. Text, audio 
 1. **Do a handful of bits a day,** and stop when you want to.
 2. **Tap *Go sideways* when something sparks you.** That's how new ideas happen.
 3. **Say it back in your own words** to the journal or to a friend. It's the best memory trick there is.
-4. **Use the Fresh tab for the Word of the Day and the Image of the Day.** It's a small daily pleasure.
-5. **Follow the best bits into a book or a paper** once in a while.
-6. **Report anything that looks wrong.** It keeps the AI content trustworthy.
+4. **Use the Fresh, Images and Words tabs for the Word of the Day and the Image of the Day.** It's a small daily pleasure.
+5. **Open cards in the full-screen reader** when you want to read properly, and pick the look that suits your mood or the time of day.
+6. **Follow the best bits into a book or a paper** once in a while.
+7. **Report anything that looks wrong.** It keeps the AI content trustworthy.
 
 ---
 

@@ -838,3 +838,9 @@ html[data-ambience=off] body::before,html[data-ambience=off] body::after{display
 :root[data-look=mono] .bit-tag{background:rgba(255,255,255,.1)!important;color:#f5f5f5!important}
 :root[data-look=mono] .tabbar a.on,:root[data-look=mono] .tabbar a[aria-current]{color:#fff}
 :root[data-look=mono] .tabbar a.on::before,:root[data-look=mono] .tabbar a[aria-current]::before{background:rgba(255,255,255,.16)}
+
+/* Bottom-edge clearance for auto-hide taskbars (mouse only) */
+@media(hover:hover) and (pointer:fine){
+  body.edge-bottom .tabbar,body.edge-bottom .gem-fab,body.edge-bottom .rbar,body.edge-bottom .gdrawer,body.edge-bottom .toast,body.edge-bottom .update-toast{opacity:0;pointer-events:none}
+  .tabbar,.gem-fab,.rbar,.gdrawer{transition:opacity .15s}
+}

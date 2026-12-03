@@ -1,218 +1,159 @@
-# Perspicacity: the full brief (for another AI collaborator)
+# Perspicacity: the brief
 
-*Snapshot as of 2026-12-03. Read this first. It explains what the project is, why it exists, how it works, how good it is, and how to work on it.*
-
----
-
-## 1. What Perspicacity is, in one paragraph
-
-Perspicacity is a **personal learning engine** that its owner built for their own curiosity. It is a free, installable web app (phone and laptop) that turns **hand-picked sources, a nightly AI content factory, live feeds and a built-in AI tutor** into a daily loop of short, interesting, rememberable pieces called **bits**. There is no recommendation algorithm. The owner chooses every source, every piece can be listened to in a natural voice, any piece can be explained, deepened, quizzed or turned into a chat, and finished items come back later so they actually stick.
-
-**Why it exists:** the owner wants to learn from sources they control instead of attention-optimised feeds (YouTube, Instagram and similar), to stay broadly curious across many fields, and to keep what they learn. It is a hobby and a pastime, built for enjoyment.
+*Updated 2026-12-04. A short, feature-level overview for anyone (human or AI) picking up the project.*
 
 ---
 
-## 2. The owner and how to talk to them
+## What it is
 
-- Teenager, naturally very curious, founded a successful deep-tech startup. Learns broadly and loves ideas that connect different fields.
-- Says their memory is exceptionally strong (for example, memorised the periodic table in about three hours in second grade and can still recall it) and they typed 210 WPM at age 13. **Plan with an above-average retention rate.**
-- Wants: modern, clean, uncluttered UI, no overlapping elements, smooth navigation, natural (not robotic) voice, short and popular recent videos, text alongside video, real depth on demand, and a feed that never runs out.
-- **Communication style that works:** direct, specific, energetic where the work deserves it, grounded in numbers. Don't hedge reflexively. Don't lecture. Don't bury good news under caveats. State uncertainty once, plainly, where it matters. Always verify before claiming something works.
-- This is a hobby: don't impose productivity framing.
+A **personal learning engine** built by its owner for their own curiosity. It is a free, installable web app (phone and laptop) that turns **hand-picked sources, live feeds, a nightly AI content factory and a built-in AI tutor** into a daily loop of short, rememberable pieces called **bits**. No recommendation algorithm: the owner chooses every source. Anything can be listened to, explained, deepened, quizzed or chatted about, and finished items come back later so they stick.
 
----
+**Why:** learn from sources you control instead of attention-optimised feeds, stay broadly curious, and keep what you learn. It is a hobby, built for enjoyment.
 
-## 3. What it contains today
+## The owner (how to work with them)
 
-| Part | Count |
-|---|---|
-| Daily missions across 16 tracks | **364 days** (about 1,000 videos and 920 flashcards inside them) |
-| Sparks (fact plus quiz) | **953** |
-| Stories | **205** |
-| Wikipedia-style rabbit holes | **775** (the owner is happy to keep these) |
-| Hand-picked short videos | **289** |
-| Landmark papers told as stories | **55** (many with an interactive demo) |
-| Investigations (real disasters as detective cases) | **43** |
-| Toys in the Playground, and about 45 demo files | **19 toys** |
-| Timeline moments | **100** |
-| Curated library | **151 books, 56 podcasts, 101 blogs, 72 talks, 127 YouTube channels** |
-| Live RSS or Atom feeds | **49** (153 articles in the feed at the last refresh) |
-| Fields | **17**: ai, biotech, cloud, design, econ, energy, finance, health, history, ideas, math, mind, money, philosophy, security, space, systems |
-
-Feeds include NASA Image of the Day, Merriam-Webster Word of the Day (with its audio explanation), Wiktionary, Wikipedia Picture of the Day, Atlas Obscura, Smithsonian, Nautilus, Finshots, Ars Technica, Space.com, arXiv, TechCrunch and more.
-
-On top of that, a **nightly factory** adds about 30 to 55 AI-written bits a night.
+Curious teenage founder of a deep-tech startup, very strong memory, fast typist. Wants modern, minimal, uncluttered UI, no overlaps, no purple, natural voice, and screens that fit dynamically. Talk to them directly, with energy, specific and honest. Don't hedge, lecture or impose productivity framing. Always verify on the real live site before saying something works.
 
 ---
 
-## 4. The experience (what the user sees)
+## What is in it
 
-**Navigation:** a floating dock with Today, Bits, Learn, Play, You. A slim top bar. A floating ✦ **Ask Gemini** button. The dock and the ✦ button slide away while scrolling down and return on scroll up. Settings are at `#/settings`.
+- **4,400+ hand-written bits** across **17 fields**: sparks (fact plus quiz), stories, rabbit holes, short videos, flashcards, landmark papers as stories, investigations (real disasters as detective cases), toys and games, and 100 timeline moments.
+- **364 daily missions** across 16 tracks, plus a curated library of books, podcasts, blogs, talks and 127 YouTube channels.
+- **49 live feeds** (NASA, Merriam-Webster Word of the Day, Atlas Obscura, Smithsonian, Nautilus, Finshots, Ars Technica, arXiv, TechCrunch and more).
+- **A nightly AI factory** that adds 30 to 55 new bits a night, fact-checked by a second pass, de-duplicated, labelled as AI-written, with a Report button.
 
-**Today:** one daily mission: Watch (videos), Recall (three questions), One line (journal). "Finish the day" is never blocked. Also a morning brief written by Gemini (once a day) and a Fact of the moment.
+## The experience
 
-**Bits** (the main feed) has seven tabs: **For you, Watch, Read, Fresh, Stories, Review, Saved.**
-- *For you* starts with the latest Word of the day and Image of the day, then a weighted mix.
-- *Fresh* shows live feed articles, newest first, with special items pinned first.
-- Each bit has a header row with Save, Read aloud and Ask Gemini.
-- Bit types: spark, story, video, flashcard, paper, case, toy, timeline moment, wiki rabbit hole, "on this day" (from Wikipedia), feed article, and AI-written **note**.
-- Finished bits return later as spaced reviews.
+**Navigation:** a slim floating dock (Today, Bits, Learn, Play, You), a slim top bar, and a floating ✦ Ask Gemini button. Dock and button slide away while scrolling down.
 
-**Learn / Play / You:** tracks (a card grid with progress), papers, cases, library, timeline, toys and arcade, recall deck, progress map, settings.
+**Today:** one daily mission (Watch, Recall, One line). Finishing the day is never blocked. Includes a morning brief.
 
-**Read aloud (learning aid, not accessibility):** a speaker button on every text card, Bit and Gemini answer. It reads **only the content**: no links, buttons, chips, tags, years, quizzes or navigation. A floating mini-player offers pause, resume, speed and stop on any page. The voice is a natural Gemini voice, with the device voice as fallback.
+**Bits (the main feed)** has tabs for **For you, Watch, Read, Fresh, AI-made, Images, Words, Stories, Review and Saved**:
+- *For you* is the original mix, with today's **Fact of the moment** pinned first as a normal card and the latest Word of the Day.
+- *Fresh* has the live feeds, newest first, in sections. *AI-made* holds everything the factory wrote, in topic sections. *Images* holds NASA and picture-of-the-day items. *Words* holds word-of-the-day items.
+- Every card has Save, Read aloud, Ask Gemini, open full screen, and **Got it**. Tapping Got it removes the card from your feed, and it returns later as a spaced review. Cards you skip stay as "Still waiting for you".
+- **Two layouts:** Grid (several columns, cards pack with no gaps) and Focus (one calm column with ↑/↓ and J/K stepping on wide screens).
+- **Browse and search** to jump to any section; a Wildcard and Random video for serendipity.
 
-**Ask Gemini (the AI tutor):** every item can be explained simpler, taken to a real Deep dive (a 700 to 900 word article), checked for latest developments, turned into a quiz, explained for why it matters, or extended with **Go deeper** and **Go sideways** (a fresh mini-bit). Reply length is selectable (Short, Medium, Long). Answers appear as an inline card under the item, or in a slim non-blocking drawer. Any answer can continue in a **full chat with memory**. Answers can be copied or read aloud.
+**Full-screen reader:** tap a card to open it over a darkened, blurred background. A fixed bottom bar always stays reachable, with previous, next, Got it, read aloud and settings. It offers reading themes, fonts, spacing, a focus mode, fit-to-screen text and a two-column mode, plus progress and time left. Swipe or use keys to move between cards.
+
+**Looks (new):** switch the whole app from the palette icon in the top bar or in Settings. **Sky** (living time-of-day sky, the default), **Mono** (pure black and white with slow drifting light), **Paper** (warm light for long reading), **Ember** (warm dark with rising glow) and **Deep sea** (deep blue with slow waves). The choice is remembered and applied instantly with no flash. Glass-style cards, readable contrast in dark and light, and text-size and contrast controls.
+
+**Ask Gemini (the tutor):** on every card: explain simpler, deep dive (a full article), latest developments, quiz me, why it matters, go deeper, go sideways. Choose reply length, continue any answer in a full chat with memory, copy or listen. It automatically tries other models if one is busy. The key stays on the owner's device only.
+
+**Read aloud:** a natural Gemini voice (device voice as fallback) that reads **only the content**, with a mini-player for pause, speed and stop on any page.
+
+**Learn, Play, You:** tracks, papers, cases, library, timeline, toys and arcade, recall deck, progress map and settings.
 
 **Sync:** progress, saved bits and journal sync across devices through a private GitHub gist.
 
 ---
 
-## 5. How it works (technical)
+## All features, at a glance
 
-**Stack:** plain HTML, CSS and JavaScript ES modules. **No build step.** Hosted on **GitHub Pages** from the repo root (`main`). Installable (PWA) with a service worker.
+**Daily learning**
+- **One mission a day** with a finish line: **Watch** (a hand-picked video), **Recall** (three questions on what you learned), **One line** (a journal sentence in your own words). Finishing is never blocked.
+- **364-day curriculum** across **16 tracks**, one field at a time in an order you choose, with about 1,000 videos and 920 flashcards inside. After the catch-up, each weekday brings fresh content from one field (the stay-current rotation).
+- **Morning brief** from Gemini, once a day, plus a daily **spark** (fact and quiz) and **Fact of the moment**.
+- **Streaks, levels and XP**, **35 achievement badges** (first step, a week in, centurion, scholar, detective, sharp eye, tinkerer, total recall and more), and **weekly quests**. Little chimes, optional calm music that follows the time of day, and a welcome screen with a greeting and quote. All can be switched off.
 
-**Content:** JSON files in `data/`. The app reads a single combined `data/bundle.json` (about 2.7 MB, 0.9 MB compressed) listed by `data/index.json`. After any content change run `node tools/build-index.mjs` so the bundle matches, then `node tools/validate.mjs` (must pass).
+**Learn**
+- **Tracks:** a card grid with progress for every track and day.
+- **Landmark papers** told as stories, many with a small demo to play with.
+- **Investigations:** 43 real disasters as detective cases. Name the root cause and see how close you were.
+- **Library:** 151 books, 56 podcasts, 101 blogs, 72 talks and 127 YouTube channels, searchable.
+- **Timeline** of 100 moments in technology and ideas.
+- **Journal:** your daily lines, searchable and synced.
 
-**Key modules (`js/`):**
-- `app.js` router, boot, scroll behaviour, dock.
-- `content.js` loaders (including `generated()` for nightly bits and `feed()`).
-- `store.js` all learner progress in `localStorage` under `perspicacity.v1`.
-- `views/bits.js` the feed: pool, modes, rendering, review scheduling (`REVIEW_GAPS = [3, 9, 27, 81, 240]` days).
-- `ai.js` Gemini: key, model discovery, retries, cache, panel, drawer, inline cards, chat.
-- `gemini-voice.js` Gemini speech and its player controls.
-- `listen.js` read-aloud engine (`readText`, listen bar) with device-voice fallback and reader state events.
-- `readaloud.js` content-only text extraction, the speaker buttons, auto-decoration of cards.
-- `readbar.js` the floating mini-player.
-- `sync.js` gist sync with a safe merge.
-- `views/fun.js` Fact of the moment and the morning brief.
-- `views/voicetest.js` `#/voice` diagnostics page.
+**Play**
+- **Arcade:** Spark blitz (60-second quick-fire), True or false, Guess the year, and Root-cause rapid, each with a personal best.
+- **Playground:** 19 interactive toys that teach by playing.
+- **Achievements** wall.
 
-**Gemini integration details:**
-- The key lives only in the browser (`localStorage`, never synced or committed).
-- Requests use the OpenAI-compatible endpoint first (`/v1beta/openai/...`, Bearer token), then the native `generateContent` endpoint (`x-goog-api-key`) as fallback.
-- It lists the models the key can use, ranks them (newest Flash-Lite first for reliability), and **keeps trying other models across up to three rounds** if one is busy, slow or retired. 20-second timeout per request.
-- Answers are cached per model and prompt (up to 400). A calls-today counter is shown.
-- Every action sends **only the text of the item on screen**, never the whole page.
+**Remember**
+- **Recall deck:** flashcards from everything you've learned, with spaced review and a configurable session size.
+- **Your map:** progress across fields, showing strengths and thin spots.
+- **Review tab** in Bits for anything due again.
 
-**Voice details:** text is split into sentence chunks. Gemini speech models (names containing `tts`) are discovered from the key's model list. Audio comes back as base64 PCM at 24 kHz and is played through the Web Audio API. If Gemini voice is unavailable or fails, `speechSynthesis` is used, with a retry on the default voice if nothing starts within three seconds. The offline "studio" voice was removed because it ran too slowly on typical machines.
+**Bits (the feed):** ten tabs, Got it to clear cards, Save, a Browse search, Wildcard and Random video, two layouts, and the full-screen reader. Today's Fact of the moment is pinned first.
 
-**Sync details:** a private gist described "Perspicacity sync" holds `perspicacity.json`. Each device needs one GitHub token (gist scope only), kept in `localStorage` key `pp.sync`. Merge rules: numbers take the max, booleans OR, lists union (by `id`), dates take the later one, and `answers` and `checks` merge position by position. `settings` stay per device.
+**Gemini tutor on every card:** explain simpler, deep dive, latest developments, quiz me, why it matters, go deeper, go sideways. Pick the reply length, chat with memory, copy or listen. It keeps trying other models automatically if one is busy.
 
-**Storage keys:** `perspicacity.v1` (progress), `pp.gemini.*` (key, model, model list, speech models, cache, usage, reply length), `pp.sync`, `pp.flagged` (reported AI bits), sessionStorage `pp.bitsMode`.
+**Read aloud:** natural Gemini voice with device-voice fallback, content only, with a mini-player on every page, plus a voice test page.
 
----
+**Looks and comfort:** five looks (Sky, Mono, Paper, Ember, Deep sea), a living animated background you can turn still or off, text size and contrast controls, light and dark themes that follow the sky, the device or your choice, reduced-motion support, and glass-style cards that stay readable.
 
-## 6. The daily automation
+**Yours everywhere:** installable on phone and laptop, works offline for the core app, syncs progress, saved bits and journal across devices through your own private gist, and keeps your keys only on your device.
 
-**Workflow:** `.github/workflows/daily.yml`, every day at 01:15 UTC, also runnable by hand. It is capped at 15 minutes. The repo is public, so Actions are free.
-
-1. **Refresh feeds:** `node tools/fetch-feed.mjs` pulls the 127 YouTube channels (with a 30-minute length limit) and the 49 RSS feeds into `data/feed.json`. `RSS_ONLY=1` refreshes articles only. Video length is read from the official YouTube Data API when a `YOUTUBE_API_KEY` secret is set, otherwise from the watch page; if a length cannot be read, the video is kept unless its title looks long-form, and the Bits player skips any video over 30 minutes at play time.
-2. **Content factory:** `node tools/factory.mjs` (needs the `GEMINI_API_KEY` secret).
-   - Asks Gemini for about 10 bits per field (4 sparks and 6 notes) for about 6 random fields.
-   - A **second Gemini pass fact-checks** each batch; doubtful items are dropped.
-   - **Deduplicates** against all existing content.
-   - **Remixes** four existing papers or cases into new quizzes and analogies, using only their own text.
-   - Turns the newest feed articles into bits, written from the text the feed already holds (Google Search grounding only for a few items without text).
-   - Calls are **paced** (about 4 seconds apart) to respect the free tier; per-minute limits wait and retry once; a daily limit stops the run cleanly. Budget: **30 calls a night**.
-   - Output: one small file per run, `data/generated/YYYY-MM-DD-<id>.json`, plus `data/generated/index.json` (`files`, `done`). The app loads the newest 60 files lazily.
-   - Generated bits are tagged **AI-written** and have a **Report wrong** button.
-3. **Save:** the commit step merges safely if the repo changed during the run, rebuilds the index, and pushes. The new bits are also saved as a downloadable workflow artifact (`generated-bits`, 14 days) as a safety copy.
-
-**Rule:** do not push to the repo while a run is in progress.
+**Always fresh:** 49 live feeds (including Word of the Day with audio, NASA and Smithsonian), 127 YouTube channels with a length limit, and a nightly AI factory adding 30 to 55 fact-checked, labelled bits a night.
 
 ---
 
-## 7. Why this is valuable (the analysis)
+## Why this works
 
-### 7.1 It replaces a stack of separate tools
-A video feed, a news reader, a flashcard app, an AI tutor, a read-aloud tool, a course, a word-of-the-day service, a journal and a quiz app are all one loop here, owned by the user and free.
+**It puts you in charge.** Most people learn from whatever a feed decides to show next. Here you chose every source, nothing is tuned to keep you watching, and daily missions have a finish line.
 
-### 7.2 It covers the whole learning cycle
-| Stage | What covers it | Strength |
-|---|---|---|
-| Discover | Bits feed, Fresh tab, Wildcard, 49 feeds, the nightly factory | Very strong |
-| Understand | Seven tutor actions on every card, full chat, papers, cases, demos, natural voice | Very strong |
-| Remember | Recall questions, flashcards, spaced review, journal | Strong |
-| Apply | Journal prompt (more planned) | Growing |
-| Share | Planned | Open |
+**Compared with the usual ways to learn**
 
-### 7.3 Coverage relative to other tool types
-- **Algorithmic feeds:** better production variety, but optimised for attention. Perspicacity is user-chosen, finite per day, and built to help recall.
-- **Flashcard apps (Anki):** more refined scheduling. Perspicacity makes cards from content already being read, with no deck building.
-- **Read-later and RSS readers:** more feeds. Perspicacity turns them into short cards with audio, quizzes and a tutor.
-- **Course platforms:** structured curricula and certificates. Perspicacity offers breadth, daily freshness and self-paced learning.
-- **AI chat assistants:** open-ended conversation. Perspicacity places the tutor inside each card, scoped to that card's text.
+| | Algorithmic feeds | News apps | Wikipedia rabbit holes | **Perspicacity** |
+|---|---|---|---|---|
+| Who decides what you see | A system you can't inspect | Editors and trends | Your next click, plus hype | **You** |
+| Optimised for | Watch time | Clicks | Nothing in particular | **Your understanding** |
+| Ever ends | No | No | No | **Yes** |
+| Helps you remember | No | No | No | **Yes: recall, flashcards, spaced review** |
+| Go deeper on demand | Search again | Follow links | Follow links | **One tap: deep dive, simpler, latest, quiz** |
+| Reads aloud, content only | Autoplay | Sometimes | Rarely | **Yes, natural voice** |
+| Shows where it came from | Often unclear | Usually | Citations | **Source links, AI labels, Report button** |
+| Your data | Collected | Collected | Mostly anonymous | **Yours, synced through your own private gist** |
+| Cost | Your attention | Often paywalled | Free | **Free tier of everything** |
 
-### 7.4 Volume and time (assuming 40 minutes a day, 300 days a year)
-| | 1 year | 3 years | 5 years |
-|---|---|---|---|
-| Hours | 200 | 600 | 1,000 |
-| Full-time work weeks equivalent | 5 | 15 | 25 |
-| Bits seen | 7,500 | 22,500 | 37,500 |
+**What it does for you**
+1. **Keeps your mind your own:** you decide what goes in, which matters over years.
+2. **Gives every card a next step:** hear it, simplify it, deepen it, quiz yourself, chat, or go sideways. Curiosity gets a path, not a dead end.
+3. **Builds recall, not just familiarity:** testing yourself beats rereading, and spacing beats cramming. Both are built in.
+4. **Feeds idea-making:** 17 fields side by side is the raw material for connecting ideas that rarely meet.
+5. **Makes you good in conversation:** after a few months you carry stories, numbers and frameworks into most talks.
+6. **Fits how you like to learn:** read, listen, watch, play or chat. Mixing them makes ideas easier to hold.
+7. **Built to be read:** a full-screen reader with reading themes, fonts, focus mode and two columns, plus Grid and Focus layouts.
+8. **Feels like yours:** five looks, including a minimal black-and-white one, and a fresh Fact of the moment each day that you clear with Got it.
 
-The nightly factory adds roughly 14,600 bits a year, over three times the hand-written stock, so supply stays ahead of the user's pace.
+**Built on proven ideas:** retrieval practice, spaced repetition, curiosity gaps (predict, then reveal), dual coding (hearing while reading) and interleaving (mixing fields).
 
-### 7.5 What the owner can expect, using their reported memory
-At 22,500 bits over three years, with strong retention (roughly 65% durable, 25% familiar, 10% faint), that is about **14,600 durable items, around 860 per field.** That is roughly **three intro-course equivalents of precise knowledge in each of 17 fields**, comparable in breadth to a broad liberal-arts-plus-STEM degree, at intro-level depth. These are planning estimates that assume the owner's recall is as strong as described. A recall check in the app can measure the real rate.
+**Compounding (an illustration, not a promise):** a week builds the habit, three months is about 2,000 bits and most fields met, a year is about 9,000 bits and faster learning of new subjects, three years is about 27,000 bits of a wide base you chose yourself.
 
-### 7.6 Why breadth plus recall produces ideas
-New ideas come from holding two concepts in mind at once. With 17 fields there are **136 pairs and 680 triples** of fields, 16 of which touch the owner's own deep-tech domain. Strong recall means both sides are available at the moment of connection, which is the usual bottleneck for cross-field insight.
+**Honest about the limits:** great YouTube explainers, books and long papers go deeper than short bits, so the app uses the best of them and sends you onward. AI-written bits can occasionally be wrong, so each is fact-checked by a second pass, labelled and reportable.
 
-### 7.7 Why it is differentiating in the age of AI
-AI makes surface knowledge cheap, which makes **internalised knowledge more valuable.** People can only catch AI errors in things they actually know, only steer AI well with rich mental models, and only make leaps between fields with material already in their heads. Choosing sources also removes hidden influence from attention-optimised systems. A learner who owns and can tune their learning system, as the owner can here, has an unusually tight feedback loop.
-
-### 7.8 Writing speed multiplies output
-At 210 WPM typing, thinking and not typing is the limit. An hour a week of writing up ideas can produce roughly 150 syntheses a year and 450 in three years, around 135,000 words.
+**Getting the most from it:** do a handful a day and stop when you like; tap Go sideways when something sparks you; say ideas back in your own words; follow the best bits into a book or paper; report anything that looks wrong.
 
 ---
 
-## 8. Design principles (keep these when changing things)
+## Principles to keep
 
-1. **The user controls sources.** No engagement-optimised recommender.
-2. **Finite and calm.** Daily missions end. Nothing blocks content: no modal dead-ends, nothing covering text, no overlapping elements.
-3. **Content-only audio.** Read aloud is a learning aid, not page narration.
-4. **Every piece has a next step.** Tutor actions, quiz, chat, read aloud.
-5. **Honest AI.** AI-written content is labelled, fact-checked by a second pass, sourced where possible, and reportable.
-6. **Free and private.** Free tiers only, keys stay on the device, progress syncs through the user's own gist.
-7. **Clean neutral dark theme with a teal accent. No purple.**
-8. **Modern, uncluttered, smooth.** Crisp short animations; the sky background animation is kept.
+1. The user controls sources; no engagement-optimised recommender.
+2. Finite and calm: nothing blocks content, nothing overlaps, no clutter.
+3. Content-only audio.
+4. Every piece has a next step (tutor, quiz, chat, listen).
+5. Honest AI: labelled, fact-checked, reportable. AI bits live only in the AI-made tab.
+6. Free and private: free tiers only, keys stay on the device, never in the repo.
+7. Modern, minimal, readable in every look; teal accent in the default look, no purple; the sky animation stays.
+8. Dynamic screen fitting is the key: it should look right on any phone or laptop.
 
----
+## Where it is going
 
-## 9. Roadmap (where to take it next)
+- **Apply and share:** say-it-back with critique, an idea vault, daily "connect two ideas", weekly recall check, a "challenge this" button.
+- **Smarter review:** measure real retention and adapt review gaps; keep reviews to what the owner wants.
+- **More fields:** physics, chemistry, hardware, robotics, entrepreneurship, law, arts; mechanism-first nightly bits.
+- **Optional polish:** a "Not interested" tap to retire cards for good, cached speech, a knowledge map showing strengths and thin spots per field.
 
-- **Apply and share layer:** "say it back" with Gemini critique, an idea vault, a daily "connect two ideas" prompt, a weekly use-it review, a "challenge this" counter-argument button, a weekly summary to send a friend.
-- **Recall check:** sample old bits, measure real retention, and adapt review gaps automatically. Gate spaced review to bits the user keeps or gets wrong, with a daily cap, because reviewing every finished bit would reach about 125 reviews a day at 25 new bits a day.
-- **More fields:** health, philosophy and design are lighter than the rest. Add physics, chemistry and materials, hardware and semiconductors, robotics, entrepreneurship, law and policy, and arts and literature. The factory's field list (`FIELD_NAMES` in `tools/factory.mjs`) is the place to add them, weighted toward thin fields.
-- **Mechanism-first generation:** steer nightly bits toward causes and models over trivia.
-- **Progress storage:** move large state to IndexedDB, cache generated speech on the device.
-- **Fresh section and feed player:** a dedicated surface for live feeds.
-- **More feeds:** add entries to `data/rss.json` (`title`, `url`, `field`, `site`, optional `kind` and `count`).
-- **Optional:** a `YOUTUBE_API_KEY` secret for exact video lengths in the daily job.
-- **Knowledge map:** a profile visual showing strengths and thin spots per field.
+## Practical rules
 
----
-
-## 10. Working on the project (practical notes)
-
-**Environment:** Windows, PowerShell and Git Bash. Some files use CRLF line endings, so edit with care.
-
-**Commands:**
-- Run locally: `python -I -m http.server 8790 --bind 127.0.0.1` then open `http://localhost:8790`.
-- Validate content: `node tools/validate.mjs`. Rebuild the bundle: `node tools/build-index.mjs`.
-- Syntax-check a module: copy it to a `.mjs` file and run `node --check` (there is no `package.json`).
-- Offline factory test: `FACTORY_FAKE=1 node tools/factory.mjs` (then delete the test file in `data/generated/` and reset its `index.json` to `{"files":[],"done":[]}`).
-- Refresh articles only: `RSS_ONLY=1 node tools/fetch-feed.mjs`.
-
-**Caching quirk:** the service worker serves cached files. When shipping changes, bump `VERSION` in `sw.js` and the `?v=` query on the `css` and `app.js` links in `index.html`. Users may need to reload twice after a deploy.
-
-**Never:** commit API keys or tokens (the Gemini key stays on the device), force-push, or push while the daily workflow is running. Ask before anything irreversible or outward-facing. `git push` can hang, so run it in the background and confirm with `git fetch` that `origin/main` matches.
-
-**Other contributors:** an earlier Codex session added hundreds of sparks and terms (`data/sparks/terms*.json`), more timeline entries, and `tools/prune-feed.mjs`.
+- Hosted free on GitHub Pages; changes go live after a push. After a deploy, reload twice (cached app).
+- Never commit API keys or tokens. Don't push while the nightly job is running. Confirm every push actually reached the live site.
+- Detailed technical notes live in the code and in earlier versions of this file.
 
 ---
 
-## 11. The short summary to hand to any AI
+## One-paragraph summary
 
-> Perspicacity is a free, installable, user-controlled learning engine. It mixes 4,400+ hand-written bits across 17 fields with 49 live feeds and a nightly AI factory (fact-checked, deduplicated, labelled), wraps every item in an AI tutor and a natural-voice read-aloud that reads only the content, and uses spaced recall to make it stick. It replaces roughly ten separate tools, covers discover, understand and remember very well, and is growing toward apply and share. The owner is a curious teenage founder with exceptional recall, using it as a hobby. Keep it modern, calm, uncluttered and honest, and talk to them directly and with energy.
+> Perspicacity is a free, installable, user-controlled learning engine. It mixes 4,400+ hand-written bits across 17 fields with 49 live feeds and a fact-checked nightly AI factory, wraps every item in an AI tutor and a content-only natural-voice read-aloud, offers a distraction-free full-screen reader, two layouts and five looks (including a black-and-white minimal one), and uses a "Got it" plus spaced review loop to make learning stick. Keep it modern, calm, uncluttered and honest, and talk to the owner directly and with energy.
