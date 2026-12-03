@@ -1,27 +1,158 @@
 [
-  { "title": "Quanta Magazine", "url": "https://www.quantamagazine.org/feed/", "field": "math", "site": "https://www.quantamagazine.org" },
-  { "title": "Simon Willison's Weblog", "url": "https://simonwillison.net/atom/everything/", "field": "ai", "site": "https://simonwillison.net" },
-  { "title": "Lil'Log (Lilian Weng)", "url": "https://lilianweng.github.io/index.xml", "field": "ai", "site": "https://lilianweng.github.io" },
-  { "title": "Hugging Face Blog", "url": "https://huggingface.co/blog/feed.xml", "field": "ai", "site": "https://huggingface.co/blog" },
-  { "title": "Google DeepMind Blog", "url": "https://deepmind.google/blog/rss.xml", "field": "ai", "site": "https://deepmind.google/discover/blog/" },
-  { "title": "OpenAI News", "url": "https://openai.com/news/rss.xml", "field": "ai", "site": "https://openai.com/news/" },
-  { "title": "Krebs on Security", "url": "https://krebsonsecurity.com/feed/", "field": "security", "site": "https://krebsonsecurity.com" },
-  { "title": "Schneier on Security", "url": "https://www.schneier.com/feed/atom/", "field": "security", "site": "https://www.schneier.com" },
-  { "title": "Ken Shirriff's Blog", "url": "https://www.righto.com/feeds/posts/default", "field": "systems", "site": "https://www.righto.com" },
-  { "title": "Hacker News Front Page", "url": "https://hnrss.org/frontpage", "field": "systems", "site": "https://news.ycombinator.com" },
-  { "title": "The Cloudflare Blog", "url": "https://blog.cloudflare.com/rss/", "field": "cloud", "site": "https://blog.cloudflare.com" },
-  { "title": "NASA News Releases", "url": "https://www.nasa.gov/news-release/feed/", "field": "space", "site": "https://www.nasa.gov/news/" },
-  { "title": "ESA Top News", "url": "https://www.esa.int/rssfeed/TopNews", "field": "space", "site": "https://www.esa.int" },
-  { "title": "Ars Technica Science", "url": "https://feeds.arstechnica.com/arstechnica/science", "field": "space", "site": "https://arstechnica.com/science/" },
-  { "title": "Nature", "url": "https://www.nature.com/nature.rss", "field": "biotech", "site": "https://www.nature.com" },
-  { "title": "Asimov Press", "url": "https://www.asimov.press/feed", "field": "biotech", "site": "https://www.asimov.press" },
-  { "title": "Construction Physics", "url": "https://www.construction-physics.com/feed", "field": "energy", "site": "https://www.construction-physics.com" },
-  { "title": "Carbon Brief", "url": "https://www.carbonbrief.org/feed/", "field": "energy", "site": "https://www.carbonbrief.org" },
-  { "title": "Our World in Data", "url": "https://ourworldindata.org/atom.xml", "field": "econ", "site": "https://ourworldindata.org" },
-  { "title": "Noahpinion", "url": "https://www.noahpinion.blog/feed", "field": "econ", "site": "https://www.noahpinion.blog" },
-  { "title": "Marginal Revolution", "url": "https://marginalrevolution.com/feed", "field": "econ", "site": "https://marginalrevolution.com" },
-  { "title": "Bits about Money", "url": "https://www.bitsaboutmoney.com/archive/rss/", "field": "money", "site": "https://www.bitsaboutmoney.com" },
-  { "title": "Works in Progress", "url": "https://worksinprogress.co/rss.xml", "field": "ideas", "site": "https://worksinprogress.co" },
-  { "title": "Paul Graham Essays", "url": "https://raw.githubusercontent.com/Olshansk/pgessays-rss/main/feed.xml", "field": "ideas", "site": "https://paulgraham.com/articles.html" },
-  { "title": "Aeon", "url": "https://aeon.co/feed.rss", "field": "mind", "site": "https://aeon.co" }
+  {
+    "title": "Quanta Magazine",
+    "url": "https://www.quantamagazine.org/feed/",
+    "field": "math",
+    "site": "https://www.quantamagazine.org"
+  },
+  {
+    "title": "Simon Willison's Weblog",
+    "url": "https://simonwillison.net/atom/everything/",
+    "field": "ai",
+    "site": "https://simonwillison.net"
+  },
+  {
+    "title": "Lil'Log (Lilian Weng)",
+    "url": "https://lilianweng.github.io/index.xml",
+    "field": "ai",
+    "site": "https://lilianweng.github.io"
+  },
+  {
+    "title": "Hugging Face Blog",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "field": "ai",
+    "site": "https://huggingface.co/blog"
+  },
+  {
+    "title": "Google DeepMind Blog",
+    "url": "https://deepmind.google/blog/rss.xml",
+    "field": "ai",
+    "site": "https://deepmind.google/discover/blog/"
+  },
+  {
+    "title": "OpenAI News",
+    "url": "https://openai.com/news/rss.xml",
+    "field": "ai",
+    "site": "https://openai.com/news/"
+  },
+  {
+    "title": "Krebs on Security",
+    "url": "https://krebsonsecurity.com/feed/",
+    "field": "security",
+    "site": "https://krebsonsecurity.com"
+  },
+  {
+    "title": "Schneier on Security",
+    "url": "https://www.schneier.com/feed/atom/",
+    "field": "security",
+    "site": "https://www.schneier.com"
+  },
+  {
+    "title": "Ken Shirriff's Blog",
+    "url": "https://www.righto.com/feeds/posts/default",
+    "field": "systems",
+    "site": "https://www.righto.com"
+  },
+  {
+    "title": "Hacker News Front Page",
+    "url": "https://hnrss.org/frontpage",
+    "field": "systems",
+    "site": "https://news.ycombinator.com"
+  },
+  {
+    "title": "The Cloudflare Blog",
+    "url": "https://blog.cloudflare.com/rss/",
+    "field": "cloud",
+    "site": "https://blog.cloudflare.com"
+  },
+  {
+    "title": "NASA News Releases",
+    "url": "https://www.nasa.gov/news-release/feed/",
+    "field": "space",
+    "site": "https://www.nasa.gov/news/"
+  },
+  {
+    "title": "ESA Top News",
+    "url": "https://www.esa.int/rssfeed/TopNews",
+    "field": "space",
+    "site": "https://www.esa.int"
+  },
+  {
+    "title": "Ars Technica Science",
+    "url": "https://feeds.arstechnica.com/arstechnica/science",
+    "field": "space",
+    "site": "https://arstechnica.com/science/"
+  },
+  {
+    "title": "Nature",
+    "url": "https://www.nature.com/nature.rss",
+    "field": "biotech",
+    "site": "https://www.nature.com"
+  },
+  {
+    "title": "Asimov Press",
+    "url": "https://www.asimov.press/feed",
+    "field": "biotech",
+    "site": "https://www.asimov.press"
+  },
+  {
+    "title": "Construction Physics",
+    "url": "https://www.construction-physics.com/feed",
+    "field": "energy",
+    "site": "https://www.construction-physics.com"
+  },
+  {
+    "title": "Carbon Brief",
+    "url": "https://www.carbonbrief.org/feed/",
+    "field": "energy",
+    "site": "https://www.carbonbrief.org"
+  },
+  {
+    "title": "Our World in Data",
+    "url": "https://ourworldindata.org/atom.xml",
+    "field": "econ",
+    "site": "https://ourworldindata.org"
+  },
+  {
+    "title": "Noahpinion",
+    "url": "https://www.noahpinion.blog/feed",
+    "field": "econ",
+    "site": "https://www.noahpinion.blog"
+  },
+  {
+    "title": "Marginal Revolution",
+    "url": "https://marginalrevolution.com/feed",
+    "field": "econ",
+    "site": "https://marginalrevolution.com"
+  },
+  {
+    "title": "Bits about Money",
+    "url": "https://www.bitsaboutmoney.com/archive/rss/",
+    "field": "money",
+    "site": "https://www.bitsaboutmoney.com"
+  },
+  {
+    "title": "Works in Progress",
+    "url": "https://worksinprogress.co/rss.xml",
+    "field": "ideas",
+    "site": "https://worksinprogress.co"
+  },
+  {
+    "title": "Paul Graham Essays",
+    "url": "https://raw.githubusercontent.com/Olshansk/pgessays-rss/main/feed.xml",
+    "field": "ideas",
+    "site": "https://paulgraham.com/articles.html"
+  },
+  {
+    "title": "Aeon",
+    "url": "https://aeon.co/feed.rss",
+    "field": "mind",
+    "site": "https://aeon.co"
+  },
+  {
+    "title": "TechCrunch",
+    "url": "https://techcrunch.com/feed/",
+    "field": "systems",
+    "site": "https://techcrunch.com"
+  }
 ]

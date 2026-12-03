@@ -98,9 +98,11 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
       return;
     }
     const v = pickVoice();
+    if (synth.paused) synth.resume(); // some browsers pause speech after a cancel
     parts.forEach((t, j) => {
       const u = new SpeechSynthesisUtterance(t);
-      if (v) { u.voice = v; u.lang = v.lang; }
+      if (v) u.voice = v;
+      u.lang = v?.lang || 'en-US'; // still speaks, with the browser's default voice, when the list is empty
       u.rate = rate();
       u.pitch = 1; if (j === parts.length - 1) u.onend = nextBlock;
       u.onerror = e => { if (my === token && e.error !== 'interrupted' && e.error !== 'canceled') { playing = false; refresh(); toast('Speech stopped: ' + e.error); } };

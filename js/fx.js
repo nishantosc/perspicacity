@@ -76,7 +76,7 @@ function loop(t = 0) {
     b.fillStyle = g; b.fillRect(0, 0, W, H);
     const gx = W * (p === 'dawn' ? .15 : p === 'dusk' ? .85 : .78), gy = H * (p === 'day' ? .08 : p === 'night' ? .12 : .32);
     const rg0 = b.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * .45);
-    rg0.addColorStop(0, dark ? 'rgba(170,160,255,.20)' : 'rgba(255,240,200,.55)'); rg0.addColorStop(1, 'rgba(255,255,255,0)');
+    rg0.addColorStop(0, dark ? 'rgba(45,212,191,.14)' : 'rgba(255,240,200,.55)'); rg0.addColorStop(1, 'rgba(255,255,255,0)');
     b.fillStyle = rg0; b.fillRect(0, 0, W, H);
   }
   ctx.drawImage(bgCache, 0, 0, W, H);

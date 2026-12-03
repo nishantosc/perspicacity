@@ -6,6 +6,7 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { speakOnce } from '../listen.js';
+import { geminiPanel } from '../ai.js';
 
 const DAILY_XP_CAP = 80;
 const REVIEW_GAPS = [3, 9, 27, 81, 240]; // days until a finished bit comes back for review
@@ -120,7 +121,10 @@ export async function bitsView(root, modeArg) {
   const chips = h('div', { class: 'bits-modes', role: 'tablist' });
   const randomBtn = h('button', { class: 'btn primary bits-random', onclick: () => randomVideos(all) }, icon('dice-5'), 'Random video');
   const stats = h('div', { class: 'muted tiny bits-stats' });
-  const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), randomBtn), chips, stats);
+  const wildBtn = h('button', { class: 'btn bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
+  const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), h('div', { class: 'row' }, wildBtn, randomBtn)), chips, stats);
+  import('./fun.js').then(m => m.factCard()).then(card => head.append(card)).catch(() => { });
+  head.append(geminiPanel('Computing, science and history, whatever the reader is curious about today'));
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
   root.append(head, feed);
   let deck = [], io = null, onScroll = null;
@@ -206,8 +210,9 @@ function shell(b, kind, ic, onDone, ...body) {
   return art;
 }
 
-function quiz(q, options, answer, why, onAnswered) {
+function quiz(q, options, answer, why, onAnswered, source) {
   const opts = h('div', { class: 'stack opts' }); const w = h('p', { class: 'small bit-why', hidden: true, html: md(why || '') });
+  if (source?.url) w.append(' ', h('a', { href: source.url, target: '_blank', rel: 'noopener' }, 'Source'));
   options.forEach((o, i) => opts.append(h('button', { class: 'btn opt', onclick: () => {
     [...opts.children].forEach((x, j) => { x.disabled = true; x.classList.toggle('right', j === answer); x.classList.toggle('wrong', j === i && i !== answer); });
     if (i === answer) { sfx.right(); buzz(8); } else sfx.wrong();
@@ -221,7 +226,7 @@ function render(b, onDone) {
   const done = () => el._finish();
   switch (b.type) {
     case 'spark': el = shell(b, 'Spark', 'bolt', onDone, h('p', { class: 'bit-big', html: md(b.s.fact) }),
-      ...quiz(b.s.q, b.s.options, b.s.answer, b.s.why + (b.s.source ? ` <a href="${b.s.source.url}" target="_blank" rel="noopener">Source</a>` : ''), () => done())); break;
+      ...quiz(b.s.q, b.s.options, b.s.answer, b.s.why, () => done(), b.s.source)); break;
     case 'card': {
       const back = h('p', { class: 'bit-big bit-back', hidden: true, html: md(b.c.back) });
       el = shell(b, 'Flashcard', 'cards', onDone, h('p', { class: 'bit-big', html: md(b.c.front) }), back,

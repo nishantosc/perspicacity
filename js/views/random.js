@@ -4,6 +4,7 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { missionCard } from './today.js';
 import { sfx } from '../fx.js';
+import { geminiPanel } from '../ai.js';
 
 // Builds the pool lazily; unfinished things are twice as likely, so surprises stay fresh.
 export async function surprise() {
@@ -36,6 +37,7 @@ export async function dayView(root, trackId, n) {
     idx > 0 ? h('a', { class: 'btn', href: `#/day/${t.id}/${days[idx - 1].day}` }, icon('chevron-left'), 'Previous day') : h('span'),
     idx < days.length - 1 ? h('a', { class: 'btn', href: `#/day/${t.id}/${days[idx + 1].day}` }, 'Next day', icon('chevron-right')) : h('span'));
   root.append(nav);
+  root.append(geminiPanel(`${t.title}: ${d.title || d.name || 'day ' + d.day}`));
 }
 
 export async function talkView(root, field, i) {

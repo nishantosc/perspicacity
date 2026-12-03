@@ -1,16 +1,16 @@
 :root{
   --bg:#f6f5f1; --surface:#ffffff; --surface-2:#efede6; --text:#1d1c1a; --muted:#6b6963;
-  --border:rgba(0,0,0,.12); --accent:#4f46c8; --accent-soft:#e9e7fd; --good:#1f8a5b; --bad:#c2413b; --warn:#b7791f;
+  --border:rgba(0,0,0,.12); --accent:#0f766e; --accent-soft:#dcf3ef; --good:#1f8a5b; --bad:#c2413b; --warn:#b7791f;
   --radius:12px; --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
   color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --bg:#131312; --surface:#1d1c1b; --surface-2:#272624; --text:#ecebe6; --muted:#a19f97;
-  --border:rgba(255,255,255,.13); --accent:#8f88ff; --accent-soft:#2b2856; --good:#4cc38a; --bad:#f07067; --warn:#e3a94a;
+  --border:rgba(255,255,255,.13); --accent:#2dd4bf; --on-accent:#04211d; --accent-soft:#12302c; --good:#4cc38a; --bad:#f07067; --warn:#e3a94a;
 }}
 :root[data-theme=dark]{
   --bg:#131312; --surface:#1d1c1b; --surface-2:#272624; --text:#ecebe6; --muted:#a19f97;
-  --border:rgba(255,255,255,.13); --accent:#8f88ff; --accent-soft:#2b2856; --good:#4cc38a; --bad:#f07067; --warn:#e3a94a;
+  --border:rgba(255,255,255,.13); --accent:#2dd4bf; --on-accent:#04211d; --accent-soft:#12302c; --good:#4cc38a; --bad:#f07067; --warn:#e3a94a;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
@@ -27,7 +27,7 @@ p{margin:0 0 .75rem}
 .btn{font:inherit;font-size:.95rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.5rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;touch-action:manipulation}
 .btn:hover{background:var(--surface-2)}
 .btn:active{transform:scale(.98)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
 .btn.primary:hover{filter:brightness(1.07);background:var(--accent)}
 .btn.ghost{border-color:transparent;background:transparent}
 .btn:disabled{opacity:.5;cursor:default}

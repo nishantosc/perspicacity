@@ -34,6 +34,7 @@ export async function todayView(root) {
   else if (!total) root.append(h('section', { class: 'card mission' }, h('h2', {}, 'Welcome'), h('p', { class: 'muted' }, 'Your daily missions will appear here as soon as the first track is published.')));
   else root.append(await rotationCard());
 
+  import('./fun.js').then(m => m.briefCard()).then(c => root.append(c)).catch(() => { });
   root.append(await balanceCard());
   root.append(h('div', { class: 'row center' }, h('button', { class: 'btn surprise-btn', onclick: async () => (await import('./random.js')).surprise() }, icon('dice-5'), 'Surprise me: open something random')));
   if (s.settings.showSide !== false) {
