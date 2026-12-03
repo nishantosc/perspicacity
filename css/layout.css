@@ -534,3 +534,13 @@ html:has(.bits-view){scroll-snap-type:y proximity;scroll-behavior:auto}
 .browse-item span{flex:1}.browse-item em{font-style:normal;font-size:.75rem;color:var(--muted)}
 .browse-item.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
 .browse-item:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
+
+/* The very top of the page (home icon, music, settings) is always reachable: it is the first snap point */
+.topbar{scroll-snap-align:start}
+.bits-view .bits-head{scroll-snap-align:none}
+/* Laptop: the ten tabs sit in one tidy row, labels only */
+@media(min-width:900px){
+  .bits-modes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.3rem}
+  .bits-modes .chip-btn{justify-content:center;padding:.44rem .15rem;font-size:.82rem;border-radius:11px}
+  .bits-modes .chip-btn .ti{display:none}
+}
