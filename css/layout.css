@@ -544,3 +544,28 @@ html:has(.bits-view){scroll-snap-type:y proximity;scroll-behavior:auto}
   .bits-modes .chip-btn{justify-content:center;padding:.44rem .15rem;font-size:.82rem;border-radius:11px}
   .bits-modes .chip-btn .ti{display:none}
 }
+
+/* ===== Layout v4: a wide, dense grid on laptops; compact cards on phones ===== */
+html:has(.bits-view){scroll-snap-type:none}
+.reel-nav{display:none!important}
+body:has(.bits-view) main,body:has(.bits-view) .topbar{max-width:1320px}
+.bits-view .bits-feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.bits-view .bit{scroll-snap-align:none;min-height:0;max-width:none;margin:0;padding:1rem 1.1rem;justify-content:flex-start;gap:.7rem;contain-intrinsic-size:auto 380px}
+.bits-view .bit-big{font-size:calc(1.18rem * var(--read-scale,1));font-weight:650;line-height:1.35}
+/* Long cards show a preview with a soft fade and a Show more button */
+.bit.clamped:not(.open) .bit-body{max-height:14.5rem;overflow:hidden;-webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+.bit-more{margin-left:auto}
+/* Readability: even line endings, a comfortable line length, a skimmable first line, reading time */
+.bit-body p{text-wrap:pretty;hyphens:auto;max-width:64ch;line-height:1.7}
+.bit-big,h1,h2,h3{text-wrap:balance}
+.bits-view .bit-body p.small{font-size:calc(.98rem * var(--read-scale,1));color:var(--text)}
+.bit-big + p.small{font-weight:600}
+.bit-time{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
+.read-ctl{display:inline-flex;gap:.1rem;border:1px solid var(--border);border-radius:12px;padding:.1rem}
+.read-ctl .btn{min-height:32px;padding:.2rem .55rem}
+html[data-contrast]{--text:#ffffff;--muted:#dde3ea;--border:rgba(255,255,255,.3)}
+html[data-contrast] body{font-weight:500}
+html[data-theme=light][data-contrast]{--text:#000000;--muted:#25303a;--border:rgba(0,0,0,.35)}
+@media(max-width:700px){.bits-view .bits-feed{gap:10px}.bits-view .bit{padding:.9rem 1rem}}
+/* Wide screens: the Bits grid uses the whole width instead of a narrow column */
+body:has(.bits-view) main{max-width:1320px!important}

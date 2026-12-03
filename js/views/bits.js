@@ -196,7 +196,6 @@ export async function bitsView(root, modeArg) {
     const now = Date.now(); if (now < wheelLock) return;
     wheelLock = now + 420; step(down ? 1 : -1);
   };
-  addEventListener('wheel', onWheel, { passive: false });
   // Browse: every tab and section in one place with live counts. Press / or tap Browse.
   const destinations = () => {
     const out = [];
@@ -238,6 +237,13 @@ export async function bitsView(root, modeArg) {
     const wrap = h('div', { class: 'browse', role: 'dialog', 'aria-label': 'Browse Bits', onclick: e => { if (e.target === wrap) close(); } }, h('div', { class: 'browse-box' }, input, list));
     document.body.append(wrap); draw(); setTimeout(() => input.focus(), 30);
   }
+  const applyRead = () => { document.documentElement.style.setProperty('--read-scale', String(+localStorage.getItem('pp.readScale') || 1)); document.documentElement.toggleAttribute('data-contrast', localStorage.getItem('pp.contrast') === '1'); };
+  applyRead();
+  const bump = d => { localStorage.setItem('pp.readScale', Math.min(1.4, Math.max(0.85, (+localStorage.getItem('pp.readScale') || 1) + d)).toFixed(2)); applyRead(); };
+  head.firstChild.lastChild.prepend(h('div', { class: 'read-ctl', role: 'group', 'aria-label': 'Reading comfort' },
+    h('button', { class: 'btn small ghost', 'aria-label': 'Smaller text', title: 'Smaller text', onclick: () => bump(-0.08) }, 'A−'),
+    h('button', { class: 'btn small ghost', 'aria-label': 'Larger text', title: 'Larger text', onclick: () => bump(0.08) }, 'A+'),
+    h('button', { class: 'btn small ghost', 'aria-label': 'High contrast', title: 'High contrast', onclick: () => { localStorage.setItem('pp.contrast', localStorage.getItem('pp.contrast') === '1' ? '0' : '1'); applyRead(); } }, icon('contrast'))));
   head.firstChild.lastChild.prepend(h('button', { class: 'btn small bits-random', onclick: openBrowse, 'aria-label': 'Browse all sections (press /)', title: 'Press /' }, icon('layout-grid'), 'Browse'));
   let deck = [], io = null, onScroll = null;
 
@@ -321,8 +327,14 @@ function shell(b, kind, ic, onDone, ...body) {
     h('button', { class: 'btn small primary', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Remembered'));
   else if (!s?.done) footer.append(h('button', { class: 'btn small bit-done', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Got it'));
   art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id); finish(); } };
-  art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag, h('div', { class: 'bit-side' }, save, say, ask)),
-    h('div', { class: 'bit-body stack' }, ...body), footer);
+  const bodyEl = h('div', { class: 'bit-body stack' }, ...body);
+  const words = (bodyEl.textContent || '').trim().split(' ').length, secs = Math.max(10, Math.round(words / 3.3));
+  const readTime = h('span', { class: 'bit-time muted tiny', title: 'Estimated reading time' }, icon('clock'), secs < 90 ? `${secs} s` : `${Math.round(secs / 60)} min`);
+  const more = h('button', { class: 'btn ghost small bit-more', onclick: () => { const on = art.classList.toggle('open'); more.textContent = on ? 'Show less' : 'Show more'; } }, 'Show more');
+  art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag, readTime, h('div', { class: 'bit-side' }, save, say, ask)), bodyEl, footer);
+  footer.append(more);
+  // Long text cards show a preview with a fade; quizzes, flashcards and videos always show in full.
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (bodyEl.scrollHeight > 232 && !['spark', 'card', 'video', 'story'].includes(b.type)) art.classList.add('clamped'); else more.hidden = true; }));
   return art;
 }
 
