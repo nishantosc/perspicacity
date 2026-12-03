@@ -407,3 +407,12 @@ body:has(.gdrawer) .gem-fab{display:none}
 .ra-host > .ra-btn{position:absolute;top:.4rem;right:.4rem;z-index:2}
 .ra-btn.on{color:var(--accent);background:var(--accent-soft)}
 .gchat-msg .ra-btn{margin-top:.3rem}
+
+/* Reading mini-player */
+.rbar{position:fixed;left:50%;transform:translateX(-50%) translateY(12px);bottom:calc(88px + env(safe-area-inset-bottom));width:min(94vw,440px);display:none;align-items:center;gap:.5rem;padding:.4rem .5rem .4rem .8rem;border-radius:999px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--border);box-shadow:0 14px 40px -14px rgba(0,0,0,.55);z-index:24;opacity:0}
+.rbar.on{display:flex;opacity:1;transform:translateX(-50%);animation:gup .22s cubic-bezier(.2,.8,.2,1)}
+.rbar .ti{color:var(--accent)}
+.rbar-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+body:has(.rbar.on) .gem-fab{bottom:calc(150px + env(safe-area-inset-bottom))!important}
+body:has(.rbar.on) .gdrawer{bottom:calc(150px + env(safe-area-inset-bottom))}
+.reduce-motion .rbar.on{animation:none}

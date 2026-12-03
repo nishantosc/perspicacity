@@ -3,6 +3,7 @@ import { store } from './store.js';
 import { stopAllVideos } from './components.js';
 import { initGemini } from './ai.js';
 import { decorate, watchReadAloud } from './readaloud.js';
+import { initReadBar } from './readbar.js';
 import { applyTheme } from './theme.js';
 import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
@@ -100,6 +101,7 @@ applyTheme();
 render();
 initGemini();
 watchReadAloud(main);
+initReadBar();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(reg => {
   const offer = () => {

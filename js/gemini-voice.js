@@ -5,7 +5,7 @@ import { geminiKey, ttsModels, listModels } from './ai.js';
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 export const GEMINI_VOICES = [['Kore', 'Kore (firm, clear)'], ['Aoede', 'Aoede (breezy)'], ['Puck', 'Puck (upbeat)'], ['Charon', 'Charon (informative)'], ['Fenrir', 'Fenrir (excitable)'], ['Leda', 'Leda (youthful)'], ['Zephyr', 'Zephyr (bright)']];
 
-let ac = null, gain = null, token = 0, sources = [];
+let ac = null, gain = null, token = 0, sources = [], speedNow = 1;
 const memo = new Map();
 
 export const geminiVoiceReady = () => !!geminiKey() && ttsModels().length > 0;
@@ -44,11 +44,14 @@ async function synthesize(text, voiceName) {
   throw lastErr;
 }
 
+export const geminiPause = () => ac?.suspend();
+export const geminiResume = () => ac?.resume();
+export function setGeminiSpeed(r) { speedNow = r; sources.forEach(x => { try { x.playbackRate.value = r; } catch { } }); }
 export function geminiStop() { token++; sources.forEach(s => { try { s.stop(); } catch { } }); sources = []; }
 
 // Reads `parts` one after another, fetching the next while the current one plays.
 export async function geminiSpeak(parts, { voice = 'Kore', speed = 1, onEnd, onError } = {}) {
-  geminiStop();
+  geminiStop(); speedNow = speed;
   const my = token;
   const c = context(); try { await c.resume(); } catch { }
   try {
@@ -59,7 +62,7 @@ export async function geminiSpeak(parts, { voice = 'Kore', speed = 1, onEnd, onE
       if (i + 1 < parts.length) next = synthesize(parts[i + 1], voice);
       const buf = c.createBuffer(1, pcm.length, rate); buf.copyToChannel(pcm, 0);
       await new Promise(res => {
-        const src = c.createBufferSource(); src.buffer = buf; src.playbackRate.value = speed; src.connect(gain);
+        const src = c.createBufferSource(); src.buffer = buf; src.playbackRate.value = speedNow; src.connect(gain);
         src.onended = res; sources.push(src); src.start();
       });
       if (my !== token) return;

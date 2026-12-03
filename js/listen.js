@@ -1,7 +1,7 @@
 // Listen mode: reads a page's text aloud with the device's built-in voices (Web Speech API).
 import { h, icon, toast } from './util.js';
 import { store } from './store.js';
-import { geminiSpeak, geminiStop, geminiVoiceReady } from './gemini-voice.js';
+import { geminiSpeak, geminiStop, geminiVoiceReady, geminiPause, geminiResume, setGeminiSpeed } from './gemini-voice.js';
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
 export const canSpeak = () => !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -36,7 +36,15 @@ function pickVoice() {
   return voices().find(v => v.name === want) || rankedVoices()[0] || null;
 }
 export const engine = () => (['auto', 'gemini'].includes(store.get().settings.voiceEngine) && geminiVoiceReady()) ? 'gemini' : 'device';
-export function stopAll() { synth?.cancel(); geminiStop(); }
+// The reader currently speaking via readText (drives the floating mini-player).
+let reader = null;
+const emit = () => window.dispatchEvent(new Event('readstate'));
+export const readerState = () => reader ? { active: true, paused: reader.paused, label: reader.label, rate: store.get().settings.rate || 1 } : { active: false };
+export const pauseReading = () => reader?.pause();
+export const resumeReading = () => reader?.resume();
+export const stopReading = () => reader?.stop();
+export function setReadRate(r) { store.update(x => { x.settings.rate = r; }); reader?.rate(r); emit(); }
+export function stopAll() { synth?.cancel(); geminiStop(); if (reader) { reader = null; emit(); } }
 
 let current = null; // the active player, so only one reads at a time
 export function stopSpeaking() { if (current) current.stop(); else stopAll(); }
@@ -172,40 +180,55 @@ export function readText(text, { onStart, onEnd } = {}) {
   stopSpeaking();
   const my = ++readToken;
   const clean = speakable(text || '');
-  const done = () => { if (my === readToken) onEnd?.(); };
-  if (!clean) { done(); return () => { }; }
+  const finish = () => { if (my !== readToken) return; reader = null; emit(); onEnd?.(); };
+  if (!clean) { finish(); return () => { }; }
   const sentences = clean.split(/(?<=[.!?]) +/);
   const pack = max => sentences.reduce((acc, x) => { if (acc.length && (acc[acc.length - 1] + ' ' + x).length < max) acc[acc.length - 1] += ' ' + x; else acc.push(x); return acc; }, []);
   const settings = store.get().settings;
+  const label = clean.length > 46 ? clean.slice(0, 46) + '…' : clean;
+  const hardStop = () => { readToken++; stopAll(); onEnd?.(); };
   const device = forceDefault => {
-    if (!canSpeak()) { toast('This browser cannot read aloud.'); done(); return; }
-    setTimeout(() => {
-      if (my !== readToken) return;
-      if (synth.paused) synth.resume();
-      const v = forceDefault ? null : pickVoice(), parts = pack(200);
-      let started = false;
-      onStart?.();
-      parts.forEach((t, j) => {
-        const u = new SpeechSynthesisUtterance(t);
-        if (v) u.voice = v;
-        u.lang = v?.lang || 'en-US'; u.rate = settings.rate || 1;
-        u.onstart = () => { started = true; };
-        if (j === parts.length - 1) u.onend = done;
-        u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') { started = true; toast('Speech stopped: ' + e.error); done(); } };
-        synth.speak(u);
-      });
+    if (!canSpeak()) { toast('This browser cannot read aloud.'); finish(); return; }
+    const parts = pack(200), v = forceDefault ? null : pickVoice();
+    let idx = 0, started = false;
+    const queue = from => {
+      synth.cancel();
       setTimeout(() => {
-        if (started || my !== readToken) return;
-        if (!forceDefault) { synth.cancel(); setTimeout(() => device(true), 120); }
-        else { toast('No sound came out. Check the volume and silent mode.'); done(); }
-      }, 3000);
-    }, 80);
+        if (my !== readToken) return;
+        if (synth.paused) synth.resume();
+        parts.slice(from).forEach((t, k) => {
+          const j = from + k, u = new SpeechSynthesisUtterance(t);
+          if (v) u.voice = v;
+          u.lang = v?.lang || 'en-US'; u.rate = store.get().settings.rate || 1;
+          u.onstart = () => { started = true; idx = j; };
+          if (j === parts.length - 1) u.onend = finish;
+          u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') { started = true; toast('Speech stopped: ' + e.error); finish(); } };
+          synth.speak(u);
+        });
+      }, 80);
+    };
+    reader = { label, paused: false,
+      pause() { synth.pause(); this.paused = true; emit(); },
+      resume() { synth.resume(); this.paused = false; emit(); },
+      stop: hardStop,
+      rate() { this.paused = false; queue(idx); } };
+    emit(); onStart?.(); queue(0);
+    setTimeout(() => {
+      if (started || my !== readToken || reader?.paused) return;
+      if (!forceDefault) { synth.cancel(); setTimeout(() => device(true), 120); }
+      else { toast('No sound came out. Check the volume and silent mode.'); finish(); }
+    }, 3000);
   };
   if (['auto', 'gemini'].includes(settings.voiceEngine) && geminiVoiceReady()) {
-    onStart?.();
-    geminiSpeak(pack(700), { voice: settings.geminiVoice || 'Kore', speed: settings.rate || 1, onEnd: done,
+    reader = { label, paused: false,
+      pause() { geminiPause(); this.paused = true; emit(); },
+      resume() { geminiResume(); this.paused = false; emit(); },
+      stop: hardStop,
+      rate(r) { setGeminiSpeed(r); } };
+    emit(); onStart?.();
+    geminiSpeak(pack(700), { voice: settings.geminiVoice || 'Kore', speed: settings.rate || 1, onEnd: finish,
       onError: e => { if (my !== readToken) return; toast('Gemini voice failed (' + (e.message || e) + '). Using your device voice.'); device(false); } });
   } else device(false);
-  return () => { readToken++; stopAll(); };
+  return hardStop;
 }
 export function speakOnce(text) { readText(text); }
