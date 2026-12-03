@@ -179,9 +179,66 @@ export async function bitsView(root, modeArg) {
   const onReelKey = e => {
     if (!root.isConnected) { removeEventListener('keydown', onReelKey); return; }
     if (e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '/') { e.preventDefault(); openBrowse(); return; }
     if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); step(1); } else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); step(-1); }
   };
   addEventListener('keydown', onReelKey);
+  // Laptop wheel: one flick moves exactly one card. A card taller than the screen scrolls normally until you reach its end.
+  let wheelLock = 0;
+  const onWheel = e => {
+    if (!root.isConnected) { removeEventListener('wheel', onWheel); return; }
+    if (innerWidth < 900 || e.ctrlKey || Math.abs(e.deltaY) < 8 || e.target.closest?.('.gdrawer, .gem-sheet, .lightbox, .gchat, .browse, textarea, input, select, .gem-out')) return;
+    const cs = cards(); if (!cs.length) return;
+    const down = e.deltaY > 0, i = current(), r = cs[i].getBoundingClientRect();
+    if (!down && (i === 0 || scrollY < 120)) return;             // let the first card scroll back up to the header
+    if (down ? r.bottom > innerHeight + 24 : r.top < -24) return; // a tall card keeps scrolling by itself
+    e.preventDefault();
+    const now = Date.now(); if (now < wheelLock) return;
+    wheelLock = now + 420; step(down ? 1 : -1);
+  };
+  addEventListener('wheel', onWheel, { passive: false });
+  // Browse: every tab and section in one place with live counts. Press / or tap Browse.
+  const destinations = () => {
+    const out = [];
+    for (const [k, ic, label] of MODES) {
+      out.push({ mode: k, sub: null, label, ic });
+      const subsOf = k === 'fresh' ? FRESH_GROUPS : k === 'ai' ? AI_GROUPS : [];
+      subsOf.filter(g => g[0] !== 'all').forEach(([sk, sl]) => out.push({ mode: k, sub: sk, label: label + ' · ' + sl, ic }));
+    }
+    return out;
+  };
+  const countOf = d => {
+    if (d.mode === 'for') return null;
+    const fs = freshSub, as = aiSub;
+    if (d.mode === 'fresh') freshSub = d.sub || 'all';
+    if (d.mode === 'ai') aiSub = d.sub || 'all';
+    try { return arrange(all, d.mode).length; } finally { freshSub = fs; aiSub = as; }
+  };
+  function openBrowse() {
+    document.querySelector('.browse')?.remove();
+    const input = h('input', { type: 'text', placeholder: 'Jump to… try “space”, “ai”, “word”', 'aria-label': 'Jump to a section', autocomplete: 'off' });
+    const list = h('div', { class: 'browse-list' });
+    const items = destinations().map(d => ({ ...d, n: countOf(d) }));
+    let first = null;
+    const close = () => wrap.remove();
+    const go = d => {
+      mode = d.mode; sessionStorage.setItem('pp.bitsMode', mode);
+      if (d.mode === 'fresh') { freshSub = d.sub || 'all'; sessionStorage.setItem('pp.freshSub', freshSub); }
+      if (d.mode === 'ai') { aiSub = d.sub || 'all'; sessionStorage.setItem('pp.aiSub', aiSub); }
+      close(); start();
+    };
+    const here = d => d.mode === mode && (d.sub || 'all') === (mode === 'fresh' ? freshSub : mode === 'ai' ? aiSub : 'all');
+    const draw = () => {
+      const q = input.value.trim().toLowerCase(), shown = items.filter(d => !q || d.label.toLowerCase().includes(q));
+      first = shown[0];
+      list.replaceChildren(...shown.map(d => h('button', { class: 'browse-item' + (here(d) ? ' on' : ''), onclick: () => go(d) }, icon(d.ic), h('span', {}, d.label), h('em', {}, d.n == null ? '∞' : String(d.n)))));
+    };
+    input.addEventListener('input', draw);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && first) go(first); else if (e.key === 'Escape') close(); });
+    const wrap = h('div', { class: 'browse', role: 'dialog', 'aria-label': 'Browse Bits', onclick: e => { if (e.target === wrap) close(); } }, h('div', { class: 'browse-box' }, input, list));
+    document.body.append(wrap); draw(); setTimeout(() => input.focus(), 30);
+  }
+  head.firstChild.lastChild.prepend(h('button', { class: 'btn small bits-random', onclick: openBrowse, 'aria-label': 'Browse all sections (press /)', title: 'Press /' }, icon('layout-grid'), 'Browse'));
   let deck = [], io = null, onScroll = null;
 
   const drawStats = () => {

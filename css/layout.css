@@ -517,3 +517,20 @@ a.card:hover,.track-card:hover{transform:translateY(-3px)}
   .bits-modes .chip-btn{justify-content:center;padding:.4rem .15rem;font-size:.74rem;border-radius:10px}
   .bits-modes .chip-btn .ti{display:none}
 }
+
+/* Scrolling: gentle snapping and cards sized so one normal scroll reaches the next card */
+html:has(.bits-view){scroll-snap-type:y proximity;scroll-behavior:auto}
+.bits-view .bit{scroll-snap-stop:normal;min-height:calc(100dvh - 200px)}
+@media(min-width:900px){.bits-view .bit{min-height:calc(100dvh - 170px)}}
+/* Nothing runs off the side of a phone */
+.bits-subs{flex-wrap:wrap;overflow:visible}
+.bits-head .row{flex-wrap:wrap}
+/* Browse: a quick switcher for every tab and section */
+.browse{position:fixed;inset:0;z-index:80;background:rgba(5,8,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:start center;padding:10vh 1rem 1rem;animation:fade .15s}
+.browse-box{width:min(600px,100%);background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:.8rem;box-shadow:0 30px 80px -30px #000;max-height:78vh;display:grid;gap:.6rem;grid-template-rows:auto 1fr}
+.browse-box input{width:100%;font-size:1rem;padding:.7rem .9rem;border-radius:12px}
+.browse-list{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.4rem;align-content:start}
+.browse-item{display:flex;align-items:center;gap:.5rem;text-align:left;padding:.6rem .75rem;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer;transition:transform .12s,border-color .2s,background .2s}
+.browse-item span{flex:1}.browse-item em{font-style:normal;font-size:.75rem;color:var(--muted)}
+.browse-item.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
+.browse-item:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
