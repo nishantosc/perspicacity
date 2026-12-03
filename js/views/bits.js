@@ -379,9 +379,9 @@ function openReader(card) {
   const nextBit = (el, dir) => { let n = dir > 0 ? el.nextElementSibling : el.previousElementSibling; while (n && !n.classList.contains('bit')) n = dir > 0 ? n.nextElementSibling : n.previousElementSibling; return n; };
   const ghost = h('div', { class: 'bit-ghost', style: { height: card.getBoundingClientRect().height + 'px', gridRowEnd: card.style.gridRowEnd } });
   card.before(ghost);
-  let wrap;
+  let wrap, io;
   const close = (after) => {
-    removeEventListener('keydown', onKey);
+    removeEventListener('keydown', onKey); io?.disconnect();
     card.classList.remove('in-reader'); ghost.replaceWith(card); wrap.remove(); document.body.classList.remove('reader-open');
     if (after) openReader(after);
   };
@@ -397,8 +397,34 @@ function openReader(card) {
     h('button', { class: 'reader-nav prev btn', 'aria-label': 'Previous card', onclick: () => go(-1) }, icon('chevron-left')),
     h('button', { class: 'reader-nav next btn', 'aria-label': 'Next card', onclick: () => go(1) }, icon('chevron-right')),
     h('div', { class: 'reader-stage' }, card));
+  // Reading settings, remembered on this device. The defaults follow common reading research.
+  const DEF = { theme: 'night', font: 'sans', space: 'normal', focus: '0' };
+  const pref = k => localStorage.getItem('pp.r.' + k) || DEF[k];
+  const apply = () => { for (const k of Object.keys(DEF)) wrap.dataset['r' + k] = pref(k); };
+  const seg = (k, label, opts) => {
+    const box = h('div', { class: 'rseg', role: 'group', 'aria-label': label }, h('span', { class: 'rlabel' }, label));
+    const draw = () => box.replaceChildren(h('span', { class: 'rlabel' }, label), ...opts.map(([v, text]) => h('button', { class: 'btn small ' + (pref(k) === v ? 'primary' : 'ghost'), 'aria-pressed': String(pref(k) === v), onclick: () => { localStorage.setItem('pp.r.' + k, v); apply(); draw(); } }, text)));
+    draw(); return box;
+  };
+  const scale = d => { const v = Math.min(1.5, Math.max(0.85, (+localStorage.getItem('pp.readScale') || 1) + d)); localStorage.setItem('pp.readScale', v.toFixed(2)); document.documentElement.style.setProperty('--read-scale', String(v)); };
+  const prog = h('div', { class: 'reader-progress' });
+  const meta = h('span', { class: 'rmeta' });
+  const words = (card.querySelector('.bit-body')?.textContent || '').trim().split(' ').length;
+  const upd = () => { const max = wrap.scrollHeight - wrap.clientHeight, pr = max > 0 ? wrap.scrollTop / max : 0; prog.style.width = (pr * 100).toFixed(1) + '%'; const mins = words * (1 - pr) / 238; meta.textContent = mins < 0.6 ? 'Almost done' : `about ${Math.max(1, Math.round(mins))} min left`; };
+  wrap.append(prog, h('div', { class: 'reader-bar', role: 'toolbar', 'aria-label': 'Reading settings' },
+    seg('theme', 'Theme', [['night', 'Night'], ['paper', 'Paper'], ['sepia', 'Sepia']]),
+    seg('font', 'Font', [['sans', 'Sans'], ['serif', 'Serif']]),
+    h('div', { class: 'rseg', role: 'group', 'aria-label': 'Text size' }, h('span', { class: 'rlabel' }, 'Size'), h('button', { class: 'btn small ghost', 'aria-label': 'Smaller text', onclick: () => scale(-0.08) }, 'A−'), h('button', { class: 'btn small ghost', 'aria-label': 'Larger text', onclick: () => scale(0.08) }, 'A+')),
+    seg('space', 'Spacing', [['normal', 'Normal'], ['wide', 'Wide']]),
+    seg('focus', 'Focus', [['0', 'Off'], ['1', 'On']]), meta));
+  apply();
+  wrap.addEventListener('scroll', upd, { passive: true });
+  // Focus mode: the paragraph in the middle of the screen stays bright and the rest softly dims
+  io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('reading-now', en.isIntersecting)), { root: wrap, rootMargin: '-38% 0px -38% 0px' });
   card.classList.add('in-reader');
   document.body.append(wrap); document.body.classList.add('reader-open');
+  card.querySelectorAll('.bit-body p').forEach(pEl => io.observe(pEl));
+  upd(); setTimeout(upd, 400);
   addEventListener('keydown', onKey);
 }
 

@@ -643,3 +643,30 @@ body.reader-open{overflow:hidden}
 /* The reading card is almost solid so nothing behind it shows through; the backdrop is darker */
 html .bit.in-reader,html[data-ambience] .bit.in-reader{background-color:color-mix(in srgb,var(--surface) 96%,transparent)!important}
 .reader{background:radial-gradient(80% 60% at 50% 0%,rgba(45,212,191,.10),transparent 60%),rgba(3,6,10,.9)}
+
+/* ===== The reading card, built on reading research =====
+   About 60 characters per line, larger type, generous line spacing, strong but glare-free contrast, left-aligned text,
+   clear paragraph spacing, a progress bar with time left, and calm themes. */
+.reader[data-rtheme=night]{--surface:#12171d;--text:#dde4ec;--muted:#98a4b1;--accent-text:#7de9da;--glass-edge:rgba(255,255,255,.08)}
+.reader[data-rtheme=paper]{--surface:#f7f3ea;--text:#21252a;--muted:#59606a;--accent-text:#0b5e57;--glass-edge:rgba(0,0,0,.1);background:rgba(20,24,30,.88)}
+.reader[data-rtheme=sepia]{--surface:#efe3c8;--text:#3a2e1f;--muted:#6a5a43;--accent-text:#0b5e57;--glass-edge:rgba(60,40,10,.14);background:rgba(24,18,10,.9)}
+.bit.in-reader{width:min(720px,100%);color:var(--text);font-kerning:normal;font-feature-settings:"kern","liga";text-rendering:optimizeLegibility}
+.bit.in-reader .bit-top,.bit.in-reader .bit-big,.bit.in-reader .bit-body{max-width:62ch;margin-inline:auto;width:100%}
+.bit.in-reader .bit-big{font-size:calc(1.85rem * var(--read-scale,1));line-height:1.28;font-weight:700;margin-bottom:.4rem}
+.bit.in-reader .bit-body p,.bit.in-reader .bit-body p.small{font-size:calc(1.2rem * var(--read-scale,1));line-height:1.75;margin:0 0 1.1em;text-align:left;text-wrap:pretty;hyphens:manual;max-width:none;color:var(--text)}
+.bit.in-reader .bit-big + p.small{font-size:calc(1.28rem * var(--read-scale,1));font-weight:600}
+.bit.in-reader .muted,.bit.in-reader .tiny{color:var(--muted)}
+.bit.in-reader a{color:var(--accent-text)}
+.reader[data-rfont=serif] .bit.in-reader{font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif}
+.reader[data-rspace=wide] .bit.in-reader .bit-body p{letter-spacing:.03em;word-spacing:.12em;line-height:2}
+.reader[data-rfocus="1"] .bit.in-reader .bit-body p{opacity:.38;transition:opacity .3s}
+.reader[data-rfocus="1"] .bit.in-reader .bit-body p.reading-now{opacity:1}
+.reader-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#38bdf8);z-index:4;transition:width .1s linear}
+.reader-bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-wrap:wrap;gap:.35rem .8rem;justify-content:center;align-items:center;width:max-content;max-width:min(980px,calc(100vw - 130px));padding:.35rem .7rem;border-radius:16px;background:rgba(10,14,20,.78);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#dde4ec}
+.rseg{display:inline-flex;align-items:center;gap:.2rem}
+.rlabel{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#98a4b1;margin-right:.2rem}
+.rseg .btn{min-height:30px;padding:.15rem .6rem;font-size:.82rem}
+.rmeta{font-size:.8rem;color:#98a4b1;white-space:nowrap}
+.reader{padding-top:max(92px,11vh)}
+@media(max-width:700px){.reader-bar{max-width:calc(100vw - 20px);top:8px;left:10px;transform:none;padding:.3rem .5rem;gap:.25rem .5rem;justify-content:flex-start}.rlabel{display:none}.reader{padding-top:132px}.reader-x{top:auto;bottom:18px}}
+@media(prefers-reduced-motion:reduce){.reader-progress,.reader[data-rfocus="1"] .bit.in-reader .bit-body p{transition:none}.bit.in-reader{animation:none}}
