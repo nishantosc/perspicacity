@@ -38,7 +38,7 @@ export async function dayView(root, trackId, n) {
     idx > 0 ? h('a', { class: 'btn', href: `#/day/${t.id}/${days[idx - 1].day}` }, icon('chevron-left'), 'Previous day') : h('span'),
     idx < days.length - 1 ? h('a', { class: 'btn', href: `#/day/${t.id}/${days[idx + 1].day}` }, 'Next day', icon('chevron-right')) : h('span'));
   root.append(nav);
-  root.append(geminiPanel(() => lessonText(root, t, d)));
+  root.append(h('div', { class: 'card' }, geminiPanel(() => lessonText(root, t, d))));
 }
 
 export async function talkView(root, field, i) {

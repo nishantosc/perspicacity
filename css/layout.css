@@ -373,3 +373,29 @@ html[data-ambience] .card,html[data-ambience] .bit{backdrop-filter:none!importan
 .gchat-msg.assistant{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}
 .gchat-input{display:flex;gap:.5rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--border);max-width:760px;width:100%;margin:0 auto}
 .gchat-input textarea{flex:1;resize:none;min-height:44px;max-height:30vh}
+
+/* ===== Gemini delivery: inline answer cards and a non-blocking drawer ===== */
+.gem-inline{margin:.6rem 0;padding:.75rem .85rem;border-radius:16px;background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));animation:gslide .22s cubic-bezier(.2,.7,.2,1)}
+.gem-inline.out{animation:gslideout .16s ease forwards}
+.gem-inline-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem}
+.gem-spark{font-weight:650;font-size:.85rem;color:var(--accent);letter-spacing:.02em}
+.gem-compact{display:grid;gap:.6rem}
+.gem-compact .gem-btns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.gem-compact .gem-btns::-webkit-scrollbar{display:none}
+.gem-compact .gem-btns .btn{border-radius:999px;white-space:nowrap;flex:none}
+.gem-answer{border-left:3px solid var(--accent);padding-left:.75rem}
+.gem-answer p{margin:0 0 .6rem;animation:gfade .4s both}
+.gem-thinking{animation:gpulse 1.2s ease-in-out infinite}
+.gem-details summary{cursor:pointer;color:var(--muted)}
+.gem-actions-row{gap:.4rem}
+.gdrawer{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));width:min(94vw,640px);max-height:52vh;overflow:auto;z-index:25;padding:.4rem .9rem .9rem;border-radius:22px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--border);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);animation:gup .24s cubic-bezier(.2,.8,.2,1)}
+.gdrawer.out{animation:gdown .18s ease forwards}
+.gdrawer-grip{width:38px;height:4px;border-radius:4px;background:var(--border);margin:.2rem auto .3rem}
+body:has(.gdrawer) .gem-fab{display:none}
+@keyframes gfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes gslide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes gslideout{to{opacity:0;transform:translateY(-6px)}}
+@keyframes gpulse{50%{opacity:.45}}
+@keyframes gup{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes gdown{to{opacity:0;transform:translate(-50%,16px)}}
+.reduce-motion .gem-inline,.reduce-motion .gdrawer,.reduce-motion .gem-answer p{animation:none}

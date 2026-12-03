@@ -1,6 +1,6 @@
 // Fact of the moment: one dated history card that changes each day, with a Gemini "why it matters" button.
 import { h, icon } from '../util.js';
-import { openGeminiSheet } from '../ai.js';
+import { toggleInline } from '../ai.js';
 
 let timeline = null;
 async function loadTimeline() {
@@ -27,7 +27,7 @@ export async function factCard() {
     h('div', { class: 'row between' }, h('span', { class: 'chip' }, icon('clock'), 'Fact of the moment'), h('span', { class: 'muted tiny' }, String(f.year))),
     h('h2', { class: 'fact-title' }, f.title),
     h('p', { class: 'small' }, f.text));
-  const panelBtn = h('button', { class: 'btn small', onclick: () => openGeminiSheet(topic, 'Why it matters', { auto: 'Why it matters' }) }, 'Why it matters (Gemini)');
+  const panelBtn = h('button', { class: 'btn small', onclick: () => toggleInline(wrap, topic, { auto: 'Why it matters', inside: true }) }, 'Why it matters (Gemini)');
   wrap.append(panelBtn);
   return wrap;
 }

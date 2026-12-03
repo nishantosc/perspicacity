@@ -182,19 +182,27 @@ const withContext = (instruction, text) => `${instruction}\n\nText from the app:
 const topicOf = src => clip(typeof src === 'function' ? src() : src);
 const systemFor = text => `You are a clear, friendly tutor helping a curious learner. ${text ? `The learner is looking at this text from the app:\n"""\n${text}\n"""\n` : ''}Answer follow-up questions about it. Use plain language. ${lengthHint()}`;
 
+function answerNode(text) {
+  const box = h('div', { class: 'gem-answer' }, text.split(new RegExp('(?:'+String.fromCharCode(13)+'?'+String.fromCharCode(10)+'){2,}')).map(par => h('p', { class: 'pre', html: md(par) })));
+  [...box.children].forEach((p, i) => { p.style.animationDelay = `${i * 90}ms`; });
+  return box;
+}
+
 // `opts.auto` runs one button as soon as the panel opens, so a specific button gives its answer straight away.
 export function geminiPanel(src, opts = {}) {
   const out = h('div', { class: 'gem-out small pre', 'aria-live': 'polite' });
   let last = null; // { prompt, answer } so the full chat can continue from here
-  const fullBtn = h('button', { class: 'btn small', hidden: true, onclick: () => openGeminiChat(src, last) }, 'Continue in full chat');
+  const fullBtn = h('button', { class: 'btn small', onclick: () => openGeminiChat(src, last) }, 'Continue in chat');
+  const copyBtn = h('button', { class: 'btn small ghost', onclick: () => { navigator.clipboard?.writeText(last?.answer || '').then(() => toast('Copied')); } }, 'Copy');
+  const actions = h('div', { class: 'row gem-actions-row', hidden: true }, fullBtn, copyBtn);
   const run = async prompt => {
-    fullBtn.hidden = true;
-    out.replaceChildren(h('p', { class: 'muted' }, 'Thinking…'));
+    actions.hidden = true;
+    out.replaceChildren(h('p', { class: 'muted gem-thinking' }, 'Thinking…'));
     try {
       const answer = await ask(prompt, m => out.replaceChildren(h('p', { class: 'muted' }, m)));
       last = { prompt, answer };
-      out.replaceChildren(h('div', { html: md(answer) }));
-      fullBtn.hidden = false;
+      out.replaceChildren(answerNode(answer));
+      actions.hidden = false;
     } catch (e) { out.replaceChildren(h('p', { class: 'bad' }, e.message)); }
   };
   const fire = (instr, useLength) => {
@@ -204,7 +212,6 @@ export function geminiPanel(src, opts = {}) {
   };
   const ready = !!geminiKey() && !!activeModel();
   const settings = settingsBlock(() => { panel.replaceWith(geminiPanel(src, opts)); });
-  const settingsWrap = h('details', { class: 'gem-details', open: !ready }, h('summary', { class: 'small' }, ready ? `Gemini settings · ${activeModel()}` : 'Set up Gemini'), settings);
 
   const buttons = h('div', { class: 'row gem-btns' }, BUTTONS.map(([label, instr, useLength]) =>
     h('button', { class: 'btn small', disabled: !ready, onclick: () => fire(instr, useLength) }, label)));
@@ -220,9 +227,10 @@ export function geminiPanel(src, opts = {}) {
   const chat = h('div', { class: 'row gem-chat' }, input, h('button', { class: 'btn small primary', disabled: !ready, onclick: send }, 'Ask'),
     h('button', { class: 'btn small', disabled: !ready, onclick: () => openGeminiChat(src, last) }, 'Full chat'));
 
-  const panel = h('section', { class: 'card gem-panel' },
-    h('div', { class: 'row between' }, h('strong', {}, 'Ask Gemini'), h('span', { class: 'muted tiny' }, 'Sees only this text')),
-    settingsWrap, lengthPicker(), buttons, chat, out, fullBtn);
+  const more = h('details', { class: 'gem-details' }, h('summary', { class: 'small' }, `Reply length and settings · ${activeModel()}`), lengthPicker(), settings);
+  const panel = h('section', { class: 'gem-panel gem-compact' },
+    ready ? null : h('details', { class: 'gem-details', open: true }, h('summary', { class: 'small' }, 'Set up Gemini'), settingsBlock(() => { panel.replaceWith(geminiPanel(src, opts)); })),
+    buttons, chat, out, actions, ready ? more : null);
   if (opts.auto && ready) { const b = BUTTONS.find(x => x[0] === opts.auto); if (b) setTimeout(() => fire(b[1], b[2]), 0); }
   return panel;
 }
@@ -262,22 +270,38 @@ export function openGeminiChat(src, seed) {
   return wrap;
 }
 
-// ---- Sheet, per-item button, and the floating button ----
+// ---- Delivery: inline under an item, or a slim drawer. Nothing dims or locks the page. ----
+// Toggles an answer card directly under `host` (a bit, a paper title row, a fact card...).
+export function toggleInline(host, src, opts = {}) {
+  const existing = host.querySelector(':scope > .gem-inline') || (host.nextElementSibling?.classList.contains('gem-inline') && host.nextElementSibling);
+  if (existing) { existing.classList.add('out'); setTimeout(() => existing.remove(), 160); return; }
+  const card = h('div', { class: 'gem-inline' },
+    h('div', { class: 'gem-inline-head' }, h('span', { class: 'gem-spark' }, '✦ Gemini'), h('button', { class: 'btn small ghost', 'aria-label': 'Close', onclick: () => { card.classList.add('out'); setTimeout(() => card.remove(), 160); } }, '✕')),
+    geminiPanel(src, opts));
+  if (opts.inside) host.append(card); else host.after(card);
+  card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  return card;
+}
+
+// A drawer above the dock for the floating button. The page behind stays readable and scrollable.
 export function openGeminiSheet(src, title = 'Ask Gemini', opts = {}) {
-  const close = () => wrap.remove();
-  const wrap = h('div', { class: 'overlay gem-sheet', onclick: e => { if (e.target === wrap) close(); } },
-    h('div', { class: 'gem-sheet-box', role: 'dialog', 'aria-label': title },
-      h('div', { class: 'row between' }, h('strong', {}, title), h('button', { class: 'btn small ghost', onclick: close, 'aria-label': 'Close' }, '✕')),
-      geminiPanel(src, opts)));
-  document.body.append(wrap);
-  return wrap;
+  document.querySelector('.gdrawer')?.remove();
+  const close = () => { drawer.classList.add('out'); setTimeout(() => drawer.remove(), 180); };
+  const drawer = h('div', { class: 'gdrawer', role: 'region', 'aria-label': title },
+    h('div', { class: 'gdrawer-grip' }),
+    h('div', { class: 'row between gdrawer-head' }, h('span', { class: 'gem-spark' }, '✦ ' + title), h('button', { class: 'btn small ghost', onclick: close, 'aria-label': 'Close' }, '✕')),
+    geminiPanel(src, opts));
+  document.body.append(drawer);
+  return drawer;
 }
-export function keyPopup() {
-  if (geminiKey()) return;
-  openGeminiSheet('', 'Connect Gemini');
-}
-export function geminiButton(getText, label = 'Ask Gemini about this') {
-  return h('button', { class: 'btn ghost gem-mini', 'aria-label': label, title: label, onclick: e => { e.stopPropagation(); openGeminiSheet(() => clip(typeof getText === 'function' ? getText() : getText), label); } }, '✦ Ask Gemini');
+export function keyPopup() { if (!geminiKey()) openGeminiSheet('', 'Connect Gemini'); }
+// ✦ button for a single item: expands the answer right under it.
+export function geminiButton(getText, label = 'Ask Gemini about this', opts = {}) {
+  return h('button', { class: 'btn ghost gem-mini', 'aria-label': label, title: label, onclick: e => {
+    e.stopPropagation();
+    const btn = e.currentTarget, host = btn.closest('.row') || btn.parentElement;
+    toggleInline(host, () => clip(typeof getText === 'function' ? getText() : getText), opts);
+  } }, '✦ Ask Gemini');
 }
 const selectionText = () => (window.getSelection()?.toString() || '').trim();
 const pageText = () => (document.querySelector('main, #app, .view') || document.body).innerText;
