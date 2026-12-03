@@ -7,6 +7,7 @@ import { GEMINI_VOICES } from '../gemini-voice.js';
 import { syncSettings } from '../sync.js';
 import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
 import { applyTheme } from '../theme.js';
+import { lookPicker } from '../looks.js';
 
 // ---------- You: level, heatmap, map of computing, links ----------
 export async function youView(root) {
@@ -273,6 +274,7 @@ export function settingsView(root) {
     sec('Catch-up order and fields', h('p', { class: 'muted small' }, 'Tracks run one field at a time in this order. Untick a field to skip its track, papers and cases.'), orderList),
     sec('Stay-current rotation', h('p', { class: 'muted small' }, 'After the catch-up, each weekday brings fresh content from one field.'), rotation),
     sec('Look',
+      lookPicker(),
       choice('Theme', 'theme', [['time', 'Follow the sky (time of day)'], ['auto', 'Match device'], ['light', 'Light'], ['dark', 'Dark']], 'Follow the sky changes the background through dawn, day, dusk and night.', applyTheme),
       choice('Living background', 'ambience', [['full', 'Animated'], ['still', 'Still'], ['off', 'Off (plain)']], 'Stars, fireflies and the sky behind everything.', () => { applyTheme(); startSky(); }),
       toggle('Sounds', 'sound', 'Little chimes for right answers, finishing things and levelling up.'),

@@ -10,13 +10,15 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<link rel="stylesheet" href="css/app.css?v=fix5">
-<link rel="stylesheet" href="css/layout.css?v=fix5">
+<script>try{var l=localStorage.getItem("pp.look"),m={mono:"dark",paper:"light",ember:"dark",ocean:"dark"};if(l&&m[l]){document.documentElement.dataset.look=l;document.documentElement.dataset.theme=m[l]}}catch(e){}</script>
+<link rel="stylesheet" href="css/app.css?v=look1">
+<link rel="stylesheet" href="css/layout.css?v=look1">
 </head>
 <body>
 <header class="topbar">
   <a href="#/" class="brand"><img src="icon.svg" alt="" width="26" height="26"> Perspicacity</a>
   <div class="row">
+    <button id="look-top" class="btn ghost small" aria-label="Change look" title="Change look"><i class="ti ti-palette" aria-hidden="true"></i></button>
     <button id="gem-top" class="btn ghost small" aria-label="Ask Gemini" title="Ask Gemini"><i class="ti ti-sparkles" aria-hidden="true"></i></button>
     <button id="music" class="btn ghost small" aria-label="Music on or off" title="Calm music"><i class="ti ti-music-off" aria-hidden="true"></i></button>
     <button id="dice" class="btn ghost small dice" aria-label="Surprise me: open something random" title="Surprise me (R)"><i class="ti ti-dice-5" aria-hidden="true"></i></button>
@@ -32,6 +34,6 @@
   <a href="#/you" data-tab="you"><i class="ti ti-stars" aria-hidden="true"></i><span>You</span></a>
 </nav>
 <noscript><p style="padding:1rem">Perspicacity needs JavaScript.</p></noscript>
-<script type="module" src="js/app.js?v=fix5"></script>
+<script type="module" src="js/app.js?v=look1"></script>
 </body>
 </html>

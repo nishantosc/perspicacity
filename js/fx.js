@@ -57,7 +57,7 @@ const rgb = c => `rgb(${c.join(',')})`;
 function loop(t = 0) {
   if (!ctx) return;
   const level = S().ambience || 'full';
-  if (level === 'off') { cvs.style.display = 'none'; return; }
+  if (level === 'off' || document.documentElement.dataset.look) { cvs.style.display = 'none'; return; }
   cvs.style.display = '';
   const still = reduced() || level === 'still';
   if (document.body.classList.contains('no-scroll') && document.querySelector('.theatre')) { raf = requestAnimationFrame(loop); return; } // paused under the video player

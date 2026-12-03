@@ -6,6 +6,7 @@ import { decorate, watchReadAloud } from './readaloud.js';
 import { initReadBar } from './readbar.js';
 import { initSync } from './sync.js';
 import { applyTheme } from './theme.js';
+import { initLooks } from './looks.js';
 import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
 const surprise = async () => (await import('./views/random.js')).surprise();
@@ -100,7 +101,7 @@ setInterval(() => { applyTheme(); }, 5 * 60 * 1000); // follow the sky as the da
 window.addEventListener('hashchange', render);
 applyTheme();
 render();
-initGemini();
+initGemini(); initLooks();
 watchReadAloud(main);
 // Scrolling down hides the dock and the Gemini button so they never cover what you are reading; scrolling up brings them back.
 {

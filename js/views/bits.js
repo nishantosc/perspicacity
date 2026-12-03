@@ -141,6 +141,11 @@ function arrange(all, mode) {
     else out.push((w.length ? w : r).shift());
     i++;
   }
+  if (mode === 'for') { // today's fact of the moment: a normal card, pinned first until you tap Got it
+    const ms = all.filter(b => b.type === 'moment');
+    const today = ms.find(b => +b.id.split(':')[2] === Math.floor(Date.now() / 86400000) % ms.length);
+    if (today && !stateOf(today.id)?.done) { today.pinned = true; const k = out.indexOf(today); if (k >= 0) out.splice(k, 1); out.unshift(today); }
+  }
   return out;
 }
 function weave(items) {
@@ -168,7 +173,6 @@ export async function bitsView(root, modeArg) {
   const wildBtn = h('button', { class: 'btn small bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
   const subs = h('div', { class: 'bits-subs', role: 'tablist', 'aria-label': 'Fresh sections' });
   const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), h('div', { class: 'row' }, wildBtn, randomBtn)), chips, subs, stats);
-  import('./fun.js').then(m => m.factCard()).then(card => head.after(card)).catch(() => { });
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
   root.append(head, feed);
   // Masonry: every card claims as many 8px rows as its height needs, so cards of different heights pack with no gaps.
@@ -474,7 +478,7 @@ function render(b, onDone) {
         h('button', { class: 'btn', onclick: e => { back.hidden = false; e.currentTarget.remove(); sfx.tap(); } }, icon('eye'), 'Reveal'), h('p', { class: 'muted tiny' }, b.src));
       break;
     }
-    case 'moment': el = shell(b, 'Moment in history', 'hourglass', onDone, h('div', { class: 'bit-year' }, String(b.e.year)), h('p', { class: 'bit-big' }, b.e.title), h('p', { html: md(b.e.text) })); break;
+    case 'moment': el = shell(b, b.pinned ? 'Fact of the moment' : 'Moment in history', 'hourglass', onDone, h('div', { class: 'bit-year' }, String(b.e.year)), h('p', { class: 'bit-big' }, b.e.title), h('p', { html: md(b.e.text) })); break;
     case 'otd': {
       const p = b.e.pages?.[0];
       el = shell(b, 'On this day', 'calendar-event', onDone, h('div', { class: 'bit-year' }, String(b.e.year)),
