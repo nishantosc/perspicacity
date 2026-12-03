@@ -362,3 +362,14 @@ html[data-ambience] .card,html[data-ambience] .bit{backdrop-filter:none!importan
 /* Gemini settings */
 .gem-field{display:grid;gap:.25rem}.gem-field .row{gap:.4rem}.gem-field select,.gem-field input{flex:1;min-width:0}
 .gem-actions{gap:.5rem}.gem-status.bad{color:var(--bad)}.gem-status.good{color:var(--good)}
+
+/* Gemini: reply length and full chat */
+.gem-length{gap:.35rem;flex-wrap:wrap;align-items:center}
+.gchat{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;background:var(--bg);color:var(--text)}
+.gchat-top{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:1px solid var(--border)}
+.gchat-log{flex:1;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.7rem;max-width:760px;width:100%;margin:0 auto}
+.gchat-msg{max-width:88%;padding:.65rem .9rem;border-radius:16px;font-size:.95rem;line-height:1.55;word-break:break-word}
+.gchat-msg.user{align-self:flex-end;background:var(--accent);color:var(--on-accent,#fff);border-bottom-right-radius:4px}
+.gchat-msg.assistant{align-self:flex-start;background:var(--surface);border:1px solid var(--border);border-bottom-left-radius:4px}
+.gchat-input{display:flex;gap:.5rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));border-top:1px solid var(--border);max-width:760px;width:100%;margin:0 auto}
+.gchat-input textarea{flex:1;resize:none;min-height:44px;max-height:30vh}

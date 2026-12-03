@@ -1,8 +1,8 @@
-// Gemini, redesigned. Your key stays in this browser only (localStorage) and is never synced.
-// Flow: paste key -> app lists the models your key can use -> picks one -> tests it -> buttons work.
+// Gemini. Your key stays in this browser only (localStorage) and is never synced.
+// Flow: paste key -> app lists the models your key can use -> picks the most reliable -> keeps trying others if busy.
 import { h, md, toast } from './util.js';
 
-const KEY = 'pp.gemini.key', MODEL = 'pp.gemini.model', MODELS = 'pp.gemini.models', CACHE = 'pp.gemini.cache';
+const KEY = 'pp.gemini.key', MODEL = 'pp.gemini.model', MODELS = 'pp.gemini.models', CACHE = 'pp.gemini.cache', LENGTH = 'pp.gemini.length';
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 const MAX_CONTEXT = 4000;
 
@@ -14,14 +14,25 @@ export function setGeminiModel(m) { m && m.trim() ? localStorage.setItem(MODEL, 
 const cache = () => JSON.parse(localStorage.getItem(CACHE) || '{}');
 const clip = s => (s || '').replace(/\s+/g, ' ').trim().slice(0, MAX_CONTEXT);
 
-// Plain-English errors, so a 404 tells you what to do.
+// ---- Reply length (applies to every button, the chat box and the full chat) ----
+const LENGTHS = { short: ['Short', 'Keep the reply under 60 words.'], medium: ['Medium', 'Keep the reply under 150 words.'], long: ['Long', 'Give a thorough reply of up to 350 words.'] };
+export const replyLength = () => (LENGTHS[localStorage.getItem(LENGTH)] ? localStorage.getItem(LENGTH) : 'medium');
+const lengthHint = () => LENGTHS[replyLength()][1];
+function lengthPicker() {
+  const box = h('div', { class: 'gem-length row', role: 'group', 'aria-label': 'Reply length' }, h('span', { class: 'muted tiny' }, 'Reply length'));
+  const draw = () => box.replaceChildren(h('span', { class: 'muted tiny' }, 'Reply length'),
+    ...Object.entries(LENGTHS).map(([k, [label]]) => h('button', { class: 'btn small' + (replyLength() === k ? ' primary' : ''), onclick: () => { localStorage.setItem(LENGTH, k); draw(); } }, label)));
+  draw();
+  return box;
+}
+
+// ---- Networking ----
 function explain(status, msg) {
   if (status === 400 || status === 401 || status === 403) return `Google rejected this key (${status}). Check that it's copied in full and that the Gemini API is enabled for it.`;
-  if (status === 404) return `This model isn't available to your key (404). Choose another model below, then test again.`;
+  if (status === 404) return `This model isn't available to your key (404).`;
   if (status === 429) return `Quota or rate limit reached (429). Wait a minute, or choose a different model.`;
   return `Gemini returned an error (${status}). ${msg || ''}`.trim();
 }
-
 async function http(url, init, headers) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
   let r;
@@ -35,11 +46,10 @@ async function http(url, init, headers) {
   return r.json();
 }
 const needKey = () => { if (!geminiKey()) throw new Error('Paste your Gemini key first.'); };
-// Same style of endpoint your Chrome side panel uses (OpenAI-compatible), then Google's native one as a fallback.
+// Same style of endpoint as the Chrome side panel (OpenAI-compatible), then Google's native one as a fallback.
 const viaOpenAI = (path, init) => http(`${API}/openai${path}`, init, { Authorization: 'Bearer ' + geminiKey() });
 const viaNative = (path, init) => http(`${API}${path}`, init, { 'x-goog-api-key': geminiKey() });
 
-// Ask Google which models this key can use, so nothing is guessed.
 export async function listModels() {
   needKey();
   let ids;
@@ -53,47 +63,49 @@ export async function listModels() {
   return names;
 }
 
-// Newest version first, regular Flash before Flash-Lite. Previews, images, audio and embeddings are skipped.
+// ---- Choosing a model ----
 const usable = n => /^gemini/.test(n) && !/preview|exp|image|tts|live|embed|audio|robotics|aqa/.test(n);
 const version = n => parseFloat((n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]);
 function ranked(names) {
   return names.filter(usable).sort((a, b) => version(b) - version(a) || (/lite/.test(a) - /lite/.test(b)) || a.localeCompare(b));
 }
 const SEEDS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
-// Default = the most reliable choice: the newest Flash-Lite (least often overloaded, and what Google itself recommends),
-// then regular Flash. Whatever actually answers is remembered as the default from then on.
+// Default = most reliable: newest Flash-Lite (least often overloaded), then regular Flash. Whatever answers is remembered.
 function pickModel(names) {
   const r = ranked(names);
   return r.find(n => /flash-lite/.test(n)) || r.find(n => /flash/.test(n)) || r[0] || '';
 }
 export function activeModel() { return geminiModel() || pickModel(cachedModels()) || SEEDS[1]; }
 
-async function generate(model, prompt) {
+// ---- Asking ----
+// `input` is a prompt string, or a list of {role, content} messages for a conversation.
+async function generate(model, input) {
+  const messages = typeof input === 'string' ? [{ role: 'user', content: input }] : input;
   let text = '';
   try {
-    const j = await viaOpenAI('/chat/completions', { method: 'POST', body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }) });
+    const j = await viaOpenAI('/chat/completions', { method: 'POST', body: JSON.stringify({ model, messages }) });
     text = (j.choices?.[0]?.message?.content || '').trim();
   } catch (e1) {
     try {
-      const j = await viaNative(`/models/${model}:generateContent`, { method: 'POST', body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
+      const sys = messages.filter(m => m.role === 'system').map(m => m.content).join('\n');
+      const contents = messages.filter(m => m.role !== 'system').map((m, i) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: (i === 0 && sys ? sys + '\n\n' : '') + m.content }] }));
+      const j = await viaNative(`/models/${model}:generateContent`, { method: 'POST', body: JSON.stringify({ contents }) });
       text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
     } catch { throw e1; }
   }
   if (!text) throw new Error('Gemini sent an empty answer. Try again, or choose another model.');
   return text;
 }
-
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const isModelProblem = e => [0, 404, 429, 500, 502, 503, 504].includes(e.status) || /no longer available|not found|not supported|high demand|overloaded/i.test(e.message);
 
-// Keeps going until something answers: every model your key can use, over up to 3 rounds with short waits.
-// A bad key stops immediately, since no model can fix that.
-export async function ask(prompt, onStatus) {
+// Keeps going until something answers: every model the key can use, up to 3 rounds. A bad key stops at once.
+export async function ask(input, onStatus) {
   needKey();
-  const first = activeModel(), c = cache();
-  if (c[first + '|' + prompt]) return c[first + '|' + prompt];
+  const first = activeModel(), c = cache(), cacheable = typeof input === 'string';
+  if (cacheable && c[first + '|' + input]) return c[first + '|' + input];
   const order = [...new Set([first, ...ranked(cachedModels()), ...SEEDS])];
-  const gone = new Set();           // models that are retired for this key (404): not retried
+  const gone = new Set();
   let firstErr;
   for (let round = 0; round < 3; round++) {
     if (round) { onStatus?.(`All models are busy. Waiting a few seconds, then retrying (round ${round + 1} of 3)…`); await sleep(2500 * round); }
@@ -102,11 +114,13 @@ export async function ask(prompt, onStatus) {
       if (gone.has(model)) continue;
       onStatus?.(`Trying ${model}…`);
       try {
-        const text = await generate(model, prompt);
+        const text = await generate(model, input);
         if (model !== first) { setGeminiModel(model); toast(`Switched to ${model}`); }
-        const next = cache(); next[model + '|' + prompt] = text;
-        const ks = Object.keys(next); if (ks.length > 400) delete next[ks[0]];
-        localStorage.setItem(CACHE, JSON.stringify(next));
+        if (cacheable) {
+          const next = cache(); next[model + '|' + input] = text;
+          const ks = Object.keys(next); if (ks.length > 400) delete next[ks[0]];
+          localStorage.setItem(CACHE, JSON.stringify(next));
+        }
         return text;
       } catch (e) {
         firstErr = firstErr || e;
@@ -119,14 +133,14 @@ export async function ask(prompt, onStatus) {
   throw firstErr || new Error('No Gemini model answered.');
 }
 
-// Settings block: key, model list, and a connection test. Used in the panel, the sheet and the pop-up.
+// ---- Settings: key, model list, connection test ----
 export function settingsBlock(onChange) {
   const box = h('div', { class: 'gem-settings' });
   const draw = (msg, tone) => {
     const names = cachedModels(), current = geminiModel() || pickModel(names);
     const keyIn = h('input', { type: 'password', placeholder: geminiKey() ? 'Key saved. Paste a new one to replace it' : 'Paste your Gemini API key', autocomplete: 'off', 'aria-label': 'Gemini API key' });
     const status = h('p', { class: 'gem-status small ' + (tone || 'muted') }, msg || (geminiKey() ? `Connected key. Using ${current || 'no model yet'}.` : 'No key saved yet. Your key stays on this device.'));
-    const sel = h('select', { 'aria-label': 'Gemini model', onchange: e => { setGeminiModel(e.target.value); draw(`Model set to ${e.target.value}. Press Test to check it.`); } },
+    const sel = h('select', { 'aria-label': 'Gemini model', onchange: e => { setGeminiModel(e.target.value); draw(`Model set to ${e.target.value}.`); } },
       (names.length ? names : [current || 'gemini-3.5-flash-lite']).map(n => h('option', { value: n, selected: n === current }, n)));
     const test = async () => {
       if (keyIn.value.trim()) setGeminiKey(keyIn.value);
@@ -135,7 +149,7 @@ export function settingsBlock(onChange) {
       try {
         const list = await listModels();
         if (!geminiModel()) setGeminiModel(pickModel(list));
-        const reply = await ask('Reply with the single word OK.');
+        const reply = await ask('Reply with the single word OK.', m => draw(m));
         draw(`Connected. Using ${activeModel()}. Test reply: ${reply.slice(0, 40)}`, 'good');
         toast('Gemini is connected');
         onChange?.();
@@ -155,72 +169,116 @@ export function settingsBlock(onChange) {
   return box;
 }
 
-// Curated buttons. Each one builds a ready-made prompt around the text on screen.
+// ---- Buttons and panel ----
+// Each button builds a ready-made prompt around the text on screen. Length comes from the Reply length setting.
 export const BUTTONS = [
-  ['Explain simpler', 'Explain this in plain words for a curious adult. One analogy. Under 150 words.'],
-  ['Deep dive', 'Go one level deeper: the mechanism, one worked example, and three things to read next. Under 350 words.'],
-  ['Latest developments', 'What has changed recently on this topic? Give dated bullet points, and say when your knowledge may be out of date.'],
-  ['Quiz me', 'Write three multiple-choice questions (four options each, with the answer marked) that test understanding of this. Plain text, numbered.'],
-  ['Why it matters', 'In under 100 words, explain why this matters today and what it changed.'],
+  ['Explain simpler', 'Explain this in plain words for a curious adult, with one analogy.', true],
+  ['Deep dive', 'Go one level deeper: the mechanism, one worked example, and three things to read next.', true],
+  ['Latest developments', 'What has changed recently on this topic? Give dated bullet points, and say when your knowledge may be out of date.', true],
+  ['Quiz me', 'Write three multiple-choice questions (four options each, with the answer marked) that test understanding of this. Plain text, numbered.', false],
+  ['Why it matters', 'Explain why this matters today and what it changed.', true],
 ];
 const withContext = (instruction, text) => `${instruction}\n\nText from the app:\n"""\n${text}\n"""`;
 const topicOf = src => clip(typeof src === 'function' ? src() : src);
+const systemFor = text => `You are a clear, friendly tutor helping a curious learner. ${text ? `The learner is looking at this text from the app:\n"""\n${text}\n"""\n` : ''}Answer follow-up questions about it. Use plain language. ${lengthHint()}`;
 
-// Panel: settings until a key works, then curated buttons and a chat box that only see the text on screen.
-export function geminiPanel(src) {
+// `opts.auto` runs one button as soon as the panel opens, so a specific button gives its answer straight away.
+export function geminiPanel(src, opts = {}) {
   const out = h('div', { class: 'gem-out small pre', 'aria-live': 'polite' });
+  let last = null; // { prompt, answer } so the full chat can continue from here
+  const fullBtn = h('button', { class: 'btn small', hidden: true, onclick: () => openGeminiChat(src, last) }, 'Continue in full chat');
   const run = async prompt => {
-    out.replaceChildren(h('p', { class: 'muted' }, `Thinking with ${activeModel()}… (switches model automatically if busy)`));
-    try { out.replaceChildren(h('div', { html: md(await ask(prompt, m => out.replaceChildren(h('p', { class: 'muted' }, m)))) })); }
-    catch (e) { out.replaceChildren(h('p', { class: 'bad' }, e.message)); }
+    fullBtn.hidden = true;
+    out.replaceChildren(h('p', { class: 'muted' }, 'Thinking…'));
+    try {
+      const answer = await ask(prompt, m => out.replaceChildren(h('p', { class: 'muted' }, m)));
+      last = { prompt, answer };
+      out.replaceChildren(h('div', { html: md(answer) }));
+      fullBtn.hidden = false;
+    } catch (e) { out.replaceChildren(h('p', { class: 'bad' }, e.message)); }
+  };
+  const fire = (instr, useLength) => {
+    const t = topicOf(src);
+    if (!t) return out.replaceChildren(h('p', { class: 'muted' }, 'Nothing to send from this part of the page yet.'));
+    run(withContext(useLength ? `${instr} ${lengthHint()}` : instr, t));
   };
   const ready = !!geminiKey() && !!activeModel();
-  const settings = settingsBlock(() => { panel.replaceWith(geminiPanel(src)); });
+  const settings = settingsBlock(() => { panel.replaceWith(geminiPanel(src, opts)); });
   const settingsWrap = h('details', { class: 'gem-details', open: !ready }, h('summary', { class: 'small' }, ready ? `Gemini settings · ${activeModel()}` : 'Set up Gemini'), settings);
 
-  const buttons = h('div', { class: 'row gem-btns' }, BUTTONS.map(([label, instr]) =>
-    h('button', { class: 'btn small', disabled: !ready, onclick: () => { const t = topicOf(src); t ? run(withContext(instr, t)) : out.replaceChildren(h('p', { class: 'muted' }, 'Nothing to send from this part of the page yet.')); } }, label)));
+  const buttons = h('div', { class: 'row gem-btns' }, BUTTONS.map(([label, instr, useLength]) =>
+    h('button', { class: 'btn small', disabled: !ready, onclick: () => fire(instr, useLength) }, label)));
 
   const input = h('input', { type: 'text', placeholder: 'Ask about this…', disabled: !ready, 'aria-label': 'Ask Gemini a question' });
-  const send = () => { const q = input.value.trim(); if (!q) return; const t = topicOf(src); run(`Answer briefly and clearly.${t ? `\n\nText from the app:\n"""\n${t}\n"""` : ''}\n\nQuestion: ${q}`); };
+  const send = () => {
+    const q = input.value.trim(); if (!q) return;
+    const t = topicOf(src);
+    run(`Answer clearly. ${lengthHint()}${t ? `\n\nText from the app:\n"""\n${t}\n"""` : ''}\n\nQuestion: ${q}`);
+    input.value = '';
+  };
   input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
-  const chat = h('div', { class: 'row gem-chat' }, input, h('button', { class: 'btn small primary', disabled: !ready, onclick: send }, 'Ask'));
+  const chat = h('div', { class: 'row gem-chat' }, input, h('button', { class: 'btn small primary', disabled: !ready, onclick: send }, 'Ask'),
+    h('button', { class: 'btn small', disabled: !ready, onclick: () => openGeminiChat(src, last) }, 'Full chat'));
 
   const panel = h('section', { class: 'card gem-panel' },
     h('div', { class: 'row between' }, h('strong', {}, 'Ask Gemini'), h('span', { class: 'muted tiny' }, 'Sees only this text')),
-    settingsWrap, buttons, chat, out);
+    settingsWrap, lengthPicker(), buttons, chat, out, fullBtn);
+  if (opts.auto && ready) { const b = BUTTONS.find(x => x[0] === opts.auto); if (b) setTimeout(() => fire(b[1], b[2]), 0); }
   return panel;
 }
 
-// A sheet over any page (floating button, per-item buttons, selections, top bar).
-export function openGeminiSheet(src, title = 'Ask Gemini') {
+// ---- Full-screen chat with memory of the conversation ----
+export function openGeminiChat(src, seed) {
+  const context = topicOf(src);
+  const history = [{ role: 'system', content: systemFor(context) }];
+  if (seed?.prompt && seed?.answer) history.push({ role: 'user', content: seed.prompt }, { role: 'assistant', content: seed.answer });
+  const log = h('div', { class: 'gchat-log', 'aria-live': 'polite' });
+  const bubble = (role, text) => { const b = h('div', { class: 'gchat-msg ' + role }, role === 'assistant' ? h('div', { class: 'pre', html: md(text) }) : h('div', {}, text)); log.append(b); log.scrollTop = log.scrollHeight; return b; };
+  if (seed?.answer) { bubble('user', 'Earlier question about this text'); bubble('assistant', seed.answer); }
+  else bubble('assistant', context ? 'Ask me anything about the text you were looking at, or anything else you’re curious about.' : 'Ask me anything you’re curious about.');
+  const input = h('textarea', { rows: 1, placeholder: 'Message Gemini…', 'aria-label': 'Message' });
+  const sendBtn = h('button', { class: 'btn primary', onclick: () => send() }, 'Send');
+  const send = async () => {
+    const q = input.value.trim(); if (!q) return;
+    input.value = ''; sendBtn.disabled = true;
+    bubble('user', q);
+    history[0].content = systemFor(context); // picks up a changed reply length
+    history.push({ role: 'user', content: q });
+    const pending = bubble('assistant', 'Thinking…');
+    try {
+      const answer = await ask(history, m => { pending.firstChild.textContent = m; });
+      history.push({ role: 'assistant', content: answer });
+      pending.replaceChildren(h('div', { class: 'pre', html: md(answer) }));
+    } catch (e) { history.pop(); pending.replaceChildren(h('p', { class: 'bad' }, e.message)); }
+    sendBtn.disabled = false; log.scrollTop = log.scrollHeight; input.focus();
+  };
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+  const close = () => wrap.remove();
+  const wrap = h('div', { class: 'gchat', role: 'dialog', 'aria-label': 'Gemini chat' },
+    h('div', { class: 'gchat-top' }, h('strong', {}, 'Chat with Gemini'), lengthPicker(), h('button', { class: 'btn small ghost', onclick: close, 'aria-label': 'Close chat' }, '✕')),
+    log, h('div', { class: 'gchat-input' }, input, sendBtn));
+  document.body.append(wrap);
+  setTimeout(() => input.focus(), 50);
+  return wrap;
+}
+
+// ---- Sheet, per-item button, and the floating button ----
+export function openGeminiSheet(src, title = 'Ask Gemini', opts = {}) {
   const close = () => wrap.remove();
   const wrap = h('div', { class: 'overlay gem-sheet', onclick: e => { if (e.target === wrap) close(); } },
     h('div', { class: 'gem-sheet-box', role: 'dialog', 'aria-label': title },
       h('div', { class: 'row between' }, h('strong', {}, title), h('button', { class: 'btn small ghost', onclick: close, 'aria-label': 'Close' }, '✕')),
-      geminiPanel(src)));
+      geminiPanel(src, opts)));
   document.body.append(wrap);
   return wrap;
 }
-
-// Pop-up on open while no key is saved. Later closes it; the settings stay reachable from the sheet and top bar.
 export function keyPopup() {
   if (geminiKey()) return;
-  const wrap = h('div', { class: 'overlay gem-sheet', onclick: e => { if (e.target === wrap) wrap.remove(); } },
-    h('div', { class: 'gem-sheet-box' },
-      h('h2', {}, 'Connect Gemini'),
-      h('p', { class: 'small' }, 'Paste your key once to unlock the Ask Gemini buttons. It is saved only in this browser.'),
-      settingsBlock(() => { if (geminiKey()) setTimeout(() => wrap.remove(), 900); }),
-      h('div', { class: 'row between' }, h('button', { class: 'btn', onclick: () => wrap.remove() }, 'Later'))));
-  document.body.append(wrap);
+  openGeminiSheet('', 'Connect Gemini');
 }
-
-// Small ✦ button for any single content item (video, fact, spark, paper, case, figure).
 export function geminiButton(getText, label = 'Ask Gemini about this') {
   return h('button', { class: 'btn ghost gem-mini', 'aria-label': label, title: label, onclick: e => { e.stopPropagation(); openGeminiSheet(() => clip(typeof getText === 'function' ? getText() : getText), label); } }, '✦ Ask Gemini');
 }
-
-// Floating button on every page, the top-bar button, and the pop-up on open.
 const selectionText = () => (window.getSelection()?.toString() || '').trim();
 const pageText = () => (document.querySelector('main, #app, .view') || document.body).innerText;
 export function initGemini() {
