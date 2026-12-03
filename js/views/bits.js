@@ -171,6 +171,11 @@ export async function bitsView(root, modeArg) {
   import('./fun.js').then(m => m.factCard()).then(card => head.after(card)).catch(() => { });
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
   root.append(head, feed);
+  // Masonry: every card claims as many 8px rows as its height needs, so cards of different heights pack with no gaps.
+  const fit = el => { el.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((el.getBoundingClientRect().height + 14) / 8)); };
+  const ro = new ResizeObserver(es => es.forEach(en => fit(en.target)));
+  const watch = n => { if (n.nodeType === 1 && n.classList.contains('bit')) { ro.observe(n); fit(n); } };
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(watch))).observe(feed, { childList: true });
   // Reels-style navigation: up/down buttons on the laptop, and the arrow keys or J and K.
   const cards = () => [...feed.querySelectorAll('.bit')];
   const current = () => { const mid = innerHeight / 2; let best = 0, bd = Infinity; cards().forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
