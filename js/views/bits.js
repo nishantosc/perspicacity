@@ -264,7 +264,7 @@ function render(b, onDone) {
     case 'video': {
       const poster = h('button', { class: 'video-poster bit-video', 'aria-label': 'Play ' + b.v.title, onclick: async () => {
         const { openPlayer } = await import('../player.js');
-        const items = [...poster.closest('.bits-feed').querySelectorAll('.bit-video')];
+        const items = [...poster.closest('.bits-feed').querySelectorAll('button.bit-video')];
         const i = items.indexOf(poster), list = items.slice(i);
         openPlayer(list.map(x => x._b.v), 0, { title: 'Bits', onWatched: j => { const art = list[j]?.closest('.bit'); art?._finish ? art._finish() : completeBit(list[j]._b.id, true); } });
       } }, h('img', { src: `https://i.ytimg.com/vi/${b.v.yt}/mqdefault.jpg`, alt: '', loading: 'lazy' }), h('span', { class: 'play' }, icon('player-play')));
