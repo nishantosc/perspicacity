@@ -1,7 +1,7 @@
 // Offline support and speed: serve from cache instantly, refresh from the network in the background.
-const VERSION = 'v26';
+const VERSION = 'v27';
 const SHELL = ['./', 'index.html', 'css/app.css', 'css/layout.css', 'js/app.js', 'js/util.js', 'js/store.js', 'js/srs.js', 'js/content.js', 'js/plan.js',
-  'js/components.js', 'js/listen.js', 'js/fx.js', 'js/game.js', 'js/music.js', 'js/splash.js', 'js/studio-voice.js', 'js/tts-worker.js', 'js/player.js',
+  'js/components.js', 'js/listen.js', 'js/fx.js', 'js/game.js', 'js/music.js', 'js/splash.js', 'js/player.js',
   'js/views/today.js', 'icon.svg', 'manifest.webmanifest', 'data/index.json', 'data/bundle.json', 'data/quotes.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

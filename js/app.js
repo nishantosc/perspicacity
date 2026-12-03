@@ -2,6 +2,7 @@ import { h, icon } from './util.js';
 import { store } from './store.js';
 import { stopAllVideos } from './components.js';
 import { initGemini } from './ai.js';
+import { decorate, watchReadAloud } from './readaloud.js';
 import { applyTheme } from './theme.js';
 import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
@@ -59,6 +60,7 @@ async function render() {
   }
   if (id !== renderId) { if (typeof cleanup === 'function') cleanup(); return; }
   main.replaceChildren(root);
+  decorate(main);
   main.focus({ preventScroll: true });
   if (!path.includes('/paper/') && !path.includes('/case/')) window.scrollTo(0, 0);
   updateBadge();
@@ -97,6 +99,7 @@ window.addEventListener('hashchange', render);
 applyTheme();
 render();
 initGemini();
+watchReadAloud(main);
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(reg => {
   const offer = () => {

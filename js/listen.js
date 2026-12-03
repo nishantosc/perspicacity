@@ -1,7 +1,6 @@
 // Listen mode: reads a page's text aloud with the device's built-in voices (Web Speech API).
 import { h, icon, toast } from './util.js';
 import { store } from './store.js';
-import { loadStudio, studioSpeak, studioStop, studioReady, studioSupported } from './studio-voice.js';
 import { geminiSpeak, geminiStop, geminiVoiceReady } from './gemini-voice.js';
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
@@ -36,8 +35,8 @@ function pickVoice() {
   const want = store.get().settings.voice;
   return voices().find(v => v.name === want) || rankedVoices()[0] || null;
 }
-export const engine = () => (store.get().settings.voiceEngine === 'studio' && studioSupported()) ? 'studio' : 'device';
-export function stopAll() { synth?.cancel(); studioStop(); geminiStop(); }
+export const engine = () => (['auto', 'gemini'].includes(store.get().settings.voiceEngine) && geminiVoiceReady()) ? 'gemini' : 'device';
+export function stopAll() { synth?.cancel(); geminiStop(); }
 
 let current = null; // the active player, so only one reads at a time
 export function stopSpeaking() { if (current) current.stop(); else stopAll(); }
@@ -45,7 +44,7 @@ export function stopSpeaking() { if (current) current.stop(); else stopAll(); }
 // A player bar for a container. Reads h1–h3, p and li elements that are visible,
 // skipping quizzes, buttons and anything marked data-nolisten.
 export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
-  if (!canSpeak() && !studioSupported()) return h('div');
+  if (!canSpeak() && !geminiVoiceReady()) return h('div');
   let blocks = [], i = 0, playing = false;
   const rate = () => store.get().settings.rate || 1;
   const btnPlay = h('button', { class: 'btn small primary', 'aria-label': 'Play' }, icon('player-play'), label);
@@ -54,11 +53,8 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const btnStop = h('button', { class: 'btn small', 'aria-label': 'Stop' }, icon('player-stop'));
   const speed = h('button', { class: 'btn small', 'aria-label': 'Reading speed' }, `${rate()}×`);
   const pos = h('span', { class: 'muted small' });
-  const upgrade = h('button', { class: 'btn small studio-btn', title: 'A natural-sounding neural voice that runs on your device (one-time download, about 90 MB)' }, icon('sparkles'), 'Studio voice');
-  upgrade.hidden = true; // Studio voice stays available in Settings
-  upgrade.onclick = () => { store.update(s => { s.settings.voiceEngine = 'studio'; }); upgrade.hidden = true; if (playing) speakFrom(i); else btnPlay.click(); };
   const help = h('a', { class: 'btn small ghost', href: '#/voice', 'aria-label': 'Voice help and test', title: 'No sound? Run the voice test' }, icon('tool'));
-  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, upgrade, help, pos);
+  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, help, pos);
 
   const collect = () => {
     const root = getRoot();
@@ -69,7 +65,7 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const refresh = () => {
     btnPlay.replaceChildren(icon(playing ? 'player-pause' : 'player-play'), playing ? 'Pause' : (i > 0 ? 'Resume' : label));
     btnPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-    pos.textContent = blocks.length ? `${Math.min(i + 1, blocks.length)} / ${blocks.length}${engine() === 'studio' ? ' · studio' : ''}` : '';
+    pos.textContent = blocks.length ? `${Math.min(i + 1, blocks.length)} / ${blocks.length}${engine() === 'gemini' ? ' · Gemini voice' : ''}` : '';
   };
   // Chrome cuts long utterances short, so each paragraph is spoken in sentence-sized chunks.
   const chunks = text => (text.match(/[^.!?;:]+[.!?;:]*\s*/g) || [text]).reduce((acc, part) => {
@@ -77,7 +73,6 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     return acc;
   }, []).map(x => x.trim()).filter(Boolean);
   let token = 0, lastEl = null;
-  let studioLoading = false;
   // Device voice: every remaining paragraph is queued up front, so the browser keeps reading without
   // any timers (phones block speech that is started from a timer). If nothing starts within 3 seconds,
   // it retries once with the browser's default voice, then says so.
@@ -122,21 +117,6 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     if ((pref === 'auto' || pref === 'gemini') && geminiVoiceReady()) {
       geminiSpeak(parts, { voice: store.get().settings.geminiVoice || 'Kore', speed: rate(), onEnd: nextBlock,
         onError: e => { if (my !== token || !playing) return; toast('Gemini voice failed (' + (e.message || e) + '). Using your device voice for now.'); speakDevice(i, my, false); } });
-      refresh();
-      return;
-    }
-    const wantStudio = store.get().settings.voiceEngine === 'studio' && studioSupported();
-    if (wantStudio && !studioReady()) {
-      // The studio voice is still downloading: read with the device voice now instead of staying silent.
-      if (!studioLoading) {
-        studioLoading = true;
-        loadStudio(pct => { pos.textContent = `Studio voice downloading ${pct}%. Reading with your device voice meanwhile.`; })
-          .then(() => { studioLoading = false; toast('Studio voice is ready. It will be used from the next play.'); })
-          .catch(e => { studioLoading = false; toast('Studio voice could not load (' + (e.message || 'network') + '). Staying on your device voice.'); });
-      }
-    } else if (wantStudio) {
-      studioSpeak(parts, { voice: store.get().settings.studioVoice || 'af_heart', speed: rate(), onEnd: nextBlock,
-        onError: e => { toast('Studio voice failed (' + (e.message || e) + '). Using your device voice.'); store.update(x => { x.settings.voiceEngine = 'device'; }); if (playing && my === token) speakFrom(i); } });
       refresh();
       return;
     }
@@ -186,21 +166,46 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   return bar;
 }
 
-// Read one short piece of text (used on flashcards).
-export function speakOnce(text) {
+// ---- Read any piece of text aloud (learning aid): Gemini voice first, device voice as the fallback ----
+let readToken = 0;
+export function readText(text, { onStart, onEnd } = {}) {
   stopSpeaking();
-  const pref = store.get().settings.voiceEngine;
-  if ((pref === 'auto' || pref === 'gemini') && geminiVoiceReady()) { geminiSpeak([speakable(text)], { voice: store.get().settings.geminiVoice || 'Kore', speed: store.get().settings.rate || 1, onError: () => { } }); return; }
-  if (store.get().settings.voiceEngine === 'studio' && studioSupported() && studioReady()) { studioSpeak([speakable(text)], { voice: store.get().settings.studioVoice || 'af_heart', speed: store.get().settings.rate || 1, onError: () => { } }); return; }
-  if (!canSpeak()) return;
-  const u = new SpeechSynthesisUtterance(speakable(text));
-  const v = pickVoice(); if (v) u.voice = v;
-  u.lang = v?.lang || 'en-US';
-  u.rate = store.get().settings.rate || 1;
-  let started = false; u.onstart = () => { started = true; };
-  setTimeout(() => {
-    if (synth.paused) synth.resume();
-    synth.speak(u);
-    setTimeout(() => { if (!started) { synth.cancel(); const d = new SpeechSynthesisUtterance(speakable(text)); d.lang = 'en-US'; d.rate = u.rate; synth.speak(d); } }, 2500);
-  }, 80);
+  const my = ++readToken;
+  const clean = speakable(text || '');
+  const done = () => { if (my === readToken) onEnd?.(); };
+  if (!clean) { done(); return () => { }; }
+  const sentences = clean.split(/(?<=[.!?]) +/);
+  const pack = max => sentences.reduce((acc, x) => { if (acc.length && (acc[acc.length - 1] + ' ' + x).length < max) acc[acc.length - 1] += ' ' + x; else acc.push(x); return acc; }, []);
+  const settings = store.get().settings;
+  const device = forceDefault => {
+    if (!canSpeak()) { toast('This browser cannot read aloud.'); done(); return; }
+    setTimeout(() => {
+      if (my !== readToken) return;
+      if (synth.paused) synth.resume();
+      const v = forceDefault ? null : pickVoice(), parts = pack(200);
+      let started = false;
+      onStart?.();
+      parts.forEach((t, j) => {
+        const u = new SpeechSynthesisUtterance(t);
+        if (v) u.voice = v;
+        u.lang = v?.lang || 'en-US'; u.rate = settings.rate || 1;
+        u.onstart = () => { started = true; };
+        if (j === parts.length - 1) u.onend = done;
+        u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') { started = true; toast('Speech stopped: ' + e.error); done(); } };
+        synth.speak(u);
+      });
+      setTimeout(() => {
+        if (started || my !== readToken) return;
+        if (!forceDefault) { synth.cancel(); setTimeout(() => device(true), 120); }
+        else { toast('No sound came out. Check the volume and silent mode.'); done(); }
+      }, 3000);
+    }, 80);
+  };
+  if (['auto', 'gemini'].includes(settings.voiceEngine) && geminiVoiceReady()) {
+    onStart?.();
+    geminiSpeak(pack(700), { voice: settings.geminiVoice || 'Kore', speed: settings.rate || 1, onEnd: done,
+      onError: e => { if (my !== readToken) return; toast('Gemini voice failed (' + (e.message || e) + '). Using your device voice.'); device(false); } });
+  } else device(false);
+  return () => { readToken++; stopAll(); };
 }
+export function speakOnce(text) { readText(text); }

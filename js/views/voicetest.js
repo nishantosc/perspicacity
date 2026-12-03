@@ -1,6 +1,5 @@
 // Voice test page (#/voice): shows exactly what this browser does when asked to make sound.
 import { h, icon, toast } from '../util.js';
-import { loadStudio, studioSpeak, studioSupported } from '../studio-voice.js';
 import { geminiSpeak, geminiVoiceReady } from '../gemini-voice.js';
 import { geminiKey, listModels, ttsModels } from '../ai.js';
 
@@ -43,18 +42,6 @@ export async function voiceTestView(root) {
   let voices = fill();
   if (synth) synth.onvoiceschanged = () => { voices = fill(); say(`voices loaded: ${voices.length}`); };
 
-  // 3. Studio voice
-  const studio = async () => {
-    if (!studioSupported()) return say('Studio voice is not supported in this browser.');
-    say('Loading studio voice (about 90 MB the first time)…');
-    let last = -10;
-    try {
-      await loadStudio(p => { if (p - last >= 10) { last = p; say(`  downloading ${p}%`); } });
-      say('Studio voice loaded. Speaking…');
-      studioSpeak(['Hello. This is the studio voice. Can you hear me?'], { voice: 'af_heart', speed: 1, onEnd: () => say('  studio finished'), onError: e => say('  STUDIO ERROR: ' + (e.message || e)) });
-    } catch (e) { say('STUDIO FAILED: ' + (e.message || e)); }
-  };
-
   // Gemini voice
   const gem = async () => {
     if (!geminiKey()) return say('No Gemini key saved. Open the Ask Gemini panel and press Save & test first.');
@@ -78,13 +65,10 @@ export async function voiceTestView(root) {
       h('h3', {}, '3. Gemini voice (natural)'), h('p', { class: 'small muted' }, 'Uses your Gemini key. No download, works on any device.'),
       h('button', { class: 'btn primary', onclick: gem }, 'Test Gemini voice')),
     h('div', { class: 'card stack' },
-      h('h3', {}, '4. Studio voice (slow on many devices)'), h('p', { class: 'small muted' }, 'Downloads a neural voice the first time, then speaks.'),
-      h('button', { class: 'btn primary', onclick: studio }, 'Test studio voice')),
-    h('div', { class: 'card stack' },
       h('div', { class: 'row between' }, h('h3', {}, 'Log'), h('button', { class: 'btn small', onclick: () => navigator.clipboard?.writeText(log.textContent).then(() => toast('Log copied')) }, 'Copy log')),
       log));
 
   say(`browser: ${navigator.userAgent}`);
-  say(`speech engine: ${synth ? 'present' : 'MISSING'}, AudioContext: ${window.AudioContext || window.webkitAudioContext ? 'present' : 'MISSING'}, studio supported: ${studioSupported()}`);
+  say(`speech engine: ${synth ? 'present' : 'MISSING'}, AudioContext: ${window.AudioContext || window.webkitAudioContext ? 'present' : 'MISSING'}`);
   setTimeout(() => { voices = fill(); say(`device voices found: ${voices.length}${voices.length ? ' (' + voices.filter(v => v.localService).length + ' on device)' : ''}`); }, 1500);
 }

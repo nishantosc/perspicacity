@@ -7,6 +7,7 @@ import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { speakOnce } from '../listen.js';
 import { toggleInline } from '../ai.js';
+import { readAloudButton, contentText } from '../readaloud.js';
 
 const DAILY_XP_CAP = 80;
 const REVIEW_GAPS = [3, 9, 27, 81, 240]; // days until a finished bit comes back for review
@@ -194,7 +195,7 @@ function shell(b, kind, ic, onDone, ...body) {
     store.update(x => { x.savedBits ||= {}; if (on) x.savedBits[b.id] = todayKey(); else delete x.savedBits[b.id]; });
     e.currentTarget.classList.toggle('on', on); sfx.tap(); buzz(6); toast(on ? 'Saved' : 'Removed from saved');
   } }, icon('bookmark'));
-  const say = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Read aloud', onclick: e => speakOnce(e.currentTarget.closest('.bit').querySelector('.bit-body').innerText) }, icon('volume'));
+  const say = readAloudButton(() => contentText(art.querySelector('.bit-body')), 'Read aloud'); say.classList.add('bit-act');
   const ask = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this bit', onclick: e => { const bit = e.currentTarget.closest('.bit'); toggleInline(bit, () => bit.querySelector('.bit-body')?.innerText || '', { inside: true }); } }, icon('sparkles'));
   const art = h('article', { class: `bit bit-${b.type}` + (s?.done && !due ? ' is-done' : ''), style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } });
   const footer = h('div', { class: 'bit-foot row' });

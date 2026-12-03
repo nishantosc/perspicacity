@@ -190,7 +190,7 @@ canvas.confetti{position:fixed;inset:0;width:100vw;height:100vh;z-index:29;point
 @keyframes twinkle{50%{opacity:.55}}
 .reduce-motion .c-star.on{animation:none}
 
-.studio-btn{border-color:color-mix(in srgb,#ffc94d 60%,var(--border));color:#b07a00}
+
 
 .surprise-btn{border-style:dashed;border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
 .surprise-btn .ti,.dice .ti{transition:transform .4s}.surprise-btn:hover .ti,.dice:hover .ti{transform:rotate(180deg)}
@@ -400,3 +400,10 @@ body:has(.gdrawer) .gem-fab{display:none}
 @keyframes gdown{to{opacity:0;transform:translate(-50%,16px)}}
 .reduce-motion .gem-inline,.reduce-motion .gdrawer,.reduce-motion .gem-answer p{animation:none}
 .vt-log{max-height:40vh;overflow:auto;white-space:pre-wrap;margin:0;padding:.6rem;background:var(--surface-2);border-radius:10px}
+
+/* Read aloud buttons */
+.ra-host{position:relative}
+.ra-btn{min-height:34px;min-width:34px;padding:0 .5rem}
+.ra-host > .ra-btn{position:absolute;top:.4rem;right:.4rem;z-index:2}
+.ra-btn.on{color:var(--accent);background:var(--accent-soft)}
+.gchat-msg .ra-btn{margin-top:.3rem}

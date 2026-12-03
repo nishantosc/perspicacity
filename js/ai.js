@@ -1,6 +1,7 @@
 // Gemini. Your key stays in this browser only (localStorage) and is never synced.
 // Flow: paste key -> app lists the models your key can use -> picks the most reliable -> keeps trying others if busy.
 import { h, md, toast } from './util.js';
+import { readAloudButton } from './readaloud.js';
 
 const KEY = 'pp.gemini.key', MODEL = 'pp.gemini.model', MODELS = 'pp.gemini.models', CACHE = 'pp.gemini.cache', LENGTH = 'pp.gemini.length';
 const API = 'https://generativelanguage.googleapis.com/v1beta';
@@ -196,7 +197,7 @@ export function geminiPanel(src, opts = {}) {
   let last = null; // { prompt, answer } so the full chat can continue from here
   const fullBtn = h('button', { class: 'btn small', onclick: () => openGeminiChat(src, last) }, 'Continue in chat');
   const copyBtn = h('button', { class: 'btn small ghost', onclick: () => { navigator.clipboard?.writeText(last?.answer || '').then(() => toast('Copied')); } }, 'Copy');
-  const actions = h('div', { class: 'row gem-actions-row', hidden: true }, fullBtn, copyBtn);
+  const actions = h('div', { class: 'row gem-actions-row', hidden: true }, readAloudButton(() => last?.answer || '', 'Read this answer aloud'), fullBtn, copyBtn);
   const run = async prompt => {
     actions.hidden = true;
     out.replaceChildren(h('p', { class: 'muted gem-thinking' }, 'Thinking…'));
@@ -243,9 +244,9 @@ export function openGeminiChat(src, seed) {
   const history = [{ role: 'system', content: systemFor(context) }];
   if (seed?.prompt && seed?.answer) history.push({ role: 'user', content: seed.prompt }, { role: 'assistant', content: seed.answer });
   const log = h('div', { class: 'gchat-log', 'aria-live': 'polite' });
-  const bubble = (role, text) => { const b = h('div', { class: 'gchat-msg ' + role }, role === 'assistant' ? h('div', { class: 'pre', html: md(text) }) : h('div', {}, text)); log.append(b); log.scrollTop = log.scrollHeight; return b; };
+  const bubble = (role, text, noRead) => { const b = h('div', { class: 'gchat-msg ' + role }, role === 'assistant' ? [h('div', { class: 'pre', html: md(text) }), noRead ? null : readAloudButton(() => text, 'Read this reply aloud')] : h('div', {}, text)); log.append(b); log.scrollTop = log.scrollHeight; return b; };
   if (seed?.answer) { bubble('user', 'Earlier question about this text'); bubble('assistant', seed.answer); }
-  else bubble('assistant', context ? 'Ask me anything about the text you were looking at, or anything else you’re curious about.' : 'Ask me anything you’re curious about.');
+  else bubble('assistant', context ? 'Ask me anything about the text you were looking at, or anything else you’re curious about.' : 'Ask me anything you’re curious about.', true);
   const input = h('textarea', { rows: 1, placeholder: 'Message Gemini…', 'aria-label': 'Message' });
   const sendBtn = h('button', { class: 'btn primary', onclick: () => send() }, 'Send');
   const send = async () => {
@@ -254,11 +255,11 @@ export function openGeminiChat(src, seed) {
     bubble('user', q);
     history[0].content = systemFor(context); // picks up a changed reply length
     history.push({ role: 'user', content: q });
-    const pending = bubble('assistant', 'Thinking…');
+    const pending = bubble('assistant', 'Thinking…', true);
     try {
       const answer = await ask(history, m => { pending.firstChild.textContent = m; });
       history.push({ role: 'assistant', content: answer });
-      pending.replaceChildren(h('div', { class: 'pre', html: md(answer) }));
+      pending.replaceChildren(h('div', { class: 'pre', html: md(answer) }), readAloudButton(() => answer, 'Read this reply aloud'));
     } catch (e) { history.pop(); pending.replaceChildren(h('p', { class: 'bad' }, e.message)); }
     sendBtn.disabled = false; log.scrollTop = log.scrollHeight; input.focus();
   };

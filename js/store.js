@@ -12,7 +12,7 @@ const DEFAULT = () => ({
     requireRecall: true, showJournal: true, showSide: true,
     autoplay: true, videoSpeed: 1, autoMarkWatched: true, theatre: true, videoFullscreen: true, autoplayNext: true,
     music: true, musicVolume: 0.6, splash: true, name: '',
-    sessionSize: 20, rate: 1, voice: '', voiceEngine: 'auto', studioVoice: 'af_heart', studioDevice: 'cpu', studioQuality: 'q8',
+    sessionSize: 20, rate: 1, voice: '', voiceEngine: 'auto',
     rotation: null,
   },
   done: {},        // itemKey -> date done. Keys: day:<track>:<n>, paper:<id>, inv:<id>, lib:<field>:<kind>:<i>, feed:<id>, demo:<id>
