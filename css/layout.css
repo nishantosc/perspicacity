@@ -755,3 +755,27 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
 .gem-fab{bottom:calc(80px + env(safe-area-inset-bottom))!important}
 body:has(.rbar.on) .gem-fab{bottom:calc(132px + env(safe-area-inset-bottom))!important}
 .rbar,.gdrawer{bottom:calc(80px + env(safe-area-inset-bottom))}
+
+/* The reader's bar, close button and progress stay fixed to the screen. The blur lives on a layer behind the scrolling content;
+   a blur on the scrolling layer itself would trap those fixed controls inside it and scroll them away. */
+.reader{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.reader::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+/* Text on an accent background is always the dark or light "on-accent" colour, never the link colour */
+:root{--on-accent:#ffffff}
+.btn.primary,.btn.primary *,a.btn.primary,a.btn.primary:hover,a.btn.primary:visited,.chip-btn.on,.sub-btn.on,.rd-btn.primary,.gem-fab,.gem-fab *{color:var(--on-accent)!important}
+a.btn,a.btn:hover,a.btn:visited{text-decoration:none}
+.num{color:var(--on-accent)!important}
+/* While reading, the bar has its own Ask Gemini button, so the floating one steps aside */
+body.reader-open .gem-fab{display:none!important}
+@media(max-width:700px){.bit.in-reader .bit-body p.bit-big{font-size:calc(1.4rem * var(--read-scale,1) * var(--rk,1))}}
+/* Contrast fixes from the audit: the selected section chip is a soft tint (light text), the level badge is a solid accent with its own text colour */
+.sub-btn.on{color:var(--accent-text)!important}
+.level-badge,.level-badge.sm{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)!important}
+/* Light theme: the selected tab is a solid accent with white text, the selected section chip a soft tint with dark text */
+:root[data-theme=light] .chip-btn.on{background:var(--accent)!important;color:#ffffff!important;border-color:transparent!important}
+:root[data-theme=light] .sub-btn.on{background:color-mix(in srgb,var(--accent) 14%,#ffffff)!important;color:var(--accent-text)!important}
+:root[data-theme=light] .bit-tag.wait{color:#7a4f00}
+:root[data-theme=light] .tabbar a{color:#3d4752}
+:root[data-theme=light] .tabbar a.active{color:var(--accent-text)}
+/* The dock's active page name always uses the accent text colour, in both themes */
+.tabbar a.active,.tabbar a.active span:not(.badge){color:var(--accent-text)!important}
