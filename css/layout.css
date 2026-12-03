@@ -507,3 +507,13 @@ a.card:hover,.track-card:hover{transform:translateY(-3px)}
   .reel-nav::after{content:"J / K";font-size:.68rem;letter-spacing:.08em;color:var(--muted)}
 }
 .reduce-motion .bits-view .bit{animation:none}
+
+/* All Bits tabs are visible at once: they wrap onto extra rows instead of scrolling sideways */
+.bits-modes{flex-wrap:wrap;overflow:visible;gap:.35rem}
+.bits-modes .chip-btn{flex:0 0 auto;padding:.34rem .75rem;font-size:.84rem}
+/* Phones: the ten tabs sit in a neat two-row grid, labels only */
+@media(max-width:700px){
+  .bits-modes{display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem}
+  .bits-modes .chip-btn{justify-content:center;padding:.4rem .15rem;font-size:.74rem;border-radius:10px}
+  .bits-modes .chip-btn .ti{display:none}
+}

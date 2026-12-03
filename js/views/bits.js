@@ -79,8 +79,8 @@ async function onThisDay() {
 }
 
 // ---------- Ordering ----------
-const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
-const TYPES = { fresh: ['article', 'note'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card', 'note'], stories: ['story'] };
+const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
+const TYPES = { fresh: ['article'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card'], stories: ['story'] };
 // Fresh is split into topic sections; the choice is remembered for the session.
 const FRESH_GROUPS = [['all', 'All'], ['today', 'Today'], ['tech', 'Tech & AI'], ['science', 'Science & space'], ['money', 'Money & world'], ['culture', 'Ideas & culture']];
 let freshSub = sessionStorage.getItem('pp.freshSub') || 'all';
@@ -92,30 +92,40 @@ const groupOf = b => {
   return 'culture';
 };
 const inGroup = b => freshSub === 'all' || groupOf(b) === freshSub;
-const kindOf = b => b.id.startsWith('gn:') ? 'g' + b.type : b.type; // AI-written bits are weighted separately so they surface more
+const AI_GROUPS = [['all', 'All'], ['quiz', 'Quizzes'], ['word', 'Word origins'], ['myth', 'Myth vs fact'], ['num', 'Numbers'], ['story', 'Tiny stories'], ['how', 'How it works'], ['think', 'Think'], ['news', 'From the news']];
+let aiSub = sessionStorage.getItem('pp.aiSub') || 'all';
+const aiGroupOf = b => b.type === 'spark' ? 'quiz' : ({ 'Word origin': 'word', 'Myth vs fact': 'myth', 'Mind-blowing number': 'num', 'Tiny story': 'story', 'How it works': 'how', 'Fresh': 'news' })[b.n?.kind] || 'think';
+const kindOf = b => b.type;
 // Only the newest Word of the day and the newest two Images of the day are kept, so the feed is not full of them.
 // For you only shows feed items from trusted sources (or an item flagged as a major headline); everything else lives in Fresh.
 const TRUSTED = new Set(['Merriam-Webster Word of the Day', 'NASA Image of the Day']);
 const forYouOk = b => b.type !== 'article' || TRUSTED.has(b.a?.source) || b.a?.major === true;
 function dedupeDaily(items) {
   const sorted = [...items].sort((a, b) => (b.published || '').localeCompare(a.published || '') || (TRUSTED.has(b.source) ? 1 : 0) - (TRUSTED.has(a.source) ? 1 : 0) || (b.audio ? 1 : 0) - (a.audio ? 1 : 0));
-  const left = { 'Word of the day': 1, 'Image of the day': 2 };
+  const left = {};
   return sorted.filter(i => { if (!(i.kind in left)) return true; if (left[i.kind] <= 0) return false; left[i.kind]--; return true; });
 }
 function arrange(all, mode) {
   const saved = store.get().savedBits || {};
   if (mode === 'saved') return all.filter(b => saved[b.id]);
   if (mode === 'review') return shuffle(all.filter(b => isDue(stateOf(b.id))));
-  const base = mode === 'ai' ? all.filter(b => b.id.startsWith('gn:')) : TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type)) : all;
-  const items = mode === 'for' ? base.filter(forYouOk) : base;
+  const isGen = b => b.id.startsWith('gn:');
+  const isImg = b => b.type === 'article' && b.a?.kind === 'Image of the day';
+  const isWord = b => b.type === 'article' && b.a?.kind === 'Word of the day';
+  // AI-written bits and the daily images live only in their own tabs. For you keeps its original mix, plus Merriam-Webster's newest Word of the Day.
+  const newestWord = all.filter(b => b.type === 'article' && b.a?.source === 'Merriam-Webster Word of the Day').sort((x, y) => (y.a.published || '').localeCompare(x.a.published || ''))[0]?.id;
+  const base = mode === 'ai' ? all.filter(isGen) : mode === 'images' ? all.filter(isImg) : mode === 'words' ? all.filter(isWord)
+    : TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type) && !isGen(b) && !isImg(b)) : all.filter(b => !isGen(b) && !isImg(b));
+  const items = mode === 'for' ? base.filter(b => b.type !== 'article' || b.id === newestWord) : base;
   const stamp = b => (b.a?.published || b.published || '');
-  if (mode === 'ai') { // everything the nightly factory wrote, newest first
-    return items.filter(b => { const s = stateOf(b.id); return !s?.done || isDue(s); }).sort((x, y) => y.id.localeCompare(x.id));
+  const unseen = b => { const s = stateOf(b.id); return !s?.done || isDue(s); };
+  if (mode === 'ai') { // everything the nightly factory wrote, newest first, in topic sections
+    return items.filter(b => unseen(b) && (aiSub === 'all' || aiGroupOf(b) === aiSub)).sort((x, y) => y.id.localeCompare(x.id));
   }
+  if (mode === 'images' || mode === 'words') return items.filter(unseen).sort((x, y) => stamp(y).localeCompare(stamp(x)));
   if (mode === 'fresh') {
     const live = items.filter(b => { const s = stateOf(b.id); return (!s?.done || isDue(s)) && inGroup(b); });
-    const special = b => ['Word of the day', 'Image of the day'].includes(b.a?.kind) ? 1 : 0;
-    return live.sort((x, y) => special(y) - special(x) || stamp(y).localeCompare(stamp(x)));
+    return live.sort((x, y) => stamp(y).localeCompare(stamp(x)));
   }
   const due = [], waiting = [], fresh = [];
   for (const b of items) { const s = stateOf(b.id); if (isDue(s)) due.push(b); else if (s?.done) continue; else if (s?.seen) waiting.push(b); else fresh.push(b); }
@@ -131,16 +141,10 @@ function arrange(all, mode) {
     else out.push((w.length ? w : r).shift());
     i++;
   }
-  if (mode === 'for') {
-    // Today's special items (Word of the day, Image of the day) come first so they are never missed.
-    const week = new Date(Date.now() - 4 * 864e5).toISOString();
-    const specials = out.filter(b => b.type === 'article' && ['Word of the day', 'Image of the day'].includes(b.a?.kind) && stamp(b) > week).sort((x, y) => stamp(y).localeCompare(stamp(x))).slice(0, 2);
-    return [...specials, ...out.filter(b => !specials.includes(b))];
-  }
   return out;
 }
 function weave(items) {
-  const weights = { gnote: 6, gspark: 3, spark: 4, note: 3, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1 };
+  const weights = { spark: 4, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1 };
   const q = {};
   for (const b of shuffle(items)) (q[kindOf(b)] ||= []).push(b);
   const bag = Object.entries(weights).flatMap(([k, n]) => Array(n).fill(k));
@@ -187,7 +191,11 @@ export async function bitsView(root, modeArg) {
   };
   const drawChips = () => chips.replaceChildren(...MODES.map(([k, ic, label]) => h('button', { class: 'chip-btn' + (k === mode ? ' on' : ''), role: 'tab', 'aria-selected': k === mode, onclick: () => { mode = k; sessionStorage.setItem('pp.bitsMode', k); start(); } }, icon(ic), label)));
 
-  const drawSubs = () => { subs.hidden = mode !== 'fresh'; subs.replaceChildren(...(mode === 'fresh' ? FRESH_GROUPS.map(([k, label]) => h('button', { class: 'sub-btn' + (k === freshSub ? ' on' : ''), role: 'tab', 'aria-selected': k === freshSub, onclick: () => { freshSub = k; sessionStorage.setItem('pp.freshSub', k); start(); } }, label)) : [])); };
+  const drawSubs = () => {
+    const groups = mode === 'fresh' ? FRESH_GROUPS : mode === 'ai' ? AI_GROUPS : null, cur = mode === 'fresh' ? freshSub : aiSub;
+    subs.hidden = !groups;
+    subs.replaceChildren(...(groups ? groups.map(([k, label]) => h('button', { class: 'sub-btn' + (k === cur ? ' on' : ''), role: 'tab', 'aria-selected': k === cur, onclick: () => { if (mode === 'fresh') { freshSub = k; sessionStorage.setItem('pp.freshSub', k); } else { aiSub = k; sessionStorage.setItem('pp.aiSub', k); } start(); } }, label)) : []));
+  };
   function start() {
     drawChips(); drawSubs(); drawStats();
     io?.disconnect(); feed.replaceChildren(); scrollTo({ top: 0 });
