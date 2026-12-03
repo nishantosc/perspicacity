@@ -60,7 +60,12 @@ function ranked(names) {
   return names.filter(usable).sort((a, b) => version(b) - version(a) || (/lite/.test(a) - /lite/.test(b)) || a.localeCompare(b));
 }
 const SEEDS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
-function pickModel(names) { return (ranked(names).find(n => /flash/.test(n)) || ranked(names)[0] || ''); }
+// Default = the most reliable choice: the newest Flash-Lite (least often overloaded, and what Google itself recommends),
+// then regular Flash. Whatever actually answers is remembered as the default from then on.
+function pickModel(names) {
+  const r = ranked(names);
+  return r.find(n => /flash-lite/.test(n)) || r.find(n => /flash/.test(n)) || r[0] || '';
+}
 export function activeModel() { return geminiModel() || pickModel(cachedModels()) || SEEDS[1]; }
 
 async function generate(model, prompt) {
@@ -78,31 +83,40 @@ async function generate(model, prompt) {
   return text;
 }
 
-export async function ask(prompt) {
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const isModelProblem = e => [0, 404, 429, 500, 502, 503, 504].includes(e.status) || /no longer available|not found|not supported|high demand|overloaded/i.test(e.message);
+
+// Keeps going until something answers: every model your key can use, over up to 3 rounds with short waits.
+// A bad key stops immediately, since no model can fix that.
+export async function ask(prompt, onStatus) {
   needKey();
-  const first = activeModel();
-  const c = cache();
+  const first = activeModel(), c = cache();
   if (c[first + '|' + prompt]) return c[first + '|' + prompt];
-  // If the chosen model is retired or unavailable (404/403-style), walk down the list of other models.
-  const tried = new Set(), order = [first, ...ranked(cachedModels()), ...SEEDS];
-  let lastErr;
-  for (const model of order) {
-    if (tried.has(model)) continue; tried.add(model);
-    try {
-      const text = await generate(model, prompt);
-      if (model !== first) { setGeminiModel(model); toast(`Switched to ${model}`); }
-      const next = cache(); next[model + '|' + prompt] = text;
-      const ks = Object.keys(next); if (ks.length > 400) delete next[ks[0]];
-      localStorage.setItem(CACHE, JSON.stringify(next));
-      return text;
-    } catch (e) {
-      lastErr = lastErr || e;
-      // Retired, overloaded, rate-limited or slow models: move on to the next one. A bad key is not a model problem.
-      const retry = [0, 404, 429, 500, 502, 503, 504].includes(e.status) || /no longer available|not found|not supported|high demand|overloaded/i.test(e.message);
-      if (!retry) break;
+  const order = [...new Set([first, ...ranked(cachedModels()), ...SEEDS])];
+  const gone = new Set();           // models that are retired for this key (404): not retried
+  let firstErr;
+  for (let round = 0; round < 3; round++) {
+    if (round) { onStatus?.(`All models are busy. Waiting a few seconds, then retrying (round ${round + 1} of 3)…`); await sleep(2500 * round); }
+    let anyLeft = false;
+    for (const model of order) {
+      if (gone.has(model)) continue;
+      onStatus?.(`Trying ${model}…`);
+      try {
+        const text = await generate(model, prompt);
+        if (model !== first) { setGeminiModel(model); toast(`Switched to ${model}`); }
+        const next = cache(); next[model + '|' + prompt] = text;
+        const ks = Object.keys(next); if (ks.length > 400) delete next[ks[0]];
+        localStorage.setItem(CACHE, JSON.stringify(next));
+        return text;
+      } catch (e) {
+        firstErr = firstErr || e;
+        if (!isModelProblem(e)) throw e;
+        if (e.status === 404) gone.add(model); else anyLeft = true;
+      }
     }
+    if (!anyLeft) break;
   }
-  throw lastErr;
+  throw firstErr || new Error('No Gemini model answered.');
 }
 
 // Settings block: key, model list, and a connection test. Used in the panel, the sheet and the pop-up.
@@ -157,7 +171,7 @@ export function geminiPanel(src) {
   const out = h('div', { class: 'gem-out small pre', 'aria-live': 'polite' });
   const run = async prompt => {
     out.replaceChildren(h('p', { class: 'muted' }, `Thinking with ${activeModel()}… (switches model automatically if busy)`));
-    try { out.replaceChildren(h('div', { html: md(await ask(prompt)) })); }
+    try { out.replaceChildren(h('div', { html: md(await ask(prompt, m => out.replaceChildren(h('p', { class: 'muted' }, m)))) })); }
     catch (e) { out.replaceChildren(h('p', { class: 'bad' }, e.message)); }
   };
   const ready = !!geminiKey() && !!activeModel();
