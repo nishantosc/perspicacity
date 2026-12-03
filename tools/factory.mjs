@@ -82,7 +82,8 @@ const seen = new Set();
 (bundle.sparks || []).forEach(f => (f.sparks || []).forEach(s => seen.add(norm(s.fact))));
 (bundle.stories || []).forEach(f => (f.stories || []).forEach(s => seen.add(norm(s.title))));
 (bundle.papers || []).forEach(p => seen.add(norm(p.title)));
-for (const f of index.files.slice(-120)) (readJSON(join(outDir, f), { bits: [] }).bits || []).forEach(b => seen.add(norm(b.s?.fact || b.n?.title)));
+for (const f of index.files.slice(-120)) (readJSON(join(outDir, f), { bits: [] }).bits || []).forEach(b => seen.add(norm(b.s?.fact || b.n?.title || b.x?.title)));
+(bundle.investigations || []).forEach(x => seen.add(norm(x.title)));
 const sampleTitles = pick([...seen], 25);
 
 // ---------- shapes ----------
@@ -97,6 +98,14 @@ function clean(b, field) {
   if (b.type === 'note') {
     if (!str(b.title, 8, 100) || !str(b.body, 80, 1100)) return null;
     return { type: 'note', field, key: norm(b.title), n: { kind: KINDS.includes(b.kind) ? b.kind : 'Fresh', title: b.title.trim(), body: b.body.trim(), ...(b.source ? { source: b.source } : {}) } };
+  }
+  if (b.type === 'gstory') {
+    const sl = b.slides;
+    if (!str(b.title, 8, 100) || !str(b.hook, 60, 500) || !Array.isArray(sl) || sl.length < 4 || sl.length > 7 || !sl.every(x => str(x?.h, 3, 80) && str(x?.text, 60, 600)) || !str(b.why, 30, 500)) return null;
+    const x = { kind: b.kind === 'Investigation' ? 'Investigation' : 'Story', title: b.title.trim(), date: str(b.date, 3, 40) ? b.date.trim() : '', hook: b.hook.trim(), slides: sl.map(y => ({ h: y.h.trim(), text: y.text.trim() })), why: b.why.trim() };
+    const o = b.options;
+    if (str(b.q, 8, 200) && Array.isArray(o) && o.length >= 3 && o.length <= 4 && o.every(z => str(z, 1, 140)) && Number.isInteger(b.answer) && b.answer >= 0 && b.answer < o.length) Object.assign(x, { q: b.q.trim(), options: o.map(z => z.trim()), answer: b.answer });
+    return { type: 'gstory', field, key: norm(b.title), x };
   }
   return null;
 }
@@ -128,6 +137,21 @@ Shapes: spark = {"type":"spark","src":0,"fact":"...","q":"...","options":["a","b
 ${src.map((x, i) => `Source ${i}: ${x.title}. ${x.text}`).join('\n')}`;
   const out = (parse(await ask(prompt, { kind: 'remix' }))?.bits || []).map(b => { const s = src[b.src]; const c = clean(b, s?.field || 'ideas'); if (c && c.n && s) c.n.source = { title: s.title }; return c; });
   return fresh(out);
+}
+
+// ---------- stage 2b: a true story and a real investigation each night, fact-checked by a second pass ----------
+async function stories() {
+  const picks = pick(Object.keys(FIELD_NAMES), 2);
+  const prompt = `Write 2 slideshow stories for a curious adult as JSON {"bits":[...]}: item 0 is a "Story" (a real historical event or discovery) in the field "${FIELD_NAMES[picks[0]]}", item 1 is an "Investigation" (a real failure, outage, accident or mystery; walk through the clues, then the root cause) in the field "${FIELD_NAMES[picks[1]]}".
+Rules: only well-documented real events you are highly confident about; exact dates and numbers only if you are sure; no invented quotes; vivid, concrete, a little witty. 5 or 6 slides each, 40-90 words per slide. The final slide of an Investigation reveals the root cause. Add a quiz: for a Story ask about the key idea; for an Investigation ask "what was the root cause?".
+Shape: {"type":"gstory","kind":"Story"|"Investigation","field":"${picks[0]}"|"${picks[1]}","title":"max 80 characters","date":"e.g. March 1979","hook":"2 sentences","slides":[{"h":"short heading","text":"..."}],"why":"1-2 sentences on why it matters","q":"...","options":["a","b","c"],"answer":0}
+Avoid topics like these, which already exist: ${sampleTitles.join('; ')}.`;
+  const made = fresh((parse(await ask(prompt, { kind: 'story' }))?.bits || []).map((b, i) => clean(b, FIELD_NAMES[b?.field] ? b.field : picks[i === 1 ? 1 : 0])));
+  if (!made.length) return [];
+  const list = made.map((b, i) => `${i}: ${b.x.title}. ${b.x.hook} ${b.x.slides.map(s => s.text).join(' ')}`).join('\n\n');
+  const verdict = parse(await ask(`Fact-check each story. Be strict: ok=false if any claim, date, number or name is wrong, doubtful or invented.\nReturn JSON only: {"verdicts":[{"i":0,"ok":true}]}\n\n${list}`, { kind: 'verify' }));
+  const ok = new Set((verdict?.verdicts || []).filter(v => v.ok === true).map(v => v.i));
+  return made.filter((_, i) => ok.has(i));
 }
 
 // ---------- stage 3: newest feed articles become bits (grounded with Google Search) ----------
@@ -163,6 +187,7 @@ function fake(kind, prompt) {
   if (kind === 'verify') return JSON.stringify({ verdicts: [0, 1, 2, 3, 4].map(i => ({ i, ok: i !== 2 })) });
   const spark = t => ({ type: 'spark', fact: `Test fact ${t}: octopuses have three hearts and blue blood.`, q: `How many hearts does an octopus have (${t})?`, options: ['One', 'Two', 'Three'], answer: 2, why: 'Two pump blood through the gills and one through the body.' });
   const note = (t, k) => ({ type: 'note', kind: k, title: `Test note ${t}: the word quarantine`, body: `The word comes from quaranta giorni, forty days, the time ships waited outside Venice.\n\nIt shows how public health left its mark on everyday language ${t}.` });
+  if (kind === 'story') return JSON.stringify({ bits: ['Story', 'Investigation'].map((k, i) => ({ type: 'gstory', kind: k, field: 'history', title: `Test ${k} ${n}: the lost ship`, date: 'May 1901', hook: 'A ship left port and was never seen again, and the reason took a century to find. This is a test story for the offline pipeline.', slides: [1, 2, 3, 4, 5].map(j => ({ h: `Part ${j}`, text: `This is slide ${j} of a canned test story used only to exercise the pipeline offline, with no real facts in it at all.` })), why: 'It proves the pipeline end to end without any network calls.', q: 'What is this story for?', options: ['Testing', 'News', 'Sport'], answer: 0 })) });
   if (kind === 'feed') return JSON.stringify(note(n, 'Fresh'));
   if (kind === 'remix') return JSON.stringify({ bits: [{ ...spark('r' + n), src: 0 }, { ...note('r' + n, 'Analogy'), src: 0 }] });
   return JSON.stringify({ bits: [spark(n + 'a'), spark(n + 'b'), note(n + 'a', 'Myth vs fact'), note(n + 'b', 'What if'), spark(n + 'c')] });
@@ -173,12 +198,12 @@ const today = new Date().toISOString().slice(0, 10);
 const fields = pick(Object.keys(FIELD_NAMES), FIELDS_PER_RUN);
 const all = [];
 for (const f of fields) { try { const got = await newBits(f); console.log(f, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(f, 'failed:', e.message); if (/budget/.test(e.message)) break; } }
-for (const [name, stage] of [['remix', remix], ['feed', fromFeed]]) { try { const got = await stage(); console.log(name, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(name, 'failed:', e.message); } }
+for (const [name, stage] of [['remix', remix], ['stories', stories], ['feed', fromFeed]]) { try { const got = await stage(); console.log(name, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(name, 'failed:', e.message); } }
 
 const stamp = String(Date.now()).slice(-5), file = `${today}-${stamp}.json`;
 if (all.length) {
   mkdirSync(outDir, { recursive: true });
-  const bits = all.map((b, i) => ({ id: `${today}-${stamp}-${i}`, field: b.field, type: b.type, ...(b.s ? { s: b.s } : { n: b.n }) }));
+  const bits = all.map((b, i) => ({ id: `${today}-${stamp}-${i}`, field: b.field, type: b.type, ...(b.s ? { s: b.s } : b.x ? { x: b.x } : { n: b.n }) }));
   writeFileSync(join(outDir, file), JSON.stringify({ date: today, bits }, null, 1) + '\n');
   index.files.push(file);
 }

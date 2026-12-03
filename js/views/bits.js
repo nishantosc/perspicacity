@@ -61,7 +61,7 @@ async function buildPool() {
   wiki.forEach(w => out.push({ type: 'wiki', id: 'wk:' + w.t, field: w.field, w }));
   dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: f }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0 }, f.field, 'Fresh this week'));
   const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
-  ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (!flagged.has(id)) out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n }); });
+  ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (!flagged.has(id)) out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n, x: g.x }); });
   return out;
 }
 const pool = () => (poolP ||= buildPool());
@@ -92,9 +92,9 @@ const groupOf = b => {
   return 'culture';
 };
 const inGroup = b => freshSub === 'all' || groupOf(b) === freshSub;
-const AI_GROUPS = [['all', 'All'], ['quiz', 'Quizzes'], ['word', 'Word origins'], ['myth', 'Myth vs fact'], ['num', 'Numbers'], ['story', 'Tiny stories'], ['how', 'How it works'], ['think', 'Think'], ['news', 'From the news']];
+const AI_GROUPS = [['all', 'All'], ['quiz', 'Quizzes'], ['word', 'Word origins'], ['myth', 'Myth vs fact'], ['num', 'Numbers'], ['story', 'Stories'], ['case', 'Investigations'], ['how', 'How it works'], ['think', 'Think'], ['news', 'From the news']];
 let aiSub = sessionStorage.getItem('pp.aiSub') || 'all';
-const aiGroupOf = b => b.type === 'spark' ? 'quiz' : ({ 'Word origin': 'word', 'Myth vs fact': 'myth', 'Mind-blowing number': 'num', 'Tiny story': 'story', 'How it works': 'how', 'Fresh': 'news' })[b.n?.kind] || 'think';
+const aiGroupOf = b => b.type === 'gstory' ? (b.x?.kind === 'Investigation' ? 'case' : 'story') : b.type === 'spark' ? 'quiz' : ({ 'Word origin': 'word', 'Myth vs fact': 'myth', 'Mind-blowing number': 'num', 'Tiny story': 'story', 'How it works': 'how', 'Fresh': 'news' })[b.n?.kind] || 'think';
 const kindOf = b => b.type;
 // Only the newest Word of the day and the newest two Images of the day are kept, so the feed is not full of them.
 // For you only shows feed items from trusted sources (or an item flagged as a major headline); everything else lives in Fresh.
@@ -514,6 +514,7 @@ function render(b, onDone) {
       h('a', { class: 'btn primary', href: `#/case/${b.x.id}` }, icon('search'), store.isDone('inv:' + b.x.id) ? 'Revisit the case' : 'Can you solve it?')); break;
     case 'toy': el = shell(b, 'Toy', 'hand-click', onDone, h('p', { class: 'bit-big' }, b.t.title), h('p', { html: md(b.t.hook) }), h('a', { class: 'btn primary', href: `#/toy/${b.t.id}` }, icon('player-play'), 'Play')); break;
     case 'story': el = storyBit(b, onDone); break;
+    case 'gstory': el = storyBit({ ...b, x: b.x }, onDone, true); break;
     case 'video': {
       const poster = h('button', { class: 'video-poster bit-video', 'aria-label': 'Play ' + b.v.title, onclick: async () => {
         const { openPlayer } = await import('../player.js');
@@ -532,7 +533,7 @@ function render(b, onDone) {
 }
 
 // A swipeable mini-story: slides, optional video, then a one-tap check.
-function storyBit(b, onDone) {
+function storyBit(b, onDone, ai) {
   const x = b.x; let i = 0;
   const slideBox = h('div', { class: 'story-slide' }), dots = h('div', { class: 'story-dots' });
   const end = h('div', { class: 'stack', hidden: true });
@@ -547,11 +548,12 @@ function storyBit(b, onDone) {
   let x0 = null;
   slideBox.addEventListener('pointerdown', e => { x0 = e.clientX; });
   slideBox.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); else go(1); });
-  const el = shell(b, 'Story', 'slideshow', onDone,
+  const el = shell(b, x.kind === 'Investigation' ? 'Investigation' : 'Story', x.kind === 'Investigation' ? 'fingerprint' : 'slideshow', onDone,
     h('p', { class: 'muted small' }, x.date), h('p', { class: 'bit-big' }, x.title), h('p', { class: 'small', html: md(x.hook) }),
     slideBox, h('div', { class: 'row between' }, h('button', { class: 'btn small', 'aria-label': 'Previous slide', onclick: () => go(-1) }, icon('chevron-left')), dots, h('button', { class: 'btn small', 'aria-label': 'Next slide', onclick: () => go(1) }, icon('chevron-right'))),
     end);
   end.append(h('p', { class: 'small accent', html: md(x.why || '') }));
+  if (ai) end.append(h('p', { class: 'muted tiny' }, 'AI-written. ', h('button', { class: 'btn ghost small', onclick: () => { const f = JSON.parse(localStorage.getItem('pp.flagged') || '[]'); f.push(b.id); localStorage.setItem('pp.flagged', JSON.stringify(f)); toast('Thanks, it will not show again'); el.remove(); } }, icon('flag'), 'Report wrong')));
   if (x.watch) end.append(h('button', { class: 'btn', onclick: async () => { const { openPlayer } = await import('../player.js'); openPlayer([x.watch], 0, { title: x.title }); } }, icon('player-play'), `Watch: ${x.watch.title}`));
   if (x.q) end.append(...quiz(x.q, x.options, x.answer, '', () => el._finish()));
   if (x.sources?.length) end.append(h('p', { class: 'muted tiny' }, 'Sources: ', x.sources.map((s, k) => [k ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
