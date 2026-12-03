@@ -25,11 +25,21 @@ jobs:
       - name: Content factory (skipped until the GEMINI_API_KEY secret is added)
         if: ${{ env.GEMINI_API_KEY != '' }}
         run: node tools/factory.mjs
-      - name: Commit if changed
+      - name: Commit and push (merges safely if the repo changed while this ran)
         run: |
           git config user.name "perspicacity-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/feed.json data/index.json data/bundle.json data/generated
-          git diff --cached --quiet || git commit -m "Daily content update"
-          git pull --rebase
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily content update"
+          # If the repo changed while this ran, this run's fresh files win on conflicts (-X theirs means the commit being replayed).
+          for i in 1 2 3; do
+            if git pull --rebase -X theirs; then break; fi
+            git rebase --abort || true
+            sleep 5
+          done
+          # The shared index and bundle are rebuilt from whatever is in the repo now, so nothing is lost.
+          node tools/build-index.mjs --tracked
+          git add data/index.json data/bundle.json data/generated
+          git diff --cached --quiet || git commit -m "Rebuild content index"
           git push
