@@ -379,53 +379,82 @@ function openReader(card) {
   const nextBit = (el, dir) => { let n = dir > 0 ? el.nextElementSibling : el.previousElementSibling; while (n && !n.classList.contains('bit')) n = dir > 0 ? n.nextElementSibling : n.previousElementSibling; return n; };
   const ghost = h('div', { class: 'bit-ghost', style: { height: card.getBoundingClientRect().height + 'px', gridRowEnd: card.style.gridRowEnd } });
   card.before(ghost);
-  let wrap, io;
-  const close = (after) => {
-    removeEventListener('keydown', onKey); io?.disconnect();
-    card.classList.remove('in-reader'); ghost.replaceWith(card); wrap.remove(); document.body.classList.remove('reader-open');
+  let wrap, io, ro;
+  const close = after => {
+    removeEventListener('keydown', onKey); removeEventListener('resize', fit); io?.disconnect(); ro?.disconnect();
+    card.classList.remove('in-reader'); card.style.removeProperty('--rk'); card.style.removeProperty('--rlh');
+    ghost.replaceWith(card); wrap.remove(); document.body.classList.remove('reader-open');
     if (after) openReader(after);
   };
-  const go = dir => { const n = nextBit(ghost, dir); if (n) close(n); };
+  const go = dir => { const n = nextBit(ghost, dir); if (n) close(n); else toast(dir > 0 ? 'That is the last card for now' : 'That is the first card'); };
   const onKey = e => {
     if (e.target.closest?.('input, textarea, select')) return;
-    if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); go(1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); go(-1); }
+    if (e.key === 'Escape') { if (!pop.hidden) pop.hidden = true; else close(); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); go(-1); }
   };
-  wrap = h('div', { class: 'reader', role: 'dialog', 'aria-label': 'Reader', onclick: e => { if (e.target === wrap || e.target.classList.contains('reader-stage')) close(); } },
-    h('button', { class: 'reader-x btn', 'aria-label': 'Close reader', onclick: () => close() }, icon('x')),
-    h('button', { class: 'reader-nav prev btn', 'aria-label': 'Previous card', onclick: () => go(-1) }, icon('chevron-left')),
-    h('button', { class: 'reader-nav next btn', 'aria-label': 'Next card', onclick: () => go(1) }, icon('chevron-right')),
-    h('div', { class: 'reader-stage' }, card));
-  // Reading settings, remembered on this device. The defaults follow common reading research.
+  // Settings, remembered on this device. Defaults follow common reading research.
   const DEF = { theme: 'night', font: 'sans', space: 'normal', focus: '0' };
   const pref = k => localStorage.getItem('pp.r.' + k) || DEF[k];
   const apply = () => { for (const k of Object.keys(DEF)) wrap.dataset['r' + k] = pref(k); };
   const seg = (k, label, opts) => {
-    const box = h('div', { class: 'rseg', role: 'group', 'aria-label': label }, h('span', { class: 'rlabel' }, label));
-    const draw = () => box.replaceChildren(h('span', { class: 'rlabel' }, label), ...opts.map(([v, text]) => h('button', { class: 'btn small ' + (pref(k) === v ? 'primary' : 'ghost'), 'aria-pressed': String(pref(k) === v), onclick: () => { localStorage.setItem('pp.r.' + k, v); apply(); draw(); } }, text)));
+    const box = h('div', { class: 'rseg', role: 'group', 'aria-label': label });
+    const draw = () => box.replaceChildren(h('span', { class: 'rlabel' }, label), ...opts.map(([v, text]) => h('button', { class: 'btn small ' + (pref(k) === v ? 'primary' : 'ghost'), 'aria-pressed': String(pref(k) === v), onclick: () => { localStorage.setItem('pp.r.' + k, v); apply(); draw(); fit(); } }, text)));
     draw(); return box;
   };
-  const scale = d => { const v = Math.min(1.5, Math.max(0.85, (+localStorage.getItem('pp.readScale') || 1) + d)); localStorage.setItem('pp.readScale', v.toFixed(2)); document.documentElement.style.setProperty('--read-scale', String(v)); };
-  const prog = h('div', { class: 'reader-progress' });
-  const meta = h('span', { class: 'rmeta' });
+  const scale = d => { const v = Math.min(1.5, Math.max(0.85, (+localStorage.getItem('pp.readScale') || 1) + d)); localStorage.setItem('pp.readScale', v.toFixed(2)); document.documentElement.style.setProperty('--read-scale', String(v)); fit(); };
+  // Progress and time left (about 238 words a minute is the average silent reading speed for non-fiction)
+  const prog = h('div', { class: 'reader-progress' }), meta = h('span', { class: 'rmeta' });
   const words = (card.querySelector('.bit-body')?.textContent || '').trim().split(' ').length;
-  const upd = () => { const max = wrap.scrollHeight - wrap.clientHeight, pr = max > 0 ? wrap.scrollTop / max : 0; prog.style.width = (pr * 100).toFixed(1) + '%'; const mins = words * (1 - pr) / 238; meta.textContent = mins < 0.6 ? 'Almost done' : `about ${Math.max(1, Math.round(mins))} min left`; };
-  wrap.append(prog, h('div', { class: 'reader-bar', role: 'toolbar', 'aria-label': 'Reading settings' },
+  const upd = () => { const max = wrap.scrollHeight - wrap.clientHeight, pr = max > 0 ? wrap.scrollTop / max : 0; prog.style.width = (pr * 100).toFixed(1) + '%'; const mins = words * (1 - pr) / 238; meta.textContent = mins < 0.6 ? 'Quick read' : `about ${Math.max(1, Math.round(mins))} min`; };
+  // Fit without scrolling: shrink the type step by step (never below about 16px) until the card fits the screen
+  const STEPS = [[1, 1.75], [0.95, 1.7], [0.91, 1.65], [0.88, 1.6], [0.85, 1.55]]; // 0.85 of 19px is still 16px: never smaller
+  let fitting = false;
+  function fit() {
+    if (!wrap || fitting) return;
+    fitting = true;
+    card.classList.toggle('two-col', words > 140 && innerWidth >= 1100); // long text flows into two columns on wide screens, so there is far less scrolling
+    const avail = wrap.clientHeight - 176;
+    for (const [k, lh] of STEPS) { card.style.setProperty('--rk', k); card.style.setProperty('--rlh', lh); if (card.getBoundingClientRect().height <= avail) break; }
+    fitting = false; upd();
+  }
+  // The bottom bar: big, always visible, thumb-friendly (46px targets). It reuses the card's own buttons.
+  const press = sel => () => card.querySelector(sel)?.click();
+  const rd = (ic, label, fn, cls = 'ghost') => h('button', { class: 'btn rd-btn ' + cls, 'aria-label': label, title: label, onclick: fn }, icon(ic));
+  const hasDone = () => !!card.querySelector('.bit-foot .bit-done, .bit-foot .btn.primary');
+  const gotIt = rd('check', 'Got it, next card', () => { card.querySelector('.bit-foot .bit-done, .bit-foot .btn.primary')?.click(); setTimeout(() => go(1), 350); }, 'primary');
+  gotIt.hidden = !hasDone();
+  const pop = h('div', { class: 'reader-pop', hidden: true, role: 'dialog', 'aria-label': 'Reading settings' },
     seg('theme', 'Theme', [['night', 'Night'], ['paper', 'Paper'], ['sepia', 'Sepia']]),
     seg('font', 'Font', [['sans', 'Sans'], ['serif', 'Serif']]),
     h('div', { class: 'rseg', role: 'group', 'aria-label': 'Text size' }, h('span', { class: 'rlabel' }, 'Size'), h('button', { class: 'btn small ghost', 'aria-label': 'Smaller text', onclick: () => scale(-0.08) }, 'A−'), h('button', { class: 'btn small ghost', 'aria-label': 'Larger text', onclick: () => scale(0.08) }, 'A+')),
     seg('space', 'Spacing', [['normal', 'Normal'], ['wide', 'Wide']]),
-    seg('focus', 'Focus', [['0', 'Off'], ['1', 'On']]), meta));
+    seg('focus', 'Focus', [['0', 'Off'], ['1', 'On']]));
+  const dock = h('div', { class: 'reader-dock', role: 'toolbar', 'aria-label': 'Reader controls' },
+    rd('chevron-left', 'Previous card', () => go(-1)),
+    rd('bookmark', 'Save', press('.bit-top .bit-act[aria-label="Save"]')),
+    rd('volume', 'Read aloud', press('.bit-top .bit-act[aria-label="Read aloud"]')),
+    rd('typography', 'Reading settings', () => { pop.hidden = !pop.hidden; }),
+    rd('sparkles', 'Ask Gemini about this', press('.bit-top .bit-act[aria-label^="Ask Gemini"]')),
+    gotIt,
+    rd('chevron-right', 'Next card', () => go(1)));
+  let tx = 0, ty = 0;
+  wrap = h('div', { class: 'reader', role: 'dialog', 'aria-label': 'Reader',
+    onclick: e => { if (e.target === wrap || e.target.classList.contains('reader-stage')) close(); },
+    ontouchstart: e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; },
+    ontouchend: e => { const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1); } },
+    prog, meta, rd('x', 'Close reader (Esc)', () => close(), 'ghost reader-x'), h('div', { class: 'reader-stage' }, card), pop, dock);
   apply();
   wrap.addEventListener('scroll', upd, { passive: true });
-  // Focus mode: the paragraph in the middle of the screen stays bright and the rest softly dims
+  // Focus mode: the paragraph in the middle stays bright and the rest softly dims
   io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('reading-now', en.isIntersecting)), { root: wrap, rootMargin: '-38% 0px -38% 0px' });
   card.classList.add('in-reader');
   document.body.append(wrap); document.body.classList.add('reader-open');
-  card.querySelectorAll('.bit-body p').forEach(pEl => io.observe(pEl));
-  upd(); setTimeout(upd, 400);
-  addEventListener('keydown', onKey);
+  card.querySelectorAll('.bit-body p').forEach(p => io.observe(p));
+  card.querySelectorAll('img').forEach(i => i.addEventListener('load', fit));
+  ro = new ResizeObserver(() => fit()); ro.observe(card);
+  addEventListener('keydown', onKey); addEventListener('resize', fit);
+  fit(); setTimeout(fit, 120); setTimeout(fit, 500);
 }
 
 function openLightbox(src) {

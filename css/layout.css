@@ -670,3 +670,74 @@ html .bit.in-reader,html[data-ambience] .bit.in-reader{background-color:color-mi
 .reader{padding-top:max(92px,11vh)}
 @media(max-width:700px){.reader-bar{max-width:calc(100vw - 20px);top:8px;left:10px;transform:none;padding:.3rem .5rem;gap:.25rem .5rem;justify-content:flex-start}.rlabel{display:none}.reader{padding-top:132px}.reader-x{top:auto;bottom:18px}}
 @media(prefers-reduced-motion:reduce){.reader-progress,.reader[data-rfocus="1"] .bit.in-reader .bit-body p{transition:none}.bit.in-reader{animation:none}}
+
+/* ===== Reader v2: less clutter, no hunting for buttons, text that fits the screen ===== */
+.reader{padding:60px 16px 108px;align-items:center}
+.reader-stage{width:min(720px,100%)}
+/* The card shows only what you read. Its buttons live in the bottom bar. */
+.bit.in-reader .bit-side,.bit.in-reader .bit-tag,.bit.in-reader .chip,.bit.in-reader .bit-more,.reader-bar,.reader-nav{display:none!important}
+.bit.in-reader{padding:1.5rem 1.8rem 1.2rem;gap:.9rem;box-shadow:0 30px 90px -30px rgba(0,0,0,.9)!important;border-color:transparent!important}
+.bit.in-reader .bit-top{opacity:.75}
+.bit.in-reader .bit-big{font-size:calc(1.85rem * var(--read-scale,1) * var(--rk,1))}
+.bit.in-reader .bit-body p,.bit.in-reader .bit-body p.small{font-size:calc(1.2rem * var(--read-scale,1) * var(--rk,1));line-height:var(--rlh,1.75);margin-bottom:.9em}
+.bit.in-reader .bit-big + p.small{font-size:calc(1.26rem * var(--read-scale,1) * var(--rk,1))}
+.reader[data-rspace=wide] .bit.in-reader .bit-body p{line-height:calc(var(--rlh,1.75) + .25)}
+.bit.in-reader .bit-img{max-height:32vh}
+.bit.in-reader .bit-foot{opacity:.9}
+.rmeta{position:fixed;top:22px;left:20px;z-index:3}
+.reader-x{position:fixed;top:12px;right:14px;width:46px;height:46px;border-radius:50%;padding:0;z-index:5;background:rgba(10,14,20,.6)}
+/* Bottom bar: big targets (46px), always in the same place, within thumb reach */
+.reader-dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:.25rem;padding:.4rem;border-radius:22px;background:rgba(10,14,20,.86);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 20px 60px -20px rgba(0,0,0,.9);color:#dde4ec}
+.rd-btn{width:46px;height:46px;padding:0;border-radius:14px;font-size:1.25rem}
+.rd-btn:first-child,.rd-btn:last-child{width:54px;background:rgba(255,255,255,.07)}
+.rd-btn.primary{background:var(--accent);color:var(--on-accent,#04211d)}
+.reader-pop{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 70px);transform:translateX(-50%);width:min(430px,calc(100vw - 24px));display:grid;gap:.55rem;padding:.8rem .9rem;border-radius:18px;background:rgba(10,14,20,.94);border:1px solid rgba(255,255,255,.1);z-index:6;color:#dde4ec;animation:gup .2s cubic-bezier(.2,.8,.2,1)}
+.reader-pop[hidden]{display:none}
+.reader-pop .rseg{display:flex;justify-content:flex-start;gap:.3rem}
+.reader-pop .rlabel{width:64px}
+@media(max-width:420px){.rd-btn{width:42px;height:44px}.rd-btn:first-child,.rd-btn:last-child{width:48px}.reader-dock{gap:.15rem;padding:.35rem}}
+@media(max-width:700px){.reader{padding:56px 10px 102px}.bit.in-reader{padding:1.2rem 1.1rem}.reader-x{bottom:auto}}
+
+/* ===== Type system: fluid, high-contrast and consistent across the whole app ===== */
+:root{--fs-body:clamp(1rem,.95rem + .3vw,1.125rem);--fs-small:clamp(.88rem,.85rem + .15vw,.96rem);--lh-body:1.65}
+body{font-size:var(--fs-body);line-height:var(--lh-body);font-variant-numeric:tabular-nums}
+.small,.muted.small{font-size:var(--fs-small)}
+.tiny{font-size:max(.78rem,12px)}
+h1{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem)}h2{font-size:clamp(1.25rem,1.05rem + .8vw,1.6rem)}h3{font-size:clamp(1.05rem,.95rem + .5vw,1.25rem)}
+:root{--accent-text:#8ff0e2}
+:root[data-theme=light]{--accent-text:#0b5e57}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--text:#eef2f6;--muted:#aab6c3;--accent-text:#8ff0e2}}
+:root[data-theme=dark]{--text:#eef2f6;--muted:#aab6c3}
+/* Bits: every card sizes its own text and padding from its own width, so cards fit any screen and any column count */
+.bits-view .bit{container-type:inline-size;padding:clamp(.85rem,3.4cqi,1.35rem)}
+.bits-view .bit-big{font-size:calc(clamp(1.1rem,3.4cqi + .55rem,1.55rem) * var(--read-scale,1))}
+.bits-view .bit-body p.small{font-size:calc(clamp(.95rem,2.2cqi + .5rem,1.12rem) * var(--read-scale,1))}
+.bits-view .bits-feed{grid-template-columns:repeat(auto-fill,minmax(min(100%,clamp(280px,23vw,380px)),1fr))}
+body:has(.bits-view) main{max-width:min(96vw,1560px)!important}
+body:has(.bits-view) .topbar{max-width:min(96vw,1560px)}
+.bits-view[data-layout=focus] .bit-big{font-size:calc(1.5rem * var(--read-scale,1))}
+.bits-view[data-layout=focus] .bit-body p.small{font-size:calc(1.08rem * var(--read-scale,1))}
+/* Reader: clearly visible text in every theme, and two columns for long text on wide screens */
+.reader[data-rtheme=night]{--text:#eef2f6;--muted:#aab6c3;--surface:#12171d}
+.reader[data-rtheme=paper]{--text:#1c2025;--muted:#4f5762}
+.reader[data-rtheme=sepia]{--text:#33291b;--muted:#5f4f38}
+.bit.in-reader,.bit.in-reader .bit-big,.bit.in-reader .bit-body p,.bit.in-reader .bit-body li{color:var(--text)!important}
+.bit.in-reader .muted,.bit.in-reader .tiny,.bit.in-reader .bit-top{color:var(--muted)!important}
+.reader[data-rfocus="1"] .bit.in-reader .bit-body p{opacity:.5}
+.reader-stage:has(.two-col){width:min(1100px,100%)}
+.bit.in-reader.two-col{width:min(1100px,100%)}
+.bit.in-reader.two-col .bit-top,.bit.in-reader.two-col .bit-big{max-width:none}
+.bit.in-reader.two-col .bit-body{max-width:none;column-count:2;column-gap:3rem;column-rule:1px solid rgba(127,127,127,.2)}
+.bit.in-reader.two-col .bit-body p{orphans:3;widows:3}
+/* Reader fixes: columns need a block container, and the title must stay larger than the body text */
+.bit.in-reader.two-col .bit-body{display:block}
+.bit.in-reader.two-col .bit-body > *{break-inside:auto}
+.bit.in-reader .bit-body p.bit-big{font-size:calc(1.85rem * var(--read-scale,1) * var(--rk,1));font-weight:700;line-height:1.28;margin-bottom:.5rem;column-span:all}
+/* Two-column reading uses the full width, a smaller image, and normal-weight body text */
+.bit.in-reader.two-col{max-width:1100px}
+.bit.in-reader.two-col .bit-img{max-height:22vh}
+.bit.in-reader .bit-body p{font-weight:400}
+.bit.in-reader .bit-body p.bit-big,.bit.in-reader .bit-big + p.small{font-weight:600}
+.bit.in-reader .bit-body p.bit-big{font-weight:700}
+/* On shorter screens the reader uses less padding so more fits without scrolling */
+@media(max-height:860px){.reader{padding-top:52px;padding-bottom:92px}.bit.in-reader{padding:1.2rem 1.5rem 1rem}.bit.in-reader .bit-img{max-height:20vh}}
