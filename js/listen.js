@@ -75,6 +75,34 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     return acc;
   }, []).map(x => x.trim()).filter(Boolean);
   let token = 0, lastEl = null;
+  let studioLoading = false;
+  // Device voice: every remaining paragraph is queued up front, so the browser keeps reading without
+  // any timers (phones block speech that is started from a timer). If nothing starts within 3 seconds,
+  // it retries once with the browser's default voice, then says so.
+  function speakDevice(from, my, forceDefault) {
+    if (my !== token) return;
+    const v = forceDefault ? null : pickVoice();
+    let started = false;
+    for (let b = from; b < blocks.length; b++) {
+      const el2 = blocks[b];
+      const ps = chunks((el2.dataset.say ? el2.dataset.say + '. ' : '') + speakable(el2.textContent));
+      ps.forEach((t, j) => {
+        const u = new SpeechSynthesisUtterance(t);
+        if (v) u.voice = v;
+        u.lang = v?.lang || 'en-US';
+        u.rate = rate(); u.pitch = 1;
+        u.onstart = () => { started = true; if (j === 0 && my === token) { i = b; mark(el2); refresh(); } };
+        if (b === blocks.length - 1 && j === ps.length - 1) u.onend = () => { if (playing && my === token) setTimeout(() => { if (playing && my === token) speakFrom(blocks.length); }, 200); };
+        u.onerror = e => { if (my === token && e.error !== 'interrupted' && e.error !== 'canceled') { started = true; playing = false; refresh(); toast(e.error === 'not-allowed' ? 'Your browser blocked sound. Tap Listen again.' : 'Speech stopped: ' + e.error); } };
+        synth.speak(u);
+      });
+    }
+    setTimeout(() => {
+      if (started || my !== token || !playing) return;
+      if (!forceDefault) { synth.cancel(); setTimeout(() => speakDevice(from, my, true), 120); }
+      else { playing = false; refresh(); toast('No sound came out. Check the volume and silent mode, or try another browser.'); }
+    }, 3000);
+  }
   function speakFrom(k) {
     stopAll();
     const my = ++token;
@@ -88,27 +116,24 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     const prefix = el.dataset.say ? el.dataset.say + '. ' : '';
     const parts = chunks(prefix + speakable(el.textContent));
     const nextBlock = () => { if (playing && my === token) setTimeout(() => { if (playing && my === token) speakFrom(i + 1); }, /^H/.test(el.tagName) ? 450 : 220); };
-    if (engine() === 'studio') {
-      if (!studioReady()) pos.textContent = 'Preparing studio voice…';
-      loadStudio(pct => { if (my === token) pos.textContent = `Downloading studio voice ${pct}% (one time only)`; })
-        .then(() => { if (my !== token) return; refresh(); studioSpeak(parts, { voice: store.get().settings.studioVoice || 'af_heart', speed: rate(), onEnd: nextBlock,
-          onError: e => { toast('Switched to your device voice: ' + (e.message || e) + '. Tip: Microsoft Edge has natural-sounding voices.'); store.update(s => { s.settings.voiceEngine = 'device'; }); if (playing && my === token) speakFrom(i); } }); })
-        .catch(e => { if (my !== token) return; toast('Could not load the studio voice (' + (e.message || 'network') + '). Using your device voice.'); store.update(s => { s.settings.voiceEngine = 'device'; }); speakFrom(i); });
+    const wantStudio = store.get().settings.voiceEngine === 'studio' && studioSupported();
+    if (wantStudio && !studioReady()) {
+      // The studio voice is still downloading: read with the device voice now instead of staying silent.
+      if (!studioLoading) {
+        studioLoading = true;
+        loadStudio(pct => { pos.textContent = `Studio voice downloading ${pct}%. Reading with your device voice meanwhile.`; })
+          .then(() => { studioLoading = false; toast('Studio voice is ready. It will be used from the next play.'); })
+          .catch(e => { studioLoading = false; toast('Studio voice could not load (' + (e.message || 'network') + '). Staying on your device voice.'); });
+      }
+    } else if (wantStudio) {
+      studioSpeak(parts, { voice: store.get().settings.studioVoice || 'af_heart', speed: rate(), onEnd: nextBlock,
+        onError: e => { toast('Studio voice failed (' + (e.message || e) + '). Using your device voice.'); store.update(x => { x.settings.voiceEngine = 'device'; }); if (playing && my === token) speakFrom(i); } });
       refresh();
       return;
     }
-    const v = pickVoice();
-    if (synth.paused) synth.resume(); // some browsers pause speech after a cancel
-    parts.forEach((t, j) => {
-      const u = new SpeechSynthesisUtterance(t);
-      if (v) u.voice = v;
-      u.lang = v?.lang || 'en-US'; // still speaks, with the browser's default voice, when the list is empty
-      u.rate = rate();
-      u.pitch = 1; if (j === parts.length - 1) u.onend = nextBlock;
-      u.onerror = e => { if (my === token && e.error !== 'interrupted' && e.error !== 'canceled') { playing = false; refresh(); toast('Speech stopped: ' + e.error); } };
-      synth.speak(u);
-    });
+    if (!canSpeak()) { playing = false; refresh(); toast('This browser cannot read aloud.'); return; }
     refresh();
+    setTimeout(() => { if (synth.paused) synth.resume(); speakDevice(i, my, false); }, 80); // a short gap after cancel keeps Chrome reliable
   }
   const player = {
     stop() { playing = false; stopAll(); i = 0; mark(null); refresh(); if (current === player) current = null; },
@@ -155,10 +180,16 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
 // Read one short piece of text (used on flashcards).
 export function speakOnce(text) {
   stopSpeaking();
-  if (engine() === 'studio') { studioSpeak([speakable(text)], { voice: store.get().settings.studioVoice || 'af_heart', speed: store.get().settings.rate || 1, onError: () => { } }); return; }
+  if (store.get().settings.voiceEngine === 'studio' && studioSupported() && studioReady()) { studioSpeak([speakable(text)], { voice: store.get().settings.studioVoice || 'af_heart', speed: store.get().settings.rate || 1, onError: () => { } }); return; }
   if (!canSpeak()) return;
   const u = new SpeechSynthesisUtterance(speakable(text));
-  const v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; }
+  const v = pickVoice(); if (v) u.voice = v;
+  u.lang = v?.lang || 'en-US';
   u.rate = store.get().settings.rate || 1;
-  synth.speak(u);
+  let started = false; u.onstart = () => { started = true; };
+  setTimeout(() => {
+    if (synth.paused) synth.resume();
+    synth.speak(u);
+    setTimeout(() => { if (!started) { synth.cancel(); const d = new SpeechSynthesisUtterance(speakable(text)); d.lang = 'en-US'; d.rate = u.rate; synth.speak(d); } }, 2500);
+  }, 80);
 }
