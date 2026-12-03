@@ -506,5 +506,131 @@
     "title": "AI reaches maths olympiad gold",
     "text": "Experimental models from Google DeepMind and OpenAI achieve gold-medal-level scores on International Mathematical Olympiad problems.",
     "field": "ai"
+  },
+  {
+    "year": 1969,
+    "title": "Apollo 11's computer raises a 1202 alarm",
+    "text": "During the Moon landing, the guidance computer flashed a 1202 alarm as its processor was overloaded. Mission Control judged the system safe to continue, and the landing proceeded.",
+    "field": "space",
+    "ref": "inv:apollo-11-1202-alarm"
+  },
+  {
+    "year": 1986,
+    "title": "Challenger breaks apart after launch",
+    "text": "The space shuttle Challenger was lost 73 seconds after launch. A failed joint in a solid rocket booster allowed hot gas to escape; engineers had warned that cold could compromise the seals.",
+    "field": "space",
+    "ref": "inv:challenger-1986"
+  },
+  {
+    "year": 1991,
+    "title": "A rounding error undermines Patriot tracking",
+    "text": "During the Gulf War, a Patriot missile battery's clock error grew over time and its tracking window drifted away from an incoming Iraqi Scud. The missile struck a US Army barracks at Dhahran.",
+    "field": "systems",
+    "ref": "inv:patriot-dhahran"
+  },
+  {
+    "year": 1999,
+    "title": "Mars Climate Orbiter is lost over Mars",
+    "text": "NASA lost the spacecraft after one team supplied thrust data in pound-force seconds while navigation software expected newton-seconds. The unit mismatch put the orbiter on the wrong trajectory.",
+    "field": "space",
+    "ref": "inv:mars-climate-orbiter"
+  },
+  {
+    "year": 2003,
+    "title": "An alarm failure helps turn a line fault into a blackout",
+    "text": "A software failure at FirstEnergy left operators without key warnings as overloaded transmission lines sagged into trees. The cascading outage affected about 50 million people in the northeastern US and Canada.",
+    "field": "systems",
+    "ref": "inv:northeast-blackout-2003"
+  },
+  {
+    "year": 2012,
+    "title": "A leap second trips data-centre software",
+    "text": "The extra second inserted at the end of June exposed timing assumptions in some systems. Several services failed when software mishandled the unusual timestamp.",
+    "field": "systems",
+    "ref": "inv:leap-second-2012"
+  },
+  {
+    "year": 2014,
+    "title": "Heartbleed exposes secrets from vulnerable servers",
+    "text": "A bounds-checking bug in OpenSSL's heartbeat feature let attackers ask vulnerable servers for extra memory contents, which could include private keys and passwords.",
+    "field": "security",
+    "ref": "inv:heartbleed"
+  },
+  {
+    "year": 2016,
+    "title": "A missing JavaScript package breaks thousands of builds",
+    "text": "When a developer unpublished the tiny left-pad package, projects that depended on it could no longer install. The incident showed how a vast software ecosystem can rest on components maintained by one person.",
+    "field": "systems",
+    "ref": "inv:left-pad-2016"
+  },
+  {
+    "year": 2017,
+    "title": "NotPetya turns a software update into a global wiper",
+    "text": "Attackers compromised an update mechanism for Ukrainian accounting software. NotPetya spread through corporate networks and destroyed data, disrupting organisations well beyond its initial target.",
+    "field": "security",
+    "ref": "inv:notpetya-2017"
+  },
+  {
+    "year": 2017,
+    "title": "Equifax breach exposes data on millions of people",
+    "text": "Attackers exploited a known vulnerability in a web framework used by Equifax. The breach exposed sensitive personal information and led to a major settlement with US regulators and consumers.",
+    "field": "security",
+    "ref": "inv:equifax-2017"
+  },
+  {
+    "year": 2018,
+    "title": "GitHub's database replication falls hours behind",
+    "text": "A storage failure and network partition interrupted replication in GitHub's database cluster. The service recovered quickly at the front door, but restoring consistent data took much longer.",
+    "field": "systems",
+    "ref": "inv:github-2018-outage"
+  },
+  {
+    "year": 2019,
+    "title": "A regular expression overloads Cloudflare servers",
+    "text": "A rule intended to inspect web requests triggered catastrophic backtracking in a regular expression. CPU use spiked across Cloudflare's network, causing a global outage that lasted under an hour.",
+    "field": "systems",
+    "ref": "inv:cloudflare-regex-2019"
+  },
+  {
+    "year": 2021,
+    "title": "A single BGP change takes Facebook offline",
+    "text": "Facebook withdrew routes that let other networks find its services, while its own access systems also became difficult to reach. The company disappeared from the internet for several hours, taking internal tools with it.",
+    "field": "systems",
+    "ref": "inv:facebook-bgp-2021"
+  },
+  {
+    "year": 2021,
+    "title": "Ransomware shuts down Colonial Pipeline operations",
+    "text": "A ransomware attack on Colonial Pipeline's business network led the company to halt fuel operations as a precaution. The shutdown disrupted fuel supplies across parts of the US East Coast.",
+    "field": "security",
+    "ref": "inv:colonial-pipeline-2021"
+  },
+  {
+    "year": 2021,
+    "title": "A software bug briefly takes down Fastly's network",
+    "text": "A customer configuration triggered a latent bug in Fastly's edge software. The content delivery network recovered after engineers disabled the faulty configuration, but many major sites were temporarily unreachable.",
+    "field": "systems",
+    "ref": "inv:fastly-2021"
+  },
+  {
+    "year": 2023,
+    "title": "A network change disrupts Optus service across Australia",
+    "text": "A routing change in Optus's network triggered a widespread service outage affecting mobile and fixed-line users. The disruption lasted much of the day and affected emergency calls and public transport systems.",
+    "field": "systems",
+    "ref": "inv:optus-2023"
+  },
+  {
+    "year": 2018,
+    "title": "A bank migration locks customers out of TSB",
+    "text": "TSB moved millions of customer accounts to a new banking platform, but software and data problems left many people unable to access accounts or see correct information for weeks.",
+    "field": "finance",
+    "ref": "inv:tsb-migration-2018"
+  },
+  {
+    "year": 2021,
+    "title": "Extreme cold strains the Texas power grid",
+    "text": "A severe winter storm drove demand up while freezing conditions knocked generation offline. Rolling outages left millions of Texans without power, and later reviews found broad failures to prepare equipment for cold weather.",
+    "field": "energy",
+    "ref": "inv:texas-blackout-2021"
   }
 ]

@@ -18,6 +18,19 @@ if (existsSync(libDir)) for (const f of readdirSync(libDir).filter(n => n.endsWi
 const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const cutoff = Date.now() - MAX_AGE_DAYS * 864e5;
 const items = [];
+const MAX_VIDEO_SECONDS = 30 * 60;
+const durations = new Map();
+async function videoSeconds(id) {
+  if (durations.has(id)) return durations.get(id);
+  try {
+    const page = await fetch(`https://www.youtube.com/watch?v=${id}`, { headers: { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36', 'accept-language': 'en-US,en;q=0.9', cookie: 'CONSENT=YES+1; SOCS=CAI' } });
+    if (!page.ok) { durations.set(id, null); return null; }
+    const html = await page.text();
+    const seconds = Number(html.match(/"lengthSeconds":"(\d+)"/)?.[1]);
+    durations.set(id, Number.isFinite(seconds) && seconds > 0 ? seconds : null);
+  } catch { durations.set(id, null); }
+  return durations.get(id);
+}
 for (const c of channels) {
   try {
     const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${c.channelId}`, { headers: { 'user-agent': 'perspicacity-feed/1.0' } });
@@ -31,6 +44,9 @@ for (const c of channels) {
       const published = e.match(/<published>([^<]+)<\/published>/)?.[1];
       if (!id || !published || Date.parse(published) < cutoff) continue;
       if (/#shorts/i.test(title)) continue;
+      const seconds = await videoSeconds(id);
+      if (!seconds) { console.warn(`skip ${title}: could not verify video length`); continue; }
+      if (seconds > MAX_VIDEO_SECONDS) { console.log(`skip ${title}: ${Math.ceil(seconds / 60)} min (over 30)`); continue; }
       items.push({ id, field: c.field, source: c.title, title, url: `https://www.youtube.com/watch?v=${id}`, published });
       if (++n >= PER_CHANNEL) break;
     }
