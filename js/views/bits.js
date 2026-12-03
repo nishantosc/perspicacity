@@ -6,7 +6,7 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { speakOnce } from '../listen.js';
-import { geminiPanel } from '../ai.js';
+import { openGeminiSheet } from '../ai.js';
 
 const DAILY_XP_CAP = 80;
 const REVIEW_GAPS = [3, 9, 27, 81, 240]; // days until a finished bit comes back for review
@@ -124,7 +124,6 @@ export async function bitsView(root, modeArg) {
   const wildBtn = h('button', { class: 'btn bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
   const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), h('div', { class: 'row' }, wildBtn, randomBtn)), chips, stats);
   import('./fun.js').then(m => m.factCard()).then(card => head.append(card)).catch(() => { });
-  head.append(geminiPanel('Computing, science and history, whatever the reader is curious about today'));
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
   root.append(head, feed);
   let deck = [], io = null, onScroll = null;
@@ -196,6 +195,7 @@ function shell(b, kind, ic, onDone, ...body) {
     e.currentTarget.classList.toggle('on', on); sfx.tap(); buzz(6); toast(on ? 'Saved' : 'Removed from saved');
   } }, icon('bookmark'));
   const say = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Read aloud', onclick: e => speakOnce(e.currentTarget.closest('.bit').querySelector('.bit-body').innerText) }, icon('volume'));
+  const ask = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this bit', onclick: e => openGeminiSheet(() => e.currentTarget.closest('.bit')?.querySelector('.bit-body')?.innerText || '', 'Ask Gemini about this bit') }, icon('sparkles'));
   const art = h('article', { class: `bit bit-${b.type}` + (s?.done && !due ? ' is-done' : ''), style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } });
   const footer = h('div', { class: 'bit-foot row' });
   const finish = () => { art.classList.add('is-done'); footer.replaceChildren(h('span', { class: 'good small' }, icon('circle-check'), due ? ' Reviewed. See you later.' : ' Learned. It will come back for review.')); onDone?.(); };
@@ -205,7 +205,7 @@ function shell(b, kind, ic, onDone, ...body) {
   art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id); finish(); } };
   art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag),
     h('div', { class: 'bit-body stack' }, ...body), footer,
-    h('div', { class: 'bit-side' }, save, say),
+    h('div', { class: 'bit-side' }, save, say, ask),
     h('div', { class: 'bit-swipe muted tiny' }, icon('chevrons-up'), ' swipe'));
   return art;
 }

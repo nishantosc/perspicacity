@@ -1,4 +1,5 @@
 import { h, icon, md, paras, toast, fieldChip } from '../util.js';
+import { geminiButton } from '../ai.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { recallQuiz, quizComplete, videoBlock, journalBox } from '../components.js';
@@ -25,7 +26,7 @@ export async function paperView(root, id) {
   const key = 'paper:' + p.id;
   root.append(h('a', { class: 'back', href: '#/papers' }, icon('arrow-left'), 'Papers'),
     h('div', { class: 'row' }, h('span', { class: 'chip' }, `Paper ${p.n}`), fieldChip(p.field), h('span', { class: 'muted small' }, String(p.year))),
-    h('h1', {}, p.title), h('p', { class: 'muted' }, p.authors),
+    h('div', { class: 'row between' }, h('h1', {}, p.title), geminiButton(() => p.title + '. ' + (p.authors || '') + '. ' + (p.hook || p.story || p.why || ''), 'Ask Gemini about this paper')), h('p', { class: 'muted' }, p.authors),
     h('p', { class: 'lead', html: md(p.hook) }), listenBar(() => root, { label: 'Listen to this paper' }));
 
   const sec = (title, iconName, ...kids) => h('section', { class: 'card prose' }, h('h2', {}, icon(iconName), ' ', title), ...kids);

@@ -1,6 +1,7 @@
 import { h, icon } from './util.js';
 import { store } from './store.js';
 import { stopAllVideos } from './components.js';
+import { initGemini } from './ai.js';
 import { applyTheme } from './theme.js';
 import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
@@ -94,6 +95,7 @@ setInterval(() => { applyTheme(); }, 5 * 60 * 1000); // follow the sky as the da
 window.addEventListener('hashchange', render);
 applyTheme();
 render();
+initGemini();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(reg => {
   const offer = () => {

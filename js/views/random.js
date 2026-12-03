@@ -1,4 +1,5 @@
 // "Surprise me": jump to something random from anywhere, and a page for any single track day.
+import { geminiButton } from '../ai.js';
 import { h, icon, toast } from '../util.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
@@ -37,7 +38,7 @@ export async function dayView(root, trackId, n) {
     idx > 0 ? h('a', { class: 'btn', href: `#/day/${t.id}/${days[idx - 1].day}` }, icon('chevron-left'), 'Previous day') : h('span'),
     idx < days.length - 1 ? h('a', { class: 'btn', href: `#/day/${t.id}/${days[idx + 1].day}` }, 'Next day', icon('chevron-right')) : h('span'));
   root.append(nav);
-  root.append(geminiPanel(`${t.title}: ${d.title || d.name || 'day ' + d.day}`));
+  root.append(geminiPanel(() => lessonText(root, t, d)));
 }
 
 export async function talkView(root, field, i) {
@@ -47,7 +48,13 @@ export async function talkView(root, field, i) {
   const { videoBlock } = await import('../components.js');
   const key = `lib:${field}:talks:${i}`;
   root.append(h('div', { class: 'row between' }, h('a', { class: 'back', href: '#/library' }, icon('arrow-left'), 'Library'), surpriseButton('Another')),
-    h('h1', {}, talk.title), talk.why ? h('p', { class: 'lead' }, talk.why) : null,
+    h('div', { class: 'row between' }, h('h1', {}, talk.title), geminiButton(() => talk.title + '. ' + (talk.why || ''), 'Ask Gemini about this video')), talk.why ? h('p', { class: 'lead' }, talk.why) : null,
     videoBlock(talk, { onWatched: () => store.markDone(key, 5) }),
     h('label', { class: 'tick' }, h('input', { type: 'checkbox', checked: store.isDone(key), onchange: e => e.target.checked ? store.markDone(key, 5) : store.undo(key) }), 'Watched'));
+}
+
+// Only the lesson on screen, never the rest of the app.
+function lessonText(root, t, d) {
+  const parts = [...root.querySelectorAll('.card, p, li, h1, h2, h3')].filter(x => !x.closest('.gem-panel')).map(x => x.innerText);
+  return t.title + ', day ' + d.day + ': ' + parts.join(' ');
 }

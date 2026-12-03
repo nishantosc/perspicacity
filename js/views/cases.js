@@ -1,4 +1,5 @@
 import { h, icon, md, paras, toast, fieldChip } from '../util.js';
+import { geminiButton } from '../ai.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { recallQuiz, journalBox } from '../components.js';
@@ -24,7 +25,7 @@ export async function caseView(root, id) {
   const key = 'inv:' + x.id;
   root.append(h('a', { class: 'back', href: '#/cases' }, icon('arrow-left'), 'Investigations'),
     h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('search'), `Case ${x.n}`), fieldChip(x.field), h('span', { class: 'muted small' }, x.date)),
-    h('h1', {}, x.title), h('p', { class: 'lead', html: md(x.hook) }), listenBar(() => root, { label: 'Listen to this case', onStart: () => { shown = x.clues.length; renderClues(); } }));
+    h('div', { class: 'row between' }, h('h1', {}, x.title), geminiButton(() => x.title + '. ' + (x.hook || ''), 'Ask Gemini about this case')), h('p', { class: 'lead', html: md(x.hook) }), listenBar(() => root, { label: 'Listen to this case', onStart: () => { shown = x.clues.length; renderClues(); } }));
 
   root.append(h('section', { class: 'card prose' }, h('h2', {}, icon('map-pin'), ' The setting'), ...paras(x.setting)));
   root.append(h('section', { class: 'card' }, h('h2', {}, icon('clock'), ' Timeline'),

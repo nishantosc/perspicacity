@@ -34,7 +34,7 @@ addEventListener('pointermove', e => { ptr = { x: e.clientX, y: e.clientY }; }, 
 addEventListener('pointerdown', e => {
   if (e.target.closest?.('button, a, input, textarea, select, iframe, .theatre, canvas:not(.sky)')) return;
   if (reduced()) return;
-  for (let i = 0; i < 14; i++) { const a = Math.random() * 6.283, v = 1 + Math.random() * 2.5; sparkles.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue: Math.floor(Math.random() * 360) }); }
+  for (let i = 0; i < 14; i++) { const a = Math.random() * 6.283, v = 1 + Math.random() * 2.5; sparkles.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue: 150 + Math.floor(Math.random() * 60) }); }
 }, { passive: true });
 export function startSky() {
   if (!cvs) {
@@ -139,7 +139,7 @@ export function confetti(n = 90, x = innerWidth / 2, y = innerHeight / 3) {
   const c = h('canvas', { class: 'confetti', 'aria-hidden': 'true' }); document.body.append(c);
   const dpr = Math.min(devicePixelRatio || 1, 2); c.width = innerWidth * dpr; c.height = innerHeight * dpr;
   const g = c.getContext('2d'); g.scale(dpr, dpr);
-  const cols = ['#7c5cff', '#ff6b8a', '#ffc94d', '#3ddc97', '#4cc9f0', '#ff9f43'];
+  const cols = ['#2dd4bf', '#38bdf8', '#ffc94d', '#3ddc97', '#4cc9f0', '#ff9f43'];
   const ps = Array.from({ length: n }, () => ({ x, y, vx: (Math.random() - .5) * 12, vy: -Math.random() * 11 - 3, r: 3 + Math.random() * 4, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[Math.floor(Math.random() * cols.length)] }));
   let f = 0;
   (function step() {
