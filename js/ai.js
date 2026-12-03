@@ -49,21 +49,17 @@ export async function listModels() {
   return names;
 }
 
-// Prefer the newest stable Flash model; fall back to anything that can generate text.
-function pickModel(names) {
-  const stable = n => !/preview|exp|lite|image|tts|live|embed|audio|robotics/.test(n);
-  const flash = names.filter(n => /flash/.test(n) && stable(n));
-  const pool = flash.length ? flash : names.filter(stable).length ? names.filter(stable) : names;
-  return pool.sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0] || '';
+// Newest version first, regular Flash before Flash-Lite. Previews, images, audio and embeddings are skipped.
+const usable = n => /^gemini/.test(n) && !/preview|exp|image|tts|live|embed|audio|robotics|aqa/.test(n);
+const version = n => parseFloat((n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]);
+function ranked(names) {
+  return names.filter(usable).sort((a, b) => version(b) - version(a) || (/lite/.test(a) - /lite/.test(b)) || a.localeCompare(b));
 }
-export function activeModel() { return geminiModel() || pickModel(cachedModels()); }
+const SEEDS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+function pickModel(names) { return (ranked(names).find(n => /flash/.test(n)) || ranked(names)[0] || ''); }
+export function activeModel() { return geminiModel() || pickModel(cachedModels()) || SEEDS[1]; }
 
-export async function ask(prompt) {
-  const model = activeModel();
-  if (!model) throw new Error('No model selected yet. Open Gemini settings and press Save & test.');
-  const c = cache(), ck = model + '|' + prompt;
-  if (c[ck]) return c[ck];
-  needKey();
+async function generate(model, prompt) {
   let text = '';
   try {
     const j = await viaOpenAI('/chat/completions', { method: 'POST', body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }) });
@@ -75,10 +71,33 @@ export async function ask(prompt) {
     } catch { throw e1; }
   }
   if (!text) throw new Error('Gemini sent an empty answer. Try again, or choose another model.');
-  const next = cache(); next[ck] = text;
-  const ks = Object.keys(next); if (ks.length > 400) delete next[ks[0]];
-  localStorage.setItem(CACHE, JSON.stringify(next));
   return text;
+}
+
+export async function ask(prompt) {
+  needKey();
+  const first = activeModel();
+  const c = cache();
+  if (c[first + '|' + prompt]) return c[first + '|' + prompt];
+  // If the chosen model is retired or unavailable (404/403-style), walk down the list of other models.
+  const tried = new Set(), order = [first, ...ranked(cachedModels()), ...SEEDS];
+  let lastErr;
+  for (const model of order) {
+    if (tried.has(model)) continue; tried.add(model);
+    try {
+      const text = await generate(model, prompt);
+      if (model !== first) { setGeminiModel(model); toast(`Switched to ${model}`); }
+      const next = cache(); next[model + '|' + prompt] = text;
+      const ks = Object.keys(next); if (ks.length > 400) delete next[ks[0]];
+      localStorage.setItem(CACHE, JSON.stringify(next));
+      return text;
+    } catch (e) {
+      lastErr = lastErr || e;
+      if (![404, 400, 403].includes(e.status)) break; // quota or network problems are not model problems
+      if (e.status !== 404 && !/no longer available|not found|not supported/i.test(e.message)) break;
+    }
+  }
+  throw lastErr;
 }
 
 // Settings block: key, model list, and a connection test. Used in the panel, the sheet and the pop-up.
@@ -89,7 +108,7 @@ export function settingsBlock(onChange) {
     const keyIn = h('input', { type: 'password', placeholder: geminiKey() ? 'Key saved. Paste a new one to replace it' : 'Paste your Gemini API key', autocomplete: 'off', 'aria-label': 'Gemini API key' });
     const status = h('p', { class: 'gem-status small ' + (tone || 'muted') }, msg || (geminiKey() ? `Connected key. Using ${current || 'no model yet'}.` : 'No key saved yet. Your key stays on this device.'));
     const sel = h('select', { 'aria-label': 'Gemini model', onchange: e => { setGeminiModel(e.target.value); draw(`Model set to ${e.target.value}. Press Test to check it.`); } },
-      (names.length ? names : [current || 'gemini-2.5-flash']).map(n => h('option', { value: n, selected: n === current }, n)));
+      (names.length ? names : [current || 'gemini-3.5-flash-lite']).map(n => h('option', { value: n, selected: n === current }, n)));
     const test = async () => {
       if (keyIn.value.trim()) setGeminiKey(keyIn.value);
       if (!geminiKey()) return draw('Paste a key first.', 'bad');
