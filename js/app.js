@@ -4,6 +4,7 @@ import { stopAllVideos } from './components.js';
 import { initGemini } from './ai.js';
 import { decorate, watchReadAloud } from './readaloud.js';
 import { initReadBar } from './readbar.js';
+import { initSync } from './sync.js';
 import { applyTheme } from './theme.js';
 import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
@@ -112,6 +113,7 @@ watchReadAloud(main);
   }, { passive: true });
 }
 initReadBar();
+initSync();
 let warnedFull = false;
 addEventListener('storagefull', () => { if (warnedFull) return; warnedFull = true; toast('Your browser storage is full, so progress may not save. Export a backup in Settings.'); });
 

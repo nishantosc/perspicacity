@@ -4,6 +4,7 @@ import * as C from '../content.js';
 import { deckStats } from '../srs.js';
 import { voices, canSpeak, speakOnce, listenBar, rankedVoices, voiceScore } from '../listen.js';
 import { GEMINI_VOICES } from '../gemini-voice.js';
+import { syncSettings } from '../sync.js';
 import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
 import { applyTheme } from '../theme.js';
 
@@ -266,6 +267,7 @@ export function settingsView(root) {
       choice('Playback speed', 'videoSpeed', [[0.75, '0.75×'], [1, '1×'], [1.25, '1.25×'], [1.5, '1.5×'], [1.75, '1.75×'], [2, '2×']], 'Applied when an embedded video starts.'),
       toggle('Mark as watched when a video ends', 'autoMarkWatched')),
     listenSettings(),
+    syncSettings(),
     sec('Recall deck',
       choice('Cards per session', 'sessionSize', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [0, 'All due cards']], 'How many due cards one Recall session shows.')),
     sec('Catch-up order and fields', h('p', { class: 'muted small' }, 'Tracks run one field at a time in this order. Untick a field to skip its track, papers and cases.'), orderList),
