@@ -304,3 +304,18 @@ html[data-ambience=full] .bits-head,html[data-ambience=still] .bits-head{backgro
 .gem-chat input,.gem-key input,.gem-sheet-box input{flex:1;min-width:0}
 @media (min-width:700px){.gem-sheet{place-items:center}.gem-sheet-box{border-radius:18px}}
 .gem-mini{font-size:.8rem;min-height:36px;padding:.3rem .6rem;white-space:nowrap;color:var(--accent)}
+
+/* ---- Scroll and layout fixes (all screen sizes) ---- */
+/* Gentle snapping: a bit lines up when you stop, without fighting the scroll or hiding the header. */
+.bits-feed{scroll-snap-type:y proximity}
+html:has(.bits-feed){scroll-snap-type:none}
+.bit{scroll-snap-align:start;min-height:auto;scroll-margin-top:calc(118px + env(safe-area-inset-top))}
+.bits-head{z-index:6}
+/* The header always stays under the top bar, on every screen. */
+.bits-head{position:sticky!important;top:calc(52px + env(safe-area-inset-top))}
+/* Nothing hides behind the bottom tab bar on phones; the floating Gemini button sits above it. */
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+@media(min-width:900px){main{padding-bottom:3rem}.gem-fab{bottom:1.5rem;right:1.5rem}}
+@media(max-width:899px){.gem-fab{bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* The Fact card sits below the sticky header, never inside it. */
+.bits-head > .fact-card{display:none}

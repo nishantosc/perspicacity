@@ -123,7 +123,7 @@ export async function bitsView(root, modeArg) {
   const stats = h('div', { class: 'muted tiny bits-stats' });
   const wildBtn = h('button', { class: 'btn bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
   const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), h('div', { class: 'row' }, wildBtn, randomBtn)), chips, stats);
-  import('./fun.js').then(m => m.factCard()).then(card => head.append(card)).catch(() => { });
+  import('./fun.js').then(m => m.factCard()).then(card => head.after(card)).catch(() => { });
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
   root.append(head, feed);
   let deck = [], io = null, onScroll = null;
