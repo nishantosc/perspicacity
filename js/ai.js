@@ -23,7 +23,11 @@ function explain(status, msg) {
 }
 
 async function http(url, init, headers) {
-  const r = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...headers } });
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+  let r;
+  try { r = await fetch(url, { ...init, signal: ctl.signal, headers: { 'Content-Type': 'application/json', ...headers } }); }
+  catch (err) { const e = new Error(err.name === 'AbortError' ? 'Gemini took too long to answer (over 20 seconds).' : 'Could not reach Gemini. Check your connection.'); e.status = 0; throw e; }
+  finally { clearTimeout(timer); }
   if (!r.ok) {
     let msg = ''; try { const j = await r.json(); msg = (Array.isArray(j) ? j[0] : j).error?.message || ''; } catch { }
     const e = new Error(explain(r.status, msg) + (msg ? ` Google said: "${msg.slice(0, 140)}"` : '')); e.status = r.status; throw e;
@@ -93,8 +97,9 @@ export async function ask(prompt) {
       return text;
     } catch (e) {
       lastErr = lastErr || e;
-      if (![404, 400, 403].includes(e.status)) break; // quota or network problems are not model problems
-      if (e.status !== 404 && !/no longer available|not found|not supported/i.test(e.message)) break;
+      // Retired, overloaded, rate-limited or slow models: move on to the next one. A bad key is not a model problem.
+      const retry = [0, 404, 429, 500, 502, 503, 504].includes(e.status) || /no longer available|not found|not supported|high demand|overloaded/i.test(e.message);
+      if (!retry) break;
     }
   }
   throw lastErr;
@@ -151,7 +156,7 @@ const topicOf = src => clip(typeof src === 'function' ? src() : src);
 export function geminiPanel(src) {
   const out = h('div', { class: 'gem-out small pre', 'aria-live': 'polite' });
   const run = async prompt => {
-    out.replaceChildren(h('p', { class: 'muted' }, 'Thinking…'));
+    out.replaceChildren(h('p', { class: 'muted' }, `Thinking with ${activeModel()}… (switches model automatically if busy)`));
     try { out.replaceChildren(h('div', { html: md(await ask(prompt)) })); }
     catch (e) { out.replaceChildren(h('p', { class: 'bad' }, e.message)); }
   };
