@@ -119,9 +119,9 @@ export async function bitsView(root, modeArg) {
   let mode = modeArg || sessionStorage.getItem('pp.bitsMode') || 'for';
   const all = [...await pool(), ...await onThisDay()];
   const chips = h('div', { class: 'bits-modes', role: 'tablist' });
-  const randomBtn = h('button', { class: 'btn primary bits-random', onclick: () => randomVideos(all) }, icon('dice-5'), 'Random video');
+  const randomBtn = h('button', { class: 'btn small primary bits-random', onclick: () => randomVideos(all) }, icon('dice-5'), 'Random video');
   const stats = h('div', { class: 'muted tiny bits-stats' });
-  const wildBtn = h('button', { class: 'btn bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
+  const wildBtn = h('button', { class: 'btn small bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
   const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), h('div', { class: 'row' }, wildBtn, randomBtn)), chips, stats);
   import('./fun.js').then(m => m.factCard()).then(card => head.after(card)).catch(() => { });
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });

@@ -22,23 +22,29 @@ function explain(status, msg) {
   return `Gemini returned an error (${status}). ${msg || ''}`.trim();
 }
 
-async function request(path, opts = {}) {
-  const key = geminiKey();
-  if (!key) throw new Error('Paste your Gemini key first.');
-  const r = await fetch(API + path, { ...opts, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key } });
+async function http(url, init, headers) {
+  const r = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...headers } });
   if (!r.ok) {
-    let msg = ''; try { msg = (await r.json()).error?.message || ''; } catch { }
-    const e = new Error(explain(r.status, msg)); e.status = r.status; throw e;
+    let msg = ''; try { const j = await r.json(); msg = (Array.isArray(j) ? j[0] : j).error?.message || ''; } catch { }
+    const e = new Error(explain(r.status, msg) + (msg ? ` Google said: "${msg.slice(0, 140)}"` : '')); e.status = r.status; throw e;
   }
   return r.json();
 }
+const needKey = () => { if (!geminiKey()) throw new Error('Paste your Gemini key first.'); };
+// Same style of endpoint your Chrome side panel uses (OpenAI-compatible), then Google's native one as a fallback.
+const viaOpenAI = (path, init) => http(`${API}/openai${path}`, init, { Authorization: 'Bearer ' + geminiKey() });
+const viaNative = (path, init) => http(`${API}${path}`, init, { 'x-goog-api-key': geminiKey() });
 
 // Ask Google which models this key can use, so nothing is guessed.
 export async function listModels() {
-  const j = await request('/models');
-  const names = (j.models || [])
-    .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
-    .map(m => m.name.replace(/^models\//, ''));
+  needKey();
+  let ids;
+  try { ids = ((await viaOpenAI('/models')).data || []).map(m => m.id); }
+  catch (e1) {
+    try { const j = await viaNative('/models'); ids = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name); }
+    catch { throw e1; }
+  }
+  const names = ids.map(n => n.replace(/^models\//, '')).filter(n => /^gemini/.test(n) && !/embed|tts|image|aqa/.test(n));
   localStorage.setItem(MODELS, JSON.stringify(names));
   return names;
 }
@@ -57,8 +63,17 @@ export async function ask(prompt) {
   if (!model) throw new Error('No model selected yet. Open Gemini settings and press Save & test.');
   const c = cache(), ck = model + '|' + prompt;
   if (c[ck]) return c[ck];
-  const j = await request(`/models/${model}:generateContent`, { method: 'POST', body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
-  const text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+  needKey();
+  let text = '';
+  try {
+    const j = await viaOpenAI('/chat/completions', { method: 'POST', body: JSON.stringify({ model, messages: [{ role: 'user', content: prompt }] }) });
+    text = (j.choices?.[0]?.message?.content || '').trim();
+  } catch (e1) {
+    try {
+      const j = await viaNative(`/models/${model}:generateContent`, { method: 'POST', body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
+      text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+    } catch { throw e1; }
+  }
   if (!text) throw new Error('Gemini sent an empty answer. Try again, or choose another model.');
   const next = cache(); next[ck] = text;
   const ks = Object.keys(next); if (ks.length > 400) delete next[ks[0]];
@@ -176,5 +191,4 @@ export function initGemini() {
   document.body.append(fab);
   document.addEventListener('selectionchange', () => { fab.textContent = selectionText().length > 2 ? '✦ Explain selection' : '✦ Ask Gemini'; });
   document.getElementById('gem-top')?.addEventListener('click', () => openGeminiSheet(() => selectionText() || pageText()));
-  setTimeout(keyPopup, 1200);
 }
