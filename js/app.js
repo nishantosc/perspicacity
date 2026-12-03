@@ -101,6 +101,16 @@ applyTheme();
 render();
 initGemini();
 watchReadAloud(main);
+// Scrolling down hides the dock and the Gemini button so they never cover what you are reading; scrolling up brings them back.
+{
+  let last = scrollY, hidden = false;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (!hidden && y > last + 8 && y > 140) { document.body.classList.add('chrome-hidden'); hidden = true; }
+    else if (hidden && (y < last - 8 || y < 90)) { document.body.classList.remove('chrome-hidden'); hidden = false; }
+    last = y;
+  }, { passive: true });
+}
 initReadBar();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(reg => {

@@ -50,7 +50,7 @@ export function decorate(root) {
     if (el.querySelector('.ra-btn, .listen-bar, .bit-side') || el.querySelector(':scope .card')) return;
     if (contentText(el).length < 90) return;
     el.classList.add('ra-host');
-    el.append(readAloudButton(() => contentText(el)));
+    el.prepend(readAloudButton(() => contentText(el)));
   });
 }
 

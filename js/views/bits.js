@@ -204,10 +204,8 @@ function shell(b, kind, ic, onDone, ...body) {
     h('button', { class: 'btn small primary', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Remembered'));
   else if (!s?.done) footer.append(h('button', { class: 'btn small bit-done', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Got it'));
   art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id); finish(); } };
-  art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag),
-    h('div', { class: 'bit-body stack' }, ...body), footer,
-    h('div', { class: 'bit-side' }, save, say, ask),
-    h('div', { class: 'bit-swipe muted tiny' }, icon('chevrons-up'), ' swipe'));
+  art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag, h('div', { class: 'bit-side' }, save, say, ask)),
+    h('div', { class: 'bit-body stack' }, ...body), footer);
   return art;
 }
 
