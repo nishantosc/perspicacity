@@ -59,7 +59,7 @@ async function buildPool() {
   toys.forEach(t => out.push({ type: 'toy', id: 'ty:' + t.id, field: t.field, t }));
   tl.forEach((e, i) => out.push({ type: 'moment', id: 'tl:' + e.year + ':' + i, field: e.field, e }));
   wiki.forEach(w => out.push({ type: 'wiki', id: 'wk:' + w.t, field: w.field, w }));
-  (feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: f }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0 }, f.field, 'Fresh this week'));
+  dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: f }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0 }, f.field, 'Fresh this week'));
   const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
   ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (!flagged.has(id)) out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n }); });
   return out;
@@ -79,16 +79,41 @@ async function onThisDay() {
 }
 
 // ---------- Ordering ----------
-const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
+const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
 const TYPES = { fresh: ['article', 'note'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card', 'note'], stories: ['story'] };
+// Fresh is split into topic sections; the choice is remembered for the session.
+const FRESH_GROUPS = [['all', 'All'], ['today', 'Today'], ['tech', 'Tech & AI'], ['science', 'Science & space'], ['money', 'Money & world'], ['culture', 'Ideas & culture']];
+let freshSub = sessionStorage.getItem('pp.freshSub') || 'all';
+const groupOf = b => {
+  if (['Word of the day', 'Image of the day', 'Daily brief'].includes(b.a?.kind)) return 'today';
+  if (['ai', 'systems', 'cloud', 'security'].includes(b.field)) return 'tech';
+  if (['space', 'biotech', 'energy', 'math', 'health'].includes(b.field)) return 'science';
+  if (['finance', 'money', 'econ'].includes(b.field)) return 'money';
+  return 'culture';
+};
+const inGroup = b => freshSub === 'all' || groupOf(b) === freshSub;
+const kindOf = b => b.id.startsWith('gn:') ? 'g' + b.type : b.type; // AI-written bits are weighted separately so they surface more
+// Only the newest Word of the day and the newest two Images of the day are kept, so the feed is not full of them.
+// For you only shows feed items from trusted sources (or an item flagged as a major headline); everything else lives in Fresh.
+const TRUSTED = new Set(['Merriam-Webster Word of the Day', 'NASA Image of the Day']);
+const forYouOk = b => b.type !== 'article' || TRUSTED.has(b.a?.source) || b.a?.major === true;
+function dedupeDaily(items) {
+  const sorted = [...items].sort((a, b) => (b.published || '').localeCompare(a.published || '') || (TRUSTED.has(b.source) ? 1 : 0) - (TRUSTED.has(a.source) ? 1 : 0) || (b.audio ? 1 : 0) - (a.audio ? 1 : 0));
+  const left = { 'Word of the day': 1, 'Image of the day': 2 };
+  return sorted.filter(i => { if (!(i.kind in left)) return true; if (left[i.kind] <= 0) return false; left[i.kind]--; return true; });
+}
 function arrange(all, mode) {
   const saved = store.get().savedBits || {};
   if (mode === 'saved') return all.filter(b => saved[b.id]);
   if (mode === 'review') return shuffle(all.filter(b => isDue(stateOf(b.id))));
-  const items = TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type)) : all;
+  const base = mode === 'ai' ? all.filter(b => b.id.startsWith('gn:')) : TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type)) : all;
+  const items = mode === 'for' ? base.filter(forYouOk) : base;
   const stamp = b => (b.a?.published || b.published || '');
+  if (mode === 'ai') { // everything the nightly factory wrote, newest first
+    return items.filter(b => { const s = stateOf(b.id); return !s?.done || isDue(s); }).sort((x, y) => y.id.localeCompare(x.id));
+  }
   if (mode === 'fresh') {
-    const live = items.filter(b => { const s = stateOf(b.id); return !s?.done || isDue(s); });
+    const live = items.filter(b => { const s = stateOf(b.id); return (!s?.done || isDue(s)) && inGroup(b); });
     const special = b => ['Word of the day', 'Image of the day'].includes(b.a?.kind) ? 1 : 0;
     return live.sort((x, y) => special(y) - special(x) || stamp(y).localeCompare(stamp(x)));
   }
@@ -109,15 +134,15 @@ function arrange(all, mode) {
   if (mode === 'for') {
     // Today's special items (Word of the day, Image of the day) come first so they are never missed.
     const week = new Date(Date.now() - 4 * 864e5).toISOString();
-    const specials = out.filter(b => b.type === 'article' && ['Word of the day', 'Image of the day'].includes(b.a?.kind) && stamp(b) > week).sort((x, y) => stamp(y).localeCompare(stamp(x))).slice(0, 3);
+    const specials = out.filter(b => b.type === 'article' && ['Word of the day', 'Image of the day'].includes(b.a?.kind) && stamp(b) > week).sort((x, y) => stamp(y).localeCompare(stamp(x))).slice(0, 2);
     return [...specials, ...out.filter(b => !specials.includes(b))];
   }
   return out;
 }
 function weave(items) {
-  const weights = { spark: 4, note: 3, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1 };
+  const weights = { gnote: 6, gspark: 3, spark: 4, note: 3, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1 };
   const q = {};
-  for (const b of shuffle(items)) (q[b.type] ||= []).push(b);
+  for (const b of shuffle(items)) (q[kindOf(b)] ||= []).push(b);
   const bag = Object.entries(weights).flatMap(([k, n]) => Array(n).fill(k));
   const out = []; let guard = 0, last = '';
   while (guard++ < 20000 && Object.values(q).some(a => a.length)) {
@@ -137,10 +162,22 @@ export async function bitsView(root, modeArg) {
   const randomBtn = h('button', { class: 'btn small primary bits-random', onclick: () => randomVideos(all) }, icon('dice-5'), 'Random video');
   const stats = h('div', { class: 'muted tiny bits-stats' });
   const wildBtn = h('button', { class: 'btn small bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
-  const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), h('div', { class: 'row' }, wildBtn, randomBtn)), chips, stats);
+  const subs = h('div', { class: 'bits-subs', role: 'tablist', 'aria-label': 'Fresh sections' });
+  const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), h('div', { class: 'row' }, wildBtn, randomBtn)), chips, subs, stats);
   import('./fun.js').then(m => m.factCard()).then(card => head.after(card)).catch(() => { });
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
   root.append(head, feed);
+  // Reels-style navigation: up/down buttons on the laptop, and the arrow keys or J and K.
+  const cards = () => [...feed.querySelectorAll('.bit')];
+  const current = () => { const mid = innerHeight / 2; let best = 0, bd = Infinity; cards().forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
+  const step = n => { const cs = cards(); cs[Math.max(0, Math.min(cs.length - 1, current() + n))]?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  root.append(h('div', { class: 'reel-nav' }, h('button', { class: 'btn', 'aria-label': 'Previous card', onclick: () => step(-1) }, icon('chevron-up')), h('button', { class: 'btn', 'aria-label': 'Next card', onclick: () => step(1) }, icon('chevron-down'))));
+  const onReelKey = e => {
+    if (!root.isConnected) { removeEventListener('keydown', onReelKey); return; }
+    if (e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); step(1); } else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); step(-1); }
+  };
+  addEventListener('keydown', onReelKey);
   let deck = [], io = null, onScroll = null;
 
   const drawStats = () => {
@@ -150,8 +187,9 @@ export async function bitsView(root, modeArg) {
   };
   const drawChips = () => chips.replaceChildren(...MODES.map(([k, ic, label]) => h('button', { class: 'chip-btn' + (k === mode ? ' on' : ''), role: 'tab', 'aria-selected': k === mode, onclick: () => { mode = k; sessionStorage.setItem('pp.bitsMode', k); start(); } }, icon(ic), label)));
 
+  const drawSubs = () => { subs.hidden = mode !== 'fresh'; subs.replaceChildren(...(mode === 'fresh' ? FRESH_GROUPS.map(([k, label]) => h('button', { class: 'sub-btn' + (k === freshSub ? ' on' : ''), role: 'tab', 'aria-selected': k === freshSub, onclick: () => { freshSub = k; sessionStorage.setItem('pp.freshSub', k); start(); } }, label)) : [])); };
   function start() {
-    drawChips(); drawStats();
+    drawChips(); drawSubs(); drawStats();
     io?.disconnect(); feed.replaceChildren(); scrollTo({ top: 0 });
     deck = arrange(all, mode);
     if (!deck.length) {
@@ -238,6 +276,11 @@ function quiz(q, options, answer, why, onAnswered, source) {
 const JUNK = /skip to content|contact us|subscribe|sign up|cookie|all topics|rss/i;
 const cleanText = a => (a.text && !JUNK.test(a.text.slice(0, 400))) ? a.text : (a.summary || '');
 
+function openLightbox(src) {
+  const box = h('div', { class: 'lightbox', role: 'dialog', 'aria-label': 'Image', onclick: () => box.remove() }, h('img', { src, alt: '' }), h('button', { class: 'btn small lightbox-x', 'aria-label': 'Close' }, '✕'));
+  document.body.append(box);
+}
+
 function render(b, onDone) {
   let el;
   const done = () => el._finish();
@@ -270,7 +313,7 @@ function render(b, onDone) {
       });
       break;
     }
-    case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: '', loading: 'lazy' }) : null,
+    case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: b.a.title || '', loading: 'lazy', title: 'Tap to view full screen', onclick: e => openLightbox(e.currentTarget.src) }) : null,
       h('p', { class: 'bit-big' }, b.a.title), (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
       h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`)); break;
     case 'note': {

@@ -450,3 +450,60 @@ body.chrome-hidden .gdrawer{bottom:calc(14px + env(safe-area-inset-bottom))}
 .gem-compact .gem-btns .btn{flex:0 1 auto;min-height:34px;padding:.3rem .7rem;font-size:.85rem}
 .gem-actions-row{flex-wrap:wrap}
 .gem-out{max-height:55vh}
+
+/* ================= Design system v3: readable, modern, reels-style ================= */
+/* Readability: cooler, brighter text, a calmer grey for secondary text, a lighter teal for text, solid cards */
+:root{--accent-text:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a0e13;--surface:#111821;--surface-2:#192230;--text:#f1f4f8;--muted:#a9b4c1;--border:rgba(255,255,255,.1);--accent:#2dd4bf;--accent-text:#7de9da;--on-accent:#04211d;--accent-soft:#12302c}}
+:root[data-theme=dark]{--bg:#0a0e13;--surface:#111821;--surface-2:#192230;--text:#f1f4f8;--muted:#a9b4c1;--border:rgba(255,255,255,.1);--accent:#2dd4bf;--accent-text:#7de9da;--on-accent:#04211d;--accent-soft:#12302c}
+:root[data-theme=light]{--bg:#f4f6f8;--surface:#ffffff;--surface-2:#e9edf1;--text:#10151b;--muted:#4a5663;--accent:#0d6e66;--accent-text:#0b5e57;--on-accent:#ffffff;--accent-soft:#dcf3ef;--border:rgba(0,0,0,.12)}
+body{font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{letter-spacing:-.012em;line-height:1.25}
+a{color:var(--accent-text)}.accent,.chip{color:var(--accent-text)}
+.bit-kind{color:color-mix(in srgb,var(--hue) 55%,var(--text))}
+.bit-tag.new{color:var(--accent-text)}
+.bit-tag.wait{color:color-mix(in srgb,#e8a900 60%,var(--text))}
+.bit-tag.review{color:color-mix(in srgb,var(--good) 60%,var(--text))}
+.chip-btn.on{color:var(--on-accent,#fff)}
+/* Cards: solid, softly lit, rounded */
+.card,.bit{background:var(--surface)!important;border:1px solid var(--border);border-radius:24px;color:var(--text);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 24px 48px -30px rgba(0,0,0,.75)}
+.bit{background:linear-gradient(165deg,color-mix(in srgb,var(--hue) 9%,var(--surface)),var(--surface))!important;border-color:color-mix(in srgb,var(--hue) 26%,var(--border))}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(130% 90% at 50% -10%,transparent 45%,rgba(0,0,0,.28))}
+/* Reels: every bit is one full-screen card and the feed snaps from card to card */
+html:has(.bits-view){scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.bits-view .bits-head{scroll-snap-align:start}
+.bits-view .bit{min-height:calc(100dvh - 124px);justify-content:center;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:10px;margin-bottom:14px;padding:1.2rem 1.3rem 1.3rem;animation:bitIn .55s cubic-bezier(.2,.8,.2,1) both}
+.bits-view .bit-big{font-size:clamp(1.35rem,5.2vw,1.9rem);line-height:1.35}
+.bits-view .bit-body p.small{font-size:1rem}
+@keyframes bitIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+/* Images are shown whole, never cropped, and open full screen on tap */
+.bit-img{width:100%;height:auto;max-height:62vh;object-fit:contain;cursor:zoom-in;border-radius:16px;background:var(--surface-2)}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(5,8,12,.94);display:grid;place-items:center;cursor:zoom-out;animation:fade .2s}
+.lightbox img{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:12px}
+.lightbox-x{position:fixed;top:14px;right:14px}
+/* Fresh sections */
+.bits-subs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:.1rem 0}
+.bits-subs::-webkit-scrollbar{display:none}.bits-subs[hidden]{display:none}
+.sub-btn{flex:none;font:inherit;font-size:.82rem;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.sub-btn.on{background:var(--accent-soft);color:var(--accent-text);border-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+/* Interaction: tabs, buttons, dock and cards respond to touch and hover */
+.chip-btn{border-radius:12px;padding:.42rem .9rem;transition:transform .15s,background .2s,color .2s,box-shadow .2s}
+.chip-btn:hover{transform:translateY(-1px)}.chip-btn:active{transform:scale(.96)}
+.chip-btn.on{background:var(--accent);box-shadow:0 10px 24px -12px var(--accent)}
+.btn{transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}.btn:active{transform:scale(.97)}
+.btn.primary{box-shadow:0 10px 26px -14px var(--accent)}
+.card{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+a.card:hover,.track-card:hover{transform:translateY(-3px)}
+.tabbar a{transition:color .2s,background .2s,transform .15s}.tabbar a:active{transform:scale(.92)}
+.tabbar a.active{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-text);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}
+/* Laptop: a centred reel column, bigger type, and up/down buttons (or arrow keys, J and K) */
+.reel-nav{display:none}
+@media(min-width:900px){
+  .bits-view .bit{max-width:700px;margin-left:auto;margin-right:auto;min-height:calc(100dvh - 150px);padding:1.6rem 1.8rem 1.7rem}
+  .bits-view .bit-big{font-size:clamp(1.6rem,2.2vw,2.1rem)}
+  .bits-view .bit-body p.small{font-size:1.06rem}
+  .reel-nav{position:fixed;right:max(1rem,calc((100vw - 760px)/2 - 78px));top:50%;transform:translateY(-50%);display:grid;gap:.55rem;justify-items:center;z-index:15}
+  .reel-nav .btn{width:48px;height:48px;border-radius:50%;padding:0}
+  .reel-nav::after{content:"J / K";font-size:.68rem;letter-spacing:.08em;color:var(--muted)}
+}
+.reduce-motion .bits-view .bit{animation:none}

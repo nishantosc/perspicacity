@@ -82,4 +82,4 @@ export const FIELDS = {
   philosophy: { name: 'Philosophy', icon: 'scale', hue: 'var(--f-philosophy)' },
   design: { name: 'Design', icon: 'palette', hue: 'var(--f-design)' },
 };
-export const fieldChip = f => h('span', { class: 'chip', style: { background: 'color-mix(in srgb, ' + (FIELDS[f]?.hue || 'var(--accent)') + ' 16%, transparent)', color: FIELDS[f]?.hue || 'var(--accent)' } }, icon(FIELDS[f]?.icon || 'point'), FIELDS[f]?.name || f);
+export const fieldChip = f => h('span', { class: 'chip', style: { background: 'color-mix(in srgb, ' + (FIELDS[f]?.hue || 'var(--accent)') + ' 16%, transparent)', color: 'color-mix(in srgb, ' + (FIELDS[f]?.hue || 'var(--accent)') + ' 55%, var(--text))' } }, icon(FIELDS[f]?.icon || 'point'), FIELDS[f]?.name || f);
