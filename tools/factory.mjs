@@ -25,7 +25,7 @@ let calls = 0, models = [];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function http(url, body, headers) {
   const r = await fetch(url, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', ...headers }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(60000) });
-  if (!r.ok) { const e = new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 160)}`); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 700)}`); e.status = r.status; throw e; }
   return r.json();
 }
 const version = n => parseFloat((n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]);
@@ -49,15 +49,27 @@ async function generate(model, prompt, grounded) {
   return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
 }
 // Walks the models until one answers. Every attempt counts against the call budget.
+const PACE_MS = Number(process.env.FACTORY_PACE_MS) || 4000;
+let dailyQuotaHit = false;
 async function ask(prompt, { kind, grounded } = {}) {
   if (FAKE) return fake(kind, prompt);
+  if (dailyQuotaHit) throw new Error('daily quota used up (budget)');
   if (!models.length) models = await pickModels();
   let lastErr;
-  for (const model of models.slice(0, 4)) {
-    if (calls >= MAX_CALLS) throw new Error('call budget used up');
-    calls++;
-    try { return await generate(model, prompt, grounded); }
-    catch (e) { lastErr = e; if (![0, 404, 429, 500, 502, 503, 504].includes(e.status) && !/AbortError|timeout/i.test(String(e))) throw e; await sleep(1500); }
+  for (const model of models.slice(0, 3)) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (calls >= MAX_CALLS) throw new Error('call budget used up');
+      calls++;
+      await sleep(PACE_MS); // stay under the free per-minute limit
+      try { return await generate(model, prompt, grounded); }
+      catch (e) {
+        lastErr = e;
+        if (e.status === 429 && /PerDay|per day/i.test(e.message)) { dailyQuotaHit = true; throw new Error('daily quota used up (budget)'); }
+        if (e.status === 429 && attempt === 0) { await sleep(25000); continue; } // a per-minute limit: wait, then retry this model once
+        if (![0, 404, 429, 500, 502, 503, 504].includes(e.status) && !/AbortError|timeout/i.test(String(e))) throw e;
+        break; // try the next model
+      }
+    }
   }
   throw lastErr || new Error('no model answered');
 }
@@ -120,15 +132,27 @@ ${src.map((x, i) => `Source ${i}: ${x.title}. ${x.text}`).join('\n')}`;
 
 // ---------- stage 3: newest feed articles become bits (grounded with Google Search) ----------
 async function fromFeed() {
-  const items = (readJSON(join(data, 'feed.json'), { items: [] }).items || []).filter(i => i.type === 'article' && !index.done.includes(i.url)).slice(0, 6);
+  const items = (readJSON(join(data, 'feed.json'), { items: [] }).items || []).filter(i => i.type === 'article' && !index.done.includes(i.url)).slice(0, 8);
   const out = [];
+  let searched = 0, searchBlocked = false;
   for (const it of items) {
+    const source = (it.text || it.summary || '').slice(0, 1500);
+    if (!source && (searchBlocked || searched >= 3)) continue; // Google Search lookups are limited on the free tier
     try {
-      const text = await ask(`Use Google Search to find what this article reports: "${it.title}" (${it.url}). Write ONE short, vivid learning bit about it as JSON: {"type":"note","kind":"Fresh","title":"max 80 characters","body":"2 short paragraphs, 40-100 words"}. Only include facts you can ground in what you find. If you cannot verify it, return {"skip":true}.`, { kind: 'feed', grounded: true });
-      const j = parse(text);
+      const prompt = source
+        ? `Write ONE short, vivid learning bit about this article, using ONLY the text provided. Return JSON: {"type":"note","kind":"Fresh","title":"max 80 characters","body":"2 short paragraphs, 40-100 words"}. Do not add facts that are not in the text.
+Title: ${it.title}
+Text: ${source}`
+        : `Use Google Search to find what this article reports: "${it.title}" (${it.url}). Write ONE short, vivid learning bit about it as JSON: {"type":"note","kind":"Fresh","title":"max 80 characters","body":"2 short paragraphs, 40-100 words"}. Only include facts you can ground in what you find. If you cannot verify it, return {"skip":true}.`;
+      if (!source) searched++;
+      const j = parse(await ask(prompt, { kind: 'feed', grounded: !source }));
       if (j && !j.skip) { const c = clean({ ...j, type: 'note' }, it.field || 'ideas'); if (c) { c.n.source = { title: it.source || 'Source', url: it.url }; out.push(c); } }
       index.done.push(it.url);
-    } catch (e) { console.warn('feed item skipped:', it.title, '-', e.message); if (/budget/.test(e.message)) break; }
+    } catch (e) {
+      console.warn('feed item skipped:', it.title, '-', String(e.message).slice(0, 120));
+      if (/budget/.test(e.message)) break;
+      if (!source && /429/.test(e.message)) searchBlocked = true;
+    }
   }
   return fresh(out);
 }

@@ -25,6 +25,14 @@ jobs:
       - name: Content factory (skipped until the GEMINI_API_KEY secret is added)
         if: ${{ env.GEMINI_API_KEY != '' }}
         run: node tools/factory.mjs
+      - name: Keep a copy of the new bits (so nothing is lost if saving to the repo fails)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-bits
+          path: data/generated
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Commit and push (merges safely if the repo changed while this ran)
         run: |
           git config user.name "perspicacity-bot"
