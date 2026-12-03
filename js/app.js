@@ -1,4 +1,4 @@
-import { h, icon } from './util.js';
+import { h, icon, toast } from './util.js';
 import { store } from './store.js';
 import { stopAllVideos } from './components.js';
 import { initGemini } from './ai.js';
@@ -112,6 +112,8 @@ watchReadAloud(main);
   }, { passive: true });
 }
 initReadBar();
+let warnedFull = false;
+addEventListener('storagefull', () => { if (warnedFull) return; warnedFull = true; toast('Your browser storage is full, so progress may not save. Export a backup in Settings.'); });
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(reg => {
   const offer = () => {

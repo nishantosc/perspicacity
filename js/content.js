@@ -37,6 +37,13 @@ export async function stories() { return (await part('stories', 'stories')).flat
 export async function shorts() { return (await part('shorts', 'shorts')).flatMap(f => (f.shorts || []).map(x => ({ ...x, field: f.field }))); }
 export async function wiki() { return (await part('wiki', 'wiki')).flatMap(f => (f.topics || []).map(x => ({ ...x, field: f.field }))); }
 export async function timeline() { const b = await bundle(); if (b) return b.timeline || []; const ix = await index(); return ix.timeline ? (await safe('data/timeline.json')) || [] : []; }
+// Nightly bits written by the content factory: one small file per night, newest first, loaded lazily.
+export async function generated() {
+  const ix = await safe('data/generated/index.json');
+  const files = (ix?.files || []).slice(-60).reverse();
+  const shards = await Promise.all(files.map(f => safe('data/generated/' + f)));
+  return shards.flatMap(sh => sh?.bits || []);
+}
 export async function feed() { const ix = await index(); return (ix.feed && await safe('data/feed.json')) || { updated: null, items: [] }; }
 
 // Flatten a track into an ordered list of days with stable keys.

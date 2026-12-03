@@ -31,7 +31,11 @@ async function videoSeconds(id) {
   } catch { durations.set(id, null); }
   return durations.get(id);
 }
-for (const c of channels) {
+// RSS_ONLY=1 refreshes just the articles and keeps the videos already in feed.json (much faster).
+if (process.env.RSS_ONLY) {
+  try { items.push(...(JSON.parse(readFileSync(join(data, 'feed.json'), 'utf8')).items || []).filter(i => i.type !== 'article')); } catch { }
+}
+for (const c of (process.env.RSS_ONLY ? [] : channels)) {
   try {
     const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${c.channelId}`, { headers: { 'user-agent': 'perspicacity-feed/1.0' } });
     if (!res.ok) { console.warn(`skip ${c.title}: HTTP ${res.status}`); continue; }
@@ -60,16 +64,20 @@ if (existsSync(rssFile)) for (const src of JSON.parse(readFileSync(rssFile, 'utf
     const res = await fetch(src.url, { headers: { 'user-agent': 'perspicacity-feed/1.0' } });
     if (!res.ok) { console.warn(`skip ${src.title}: HTTP ${res.status}`); continue; }
     const xml = await res.text();
-    const blocks = [...xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/g)].map(m => m[0]).slice(0, 4);
+    const blocks = [...xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/g)].map(m => m[0]).slice(0, src.count || 4);
     for (const b of blocks) {
       const title = strip(b.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]);
       const link = b.match(/<link[^>]*href="([^"]+)"/)?.[1] || strip(b.match(/<link>([\s\S]*?)<\/link>/)?.[1]);
       const date = strip(b.match(/<(pubDate|published|updated|dc:date)>([\s\S]*?)<\/\1>/)?.[2]);
       const summary = strip(b.match(/<(description|summary|content)[^>]*>([\s\S]*?)<\/\1>/)?.[2]).slice(0, 280);
       const img = b.match(/<media:(?:content|thumbnail)[^>]*url="([^"]+)"/)?.[1] || b.match(/<enclosure[^>]*url="([^"]+\.(?:jpg|jpeg|png|webp))"/i)?.[1] || null;
+      // Richer items: the full text when the feed carries it, an audio file when there is one (Word of the Day).
+      const audio = b.match(/<enclosure[^>]*url="([^"]+)"[^>]*type="audio/i)?.[1] || null;
+      const full = strip(b.match(/<content:encoded[^>]*>([^]*?)<[/]content:encoded>/)?.[1] || b.match(/<content[^>]*>([^]*?)<[/]content>/)?.[1] || b.match(/<description[^>]*>([^]*?)<[/]description>/)?.[1]);
+      const text = full.length > summary.length + 80 ? full.slice(0, 1400) : '';
       const t = Date.parse(date);
       if (!title || !link || (t && t < cutoff)) continue;
-      items.push({ type: 'article', id: 'a-' + Buffer.from(link).toString('base64url').slice(-24), field: src.field, source: src.title, title, url: link, summary, image: img, published: t ? new Date(t).toISOString() : '2000-01-01T00:00:00.000Z' });
+      items.push({ type: 'article', id: 'a-' + Buffer.from(link).toString('base64url').slice(-24), field: src.field, source: src.title, title, url: link, summary, image: img, audio, text, kind: src.kind || '', published: t ? new Date(t).toISOString() : '2000-01-01T00:00:00.000Z' });
     }
   } catch (err) { console.warn(`skip ${src.title}: ${err.message}`); }
 }

@@ -11,6 +11,7 @@ export const geminiKey = () => localStorage.getItem(KEY) || '';
 export const geminiModel = () => localStorage.getItem(MODEL) || '';
 export const cachedModels = () => JSON.parse(localStorage.getItem(MODELS) || '[]');
 export const ttsModels = () => JSON.parse(localStorage.getItem('pp.gemini.tts') || '[]');
+export const callsToday = () => { try { const u = JSON.parse(localStorage.getItem('pp.gemini.usage') || '{}'); return u.d === new Date().toISOString().slice(0, 10) ? u.n : 0; } catch { return 0; } };
 export function setGeminiKey(k) { k && k.trim() ? localStorage.setItem(KEY, k.trim()) : localStorage.removeItem(KEY); }
 export function setGeminiModel(m) { m && m.trim() ? localStorage.setItem(MODEL, m.trim()) : localStorage.removeItem(MODEL); }
 const cache = () => JSON.parse(localStorage.getItem(CACHE) || '{}');
@@ -97,6 +98,7 @@ async function generate(model, input) {
     } catch { throw e1; }
   }
   if (!text) throw new Error('Gemini sent an empty answer. Try again, or choose another model.');
+  try { const d = new Date().toISOString().slice(0, 10), u = JSON.parse(localStorage.getItem('pp.gemini.usage') || '{}'); localStorage.setItem('pp.gemini.usage', JSON.stringify({ d, n: (u.d === d ? u.n : 0) + 1 })); } catch { }
   return text;
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -142,7 +144,7 @@ export function settingsBlock(onChange) {
   const draw = (msg, tone) => {
     const names = cachedModels(), current = geminiModel() || pickModel(names);
     const keyIn = h('input', { type: 'password', placeholder: geminiKey() ? 'Key saved. Paste a new one to replace it' : 'Paste your Gemini API key', autocomplete: 'off', 'aria-label': 'Gemini API key' });
-    const status = h('p', { class: 'gem-status small ' + (tone || 'muted') }, msg || (geminiKey() ? `Connected key. Using ${current || 'no model yet'}.` : 'No key saved yet. Your key stays on this device.'));
+    const status = h('p', { class: 'gem-status small ' + (tone || 'muted') }, msg || (geminiKey() ? `Connected key. Using ${current || 'no model yet'} · ${callsToday()} calls today.` : 'No key saved yet. Your key stays on this device.'));
     const sel = h('select', { 'aria-label': 'Gemini model', onchange: e => { setGeminiModel(e.target.value); draw(`Model set to ${e.target.value}.`); } },
       (names.length ? names : [current || 'gemini-3.5-flash-lite']).map(n => h('option', { value: n, selected: n === current }, n)));
     const test = async () => {
@@ -180,6 +182,8 @@ export const BUTTONS = [
   ['Latest developments', 'What has changed recently on this topic? Give dated bullet points, and say when your knowledge may be out of date.', true],
   ['Quiz me', 'Write three multiple-choice questions (four options each, with the answer marked) that test understanding of this. Plain text, numbered.', false],
   ['Why it matters', 'Explain why this matters today and what it changed.', true],
+  ['Go deeper', 'Write a fresh mini-bit that goes one level deeper into the most interesting idea here: a catchy title, then 3 short sentences, then one question to wonder about.', false],
+  ['Go sideways', 'Write a fresh mini-bit about a surprising, well-established topic that is related to this but different: a catchy title, then 3 short sentences, then one question to wonder about.', false],
 ];
 const withContext = (instruction, text) => `${instruction}\n\nText from the app:\n"""\n${text}\n"""`;
 const topicOf = src => clip(typeof src === 'function' ? src() : src);

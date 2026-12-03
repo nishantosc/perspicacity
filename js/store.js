@@ -43,7 +43,7 @@ function load() {
   return DEFAULT();
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or blocked */ }
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { window.dispatchEvent(new Event('storagefull')); }
   listeners.forEach(fn => fn(state));
 }
 

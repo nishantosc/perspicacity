@@ -60,6 +60,8 @@ async function buildPool() {
   tl.forEach((e, i) => out.push({ type: 'moment', id: 'tl:' + e.year + ':' + i, field: e.field, e }));
   wiki.forEach(w => out.push({ type: 'wiki', id: 'wk:' + w.t, field: w.field, w }));
   (feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: f }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0 }, f.field, 'Fresh this week'));
+  const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
+  ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (!flagged.has(id)) out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n }); });
   return out;
 }
 const pool = () => (poolP ||= buildPool());
@@ -78,7 +80,7 @@ async function onThisDay() {
 
 // ---------- Ordering ----------
 const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
-const TYPES = { watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card'], stories: ['story'] };
+const TYPES = { watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card', 'note'], stories: ['story'] };
 function arrange(all, mode) {
   const saved = store.get().savedBits || {};
   if (mode === 'saved') return all.filter(b => saved[b.id]);
@@ -101,7 +103,7 @@ function arrange(all, mode) {
   return out;
 }
 function weave(items) {
-  const weights = { spark: 4, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1 };
+  const weights = { spark: 4, note: 3, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1 };
   const q = {};
   for (const b of shuffle(items)) (q[b.type] ||= []).push(b);
   const bag = Object.entries(weights).flatMap(([k, n]) => Array(n).fill(k));
@@ -252,9 +254,16 @@ function render(b, onDone) {
       });
       break;
     }
-    case 'article': el = shell(b, 'Fresh read', 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: '', loading: 'lazy' }) : null,
-      h('p', { class: 'bit-big' }, b.a.title), b.a.summary ? h('p', { class: 'small' }, b.a.summary) : null,
+    case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: '', loading: 'lazy' }) : null,
+      h('p', { class: 'bit-big' }, b.a.title), (b.a.text || b.a.summary) ? h('p', { class: 'small' }, b.a.text || b.a.summary) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
       h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`)); break;
+    case 'note': {
+      const flag = h('button', { class: 'btn ghost small', onclick: () => { const f = JSON.parse(localStorage.getItem('pp.flagged') || '[]'); f.push(b.id); localStorage.setItem('pp.flagged', JSON.stringify(f)); toast('Thanks, it will not show again'); el.remove(); } }, icon('flag'), 'Report wrong');
+      const paras = (b.n.body || '').split(String.fromCharCode(10)).map(t => t.trim()).filter(Boolean);
+      el = shell(b, b.n.kind || 'Fresh bit', 'sparkles', onDone, h('p', { class: 'bit-big' }, b.n.title), ...paras.map(t => h('p', { class: 'small', html: md(t) })),
+        b.n.source?.url ? h('a', { class: 'btn small', href: b.n.source.url, target: '_blank', rel: 'noopener' }, icon('external-link'), 'Source: ' + (b.n.source.title || 'read more')) : null,
+        h('p', { class: 'muted tiny' }, 'AI-written. ', flag)); break;
+    }
     case 'paper': el = shell(b, 'Landmark paper', 'file-text', onDone, h('p', { class: 'muted small' }, `${b.p.year} · ${b.p.authors}`), h('p', { class: 'bit-big' }, b.p.title), h('p', { html: md(b.p.hook) }),
       h('a', { class: 'btn primary', href: `#/paper/${b.p.id}` }, icon('book'), b.p.demo ? 'Read and play the demo' : 'Read the story')); break;
     case 'case': el = shell(b, 'Unsolved mystery', 'fingerprint', onDone, h('p', { class: 'muted small' }, b.x.date), h('p', { class: 'bit-big' }, b.x.title), h('p', { html: md(b.x.hook) }),
