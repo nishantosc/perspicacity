@@ -741,3 +741,17 @@ body:has(.bits-view) .topbar{max-width:min(96vw,1560px)}
 .bit.in-reader .bit-body p.bit-big{font-weight:700}
 /* On shorter screens the reader uses less padding so more fits without scrolling */
 @media(max-height:860px){.reader{padding-top:52px;padding-bottom:92px}.bit.in-reader{padding:1.2rem 1.5rem 1rem}.bit.in-reader .bit-img{max-height:20vh}}
+
+/* ===== Slim dock: a compact glass pill, icons only, label for the active page, badge as a dot ===== */
+.tabbar{width:auto!important;min-width:0;gap:.1rem;padding:.28rem;border-radius:20px;justify-content:center}
+.tabbar a{flex:0 0 auto;flex-direction:row;align-items:center;justify-content:center;gap:.45rem;position:relative;padding:.5rem .8rem;border-radius:15px;font-size:.86rem;font-weight:600;line-height:1}
+.tabbar a .ti{font-size:1.3rem}
+/* Labels stay available to screen readers but only the active page shows its name */
+.tabbar a span:not(.badge){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tabbar a.active span:not(.badge){position:static;width:auto;height:auto;overflow:visible;clip:auto}
+.tabbar a.active{padding:.5rem .95rem}
+.tabbar a .badge{position:absolute!important;top:3px;right:3px;margin:0!important;min-width:16px;height:16px;padding:0 4px;font-size:.62rem;line-height:16px;border-radius:999px}
+main{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+.gem-fab{bottom:calc(80px + env(safe-area-inset-bottom))!important}
+body:has(.rbar.on) .gem-fab{bottom:calc(132px + env(safe-area-inset-bottom))!important}
+.rbar,.gdrawer{bottom:calc(80px + env(safe-area-inset-bottom))}
