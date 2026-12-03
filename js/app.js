@@ -28,6 +28,7 @@ const routes = [
   [/^\/case\/([\w-]+)$/, (...a) => import('./views/cases.js').then(m => m.caseView(...a)), 'learn'],
   [/^\/recall$/, (...a) => import('./views/recall.js').then(m => m.recallView(...a)), 'play'],
   [/^\/you$/, (...a) => import('./views/you.js').then(m => m.youView(...a)), 'you'],
+  [/^\/voice$/, (...a) => import('./views/voicetest.js').then(m => m.voiceTestView(...a)), 'you'],
   [/^\/tracks$/, (...a) => import('./views/you.js').then(m => m.tracksView(...a)), 'learn'],
   [/^\/tracks\/([\w-]+)$/, (...a) => import('./views/you.js').then(m => m.tracksView(...a)), 'learn'],
   [/^\/library$/, (...a) => import('./views/you.js').then(m => m.libraryView(...a)), 'learn'],

@@ -56,7 +56,8 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const upgrade = h('button', { class: 'btn small studio-btn', title: 'A natural-sounding neural voice that runs on your device (one-time download, about 90 MB)' }, icon('sparkles'), 'Studio voice');
   upgrade.hidden = true; // Studio voice stays available in Settings
   upgrade.onclick = () => { store.update(s => { s.settings.voiceEngine = 'studio'; }); upgrade.hidden = true; if (playing) speakFrom(i); else btnPlay.click(); };
-  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, upgrade, pos);
+  const help = h('a', { class: 'btn small ghost', href: '#/voice', 'aria-label': 'Voice help and test', title: 'No sound? Run the voice test' }, icon('tool'));
+  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, upgrade, help, pos);
 
   const collect = () => {
     const root = getRoot();
