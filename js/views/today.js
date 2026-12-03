@@ -87,9 +87,8 @@ export async function missionCard(day, index, total, doneCount, root) {
   if (store.get().settings.showJournal !== false) card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '3'), 'One line'), journalBox(key, day.prompt));
   const finishBtn = h('button', {
     class: 'btn', onclick: () => {
-      const c = store.get().checks[key] || [];
-      if (!day.items.every((_, i) => c[i]) || (needRecall && !quizComplete(key, day.recall.length))) { toast(needRecall ? 'Watch everything and answer the questions first' : 'Tick each item once watched'); return; }
       finish(day, root);
+
     },
   }, icon('sparkles'), 'Finish the day');
   card.append(h('div', { class: 'row finish' }, finishBtn), status);
