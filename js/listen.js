@@ -2,6 +2,7 @@
 import { h, icon, toast } from './util.js';
 import { store } from './store.js';
 import { loadStudio, studioSpeak, studioStop, studioReady, studioSupported } from './studio-voice.js';
+import { geminiSpeak, geminiStop, geminiVoiceReady } from './gemini-voice.js';
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
 export const canSpeak = () => !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -36,7 +37,7 @@ function pickVoice() {
   return voices().find(v => v.name === want) || rankedVoices()[0] || null;
 }
 export const engine = () => (store.get().settings.voiceEngine === 'studio' && studioSupported()) ? 'studio' : 'device';
-export function stopAll() { synth?.cancel(); studioStop(); }
+export function stopAll() { synth?.cancel(); studioStop(); geminiStop(); }
 
 let current = null; // the active player, so only one reads at a time
 export function stopSpeaking() { if (current) current.stop(); else stopAll(); }
@@ -117,6 +118,13 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     const prefix = el.dataset.say ? el.dataset.say + '. ' : '';
     const parts = chunks(prefix + speakable(el.textContent));
     const nextBlock = () => { if (playing && my === token) setTimeout(() => { if (playing && my === token) speakFrom(i + 1); }, /^H/.test(el.tagName) ? 450 : 220); };
+    const pref = store.get().settings.voiceEngine;
+    if ((pref === 'auto' || pref === 'gemini') && geminiVoiceReady()) {
+      geminiSpeak(parts, { voice: store.get().settings.geminiVoice || 'Kore', speed: rate(), onEnd: nextBlock,
+        onError: e => { if (my !== token || !playing) return; toast('Gemini voice failed (' + (e.message || e) + '). Using your device voice for now.'); speakDevice(i, my, false); } });
+      refresh();
+      return;
+    }
     const wantStudio = store.get().settings.voiceEngine === 'studio' && studioSupported();
     if (wantStudio && !studioReady()) {
       // The studio voice is still downloading: read with the device voice now instead of staying silent.
@@ -181,6 +189,8 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
 // Read one short piece of text (used on flashcards).
 export function speakOnce(text) {
   stopSpeaking();
+  const pref = store.get().settings.voiceEngine;
+  if ((pref === 'auto' || pref === 'gemini') && geminiVoiceReady()) { geminiSpeak([speakable(text)], { voice: store.get().settings.geminiVoice || 'Kore', speed: store.get().settings.rate || 1, onError: () => { } }); return; }
   if (store.get().settings.voiceEngine === 'studio' && studioSupported() && studioReady()) { studioSpeak([speakable(text)], { voice: store.get().settings.studioVoice || 'af_heart', speed: store.get().settings.rate || 1, onError: () => { } }); return; }
   if (!canSpeak()) return;
   const u = new SpeechSynthesisUtterance(speakable(text));

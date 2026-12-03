@@ -9,6 +9,7 @@ const MAX_CONTEXT = 4000;
 export const geminiKey = () => localStorage.getItem(KEY) || '';
 export const geminiModel = () => localStorage.getItem(MODEL) || '';
 export const cachedModels = () => JSON.parse(localStorage.getItem(MODELS) || '[]');
+export const ttsModels = () => JSON.parse(localStorage.getItem('pp.gemini.tts') || '[]');
 export function setGeminiKey(k) { k && k.trim() ? localStorage.setItem(KEY, k.trim()) : localStorage.removeItem(KEY); }
 export function setGeminiModel(m) { m && m.trim() ? localStorage.setItem(MODEL, m.trim()) : localStorage.removeItem(MODEL); }
 const cache = () => JSON.parse(localStorage.getItem(CACHE) || '{}');
@@ -59,6 +60,7 @@ export async function listModels() {
     catch { throw e1; }
   }
   const names = ids.map(n => n.replace(/^models\//, '')).filter(n => /^gemini/.test(n) && !/embed|tts|image|aqa/.test(n));
+  localStorage.setItem('pp.gemini.tts', JSON.stringify(ids.map(n => n.split('/').pop()).filter(n => /tts/.test(n))));
   localStorage.setItem(MODELS, JSON.stringify(names));
   return names;
 }
@@ -307,6 +309,7 @@ const selectionText = () => (window.getSelection()?.toString() || '').trim();
 const pageText = () => (document.querySelector('main, #app, .view') || document.body).innerText;
 export function initGemini() {
   if (document.querySelector('.gem-fab')) return;
+  if (geminiKey() && !ttsModels().length) listModels().catch(() => { }); // learn which speech models the key can use
   const fab = h('button', { class: 'gem-fab btn primary', 'aria-label': 'Ask Gemini', onclick: () => openGeminiSheet(() => selectionText() || pageText()) }, '✦ Ask Gemini');
   document.body.append(fab);
   document.addEventListener('selectionchange', () => { fab.textContent = selectionText().length > 2 ? '✦ Explain selection' : '✦ Ask Gemini'; });

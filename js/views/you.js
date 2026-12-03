@@ -4,6 +4,7 @@ import * as C from '../content.js';
 import { deckStats } from '../srs.js';
 import { voices, canSpeak, speakOnce, listenBar, rankedVoices, voiceScore } from '../listen.js';
 import { STUDIO_VOICES, loadStudio, studioSupported, studioTest } from '../studio-voice.js';
+import { GEMINI_VOICES } from '../gemini-voice.js';
 import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
 import { applyTheme } from '../theme.js';
 
@@ -300,7 +301,8 @@ function listenSettings() {
   fill(); if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = fill;
   return h('section', { class: 'card stack settings' }, h('h2', {}, 'Listen mode'),
     h('p', { class: 'muted small' }, 'Papers, cases, missions, the library and the timeline have a Listen button. Best free options: on a laptop, open the site in Microsoft Edge and pick an Online (Natural) device voice (they sound human and start instantly); on Android, Google voices; on iPhone, download an Enhanced or Premium voice in Settings, Accessibility, Spoken content. Studio voice runs a neural model on your own device; it needs a reasonably fast processor.'),
-    choice('Voice engine', 'voiceEngine', [['device', 'Device voice (recommended: natural voices in Edge)'], ['studio', 'Studio voice (experimental, needs a fast device)']], 'Studio runs a neural voice model on your device: about 90 MB once, then offline and free. Device voices depend on your phone or browser (★ marks the better ones).'),
+    choice('Voice engine', 'voiceEngine', [['auto', 'Automatic (Gemini voice, then device voice)'], ['gemini', 'Gemini voice only'], ['device', 'Device voice (basic)'], ['studio', 'Studio voice (experimental, needs a fast device)']], 'Studio runs a neural voice model on your device: about 90 MB once, then offline and free. Device voices depend on your phone or browser (★ marks the better ones).'),
+    choice('Gemini voice', 'geminiVoice', GEMINI_VOICES, 'Natural speech from Google through your Gemini key. Press Save & test in the Ask Gemini panel once so the app learns which speech model your key can use.'),
     choice('Studio voice', 'studioVoice', STUDIO_VOICES, 'Used when the engine is Studio.'),
     choice('Studio engine', 'studioDevice', [['cpu', 'Processor (reliable, recommended)'], ['gpu', 'Graphics card (faster, can sound robotic on some devices)']], 'If the voice sounds robotic or crackly, use Processor.'),
     choice('Studio quality', 'studioQuality', [['q8', 'Standard (about 90 MB)'], ['fp32', 'Highest (about 330 MB, cleanest sound, slower)']], 'Highest uses the full-precision model: clearer, but needs a faster device.'),

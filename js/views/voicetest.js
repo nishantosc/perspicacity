@@ -1,6 +1,8 @@
 // Voice test page (#/voice): shows exactly what this browser does when asked to make sound.
 import { h, icon, toast } from '../util.js';
 import { loadStudio, studioSpeak, studioSupported } from '../studio-voice.js';
+import { geminiSpeak, geminiVoiceReady } from '../gemini-voice.js';
+import { geminiKey, listModels, ttsModels } from '../ai.js';
 
 export async function voiceTestView(root) {
   const synth = window.speechSynthesis;
@@ -53,6 +55,16 @@ export async function voiceTestView(root) {
     } catch (e) { say('STUDIO FAILED: ' + (e.message || e)); }
   };
 
+  // Gemini voice
+  const gem = async () => {
+    if (!geminiKey()) return say('No Gemini key saved. Open the Ask Gemini panel and press Save & test first.');
+    try { say('Asking Google which speech models your key can use…'); await listModels(); } catch (e) { say('  could not list models: ' + e.message); }
+    say(`  speech models found: ${ttsModels().length ? ttsModels().join(', ') : 'none'}`);
+    if (!geminiVoiceReady()) return say('Your key lists no Gemini speech model, so the device voice will be used.');
+    say('Generating speech…');
+    geminiSpeak(['Hello. This is the Gemini voice. Can you hear me?'], { voice: 'Kore', speed: 1, onEnd: () => say('  Gemini voice finished'), onError: e => say('  GEMINI VOICE ERROR: ' + (e.message || e)) });
+  };
+
   root.append(
     h('div', { class: 'card stack' },
       h('h3', {}, '1. Beep'), h('p', { class: 'small muted' }, 'If you hear nothing here, the tab or device is muted. Check the browser tab for a speaker icon, system volume, silent mode and Bluetooth output.'),
@@ -63,7 +75,10 @@ export async function voiceTestView(root) {
         h('button', { class: 'btn primary', onclick: () => speak(voices[+select.value]) }, 'Speak with this voice'),
         h('button', { class: 'btn', onclick: () => speak(null) }, 'Speak with default'))),
     h('div', { class: 'card stack' },
-      h('h3', {}, '3. Studio voice'), h('p', { class: 'small muted' }, 'Downloads a neural voice the first time, then speaks.'),
+      h('h3', {}, '3. Gemini voice (natural)'), h('p', { class: 'small muted' }, 'Uses your Gemini key. No download, works on any device.'),
+      h('button', { class: 'btn primary', onclick: gem }, 'Test Gemini voice')),
+    h('div', { class: 'card stack' },
+      h('h3', {}, '4. Studio voice (slow on many devices)'), h('p', { class: 'small muted' }, 'Downloads a neural voice the first time, then speaks.'),
       h('button', { class: 'btn primary', onclick: studio }, 'Test studio voice')),
     h('div', { class: 'card stack' },
       h('div', { class: 'row between' }, h('h3', {}, 'Log'), h('button', { class: 'btn small', onclick: () => navigator.clipboard?.writeText(log.textContent).then(() => toast('Log copied')) }, 'Copy log')),
