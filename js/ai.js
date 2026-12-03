@@ -44,6 +44,20 @@ export const BUTTONS = [
 const withContext = (instruction, text) => `${instruction}\n\nText from the app:\n"""\n${text}\n"""`;
 const topicOf = src => clip(typeof src === 'function' ? src() : src);
 
+// Key and model fields. Shown inside the panel until a key is saved, and the model can always be changed here.
+export function keyBlock() {
+  const keyIn = h('input', { type: 'password', placeholder: 'Gemini API key', 'aria-label': 'Gemini API key' });
+  const modelIn = h('input', { type: 'text', value: model(), placeholder: 'Model name', 'aria-label': 'Gemini model' });
+  const box = h('div', { class: 'gem-key' },
+    h('div', { class: 'row' }, keyIn, h('button', { class: 'btn small primary', onclick: () => {
+      if (keyIn.value.trim()) setGeminiKey(keyIn.value);
+      localStorage.setItem(MODEL, modelIn.value.trim() || DEFAULT_MODEL);
+      keyIn.value = ''; toast(geminiKey() ? 'Saved on this device' : 'Model saved. Paste a key to start.'); box.replaceWith(keyBlock());
+    } }, 'Save')),
+    h('div', { class: 'row' }, modelIn, h('span', { class: 'muted tiny' }, geminiKey() ? 'Key saved on this device' : 'No key saved yet')));
+  return box;
+}
+
 // Panel: curated buttons, a chat box, and the key field when no key is saved.
 // `src` is the text to send, or a function that returns it at click time (so it is always the current content).
 export function geminiPanel(src) {
@@ -63,7 +77,7 @@ export function geminiPanel(src) {
 
   return h('section', { class: 'card gem-panel' },
     h('div', { class: 'row between' }, h('strong', {}, 'Ask Gemini'), h('span', { class: 'muted tiny' }, 'Uses only this text')),
-    buttons, chat, out);
+    keyBlock(), buttons, chat, out);
 }
 
 // A sheet that opens over any page (used by the floating button, bit buttons and selections).
@@ -101,6 +115,7 @@ export function initGemini() {
   if (document.querySelector('.gem-fab')) return;
   const fab = h('button', { class: 'gem-fab btn primary', 'aria-label': 'Ask Gemini', onclick: () => openGeminiSheet(() => selectionText() || pageText()) }, '✦ Ask Gemini');
   document.body.append(fab);
+  document.getElementById('gem-top')?.addEventListener('click', () => openGeminiSheet(() => selectionText() || pageText()));
   document.addEventListener('selectionchange', () => { fab.textContent = selectionText().length > 2 ? '✦ Explain selection' : '✦ Ask Gemini'; });
   setTimeout(keyPopup, 1200);
 }

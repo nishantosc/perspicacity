@@ -291,7 +291,7 @@ html[data-ambience=full] .bits-head,html[data-ambience=still] .bits-head{backgro
 @keyframes slidein{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .story-dots{display:flex;gap:.35rem}.story-dots span{width:7px;height:7px;border-radius:50%;background:var(--border)}.story-dots span.on{background:var(--hue);width:18px;border-radius:4px}
 .bit{padding-top:3.4rem}
-.bits-head{position:static;background:none!important}
+.bits-head{position:sticky!important;top:calc(52px + env(safe-area-inset-top));z-index:6;background:var(--bg)!important;padding:.45rem 0 .5rem}
 .bit{scroll-margin-top:60px}
 
 /* Ask Gemini: floating button on every page, sheet and key pop-up */
