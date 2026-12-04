@@ -105,7 +105,7 @@ initGemini(); initLooks();
 // Mouse users with an auto-hiding OS taskbar: keep the bottom edge completely clear, so nothing of ours sits where the pointer pushes to reveal it.
 if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
   let edge = false;
-  addEventListener('mousemove', e => { const on = e.clientY > innerHeight - 44; if (on !== edge) { edge = on; document.body.classList.toggle('edge-bottom', on); } }, { passive: true });
+  addEventListener('mousemove', e => { const on = e.clientY > innerHeight - 6 && !e.target.closest?.('.tabbar, .gem-fab, .rbar, .gdrawer, .reader-dock'); if (on !== edge) { edge = on; document.body.classList.toggle('edge-bottom', on); } }, { passive: true });
   document.documentElement.addEventListener('mouseleave', () => { edge = false; document.body.classList.remove('edge-bottom'); });
 }
 watchReadAloud(main);
