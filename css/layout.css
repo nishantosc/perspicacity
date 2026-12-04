@@ -844,3 +844,8 @@ html[data-ambience=off] body::before,html[data-ambience=off] body::after{display
   body.edge-bottom .tabbar,body.edge-bottom .gem-fab,body.edge-bottom .rbar,body.edge-bottom .gdrawer,body.edge-bottom .toast,body.edge-bottom .update-toast{opacity:0;pointer-events:none}
   .tabbar,.gem-fab,.rbar,.gdrawer{transition:opacity .15s}
 }
+
+/* Read-aloud mini-player never covers the reader's bottom bar: it floats just above it, and the text gets room */
+body.reader-open .rbar.on{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 84px)!important;z-index:80}
+body.reader-open:has(.rbar.on) .reader{padding-bottom:168px}
+body.reader-open .gdrawer{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 84px)!important}
