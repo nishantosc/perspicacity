@@ -1,0 +1,991 @@
+{
+ "date": "2026-12-05",
+ "bits": [
+  {
+   "id": "2026-12-05-69063-0",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "In a neural network, 'weights' are essentially adjustable knobs that determine the strength of the signal between neurons.",
+    "q": "What is the primary goal of the training process in a neural network?",
+    "options": [
+     "To erase old data",
+     "To adjust weights to minimize error",
+     "To increase the number of layers"
+    ],
+    "answer": 1,
+    "why": "Training is a mathematical optimization process where the network repeatedly adjusts its weights to decrease the difference between its predictions and the actual results."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-1",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "The Curse of Dimensionality",
+    "body": "Imagine trying to find a needle in a haystack. As you add more dimensions to your data—say, color, weight, height, and texture—the 'space' of the data grows exponentially. \n\nIn machine learning, this means that as you add features, the amount of data needed to make accurate predictions grows impossibly large. High-dimensional space is surprisingly 'empty,' making it difficult for algorithms to find meaningful patterns without becoming overwhelmed by the sheer vastness of the empty gaps between data points."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-2",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Deep learning models are named 'deep' because they contain many layers between the input and output, not because they possess deep understanding.",
+    "q": "What is the name for the layers located between the input and output layers?",
+    "options": [
+     "Ghost layers",
+     "Hidden layers",
+     "Shadow layers"
+    ],
+    "answer": 1,
+    "why": "These intermediate layers perform the actual feature extraction by transforming input data into increasingly abstract representations."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-3",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "AI 'Learning' vs Human Learning",
+    "body": "It is a common myth that machines 'learn' like humans by gaining insight. In reality, machine learning is essentially sophisticated curve fitting.\n\nWhen a model 'learns,' it is merely adjusting millions of parameters to map inputs to outputs using calculus. It doesn't understand context or logic; it finds the best mathematical function to describe a set of examples. While the results can be indistinguishable from human performance, the underlying process is closer to a massive, automated statistical spreadsheet than it is to biological cognitive development."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-4",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "The 'Loss Function' in machine learning acts as a digital thermometer for how wrong the model's prediction is at any given moment.",
+    "q": "If a model's loss is high, what does it mean?",
+    "options": [
+     "The model is performing very well",
+     "The model is very inaccurate",
+     "The model is overheating"
+    ],
+    "answer": 1,
+    "why": "The loss function calculates the 'penalty' for a wrong answer; the lower the loss, the closer the model's output is to the target."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-5",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The Meaning of 'Perceptron'",
+    "body": "The term 'perceptron' was coined in 1957 by Frank Rosenblatt. It combines 'perceive' with the suffix '-tron,' which was popular at the time for naming electronic devices and gadgets. \n\nRosenblatt envisioned a machine that could 'perceive' its environment. While the original hardware implementation was primitive—a series of potentiometers and motors—it laid the conceptual groundwork for the basic unit of a neural network. It was designed to categorize simple patterns by weighing inputs, a foundation that survives in the artificial neurons we use today."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-6",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Overfitting happens when a model memorizes its training data so perfectly that it fails to generalize to new, unseen information.",
+    "q": "Which scenario is most like overfitting?",
+    "options": [
+     "A student who understands the concepts but gets a B",
+     "A student who memorizes every practice question but fails the real exam",
+     "A student who studies nothing"
+    ],
+    "answer": 1,
+    "why": "Just like a student who memorizes test answers rather than learning the material, an overfitted model captures 'noise' instead of the underlying patterns."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-7",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The Parameters of Complexity",
+    "body": "Modern large language models contain hundreds of billions of parameters. To visualize this, imagine an old-school transistor radio.\n\nIf each parameter in a modern model were a single physical switch on a board, and each switch was the size of a grain of rice, the board would be larger than several football fields. We are essentially building machines with a number of 'knobs' that rival the number of stars in our galaxy, all used to decide which word should come next in a sentence."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-8",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Supervised learning requires labeled datasets, meaning every piece of data must have the 'correct answer' pre-attached for the machine to study.",
+    "q": "If you are teaching an AI to identify dog breeds from photos, what is the 'label'?",
+    "options": [
+     "The resolution of the photo",
+     "The name of the dog breed",
+     "The camera settings used"
+    ],
+    "answer": 1,
+    "why": "In supervised learning, the label is the ground truth that the model uses as a reference point to adjust its internal parameters during training."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-9",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The ImageNet Turning Point",
+    "body": "For years, computer vision was stuck. Experts tried to manually program rules to help computers recognize objects, but the world was too messy.\n\nIn 2012, a team led by Alex Krizhevsky entered the ImageNet challenge with a deep convolutional neural network. By using a powerful graphics card to process millions of labeled images, they crushed the competition. This moment proved that instead of writing rules, we should feed the machine enough data and let it write its own rules. The era of modern deep learning was born overnight."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-10",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "Certain jellyfish, specifically Turritopsis dohrnii, can reset their life cycle backward from an adult medusa stage into a juvenile polyp, effectively cheating biological aging.",
+    "q": "What triggers this radical rejuvenation in the immortal jellyfish?",
+    "options": [
+     "Physical stress, starvation, or injury",
+     "Reaching a specific maximum age of ten years",
+     "Changes in ocean salinity during winter months"
+    ],
+    "answer": 0,
+    "why": "When threatened by environmental stress, physical damage, or lack of food, these jellyfish transform their existing cells into younger tissue types, wiping the biological slate clean."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-11",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "Leafcutter ants do not eat the leaves they harvest; instead, they chew them into a pulp to cultivate an underground fungus garden that serves as their primary food source.",
+    "q": "How do these ants protect their fragile fungal crops from harmful molds?",
+    "options": [
+     "By spraying them with formic acid from their stingers",
+     "By culturing bacteria on their bodies that produce antibiotics",
+     "By exposing the fungus to direct sunlight brought down by worker ants"
+    ],
+    "answer": 1,
+    "why": "The ants harbor specialized bacteria on their exoskeletons that secrete potent natural antibiotics, actively suppressing parasitic molds that would otherwise destroy their food supply."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-12",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "Wood-ant colonies can form 'supercolonies' spanning hundreds of kilometers, interconnected by millions of cooperative workers who recognize nestmates through chemical scent signatures.",
+    "q": "What happens when an ant from a distant nest tries to join a foreign colony?",
+    "options": [
+     "It is welcomed with shared food",
+     "It is immediately attacked and killed",
+     "It is permanently exiled to the perimeter"
+    ],
+    "answer": 1,
+    "why": "Colony boundaries are strictly maintained via distinct cuticular hydrocarbons. If an ant smells wrong, resident workers instantly perceive it as an invader."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-13",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "Some deep-sea anglerfish males are tiny, permanent parasites that permanently fuse their bodies to a much larger female, eventually dissolving all organs except their testes.",
+    "q": "How does a free-swimming male anglerfish find a female in the pitch-black ocean?",
+    "options": [
+     "By following her glowing bioluminescent lures",
+     "By tracking her potent chemical pheromones with massive nostrils",
+     "By listening for the low-frequency vibrations of her fins"
+    ],
+    "answer": 1,
+    "why": "Male anglerfish are essentially swimming noses equipped with enormous olfactory organs, evolved solely to sniff out the rare chemical traces of females in vast oceanic voids."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-14",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'Vaccine' comes from",
+    "body": "The word vaccine traces its roots directly back to a cow. In the late 18th century, physician Edward Jenner observed that milkmaids infected with cowpox—a mild disease picked up from udders—seized total immunity against the deadly smallpox virus.\n\nJenner successfully tested this hypothesis, using cowpox matter to protect humans. He coined the procedure 'vaccination' using the Latin word 'vacca,' which simply translates to 'cow.' What started as a bovine observation permanently altered global medicine and vocabulary."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-15",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Do humans really use only ten percent of their brains?",
+    "body": "Hollywood loves the myth that humans operate at a meager ten percent brain capacity, waiting to unlock dormant psychic or super-intellectual powers. In reality, brain imaging proves this is anatomically impossible.\n\nNeuroscience shows that virtually every part of the brain is active almost all the time, even during sleep. Evolution would never maintain an organ that consumes twenty percent of the body's energy just to let ninety percent of it sit completely idle."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-16",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if all fungi suddenly disappeared from Earth?",
+    "body": "Without fungi, the global ecosystem would rapidly collapse under mountains of dead organic matter. As nature's primary decomposers, fungi break down tough plant materials like lignin and cellulose, unlocking trapped carbon and nitrogen back into the soil for new plant growth.\n\nFurthermore, over ninety percent of plant species rely on mycorrhizal fungi to absorb water and vital minerals through their roots. A fungal extinction would halt nutrient cycling, starving almost all terrestrial plant life within months."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-17",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The staggering bacterial population inside the human body",
+    "body": "You are outnumbered by your own microbiome. The human body hosts roughly thirty-eight trillion bacterial cells, roughly matching or slightly exceeding the thirty trillion human cells that make up your physical tissues.\n\nThese microscopic tenants live primarily in your gut, playing indispensable roles in digesting food, synthesizing vitamins, and training your immune system. You are less of a single organism and more of a walking, breathing ecosystem."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-18",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The accidental discovery of penicillin",
+    "body": "In 1928, Scottish bacteriologist Alexander Fleming returned from a messy family vacation to his cluttered London lab. He noticed a stray mold spore had drifted through an open window and contaminated an uncovered Petri dish containing Staphylococcus bacteria.\n\nCuriously, the bacteria immediately surrounding the fuzzy mold colony had dissolved and died. That accidental airborne spore produced penicillin, kicking off the antibiotic revolution and saving hundreds of millions of human lives."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-19",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How archerfish shoot down airborne insects",
+    "body": "The archerfish hunts by spotting terrestrial insects resting on low-hanging streamside vegetation. To catch them, it positions its mouth just below the water surface and forcefully squirts a concentrated jet of water upward like a biological sniper rifle.\n\nTo overcome water refraction and gravity, the fish uses specialized tongue grooves against the roof of its mouth to shape the water stream, packing more fluid mass at the tail end to increase momentum on impact."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-20",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Geothermal power plants don't just use hot steam; some low-temperature binary systems use organic fluids like butane that boil at much lower temperatures than water.",
+    "q": "Why would a geothermal plant use a fluid that boils at a lower temperature than water?",
+    "options": [
+     "To generate electricity from relatively cool underground water sources",
+     "To prevent the geothermal turbines from rusting",
+     "To make the power plant cheaper to paint"
+    ],
+    "answer": 0,
+    "why": "By using a secondary fluid with a low boiling point, plants can extract useful energy even from moderate-temperature subterranean water that would otherwise be too cool to flash into steam."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-21",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Global shipping containers are sometimes fitted with large fabric sails to harness ocean winds and reduce heavy bunker fuel consumption.",
+    "q": "What is the primary physical challenge of using modern sails on massive cargo ships?",
+    "options": [
+     "They make the ships too top-heavy to float upright",
+     "They interfere with satellite navigation systems",
+     "They must withstand immense aerodynamic forces without blocking cargo cranes"
+    ],
+    "answer": 2,
+    "why": "Cargo ships operate in extreme ocean gales, meaning rigid or automated sails must handle massive wind loads while staying clear of port loading equipment."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-22",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Pumped-storage hydroelectricity accounts for the vast majority of all grid-scale energy storage in the world today.",
+    "q": "How does a pumped-storage facility actually store electricity?",
+    "options": [
+     "By freezing huge blocks of ice during the winter",
+     "By pumping water uphill to a reservoir to be released later",
+     "By spinning massive underground flywheels in a vacuum"
+    ],
+    "answer": 1,
+    "why": "When electricity is cheap and abundant, surplus power pumps water to a high-elevation reservoir. When demand peaks, the water flows back down through turbines to generate power."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-23",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "The wind blowing across the North Sea has such high energy density that engineers build massive artificial islands solely to service offshore wind farms.",
+    "q": "What makes the North Sea exceptionally well-suited for wind power?",
+    "options": [
+     "It is very shallow and sits directly in the path of consistent westerly jet stream winds.",
+     "The water is extremely salty, which boosts electrical conductivity.",
+     "Undersea volcanic vents heat the water, creating powerful thermal wind loops."
+    ],
+    "answer": 0,
+    "why": "The North Sea's shallow seabed makes anchoring wind turbines much cheaper, while the persistent, unobstructed maritime winds provide a steady, high-capacity breeze."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-24",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The Sun delivers an astonishing surplus",
+    "body": "Earth receives roughly 173,000 terawatts of solar power continuously. This means the sun hits our planet with more energy in a single hour than the entire human population consumes in an entire year.\n\nYet, capturing this abundance remains the ultimate engineering puzzle. The challenge is not a lack of available sunshine, but the sheer land area, material extraction, and battery storage required to harness, transport, and deploy it smoothly when the sun goes down."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-25",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'petroleum' comes from",
+    "body": "The word petroleum comes from the Latin roots 'petra' (rock) and 'oleum' (oil). Literally translated, it means rock oil, perfectly describing a liquid that oozes directly from geological formations.\n\nLong before internal combustion engines ruled the world, ancient civilizations skimmed this naturally surfacing crude oil from pools for medicine, waterproofing, and primitive incendiary weapons in warfare."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-26",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Can wind turbines really be recycled?",
+    "body": "A common myth is that wind turbine blades are completely unrecyclable and end up exclusively in massive landfills. While older fiberglass blades presented a tough disposal challenge, the industry has shifted rapidly.\n\nModern manufacturers increasingly use novel thermoplastic resins that can be chemically dissolved and reused to make brand-new blades without losing structural integrity. Meanwhile, older blades are frequently shredded to reinforce cement or repurposed as pedestrian bridge supports."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-27",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How a geothermal heat pump beats the seasons",
+    "body": "A geothermal heat pump does not actually generate heat from deep volcanic magma. Instead, it exploits the fact that the shallow Earth maintains a nearly constant temperature year-round, regardless of surface weather.\n\nWater circulating through buried loops absorbs warmth from the ground during freezing winters to heat a building. In the scorching summer, the exact same system pulls heat out of the building and dumps it harmlessly into the cooler earth."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-28",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if every roof had solar panels?",
+    "body": "If every suitable residential and commercial rooftop on Earth were covered in photovoltaic panels, humanity could theoretically generate more electricity than current global demand.\n\nHowever, matching supply with actual consumption would break existing power grids. Solar production peaks at noon, but human energy demand often spikes in the evening. Without massive investments in battery storage and smart grids, a rooftop solar utopia would experience catastrophic blackouts."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-29",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The accidental discovery of photovoltaic power",
+    "body": "In 1839, a 19-year-old French physicist named Alexandre-Edmond Becquerel was experimenting in his father's laboratory with an electrolytic cell made of metal electrodes placed in electricity-conducting liquid.\n\nTo his utter surprise, he noticed that the electrical generation jumped whenever sunlight accidentally struck the apparatus. Becquerel had just discovered the photovoltaic effect, proving for the first time that light could directly create electrical current."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-30",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Why we call it a 'daemon'",
+    "body": "In Unix operating systems, background processes that perform tasks without user intervention are called daemons. Programmers did not choose this term to sound sinister or gothic.\n\nInstead, they borrowed the concept from Maxwell's Demon, a famous hypothetical physics thought experiment involving a microscopic entity that effortlessly sorts particles. Ken Thompson and Dennis Ritchie applied the word to system programs like print spoolers simply because they silently lurked in the ether doing tireless background work."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-31",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The terrifying scale of IPv4 exhaustion",
+    "body": "The standard IPv4 addressing system relies on 32-bit integers, which means it can only support roughly 4.29 billion unique connected devices.\n\nWhen internet pioneers designed this architecture in the early 1980s, four billion addresses felt like an infinite horizon fit for a planetary superpower, let alone a research network. Today, the entire human population plus every smart fridge, lightbulb, and thermostat must share this tiny numeric pie using ingenious workarounds like Network Address Translation."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-32",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "BGP: The fragile glue of the global internet",
+    "body": "The Border Gateway Protocol (BGP) is the postal routing system of the internet, allowing autonomous networks to tell each other how to reach specific IP blocks. It operates entirely on a philosophy of radical trust.\n\nRouters accept route announcements from neighboring networks without cryptographic verification by default. When a major misconfiguration occurs, a single misbehaving network can accidentally broadcast that it owns the entire world's traffic, instantly knocking massive platforms offline worldwide."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-33",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Before cloud computing made renting servers instant, provisioning physical server hardware inside a corporate data center routinely took weeks or months of procurement and wiring.",
+    "q": "What major bottleneck famously delayed early web startup infrastructure?",
+    "options": [
+     "Waiting for custom glass fiber cables",
+     "Waiting for physical server shipment and rack mounting",
+     "Waiting for government spectrum licenses"
+    ],
+    "answer": 1,
+    "why": "Teams spent weeks waiting for freight delivery, sliding metal rails into racks, and plugging in power cables just to launch a simple database."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-34",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The truth about 'The Cloud'",
+    "body": "A persistent marketing myth suggests cloud computing is an ethereal, weightless digital mist floating somewhere in the sky. In reality, the cloud is exceptionally heavy and violently terrestrial.\n\nIt consists of millions of mundane, high-powered industrial servers humming inside windowless concrete warehouses cooled by massive chillers. These sprawling facilities consume megawatts of local electricity and rely on thick undersea fiber-optic cables crossing ocean floors."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-35",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Network packets crossing submarine fiber-optic cables travel at roughly two-thirds the speed of light because glass has a higher refractive index than a vacuum.",
+    "q": "Roughly how fast do signals travel through a standard fiber-optic glass cable?",
+    "options": [
+     "200,000 kilometers per second",
+     "100,000 kilometers per second",
+     "299,792 kilometers per second"
+    ],
+    "answer": 0,
+    "why": "Light moves at its absolute maximum speed only in a vacuum; bouncing through pure silica glass slows it down considerably."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-36",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if NTP time synchronization failed globally?",
+    "body": "Modern distributed software infrastructure relies on the Network Time Protocol to keep thousands of independent server clocks synchronized within milliseconds.\n\nIf NTP suddenly vanished, distributed databases would instantly collapse. Without synchronized clocks, systems cannot determine which database transaction happened first, causing fatal race conditions, corrupted financial ledgers, and catastrophic split-brain scenarios across global cloud clusters."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-37",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The accidental invention of Kubernetes",
+    "body": "Long before Google open-sourced Kubernetes, they built an internal container orchestrator named Borg to manage millions of jobs across their massive server fleets.\n\nFrustrated by the rigid complexity of Borg, a small team led by Joe Beda, Brendan Burns, and Craig McLuckie decided to build a cleaner, lighter open-source version. They named it Kubernetes, drawing inspiration from the ancient Greek word for helmsman or pilot, permanently altering how modern infrastructure is deployed."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-38",
+   "field": "finance",
+   "type": "spark",
+   "s": {
+    "fact": "In 17th-century Amsterdam, single tulip bulbs traded for more than ten times the annual income of a skilled craftsman during the peak of 'Tulip Mania'.",
+    "q": "What modern asset class is most frequently compared to this historic 1637 speculative bubble?",
+    "options": [
+     "Index funds",
+     "Cryptocurrencies",
+     "Government bonds"
+    ],
+    "answer": 1,
+    "why": "Cryptocurrencies share the same extreme price volatility driven by social momentum and speculation without underlying cash flows."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-39",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Why we call it a 'bear' market",
+    "body": "Long before Wall Street existed, European traders sold bearskins before the animals were actually caught. Hunters would speculate on the future price of the fur, hoping to buy it cheaper later from trappers.\n\nOver time, sellers of anything they didn't yet own became known as 'bears'. Today, the term describes a declining market where pessimistic investors expect asset prices to fall further."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-40",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The quadrillion-dollar derivatives market",
+    "body": "Financial derivatives are contracts whose value depends on an underlying asset, like interest rates or commodities. Global derivative contracts have a notional value exceeding one quadrillion dollars.\n\nThat staggering figure dwarfs the entire gross domestic product of every nation on Earth combined. Yet, because these contracts offset each other, the actual money changing hands daily is a fraction of that total."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-41",
+   "field": "finance",
+   "type": "spark",
+   "s": {
+    "fact": "The London Stock Exchange originated in coffeehouses in the late 17th century because brokers were banned from the Royal Exchange for unruly behavior.",
+    "q": "Which popular caffeinated beverage fueled the early traders before coffeehouses took over?",
+    "options": [
+     "Chocolate",
+     "Tea",
+     "Beer"
+    ],
+    "answer": 0,
+    "why": "Before coffee dominated, early London trading hubs served thick, hot chocolate alongside coffee and tea as stimulants for brokers."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-42",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Negative interest rates explained",
+    "body": "Normally, banks pay you interest to keep your money. But in certain economic downturns, central banks charge commercial banks a fee to store excess cash overnight.\n\nThis bizarre policy aims to force banks to lend money to businesses and consumers instead of hoarding it. In effect, depositors pay the bank for the privilege of holding their savings."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-43",
+   "field": "finance",
+   "type": "spark",
+   "s": {
+    "fact": "The world's oldest operating stock exchange, Amsterdam, was founded in 1602 primarily to trade shares in the Dutch East India Company.",
+    "q": "What revolutionary financial concept did this company popularize for everyday investors?",
+    "options": [
+     "Limited liability",
+     "Credit default swaps",
+     "High-frequency trading"
+    ],
+    "answer": 0,
+    "why": "Publicly traded shares with limited liability allowed ordinary citizens to own a tiny piece of global trade without risking personal bankruptcy."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-44",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Did Isaac Newton really lose everything in the South Sea Bubble?",
+    "body": "Legend says Sir Isaac Newton went bankrupt after the 1720 collapse of the South Sea Company, prompting his famous quote about calculating the stars but not human madness.\n\nIn reality, Newton actually made a tidy profit on his initial exit, though he bought back in near the peak and lost a large sum. He recovered his wealth quickly and died a very rich man."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-45",
+   "field": "finance",
+   "type": "spark",
+   "s": {
+    "fact": "In 1792, twenty-four stockbrokers signed the Buttonwood Agreement under a tree on Wall Street, establishing the rules for what would become the New York Stock Exchange.",
+    "q": "What specific restriction did these founding brokers place on their early trades?",
+    "options": [
+     "A minimum commission fee",
+     "A ban on foreign stocks",
+     "A limit on daily volume"
+    ],
+    "answer": 0,
+    "why": "To eliminate cutthroat competition, they agreed to charge a standardized, minimum commission to anyone buying or selling securities."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-46",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The accidental invention of modern banking",
+    "body": "In Renaissance Italy, goldsmiths offered secure vaults for wealthy merchants to store gold coins. They gave depositors paper receipts for their deposits.\n\nMerchants soon realized it was easier to trade the paper receipts than haul heavy gold back and forth. When goldsmiths noticed most gold stayed put, they began lending out the idle coins with interest, inventing fractional-reserve banking."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-47",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if all electronic banking vanished for a day?",
+    "body": "If global digital ledgers crashed simultaneously, automated teller machines would freeze, credit cards would fail, and stock exchanges would halt instantly.\n\nModern finance relies entirely on cryptographic verification and networked computers. Without them, commerce would instantly revert to physical cash, IOUs, and literal barter systems until the servers rebooted."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-48",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the funny bone got its name",
+    "body": "Despite causing agonizing pain when struck against a doorframe, the funny bone is not a bone at all. It is the ulnar nerve pressing directly against the humerus.\n\nIts quirky name is actually a clever anatomical pun dating back to the 19th century. The joke relies on a double meaning of 'humorous,' playing on the similarity between the bone's actual Latin name, the humerus, and the amusing sensation of tingling numbness that shoots down to your fingers."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-49",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Humans share about 60 percent of their DNA with bananas, reflecting the shared biochemical machinery required to run basic cellular life.",
+    "q": "Roughly what percentage of human DNA is shared with bananas?",
+    "options": [
+     "10 percent",
+     "60 percent",
+     "90 percent"
+    ],
+    "answer": 1,
+    "why": "All eukaryotes share fundamental genes for basic cellular processes like energy production and DNA replication."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-50",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Your body's microscopic highway system",
+    "body": "If you took every single blood vessel out of an adult human body and laid them end to end, the resulting string would stretch for roughly 100,000 miles.\n\nThat is long enough to circle the planet Earth at the equator more than four times. The vast majority of this staggering length comes from capillaries, the microscopic vessels so narrow that red blood cells must travel through them in single file to deliver oxygen."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-51",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Your nose can remember and distinguish among an estimated one trillion different scents, making it far more sensitive than most people realize.",
+    "q": "How many distinct scents can the human nose roughly recognize?",
+    "options": [
+     "About 10,000",
+     "About 1 million",
+     "About 1 trillion"
+    ],
+    "answer": 2,
+    "why": "Recent olfactory research revealed that humans possess a far more expansive scent catalog than previously assumed."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-52",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Do humans really lose most of their body heat through the head?",
+    "body": "Generations of parents have insisted on winter hats, warning that humans lose up to 90 percent of their body heat through their uncovered heads. This is a cold hard myth.\n\nThe notion stems from old military survival experiments where subjects were bundled in arctic gear with only their heads exposed. Naturally, heat escaped wherever skin was bare. If you sat outside naked in the snow, your head would lose about ten percent of its heat, exactly proportional to its surface area."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-53",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "The human liver is the only internal organ with a remarkable natural ability to regenerate itself completely from as little as 25 percent of its original tissue.",
+    "q": "What fraction of a liver can regenerate back into a full organ?",
+    "options": [
+     "10 percent",
+     "25 percent",
+     "75 percent"
+    ],
+    "answer": 1,
+    "why": "Liver cells, or hepatocytes, can rapidly resume division to restore both the size and function of the organ."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-54",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Why onions make you cry",
+    "body": "When you slice into an onion, you rupture its cellular walls, releasing enzymes that mix with amino acid sulfoxides. This chemical reaction rapidly produces a volatile sulfur gas.\n\nWhen that gas drifts upward and reaches the moisture in your eyes, it turns into a mild sulfuric acid. Your lacrimal glands immediately go into overdrive to flush out the irritant, resulting in those unavoidable tears."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-55",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if you never blinked?",
+    "body": "Blinking is an automatic reflex that occurs roughly 15 to 20 times every minute, keeping the cornea lubricated, clean, and protected from airborne debris.\n\nIf you forced your eyes to stay open indefinitely, the tear film would rapidly evaporate. Within hours, the cornea would dry out, causing intense irritation, microscopic abrasions, and eventually severe vision impairment as dead cells accumulated on the surface of your eye."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-56",
+   "field": "history",
+   "type": "spark",
+   "s": {
+    "fact": "Two Stanford PhD students decided that a link is a vote, and that votes from important pages count more, resulting in Google.",
+    "q": "What did the creators of Google decide a link represents?",
+    "options": [
+     "A vote",
+     "An advertisement",
+     "An error"
+    ],
+    "answer": 0,
+    "why": "The text explicitly states that 'a link is a vote, and that votes from important pages count more.'"
+   }
+  },
+  {
+   "id": "2026-12-05-69063-57",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "Links as Votes",
+    "body": "Think of the World Wide Web as a massive election where every hyperlink acts as a ballot cast for another page. Just like in a political system where certain endorsements carry more weight, votes coming from very important pages count much more than others.\n\nBy treating these hyperlinks as weighted votes, two Stanford PhD students built a system where the most valued pages naturally rose to the top, resulting in the creation of Google.",
+    "source": {
+     "title": "The anatomy of a large-scale hypertextual Web search engine"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-58",
+   "field": "systems",
+   "type": "spark",
+   "s": {
+    "fact": "The Therac-25 cancer treatment machine trusted its software to keep patients safe, and six times in under two years it delivered massive radiation overdoses.",
+    "q": "How many times did the Therac-25 deliver massive radiation overdoses in under two years?",
+    "options": [
+     "Six times",
+     "Two times",
+     "Twenty-five times"
+    ],
+    "answer": 0,
+    "why": "The text states that 'six times in under two years it delivered massive radiation overdoses.'"
+   }
+  },
+  {
+   "id": "2026-12-05-69063-59",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "Trusting Software Alone for Safety",
+    "body": "Imagine a high-stakes medical device relying entirely on code to prevent catastrophic hardware failures without external backups. Based on the text, if a machine trusts its software exclusively to keep patients safe, what will happen when that software fails?\n\nThe outcome is that the machine will fail in its safety duties, leading to severe consequences, specifically delivering massive radiation overdoses to patients multiple times over a short period.",
+    "source": {
+     "title": "Therac-25: when software held the safety"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-60",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "The Ignored Warning",
+    "body": "Picture a captain steering a ship toward a visible iceberg while ignoring a crew member's urgent warning spoken the night before. The disaster happens anyway, unfolding rapidly in plain sight.\n\nSimilarly, the space shuttle Challenger broke apart seventy-three seconds after liftoff in front of millions of viewers, despite a warning that could have stopped it having been spoken out loud the previous night.",
+    "source": {
+     "title": "Challenger: the cold morning"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-61",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "A four-page letter in Nature showed how a network of fake neurons can work out, by itself, which of its millions of tiny knobs to blame for a mistake.",
+    "q": "Where was the letter published that showed how a network of fake neurons can work out mistakes?",
+    "options": [
+     "Nature",
+     "Science",
+     "Stanford"
+    ],
+    "answer": 0,
+    "why": "The text states it was 'A four-page letter in Nature'."
+   }
+  },
+  {
+   "id": "2026-12-05-69063-62",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "Neurons Blaming Knobs",
+    "body": "Imagine a massive machine with millions of tiny control knobs operated by a network of artificial neurons. When something goes wrong, the system needs a way to figure out responsibility.\n\nAccording to a four-page letter in Nature, a network of fake neurons can figure out by itself exactly which of its millions of tiny knobs is to blame for a mistake through back-propagating errors.",
+    "source": {
+     "title": "Learning representations by back-propagating errors"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-63",
+   "field": "biotech",
+   "type": "gstory",
+   "x": {
+    "kind": "Story",
+    "title": "The Immortal Cells of Henrietta Lacks",
+    "date": "February 1951",
+    "hook": "A routine biopsy from a Baltimore patient launched the first immortal human cell line. These cells traveled the globe, enabling breakthroughs from the polio vaccine to cancer research.",
+    "slides": [
+     {
+      "h": "A Visit to Johns Hopkins",
+      "text": "In early 1951, a 31-year-old mother named Henrietta Lacks visited Johns Hopkins Hospital complaining of vaginal bleeding. Doctors discovered a malignant tumor on her cervix and began radium treatments."
+     },
+     {
+      "h": "The Gey Laboratory",
+      "text": "During her treatment, tissue samples were taken without her knowledge and given to Dr. George Gey, a researcher trying to grow human cells in vitro. For years, every cell sample he tried had quickly died."
+     },
+     {
+      "h": "Miracle Multiplication",
+      "text": "Unlike previous samples, Lacks's cells didn't just survive—they doubled every 24 hours. They were robust, aggressive, and seemingly immortal. Gey named them 'HeLa' after the first two letters of her name."
+     },
+     {
+      "h": "Industrial Science",
+      "text": "HeLa cells quickly became the workhorse of modern biology. Scientists mass-produced them by the ton, shipping vials to laboratories worldwide for virology, genetics, and pharmaceutical testing."
+     },
+     {
+      "h": "A Complex Legacy",
+      "text": "While HeLa cells helped map the human genome and test the polio vaccine, Henrietta Lacks died in obscurity in October 1951, her family unaware of her monumental contribution to science for decades."
+     }
+    ],
+    "why": "HeLa cells revolutionized biomedical research by providing a stable, endless supply of human tissue, though the case also sparked vital modern bioethics debates regarding patient consent.",
+    "q": "What made the HeLa cell line uniquely valuable to biomedical researchers?",
+    "options": [
+     "They were the first human cells that could continuously multiply outside the body.",
+     "They were completely immune to all known viral infections.",
+     "They required no liquid nutrients to survive and replicate."
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "2026-12-05-69063-64",
+   "field": "econ",
+   "type": "gstory",
+   "x": {
+    "kind": "Investigation",
+    "title": "The Great Butter Mountain and Wine Lakes",
+    "date": "January 1985",
+    "hook": "European taxpayers were suddenly funding the storage of millions of tons of unwanted food and drink. How did agricultural policy turn abundance into a surreal logistical nightmare?",
+    "slides": [
+     {
+      "h": "The Overflowing Depots",
+      "text": "By the mid-1980s, warehouses across the European Economic Community were packed to bursting. Mountains of surplus butter, massive lakes of cheap table wine, and endless hills of beef accumulated year after year."
+     },
+     {
+      "h": "The Clues: Guaranteed Prices",
+      "text": "Investigators looked at agricultural subsidies. Farmers received a fixed, legally guaranteed minimum price for their produce, regardless of whether anyone actually wanted to buy it on the open market."
+     },
+     {
+      "h": "The Clues: Production Incentives",
+      "text": "Because the state bought up all excess production at a profit, farmers had every incentive to maximize sheer output. They used heavier fertilizers and high-yield livestock feeds to pump out record quantities."
+     },
+     {
+      "h": "The Clues: International Dumping",
+      "text": "To clear the vaults, the EEC resorted to selling the surplus abroad at a massive loss, dumping cheap butter onto global markets and infuriating farmers in countries like New Zealand and the United States."
+     },
+     {
+      "h": "The Root Cause",
+      "text": "The crisis was caused by the Common Agricultural Policy's price-support mechanism, which decoupled production volume from actual market demand and guaranteed generous state purchases for any amount grown."
+     }
+    ],
+    "why": "The butter mountains and wine lakes exposed the severe economic distortions caused by poorly designed agricultural subsidies, prompting major structural reforms in European trade policy.",
+    "q": "What was the root cause of the food surplus mountains in the European Economic Community?",
+    "options": [
+     "A sudden, massive surge in consumer demand followed by a drought.",
+     "Guaranteed minimum state purchase prices that incentivized overproduction regardless of demand.",
+     "A strict trade embargo imposed by neighboring non-member countries."
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "2026-12-05-69063-65",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Proposed Caribbean Charter City 'Destiny'",
+    "body": "A new government bill on the island of Nevis proposes a libertarian enclave called \"Destiny,\" backed by bitcoin investor Olivier Janssens.\n\nIf passed, the project would receive sweeping powers including its own court system capable of life sentences, exemptions from taxes and environmental laws, and a ban on traditional banks in favor of cryptofinance.",
+    "source": {
+     "title": "Marginal Revolution",
+     "url": "https://marginalrevolution.com/marginalrevolution/2026/12/charter-city-for-st-nevis.html?utm_source=rss&utm_medium=rss&utm_campaign=charter-city-for-st-nevis"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-66",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Google Play Integrity and alternative operating systems",
+    "body": "Google Play Integrity reportedly locks out alternative operating systems, according to recent community discussions.\n\nThis development impacts users and highlights ongoing debates regarding software compatibility and platform access.",
+    "source": {
+     "title": "Hacker News Front Page",
+     "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-67",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "NSA, NIST, and post-quantum cryptography",
+    "body": "The provided text references a blog post concerning the NSA, NIST, and post-quantum cryptography, located at the URL https://blog.cr.yp.to/20220805-nsa.html.\n\nAdditionally, the discussion page on Hacker News, found at item id 50770896, lists twenty-eight points and four comments regarding the subject matter.",
+    "source": {
+     "title": "Hacker News Front Page",
+     "url": "https://blog.cr.yp.to/20220805-nsa.html"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-68",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Ghostwriting in Modern Society",
+    "body": "In today's society, many important people constantly rely on others to handle their writing, speaking, and preparation. \n\nEveryone has adapted to this reality by simply ignoring the fact that the writing is not done exclusively by the person credited.",
+    "source": {
+     "title": "Simon Willison's Weblog",
+     "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-69",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Pipedream Cybersecurity Incident Discussion",
+    "body": "A cybersecurity incident involving Pipedream has been shared via a status update link, drawing attention from the online community.\n\nThe discussion on Hacker News currently features 17 points and 2 comments regarding the incident status.",
+    "source": {
+     "title": "Hacker News Front Page",
+     "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-70",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Microsoft FreeHand Article Discussion",
+    "body": "An article about FreeHand, hosted on Microsoft's GitHub pages, has recently captured the attention of online readers. The discussion surrounding this piece of content can be found on Hacker News.\n\nAt the time of tracking, the shared article has garnered 18 points and accumulated a total of 6 comments from the community discussing the submission.",
+    "source": {
+     "title": "Hacker News Front Page",
+     "url": "https://microsoft.github.io/FreeHand/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-71",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Kalshi Event Contracts as Microinsurance",
+    "body": "Kalshi's event contracts are being used by about 500 small businesses as a form of microinsurance to protect against risks like extreme weather, outages, and commodity price swings. Nicolas Hull notes that almost every small business he speaks with has never previously hedged or bought futures contracts.\n\nFor example, health-food rice brand Not So Boring faced new tariffs on Indian rice. Using a Kalshi contract structured by Herisson, they paid about $9,000 to potentially collect up to $60,000 if duties exceed set rates, acting much like a single-peril parametric policy.",
+    "source": {
+     "title": "Marginal Revolution",
+     "url": "https://marginalrevolution.com/marginalrevolution/2026/12/microinsurance-sales-from-kalshi.html?utm_source=rss&utm_medium=rss&utm_campaign=microinsurance-sales-from-kalshi"
+    }
+   }
+  },
+  {
+   "id": "2026-12-05-69063-72",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "APOD: MESSENGER’s First Day",
+    "body": "Astronomy Picture of the Day invites people to discover the cosmos by featuring a different image or photograph of our fascinating universe each day. \n\nAlongside these daily astronomical visuals, the platform provides a brief explanation to help viewers explore and learn more about space.",
+    "source": {
+     "title": "NASA News Releases",
+     "url": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/"
+    }
+   }
+  }
+ ]
+}
