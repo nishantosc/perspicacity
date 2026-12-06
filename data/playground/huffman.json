@@ -1,0 +1,18 @@
+{
+  "id": "huffman",
+  "title": "Squeeze a message",
+  "field": "math",
+  "minutes": 5,
+  "hook": "Why spend 8 bits on every letter? Build a Huffman tree by gluing the rarest letters together and watch your message shrink.",
+  "demo": "huffman",
+  "learn": [
+    "Ordinary text spends the same 8 bits on every character, whether it is a common e or a rare z. In 1952 David Huffman, then a graduate student at MIT, found the best way to do better: give short codes to common symbols and long codes to rare ones. His recipe is the one you just followed. Put every symbol in a queue weighted by its count, repeatedly glue the two lightest together, and read each code off the finished tree, left for 0 and right for 1.",
+    "Because every symbol sits at a leaf, no code is the start of another code. That means the bits can be decoded with no separators: follow the tree from the top until you hit a leaf, write that symbol, and start again. Huffman's method gives the shortest possible code of this kind for the letter counts it is given. Claude Shannon's entropy, from 1948, sets the floor no code can beat, and Huffman always lands within one bit per symbol of it.",
+    "The challenge showed the deep idea: predictable data compresses, random data does not. A message that is mostly one letter shrinks enormously, while a sentence that uses every letter once barely shrinks at all. Huffman coding still runs inside everyday formats such as ZIP, gzip, PNG and JPEG, usually after another step that first finds repeated chunks to squeeze."
+  ],
+  "cards": [
+    { "front": "How does Huffman coding build its tree?", "back": "Start with one leaf per symbol weighted by how often it appears, then repeatedly merge the two lightest trees until one is left." },
+    { "front": "Why can Huffman codes be decoded without separators?", "back": "Every symbol is a leaf, so no code is the beginning of another one (a prefix code). Reading bits down the tree always ends at exactly one symbol." },
+    { "front": "Which messages compress well?", "back": "Predictable ones, where a few symbols dominate. Random-looking data, with every symbol about equally likely, hardly compresses at all." }
+  ]
+}

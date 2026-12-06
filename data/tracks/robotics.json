@@ -1,0 +1,702 @@
+{
+  "id": "robotics",
+  "title": "Robotics: machines that sense, think and act",
+  "field": "robotics",
+  "blurb": "Two weeks from motors and sensors to walking humanoids: how robots feel the world, steady themselves with feedback, work out where they are, plan a path and, more and more, learn their skills instead of being hand-programmed.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "The body and the loop",
+      "days": [
+        {
+          "day": 1,
+          "title": "What makes a machine a robot",
+          "items": [
+            { "type": "video", "yt": "3XkL0qQ21Oo", "title": "Robots: Crash Course Computer Science #37", "by": "CrashCourse", "mins": 12 },
+            { "type": "video", "yt": "_U21fT8VLp0", "title": "Robotics: Crash Course AI #11", "by": "CrashCourse", "mins": 10 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/R.U.R.", "title": "R.U.R., the 1920 play that gave us the word robot", "by": "Wikipedia", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "Which loop describes almost every robot, from a vacuum cleaner to a Mars rover?",
+              "options": ["Compile, link, run", "Sense, think, act", "Plan, sell, ship", "Charge, wait, sleep"],
+              "answer": 1,
+              "why": "A robot measures the world with sensors, decides what to do, moves with actuators and then senses again to see what changed."
+            },
+            {
+              "q": "Why were the first industrial robots so successful in car factories?",
+              "options": [
+                "They could see and adapt to anything",
+                "They were cheaper than a pencil",
+                "They repeated the same precise motion in a fixed, predictable setting",
+                "They could talk to the workers"
+              ],
+              "answer": 2,
+              "why": "Factory arms work because the world around them is arranged to never change; the messy, unpredictable real world is what makes robotics hard."
+            },
+            {
+              "q": "What separates a robot from an ordinary machine like a toaster?",
+              "options": [
+                "A robot is always shaped like a human",
+                "A robot uses electricity",
+                "A robot is always expensive",
+                "A robot senses its surroundings and changes what it does in response"
+              ],
+              "answer": 3,
+              "why": "The feedback loop between sensing and acting is what lets a robot cope with a world that does not go exactly to plan."
+            }
+          ],
+          "cards": [
+            { "front": "Where does the word robot come from?", "back": "Karel Čapek's 1920 play R.U.R. It comes from the Czech robota, meaning forced labour." },
+            { "front": "Sense, think, act", "back": "The basic robot loop: read sensors, decide, drive the motors, then read the sensors again to see the effect." },
+            { "front": "Why are factory robots easier than home robots?", "back": "A factory is engineered to be predictable. A home is cluttered, changing and full of people, so the robot must perceive and adapt." }
+          ],
+          "prompt": "List three machines you used today. Which of them sense and react, and which just follow a fixed sequence?"
+        },
+        {
+          "day": 2,
+          "title": "Muscles: motors and actuators",
+          "items": [
+            { "type": "video", "yt": "1WnGv-DPexc", "title": "Servo Motors, how do they work?", "by": "The Engineering Mindset", "mins": 15 },
+            { "type": "video", "yt": "6r6KPuJ689o", "title": "Hydraulic vs electric actuation in robotics", "by": "Lex Clips (Marc Raibert and Lex Fridman)", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "What makes a servo motor different from a plain DC motor?",
+              "options": [
+                "It has a built-in sensor and controller, so it can hold a commanded position",
+                "It runs on petrol",
+                "It can only spin in one direction",
+                "It has no moving parts"
+              ],
+              "answer": 0,
+              "why": "A servo measures its own shaft angle and keeps correcting toward the target, a tiny feedback loop inside one box."
+            },
+            {
+              "q": "Why do robot joints usually have gearboxes between the motor and the limb?",
+              "options": [
+                "To make the robot quieter",
+                "Electric motors spin fast with little torque, so gears trade speed for force",
+                "To stop the robot from overheating",
+                "Gears are needed to carry the electrical power"
+              ],
+              "answer": 1,
+              "why": "A small motor turning thousands of times a minute becomes a slow, strong joint after a big gear reduction."
+            },
+            {
+              "q": "Why did early Boston Dynamics robots like the original Atlas use hydraulics?",
+              "options": [
+                "Hydraulics are silent",
+                "Hydraulics need no power source",
+                "Hydraulics are cheaper than motors",
+                "Hydraulic actuators pack a lot of force and power into a small, light package"
+              ],
+              "answer": 3,
+              "why": "High power density helped legged robots jump and recover from shoves, though modern electric actuators have since caught up for many robots."
+            }
+          ],
+          "cards": [
+            { "front": "Actuator", "back": "The part of a robot that makes it move: electric motors, hydraulic or pneumatic cylinders, or artificial muscles." },
+            { "front": "Torque", "back": "A twisting force. Gears let a fast, weak motor turn a slow, strong joint." },
+            { "front": "Stepper motor vs servo", "back": "A stepper moves in fixed steps without needing feedback; a servo measures its position and corrects itself." }
+          ],
+          "prompt": "Look at your own arm. What plays the role of the motor, the gearbox and the position sensor?"
+        },
+        {
+          "day": 3,
+          "title": "Senses: how robots feel the world",
+          "items": [
+            { "type": "video", "yt": "PRg5RNU_JLk", "title": "How do self-driving cars “see”?", "by": "TED-Ed (Sajan Saini)", "mins": 5 },
+            { "type": "video", "yt": "KuekQ-m9xpw", "title": "How does an Accelerometer work?", "by": "CircuitBread", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "How does a lidar measure distance?",
+              "options": [
+                "By listening for echoes of sound",
+                "By measuring the temperature of objects",
+                "By timing how long pulses of laser light take to bounce back",
+                "By comparing two photographs taken at the same time"
+              ],
+              "answer": 2,
+              "why": "Light travels about 30 centimetres per nanosecond, so precise timing of the echo gives the range."
+            },
+            {
+              "q": "Why do self-driving cars carry cameras, radar and lidar instead of just one of them?",
+              "options": [
+                "Each sensor fails in different conditions, so combining them covers the gaps",
+                "The law requires exactly three sensors",
+                "It makes the car look more advanced",
+                "Each one is only used on certain days"
+              ],
+              "answer": 0,
+              "why": "Cameras see colour and signs, radar works in fog and measures speed, lidar gives precise 3D shape; fusing them is more reliable than any one."
+            },
+            {
+              "q": "What does an accelerometer in a robot or phone actually sense?",
+              "options": [
+                "Its exact position on Earth",
+                "Acceleration, including the pull of gravity, by how far a tiny mass shifts",
+                "The speed of nearby objects",
+                "The brightness of the room"
+              ],
+              "answer": 1,
+              "why": "Because it feels gravity, an accelerometer at rest still tells you which way is down, which is why it is key for balance and tilt."
+            }
+          ],
+          "cards": [
+            { "front": "IMU", "back": "Inertial measurement unit: accelerometers plus gyroscopes (and often a magnetometer) that sense motion and orientation." },
+            { "front": "Encoder", "back": "A sensor on a motor or wheel that counts how far it has turned. It tells the robot about its own body." },
+            { "front": "Sensor fusion", "back": "Combining several imperfect sensors so the strengths of one cover the weaknesses of another." }
+          ],
+          "prompt": "Close your eyes and touch your nose. Which of your own senses did you use, if not sight?"
+        },
+        {
+          "day": 4,
+          "title": "Feedback and PID control",
+          "items": [
+            { "type": "video", "yt": "wkfEZmsQqiA", "title": "What Is PID Control? | Understanding PID Control, Part 1", "by": "MATLAB (Brian Douglas)", "mins": 12 },
+            { "type": "video", "yt": "UR0hOmjaHp0", "title": "PID Control - A brief introduction", "by": "Brian Douglas", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "In a PID controller, what does the I (integral) term fix?",
+              "options": [
+                "Sudden spikes in the sensor reading",
+                "The speed of the processor",
+                "A small, steady error that the P term alone never removes",
+                "The colour of the output"
+              ],
+              "answer": 2,
+              "why": "The integral adds up past error, so even a tiny persistent gap keeps growing the correction until it is closed."
+            },
+            {
+              "q": "What happens if you turn the proportional gain up too high?",
+              "options": [
+                "The system overshoots and may oscillate",
+                "The system stops reacting at all",
+                "The sensor gets more accurate",
+                "Nothing, higher is always better"
+              ],
+              "answer": 0,
+              "why": "A strong push on every error makes the system race past the target and swing back and forth."
+            },
+            {
+              "q": "What is the main job of the D (derivative) term?",
+              "options": [
+                "To store the robot's map",
+                "To remember the starting position",
+                "To make the robot go faster",
+                "To react to how fast the error is changing, damping overshoot"
+              ],
+              "answer": 3,
+              "why": "If the error is shrinking quickly, D eases off early, like braking before you reach a stop line."
+            }
+          ],
+          "cards": [
+            { "front": "Closed-loop control", "back": "Measure the output, compare it with the goal, and use the error to adjust the input. Open loop acts without checking." },
+            { "front": "PID in one line", "back": "P reacts to the error now, I to the error accumulated in the past, D to where the error is heading." },
+            { "front": "Who first wrote down PID theory?", "back": "Nicolas Minorsky in 1922, after watching how helmsmen steered US Navy ships." }
+          ],
+          "prompt": "Describe how you keep a shower at the right temperature. Which part of that is P, I and D?"
+        },
+        {
+          "day": 5,
+          "title": "Kinematics: arms and joints",
+          "items": [
+            { "type": "video", "yt": "IN8tjTk8ExI", "title": "How Robots Use Maths to Move", "by": "James Bruton", "mins": 16 },
+            { "type": "video", "yt": "1-FJhmey7vk", "title": "Inverse Kinematics of Robots | Robotics 101", "by": "Engineering Simplified", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "What is inverse kinematics?",
+              "options": [
+                "Running a robot backwards",
+                "Working out the joint angles needed to put the hand at a chosen point",
+                "Measuring how heavy each link is",
+                "Turning the robot upside down"
+              ],
+              "answer": 1,
+              "why": "Forward kinematics goes from angles to hand position; inverse kinematics solves the harder reverse question."
+            },
+            {
+              "q": "Why can inverse kinematics have more than one answer?",
+              "options": [
+                "Because computers make rounding mistakes",
+                "Because the robot is confused",
+                "Because different joint poses, like elbow up or elbow down, can reach the same point",
+                "It cannot, there is always exactly one answer"
+              ],
+              "answer": 2,
+              "why": "Hold your hand still on a table and you can still move your elbow; many arm shapes share one hand position."
+            },
+            {
+              "q": "What does 'degrees of freedom' count for a robot arm?",
+              "options": [
+                "The independent ways it can move, usually one per joint",
+                "The temperature range it survives",
+                "How many people it can serve",
+                "The number of programs it can run"
+              ],
+              "answer": 0,
+              "why": "Six well-placed joints let an arm set both the position and orientation of its tool in 3D space."
+            }
+          ],
+          "cards": [
+            { "front": "Forward kinematics", "back": "Given the joint angles, compute where the end of the arm is. Easy: just chain the links together." },
+            { "front": "Inverse kinematics", "back": "Given where you want the hand, compute the joint angles. Harder: there may be several answers or none." },
+            { "front": "Why six joints for an industrial arm?", "back": "Three to place the tool anywhere in space and three to point it in any direction." }
+          ],
+          "prompt": "Pick up a cup. Notice how your brain solved inverse kinematics without you thinking about it."
+        },
+        {
+          "day": 6,
+          "title": "Kalman filters: best guesses from noisy data",
+          "items": [
+            { "type": "video", "yt": "mwn8xhgNpFY", "title": "Why Use Kalman Filters? | Understanding Kalman Filters, Part 1", "by": "MATLAB", "mins": 7 },
+            { "type": "video", "yt": "IFeCIbljreY", "title": "Visually Explained: Kalman Filters", "by": "Visually Explained", "mins": 11 }
+          ],
+          "recall": [
+            {
+              "q": "What two things does a Kalman filter blend together?",
+              "options": [
+                "Two different maps",
+                "Audio and video",
+                "The robot's battery level and speed",
+                "A prediction from a model of motion and a fresh, noisy measurement"
+              ],
+              "answer": 3,
+              "why": "It predicts where things should be, then nudges the prediction toward the measurement by an amount that depends on which is more trustworthy."
+            },
+            {
+              "q": "If the sensor is very noisy but the motion model is good, what does the Kalman filter do?",
+              "options": [
+                "Trusts the measurement completely",
+                "Leans more on its prediction and only gently adjusts toward the measurement",
+                "Stops working",
+                "Throws away the model"
+              ],
+              "answer": 1,
+              "why": "The Kalman gain weighs each source by its uncertainty, so the more trustworthy source gets more say."
+            },
+            {
+              "q": "Why is the Kalman filter famous in space history?",
+              "options": [
+                "It was used to steer Apollo to the Moon",
+                "It discovered Neptune",
+                "It powered the first Sputnik radio",
+                "It was used to design rocket fuel"
+              ],
+              "answer": 0,
+              "why": "Stanley Schmidt's team at NASA Ames adapted Kalman's 1960 idea for the Apollo navigation computer."
+            }
+          ],
+          "cards": [
+            { "front": "State estimation", "back": "Working out a quantity you cannot measure directly (position, speed) from noisy, indirect measurements." },
+            { "front": "Kalman filter loop", "back": "Predict where you will be, measure, then correct the prediction by a weighted amount. Repeat many times a second." },
+            { "front": "Kalman gain", "back": "The weight that decides how much a new measurement moves the estimate. High when the sensor is trusted, low when it is noisy." }
+          ],
+          "prompt": "When you walk in the dark at home, how do you combine memory of the layout with what your hands touch?"
+        },
+        {
+          "day": 7,
+          "title": "Where am I? Localization and SLAM",
+          "items": [
+            { "type": "video", "yt": "NrzmH_yerBU", "title": "Understanding the Particle Filter | Autonomous Navigation, Part 2", "by": "MATLAB", "mins": 16 },
+            { "type": "video", "yt": "-XU54IsG8Vo", "title": "SLAM Robot Mapping - Computerphile", "by": "Computerphile", "mins": 12 }
+          ],
+          "recall": [
+            {
+              "q": "What problem does SLAM solve?",
+              "options": [
+                "Stopping a robot from slamming into walls only",
+                "Building a map of an unknown place while working out where you are in it",
+                "Charging a robot's battery wirelessly",
+                "Sending commands over long distances"
+              ],
+              "answer": 1,
+              "why": "Simultaneous localization and mapping is a chicken-and-egg problem: a map helps you find yourself, and knowing where you are helps you build the map."
+            },
+            {
+              "q": "In a particle filter, what is a particle?",
+              "options": [
+                "A speck of dust on the camera",
+                "A tiny piece of the robot",
+                "One guess of where the robot might be",
+                "A unit of battery charge"
+              ],
+              "answer": 2,
+              "why": "Thousands of guesses are moved with the robot, and the ones that match the sensor readings survive and multiply."
+            },
+            {
+              "q": "Why does a robot that only counts wheel turns slowly get lost?",
+              "options": [
+                "Small errors from slipping and bumps add up over time",
+                "Wheels forget how far they turned",
+                "The motor reverses by itself",
+                "Wheel sensors only work on Mondays"
+              ],
+              "answer": 0,
+              "why": "Dead reckoning drifts, so robots need landmarks or maps to correct themselves."
+            }
+          ],
+          "cards": [
+            { "front": "Dead reckoning", "back": "Estimating position by adding up your own movements. Simple, but the errors keep growing." },
+            { "front": "Particle filter", "back": "Represent the robot's belief as a cloud of guesses. Move them, score them against sensor readings, keep the likely ones." },
+            { "front": "Loop closure", "back": "When a SLAM robot recognises a place it has seen before, it can correct the drift built up along the whole loop." }
+          ],
+          "prompt": "Think of a time you were lost in a new city. What landmarks did you use to find yourself on the map?"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Robots out in the world",
+      "days": [
+        {
+          "day": 8,
+          "title": "Path planning: A* and RRT",
+          "items": [
+            { "type": "video", "yt": "ySN5Wnu88nE", "title": "A* (A Star) Search Algorithm - Computerphile", "by": "Computerphile", "mins": 14 },
+            { "type": "video", "yt": "QR3U1dgc5RE", "title": "Path Planning with A* and RRT | Autonomous Navigation, Part 4", "by": "MATLAB", "mins": 18 }
+          ],
+          "recall": [
+            {
+              "q": "What makes A* faster than a plain breadth-first search on a map?",
+              "options": [
+                "It uses a faster computer",
+                "It skips checking for walls",
+                "It only works on small maps",
+                "It uses a heuristic, a guess of the remaining distance, to explore promising squares first"
+              ],
+              "answer": 3,
+              "why": "A* ranks squares by cost so far plus estimated cost to go, so it heads toward the goal instead of spreading out in every direction."
+            },
+            {
+              "q": "When is A* guaranteed to find the shortest path?",
+              "options": [
+                "When its heuristic never overestimates the true remaining cost",
+                "Always, no matter the heuristic",
+                "Only if the map has no walls",
+                "Only if the robot is moving slowly"
+              ],
+              "answer": 0,
+              "why": "An admissible heuristic, like straight-line distance, keeps A* optimistic, so it never wrongly dismisses the best route."
+            },
+            {
+              "q": "Why do robot arms often use random-sampling planners like RRT instead of grids?",
+              "options": [
+                "Random is always more accurate",
+                "Grids cannot represent walls",
+                "With many joints the space of poses is huge, and sampling explores it without building a full grid",
+                "RRT was invented first"
+              ],
+              "answer": 2,
+              "why": "A grid over six joint angles would have astronomically many cells; a rapidly exploring random tree grows quickly into open space instead."
+            }
+          ],
+          "cards": [
+            { "front": "A* score", "back": "f = g + h: the cost already travelled plus a heuristic estimate of the cost still to go." },
+            { "front": "Admissible heuristic", "back": "An estimate that never overestimates the real remaining cost. It guarantees A* finds a shortest path." },
+            { "front": "RRT", "back": "Rapidly exploring random tree: grow a tree of moves toward random sample points until a branch reaches the goal." }
+          ],
+          "prompt": "How do you plan a route across a crowded room? Do you search every option or aim at the door and adjust?"
+        },
+        {
+          "day": 9,
+          "title": "Robot vision",
+          "items": [
+            { "type": "video", "yt": "-4E2-0sxVUM", "title": "Computer Vision: Crash Course Computer Science #35", "by": "CrashCourse", "mins": 11 },
+            { "type": "video", "yt": "MhRd0vvdaj0", "title": "Explained: How Humanoid Robots Perceive the World", "by": "Agility Robotics", "mins": 4 }
+          ],
+          "recall": [
+            {
+              "q": "To a computer, what is an image at the lowest level?",
+              "options": [
+                "A list of the objects in it",
+                "A sentence describing the scene",
+                "A sound wave",
+                "A grid of numbers giving the colour of each pixel"
+              ],
+              "answer": 3,
+              "why": "Everything a robot 'sees' starts as arrays of brightness values; finding edges, objects and depth is computation on those numbers."
+            },
+            {
+              "q": "How can a robot judge depth with two cameras?",
+              "options": [
+                "By comparing how far a point shifts between the left and right images",
+                "By making one camera blurrier",
+                "By measuring the camera's temperature",
+                "It cannot; depth needs lidar"
+              ],
+              "answer": 0,
+              "why": "Near things shift a lot between two viewpoints and far things barely move, just like your two eyes."
+            },
+            {
+              "q": "Why is recognising an object not enough for a robot to pick it up?",
+              "options": [
+                "Robots are not allowed to touch objects",
+                "Cameras cannot see colours",
+                "It also needs the object's position, orientation and a good place to grip it",
+                "Picking up needs no vision at all"
+              ],
+              "answer": 2,
+              "why": "Acting needs geometry: where the thing is in 3D and how the hand should approach it, not just its name."
+            }
+          ],
+          "cards": [
+            { "front": "Stereo vision", "back": "Two cameras a known distance apart; the shift of a point between images (disparity) reveals its depth." },
+            { "front": "Moravec's paradox", "back": "Things that are easy for people, like seeing and walking, are hard for robots, while hard things like chess are easy for computers." },
+            { "front": "Depth camera", "back": "A camera that measures distance for each pixel, using projected patterns or the time light takes to return." }
+          ],
+          "prompt": "Cover one eye and try to touch two fingertips together. What changed, and why?"
+        },
+        {
+          "day": 10,
+          "title": "Legs and balance",
+          "items": [
+            { "type": "video", "yt": "EezdinoG4mk", "title": "Inside the lab: How does Atlas work?", "by": "Boston Dynamics", "mins": 6 },
+            { "type": "video", "yt": "YxXu2G6vRR0", "title": "How one-legged robots hop without falling", "by": "Lex Clips (Marc Raibert and Lex Fridman)", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "What did Marc Raibert's one-legged hopping robots show?",
+              "options": [
+                "That robots need at least four legs to stay up",
+                "That balance can come from constantly moving and correcting, not from standing still",
+                "That legged robots cannot be built",
+                "That wheels are always better than legs"
+              ],
+              "answer": 1,
+              "why": "A hopper is never statically stable, yet it stays up by placing its foot in the right spot on every hop: dynamic balance."
+            },
+            {
+              "q": "What is the difference between static and dynamic walking?",
+              "options": [
+                "Static walking is only done indoors",
+                "Dynamic walkers have no motors",
+                "There is no difference",
+                "A static walker is stable if frozen at any moment; a dynamic walker relies on motion, like a person falling forward and catching themselves"
+              ],
+              "answer": 3,
+              "why": "Slow six-legged robots can be static; humans, running dogs and modern humanoids are dynamic and much faster."
+            },
+            {
+              "q": "Why do legged robots appeal to engineers when wheels are so efficient?",
+              "options": [
+                "Legs can step over gaps, climb stairs and cross rough ground that stops wheels",
+                "Legs are cheaper to build",
+                "Legs need no control software",
+                "Legs never fall over"
+              ],
+              "answer": 0,
+              "why": "Most of the world, including every building built for people, is designed around legs."
+            }
+          ],
+          "cards": [
+            { "front": "Dynamic balance", "back": "Staying upright by constantly moving and correcting, as runners and hopping robots do." },
+            { "front": "Zero moment point (ZMP)", "back": "The point on the ground where the forces under a walking robot's feet balance out. Keep it inside the foot and you do not tip." },
+            { "front": "Model predictive control", "back": "Look a short time ahead with a model, choose the best moves, act on the first, then re-plan. Many modern legged robots balance this way." }
+          ],
+          "prompt": "Stand on one foot with your eyes closed. What does your body do to stay up?"
+        },
+        {
+          "day": 11,
+          "title": "Drones: flying robots",
+          "items": [
+            { "type": "video", "yt": "GK1t8YIvGM8", "title": "Drone Simulation and Control, Part 2: How Do You Get a Drone to Hover?", "by": "MATLAB (Brian Douglas)", "mins": 13 },
+            { "type": "video", "yt": "whSw42XddsU", "title": "Drone Control and the Complementary Filter", "by": "Brian Douglas", "mins": 11 }
+          ],
+          "recall": [
+            {
+              "q": "How does a quadcopter turn on the spot (yaw) without a tail rotor?",
+              "options": [
+                "It tilts its whole body sideways",
+                "It uses a small rudder",
+                "It speeds up the pair of rotors spinning one way and slows the pair spinning the other way",
+                "It cannot turn on the spot"
+              ],
+              "answer": 2,
+              "why": "Two rotors spin clockwise and two anticlockwise so their twisting forces normally cancel; unbalancing them twists the body."
+            },
+            {
+              "q": "Why does a drone combine a gyroscope with an accelerometer to know its tilt?",
+              "options": [
+                "The gyro is smooth but drifts, while the accelerometer does not drift but is noisy, so blending them gives the best of both",
+                "The accelerometer only works at night",
+                "Two sensors are needed for decoration",
+                "The gyroscope measures height"
+              ],
+              "answer": 0,
+              "why": "A complementary filter trusts the gyro for quick changes and the accelerometer for the long-term average."
+            },
+            {
+              "q": "Why can't a person fly a quadcopter by directly setting each motor speed?",
+              "options": [
+                "Motors cannot be controlled electronically",
+                "It is illegal",
+                "The motors are too quiet",
+                "The craft is unstable and needs hundreds of small corrections a second, which only a fast control loop can make"
+              ],
+              "answer": 3,
+              "why": "The flight controller runs the inner balance loops; the pilot just asks for 'go up' or 'lean left'."
+            }
+          ],
+          "cards": [
+            { "front": "Quadcopter control", "back": "Four fixed propellers; all motion comes from changing their speeds. More total thrust climbs, uneven thrust tilts or yaws." },
+            { "front": "Complementary filter", "back": "Blend a fast but drifting sensor (gyro) with a slow but steady one (accelerometer) to get a clean angle." },
+            { "front": "Cascaded loops", "back": "An outer loop decides the tilt needed to reach a position; an inner, faster loop makes the motors achieve that tilt." }
+          ],
+          "prompt": "If you had a drone that could fly itself, what is one useful job you would give it?"
+        },
+        {
+          "day": 12,
+          "title": "Self-driving cars",
+          "items": [
+            { "type": "video", "yt": "7a6GrKqOxeU", "title": "DARPA Grand Challenge - 2005 Driverless Car Competition", "by": "sullivideo", "mins": 11 },
+            { "type": "video", "yt": "hA_-MkU0Nfw", "title": "Sense, Solve, and Go: The Magic of the Waymo Driver", "by": "Waymo", "mins": 4 }
+          ],
+          "recall": [
+            {
+              "q": "What happened in DARPA's first Grand Challenge desert race in 2004?",
+              "options": [
+                "Every car finished within an hour",
+                "No vehicle finished; the furthest managed under 12 kilometres",
+                "The race was won by a human driver",
+                "It was cancelled before starting"
+              ],
+              "answer": 1,
+              "why": "The failure was a wake-up call; at the next race in 2005, five vehicles finished and Stanford's Stanley won."
+            },
+            {
+              "q": "What is 'prediction' in a self-driving car's software?",
+              "options": [
+                "Guessing the weather",
+                "Estimating the car's fuel use",
+                "Forecasting what other cars, cyclists and pedestrians are likely to do next",
+                "Predicting the passenger's destination"
+              ],
+              "answer": 2,
+              "why": "A car must plan around where others will be in a few seconds, not just where they are now."
+            },
+            {
+              "q": "Why is the last small fraction of driving situations so hard for autonomous cars?",
+              "options": [
+                "Rare, strange situations (the long tail) are endless and hard to collect data for",
+                "Roads get narrower over time",
+                "Batteries run out on long trips",
+                "The cars are not allowed to drive at night"
+              ],
+              "answer": 0,
+              "why": "Handling a normal commute is mostly solved; handling a mattress falling off a truck or a police officer waving you through is the hard part."
+            }
+          ],
+          "cards": [
+            { "front": "Self-driving software stack", "back": "Perception (what is around me), localization (where am I), prediction (what will others do), planning (what should I do), control (do it)." },
+            { "front": "Stanley", "back": "Stanford's robot car that won the 2005 DARPA Grand Challenge, driving 212 km of desert on its own." },
+            { "front": "The long tail", "back": "The endless variety of rare situations that make the last few percent of autonomy the hardest." }
+          ],
+          "prompt": "Which is more important for trusting a robot car: that it drives better than average, or that its mistakes are understandable?"
+        },
+        {
+          "day": 13,
+          "title": "Robots that learn",
+          "items": [
+            { "type": "video", "yt": "6DL5M9b2j6I", "title": "Deep Reinforcement Learning for Walking Robots", "by": "MATLAB", "mins": 16 },
+            { "type": "video", "yt": "x4O8pojMF0w", "title": "Solving Rubik’s Cube with a Robot Hand", "by": "OpenAI", "mins": 3 }
+          ],
+          "recall": [
+            {
+              "q": "Why do robots usually learn by reinforcement learning in simulation first?",
+              "options": [
+                "Simulators are more realistic than the real world",
+                "Real robots cannot run software",
+                "It is required by law",
+                "Learning takes millions of tries, which would be slow and would break a real robot"
+              ],
+              "answer": 3,
+              "why": "A simulator can run thousands of copies faster than real time, and a fall costs nothing."
+            },
+            {
+              "q": "What is the 'sim-to-real gap'?",
+              "options": [
+                "The delay between simulation and the real robot's network",
+                "The difference between the simulated world and reality that can make a learned skill fail on hardware",
+                "The cost difference between a simulator and a robot",
+                "The time it takes to download a simulator"
+              ],
+              "answer": 1,
+              "why": "Friction, motor delays and sensor noise are never modelled perfectly, so a policy can exploit simulator quirks."
+            },
+            {
+              "q": "How did OpenAI's robot hand cope with the sim-to-real gap?",
+              "options": [
+                "It randomised physics and visuals in simulation so the learned skill had to work across many different worlds",
+                "It used a perfect simulator",
+                "It trained only on the real hand",
+                "It copied a human hand frame by frame"
+              ],
+              "answer": 0,
+              "why": "Domain randomisation makes the real world look like just one more variation the policy has already seen."
+            }
+          ],
+          "cards": [
+            { "front": "Reinforcement learning", "back": "Learning by trial and error from a reward signal, with no one showing the right answer." },
+            { "front": "Imitation learning", "back": "Learning a skill from demonstrations, for example a person teleoperating the robot many times." },
+            { "front": "Domain randomisation", "back": "Varying friction, masses, lighting and colours in simulation so a learned skill transfers to the real world." }
+          ],
+          "prompt": "What is one skill you learned mostly by trial and error, and one you learned by copying someone?"
+        },
+        {
+          "day": 14,
+          "title": "Humanoids and robots in space",
+          "items": [
+            { "type": "video", "yt": "xKK5ze3FukQ", "title": "How does Atlas learn? | Inside the Lab", "by": "Boston Dynamics", "mins": 6 },
+            { "type": "video", "yt": "fGywjAwWNKA", "title": "Oh, Canadarm - Why NASA Calls On Canada for Robot Arms IN SPACE", "by": "Scott Manley", "mins": 16 }
+          ],
+          "recall": [
+            {
+              "q": "Why are many companies building humanoid robots rather than special-purpose machines?",
+              "options": [
+                "Humanoids are cheaper to build than any other robot",
+                "Humanoid shape is required for safety",
+                "Our homes, tools and workplaces are designed for the human body, so a human shape can use them without rebuilding the world",
+                "Humanoids never fall over"
+              ],
+              "answer": 2,
+              "why": "Stairs, door handles and shelves all assume a human; a robot that fits that world can be dropped into it."
+            },
+            {
+              "q": "Why must Mars rovers do much of their driving on their own?",
+              "options": [
+                "NASA has no joysticks",
+                "Radio signals take minutes each way between Earth and Mars, so live remote driving is impossible",
+                "Mars has no radio signals",
+                "The rovers are too fast to steer"
+              ],
+              "answer": 1,
+              "why": "With a delay of several minutes, rovers plan safe paths with onboard autonomy between instructions from Earth."
+            },
+            {
+              "q": "What makes a robot arm on a space station different from one in a factory?",
+              "options": [
+                "It moves very large masses in weightlessness, slowly and precisely, often controlled by astronauts or the ground",
+                "It works only underwater",
+                "It has no joints",
+                "It is made entirely of plastic"
+              ],
+              "answer": 0,
+              "why": "Canadarm2 can move modules and spacecraft weighing many tonnes and can even 'walk' end over end along the station."
+            }
+          ],
+          "cards": [
+            { "front": "Canadarm", "back": "Canada's robotic arm for the Space Shuttle, first flown in 1981. Its successor Canadarm2 helped build the International Space Station." },
+            { "front": "Rover autonomy", "back": "Mars rovers map the terrain ahead with cameras and pick safe paths themselves, because commands from Earth take minutes to arrive." },
+            { "front": "Why humanoids now?", "back": "Better electric actuators, cheaper sensors and learned control from simulation and demonstrations have made general-purpose humanoids plausible." }
+          ],
+          "prompt": "Imagine a robot helper in your home in ten years. What is the first task you would trust it with, and what would you never hand over?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "prisoners-dilemma",
+  "title": "Cooperate or defect?",
+  "field": "econ",
+  "minutes": 7,
+  "hook": "Betraying always pays more in a single round. So why did the nicest program win Robert Axelrod's famous 1980 tournament? Play it, then run your own.",
+  "demo": "prisoners-dilemma",
+  "learn": [
+    "The prisoner's dilemma was first explored at the RAND Corporation in 1950 by Merrill Flood and Melvin Dresher, and named by Albert Tucker. Two players each choose to cooperate or defect. Whatever the other does, defecting earns you more this round, yet if both defect, both end up worse off than if both had cooperated. It is the shape of many real problems: price wars, arms races, overfishing, and teammates deciding whether to pull their weight.",
+    "Playing once, defecting is hard to argue against. Playing again and again changes everything, because today's choice shapes tomorrow's. In 1980 the political scientist Robert Axelrod invited game theorists to submit programs for a round-robin tournament of the repeated game. The winner was the simplest entry, Tit for tat, sent in by Anatol Rapoport: cooperate first, then copy whatever the other player did last. Axelrod ran a second, bigger tournament with 62 entries, and Tit for tat won again.",
+    "Tit for tat never beats any single opponent; at best it ties. It wins by getting along with everyone willing to get along, while never being exploited for long. Axelrod summed up the winners as nice, retaliating, forgiving and clear. But as you saw, no strategy is best everywhere: in a room full of pushovers, the shark wins. His 1984 book The Evolution of Cooperation used these results to explain how cooperation can arise among self-interested players, from trench warfare to biology."
+  ],
+  "cards": [
+    { "front": "What makes the prisoner's dilemma a dilemma?", "back": "Each player does better by defecting whatever the other does, but if both defect, both are worse off than if both had cooperated." },
+    { "front": "How does Tit for tat play?", "back": "It cooperates on the first move, then copies its opponent's previous move: nice, quick to retaliate and quick to forgive." },
+    { "front": "Why can Tit for tat win a tournament without winning a single match?", "back": "It builds long runs of mutual cooperation with many players, piling up points, while others win some matches but lose cooperation." }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "id": "physics",
+  "title": "Physics: how the world works",
+  "field": "physics",
+  "blurb": "Two weeks from falling apples to quantum computers: the first week builds the clockwork world of forces, energy, waves, light, heat and electromagnetism, the second breaks it open with relativity, quantum mechanics, particles and the physics hiding inside your phone.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "The clockwork world",
+      "days": [
+        {
+          "day": 1,
+          "title": "Motion and forces",
+          "items": [
+            { "type": "video", "yt": "kKKM8Y-u7ds", "title": "Newton's Laws: Crash Course Physics #5", "by": "CrashCourse", "mins": 11 },
+            { "type": "video", "yt": "aRhkQTQxm4w", "title": "Misconceptions About Falling Objects", "by": "Veritasium", "mins": 3 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion", "title": "Newton's laws of motion (read the introduction and the three laws)", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "A hockey puck slides across perfectly smooth ice. What does Newton's first law say it will do?",
+              "options": ["Slow down and stop, because motion needs a push", "Keep going at the same speed in a straight line", "Speed up", "Curve to the left"],
+              "answer": 1,
+              "why": "Objects keep doing what they are doing unless a force acts on them; friction is what normally slows things down."
+            },
+            {
+              "q": "You push the same shopping trolley twice, once empty and once full, with the same force. What happens?",
+              "options": ["Both speed up equally", "The full one speeds up more", "The empty one speeds up more, because force equals mass times acceleration", "Neither moves"],
+              "answer": 2,
+              "why": "For a fixed force, more mass means less acceleration: F = ma."
+            },
+            {
+              "q": "Ignoring air resistance, a heavy ball and a light ball are dropped together. Which lands first?",
+              "options": ["The heavy one", "The light one", "They land together"],
+              "answer": 2,
+              "why": "Gravity pulls harder on the heavier ball, but it also needs more force to accelerate, so both fall at the same rate."
+            }
+          ],
+          "cards": [
+            { "front": "Newton's three laws in one breath?", "back": "Things keep moving (or stay still) unless pushed; force equals mass times acceleration; every push comes with an equal push back." },
+            { "front": "Why does a feather fall slower than a hammer on Earth?", "back": "Air resistance, not gravity. On the airless Moon, Apollo 15's David Scott dropped both and they landed together." },
+            { "front": "What is inertia?", "back": "An object's resistance to changes in its motion. More mass means more inertia." }
+          ],
+          "prompt": "Name one everyday thing you used to think needed a constant push to keep moving. What was really slowing it down?"
+        },
+        {
+          "day": 2,
+          "title": "Energy: the thing that never runs out",
+          "items": [
+            { "type": "video", "yt": "u36H4Uo3rPM", "title": "What is energy?", "by": "Fermilab", "mins": 10 },
+            { "type": "video", "yt": "PplaBASQ_3M", "title": "A Simple Proof of Conservation of Energy", "by": "minutephysics", "mins": 4 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Noether%27s_theorem", "title": "Noether's theorem (just the introduction): symmetry gives conservation laws", "by": "Wikipedia", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "What does conservation of energy say?",
+              "options": ["Energy slowly runs down over time", "Energy can change form but the total in a closed system stays the same", "Only electrical energy is conserved", "Energy is created by machines"],
+              "answer": 1,
+              "why": "Energy moves between forms such as motion, height, heat and chemical energy, but the books always balance."
+            },
+            {
+              "q": "A rollercoaster car climbs the first big hill and then rolls down. Where does its speed at the bottom come from?",
+              "options": ["The height energy (gravitational potential energy) it gained on the way up", "Friction", "The track pushing it forward", "Air pressure"],
+              "answer": 0,
+              "why": "The motor lifts the car; that stored height energy turns into motion energy on the way down."
+            },
+            {
+              "q": "Emmy Noether linked energy conservation to which deeper fact?",
+              "options": ["That the universe is expanding", "That the laws of physics are the same today as yesterday", "That atoms are mostly empty", "That light has a fixed speed"],
+              "answer": 1,
+              "why": "Noether's theorem: every continuous symmetry gives a conservation law, and symmetry in time gives conservation of energy."
+            }
+          ],
+          "cards": [
+            { "front": "Why can't a perpetual motion machine work?", "back": "It would have to produce energy from nothing, breaking conservation of energy. Real machines always lose some energy as heat." },
+            { "front": "Noether's theorem in one line?", "back": "Every continuous symmetry of nature comes with a conserved quantity: time symmetry gives energy, space symmetry gives momentum." },
+            { "front": "Kinetic vs potential energy?", "back": "Kinetic is the energy of motion. Potential is stored energy, such as height in a gravity field or a stretched spring." }
+          ],
+          "prompt": "Trace the energy in your breakfast back as far as you can. Where did it start?"
+        },
+        {
+          "day": 3,
+          "title": "Gravity and orbits",
+          "items": [
+            { "type": "video", "yt": "XRr1kaXKBsU", "title": "What Everyone Gets Wrong About Gravity", "by": "Veritasium", "mins": 18 },
+            { "type": "video", "yt": "IC1JQu9xGHQ", "title": "How Do Satellites Get & Stay in Orbit?", "by": "SciShow Space", "mins": 4 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Newton%27s_cannonball", "title": "Newton's cannonball: the thought experiment that explains every orbit", "by": "Wikipedia", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "Astronauts float inside the International Space Station. Why?",
+              "options": ["There is no gravity in space", "They and the station are falling around the Earth together", "The station spins to cancel gravity", "They wear magnetic boots"],
+              "answer": 1,
+              "why": "Gravity up there is still about 90 percent as strong as on the ground; everything is in free fall together, so nothing presses on anything."
+            },
+            {
+              "q": "What keeps a satellite from crashing into the Earth?",
+              "options": ["Its engines fire constantly", "It moves sideways so fast that the ground curves away as fast as it falls", "Earth's magnetic field holds it up", "It is above the reach of gravity"],
+              "answer": 1,
+              "why": "An orbit is falling while missing: at about 7.8 km/s near Earth, the planet curves away beneath you as fast as you drop."
+            },
+            {
+              "q": "Why does it take a fast rocket to reach orbit rather than just a tall one?",
+              "options": ["Height is easy; the hard part is the huge sideways speed", "Tall rockets fall over", "The air gets too thick higher up", "Orbits only happen near the Moon"],
+              "answer": 0,
+              "why": "Most of a rocket's effort goes into horizontal speed. Going straight up and stopping would just mean falling back down."
+            }
+          ],
+          "cards": [
+            { "front": "What is an orbit?", "back": "Falling forever while moving sideways fast enough to keep missing the planet." },
+            { "front": "Is there gravity on the space station?", "back": "Yes, roughly 90 percent of surface gravity. Astronauts feel weightless because they are in free fall." },
+            { "front": "Newton's cannonball?", "back": "Fire a cannon sideways from an impossibly tall mountain. Faster shots land further away, until one falls all the way round: an orbit." }
+          ],
+          "prompt": "The Moon is falling towards you right now. How does that change the way you see it tonight?"
+        },
+        {
+          "day": 4,
+          "title": "Waves, sound and resonance",
+          "items": [
+            { "type": "video", "yt": "Oc27GxSD_bI", "title": "How I broke a wine glass with my VOICE (using science!)", "by": "Physics Girl", "mins": 11 },
+            { "type": "video", "yt": "dihQuwrf9yQ", "title": "A better description of resonance", "by": "Steve Mould", "mins": 13 }
+          ],
+          "recall": [
+            {
+              "q": "What is sound, physically?",
+              "options": ["A stream of tiny particles fired from the source", "A pressure wave of squeezed and stretched air travelling outward", "A kind of light", "Electricity in the air"],
+              "answer": 1,
+              "why": "The air itself mostly jiggles back and forth; it is the pattern of compression that travels."
+            },
+            {
+              "q": "Why must the singer hit one exact note to shatter a wine glass?",
+              "options": ["Louder notes are always better", "The note must match the glass's natural frequency so each push adds to the wobble", "High notes are sharper", "Glass only breaks at low notes"],
+              "answer": 1,
+              "why": "That is resonance: well-timed small pushes pile energy into a vibration, like pushing a swing at the right moment."
+            },
+            {
+              "q": "Which of these is an example of resonance?",
+              "options": ["Pushing a child on a swing in time with its swing", "A ball rolling down a hill", "Ice melting", "A magnet sticking to a fridge"],
+              "answer": 0,
+              "why": "Pushes timed to the swing's natural rhythm make each swing bigger than the last."
+            }
+          ],
+          "cards": [
+            { "front": "What is resonance?", "back": "When a periodic push matches an object's natural frequency, energy builds up and the vibration grows large." },
+            { "front": "Frequency vs amplitude?", "back": "Frequency is how many waves pass per second (heard as pitch). Amplitude is how big each wave is (heard as loudness)." },
+            { "front": "Why is there no sound in space?", "back": "Sound is a wave in a material such as air. In a near-vacuum there is nothing to squeeze." }
+          ],
+          "prompt": "Where have you felt resonance: a rattling car part, a humming window, a swing? What was driving it?"
+        },
+        {
+          "day": 5,
+          "title": "Light",
+          "items": [
+            { "type": "video", "yt": "IXxZRZxafEQ", "title": "What Is Light?", "by": "Kurzgesagt – In a Nutshell", "mins": 5 },
+            { "type": "video", "yt": "Iuv6hY6zsd0", "title": "The Original Double Slit Experiment", "by": "Veritasium", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "What did Thomas Young's double slit experiment show about light?",
+              "options": ["Light is made of tiny bullets only", "Light makes interference stripes, so it behaves like a wave", "Light has no speed", "Light cannot pass through gaps"],
+              "answer": 1,
+              "why": "Where waves from the two slits meet in step they add up to bright bands, and out of step they cancel to dark bands."
+            },
+            {
+              "q": "Radio waves, microwaves, visible light and X-rays are all...",
+              "options": ["Completely different things", "Sound waves at different pitches", "Electromagnetic waves with different wavelengths", "Streams of electrons"],
+              "answer": 2,
+              "why": "They are all the same kind of wave; only the wavelength (and so the energy) differs."
+            },
+            {
+              "q": "Why is the daytime sky blue?",
+              "options": ["It reflects the oceans", "Air molecules scatter short blue wavelengths much more than red ones", "Sunlight is blue", "Ozone is blue"],
+              "answer": 1,
+              "why": "Rayleigh scattering grows sharply at shorter wavelengths, so scattered blue light reaches your eye from every direction."
+            }
+          ],
+          "cards": [
+            { "front": "What is visible light?", "back": "A narrow slice of the electromagnetic spectrum, with wavelengths from about 400 to 700 nanometres." },
+            { "front": "Interference?", "back": "Waves that meet add up where crests line up and cancel where crest meets trough. Only waves do this." },
+            { "front": "How fast is light?", "back": "About 300,000 km per second in a vacuum: sunlight takes about 8 minutes to reach us." }
+          ],
+          "prompt": "Light from the Sun is 8 minutes old when it reaches you. What else that you see is secretly old news?"
+        },
+        {
+          "day": 6,
+          "title": "Heat and entropy",
+          "items": [
+            { "type": "video", "yt": "hNGJ0WHXMyE", "title": "Misconceptions About Heat", "by": "Veritasium", "mins": 5 },
+            { "type": "video", "yt": "DxL2HoqLbyA", "title": "The Most Misunderstood Concept in Physics", "by": "Veritasium", "mins": 27 }
+          ],
+          "recall": [
+            {
+              "q": "A metal spoon and a wooden spoon sit in the same room. Why does the metal feel colder?",
+              "options": ["It really is colder", "Metal carries heat away from your hand much faster", "Wood makes its own heat", "Metal attracts cold"],
+              "answer": 1,
+              "why": "Both are at room temperature; your skin senses how fast heat leaves it, not temperature itself."
+            },
+            {
+              "q": "What is entropy, roughly?",
+              "options": ["The total amount of energy", "A measure of how many ways the parts of a system can be arranged, so how spread out energy is", "The temperature of an object", "The speed of molecules"],
+              "answer": 1,
+              "why": "Spread-out arrangements vastly outnumber tidy ones, so systems drift towards them."
+            },
+            {
+              "q": "What does the Earth really get from the Sun that keeps life going?",
+              "options": ["More energy than it gives back", "Low-entropy energy: a few high-energy photons in, many low-energy photons out", "Heat that is stored forever", "Nothing; life runs on Earth's core"],
+              "answer": 1,
+              "why": "Earth radiates about as much energy as it receives, but in a more spread-out form; that drop in quality powers plants and everything that eats them."
+            }
+          ],
+          "cards": [
+            { "front": "Second law of thermodynamics?", "back": "In an isolated system, total entropy never decreases. Heat flows from hot to cold, not the other way, on its own." },
+            { "front": "Heat vs temperature?", "back": "Temperature measures the average jiggle of molecules. Heat is energy flowing because of a temperature difference." },
+            { "front": "Why does time seem to have a direction?", "back": "Entropy was very low at the Big Bang and has been rising ever since. Eggs break but do not unbreak." }
+          ],
+          "prompt": "Your phone gets warm when it works hard. Where is that energy going, and could you ever get it back?"
+        },
+        {
+          "day": 7,
+          "title": "Electricity, magnetism and light",
+          "items": [
+            { "type": "video", "yt": "hFAOXdXZ5TM", "title": "MAGNETS: How Do They Work?", "by": "minutephysics", "mins": 6 },
+            { "type": "video", "yt": "aXRTczANuIs", "title": "How wiggling charges give rise to light", "by": "3Blue1Brown", "mins": 22 }
+          ],
+          "recall": [
+            {
+              "q": "What did Maxwell's equations reveal in the 1860s?",
+              "options": ["Electricity and magnetism are unrelated", "Light is a travelling wave of electric and magnetic fields", "Magnets work by gravity", "Electrons orbit like planets"],
+              "answer": 1,
+              "why": "Maxwell found that electric and magnetic fields can sustain each other as a wave, and its predicted speed matched the speed of light."
+            },
+            {
+              "q": "What makes a magnetic field in an electromagnet?",
+              "options": ["Electric charges moving through the wire", "Iron atoms only", "Static electricity", "Heat"],
+              "answer": 0,
+              "why": "Moving charge, an electric current, always creates a magnetic field around it."
+            },
+            {
+              "q": "How does a radio transmitter send waves out into the world?",
+              "options": ["It heats the air", "It shakes electrons back and forth in an antenna, and the wiggling charges radiate", "It vibrates a loudspeaker", "It fires electrons through the air"],
+              "answer": 1,
+              "why": "Accelerating charges send out ripples in the electromagnetic field: that is what light and radio are."
+            }
+          ],
+          "cards": [
+            { "front": "Electromagnetism in one sentence?", "back": "Electricity and magnetism are two faces of one force: moving charges make magnetic fields, and changing magnetic fields make electric currents." },
+            { "front": "How does a generator work?", "back": "Spinning a magnet near a coil (or a coil near a magnet) changes the magnetic field through it, which drives a current. Faraday found this in 1831." },
+            { "front": "What is light, per Maxwell?", "back": "A self-sustaining wave of electric and magnetic fields, made whenever charges accelerate." }
+          ],
+          "prompt": "Count the motors and magnets within ten metres of you. How many did you not know were there?"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "The strange world",
+      "days": [
+        {
+          "day": 8,
+          "title": "Special relativity",
+          "items": [
+            { "type": "video", "yt": "1rLWVZVWfdY", "title": "Why is Relativity Hard? | Special Relativity Chapter 1", "by": "minutephysics", "mins": 5 },
+            { "type": "video", "yt": "hTxWAQGgeQw", "title": "Spacetime Diagrams | Special Relativity Ch. 2", "by": "minutephysics", "mins": 15 }
+          ],
+          "recall": [
+            {
+              "q": "What is the strange starting rule of special relativity?",
+              "options": ["Time is the same for everyone", "Everyone measures the same speed of light, however fast they move", "Light slows down for moving observers", "Nothing can move"],
+              "answer": 1,
+              "why": "If light's speed is fixed for all observers, something else has to give: time and distance."
+            },
+            {
+              "q": "Muons made high in the atmosphere should decay before reaching the ground, yet many arrive. Why?",
+              "options": ["They are pushed by wind", "Moving at nearly light speed, their clocks run slow from our point of view", "They are made at ground level", "Gravity speeds them up"],
+              "answer": 1,
+              "why": "Time dilation stretches their short lives enough to survive the trip; this was one of the first direct tests of relativity."
+            },
+            {
+              "q": "On a spacetime diagram, what does a straight vertical line mean?",
+              "options": ["Something moving at light speed", "Something sitting still while time passes", "Something accelerating", "Nothing at all"],
+              "answer": 1,
+              "why": "Time runs up the page; a vertical line means your position is not changing as time goes on."
+            }
+          ],
+          "cards": [
+            { "front": "Time dilation?", "back": "A moving clock ticks slower than one at rest relative to you. Tiny at everyday speeds, huge near light speed." },
+            { "front": "Why can't you catch up with light?", "back": "Its speed is the same for every observer, so no matter how fast you go, light still recedes at c." },
+            { "front": "What is spacetime?", "back": "Space and time woven into one four-dimensional stage, sliced differently by observers moving at different speeds." }
+          ],
+          "prompt": "If everyone's 'now' depends on how they move, what does 'at the same time' really mean?"
+        },
+        {
+          "day": 9,
+          "title": "General relativity: gravity is geometry",
+          "items": [
+            { "type": "video", "yt": "AwhKZ3fd9JA", "title": "General Relativity & Curved Spacetime Explained! | Space Time | PBS Digital Studios", "by": "PBS Space Time", "mins": 9 },
+            { "type": "video", "yt": "GKD1vDAPkFQ", "title": "How Does Gravity Warp the Flow of Time?", "by": "PBS Space Time", "mins": 13 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System", "title": "GPS and relativity (skim the section on relativity)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "In general relativity, what is gravity?",
+              "options": ["A force carried by invisible strings", "The curving of spacetime by mass and energy, which bends the paths of things moving through it", "Magnetism from the Earth's core", "A push from empty space"],
+              "answer": 1,
+              "why": "Matter tells spacetime how to curve; curved spacetime tells matter how to move."
+            },
+            {
+              "q": "Do clocks on a mountain run faster or slower than clocks at sea level?",
+              "options": ["Faster, because gravity is slightly weaker up there", "Slower", "Exactly the same"],
+              "answer": 0,
+              "why": "Time runs slower deeper in a gravity well. Atomic clocks can now measure the difference over a height change of less than a metre."
+            },
+            {
+              "q": "Without relativity corrections, what would happen to GPS?",
+              "options": ["Nothing noticeable", "Satellite clocks would drift by about 38 microseconds a day and positions would quickly go wrong by kilometres", "The satellites would fall", "It would only fail at night"],
+              "answer": 1,
+              "why": "Light travels about 11 km in 38 microseconds, so uncorrected timing errors would wreck positioning within a day."
+            }
+          ],
+          "cards": [
+            { "front": "General relativity in one line?", "back": "Mass and energy curve spacetime, and free-falling objects follow the straightest possible paths through that curve." },
+            { "front": "Why do GPS satellite clocks run fast?", "back": "Weaker gravity up high speeds them up more than their orbital speed slows them down: a net gain of about 38 microseconds a day." },
+            { "front": "What are gravitational waves?", "back": "Ripples in spacetime itself, first detected by LIGO in 2015 from two merging black holes." }
+          ],
+          "prompt": "Your head is ageing very slightly faster than your feet. Does that make relativity feel more real or more absurd?"
+        },
+        {
+          "day": 10,
+          "title": "Light comes in lumps",
+          "items": [
+            { "type": "video", "yt": "GzbKb59my3U", "title": "Single Photon Interference", "by": "Veritasium", "mins": 6 },
+            { "type": "video", "yt": "IHDMJqJHCQg", "title": "Superposition Explained (Schrödinger's Cat) | Perimeter Institute for Theoretical Physics", "by": "Perimeter Institute for Theoretical Physics", "mins": 6 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Photoelectric_effect", "title": "The photoelectric effect (introduction and history)", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "What happens when photons pass through a double slit one at a time?",
+              "options": ["Each lands in one of two neat lines", "Each lands at one spot, but over time the dots build up an interference pattern", "They all bounce back", "Nothing reaches the screen"],
+              "answer": 1,
+              "why": "Each photon arrives like a particle, yet the pattern only makes sense if each one travels like a wave through both slits."
+            },
+            {
+              "q": "In the photoelectric effect, why does dim blue light knock electrons out of metal when bright red light cannot?",
+              "options": ["Blue light is louder", "Light comes in packets whose energy depends on colour, and one red packet is too weak", "Red light is absorbed by air", "Bright light is slower"],
+              "answer": 1,
+              "why": "Einstein's 1905 insight: each photon's energy is set by its frequency, so brightness (more photons) cannot make up for weak ones."
+            },
+            {
+              "q": "What does superposition mean in quantum mechanics?",
+              "options": ["Two objects stacked on top of each other", "A system can be in a combination of possible states until it is measured", "Particles move faster than light", "Atoms are always in one place"],
+              "answer": 1,
+              "why": "Before measurement, the quantum state holds several possibilities at once, each with a probability."
+            }
+          ],
+          "cards": [
+            { "front": "What is a photon?", "back": "A single quantum of light. Its energy is Planck's constant times its frequency, so blue photons carry more energy than red." },
+            { "front": "Wave-particle duality?", "back": "Light and matter travel like waves and arrive like particles. Which picture fits depends on what you measure." },
+            { "front": "Schrödinger's cat?", "back": "A 1935 thought experiment meant to show how strange it is to apply quantum superposition to everyday objects." }
+          ],
+          "prompt": "A camera sensor counts photons one by one. What would a photo look like if you could see each arrival?"
+        },
+        {
+          "day": 11,
+          "title": "Uncertainty and tunnelling",
+          "items": [
+            { "type": "video", "yt": "VwGyqJMPmvE", "title": "The Uncertainty Principle and Waves - Sixty Symbols", "by": "Sixty Symbols", "mins": 16 },
+            { "type": "video", "yt": "Yg0LT3n4mYY", "title": "Quantum Tunneling Explained | Perimeter Institute for Theoretical Physics", "by": "Perimeter Institute for Theoretical Physics", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "Where does the uncertainty principle come from?",
+              "options": ["Clumsy measuring tools", "The wave nature of matter: a wave cannot have both a sharp position and a sharp wavelength", "Bad luck", "Heat in the lab"],
+              "answer": 1,
+              "why": "A short, localised wave pulse is made of many wavelengths, and wavelength sets momentum. Squeeze one and the other spreads."
+            },
+            {
+              "q": "What is quantum tunnelling?",
+              "options": ["Digging with lasers", "A particle getting through a barrier it does not classically have the energy to cross", "Light bending around corners", "Electrons orbiting faster"],
+              "answer": 1,
+              "why": "The particle's wave leaks into and through the barrier, so there is a real chance of finding it on the other side."
+            },
+            {
+              "q": "Why does tunnelling matter for the Sun?",
+              "options": ["It cools the Sun", "Protons tunnel through their electrical repulsion, letting fusion happen at a lower temperature than classical physics needs", "It makes sunlight yellow", "It does not matter"],
+              "answer": 1,
+              "why": "Without tunnelling, the Sun's core would be too cool for hydrogen to fuse at the rate it does."
+            }
+          ],
+          "cards": [
+            { "front": "Heisenberg's uncertainty principle?", "back": "The more precisely you pin down a particle's position, the less precisely its momentum can be defined, and vice versa." },
+            { "front": "Where is tunnelling used in technology?", "back": "Flash memory and scanning tunnelling microscopes, which can image individual atoms." },
+            { "front": "Is uncertainty just measurement error?", "back": "No. It is built into what a quantum state is, not a limit of our instruments." }
+          ],
+          "prompt": "The Sun only shines because of a quantum loophole. What other everyday thing might secretly depend on one?"
+        },
+        {
+          "day": 12,
+          "title": "The particle zoo",
+          "items": [
+            { "type": "video", "yt": "XYcw8nV_GTs", "title": "The Standard Model", "by": "Fermilab", "mins": 8 },
+            { "type": "video", "yt": "Ztc6QPNUqls", "title": "Your Mass is NOT From the Higgs Boson", "by": "Veritasium", "mins": 7 }
+          ],
+          "recall": [
+            {
+              "q": "What is a proton made of?",
+              "options": ["Nothing smaller; it is fundamental", "Three quarks bound by gluons", "Two electrons", "Photons"],
+              "answer": 1,
+              "why": "Two up quarks and one down quark, held together by the strong force carried by gluons."
+            },
+            {
+              "q": "Where does most of the mass of your body really come from?",
+              "options": ["The Higgs field giving electrons mass", "The energy of quarks and gluons buzzing inside protons and neutrons", "Electrons", "Dark matter"],
+              "answer": 1,
+              "why": "The Higgs gives quarks their small rest masses, but about 99 percent of a proton's mass is the energy of its interior, via E = mc²."
+            },
+            {
+              "q": "Which force is not part of the Standard Model?",
+              "options": ["Electromagnetism", "The strong force", "The weak force", "Gravity"],
+              "answer": 3,
+              "why": "The Standard Model covers three of the four forces; gravity is still described separately by general relativity."
+            }
+          ],
+          "cards": [
+            { "front": "The Standard Model in one breath?", "back": "Six quarks, six leptons (like the electron and neutrinos), force-carrying bosons and the Higgs boson: the most precisely tested theory in science." },
+            { "front": "When was the Higgs boson found?", "back": "Its discovery was announced at CERN's Large Hadron Collider on 4 July 2012." },
+            { "front": "What does the Higgs field do?", "back": "It gives fundamental particles like electrons and quarks their mass. Most of the mass of everyday matter comes from binding energy instead." }
+          ],
+          "prompt": "Physicists know the Standard Model is incomplete. Which missing piece (gravity, dark matter, something else) would you most like solved?"
+        },
+        {
+          "day": 13,
+          "title": "E = mc² and the nucleus",
+          "items": [
+            { "type": "video", "yt": "Xo232kyTsO0", "title": "The Real Meaning of E=mc²", "by": "PBS Space Time", "mins": 10 },
+            { "type": "video", "yt": "LiZWk-hgu7o", "title": "What's going on with fusion?", "by": "Fermilab (Don Lincoln)", "mins": 9 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Nuclear_fission", "title": "Nuclear fission (introduction): how splitting atoms releases energy", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What does E = mc² really say?",
+              "options": ["Mass and energy are unrelated", "Mass is a form of energy, and a little mass is a huge amount of energy", "Energy moves at the speed of light squared", "Only nuclear bombs have energy"],
+              "answer": 1,
+              "why": "The speed of light squared is a giant number, so tiny changes in mass correspond to enormous energies."
+            },
+            {
+              "q": "What is the difference between fission and fusion?",
+              "options": ["Fission splits heavy nuclei; fusion joins light nuclei", "They are the same thing", "Fission happens in stars; fusion in power plants today", "Fusion splits atoms"],
+              "answer": 0,
+              "why": "Today's reactors split uranium; stars and future fusion plants join hydrogen into helium."
+            },
+            {
+              "q": "Why is controlled fusion power so hard?",
+              "options": ["The fuel is too rare", "The fuel must be held at many millions of degrees long enough for more energy to come out than goes in", "It produces too little energy", "It only works in space"],
+              "answer": 1,
+              "why": "Nuclei repel each other, so they must be very hot and dense, and no material wall can touch plasma that hot."
+            }
+          ],
+          "cards": [
+            { "front": "How much mass does the Sun turn into energy?", "back": "About 4 million tonnes every second, by fusing hydrogen into helium." },
+            { "front": "Why does fusing hydrogen release energy?", "back": "A helium nucleus weighs slightly less than the parts that made it. The missing mass, about 0.7 percent, comes out as energy." },
+            { "front": "Chain reaction?", "back": "In fission, each split uranium nucleus releases neutrons that can split more nuclei. Reactors control it; bombs let it run away." }
+          ],
+          "prompt": "A raisin's worth of mass, fully converted, could power a city for a while. Why don't we get energy that way every day?"
+        },
+        {
+          "day": 14,
+          "title": "Physics in your pocket",
+          "items": [
+            { "type": "video", "yt": "TGUteH93xNo", "title": "How diodes, LEDs and solar panels work", "by": "Steve Mould", "mins": 12 },
+            { "type": "video", "yt": "JhHMJCUmq28", "title": "Quantum Computers Explained – Limits of Human Technology", "by": "Kurzgesagt – In a Nutshell", "mins": 7 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Global_Positioning_System", "title": "Global Positioning System (skim the introduction and 'Basic concept')", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "How does an LED make light?",
+              "options": ["A tiny filament glows white-hot", "Electrons drop across a junction in a semiconductor and release the energy as photons", "It burns gas", "It reflects light from the room"],
+              "answer": 1,
+              "why": "The size of the energy drop, set by the material, decides the colour of the light."
+            },
+            {
+              "q": "A solar cell is in some ways an LED running backwards. What does that mean?",
+              "options": ["It turns electricity into light", "Light knocks electrons loose at a junction, and the junction pushes them out as current", "It stores sunlight as heat", "It only works at night"],
+              "answer": 1,
+              "why": "Photons free electrons, and the built-in electric field of the p-n junction sweeps them into a circuit."
+            },
+            {
+              "q": "What is the honest promise of quantum computers?",
+              "options": ["They are faster at everything", "They can solve certain problems, like simulating molecules or factoring numbers, far faster than ordinary computers", "They replace phones", "They use no energy"],
+              "answer": 1,
+              "why": "They exploit superposition and interference, which helps only for specific kinds of problems."
+            }
+          ],
+          "cards": [
+            { "front": "Which physics makes your phone work?", "back": "Quantum mechanics (transistors, LEDs, camera sensors), electromagnetism (radio, charging) and relativity (GPS timing)." },
+            { "front": "What is a semiconductor?", "back": "A material like silicon whose ability to conduct can be switched and shaped by adding impurities and voltages: the basis of every chip." },
+            { "front": "Qubit vs bit?", "back": "A bit is 0 or 1. A qubit can be in a superposition of both, and many qubits can be entangled." }
+          ],
+          "prompt": "Pick one gadget you used today and list every branch of physics hiding inside it."
+        }
+      ]
+    }
+  ]
+}

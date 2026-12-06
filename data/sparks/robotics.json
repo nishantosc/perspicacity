@@ -1,0 +1,365 @@
+{
+  "field": "robotics",
+  "sparks": [
+    {
+      "id": "rob-001",
+      "fact": "The word robot first appeared in Karel Čapek's 1920 play R.U.R. It comes from the Czech word robota, meaning forced labour, and it was Čapek's brother Josef who suggested it.",
+      "q": "What does the Czech root of the word robot mean?",
+      "options": ["Metal man", "Forced labour", "Clever machine"],
+      "answer": 1,
+      "why": "Čapek's robots were artificial workers, and the play is about what happens when they revolt.",
+      "source": { "title": "R.U.R. (Wikipedia)", "url": "https://en.wikipedia.org/wiki/R.U.R." }
+    },
+    {
+      "id": "rob-002",
+      "fact": "Isaac Asimov's Three Laws of Robotics first appeared together in his 1942 short story 'Runaround'. Many of his stories are about robots finding loopholes in those same laws.",
+      "q": "What are most of Asimov's robot stories actually about?",
+      "options": ["Robots following the laws perfectly", "The laws producing surprising, unintended behaviour", "Robots with no rules at all"],
+      "answer": 1,
+      "why": "Asimov used the laws as a puzzle box: simple rules applied to a messy world lead to strange results.",
+      "source": { "title": "Three Laws of Robotics (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Three_Laws_of_Robotics" }
+    },
+    {
+      "id": "rob-003",
+      "fact": "The first industrial robot, Unimate, went to work in 1961 on a General Motors line in New Jersey, lifting hot die-cast parts, a job dangerous for people. It weighed about 4,000 pounds.",
+      "q": "What kind of job did the first industrial robot take over?",
+      "options": ["Painting portraits", "Answering phones", "Handling hot, dangerous metal parts"],
+      "answer": 2,
+      "why": "Robots first took the dull, dirty and dangerous jobs, which is still where they are most common.",
+      "source": { "title": "Unimate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Unimate" }
+    },
+    {
+      "id": "rob-004",
+      "fact": "Unimate appeared on The Tonight Show with Johnny Carson, where it knocked a golf ball into a cup, poured a beer and waved a conductor's baton.",
+      "q": "Where did millions of Americans first see an industrial robot?",
+      "options": ["On a late-night TV talk show", "At the Moon landing", "In a cinema advert"],
+      "answer": 0,
+      "why": "Showmanship helped sell robots to factories that had never imagined one.",
+      "source": { "title": "Unimate (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Unimate" }
+    },
+    {
+      "id": "rob-005",
+      "fact": "Shakey, built at the Stanford Research Institute from 1966 to 1972, was the first mobile robot to reason about its own actions. Life magazine called it the 'first electronic person' in 1970.",
+      "q": "What made Shakey special?",
+      "options": ["It could fly", "It could plan its own actions to reach a goal", "It was the first robot to talk"],
+      "answer": 1,
+      "why": "Shakey combined vision, planning and movement, and its software gave us the A* search algorithm.",
+      "source": { "title": "Shakey the robot (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Shakey_the_robot" }
+    },
+    {
+      "id": "rob-006",
+      "fact": "The A* search algorithm, used today in games, maps and robots, was invented to plan routes for Shakey the robot and published in 1968 by Peter Hart, Nils Nilsson and Bertram Raphael.",
+      "q": "What was A* originally built for?",
+      "options": ["Planning paths for a robot", "Sorting bank records", "Compressing images"],
+      "answer": 0,
+      "why": "A robot needing to cross a room gave us one of the most used algorithms in computing.",
+      "source": { "title": "A* search algorithm (Wikipedia)", "url": "https://en.wikipedia.org/wiki/A*_search_algorithm" }
+    },
+    {
+      "id": "rob-007",
+      "fact": "In the first DARPA Grand Challenge in 2004, no robot car finished the desert course of roughly 240 km. The best, Carnegie Mellon's Sandstorm, got 11.78 km before getting stuck on a rock.",
+      "q": "How far did the best car get in the 2004 Grand Challenge?",
+      "options": ["The whole course", "Halfway", "Under 12 kilometres"],
+      "answer": 2,
+      "why": "The flop inspired the teams; the next year five cars finished.",
+      "source": { "title": "DARPA Grand Challenge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/DARPA_Grand_Challenge" }
+    },
+    {
+      "id": "rob-008",
+      "fact": "In 2005, Stanford's robot car Stanley drove 212 km of desert on its own in under seven hours, winning the DARPA Grand Challenge and its 2 million dollar prize.",
+      "q": "What did Stanley's 2005 win show?",
+      "options": ["That robot cars were impossible", "That autonomous cars could cover long distances off-road with no driver", "That GPS alone is enough to drive"],
+      "answer": 1,
+      "why": "Many of Stanley's team went on to found the self-driving industry, including Google's project.",
+      "source": { "title": "Stanley (vehicle) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Stanley_(vehicle)" }
+    },
+    {
+      "id": "rob-009",
+      "fact": "Sojourner, the first rover on Mars, landed in 1997. It weighed about 11.5 kg, had a top speed of 1 centimetre per second, and drove about 100 metres in total.",
+      "q": "Roughly how fast could Sojourner drive?",
+      "options": ["1 centimetre per second", "1 metre per second", "10 kilometres per hour"],
+      "answer": 0,
+      "why": "Slow and careful made sense: no one could rescue it if it tipped over.",
+      "source": { "title": "Sojourner (rover) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sojourner_(rover)" }
+    },
+    {
+      "id": "rob-010",
+      "fact": "NASA's Opportunity rover was planned to last 90 Martian days. It kept going for over 14 years and drove 45 km, more than a marathon, before a planet-wide dust storm in 2018 cut its solar power.",
+      "q": "What finally ended Opportunity's mission?",
+      "options": ["A software update", "It drove off a cliff", "A dust storm that blocked sunlight to its solar panels"],
+      "answer": 2,
+      "why": "A solar robot can only survive as long as it can make power and stay warm.",
+      "source": { "title": "Opportunity (rover) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Opportunity_(rover)" }
+    },
+    {
+      "id": "rob-011",
+      "fact": "On 19 April 2021 the Ingenuity helicopter made the first powered, controlled flight on another planet. It was meant to fly five times; it flew 72.",
+      "q": "Why did Ingenuity have to fly itself?",
+      "options": ["NASA had no pilots", "Radio signals take minutes to travel between Earth and Mars, so live control was impossible", "It had no radio"],
+      "answer": 1,
+      "why": "Engineers uploaded flight plans in advance and Ingenuity flew them autonomously.",
+      "source": { "title": "Ingenuity (helicopter) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)" }
+    },
+    {
+      "id": "rob-012",
+      "fact": "Ingenuity weighed about 1.8 kg, and its blades had to spin around 2,400 times a minute or more to grip the thin Martian air, which is about 1 percent as dense as Earth's.",
+      "q": "Why did Ingenuity's rotors spin so fast?",
+      "options": ["To scare away dust", "To keep warm", "Mars's air is so thin that slow blades would not make enough lift"],
+      "answer": 2,
+      "why": "Lift depends on air density; with so little air, the blades must move much faster.",
+      "source": { "title": "Ingenuity (helicopter) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)" }
+    },
+    {
+      "id": "rob-013",
+      "fact": "Perseverance landed on Mars in 2021 using Terrain-Relative Navigation: during descent it photographed the ground, matched the pictures to an onboard map and steered away from hazards.",
+      "q": "How did Perseverance pick a safe landing spot?",
+      "options": ["Engineers steered it live from Earth", "It compared camera images with a stored map during descent", "It landed wherever the parachute drifted"],
+      "answer": 1,
+      "why": "Matching what you see to a map is localization, the same problem every mobile robot faces.",
+      "source": { "title": "Mars 2020 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mars_2020" }
+    },
+    {
+      "id": "rob-014",
+      "fact": "The Kalman filter, published by Rudolf Kálmán in 1960, was quickly adapted at NASA Ames by Stanley Schmidt and ended up in the Apollo navigation computer that guided astronauts to the Moon.",
+      "q": "Which famous mission relied on the Kalman filter for navigation?",
+      "options": ["Apollo", "Titanic", "The first Tour de France"],
+      "answer": 0,
+      "why": "Blending a motion model with noisy measurements was exactly what lunar navigation needed.",
+      "source": { "title": "Kalman filter (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Kalman_filter" }
+    },
+    {
+      "id": "rob-015",
+      "fact": "Kálmán's ideas met so much scepticism that he first published them in a mechanical engineering journal rather than an electrical engineering one.",
+      "q": "What does Kálmán's story suggest about big ideas?",
+      "options": ["They are always welcomed immediately", "They may first be doubted and appear in unexpected places", "They only come from famous labs"],
+      "answer": 1,
+      "why": "The filter is now everywhere from phones to spacecraft, but it started as an outsider's idea.",
+      "source": { "title": "Rudolf E. Kálmán (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Rudolf_E._K%C3%A1lm%C3%A1n" }
+    },
+    {
+      "id": "rob-016",
+      "fact": "In 1922 Nicolas Minorsky wrote down the theory of what we now call PID control after watching how helmsmen steered US Navy ships: they reacted to the current error, past error and how fast it was changing.",
+      "q": "Where did the idea of PID control come from?",
+      "options": ["Studying how human helmsmen steered ships", "A computer simulation", "Watching birds fly"],
+      "answer": 0,
+      "why": "Good engineering often formalises what skilled people already do by instinct.",
+      "source": { "title": "PID controller (Wikipedia)", "url": "https://en.wikipedia.org/wiki/PID_controller" }
+    },
+    {
+      "id": "rob-017",
+      "fact": "In trials on the battleship USS New Mexico, Minorsky's controller held the ship's heading to about a sixth of a degree, better than most helmsmen. The Navy still did not adopt it, partly because the crew resisted.",
+      "q": "Why wasn't Minorsky's better autopilot adopted?",
+      "options": ["It did not work", "It was too expensive to build", "Resistance from the people who would use it"],
+      "answer": 2,
+      "why": "Better technology still has to win over the humans it changes.",
+      "source": { "title": "PID controller (Wikipedia)", "url": "https://en.wikipedia.org/wiki/PID_controller" }
+    },
+    {
+      "id": "rob-018",
+      "fact": "James Watt's flyball governor used spinning weights that swung outward as a steam engine sped up, closing the steam valve. It is one of the most famous early examples of automatic feedback control.",
+      "q": "What did the flyball governor control?",
+      "options": ["A ship's direction", "The speed of a steam engine", "The temperature of a room"],
+      "answer": 1,
+      "why": "Faster spin meant less steam, slower spin meant more: a mechanical feedback loop.",
+      "source": { "title": "Centrifugal governor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Centrifugal_governor" }
+    },
+    {
+      "id": "rob-019",
+      "fact": "In 1948 and 1949 neuroscientist William Grey Walter built two robot tortoises, Elmer and Elsie, that wandered toward light and found their way back to a recharging hutch when their batteries ran low.",
+      "q": "How did Grey Walter's tortoises find their charger?",
+      "options": ["By following light", "By GPS", "By following a painted line"],
+      "answer": 0,
+      "why": "Very simple wiring between a light sensor and wheels produced surprisingly lifelike behaviour.",
+      "source": { "title": "William Grey Walter (Wikipedia)", "url": "https://en.wikipedia.org/wiki/William_Grey_Walter" }
+    },
+    {
+      "id": "rob-020",
+      "fact": "Elektro, a 2.1-metre robot built by Westinghouse, starred at the 1939 New York World's Fair. It could walk on voice command, 'speak' about 700 words from a record player and even smoke cigarettes.",
+      "q": "How did Elektro speak?",
+      "options": ["With an AI language model", "By playing words from a record player", "Through a hidden human actor"],
+      "answer": 1,
+      "why": "Early robots were mostly theatre; real sensing and thinking came decades later.",
+      "source": { "title": "Elektro (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Elektro" }
+    },
+    {
+      "id": "rob-021",
+      "fact": "Around 1991 Rodney Brooks's lab at MIT built Genghis, a six-legged walking robot with no central brain. Each leg ran simple layered behaviours, an approach called subsumption architecture.",
+      "q": "What was unusual about how Genghis was controlled?",
+      "options": ["It was remote-controlled", "It had no central controller; simple behaviours were layered", "It ran a giant chess program"],
+      "answer": 1,
+      "why": "Brooks argued that intelligence can emerge from simple reactions instead of detailed world models.",
+      "source": { "title": "Genghis (robot) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Genghis_(robot)" }
+    },
+    {
+      "id": "rob-022",
+      "fact": "Moravec's paradox: skills that feel effortless to us, like seeing, grasping and walking, are among the hardest to give a robot, while chess and algebra turned out to be comparatively easy for computers.",
+      "q": "According to Moravec's paradox, what is hard for robots?",
+      "options": ["Arithmetic", "Playing chess", "Everyday perception and movement"],
+      "answer": 2,
+      "why": "Evolution spent hundreds of millions of years tuning our senses and movement, so we do not notice how hard they are.",
+      "source": { "title": "Moravec's paradox (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Moravec%27s_paradox" }
+    },
+    {
+      "id": "rob-023",
+      "fact": "Braitenberg vehicles are imaginary robots with two light sensors wired to two wheels. Wire each sensor to the wheel on its own side and the vehicle swerves away from light; cross the wires and it charges straight at it.",
+      "q": "What changes a Braitenberg vehicle from 'fearful' to 'aggressive'?",
+      "options": ["Its software update", "Crossing the wires between sensors and wheels", "Adding a bigger battery"],
+      "answer": 1,
+      "why": "Behaviour that looks emotional can come from nothing more than how sensors are connected to motors.",
+      "source": { "title": "Braitenberg vehicle (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Braitenberg_vehicle" }
+    },
+    {
+      "id": "rob-024",
+      "fact": "Edsger Dijkstra designed his famous shortest-path algorithm in about twenty minutes in 1956, sitting on a café terrace in Amsterdam, without pencil or paper.",
+      "q": "Which planning algorithm is A* an extension of?",
+      "options": ["Dijkstra's algorithm", "Quicksort", "Binary search"],
+      "answer": 0,
+      "why": "A* is Dijkstra's algorithm plus a heuristic that pulls the search toward the goal.",
+      "source": { "title": "Dijkstra's algorithm (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" }
+    },
+    {
+      "id": "rob-025",
+      "fact": "The zero moment point, the key idea behind many walking robots' balance, was presented by Miomir Vukobratović and Davor Juričić in 1968. Honda's humanoids, including ASIMO, used it to walk.",
+      "q": "What does keeping the zero moment point inside the foot achieve?",
+      "options": ["Faster battery charging", "Quieter steps", "The robot does not tip over"],
+      "answer": 2,
+      "why": "If the balance point of the ground forces leaves the foot's footprint, the robot starts to topple.",
+      "source": { "title": "Zero moment point (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Zero_moment_point" }
+    },
+    {
+      "id": "rob-026",
+      "fact": "Kiva Systems built small robots that drive under warehouse shelves and carry them to human pickers, navigating by barcodes on the floor. Amazon bought the company in 2012 for about 775 million dollars.",
+      "q": "What do Kiva-style warehouse robots carry?",
+      "options": ["Single parcels to the post office", "Whole shelves of goods to a person", "Workers between buildings"],
+      "answer": 1,
+      "why": "Bringing the shelf to the person saves pickers from walking miles of aisles each day.",
+      "source": { "title": "Amazon Robotics (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Amazon_Robotics" }
+    },
+    {
+      "id": "rob-027",
+      "fact": "The Apollo Lunar Roving Vehicle's electric wheels used strain wave gearing, a compact gear that uses a flexing metal cup to get big reductions. Today the same kind of gear sits in many robot arm joints.",
+      "q": "Why are strain wave gears popular in robot joints?",
+      "options": ["They are made of rubber", "They give a large gear reduction in a small, light package", "They need no motor"],
+      "answer": 1,
+      "why": "Ratios of 30:1 to over 300:1 fit in about the space a planetary gearbox would use for 10:1.",
+      "source": { "title": "Strain wave gearing (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Strain_wave_gearing" }
+    },
+    {
+      "id": "rob-028",
+      "fact": "Canadarm, the Space Shuttle's robotic arm, first flew in 1981. Its successor, Canadarm2, helped assemble the International Space Station and can move end over end along the station like an inchworm.",
+      "q": "How can Canadarm2 move around the space station?",
+      "options": ["On wheels", "By flipping end over end between fixtures", "By firing small rockets"],
+      "answer": 1,
+      "why": "Both ends can act as a hand or a base, so the arm can walk to where it is needed.",
+      "source": { "title": "Mobile Servicing System, including Canadarm2 (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mobile_Servicing_System" }
+    },
+    {
+      "id": "rob-029",
+      "fact": "Dextre, a two-armed Canadian robot on the International Space Station, does delicate repair jobs that would otherwise need a risky spacewalk.",
+      "q": "What is Dextre's main job?",
+      "options": ["Taking photos of Earth", "Doing maintenance tasks that would otherwise need astronauts outside", "Cooking for the crew"],
+      "answer": 1,
+      "why": "Every task a robot does outside the station is one less spacewalk for a human.",
+      "source": { "title": "Dextre (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dextre" }
+    },
+    {
+      "id": "rob-030",
+      "fact": "A quadcopter has no tail rotor. Two propellers spin clockwise and two anticlockwise, so their twisting forces cancel; to turn, it simply spins one pair faster than the other.",
+      "q": "Why do half of a quadcopter's propellers spin the opposite way?",
+      "options": ["For looks", "So their twisting forces cancel and the drone does not spin", "To make it quieter"],
+      "answer": 1,
+      "why": "Balanced torques keep it steady, and unbalancing them on purpose makes it turn.",
+      "source": { "title": "Quadcopter (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Quadcopter" }
+    },
+    {
+      "id": "rob-031",
+      "fact": "A lidar measures distance by timing laser pulses. Light travels about 30 centimetres in a nanosecond, so measuring range to within a few centimetres means timing the echo to a fraction of a billionth of a second.",
+      "q": "What does a lidar actually time?",
+      "options": ["How long a laser pulse takes to bounce back", "How long a sound echo takes", "How long a radio station takes to reply"],
+      "answer": 0,
+      "why": "Distance is half the round-trip time multiplied by the speed of light.",
+      "source": { "title": "Lidar (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Lidar" }
+    },
+    {
+      "id": "rob-032",
+      "fact": "The gyroscope in your phone has no spinning wheel. It is a tiny vibrating structure etched in silicon, and rotation pushes it sideways through the Coriolis effect.",
+      "q": "How does a phone's gyroscope sense rotation?",
+      "options": ["With a spinning metal wheel", "With GPS", "With a tiny vibrating structure deflected by rotation"],
+      "answer": 2,
+      "why": "The same cheap chips make drones, phones and robot vacuums possible.",
+      "source": { "title": "Vibrating structure gyroscope (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Vibrating_structure_gyroscope" }
+    },
+    {
+      "id": "rob-033",
+      "fact": "A typical hybrid stepper motor moves in 200 steps per revolution, 1.8 degrees each. Count the steps and you know where it is, which is why 3D printers can use them without position sensors.",
+      "q": "Why can a 3D printer use stepper motors without position sensors?",
+      "options": ["Its motors never move", "It counts steps to know the position", "It uses cameras instead"],
+      "answer": 1,
+      "why": "As long as no step is missed, counting is enough; if one is, the print shifts.",
+      "source": { "title": "Stepper motor (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Stepper_motor" }
+    },
+    {
+      "id": "rob-034",
+      "fact": "Rapidly exploring random trees (RRTs), introduced by Steven LaValle in 1998, find paths by growing a tree toward random points. They became a workhorse for planning robot arm and car motions.",
+      "q": "How does an RRT explore space?",
+      "options": ["By checking every cell of a grid", "By growing branches toward randomly chosen points", "By asking a human"],
+      "answer": 1,
+      "why": "Random sampling scales to high-dimensional spaces where grids would be impossibly big.",
+      "source": { "title": "Rapidly exploring random tree (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Rapidly_exploring_random_tree" }
+    },
+    {
+      "id": "rob-035",
+      "fact": "Waymo began in 2009 as Google's self-driving car project and became a separate company in 2016. It now carries paying passengers with no one in the driver's seat in several US cities.",
+      "q": "Where did Waymo start?",
+      "options": ["As a car rental company", "As Google's self-driving car project", "At NASA"],
+      "answer": 1,
+      "why": "Several of the founding engineers came from the DARPA challenge teams.",
+      "source": { "title": "Waymo (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Waymo" }
+    },
+    {
+      "id": "rob-036",
+      "fact": "The Robot Operating System (ROS), used in labs and companies worldwide, is not actually an operating system. It is a set of software libraries and tools that let robot programs pass messages to each other.",
+      "q": "What is ROS really?",
+      "options": ["A replacement for Windows", "A collection of libraries and tools for robot software", "A brand of robot"],
+      "answer": 1,
+      "why": "It runs on top of an ordinary operating system, usually Linux.",
+      "source": { "title": "Robot Operating System (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Robot_Operating_System" }
+    },
+    {
+      "id": "rob-037",
+      "fact": "In 1970 roboticist Masahiro Mori proposed the uncanny valley: as robots look more human we like them more, until they are almost but not quite human, when they suddenly seem eerie.",
+      "q": "When does the uncanny valley hit?",
+      "options": ["When a robot is clearly a machine", "When a robot is almost, but not quite, human-like", "When a robot is very small"],
+      "answer": 1,
+      "why": "That is one reason many designers make robots friendly but clearly machine-like.",
+      "source": { "title": "Uncanny valley (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Uncanny_valley" }
+    },
+    {
+      "id": "rob-038",
+      "fact": "The Mechanical Turk, a chess-playing 'automaton' that toured Europe from 1770 and played Napoleon and Benjamin Franklin, was a hoax: a human chess master hid inside the cabinet.",
+      "q": "How did the Mechanical Turk really play chess?",
+      "options": ["Clockwork gears", "A hidden human player", "A trained animal"],
+      "answer": 1,
+      "why": "It is a reminder to check what is really doing the work behind a demo.",
+      "source": { "title": "Mechanical Turk (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mechanical_Turk" }
+    },
+    {
+      "id": "rob-039",
+      "fact": "The DARPA Robotics Challenge of 2015 asked humanoid robots to drive a car, open doors and climb stairs after a simulated disaster. Many fell over on camera; South Korea's DRC-HUBO won.",
+      "q": "What did the DARPA Robotics Challenge reveal?",
+      "options": ["Humanoids were already better than people", "Simple human tasks were still very hard for robots", "Robots could not drive at all"],
+      "answer": 1,
+      "why": "Doors, ladders and rubble are trivial for people and brutal for robots, as Moravec predicted.",
+      "source": { "title": "DARPA Robotics Challenge (Wikipedia)", "url": "https://en.wikipedia.org/wiki/DARPA_Robotics_Challenge" }
+    },
+    {
+      "id": "rob-040",
+      "fact": "Around 1495 Leonardo da Vinci sketched a mechanical knight that could sit, stand, lift its visor and move its arms, driven by pulleys and cables. Engineers have since built working versions from his notes.",
+      "q": "What powered Leonardo's mechanical knight?",
+      "options": ["Electricity", "Steam", "Pulleys and cables"],
+      "answer": 2,
+      "why": "The dream of artificial movers is centuries older than motors or computers.",
+      "source": { "title": "Leonardo's robot (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Leonardo%27s_robot" }
+    }
+  ]
+}

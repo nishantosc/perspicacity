@@ -1,0 +1,18 @@
+{
+  "id": "sorting-race",
+  "title": "Sorting race",
+  "field": "systems",
+  "minutes": 5,
+  "hook": "Bubble, insertion, merge and quick sort line up on the same bars. Place your bet, hit start, and see why the answer is \"it depends\".",
+  "demo": "sorting-race",
+  "learn": [
+    "Sorting is one of the most studied problems in computing because almost everything needs it: search results, leaderboards, databases. Simple methods like bubble sort and insertion sort compare items in pairs and fix them up bit by bit. On random data they need roughly n x n / 2 comparisons, so doubling the list makes them about four times slower. That is called quadratic, or O(n²), time.",
+    "Merge sort, described by John von Neumann in 1945, and quicksort, invented by Tony Hoare around 1960, split the work in halves. They need only about n x log2(n) steps, and that gap grows fast: for a million items it is roughly twenty million steps against half a trillion. No method that sorts by comparing pairs can beat n log n in the worst case, so these two are essentially as good as it gets.",
+    "The race also showed that the input matters. Insertion sort flies through data that is already nearly in order, while quicksort with a careless pivot, like the last item, collapses into its worst case on sorted data. Real libraries combine ideas: Python, and Java when sorting objects, use Timsort, written by Tim Peters in 2002, which hunts for runs that are already sorted, uses insertion sort on small pieces and merges the rest."
+  ],
+  "cards": [
+    { "front": "Why are bubble and insertion sort slow on big lists?", "back": "They compare items in neighbouring pairs, needing about n²/2 comparisons on random data, so doubling the list quadruples the work." },
+    { "front": "When does insertion sort beat merge sort?", "back": "On small or nearly sorted lists: each item only slides a short way, so it needs close to n steps." },
+    { "front": "What is quicksort's weak spot?", "back": "A bad pivot. If the pivot is always the largest or smallest item, such as the last item of sorted data, each split removes only one item and it slows to n²." }
+  ]
+}

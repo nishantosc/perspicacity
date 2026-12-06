@@ -1,0 +1,18 @@
+{
+  "id": "regex-lab",
+  "title": "Regex lab",
+  "field": "security",
+  "minutes": 8,
+  "hook": "Eight levels: write a pattern that catches every green string and none of the red. The last level hides the trap that took down a slice of the internet in 2019.",
+  "demo": "regex-lab",
+  "learn": [
+    "A regular expression is a tiny language for describing the shape of text. Letters match themselves, [ae] matches one of a set, \\d matches a digit, + and * repeat, ^ and $ pin the pattern to the start and end. The idea comes from the mathematician Stephen Kleene in the 1950s, and Ken Thompson put it to work in text editors and the grep tool at Bell Labs. Today regexes validate forms, search code, filter logs and inspect network traffic.",
+    "They are also a security tool, and a security risk. A pattern that is too loose lets bad input through: forget the $ and photo.jpg.exe looks like an image. A pattern with nested repetition, such as (a+)+b, can be catastrophically slow. When the match fails, the engine backtracks and tries every way of splitting the input between the inner and outer loops, and the number of ways doubles with each extra character. An attacker who can send such a string can freeze a server: this is called a ReDoS, a regular-expression denial of service.",
+    "On 2 July 2019 Cloudflare deployed a new web firewall rule containing the fragment .*(?:.*=.*). It backtracked so badly on ordinary traffic that CPUs worldwide hit 100%, and sites behind Cloudflare returned errors for about half an hour. Defences include avoiding nested quantifiers, limiting input length, setting time limits, and using engines like RE2, which follow Thompson's original method and guarantee time that grows only in step with the input."
+  ],
+  "cards": [
+    { "front": "What do ^ and $ do in a regex?", "back": "They anchor the pattern to the start and end of the text, so it must describe the whole string, not just a piece of it." },
+    { "front": "What is catastrophic backtracking?", "back": "A pattern like (a+)+b can split the input in exponentially many ways; when the match fails the engine tries them all, so time doubles with each character." },
+    { "front": "What caused Cloudflare's 2 July 2019 outage?", "back": "A single firewall regex with .*(?:.*=.*) in it backtracked so heavily that it used up CPU across their network for about half an hour." }
+  ]
+}

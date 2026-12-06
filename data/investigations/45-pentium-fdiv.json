@@ -1,0 +1,95 @@
+{
+  "id": "pentium-fdiv",
+  "n": 45,
+  "date": "1994",
+  "title": "The Pentium that could not divide",
+  "field": "hardware",
+  "hook": "A maths professor counting prime numbers noticed his brand-new computer was getting division wrong, and the hunt for the cause cost the world's biggest chipmaker 475 million dollars.",
+  "setting": [
+    "In 1993 Intel launched the **Pentium**, the successor to its 486 processor and the chip inside millions of new PCs. One of its selling points was much faster floating-point maths, the kind of arithmetic with decimals that scientists, engineers and spreadsheets depend on. Division in particular got a new, quicker method.",
+    "Thomas Nicely, a mathematics professor at Lynchburg College in Virginia, used a group of computers to study prime numbers, adding up the reciprocals of twin primes to astonishing precision. In 1994 he added a Pentium machine to the group. His results stopped agreeing.",
+    "Nicely assumed the problem was his own: a programming error, the compiler, the motherboard. Professors who blame the hardware are usually wrong. He spent months ruling things out."
+  ],
+  "timeline": [
+    { "t": "1993", "text": "Intel launches the Pentium with a faster floating-point division unit." },
+    { "t": "May 1994", "text": "Intel's own testing finds that division is very rarely slightly wrong. Judging it trivial, Intel quietly fixes it in later chips and tells no one." },
+    { "t": "June 1994", "text": "Nicely first notices inconsistent results after adding a Pentium to his computers." },
+    { "t": "Oct 1994", "text": "Having ruled out other causes, Nicely reports the problem to Intel on 24 October, then emails other researchers on 30 October asking them to test their machines." },
+    { "t": "7 Nov 1994", "text": "Electronic Engineering Times reports the flaw after the email spreads on CompuServe and the internet." },
+    { "t": "22 Nov 1994", "text": "CNN covers the bug. Intel says it will replace chips only for customers who can show they need the accuracy." },
+    { "t": "12 Dec 1994", "text": "IBM stops shipping its Pentium-based computers." },
+    { "t": "Late Dec 1994", "text": "Intel gives in and offers to replace any flawed Pentium on request." },
+    { "t": "17 Jan 1995", "text": "Intel announces a 475 million dollar charge to cover replacing and writing off the chips." }
+  ],
+  "clues": [
+    "The same division gave exactly the same wrong answer on three different Pentium computers, while older machines with 486 chips got it right.",
+    "The error was perfectly repeatable: the same two numbers always gave the same wrong result. It did not come and go with heat or time.",
+    "Only division was affected, and only certain pairs of numbers. Addition and multiplication were always correct. A famous test case: 4,195,835 divided by 3,145,727 came out wrong in the fourth decimal place.",
+    "To divide faster, the Pentium used a method called SRT that produces two bits of the answer per clock tick. It guesses each next digit by looking it up in a small table inside the chip, like a pupil using a times table.",
+    "When questioned, Intel said it had already fixed the problem in newer Pentiums by changing the chip, not by sending out a software update."
+  ],
+  "question": "What made the Pentium divide wrongly?",
+  "options": [
+    { "text": "A bug in Nicely's software or his compiler", "correct": false, "feedback": "Other people reproduced it with simple tools like a spreadsheet, and the same code was correct on 486 machines." },
+    { "text": "A batch of chips damaged by dust or overheating in the factory", "correct": false, "feedback": "A random manufacturing defect would hit some chips and not others, and would not give identical wrong answers on every machine." },
+    { "text": "A few missing entries in the lookup table used by the new division circuit", "correct": true, "feedback": "Yes. A handful of table cells that should have held +2 held 0, so certain divisions picked the wrong digit." },
+    { "text": "Cosmic rays flipping bits during long calculations", "correct": false, "feedback": "Cosmic-ray errors are random and rare; this error was perfectly repeatable for specific numbers." }
+  ],
+  "reveal": [
+    "Long division by hand means guessing each next digit of the answer, multiplying back and subtracting. The SRT method lets a chip guess loosely, because a slightly wrong guess can be corrected in later steps, so the guess can come from a small lookup table indexed by the first few bits of the divisor and the current remainder. The Pentium's table, stored in a compact circuit called a programmable logic array, had 2,048 cells, of which 1,066 should have held a digit from −2 to +2.",
+    "Five cells that should have held +2 held 0 instead. Intel said at the time that a script used to load the table into the chip's design had dropped them. In 2024, the chip archaeologist Ken Shirriff examined the silicon itself and argued that the real cause was a mathematical mistake in how the table's boundary was defined, which left out 16 entries, five of which actually mattered. Either way, the table was wrong in every Pentium of that design.",
+    "Most divisions never touched those cells, so the bug was very rare: Byte magazine estimated about one in 9 billion random divisions. But when a division did hit one, the error built up through the following steps and could show up as early as the fifth significant digit. Intel's real mistake was then telling customers it would decide who deserved a working chip.",
+    "Intel learned fast. After the recall the company began using **formal verification**, mathematical proof that a circuit does what its specification says, on its floating-point units and later across its processor designs."
+  ],
+  "lessons": [
+    "Hardware bugs cannot be patched like software; once a chip ships, fixing it can mean replacing it.",
+    "Test tables and generated data as carefully as code; a script or spec error can hide where no one looks.",
+    "Rare is not the same as harmless when millions of users each run billions of operations.",
+    "Being open quickly with customers costs less than arguing over whether they deserve a fix."
+  ],
+  "impact": "A 475 million dollar charge, the first full recall of a computer chip, and an industry-wide move to formal verification of hardware.",
+  "sources": [
+    { "title": "Pentium FDIV bug (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pentium_FDIV_bug" },
+    { "title": "Intel's $475 million error: the silicon behind the Pentium division bug (Ken Shirriff)", "url": "https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html" }
+  ],
+  "recall": [
+    {
+      "q": "Why could the Pentium use a lookup table to speed up division?",
+      "options": [
+        "Division never changes",
+        "The SRT method only needs a rough guess of each next digit, which can be read from a small table and corrected later",
+        "Tables are always faster than circuits",
+        "All answers were precomputed"
+      ],
+      "answer": 1,
+      "why": "Because loose guesses are allowed, a small table indexed by a few leading bits is enough."
+    },
+    {
+      "q": "Which clue best showed the flaw was in the chip's design, not a faulty individual chip?",
+      "options": [
+        "The answers were only slightly wrong",
+        "It only happened at night",
+        "Every Pentium of that design gave the identical wrong answer for the same numbers",
+        "Nicely was a mathematician"
+      ],
+      "answer": 2,
+      "why": "A design error is copied into every chip; a manufacturing defect is random."
+    },
+    {
+      "q": "What made the FDIV episode so costly for Intel?",
+      "options": [
+        "Intel's initial refusal to replace chips for everyone turned a rare bug into a public crisis",
+        "The bug crashed every computer",
+        "Intel was fined by the government",
+        "The chips caught fire"
+      ],
+      "answer": 0,
+      "why": "Most users would never hit it, but restricting replacements destroyed trust and forced a full recall."
+    }
+  ],
+  "cards": [
+    { "front": "What was the Pentium FDIV bug?", "back": "Missing entries in a lookup table in the Pentium's division circuit made certain floating-point divisions slightly wrong." },
+    { "front": "Who found the FDIV bug?", "back": "Thomas Nicely, a mathematics professor at Lynchburg College, while computing sums over twin primes in 1994." },
+    { "front": "What is formal verification?", "back": "Using mathematical proof to show a circuit or program always meets its specification. Intel adopted it widely after FDIV." }
+  ]
+}

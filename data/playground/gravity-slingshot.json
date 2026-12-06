@@ -1,0 +1,18 @@
+{
+  "id": "gravity-slingshot",
+  "title": "Gravity slingshot",
+  "field": "space",
+  "minutes": 7,
+  "hook": "Your rocket does not carry enough fuel to leave the Solar System. Jupiter does. Steal some of its speed with a gravity assist.",
+  "demo": "gravity-slingshot",
+  "learn": [
+    "A probe leaving Earth already moves at Earth's orbital speed, about 30 km/s around the Sun. Rockets only add the difference. Reaching Mars cheaply means launching straight ahead, on a half-ellipse that meets Mars on the far side of the Sun months later, which is why Mars missions wait for launch windows that open about every 26 months. In the toy, the computer adds up the pull of the Sun and planets on the probe in thousands of tiny time steps, the same basic method real mission planners use.",
+    "A gravity assist looks like magic. Seen from the planet, the probe swings past and leaves with exactly the speed it arrived with, only in a new direction. But the planet itself is racing around the Sun. Pass behind it and the bend is added to the planet's motion, so seen from the Sun the probe leaves faster. The planet pays for it by slowing down by an amount far too small to ever measure.",
+    "Michael Minovitch worked out how to plan these trajectories at NASA's Jet Propulsion Laboratory in the early 1960s. Mariner 10 used Venus to reach Mercury in 1974, and the two Voyagers, launched in 1977, used Jupiter and Saturn to fling themselves toward interstellar space; Voyager 2 went on to Uranus and Neptune, a planetary line-up that comes round only about every 175 years. The toy squashes distances and makes Jupiter heavier so everything fits on one screen, but the physics is the same."
+  ],
+  "cards": [
+    { "front": "How does a gravity assist speed a probe up?", "back": "Relative to the planet the probe only changes direction, but because the planet is moving around the Sun, passing behind it adds some of the planet's speed to the probe." },
+    { "front": "Why do Mars missions launch only every 26 months or so?", "back": "The cheapest route is a half-ellipse that only meets Mars when Earth and Mars are in the right positions, and that alignment repeats roughly every 26 months." },
+    { "front": "What does a planet lose in a gravity assist?", "back": "A tiny amount of orbital energy, far too small to notice, because the planet is vastly heavier than the probe." }
+  ]
+}

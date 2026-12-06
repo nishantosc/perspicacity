@@ -1,0 +1,502 @@
+{
+  "id": "startups",
+  "title": "Startups: from problem to company",
+  "field": "startups",
+  "blurb": "Two weeks on how real startups are built: finding a problem worth solving, talking to users, shipping an MVP, reaching product-market fit, pricing, unit economics, fundraising, selling, growth, hiring, and the special rules for deep-tech and hardware companies.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Find something people want",
+      "days": [
+        {
+          "day": 1,
+          "title": "Where good startup ideas come from",
+          "items": [
+            { "type": "video", "yt": "Th8JoIan4dg", "title": "How to get and evaluate startup ideas", "by": "Y Combinator (Jared Friedman)", "mins": 32 },
+            { "type": "video", "yt": "vDXkpJw16os", "title": "How to get and test startup ideas", "by": "Y Combinator (Michael Seibel)", "mins": 6 },
+            { "type": "link", "url": "https://www.paulgraham.com/startupideas.html", "title": "How to get startup ideas", "by": "Paul Graham", "mins": 25 }
+          ],
+          "recall": [
+            {
+              "q": "According to Paul Graham, what is the best way to get startup ideas?",
+              "options": ["Brainstorm a list of big markets", "Notice problems, especially ones you have yourself, rather than trying to think up ideas", "Copy the most recent unicorn", "Ask investors what they want to fund"],
+              "answer": 1,
+              "why": "Ideas that grow out of real problems you have seen up close are far more likely to be things people actually want."
+            },
+            {
+              "q": "What is a 'tarpit idea'?",
+              "options": ["An idea that sounds great and many people try, but has a hidden reason it rarely works", "An idea in the oil industry", "An idea that needs a lot of money", "An idea only experts understand"],
+              "answer": 0,
+              "why": "Tarpit ideas (like 'an app for friends to plan weekends') look easy and attract many founders, who all get stuck for the same unseen reasons."
+            },
+            {
+              "q": "Why can it be good that an idea seems boring or hard?",
+              "options": ["Investors prefer boring ideas", "Fewer people try it, so there is less competition for a real problem", "Boring ideas never fail", "Hard ideas are cheaper to build"],
+              "answer": 1,
+              "why": "Paul Graham calls this 'schlep blindness': people avoid tedious problems, which leaves valuable ones open."
+            }
+          ],
+          "cards": [
+            { "front": "What makes a strong startup idea?", "back": "A real problem that a specific group of people has now, badly, with founders who understand it unusually well. Big later markets can start small." },
+            { "front": "Why do founder-market fit and personal experience matter?", "back": "If you have lived the problem, you know the details outsiders miss. That insight is your unfair advantage early on." },
+            { "front": "What is schlep blindness?", "back": "The tendency to not even see ideas that involve tedious, unpleasant work. Stripe tackled online payments, a schlep many avoided." }
+          ],
+          "prompt": "List three problems you personally hit in the last month that annoyed you enough to pay for a fix."
+        },
+        {
+          "day": 2,
+          "title": "Talking to users without fooling yourself",
+          "items": [
+            { "type": "video", "yt": "zuy4b0DVjS0", "title": "How to talk to customers", "by": "Dalton + Michael", "mins": 16 },
+            { "type": "video", "yt": "NZp5j5hvn9I", "title": "50 founders share how they got their first customers", "by": "Y Combinator", "mins": 4 }
+          ],
+          "recall": [
+            {
+              "q": "Which interview question gives the most reliable information?",
+              "options": ["Would you buy this if I built it?", "Do you like my idea?", "Tell me about the last time you had this problem. What did you do?", "How much would you pay in theory?"],
+              "answer": 2,
+              "why": "Past behaviour is evidence; opinions and promises about the future are cheap and usually too polite."
+            },
+            {
+              "q": "Why is a compliment from a potential user nearly worthless?",
+              "options": ["People are polite and rarely say an idea is bad to your face", "Users are always wrong", "Compliments are illegal to record", "It means they will definitely buy"],
+              "answer": 0,
+              "why": "Real signals are commitments: time, money, an introduction, or a pre-order."
+            },
+            {
+              "q": "In a good customer conversation, who should talk most?",
+              "options": ["The founder, pitching the product", "The customer, describing their life and problems", "An investor", "Nobody: send a survey instead"],
+              "answer": 1,
+              "why": "You are there to learn. Every minute you spend pitching is a minute you are not hearing the truth."
+            }
+          ],
+          "cards": [
+            { "front": "The Mom Test in one line", "back": "Ask about their life, not your idea, so that even your mom could not lie to you about it." },
+            { "front": "What counts as a real signal of interest?", "back": "A commitment that costs them something: a meeting with their boss, a pilot, a deposit or a pre-order." },
+            { "front": "Why talk to users before building?", "back": "Building is expensive and slow. A dozen honest conversations can show that the problem is not real, or reveal a better one." }
+          ],
+          "prompt": "Write five interview questions about a problem you care about. Cross out any that mention your solution."
+        },
+        {
+          "day": 3,
+          "title": "The MVP: ship something small, fast",
+          "items": [
+            { "type": "video", "yt": "rQtrzBcf_Us", "title": "How to build an MVP in the AI coding era", "by": "Dalton + Michael", "mins": 12 },
+            { "type": "video", "yt": "f0tPjcgcwnQ", "title": "When to launch your startup and when to wait", "by": "Y Combinator", "mins": 14 }
+          ],
+          "recall": [
+            {
+              "q": "What is the main job of a minimum viable product?",
+              "options": ["To impress investors with polish", "To start learning from real users as quickly as possible", "To include every feature customers asked for", "To avoid ever launching"],
+              "answer": 1,
+              "why": "An MVP is a learning tool: the smallest thing that lets real users show you what they actually do."
+            },
+            {
+              "q": "Why do many first-time founders launch too late?",
+              "options": ["Launching is illegal before a funding round", "They fear embarrassment and keep polishing instead of learning", "Users refuse to try early products", "Servers are too expensive"],
+              "answer": 1,
+              "why": "Most early launches get little attention anyway; the cost of waiting is months of building the wrong thing."
+            },
+            {
+              "q": "Which is the best MVP for a new tutoring marketplace?",
+              "options": ["A full app with payments, ratings and AI matching", "A simple form and the founders matching students to tutors by hand", "A year of market research", "A Super Bowl advert"],
+              "answer": 1,
+              "why": "Doing the matching by hand tests whether people want the service before you automate anything."
+            }
+          ],
+          "cards": [
+            { "front": "MVP", "back": "Minimum viable product: the smallest version that delivers real value to a real user so you can learn. Often embarrassingly simple." },
+            { "front": "Why set a hard deadline for an MVP?", "back": "Scope grows to fill any time you allow. A fixed short deadline forces you to cut to what truly matters." },
+            { "front": "Hardware MVP?", "back": "Often a hand-built prototype, a demo video, or a service delivered manually, used to win pre-orders or pilots before tooling up for manufacturing." }
+          ],
+          "prompt": "Describe the smallest version of your idea you could put in front of a real user within two weeks."
+        },
+        {
+          "day": 4,
+          "title": "Do things that don't scale",
+          "items": [
+            { "type": "video", "yt": "TCPjk8Tpb5c", "title": "Things that don't scale, the software edition", "by": "Y Combinator (Dalton Caldwell and Michael Seibel)", "mins": 26 },
+            { "type": "link", "url": "https://www.paulgraham.com/ds.html", "title": "Do things that don't scale", "by": "Paul Graham", "mins": 20 }
+          ],
+          "recall": [
+            {
+              "q": "What did the Airbnb founders do that 'didn't scale'?",
+              "options": ["Bought a huge ad campaign", "Went door to door in New York, recruiting hosts and helping improve their listings", "Hired 500 salespeople", "Built a new operating system"],
+              "answer": 1,
+              "why": "Paul Graham uses Airbnb as a classic case: heroic manual effort to get a marketplace rolling."
+            },
+            {
+              "q": "Why should founders do unscalable things early on?",
+              "options": ["Because it is cheaper forever", "To get the first users and learn deeply what they need, which no automated system can teach you yet", "Because investors require it", "To avoid writing code"],
+              "answer": 1,
+              "why": "Startups take off because founders make them take off, often one user at a time at first."
+            },
+            {
+              "q": "What is the 'Collison installation'?",
+              "options": ["Stripe's founders setting the product up on a user's laptop on the spot", "A type of data centre", "A tax rule for startups", "A way to install Linux"],
+              "answer": 0,
+              "why": "Instead of 'we'll send you a link', they said 'give me your laptop' and turned interest into a real user immediately."
+            }
+          ],
+          "cards": [
+            { "front": "Do things that don't scale", "back": "Recruit users by hand, onboard them personally and delight them obsessively. You will automate later, once you know what works." },
+            { "front": "Why delight early users?", "back": "A small group who love you beats a large group who feel 'meh'. Love turns into word of mouth." },
+            { "front": "Fake the back end", "back": "Early on a human can do what the software will eventually do. Users get value now and you learn what to automate." }
+          ],
+          "prompt": "Name ten specific people who might be your first users. How would you reach each of them by hand this week?"
+        },
+        {
+          "day": 5,
+          "title": "Product-market fit",
+          "items": [
+            { "type": "video", "yt": "OHiKsF0JXPk", "title": "How to set goals before product-market fit", "by": "Dalton + Michael", "mins": 15 },
+            { "type": "video", "yt": "XPRxaWZhwQ0", "title": "The advice from Paul Graham that helped Airbnb find product/market fit", "by": "Startup Archive", "mins": 2 },
+            { "type": "link", "url": "https://pmarchive.com/guide_to_startups_part4.html", "title": "The only thing that matters", "by": "Marc Andreessen (2007)", "mins": 15 }
+          ],
+          "recall": [
+            {
+              "q": "Marc Andreessen argued that which factor matters most for a startup's success?",
+              "options": ["Team", "Product", "Market", "Office location"],
+              "answer": 2,
+              "why": "In a great market, the market pulls the product out of the startup; in a dead market, nothing saves you."
+            },
+            {
+              "q": "Which is a sign you do NOT have product-market fit?",
+              "options": ["Usage grows as fast as you can add servers", "Customers are buying faster than you can deliver", "Word of mouth is not spreading and sales cycles drag on", "Reporters call you"],
+              "answer": 2,
+              "why": "Andreessen says you can always feel when fit isn't happening: lukewarm users, slow growth, deals that never close."
+            },
+            {
+              "q": "Before product-market fit, what should a startup focus on?",
+              "options": ["Perfect HR policies", "Getting to product-market fit, changing whatever is required", "Opening offices abroad", "Designing the logo"],
+              "answer": 1,
+              "why": "Andreessen splits a startup's life into before and after fit; before it, almost nothing else matters."
+            }
+          ],
+          "cards": [
+            { "front": "Product-market fit", "back": "Being in a good market with a product that satisfies it. You feel it as demand pulling on you, not you pushing." },
+            { "front": "Rachleff's law", "back": "When a great team meets a lousy market, market wins. When a great team meets a great market, something special happens." },
+            { "front": "A simple PMF test", "back": "Ask users how they would feel if they could no longer use your product. Many saying 'very disappointed' is a strong sign." }
+          ],
+          "prompt": "If your product disappeared tomorrow, who exactly would be very disappointed, and why?"
+        },
+        {
+          "day": 6,
+          "title": "Co-founders and equity",
+          "items": [
+            { "type": "video", "yt": "Fk9BCr5pLTU", "title": "How to find a co-founder", "by": "Y Combinator", "mins": 21 },
+            { "type": "video", "yt": "9NhEBVPlJs4", "title": "How much equity to give your co-founder", "by": "Y Combinator (Michael Seibel)", "mins": 4 }
+          ],
+          "recall": [
+            {
+              "q": "Why do many investors prefer teams with more than one founder?",
+              "options": ["Two people cost less", "Startups are hard; co-founders share the load, cover skills and keep each other going", "Solo founders are banned", "Co-founders always agree"],
+              "answer": 1,
+              "why": "A startup has brutal lows; a trusted partner makes it far more likely you keep going and make good decisions."
+            },
+            {
+              "q": "What is vesting for founder shares?",
+              "options": ["Shares are earned over time, so a co-founder who leaves early does not keep everything", "A tax on shares", "Selling shares to the public", "A way to hide ownership"],
+              "answer": 0,
+              "why": "Typical vesting runs over four years with a one-year cliff, protecting the company if someone walks away."
+            },
+            {
+              "q": "What is a common piece of advice about splitting equity between founders?",
+              "options": ["Give almost all of it to whoever had the idea", "Split it close to equally, because most of the work is still ahead", "Decide it after the company is sold", "Never write it down"],
+              "answer": 1,
+              "why": "The idea is a small part of the value; years of execution are the rest, and unfair splits breed resentment."
+            }
+          ],
+          "cards": [
+            { "front": "Best co-founder?", "back": "Someone you have worked with before and trust under stress, with complementary skills. Know them before you marry them." },
+            { "front": "Vesting with a cliff", "back": "Shares earned over (often) four years, with nothing until the one-year cliff. It protects everyone if a founder leaves." },
+            { "front": "Top co-founder killer", "back": "Unspoken disagreements about roles, commitment, equity or direction. Have the hard conversations early and write them down." }
+          ],
+          "prompt": "Who is someone you have built something with under pressure? What did you learn about working with them?"
+        },
+        {
+          "day": 7,
+          "title": "Pricing and business models",
+          "items": [
+            { "type": "video", "yt": "4hjiRmgmHiU", "title": "How to price for B2B", "by": "Y Combinator", "mins": 18 },
+            { "type": "video", "yt": "jwXlo9gy_k4", "title": "Startup pricing 101", "by": "Y Combinator (Kevin Hale)", "mins": 20 }
+          ],
+          "recall": [
+            {
+              "q": "What should a B2B price mainly be based on?",
+              "options": ["Your cost plus a small markup", "The value the product creates for the customer", "Whatever the cheapest competitor charges", "A random number"],
+              "answer": 1,
+              "why": "Value-based pricing captures a share of the money you save or make for the customer, not just what it costs you to build."
+            },
+            {
+              "q": "What is the most common pricing mistake of first-time founders?",
+              "options": ["Charging too much", "Charging too little", "Accepting credit cards", "Having a free trial"],
+              "answer": 1,
+              "why": "Founders fear rejection, so they underprice; low prices also attract the least committed customers."
+            },
+            {
+              "q": "Why can raising your price be a useful experiment?",
+              "options": ["It always increases revenue", "If almost nobody objects, you were probably too cheap", "It removes the need for sales", "It is required by law"],
+              "answer": 1,
+              "why": "Little or no pushback on price is a sign you are leaving money on the table."
+            }
+          ],
+          "cards": [
+            { "front": "Value-based pricing", "back": "Price as a fraction of the value you deliver (time saved, revenue gained), not as cost plus margin." },
+            { "front": "Gross margin", "back": "Revenue minus the direct cost of delivering the product, as a percentage. Software is often 70-90%; hardware is usually much lower." },
+            { "front": "Why pricing is strategy", "back": "Price decides which customers you attract, how much you can spend to win them, and how fast you can grow without raising money." }
+          ],
+          "prompt": "What is your product worth to one customer per month in money or hours saved? What would 10% of that be?"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Build the company",
+      "days": [
+        {
+          "day": 8,
+          "title": "Metrics and unit economics",
+          "items": [
+            { "type": "video", "yt": "_mKeVGSqQac", "title": "B2B startup metrics", "by": "Y Combinator", "mins": 24 },
+            { "type": "link", "url": "https://www.paulgraham.com/growth.html", "title": "Startup = growth", "by": "Paul Graham", "mins": 25 }
+          ],
+          "recall": [
+            {
+              "q": "What is CAC?",
+              "options": ["Customer acquisition cost: what you spend on sales and marketing to win one customer", "Cash after costs", "Customer annual contract", "Capital at close"],
+              "answer": 0,
+              "why": "Divide sales and marketing spend by new customers won in the same period."
+            },
+            {
+              "q": "A rough rule of thumb for healthy unit economics is that LTV should be about how many times CAC?",
+              "options": ["Half", "Equal", "Three times or more", "A hundred times"],
+              "answer": 2,
+              "why": "LTV at least three times CAC leaves room to pay for the team, mistakes and growth."
+            },
+            {
+              "q": "What did Paul Graham call a good growth rate during Y Combinator?",
+              "options": ["1% a month", "5-7% a week", "50% a day", "Any growth at all"],
+              "answer": 1,
+              "why": "He measures weekly during YC; 10% a week is exceptional, 1% suggests you haven't figured it out yet."
+            }
+          ],
+          "cards": [
+            { "front": "LTV", "back": "Lifetime value: the gross profit a customer brings over their whole time with you. Simple version: monthly gross profit per customer divided by monthly churn." },
+            { "front": "CAC payback", "back": "Months of a customer's gross profit needed to earn back what it cost to acquire them. Shorter means less cash tied up in growth." },
+            { "front": "Burn and runway", "back": "Net burn is how much cash you lose per month. Runway is cash in the bank divided by net burn: months until zero." },
+            { "front": "Churn", "back": "The share of customers (or revenue) you lose each period. High churn makes every growth channel leak." }
+          ],
+          "prompt": "Pick one number that best shows whether your product is working. How would you measure it weekly?"
+        },
+        {
+          "day": 9,
+          "title": "Raising money: seed rounds and SAFEs",
+          "items": [
+            { "type": "video", "yt": "pQnOBHNKlgs", "title": "How pitching investors is different than pitching customers", "by": "Y Combinator (Michael Seibel)", "mins": 6 },
+            { "type": "video", "yt": "A3MmYbH1hbs", "title": "How to cold email investors", "by": "Y Combinator (Michael Seibel)", "mins": 8 },
+            { "type": "link", "url": "https://www.ycombinator.com/library/4A-a-guide-to-seed-fundraising", "title": "A guide to seed fundraising", "by": "Y Combinator", "mins": 30 }
+          ],
+          "recall": [
+            {
+              "q": "What is a SAFE?",
+              "options": ["A loan with monthly interest", "An agreement where an investor gives money now in exchange for shares at a future priced round", "A government grant", "A type of bank account"],
+              "answer": 1,
+              "why": "A SAFE (simple agreement for future equity) converts into shares later, usually with a valuation cap and sometimes a discount."
+            },
+            {
+              "q": "What is dilution?",
+              "options": ["Your percentage ownership shrinks when the company issues new shares", "Losing money in the bank", "Lowering your price", "Hiring too fast"],
+              "answer": 0,
+              "why": "A smaller slice of a much more valuable company can still be worth far more, which is why founders accept it."
+            },
+            {
+              "q": "Why do investors care so much about the size of your market?",
+              "options": ["Venture returns come from a few huge winners, so each investment must be able to become very large", "They want small, safe businesses", "Big markets are easier", "It is a legal requirement"],
+              "answer": 0,
+              "why": "Venture capital follows a power law: one giant win must pay for many failures."
+            }
+          ],
+          "cards": [
+            { "front": "Valuation cap", "back": "The maximum company valuation at which a SAFE converts into shares, rewarding the early investor for their risk." },
+            { "front": "Pre-money vs post-money", "back": "Pre-money is the value before new investment; post-money is pre-money plus the new cash. Investor ownership = investment / post-money." },
+            { "front": "Seed vs Series A", "back": "Seed money finds product-market fit; a Series A is usually raised once there is strong evidence of fit and a repeatable way to grow." }
+          ],
+          "prompt": "Write the one sentence an investor should remember about your company, and the number that proves it."
+        },
+        {
+          "day": 10,
+          "title": "Sales and go-to-market",
+          "items": [
+            { "type": "video", "yt": "DH7REvnQ1y4", "title": "The sales playbook for founders", "by": "Y Combinator", "mins": 19 },
+            { "type": "video", "yt": "o1HFZ8P4rA8", "title": "Which sales strategy is best for your startup?", "by": "Y Combinator", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "Who should do the first sales at a startup?",
+              "options": ["An expensive VP of sales hired on day one", "The founders themselves", "An outside agency", "Nobody: good products sell themselves"],
+              "answer": 1,
+              "why": "Founders learn what objections customers raise and what they value; you can't hand off a process you don't understand."
+            },
+            {
+              "q": "What usually decides whether you sell self-serve, inside sales or enterprise sales?",
+              "options": ["The founder's personality", "How much each customer pays you per year", "The colour of the website", "The number of engineers"],
+              "answer": 1,
+              "why": "Expensive salespeople only make sense when each deal is big enough to pay for them; cheap products must sell themselves."
+            },
+            {
+              "q": "What is a sales pipeline (funnel)?",
+              "options": ["The stages a prospect passes through from first contact to paying customer", "A list of competitors", "The office plumbing", "A pricing table"],
+              "answer": 0,
+              "why": "Tracking conversion at each stage shows exactly where deals get stuck."
+            }
+          ],
+          "cards": [
+            { "front": "Go-to-market (GTM)", "back": "Your plan for who you sell to first, through which channel, at what price, with what message." },
+            { "front": "Beachhead market", "back": "A narrow first group of customers you can win completely, used as a base to expand from." },
+            { "front": "Why founders must sell", "back": "Early sales are customer research with a price tag. Each 'no' tells you something about the product or the market." }
+          ],
+          "prompt": "Describe your first ten customers precisely: job, company type, the moment they feel the pain."
+        },
+        {
+          "day": 11,
+          "title": "Growth loops and network effects",
+          "items": [
+            { "type": "video", "yt": "nD_fz1ly-kA", "title": "Network effects: so, is it a network effect? (1 of 3)", "by": "a16z", "mins": 7 },
+            { "type": "video", "yt": "ludavV3ExRE", "title": "Network effects: measure them, nurture them (3 of 3)", "by": "a16z", "mins": 7 }
+          ],
+          "recall": [
+            {
+              "q": "What is a network effect?",
+              "options": ["A product becomes more valuable to each user as more people use it", "Any product that uses the internet", "Spending more on ads", "A computer network outage"],
+              "answer": 0,
+              "why": "Phones, marketplaces and messaging apps get better with every new user, which makes them hard to displace."
+            },
+            {
+              "q": "What is a growth loop?",
+              "options": ["A cycle where users' activity brings in more users (invites, shared content, referrals)", "A bug that crashes the app", "A recurring board meeting", "Raising money every month"],
+              "answer": 0,
+              "why": "Unlike a one-way funnel, a loop feeds its output back in, so growth compounds."
+            },
+            {
+              "q": "Why is the 'cold start problem' hard for marketplaces?",
+              "options": ["Servers are cold at night", "Buyers won't come without sellers, and sellers won't come without buyers", "Marketplaces are illegal at first", "There is no competition"],
+              "answer": 1,
+              "why": "That's why Airbnb recruited hosts by hand and many marketplaces start in one city or one niche."
+            }
+          ],
+          "cards": [
+            { "front": "Direct vs indirect network effects", "back": "Direct: more users make it better for users (messaging). Indirect: more on one side helps the other side (buyers and sellers)." },
+            { "front": "Viral loop example", "back": "Hotmail added a sign-up link to every email users sent, so each message advertised the service." },
+            { "front": "Network effect myth", "back": "Lots of users is not the same as a network effect. Ask: does each new user make the product better for existing ones?" }
+          ],
+          "prompt": "Draw your product's growth as a loop: what does a happy user do that brings in the next user?"
+        },
+        {
+          "day": 12,
+          "title": "Hiring your first team",
+          "items": [
+            { "type": "video", "yt": "CUZ6PKJZvXE", "title": "Don't make these hiring mistakes", "by": "Y Combinator", "mins": 20 },
+            { "type": "video", "yt": "B2QdN0-fAbw", "title": "How much equity should I give my first employees?", "by": "Y Combinator (Tim Brady)", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "Why is hiring too early dangerous before product-market fit?",
+              "options": ["Salaries are the biggest cost and shorten runway while you are still searching", "Employees slow down coding", "It is illegal", "Investors forbid it"],
+              "answer": 0,
+              "why": "Each hire raises burn; before fit, a small team can change direction faster and survive longer."
+            },
+            {
+              "q": "Why do early employees usually get stock options?",
+              "options": ["To replace their salary entirely", "To share in the upside and make up for lower pay and higher risk", "Because cash is illegal", "To avoid taxes"],
+              "answer": 1,
+              "why": "Options align early employees with the company's success."
+            },
+            {
+              "q": "A common hiring rule at startups is:",
+              "options": ["Hire fast, fire slow", "Hire slow, fire fast", "Never fire anyone", "Hire only friends"],
+              "answer": 1,
+              "why": "A bad early hire can damage culture and speed; take care hiring and act quickly when it isn't working."
+            }
+          ],
+          "cards": [
+            { "front": "First hires shape culture", "back": "The first ten people set the standards everyone after them copies. Hire people who make the bar higher." },
+            { "front": "Option pool", "back": "A slice of company shares (often 10-15% around a priced round) set aside to grant to employees." },
+            { "front": "Generalists first", "back": "Early on you need people who can do many things and learn fast; specialists come once roles are clear." }
+          ],
+          "prompt": "What is the one role you would hire first, and what would they do in their first month?"
+        },
+        {
+          "day": 13,
+          "title": "Deep tech and hardware startups",
+          "items": [
+            { "type": "video", "yt": "C1DlZWfI6rk", "title": "Advice for hard-tech and biotech founders", "by": "Y Combinator (Jared Friedman)", "mins": 25 },
+            { "type": "video", "yt": "Q0Xs0lGgwVA", "title": "You don't have to be a billionaire to launch satellites", "by": "Y Combinator", "mins": 14 },
+            { "type": "link", "url": "https://www.sbir.gov/", "title": "SBIR and STTR: US non-dilutive research funding for small businesses", "by": "US Small Business Administration", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "What is the biggest extra risk in a deep-tech startup compared with a typical software startup?",
+              "options": ["Market risk only", "Technical risk: the core technology might not work, or might take far longer and cost far more", "There is no risk", "Too many customers"],
+              "answer": 1,
+              "why": "Deep-tech founders must retire technical risk and market risk, often with long timelines and large capital needs."
+            },
+            {
+              "q": "Why are grants like SBIR attractive to deep-tech founders?",
+              "options": ["They are non-dilutive: you keep your equity", "They never require reports", "They are always larger than VC rounds", "They come with a free factory"],
+              "answer": 0,
+              "why": "Non-dilutive money can fund risky early research before investors are ready to bet."
+            },
+            {
+              "q": "What is a smart way for a hardware startup to prove demand before mass production?",
+              "options": ["Order 100,000 units first", "Win pre-orders, paid pilots or letters of intent using prototypes", "Skip customers entirely", "Wait until the product is perfect"],
+              "answer": 1,
+              "why": "Commitments from real buyers justify the cost of tooling and manufacturing, and can help pay for it."
+            }
+          ],
+          "cards": [
+            { "front": "Deep tech", "back": "Startups built on a real scientific or engineering advance (chips, robots, fusion, biotech). Longer timelines, more capital, bigger moats." },
+            { "front": "Milestone-based fundraising", "back": "Raise enough to hit the next proof point that removes a big risk (a working prototype, a pilot, a regulatory step), then raise again at a higher value." },
+            { "front": "Hardware margin trap", "back": "Each unit costs real money in parts, assembly, shipping and returns. Price must cover these, plus warranty, with healthy gross margin." }
+          ],
+          "prompt": "List the three biggest technical risks in a deep-tech idea you like. What is the cheapest experiment that would kill or confirm each?"
+        },
+        {
+          "day": 14,
+          "title": "Why startups die, and how to stay alive",
+          "items": [
+            { "type": "video", "yt": "hTRG-lGeFAs", "title": "The biggest startup failures (that deserved it)", "by": "Slidebean", "mins": 16 },
+            { "type": "video", "yt": "D56QeyyQMLI", "title": "The biggest mistakes first-time founders make", "by": "Y Combinator (Michael Seibel)", "mins": 7 },
+            { "type": "link", "url": "https://www.paulgraham.com/aord.html", "title": "Default alive or default dead?", "by": "Paul Graham", "mins": 10 }
+          ],
+          "recall": [
+            {
+              "q": "What does it mean to be 'default alive'?",
+              "options": ["You have just raised money", "On current costs and growth, you will reach profit before the cash runs out", "You have no competitors", "Your founders are healthy"],
+              "answer": 1,
+              "why": "Paul Graham says many founders don't know which they are, and that the answer should shape every decision."
+            },
+            {
+              "q": "What is the most common deep reason startups fail?",
+              "options": ["Building something not enough people want, then running out of money", "Bad logos", "Too many customers", "Offices that are too small"],
+              "answer": 0,
+              "why": "Lack of market need, combined with spending before fit, kills far more startups than competition does."
+            },
+            {
+              "q": "What is the 'fatal pinch'?",
+              "options": ["Default dead, plus slow growth, plus not enough time to fix it", "A legal dispute", "A bad pitch", "A server crash"],
+              "answer": 0,
+              "why": "Founders often fall into it by not checking early whether they are default dead."
+            }
+          ],
+          "cards": [
+            { "front": "Default alive check", "back": "Assume costs stay flat and revenue keeps growing at its recent rate. Do you hit profitability before cash runs out?" },
+            { "front": "Scaling too early", "back": "Hiring and spending as if you have product-market fit when you don't. It multiplies burn while the core problem is unsolved." },
+            { "front": "What to do if default dead", "back": "Cut costs, grow faster, or both, early, while you still have time. Don't count on investors to rescue you." }
+          ],
+          "prompt": "Imagine your startup died in two years. Write the most likely one-paragraph obituary. What would you do now to prevent it?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "path-race",
+  "title": "Race the path planners",
+  "field": "robotics",
+  "minutes": 6,
+  "hook": "Draw walls, then race three search algorithms to the goal. One is thorough, one is fast but gullible, and one is both. Can you trap the gullible one?",
+  "demo": "path-race",
+  "learn": [
+    "A robot on a grid finds its way by search. **Breadth-first search** explores in rings: every square one step away, then two steps, and so on. It always finds a shortest route, but it wastes effort looking in directions that lead away from the goal. **Greedy best-first search** does the opposite: it always steps to whichever square looks closest to the goal. That is often very fast, but a wall in the wrong place can lure it into a long detour, because it never counts how far it has already come.",
+    "**A*** (A-star) combines the two. It ranks each square by the steps already taken (g) plus a guess of the steps still to go (h), here the grid distance ignoring walls. Because that guess never overestimates, A* is guaranteed to find a shortest route, and because it is guided by the guess, it usually explores far fewer squares than breadth-first. It was invented in 1968 for Shakey, one of the first robots that planned its own moves.",
+    "Your detour puzzle is the same game in reverse: level designers and warehouse planners think about how walls shape routes. Real robots plan on grids built from their sensors, often with diagonal moves and costs for rough ground, and for robot arms with many joints they switch to random-sampling planners such as RRT, because a grid over every joint angle would be far too big."
+  ],
+  "cards": [
+    { "front": "Breadth-first search", "back": "Explore every square one step away, then two, and so on. Finds a shortest route on an unweighted grid, but looks everywhere." },
+    { "front": "Greedy best-first search", "back": "Always expand the square that looks closest to the goal. Fast, but it ignores the cost so far and can take long detours." },
+    { "front": "Why A* is optimal", "back": "It ranks squares by cost so far plus an estimate that never overestimates, so it can never skip past the best route." }
+  ]
+}

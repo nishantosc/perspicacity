@@ -1,0 +1,707 @@
+{
+  "id": "hardware",
+  "title": "Hardware: from sand to supercomputers",
+  "field": "hardware",
+  "blurb": "Two weeks that take you from a single switch made of silicon to the processors, factories and supply chains behind every computer: transistors, gates, memory, clocks, pipelines, lithography, Moore's law, GPUs, chiplets and the chip war.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "From a switch to a processor",
+      "days": [
+        {
+          "day": 1,
+          "title": "A switch made of sand",
+          "items": [
+            { "type": "video", "yt": "J4oO7PT_nzQ", "title": "Transistors Explained - How transistors work", "by": "The Engineering Mindset", "mins": 18 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Semiconductor", "title": "Semiconductor (read the introduction and the section on doping)", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "What makes a semiconductor like silicon so useful for building switches?",
+              "options": [
+                "It conducts electricity perfectly at all times",
+                "How well it conducts can be controlled, by adding impurities and by applying an electric field",
+                "It never heats up",
+                "It stores data permanently"
+              ],
+              "answer": 1,
+              "why": "Silicon sits between a conductor and an insulator, and engineers can tune it precisely, which is exactly what a switch needs."
+            },
+            {
+              "q": "What is doping?",
+              "options": [
+                "Cooling a chip with liquid nitrogen",
+                "Coating a chip in plastic",
+                "Adding tiny amounts of other elements to silicon to give it spare electrons or 'holes'",
+                "Overclocking a processor"
+              ],
+              "answer": 2,
+              "why": "Doping creates n-type (extra electrons) and p-type (missing electrons, called holes) regions, the raw material of every transistor."
+            },
+            {
+              "q": "In a modern transistor (a MOSFET), what does the gate do?",
+              "options": [
+                "Its voltage creates an electric field that opens or closes a conducting channel between source and drain",
+                "It physically moves to touch two wires together",
+                "It stores the program",
+                "It cools the transistor"
+              ],
+              "answer": 0,
+              "why": "No moving parts: a voltage on the gate switches the channel on or off, billions of times a second."
+            }
+          ],
+          "cards": [
+            { "front": "What is a transistor, in one line?", "back": "A switch with no moving parts: a small signal on one terminal controls a larger current between two others." },
+            { "front": "n-type versus p-type silicon?", "back": "n-type is doped to have spare electrons; p-type is doped to have 'holes' where electrons are missing. Where they meet, interesting things happen." },
+            { "front": "Why are transistors the atoms of computing?", "back": "A switch can represent 1 or 0, and wiring switches together builds logic. Every chip is billions of them." }
+          ],
+          "prompt": "List three devices around you right now and guess how many transistors each one contains."
+        },
+        {
+          "day": 2,
+          "title": "Christmas 1947: the first transistor",
+          "items": [
+            { "type": "video", "yt": "Pzy_KOBddRA", "title": "The First Transistors", "by": "Asianometry", "mins": 25 },
+            { "type": "link", "url": "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/", "title": "1947: Invention of the point-contact transistor", "by": "Computer History Museum", "mins": 5 }
+          ],
+          "recall": [
+            {
+              "q": "What was Bell Labs hoping to replace when it funded transistor research?",
+              "options": [
+                "Typewriters",
+                "Unreliable vacuum tubes and mechanical switches in the telephone network",
+                "Copper telephone wires",
+                "Human telephone operators' headsets"
+              ],
+              "answer": 1,
+              "why": "Tubes were hot, power-hungry and burned out; a solid-state amplifier and switch would make the phone system cheaper and more reliable."
+            },
+            {
+              "q": "What was the first transistor physically made of?",
+              "options": [
+                "A silicon chip with billions of parts",
+                "A glass vacuum bulb",
+                "A slab of germanium with two gold contacts pressed very close together by a plastic wedge",
+                "A coil of copper wire"
+              ],
+              "answer": 2,
+              "why": "Walter Brattain sliced gold foil over a plastic wedge to make two contacts a hair apart on germanium. A small current on one controlled a bigger one on the other."
+            },
+            {
+              "q": "Why did the junction transistor soon replace the point-contact design?",
+              "options": [
+                "It was more rugged and easier to manufacture",
+                "It used vacuum tubes inside",
+                "It was larger and easier to see",
+                "It needed no electricity"
+              ],
+              "answer": 0,
+              "why": "The point-contact device was delicate and fiddly; Shockley's junction design could be made reliably in factories."
+            }
+          ],
+          "cards": [
+            { "front": "Who built the first transistor?", "back": "John Bardeen and Walter Brattain at Bell Labs, in William Shockley's group, in December 1947. All three shared the 1956 Nobel Prize in Physics." },
+            { "front": "What is amplification?", "back": "A small input signal controls a larger output signal. The first transistor made a small change in one current cause a bigger change in another." },
+            { "front": "Why did the transistor beat the vacuum tube?", "back": "It was tiny, used little power, ran cool and did not burn out, so thousands, then billions, could be packed together." }
+          ],
+          "prompt": "The transistor was found while trying to understand a failure (surface states). When has a failure taught you something unexpected?"
+        },
+        {
+          "day": 3,
+          "title": "Teaching rocks to add",
+          "items": [
+            { "type": "video", "yt": "wvJc9CZcvBc", "title": "Learn how computers add numbers and build a 4 bit adder circuit", "by": "Ben Eater", "mins": 14 },
+            { "type": "video", "yt": "QZwneRb-zqA", "title": "Exploring How Computers Work", "by": "Sebastian Lague", "mins": 18 }
+          ],
+          "recall": [
+            {
+              "q": "In a half adder, which two gates produce the sum bit and the carry bit?",
+              "options": [
+                "OR for sum, NOT for carry",
+                "XOR for sum, AND for carry",
+                "AND for sum, XOR for carry",
+                "NOT for both"
+              ],
+              "answer": 1,
+              "why": "1 + 1 in binary is 10: the sum digit is 0 (XOR) and the carry is 1 (AND)."
+            },
+            {
+              "q": "What does a full adder add that a half adder cannot?",
+              "options": [
+                "Negative numbers",
+                "Decimal numbers",
+                "A carry coming in from the column to its right",
+                "Floating-point numbers"
+              ],
+              "answer": 2,
+              "why": "Chaining full adders lets each column accept the previous column's carry, so you can add numbers of any width."
+            },
+            {
+              "q": "Why is a simple ripple-carry adder slow for wide numbers?",
+              "options": [
+                "Each bit may have to wait for the carry to ripple through every bit before it",
+                "It uses too much memory",
+                "It only works on even numbers",
+                "It needs a clock tick per gate"
+              ],
+              "answer": 0,
+              "why": "In the worst case the carry travels the full width, so real CPUs use cleverer carry-lookahead circuits to compute carries in parallel."
+            }
+          ],
+          "cards": [
+            { "front": "Half adder?", "back": "A circuit that adds two bits: sum = A XOR B, carry = A AND B." },
+            { "front": "Full adder?", "back": "Adds two bits plus a carry-in. Chain them and you can add numbers of any size." },
+            { "front": "What is an ALU?", "back": "The arithmetic logic unit: the part of a CPU built from adders and gates that does maths and logic on numbers." }
+          ],
+          "prompt": "Add 0110 and 0111 in binary by hand, column by column, and notice where the carries go."
+        },
+        {
+          "day": 4,
+          "title": "How a circuit remembers",
+          "items": [
+            { "type": "video", "yt": "I0-izyq6q5s", "title": "How Do Computers Remember?", "by": "Sebastian Lague", "mins": 20 },
+            { "type": "video", "yt": "KM0DdEaY5sY", "title": "SR latch", "by": "Ben Eater", "mins": 13 }
+          ],
+          "recall": [
+            {
+              "q": "What trick lets a circuit built from gates remember a bit?",
+              "options": [
+                "Using a very long wire",
+                "Feedback: the gate outputs loop back into their own inputs, so the circuit holds its state",
+                "Painting the bit onto the chip",
+                "Running it very fast"
+              ],
+              "answer": 1,
+              "why": "Two gates feeding each other form a loop that stays stable in one of two states until told to change."
+            },
+            {
+              "q": "What does the 'S' and 'R' in an SR latch stand for?",
+              "options": [
+                "Send and receive",
+                "Slow and rapid",
+                "Set and reset",
+                "Start and run"
+              ],
+              "answer": 2,
+              "why": "Set forces the stored bit to 1, reset forces it to 0, and with neither the latch keeps what it had."
+            },
+            {
+              "q": "How does DRAM, your computer's main memory, store a bit differently from a latch?",
+              "options": [
+                "As a little charge on a tiny capacitor that leaks and must be refreshed many times a second",
+                "As a magnet that never fades",
+                "As a pattern of light",
+                "It stores bits exactly like a latch"
+              ],
+              "answer": 0,
+              "why": "One transistor and one capacitor per bit makes DRAM dense and cheap, at the cost of constant refreshing."
+            }
+          ],
+          "cards": [
+            { "front": "Latch versus flip-flop?", "back": "A latch follows its input while enabled; a flip-flop captures its input only on a clock edge. CPU registers are built from flip-flops." },
+            { "front": "SRAM versus DRAM?", "back": "SRAM keeps a bit in a loop of about six transistors: fast but big, used for caches. DRAM uses one transistor and a capacitor: dense and cheap, used for main memory." },
+            { "front": "Why is memory 'volatile'?", "back": "Latches and DRAM capacitors need power to hold their state; switch off and the bits are gone." }
+          ],
+          "prompt": "Where else do you see feedback loops that create memory or stability, in machines or in people?"
+        },
+        {
+          "day": 5,
+          "title": "The heartbeat: clocks",
+          "items": [
+            { "type": "video", "yt": "_2By2ane2I4", "title": "How a quartz watch works - its heart beats 32,768 times a second", "by": "Steve Mould", "mins": 18 },
+            { "type": "video", "yt": "PVNAPWUxZ0g", "title": "How the Clock Tells the CPU to \"Move Forward\"", "by": "Core Dumped", "mins": 14 }
+          ],
+          "recall": [
+            {
+              "q": "Why do quartz watches use a crystal vibrating 32,768 times a second?",
+              "options": [
+                "It is the only frequency quartz can make",
+                "It is 2 to the 15th power, so halving it 15 times gives exactly one tick per second",
+                "It matches the speed of a CPU",
+                "It is the frequency of mains electricity"
+              ],
+              "answer": 1,
+              "why": "A chain of simple divide-by-two circuits turns 32,768 Hz into one pulse a second, and the frequency is above human hearing."
+            },
+            {
+              "q": "What job does the clock do inside a CPU?",
+              "options": [
+                "It tells the time for the operating system",
+                "It cools the chip",
+                "It tells every register when to capture new values, so all the parts step forward together",
+                "It counts how many programs are open"
+              ],
+              "answer": 2,
+              "why": "Between ticks the logic settles; on each tick the flip-flops grab the results and the next step begins."
+            },
+            {
+              "q": "What limits how fast a CPU's clock can tick?",
+              "options": [
+                "The slowest path through the logic must finish settling between ticks, and faster ticks also mean more heat",
+                "The size of the hard drive",
+                "The speed of the internet",
+                "The number of USB ports"
+              ],
+              "answer": 0,
+              "why": "Tick too early and some signals have not arrived yet; tick faster and power and heat climb."
+            }
+          ],
+          "cards": [
+            { "front": "What is a clock signal?", "back": "A square wave that flips between high and low at a steady rate; flip-flops update on its edges." },
+            { "front": "What does 3 GHz mean?", "back": "Three billion clock ticks per second, about a third of a nanosecond per tick." },
+            { "front": "What is the critical path?", "back": "The slowest chain of logic between two sets of flip-flops. It sets the maximum clock speed." }
+          ],
+          "prompt": "Light travels about 30 cm in a nanosecond. What does that suggest about how big a fast chip can be?"
+        },
+        {
+          "day": 6,
+          "title": "A CPU you can see",
+          "items": [
+            { "type": "video", "yt": "IAkj32VPcUE", "title": "Inside the CPU - Computerphile", "by": "Computerphile", "mins": 11 },
+            { "type": "video", "yt": "9PPrrSyubG0", "title": "Programming my 8-bit breadboard computer", "by": "Ben Eater", "mins": 15 }
+          ],
+          "recall": [
+            {
+              "q": "What is the basic cycle every CPU repeats?",
+              "options": [
+                "Download, install, run",
+                "Fetch an instruction, decode it, execute it",
+                "Read, write, delete",
+                "Compile, link, debug"
+              ],
+              "answer": 1,
+              "why": "The CPU fetches the next instruction from memory, works out what it means, does it, and repeats, billions of times a second."
+            },
+            {
+              "q": "What does the program counter hold?",
+              "options": [
+                "The number of programs installed",
+                "The total time the CPU has been running",
+                "The address in memory of the next instruction to fetch",
+                "The temperature of the chip"
+              ],
+              "answer": 2,
+              "why": "It normally just counts up; a jump instruction changes it, which is how loops and if-statements work."
+            },
+            {
+              "q": "In Ben Eater's breadboard computer, how is a program stored?",
+              "options": [
+                "As numbers in memory, the same kind of bits as the data",
+                "On a separate film reel",
+                "As wiring that must be rebuilt for each program",
+                "On the internet"
+              ],
+              "answer": 0,
+              "why": "The stored-program idea: instructions are just numbers in memory, so changing the program means changing bits, not wires."
+            }
+          ],
+          "cards": [
+            { "front": "Fetch, decode, execute?", "back": "The CPU's loop: get the next instruction from memory, figure out what it means, then do it." },
+            { "front": "What is a register?", "back": "A tiny, very fast storage slot inside the CPU, built from flip-flops, holding the values it is working on right now." },
+            { "front": "What is the control unit?", "back": "The part of the CPU that decodes each instruction and switches on the right paths, step by step." }
+          ],
+          "prompt": "Write a three-line 'program' for making tea as if you were a CPU: what would fetch, decode and execute mean?"
+        },
+        {
+          "day": 7,
+          "title": "Pipelines: the assembly line inside",
+          "items": [
+            { "type": "video", "yt": "BVNx3wtJ9vs", "title": "CPU Pipeline - Computerphile", "by": "Computerphile", "mins": 22 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Instruction_pipelining", "title": "Instruction pipelining (introduction and the section on hazards)", "by": "Wikipedia", "mins": 8 }
+          ],
+          "recall": [
+            {
+              "q": "What does pipelining improve?",
+              "options": [
+                "How long one single instruction takes from start to finish",
+                "How many instructions finish per second, by overlapping their stages",
+                "The size of memory",
+                "The accuracy of maths"
+              ],
+              "answer": 1,
+              "why": "Like a laundry with a washer and a dryer running at once, each load still takes as long, but loads finish more often."
+            },
+            {
+              "q": "What is a data hazard?",
+              "options": [
+                "An instruction needs a result that an earlier instruction has not finished producing yet",
+                "A virus in the data",
+                "A power cut",
+                "Memory filling up"
+              ],
+              "answer": 0,
+              "why": "The pipeline must stall or forward the result early, or the instruction would use a stale value."
+            },
+            {
+              "q": "Why do CPUs predict which way a branch will go?",
+              "options": [
+                "To save memory",
+                "To make programs shorter",
+                "So the pipeline can keep fetching instructions instead of waiting; a wrong guess means flushing and restarting",
+                "Because branches are always taken"
+              ],
+              "answer": 2,
+              "why": "Modern predictors guess right most of the time, and the speed gained is far larger than the cost of occasional flushes."
+            }
+          ],
+          "cards": [
+            { "front": "What is a pipeline stall?", "back": "A deliberate pause (a bubble) when an instruction cannot proceed safely, usually because it needs data that is not ready." },
+            { "front": "What is forwarding?", "back": "Sending a result straight from one pipeline stage to an instruction that needs it, without waiting for it to be written back." },
+            { "front": "Throughput versus latency?", "back": "Throughput is how many jobs finish per second; latency is how long one job takes. Pipelines boost throughput." }
+          ],
+          "prompt": "Find a pipeline in your daily life (cooking, laundry, a café). Where does it stall?"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "From sand to superpower",
+      "days": [
+        {
+          "day": 8,
+          "title": "One chip, many parts",
+          "items": [
+            { "type": "video", "yt": "SYSJefKc7L4", "title": "Made in the USA | The History of the Integrated Circuit", "by": "Big Think", "mins": 10 },
+            { "type": "video", "yt": "yLNh4UY5ohw", "title": "391 San Antonio Rd.—A Semiconductor Documentary", "by": "Computer History Museum", "mins": 16 }
+          ],
+          "recall": [
+            {
+              "q": "What problem did the integrated circuit solve?",
+              "options": [
+                "Computers were too quiet",
+                "Wiring together huge numbers of separate components by hand was slow, costly and unreliable",
+                "Transistors were too cheap",
+                "There was no software"
+              ],
+              "answer": 1,
+              "why": "Engineers called it the 'tyranny of numbers': more parts meant more hand-soldered joints that could fail."
+            },
+            {
+              "q": "Why did Robert Noyce's planar silicon chip win over Jack Kilby's first germanium version?",
+              "options": [
+                "It was invented first",
+                "It used vacuum tubes",
+                "It was flat, protected by an oxide layer, with metal wiring printed on top, so it could be mass-produced",
+                "It was bigger"
+              ],
+              "answer": 2,
+              "why": "Kilby's first chip was linked with tiny hand-attached wires; Noyce's planar design printed the connections, which scaled."
+            },
+            {
+              "q": "Who were the 'traitorous eight'?",
+              "options": [
+                "Engineers who left William Shockley's company in 1957 and founded Fairchild Semiconductor",
+                "Spies who stole the transistor",
+                "The first eight Intel customers",
+                "Bell Labs lawyers"
+              ],
+              "answer": 0,
+              "why": "Fairchild's alumni, including Noyce and Gordon Moore, went on to found Intel and dozens of other firms, seeding Silicon Valley."
+            }
+          ],
+          "cards": [
+            { "front": "What is an integrated circuit?", "back": "Many transistors and other components made together on one piece of semiconductor, already connected." },
+            { "front": "What is the planar process?", "back": "Building transistors flat in a silicon surface protected by oxide, so layers can be printed on top. The basis of every chip since." },
+            { "front": "Why is Fairchild called Silicon Valley's 'parent'?", "back": "Its founders and employees left to start Intel, AMD and many others, the so-called 'Fairchildren'." }
+          ],
+          "prompt": "Shockley drove away his best people. What makes a team leave, and what makes it stay?"
+        },
+        {
+          "day": 9,
+          "title": "Printing with light",
+          "items": [
+            { "type": "video", "yt": "sIRfWyyOFPg", "title": "The Amazing, Humble Silicon Wafer", "by": "Asianometry", "mins": 18 },
+            { "type": "video", "yt": "XJ9w7DjI_Bc", "title": "DIY Semiconductor Patterning", "by": "Breaking Taps", "mins": 22 }
+          ],
+          "recall": [
+            {
+              "q": "Why must wafers be cut from a single, near-perfect crystal of very pure silicon?",
+              "options": [
+                "So they look shiny",
+                "Impurities and crystal flaws change how the silicon conducts and can kill transistors",
+                "So they are lighter",
+                "Pure silicon is cheaper"
+              ],
+              "answer": 1,
+              "why": "Transistors depend on precisely controlled doping, so stray atoms and defects ruin them."
+            },
+            {
+              "q": "What is the basic idea of photolithography?",
+              "options": [
+                "Carving transistors with a tiny knife",
+                "Gluing transistors on one by one",
+                "Coating the wafer with light-sensitive resist, shining light through a mask, then etching or doping only the exposed pattern",
+                "Taking a photo of a finished chip"
+              ],
+              "answer": 2,
+              "why": "Like photographic printing: the mask's pattern is copied onto the wafer, then chemistry turns it into structures."
+            },
+            {
+              "q": "Why does a modern chip need dozens of patterning steps?",
+              "options": [
+                "It is built up in many layers: transistors at the bottom, then many layers of wiring above",
+                "Each step adds one transistor",
+                "To make the chip heavier",
+                "Because lithography often fails"
+              ],
+              "answer": 0,
+              "why": "Each layer needs its own mask and exposure, and they must line up with each other to within nanometres."
+            }
+          ],
+          "cards": [
+            { "front": "What is a wafer?", "back": "A thin, polished disc sliced from a single crystal of silicon. Today's leading fabs use 300 mm wafers, each holding hundreds of chips." },
+            { "front": "What is photoresist?", "back": "A light-sensitive coating. Light through a mask changes it, so developing it leaves a stencil for etching or doping." },
+            { "front": "What is a die?", "back": "One individual chip on the wafer, later cut out, tested and packaged." }
+          ],
+          "prompt": "Breaking Taps does chip-making in a home lab. What part of it surprised you most?"
+        },
+        {
+          "day": 10,
+          "title": "EUV: the hardest machine ever sold",
+          "items": [
+            { "type": "video", "yt": "RmgkV83OhHA", "title": "“The Decision of the Century”: Choosing EUV Lithography", "by": "Asianometry", "mins": 24 },
+            { "type": "video", "yt": "1fOA85xtYxs", "title": "How an ASML Lithography Machine Moves a Wafer", "by": "Asianometry", "mins": 16 }
+          ],
+          "recall": [
+            {
+              "q": "Why did chipmakers want extreme ultraviolet light?",
+              "options": [
+                "It is cheaper than ordinary light",
+                "Its much shorter wavelength can print much smaller features",
+                "It makes chips glow",
+                "It works without a mask"
+              ],
+              "answer": 1,
+              "why": "You cannot easily print details much finer than the light you print with; EUV is 13.5 nm, versus 193 nm for the previous generation."
+            },
+            {
+              "q": "Why does an EUV machine use mirrors in a vacuum instead of lenses in air?",
+              "options": [
+                "Mirrors are cheaper",
+                "To keep the machine quiet",
+                "EUV light is absorbed by almost everything, including air and glass",
+                "Lenses would be too heavy"
+              ],
+              "answer": 2,
+              "why": "So the light is made, bounced and focused entirely in a vacuum by ultra-smooth multilayer mirrors."
+            },
+            {
+              "q": "Why does the wafer stage matter so much?",
+              "options": [
+                "Each exposure must line up with the layers below to within a few nanometres while the wafer races back and forth",
+                "It keeps the wafer warm",
+                "It cuts the wafer into chips",
+                "It only matters for old machines"
+              ],
+              "answer": 0,
+              "why": "Throughput needs speed, and overlay needs precision; doing both at once is one of the machine's hardest feats."
+            }
+          ],
+          "cards": [
+            { "front": "What wavelength does EUV lithography use?", "back": "13.5 nanometres, made by blasting tiny droplets of molten tin with a powerful laser to make a glowing plasma." },
+            { "front": "Who makes EUV machines?", "back": "Only ASML, in the Netherlands, relying on suppliers such as Zeiss for the mirrors. Each machine costs well over 100 million dollars." },
+            { "front": "What is overlay?", "back": "How precisely each new layer lines up with the ones already printed. Errors of a few nanometres can ruin a chip." }
+          ],
+          "prompt": "EUV took decades and many doubters. What would it take for you to stick with a bet that long?"
+        },
+        {
+          "day": 11,
+          "title": "Moore's law and the power wall",
+          "items": [
+            { "type": "video", "yt": "X8v1BB0UaDs", "title": "Is it the End for Moore's Law? - Computerphile", "by": "Computerphile", "mins": 10 },
+            { "type": "video", "yt": "i3dDslo9ibw", "title": "The 3-D Transistor Transition", "by": "Asianometry", "mins": 14 },
+            { "type": "link", "url": "https://en.wikipedia.org/wiki/Dennard_scaling", "title": "Dennard scaling (and why it broke down)", "by": "Wikipedia", "mins": 6 }
+          ],
+          "recall": [
+            {
+              "q": "What did Moore's law originally describe?",
+              "options": [
+                "Clock speed doubling every year",
+                "The number of components on the cheapest chip doubling at a steady rate",
+                "Software getting slower",
+                "The price of computers rising"
+              ],
+              "answer": 1,
+              "why": "It began as an observation about cost and component count, which then drove everything else."
+            },
+            {
+              "q": "Why did clock speeds stop climbing in the mid-2000s?",
+              "options": [
+                "Nobody wanted faster computers",
+                "Clocks reached the speed of light",
+                "Voltages stopped shrinking with transistors, so power density and heat became unmanageable: the power wall",
+                "Software could not use the speed"
+              ],
+              "answer": 2,
+              "why": "Dennard scaling had kept power per area constant as transistors shrank; when it broke, chips turned to more cores instead."
+            },
+            {
+              "q": "Why did transistors become 3-D (FinFETs)?",
+              "options": [
+                "Wrapping the gate around a fin of silicon gives better control and less leakage at tiny sizes",
+                "To make chips taller for cooling",
+                "Because flat transistors are hard to see",
+                "To store more data in each transistor"
+              ],
+              "answer": 0,
+              "why": "At tiny sizes a flat gate could not fully switch the channel off, so current leaked. More gate contact fixes that."
+            }
+          ],
+          "cards": [
+            { "front": "Dennard scaling?", "back": "The 1974 observation that as transistors shrink, voltage and current shrink too, so power per area stays constant. It broke down in the mid-2000s." },
+            { "front": "Power wall?", "back": "The point where a faster clock would make a chip too hot to cool, which is why we got multicore chips instead of 10 GHz ones." },
+            { "front": "FinFET?", "back": "A transistor whose channel is a raised fin with the gate wrapped around three sides, used since the 2010s to cut leakage." }
+          ],
+          "prompt": "Moore's law became a target the whole industry chased. Can a prediction make itself come true?"
+        },
+        {
+          "day": 12,
+          "title": "GPUs and AI chips",
+          "items": [
+            { "type": "video", "yt": "K9anz4aB0S0", "title": "What is CUDA? - Computerphile", "by": "Computerphile", "mins": 12 },
+            { "type": "video", "yt": "yAw63F1W_Us", "title": "The Special Memory Powering the AI Revolution", "by": "Asianometry", "mins": 13 }
+          ],
+          "recall": [
+            {
+              "q": "What is a GPU especially good at?",
+              "options": [
+                "Running one complicated task as fast as possible",
+                "Doing the same simple operation on huge amounts of data in parallel",
+                "Storing files",
+                "Connecting to Wi-Fi"
+              ],
+              "answer": 1,
+              "why": "Thousands of simple cores work in lockstep, ideal for pixels and for the matrix maths of neural networks."
+            },
+            {
+              "q": "What did CUDA make possible?",
+              "options": [
+                "Faster hard drives",
+                "Cheaper monitors",
+                "Writing general-purpose programs that run on Nvidia GPUs, not just graphics",
+                "Running Windows on a phone"
+              ],
+              "answer": 2,
+              "why": "Scientists, then AI researchers, could suddenly use graphics chips as cheap supercomputers."
+            },
+            {
+              "q": "Why do AI chips use High Bandwidth Memory stacked right beside the processor?",
+              "options": [
+                "The processor is often starved of data, and stacking memory close by gives far more bandwidth",
+                "It is the cheapest memory",
+                "It never needs power",
+                "It replaces the processor"
+              ],
+              "answer": 0,
+              "why": "Moving data is often the bottleneck, not doing the maths, so memory is stacked and placed millimetres away."
+            }
+          ],
+          "cards": [
+            { "front": "CPU versus GPU?", "back": "A CPU has a few powerful cores for varied, branching work. A GPU has thousands of simpler cores doing the same operation on lots of data." },
+            { "front": "What is HBM?", "back": "High Bandwidth Memory: DRAM dies stacked vertically and connected through the silicon, placed next to the processor for enormous bandwidth." },
+            { "front": "The memory wall?", "back": "Processors got faster much more quickly than memory, so feeding them data is often the real limit." }
+          ],
+          "prompt": "Why do you think a graphics card company ended up powering the AI boom?"
+        },
+        {
+          "day": 13,
+          "title": "Yield, chiplets and packaging",
+          "items": [
+            { "type": "video", "yt": "-x9nGo0Ge70", "title": "Why AMD's Chiplets Work", "by": "Asianometry", "mins": 13 },
+            { "type": "video", "yt": "7muPttN8GRU", "title": "How Semiconductor Yields Vastly Improved", "by": "Asianometry", "mins": 17 }
+          ],
+          "recall": [
+            {
+              "q": "Why does a very large chip cost much more than a small one, even per square millimetre?",
+              "options": [
+                "Large chips use gold",
+                "A single defect kills the whole die, so the bigger the die, the more likely it is to be thrown away",
+                "Large chips need bigger boxes",
+                "They take longer to design"
+              ],
+              "answer": 1,
+              "why": "Yield falls quickly with area, and fewer big rectangles fit on a round wafer."
+            },
+            {
+              "q": "What is a chiplet design?",
+              "options": [
+                "A chip made of chocolate",
+                "A chip with no transistors",
+                "One product built from several smaller dies, each tested on its own, joined inside one package",
+                "A very old chip"
+              ],
+              "answer": 2,
+              "why": "Small dies yield better, and only known-good dies are assembled together."
+            },
+            {
+              "q": "What extra trick do chiplets allow?",
+              "options": [
+                "Each part can be made on the process that suits it, such as cutting-edge cores with an input-output die on an older, cheaper node",
+                "Chips that need no power",
+                "Removing the need for memory",
+                "Making chips without lithography"
+              ],
+              "answer": 0,
+              "why": "AMD's 2019 Zen 2 processors paired 7 nm compute chiplets with a separate input-output die on an older process."
+            }
+          ],
+          "cards": [
+            { "front": "What is yield?", "back": "The fraction of chips on a wafer that work. It is the number that decides whether a fab makes money." },
+            { "front": "Known good die?", "back": "A chiplet tested before assembly, so one bad piece does not waste a whole expensive package." },
+            { "front": "Advanced packaging?", "back": "Joining dies side by side or stacked, with dense connections, so several chips act like one." }
+          ],
+          "prompt": "Try the 'Build a chip' lab: at what defect rate does splitting a chip stop paying off?"
+        },
+        {
+          "day": 14,
+          "title": "The chip supply chain",
+          "items": [
+            { "type": "video", "yt": "9fVrWDdll0g", "title": "How Taiwan Created TSMC", "by": "Asianometry", "mins": 12 },
+            { "type": "video", "yt": "N_4R4X7AWtU", "title": "Why Russia Can’t Replace TSMC", "by": "Asianometry", "mins": 16 }
+          ],
+          "recall": [
+            {
+              "q": "What was new about TSMC's business model when it was founded in 1987?",
+              "options": [
+                "It designed its own chips and sold them",
+                "It was a pure foundry: it manufactured chips designed by other companies and never competed with them",
+                "It only made memory",
+                "It sold computers to consumers"
+              ],
+              "answer": 1,
+              "why": "That let 'fabless' companies like Nvidia, Apple and Qualcomm design chips without owning a factory."
+            },
+            {
+              "q": "Why can't a country simply build its own leading-edge chip industry quickly?",
+              "options": [
+                "Silicon is rare",
+                "Chips are illegal to make",
+                "It needs hugely expensive fabs, machines from a few suppliers, and decades of accumulated know-how",
+                "It only takes a few months"
+              ],
+              "answer": 2,
+              "why": "Every step, from design software to EUV machines to experienced process engineers, is concentrated in a handful of places."
+            },
+            {
+              "q": "What is a chokepoint in the chip supply chain?",
+              "options": [
+                "A step that only one or very few companies in the world can do, such as ASML's EUV machines",
+                "A traffic jam at a port",
+                "A broken chip",
+                "A slow internet connection"
+              ],
+              "answer": 0,
+              "why": "Chokepoints give enormous leverage, which is why export controls on chip tools have become tools of geopolitics."
+            }
+          ],
+          "cards": [
+            { "front": "Foundry versus fabless?", "back": "A foundry (like TSMC) manufactures chips for others. A fabless company (like Nvidia or Apple) designs chips but owns no factory." },
+            { "front": "Why is Taiwan central to the chip world?", "back": "TSMC makes most of the world's most advanced logic chips, for almost every major chip designer." },
+            { "front": "What did the 2020 to 2023 chip shortage show?", "back": "A pandemic demand spike plus fragile supply chains could halt car factories and many other industries for lack of cheap chips." }
+          ],
+          "prompt": "If you were advising a government, which single link of the chip supply chain would you try to secure first, and why?"
+        }
+      ]
+    }
+  ]
+}

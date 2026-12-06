@@ -1,0 +1,67 @@
+{
+  "id": "kalman-filter",
+  "n": 62,
+  "year": 1960,
+  "title": "A new approach to linear filtering and prediction problems",
+  "authors": "Rudolf E. Kálmán",
+  "field": "robotics",
+  "hook": "A mathematician's recipe for making the best possible guess from noisy data was doubted by engineers, then helped steer Apollo to the Moon, and now runs inside almost every drone, phone and robot.",
+  "story": [
+    "Rudolf Kálmán was born in Budapest in 1930 and moved to the United States as a teenager in 1943. After degrees in electrical engineering at MIT and a doctorate at Columbia, he joined the Research Institute for Advanced Studies in Baltimore in 1958, a small lab where mathematicians worked on problems of control and estimation.",
+    "The big problem of the day was how to pull a true signal out of noise. Radar echoes, radio tracking and gyroscopes all gave readings that jittered. The best-known answer, Norbert Wiener's filter from the 1940s, worked with whole signals in terms of frequencies and was awkward to run on the new digital computers. Kálmán took a different route: describe the system by its **state**, the handful of numbers (like position and speed) that capture everything about it right now, and update a best guess of that state one step at a time.",
+    "His ideas were met with deep scepticism, and he ended up publishing his 1960 paper in the ASME *Journal of Basic Engineering*, a mechanical engineering journal, rather than in electrical or systems engineering. Then, on a visit to NASA's Ames Research Center, his ideas reached Stanley Schmidt, who saw that they could solve the navigation problem for a spacecraft going to the Moon. Schmidt's team worked out how to use it for real, curving trajectories, and the result went into the Apollo navigation computer.",
+    "Kálmán was not entirely alone: Peter Swerling had published a similar method in 1958, and Richard Bucy joined Kálmán on a continuous-time version in 1961. But it is Kálmán's name the filter carries. He received the Kyoto Prize in 1985 and the US National Medal of Science in 2009, and died in 2016."
+  ],
+  "idea": [
+    "Keep a best guess of the state, and also a measure of how unsure you are about it. Each step has two moves. **Predict**: use a model of the physics to move the guess forward in time; because the model is imperfect, the uncertainty grows. **Update**: take a new measurement and nudge the guess toward it; the uncertainty shrinks.",
+    "How far to nudge is set by the **Kalman gain**. If the sensor is precise compared with your prediction, the gain is high and you follow the measurement. If the sensor is noisy, the gain is low and you mostly trust your prediction. For straight-line (linear) systems with well-behaved random noise, this weighting is provably the best possible.",
+    "Crucially, it is **recursive**: you only need the latest estimate and its uncertainty, not the whole history of measurements. That made it small and fast enough for the computers of the 1960s, and it is why it still runs hundreds of times a second on tiny chips today."
+  ],
+  "why": [
+    "The Kalman filter became the standard tool for navigation. Its history includes the Apollo guidance computer, navigation for nuclear submarines and cruise missiles, and spacecraft docking with the International Space Station.",
+    "In robotics it is everywhere. A drone fuses its gyroscope, accelerometer, barometer and GPS with one; a self-driving car tracks the position and speed of every nearby car with them; a phone uses similar filters to know which way it is pointing. The extended and unscented Kalman filters stretch the idea to curved, nonlinear problems, and the particle filter used for robot localization is a cousin built on the same predict-then-correct loop.",
+    "It also teaches a habit of mind worth keeping: never trust a single reading, keep track of how sure you are, and let each piece of evidence move you in proportion to how reliable it is."
+  ],
+  "demo": "drone-hover",
+  "demoIntro": "Tune P, I and D to hold a drone at 5 m against gravity and gusts, then switch on the Kalman filter and watch it calm a noisy altimeter so you can tune harder.",
+  "read": { "title": "Kálmán 1960, Journal of Basic Engineering (PDF)", "url": "https://www.cs.cmu.edu/~motionplanning/papers/sbp_papers/k/Kalman1960.pdf", "note": "Heavy on mathematics. Read the introduction (pages 1-2) for the problem as Kálmán saw it, and skim the summary at the end; the MATLAB and Brunton videos explain the core loop far faster." },
+  "watch": [
+    { "yt": "s_9InuQAx-g", "title": "The Kalman Filter [Control Bootcamp]", "by": "Steve Brunton", "mins": 6 },
+    { "yt": "ul3u2yLPwU0", "title": "Optimal State Estimator | Understanding Kalman Filters, Part 3", "by": "MATLAB", "mins": 7 }
+  ],
+  "recall": [
+    {
+      "q": "What are the two repeating steps of a Kalman filter?",
+      "options": ["Sort and search", "Predict with a model, then correct with a measurement", "Compress and decompress", "Encrypt and decrypt"],
+      "answer": 1,
+      "why": "Prediction grows the uncertainty, a measurement shrinks it, and the loop repeats with every new reading."
+    },
+    {
+      "q": "Why was the filter's recursive form so important in 1960?",
+      "options": [
+        "It needed only the latest estimate, not the whole history, so it fitted on small, slow computers",
+        "It made the mathematics more impressive",
+        "It removed the need for any sensors",
+        "It worked only for analogue computers"
+      ],
+      "answer": 0,
+      "why": "Storing and reprocessing every past measurement was impossible on board a 1960s spacecraft; a running update was not."
+    },
+    {
+      "q": "In the demo, why does the Kalman filter let you use more D (derivative) gain?",
+      "options": [
+        "It makes the motors stronger",
+        "It turns off the gusts",
+        "It gives a smooth speed estimate, so D no longer amplifies altimeter noise into motor chatter",
+        "It changes gravity"
+      ],
+      "answer": 2,
+      "why": "Taking the slope of a noisy signal magnifies the noise; the filter's estimate blends physics with measurement and is far smoother."
+    }
+  ],
+  "cards": [
+    { "front": "Kalman filter in one sentence", "back": "Predict the state with a model, then correct it with a measurement, weighting each by how uncertain it is." },
+    { "front": "Kalman gain", "back": "How much a new measurement moves the estimate. High when the sensor is trustworthy, low when it is noisy." },
+    { "front": "Who first used it for real navigation?", "back": "Stanley Schmidt's team at NASA Ames, whose work went into the Apollo navigation computer." }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "cramming-more-components",
+  "n": 59,
+  "year": 1965,
+  "title": "Cramming more components onto integrated circuits",
+  "authors": "Gordon E. Moore",
+  "field": "hardware",
+  "hook": "Asked to guess the next ten years for a magazine anniversary issue, a chemist drew a straight line through a handful of data points and wrote down the rule that would steer the whole technology industry for half a century.",
+  "story": [
+    "In 1965 Gordon Moore ran research and development at Fairchild Semiconductor, the company he had helped found after walking out on William Shockley. Integrated circuits were new and expensive. Most engineers still built electronics from separate transistors, resistors and capacitors soldered onto boards, and plenty doubted chips would ever be cheap.",
+    "*Electronics* magazine asked Moore to predict what would happen to semiconductor components over the next ten years for its 35th anniversary issue. He looked at the most complex chips Fairchild had made since the first planar transistor in 1959. The number of components had roughly doubled every year: from one, to a few, to about 60 in the lab in 1965.",
+    "So he did what he later called a wild extrapolation. Keep doubling for a decade, he wrote, and by 1975 the most economical chip would hold about **65,000** components. The article, published on 19 April 1965, also predicted home computers, automatic controls for cars and personal portable communications equipment. In 1975 Moore revised the pace to a doubling every two years, and the Caltech professor Carver Mead popularised the name **Moore's law**."
+  ],
+  "idea": [
+    "Moore's argument was about **cost**. Putting more components on one chip spreads the fixed cost of the chip and its package across more parts, so each part gets cheaper. But the more components you cram in, the more likely a defect is to ruin the whole chip, and the yield falls. So at any moment there is a sweet spot: a number of components per chip where each component is cheapest. In 1965 it was about 50.",
+    "That sweet spot was moving fast as factories got better. Moore expected the minimum-cost chip to hold about 1,000 components by 1970, with each component costing about a tenth as much. Plot the sweet spot on a logarithmic scale and the points fall on a straight line: a doubling every year.",
+    "He also tackled the obvious objection, heat. A whole computer shrunk that small would 'glow brightly', he admitted, but smaller circuits need less power to drive, and a flat chip has its whole surface available for cooling. He even suggested that big systems might be built 'out of smaller functions, which are separately packaged and interconnected', an idea that returns today as chiplets."
+  ],
+  "why": [
+    "Moore's law became a self-fulfilling roadmap. Chipmakers, toolmakers and software companies all planned around it, so falling behind it meant losing. From about 60 components in 1965, leading chips now hold tens of billions of transistors.",
+    "The doubling is why your phone outperforms room-sized supercomputers of the past, why storage and memory are nearly free, and why AI models could grow so large. It made computing cheap enough to put everywhere.",
+    "It was never a law of physics. Since the mid-2000s clock speeds have stalled, and since about 2010 the pace of shrinking has slowed. The industry keeps the spirit alive with 3D transistors, stacked dies, chiplets and EUV lithography, while arguing every year about whether Moore's law is dead."
+  ],
+  "demo": "moore-sweet-spot",
+  "demoIntro": "Play Moore in 1965: find the cheapest number of components per chip for each year, then extrapolate to 1975.",
+  "read": {
+    "title": "Moore 1965, Electronics 38(8), full article (PDF reprint)",
+    "url": "https://hasler.ece.gatech.edu/Published_papers/Technology_overview/gordon_moore_1965_article.pdf",
+    "note": "Only four magazine pages and very readable. The cost-curve graph on page 2 and the doubling graph on page 3 are the heart of it; the closing sections on linear circuits can be skipped. The PDF ends with a short transcript of Moore looking back on the prediction."
+  },
+  "watch": [
+    { "yt": "zl_LEp3Fm0A", "title": "Gordon Moore on Moore's Law: How one bold prediction changed technology forever", "by": "ASML", "mins": 4 }
+  ],
+  "recall": [
+    {
+      "q": "In Moore's 1965 paper, why is there a 'sweet spot' number of components per chip?",
+      "options": [
+        "Because larger chips are illegal",
+        "More components share the chip's fixed cost, but too many make defects likely and yields fall",
+        "Because packaging only fits small chips",
+        "Because customers only want 50 components"
+      ],
+      "answer": 1,
+      "why": "Too few wastes the package; too many wastes wafers on dead chips. The cheapest point lies between."
+    },
+    {
+      "q": "What did Moore originally predict would double every year?",
+      "options": [
+        "Clock speed",
+        "The price of chips",
+        "The number of components on the minimum-cost integrated circuit",
+        "The number of chip companies"
+      ],
+      "answer": 2,
+      "why": "It was a statement about economical complexity, not speed; the speed gains followed from it."
+    },
+    {
+      "q": "Why is Moore's law called a self-fulfilling prophecy?",
+      "options": [
+        "The whole industry used it as a target and planned research and products to keep up with it",
+        "Moore controlled every chip factory",
+        "It is a law of physics",
+        "It was written into US law"
+      ],
+      "answer": 0,
+      "why": "Toolmakers, fabs and designers coordinated around the expected pace, which helped make it come true."
+    }
+  ],
+  "cards": [
+    { "front": "What did Moore predict in 1965?", "back": "Components on the cheapest chip would keep doubling every year, reaching about 65,000 by 1975." },
+    { "front": "How did Moore revise his law in 1975?", "back": "He slowed the forecast to a doubling about every two years. The popular '18 months' figure came from Intel's David House, about performance." },
+    { "front": "Why do yields matter to Moore's law?", "back": "Each defect can kill a chip, so bigger chips only became economical as factories cut defects. Better yields moved the cost sweet spot to more components." }
+  ]
+}

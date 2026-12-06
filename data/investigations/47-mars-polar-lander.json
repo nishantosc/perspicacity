@@ -1,0 +1,96 @@
+{
+  "id": "mars-polar-lander",
+  "n": 47,
+  "date": "3 December 1999",
+  "title": "Mars Polar Lander: the silence after landing",
+  "field": "robotics",
+  "hook": "A robot lander flew 11 months to Mars, went quiet exactly as planned for its descent, and was never heard from again; the most likely culprit was a twitch in its own legs.",
+  "setting": [
+    "Mars Polar Lander was a 290 kg robot built to touch down near the edge of Mars's south polar cap, dig into the soil with a robotic arm and look for water ice. It launched on 3 January 1999 and carried two small hitchhikers, the Deep Space 2 probes, designed to smash into the ground and test new technology. The whole mission cost about 165 million dollars.",
+    "It was built under NASA's 'faster, better, cheaper' approach. The investigators later wrote that the team was asked to land on Mars for roughly half the cost of Mars Pathfinder, with a job at least as hard. And the mood was tense: on 23 September 1999, less than three months before the landing, its sister spacecraft Mars Climate Orbiter had been lost.",
+    "Landing on Mars is a robot's ultimate solo performance. Radio signals take minutes to cross the gap, so every step of entry, descent and landing has to run on its own. A heat shield slows the lander first, then a parachute, then twelve small rocket engines that throttle down to a gentle touchdown of about 2.4 metres per second. The moment a sensor in a landing leg feels the ground, the software must shut the engines off."
+  ],
+  "timeline": [
+    { "t": "3 Jan 1999", "text": "Mars Polar Lander launches from Cape Canaveral on a Delta II rocket." },
+    { "t": "23 Sep 1999", "text": "Mars Climate Orbiter, the planned radio relay for the lander, is lost at Mars. The lander will have to call Earth directly." },
+    { "t": "3 Dec 1999, 12:02 PST", "text": "The spacecraft turns to point its heat shield forward. Its antenna swings away from Earth and the signal drops out, exactly as planned." },
+    { "t": "About 12:14 PST", "text": "Expected touchdown near 76 degrees south. No data is sent during the descent." },
+    { "t": "About 12:39 PST", "text": "The first signal from the surface is due. Nothing arrives. The Deep Space 2 probes are silent too." },
+    { "t": "16 Dec 1999", "text": "Mars Global Surveyor photographs the landing area from orbit, but finds no sign of the lander." },
+    { "t": "17 Jan 2000", "text": "NASA ends the effort to contact the lander." },
+    { "t": "22 Mar 2000", "text": "The JPL Special Review Board publishes its report and names a most probable cause." }
+  ],
+  "clues": [
+    "There is no data from the descent at all. To save money, the mission was designed without sending telemetry during entry, descent and landing, so investigators must reason from design documents and ground tests.",
+    "Engineers checked the fuel: the lander had more than enough to slow down and land safely. Running out of propellant is ruled out.",
+    "Each of the three landing legs had a small magnetic sensor to detect touchdown. Ground tests showed that when the stowed legs snapped open, while the lander was still hanging from its parachute high above the ground, the sensors could give a brief false 'touchdown' blip.",
+    "The flight software was supposed to ignore touchdown signals until the lander was 40 metres from the ground, and then cut the engines the instant any leg reported contact. It treated a signal as real if it showed up on two readings in a row.",
+    "The touchdown-sensing software was never tested with the lander set up in its flight configuration."
+  ],
+  "question": "What most probably destroyed Mars Polar Lander?",
+  "options": [
+    { "text": "The parachute failed to open, so the lander hit the ground at high speed", "correct": false, "feedback": "The board looked at parachute problems but found no evidence to make them the most probable cause; the leg-sensor clue points somewhere more specific." },
+    { "text": "A units mix-up, like the one that doomed Mars Climate Orbiter, sent it off course", "correct": false, "feedback": "That error belonged to the orbiter. After it, the lander's navigation was checked carefully, and the approach to Mars looked healthy." },
+    { "text": "A false touchdown signal from the legs opening was remembered, so the engines shut off about 40 metres up", "correct": true, "feedback": "Yes. The spurious blip was stored, and as soon as touchdown sensing switched on at 40 m the software cut the engines and the lander fell." },
+    { "text": "It landed safely but tipped over on a steep, rocky slope", "correct": false, "feedback": "A rough landing site could not be ruled out, but the board judged the touchdown-sensor fault far more likely." }
+  ],
+  "reveal": [
+    "The Special Review Board concluded that the most probable cause was a premature shutdown of the descent engines. Tests on the engineering model, the flight lander and the next lander being built for 2001 all showed that the **Hall-effect touchdown sensors** in the legs produced a spurious signal when the legs deployed. Most of those blips lasted long enough to pass the two-readings check, so it was almost certain that at least one leg reported a false touchdown during the descent.",
+    "The software was meant to throw away any touchdown indication that arrived before sensing was enabled, but that was not properly implemented: the false reading was **retained**. Touchdown sensing switched on at 40 metres, when the radar was turned off. The software saw the stored 'touchdown' and immediately commanded the engines off. At 40 m the lander was descending at about 13 m/s; in free fall under Mars gravity it would have hit the surface at about **22 metres per second**, almost ten times the planned landing speed. It could not have survived.",
+    "The engineers had known the legs could create a false signal, but that knowledge never made it into the software requirements, and the touchdown logic was never tested end to end in the flight configuration. The board also pointed to deeper causes: tight money and schedules, key jobs staffed by a single person, much of the team working 60-hour weeks and some 80, and the decision to fly with no descent telemetry, which meant nobody could ever be certain what happened. NASA's separate Mars Program review said the programme was underfunded by at least 30 percent.",
+    "The cause of the Deep Space 2 failure was never identified. The story has a happier sequel: the lander design prepared for the cancelled 2001 mission was later reused, with lessons applied, for Phoenix, which landed safely near Mars's north pole in 2008 and found water ice."
+  ],
+  "lessons": [
+    "If hardware is known to produce a glitch, write it into the software requirements explicitly.",
+    "Test the whole chain, sensor to software to actuator, in the real flight configuration, and retest after any change.",
+    "State that is stored by mistake can fire much later: clear or ignore inputs outside the window when they matter.",
+    "Always record what a robot was doing in its riskiest moments; without telemetry, every failure stays a mystery.",
+    "Cutting cost and people too far removes the peer review that catches simple mistakes."
+  ],
+  "impact": "A 165 million dollar lander and both Deep Space 2 probes were lost; together with Mars Climate Orbiter, the failures reshaped NASA's Mars programme and ended the most aggressive 'faster, better, cheaper' era.",
+  "sources": [
+    { "title": "Report on the loss of the Mars Polar Lander and Deep Space 2 missions, JPL Special Review Board, 22 March 2000 (PDF)", "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/internal_resources/details/original/3338_mpl_report_1.pdf" },
+    { "title": "Mars Polar Lander / Deep Space 2 (NASA Science)", "url": "https://science.nasa.gov/mission/mars-polar-lander-deep-space-2/" },
+    { "title": "Mars Polar Lander (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mars_Polar_Lander" }
+  ],
+  "recall": [
+    {
+      "q": "What does the board think the lander's software did wrong?",
+      "options": [
+        "It mixed up metric and imperial units",
+        "It kept a false touchdown signal from leg deployment and acted on it once touchdown sensing switched on",
+        "It ran out of memory during descent",
+        "It refused to open the parachute"
+      ],
+      "answer": 1,
+      "why": "A transient blip was retained instead of ignored, so the engines were cut about 40 m above the ground."
+    },
+    {
+      "q": "Why can investigators never be completely sure what happened?",
+      "options": [
+        "The report was classified",
+        "The lander was found but could not be opened",
+        "The mission sent no telemetry during entry, descent and landing",
+        "Mars Global Surveyor took too many photos"
+      ],
+      "answer": 2,
+      "why": "With no data from the descent, the probable cause had to be reconstructed from design reviews and ground tests."
+    },
+    {
+      "q": "Which engineering habit would most likely have caught the fault before launch?",
+      "options": [
+        "Testing the touchdown sensing end to end with the lander in its flight configuration",
+        "Painting the lander a different colour",
+        "Using a bigger parachute",
+        "Launching a week earlier"
+      ],
+      "answer": 0,
+      "why": "The board noted the touchdown software was not tested in flight configuration, so the error went unnoticed."
+    }
+  ],
+  "cards": [
+    { "front": "Mars Polar Lander's most probable cause of loss", "back": "Leg deployment caused a false touchdown signal that the software stored. When touchdown sensing switched on at 40 m, the engines shut off and the lander fell at about 22 m/s." },
+    { "front": "Why record telemetry during a landing?", "back": "Without it a failure can never be diagnosed for certain. The board called skipping it defensible for the project but not for the programme." },
+    { "front": "Transient signal", "back": "A brief, spurious blip from a sensor. Robust software filters or ignores transients outside the window where they matter." }
+  ]
+}

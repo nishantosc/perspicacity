@@ -1,0 +1,40 @@
+{
+  "field": "hardware",
+  "books": [
+    { "title": "Chip War: The Fight for the World's Most Critical Technology", "author": "Chris Miller", "year": 2022, "why": "The story of the microchip from Bell Labs to TSMC and ASML, told as history and geopolitics. The single best book for understanding why chips now shape world politics.", "url": "https://www.chipwar.com/" },
+    { "title": "Code: The Hidden Language of Computer Hardware and Software", "author": "Charles Petzold", "year": 1999, "why": "Builds a computer in your head from flashlights, telegraph relays and logic gates, one gentle step at a time. The second edition (2022) adds even more. Perfect if you want to really understand how a CPU works.", "url": "https://codehiddenlanguage.com/" },
+    { "title": "The Elements of Computing Systems", "author": "Noam Nisan and Shimon Schocken", "year": 2005, "why": "The 'Nand to Tetris' book: start from a single NAND gate and build adders, memory, a CPU, an assembler, a compiler and finally a game. Free online course to go with it.", "url": "https://www.nand2tetris.org/book" },
+    { "title": "Crystal Fire: The Invention of the Transistor and the Birth of the Information Age", "author": "Michael Riordan and Lillian Hoddeson", "year": 1997, "why": "The definitive story of Bardeen, Brattain and Shockley at Bell Labs: the physics, the rivalry and the road to Silicon Valley.", "url": "https://en.wikipedia.org/wiki/Crystal_Fire" },
+    { "title": "The Soul of a New Machine", "author": "Tracy Kidder", "year": 1981, "why": "A Pulitzer Prize winner about a team of engineers racing to build a new minicomputer at Data General. Still the best book about what building hardware feels like.", "url": "https://en.wikipedia.org/wiki/The_Soul_of_a_New_Machine" },
+    { "title": "Computer Organization and Design", "author": "David Patterson and John Hennessy", "year": 1994, "why": "The classic university textbook on how processors work, from instructions to pipelines and caches, by two Turing Award winners. Dip in when you want the real thing.", "url": "https://en.wikipedia.org/wiki/David_Patterson_(computer_scientist)" }
+  ],
+  "podcasts": [
+    { "title": "Acquired", "host": "Ben Gilbert and David Rosenthal", "why": "Long, story-driven histories of great companies. Their episodes on TSMC and Nvidia are superb introductions to the chip business.", "url": "https://www.acquired.fm/",
+      "start": [ { "title": "TSMC", "url": "https://www.acquired.fm/episodes/tsmc", "mins": 180 }, { "title": "Nvidia: the machine learning company (2006 to 2022)", "url": "https://www.acquired.fm/episodes/nvidia-the-machine-learning-company-2006-2022", "mins": 180 } ] },
+    { "title": "Lex Fridman Podcast", "host": "Lex Fridman", "why": "Long-form interviews; the conversations with chip architect Jim Keller are a rare chance to hear how a legendary CPU designer thinks.", "url": "https://lexfridman.com/podcast/",
+      "start": [ { "title": "Jim Keller: Moore's law, microprocessors and first principles", "url": "https://lexfridman.com/jim-keller/", "mins": 95 } ] },
+    { "title": "Oxide and Friends", "host": "Bryan Cantrill and Adam Leventhal", "why": "Engineers at a company that builds its own server hardware talk candidly about boards, chips, firmware and the bugs between them.", "url": "https://oxide-and-friends.transistor.fm/" }
+  ],
+  "blogs": [
+    { "title": "Ken Shirriff's blog", "url": "https://www.righto.com/", "why": "Reverse-engineers historic chips transistor by transistor from die photos, including the Pentium's division bug and the 8086. Astonishing and readable." },
+    { "title": "Chips and Cheese", "url": "https://chipsandcheese.com/", "why": "Deep, benchmark-driven dives into how modern CPUs and GPUs are built inside: caches, pipelines, memory systems." },
+    { "title": "The Chip Letter", "url": "https://thechipletter.substack.com/", "why": "A newsletter on the history and business of microprocessors, from the 4004 to Arm and RISC-V." },
+    { "title": "IEEE Spectrum: semiconductors", "url": "https://spectrum.ieee.org/semiconductors", "why": "The engineering society's magazine: clear, reliable news on new transistors, fabs and chip technology." },
+    { "title": "The Silicon Engine", "url": "https://www.computerhistory.org/siliconengine/", "why": "The Computer History Museum's timeline of semiconductor milestones, each told in a short, well-sourced page." }
+  ],
+  "channels": [
+    { "title": "Branch Education", "url": "https://www.youtube.com/@BranchEducation", "channelId": "UCdp4_l1vPmpN-gDbUwhaRUQ", "why": "Stunning 3D animations of how CPUs, memory, SSDs and chip factories work inside." },
+    { "title": "Ben Eater", "url": "https://www.youtube.com/@BenEater", "channelId": "UCS0N5baNlQWJCUrhCEo8WlA", "why": "Builds a whole computer on breadboards, wire by wire, explaining every gate and clock pulse." },
+    { "title": "Asianometry", "url": "https://www.youtube.com/@Asianometry", "channelId": "UC1LpsuAUaKoMzzJSEt5WImw", "why": "Hundreds of deeply researched videos on semiconductor history, fabs, lithography and the chip business." },
+    { "title": "Breaking Taps", "url": "https://www.youtube.com/@BreakingTaps", "channelId": "UC06HVrkOL33D5lLnCPjr6NQ", "why": "Attempts real semiconductor and lithography processes in a home lab, so you see every step and failure." },
+    { "title": "CuriousMarc", "url": "https://www.youtube.com/@CuriousMarc", "channelId": "UC3bosUr3WlKYm4sBaLs-Adw", "why": "Restores historic machines, including an Apollo Guidance Computer, and shows how early hardware really worked." },
+    { "title": "engineerguy", "url": "https://www.youtube.com/@engineerguyvideo", "channelId": "UC2bkHVIDjXS7sgrgjFtzOXQ", "why": "Bill Hammack's short, beautifully clear films on how everyday technology, from transistors to quartz watches, works." },
+    { "title": "Computerphile", "url": "https://www.youtube.com/@Computerphile", "channelId": "UC9-y-6csu5WGm29I7JiwpnA", "why": "University researchers explain CPUs, pipelines, caches and GPUs with pen and paper." }
+  ],
+  "talks": [
+    { "yt": "gtcLzokagAw", "title": "Oral History of Gordon Moore", "by": "Computer History Museum", "mins": 48, "why": "Moore himself on Fairchild, Intel and the 1965 prediction that became his law." },
+    { "yt": "OZbhht1XVFo", "title": "The most important piece of technology in your lifetime is this tiny chip | Chris Miller", "by": "Big Think", "mins": 55, "why": "The author of Chip War on how chips became the world's most critical technology and its most fragile supply chain." },
+    { "yt": "MiUHjLxm3V0", "title": "The Closest Thing We Have to Alien Technology", "by": "Veritasium", "mins": 55, "why": "A long, cinematic look at the most advanced machines humans build to make chips." },
+    { "yt": "Nb2tebYAaOA", "title": "Jim Keller: Moore's Law, Microprocessors, and First Principles | Lex Fridman Podcast #70", "by": "Lex Fridman", "mins": 95, "why": "A legendary CPU architect (AMD, Apple, Tesla, Intel) on how processors are designed and why Moore's law is not dead." }
+  ]
+}

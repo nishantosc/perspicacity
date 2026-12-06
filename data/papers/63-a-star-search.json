@@ -1,0 +1,55 @@
+{
+  "id": "a-star-search",
+  "n": 63,
+  "year": 1968,
+  "title": "A formal basis for the heuristic determination of minimum cost paths",
+  "authors": "Peter E. Hart, Nils J. Nilsson and Bertram Raphael",
+  "field": "robotics",
+  "hook": "A wobbly robot called Shakey needed to find its way across a room, and the three researchers who solved the problem gave the world A*, the path-finder now inside sat-navs, video games and warehouse robots.",
+  "story": [
+    "In the mid-1960s, at the Stanford Research Institute (now SRI International) in California, a team led by Charles Rosen, Nils Nilsson and Peter Hart set out to build a robot that could decide for itself what to do. Funded by the US defence research agency DARPA, Shakey was a tall box on wheels with a TV camera, a range finder and bump sensors, talking by radio to a large computer. It was named, the team said, because it shook as it moved.",
+    "Shakey's world was a few rooms with blocks and doorways. Give it a goal like pushing a block into another room, and it had to look, build a map, plan a route and then move. Planning the route was a search problem: out of all possible paths, find the shortest one, without spending forever checking them all.",
+    "Nilsson first proposed a method that always headed for whichever point looked closest to the goal. Bertram Raphael suggested also counting the distance already travelled. Peter Hart then worked out the conditions under which this combined method is guaranteed to find the best path. The three published it in 1968 in the *IEEE Transactions on Systems Science and Cybernetics*.",
+    "Shakey also produced the STRIPS planner and an improved version of the Hough transform for finding lines in images. Life magazine called it the first electronic person in 1970. Today Shakey stands in a glass case at the Computer History Museum in Mountain View, and the robot's work was recognised as an IEEE Milestone in 2017."
+  ],
+  "idea": [
+    "A* explores a map from the start, always expanding the most promising spot next. Each spot gets a score **f = g + h**: *g* is the real cost to get there so far, and *h* is a **heuristic**, a quick guess of the cost still to go, such as the straight-line distance to the goal.",
+    "If the guess is **admissible**, meaning it never overestimates the true remaining cost, A* is guaranteed to find a shortest path. If the guess is zero everywhere, A* becomes Dijkstra's algorithm and spreads out evenly in every direction. If it ignores *g* and uses only *h*, it becomes greedy best-first search: often fast, but easily fooled into long detours.",
+    "The better the heuristic, the fewer spots A* has to look at. A good guess focuses the search like a torch beam instead of a floodlight, while the *g* term keeps it honest."
+  ],
+  "why": [
+    "A* became the default way to find paths on maps. Video game characters use it to walk around walls, sat-nav and route-planning systems build on its ideas, and warehouse and delivery robots use A* and its descendants to plan their moves on grids.",
+    "Its central trick, guiding a search with an informed but optimistic guess, spread far beyond maps: puzzle solvers, planning systems and parts of modern AI search all use heuristics in the same way.",
+    "For robots with many joints, where grids become impossibly large, planners like RRT took over, but they are often combined with A*-style search. And the rule that a good guess must be optimistic to guarantee the best answer is one of the most useful lessons in computer science."
+  ],
+  "read": { "title": "Hart, Nilsson and Raphael 1968 (PDF, Nils Nilsson's Stanford page)", "url": "https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf", "note": "Eight pages. Read the introduction for the problem and the description of the algorithm; the proofs can be skimmed. The path-planning lab in the Playground lets you race A* against breadth-first and greedy search." },
+  "watch": [
+    { "yt": "7bsEN8mwUB8", "title": "Shakey the Robot: The First Robot to Embody Artificial Intelligence", "by": "SRI", "mins": 6 },
+    { "yt": "FavhRFoEYuQ", "title": "The Impact of SHAKEY the Robot on the Mars Rovers", "by": "Computer History Museum", "mins": 3 }
+  ],
+  "recall": [
+    {
+      "q": "What does A* add up to rank each spot on the map?",
+      "options": ["The number of walls nearby", "The cost travelled so far plus a guess of the cost still to go", "Only the distance from the start", "A random number"],
+      "answer": 1,
+      "why": "f = g + h: real cost so far plus heuristic estimate to the goal."
+    },
+    {
+      "q": "What guarantees that A* finds a shortest path?",
+      "options": ["A very fast computer", "A map with no walls", "Running it twice", "A heuristic that never overestimates the remaining cost"],
+      "answer": 3,
+      "why": "An admissible, optimistic heuristic means A* never wrongly dismisses the best route."
+    },
+    {
+      "q": "Why was A* invented?",
+      "options": ["To plan routes for the Shakey robot", "To sort library books", "To compress video", "To route telephone calls"],
+      "answer": 0,
+      "why": "Shakey needed to plan paths across rooms, and its team turned that need into a general algorithm."
+    }
+  ],
+  "cards": [
+    { "front": "A* score", "back": "f = g + h. g is the cost so far, h is a heuristic guess of the cost still to go." },
+    { "front": "Admissible heuristic", "back": "A guess that never overestimates the true remaining cost, such as straight-line distance on a map. It makes A* optimal." },
+    { "front": "A* vs greedy best-first", "back": "Greedy uses only h and can be lured into detours. A* also counts g, so it finds a shortest path." }
+  ]
+}

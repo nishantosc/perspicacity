@@ -1,0 +1,59 @@
+{
+  "id": "newton-principia",
+  "n": 56,
+  "year": 1687,
+  "title": "Philosophiæ Naturalis Principia Mathematica (Mathematical principles of natural philosophy)",
+  "authors": "Isaac Newton",
+  "field": "physics",
+  "hook": "A friendly question over a visit to Cambridge turned into the book that explained the falling apple, the tides and the planets with one set of laws.",
+  "story": [
+    "In January 1684 three members of London's Royal Society fell into an argument about the planets. Robert Hooke claimed he had worked out how a force weakening with the square of distance would produce all the laws of planetary motion that Johannes Kepler had found from careful observation, including orbits shaped like ellipses. Christopher Wren doubted it. Edmond Halley, a young astronomer, could manage the simple case of circular orbits but not the general one. Hooke never produced his proof.",
+    "That summer Halley visited Isaac Newton in Cambridge and asked him what path a planet would take under such a force. Newton answered at once: an ellipse. He had calculated it years before, he said, but could not find his papers. In November he sent Halley a nine-page tract, *De motu corporum in gyrum* (On the motion of bodies in orbit). Halley was so excited that he rushed back and begged for more.",
+    "Newton then vanished into the work. His notebooks of alchemy experiments go silent for almost two years; his assistant remembered him forgetting to eat and sleep. The result was three books in Latin. The Royal Society had just spent its publishing budget on a book about fish, so Halley paid for the printing himself, smoothed over a furious priority row with Hooke, and saw the *Principia* published in the summer of 1687."
+  ],
+  "idea": [
+    "Newton opened with three laws of motion: an object keeps moving in a straight line unless a force acts on it; force changes motion in proportion to mass (in modern form, **F = ma**); and every action has an equal and opposite reaction.",
+    "Then he added **universal gravitation**: every piece of matter pulls on every other piece, with a force that grows with their masses and falls with the square of the distance between them. The same pull that drops an apple holds the Moon in its orbit.",
+    "With these few rules and new geometric mathematics of tiny changes (ideas now part of calculus), Newton derived Kepler's laws of planetary motion, explained the tides as the Moon's and Sun's pull on the oceans, and worked out the paths of comets. Heaven and Earth, which philosophers had treated as separate realms, obeyed the same physics."
+  ],
+  "why": [
+    "The *Principia* showed that nature can be described by precise mathematical laws that let you predict the future from the present. That idea became the template for all of science and engineering.",
+    "Newton's laws are still what engineers use to design bridges, cars and aircraft, and what mission planners use to fly spacecraft. NASA's trajectories to the Moon and Mars are, at heart, Newtonian calculations, with Einstein's corrections needed only where gravity is strong or precision is extreme, as in GPS.",
+    "It also changed how we see ourselves: a universe running on knowable rules, which inspired the Enlightenment's faith that reason could improve the world. And it was nearly not published, a reminder that great ideas often need a Halley as well as a Newton."
+  ],
+  "demo": "newtons-cannon",
+  "demoIntro": "Fire a cannonball sideways from Newton's impossibly tall mountain. Speed it up until it misses the Earth entirely and becomes a moon, then try to escape for good.",
+  "read": {
+    "title": "The Mathematical Principles of Natural Philosophy (Andrew Motte's 1729 English translation, Wikisource)",
+    "url": "https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1729)",
+    "note": "The full text is heavy going: it is written as geometric proofs. Skim the 'Axioms, or laws of motion' near the start of Book 1, then the 'Rules of reasoning in philosophy' at the opening of Book 3. To see Newton's own copy, with his handwritten corrections, browse the Cambridge Digital Library: https://cudl.lib.cam.ac.uk/view/PR-ADV-B-00039-00001/1"
+  },
+  "watch": [
+    { "yt": "NO77Bc85krc", "title": "The Most Important Science Book Ever Written", "by": "Adam Savage's Tested", "mins": 15 }
+  ],
+  "recall": [
+    {
+      "q": "What question did Halley bring to Newton in 1684?",
+      "options": ["How to measure the speed of light", "What path a planet would follow under an inverse-square force", "How to build a telescope", "Why apples are red"],
+      "answer": 1,
+      "why": "Newton's answer, an ellipse, and the proof he then wrote up grew into the Principia."
+    },
+    {
+      "q": "What was radical about Newton's law of universal gravitation?",
+      "options": ["It only applied to the Moon", "The same force explains falling objects on Earth and the motion of planets", "It said gravity gets stronger with distance", "It said heavy objects fall faster"],
+      "answer": 1,
+      "why": "Before Newton, the heavens and the Earth were thought to follow different rules; he unified them."
+    },
+    {
+      "q": "Why is the Moon not falling down onto the Earth?",
+      "options": ["It is falling, but moving sideways fast enough to keep missing", "Gravity does not reach that far", "It is held up by the Sun", "It floats on the atmosphere"],
+      "answer": 0,
+      "why": "Newton's cannonball thought experiment: an orbit is just endless falling around a planet."
+    }
+  ],
+  "cards": [
+    { "front": "Newton's law of universal gravitation?", "back": "Every mass attracts every other mass with a force proportional to both masses and inversely proportional to the square of the distance between them." },
+    { "front": "Who paid to publish the Principia?", "back": "Edmond Halley, out of his own pocket, because the Royal Society had spent its budget on a book about fish." },
+    { "front": "What did the Principia explain with one set of laws?", "back": "Falling objects, the orbits of the Moon and planets (Kepler's laws), the tides and the paths of comets." }
+  ]
+}

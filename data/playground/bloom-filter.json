@@ -1,0 +1,18 @@
+{
+  "id": "bloom-filter",
+  "title": "The forgetful bouncer",
+  "field": "systems",
+  "minutes": 6,
+  "hook": "Remember millions of things in a few kilobytes, at the price of the occasional wrong \"yes\". Size a Bloom filter so the false alarms stay rare.",
+  "demo": "bloom-filter",
+  "learn": [
+    "A Bloom filter, invented by Burton Bloom in 1970, answers one question: have I seen this before? It is just a row of bits plus a few hash functions. Adding an item switches on the bits its hashes point to. Checking an item looks at the same bits. If any is off, the item was definitely never added. If all are on, it probably was, but other items may have switched those bits on by coincidence. That is a false positive, and you caught some in the toy.",
+    "The trade-off is set by three numbers: m bits, k hash functions and n items. More bits means fewer collisions. More hash functions make a stranger less likely to hit only switched-on bits, but each item also fills the array faster, so there is a sweet spot near k = (m / n) x 0.69. About 9.6 bits per item buys a 1% false-positive rate, whether the items are short words or long web addresses, because the filter never stores the items themselves.",
+    "That makes Bloom filters a favourite first line of defence. Databases such as Cassandra and Google's Bigtable keep one per file on disk, so they can skip files that certainly do not hold a key instead of reading them. Browsers have used them to check web addresses against lists of dangerous sites before asking a server. The catch: a plain Bloom filter cannot delete anything, because switching off a bit might erase other items too."
+  ],
+  "cards": [
+    { "front": "What can a Bloom filter's answer be wrong about?", "back": "Only a \"probably yes\" can be wrong (a false positive). A \"no\" is always right, because an added item always sets all of its bits." },
+    { "front": "Why not use as many hash functions as possible?", "back": "Each extra hash sets more bits per item, so the array fills up faster. The best k is about (bits / items) x 0.69." },
+    { "front": "Where are Bloom filters used?", "back": "Anywhere a quick \"definitely not\" saves expensive work: databases skipping disk reads, caches, network routers and spell checkers." }
+  ]
+}

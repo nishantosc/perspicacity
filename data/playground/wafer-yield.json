@@ -1,0 +1,18 @@
+{
+  "id": "wafer-yield",
+  "title": "Build a chip",
+  "field": "hardware",
+  "minutes": 6,
+  "hook": "One speck of dust can kill a 500 dollar processor. Run a chip factory, cut wafers into chips and find out why the biggest chips are now made of small pieces.",
+  "demo": "wafer-yield",
+  "learn": [
+    "Chips are made hundreds at a time on round silicon wafers, and every wafer has a few random defects: a speck of dust, a flaw in the crystal, a bubble in the resist. Any chip (a die) that has a defect on it usually does not work. The fraction that do work is the **yield**, and it is the number that decides whether a factory makes money. Because defects are scattered at random, the chance that a die escapes all of them falls quickly as the die gets bigger. Doubling the area more than doubles the risk of losing it, and fewer big squares fit on a round wafer, with more wasted around the edge.",
+    "That is why a giant chip costs far more than its size suggests, and why new manufacturing processes, which start out with more defects, are first used for small chips like phone processors. Gordon Moore saw this in 1965: there is always a cheapest chip size, and it grows only as factories learn to make fewer defects.",
+    "Chiplets are the modern answer. Instead of one huge die, a product is split into several smaller ones that are each tested, then joined in one package. Only known good dies are used, so a defect wastes a small piece instead of the whole thing. Splitting has costs too, extra circuitry to link the pieces and more assembly, so there is a best number of pieces, and it depends on how dirty the process is. AMD's Ryzen and EPYC processors, Apple's biggest M-series chips and many AI accelerators are built this way."
+  ],
+  "cards": [
+    { "front": "What is wafer yield?", "back": "The share of dies on a wafer that work. Random defects kill dies, and bigger dies are more likely to catch one." },
+    { "front": "Why do big chips cost disproportionately more?", "back": "Fewer fit on a wafer, more area is wasted at the round edge, and each one is more likely to contain a defect." },
+    { "front": "Why chiplets?", "back": "Several small dies, each tested before assembly, yield far better than one huge die, and each piece can use the process that suits it." }
+  ]
+}

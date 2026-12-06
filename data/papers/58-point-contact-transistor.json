@@ -1,0 +1,73 @@
+{
+  "id": "point-contact-transistor",
+  "n": 58,
+  "year": 1948,
+  "title": "The transistor, a semi-conductor triode",
+  "authors": "John Bardeen and Walter H. Brattain",
+  "field": "hardware",
+  "hook": "Two pages in a physics journal described a sliver of germanium, two gold contacts and a plastic wedge, and quietly announced the device that would replace the vacuum tube and build the modern world.",
+  "story": [
+    "In the 1940s the American telephone network ran on vacuum tubes and clattering mechanical switches. Tubes were hot, power-hungry and burned out like light bulbs. Mervin Kelly, a senior executive at Bell Labs, wanted something solid, small and reliable. After the war he set up a solid-state physics group led by William Shockley to find it.",
+    "Shockley's first idea, a field-effect amplifier, simply did not work. The theorist John Bardeen suggested why: electrons trapped at the surface of the semiconductor, which he called **surface states**, were blocking the electric field. Bardeen and the experimentalist Walter Brattain spent 1947 probing those surfaces, with strange results along the way; one stubborn setup even began working after it was placed in water.",
+    "In December 1947 Brattain glued a strip of gold foil over the tip of a plastic triangle, sliced it with a razor to make two contacts a hair's breadth apart, and pressed it onto a slab of germanium. A small current through one contact controlled a much larger current through the other. On 23 December they showed managers it could amplify speech. Bell Labs kept it secret until a press conference on 30 June 1948; the short letter by Bardeen and Brattain in *Physical Review* appeared on 15 July.",
+    "Shockley, stung at being left out of the key experiment, worked furiously and within weeks conceived a sturdier design, the **junction transistor**. The rivalry poisoned the team, but all three shared the 1956 Nobel Prize in Physics. Bardeen later won a second physics Nobel for superconductivity, the only person ever to do so."
+  ],
+  "idea": [
+    "A semiconductor like germanium conducts only a little, and how much depends on what is happening near its surface. Bardeen and Brattain placed two metal points very close together on the crystal: an **emitter** and a **collector**.",
+    "A small current flowing in at the emitter injected charge carriers into the germanium, and these changed how easily current flowed into the collector. A small signal in produced a bigger signal out: **amplification**, the job a vacuum-tube triode did, but in a speck of solid crystal with no heated filament and no vacuum.",
+    "Anything that can amplify can also act as a switch, flipping a large current fully on or off with a small one. That is the property every digital computer is built on."
+  ],
+  "why": [
+    "The point-contact transistor itself was fragile and was soon replaced by Shockley's junction transistor and, later, by the MOSFET. But it proved that a solid crystal could do what a tube did, and it launched the semiconductor industry.",
+    "Shockley moved to California and founded a lab whose rebels left to start Fairchild Semiconductor, whose alumni founded Intel. Silicon Valley grew directly from this one invention.",
+    "Today a smartphone holds tens of billions of transistors, each a descendant of the gold-and-germanium contraption on Brattain's bench. More transistors have been made than any other object in human history."
+  ],
+  "read": {
+    "title": "Bardeen and Brattain 1948, Physical Review 74, 230 (publisher's page)",
+    "url": "https://doi.org/10.1103/PhysRev.74.230",
+    "note": "The original letter is only two pages but sits behind the American Physical Society's paywall. For a free and readable account, start with the Computer History Museum's page (https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/) and then Bardeen's 1956 Nobel lecture (https://www.nobelprize.org/prizes/physics/1956/bardeen/lecture/)."
+  },
+  "watch": [
+    { "yt": "RdYHljZi7ys", "title": "How the first transistor worked", "by": "engineerguy", "mins": 5 }
+  ],
+  "recall": [
+    {
+      "q": "What practical problem was Bell Labs trying to solve with solid-state research?",
+      "options": [
+        "Making telephones prettier",
+        "Replacing hot, power-hungry, unreliable vacuum tubes and mechanical switches",
+        "Inventing the computer",
+        "Making radios louder for the army"
+      ],
+      "answer": 1,
+      "why": "The phone network needed huge numbers of amplifiers and switches; tubes kept burning out."
+    },
+    {
+      "q": "What did Bardeen's idea of 'surface states' explain?",
+      "options": [
+        "Why germanium is shiny",
+        "Why transistors get hot",
+        "Why Shockley's first field-effect amplifier failed: charges trapped at the surface blocked the field",
+        "Why gold conducts electricity"
+      ],
+      "answer": 2,
+      "why": "Understanding the failure pointed the team toward the experiment that worked."
+    },
+    {
+      "q": "Why does the ability to amplify matter for computers?",
+      "options": [
+        "Anything that amplifies can also switch a large current fully on or off with a small one, which is how digital logic works",
+        "Computers need to be loud",
+        "It makes memory permanent",
+        "It is only useful for radios"
+      ],
+      "answer": 0,
+      "why": "Switches represent 1s and 0s, and wiring switches together builds logic gates."
+    }
+  ],
+  "cards": [
+    { "front": "What was the first transistor?", "back": "A point-contact device: two gold contacts pressed very close together on germanium, built by Bardeen and Brattain at Bell Labs in December 1947." },
+    { "front": "What did Shockley contribute?", "back": "He led the group and soon designed the sturdier junction transistor, which went into mass production in the 1950s." },
+    { "front": "Why was the transistor better than the vacuum tube?", "back": "Tiny, cool, low-power and long-lived: no heated filament to burn out, so huge numbers could be packed together." }
+  ]
+}
