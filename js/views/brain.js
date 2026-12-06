@@ -20,6 +20,7 @@ const dayNo = d => Math.round((new Date(d + 'T00:00:00') - new Date('2026-01-01T
 const fmtNum = v => {
   if (!isFinite(v)) return '?';
   const a = Math.abs(v);
+  if (a >= 1e21) return `10^${Math.round(Math.log10(a))}`;
   const units = [[1e18, 'quintillion'], [1e15, 'quadrillion'], [1e12, 'trillion'], [1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand']];
   for (const [n, w] of units) if (a >= n) { const x = v / n; return `${x >= 100 ? Math.round(x) : x >= 10 ? x.toFixed(1).replace(/\.0$/, '') : x.toFixed(2).replace(/\.?0+$/, '')} ${w}`; }
   return a >= 10 ? String(Math.round(v)) : String(+v.toPrecision(3));
@@ -482,12 +483,12 @@ async function estimate(stage) {
   const g = gameOf('estimate');
   const data = (await loadBrain('estimate'))?.questions || [];
   if (data.length < 5) { stage.append(h('p', { class: 'muted' }, 'The questions are still being written. Come back soon.')); return; }
-  const exps = data.map(q => Math.log10(q.answer));
-  const lo = Math.min(0, Math.floor(Math.min(...exps)) - 1), hi = Math.ceil(Math.max(...exps)) + 2;
   const go = () => {
     const rounds = shuffle(data).slice(0, 8); let k = 0, total = 0;
     const play = () => {
       const q = rounds[k]; let hint = false;
+      // Each question gets its own 12-orders-of-magnitude range, shifted at random so the middle never gives the answer away.
+      const e = Math.log10(q.answer), mid = e + (Math.random() * 6 - 3), lo = Math.max(e < 0 ? Math.floor(e) - 2 : 0, Math.floor(mid - 6)), hi = lo + 12;
       const out = h('p', { class: 'est-out' }), slider = h('input', { type: 'range', class: 'slider', min: lo, max: hi, step: 0.01, value: (lo + hi) / 2, 'aria-label': 'Your estimate (logarithmic)' });
       const show = () => { out.textContent = `${fmtNum(10 ** +slider.value)} ${q.unit || ''}`; };
       slider.oninput = show; show();

@@ -1,0 +1,814 @@
+{
+  "bugs": [
+    {
+      "id": "bug-001",
+      "lang": "python",
+      "title": "Last n items",
+      "field": "systems",
+      "code": [
+        "def last_n(items, n):",
+        "    \"\"\"Return the last n items, oldest first.\"\"\"",
+        "    if n <= 0:",
+        "        return []",
+        "    start = len(items) - n - 1",
+        "    return items[max(start, 0):]"
+      ],
+      "line": 4,
+      "kind": "Off-by-one",
+      "why": "The extra - 1 starts one slot too early, so it returns n + 1 items. The start index should be len(items) - n.",
+      "level": 1
+    },
+    {
+      "id": "bug-002",
+      "lang": "python",
+      "title": "Look up a user",
+      "field": "security",
+      "code": [
+        "import sqlite3",
+        "",
+        "def find_user(conn, username):",
+        "    cur = conn.cursor()",
+        "    query = f\"SELECT id, email FROM users WHERE name = '{username}'\"",
+        "    cur.execute(query)",
+        "    row = cur.fetchone()",
+        "    cur.close()",
+        "    return row"
+      ],
+      "line": 4,
+      "kind": "SQL injection",
+      "why": "Pasting username into the SQL lets a name like ' OR '1'='1 rewrite the query. Use a placeholder: cur.execute(\"... WHERE name = ?\", (username,)).",
+      "level": 1
+    },
+    {
+      "id": "bug-003",
+      "lang": "python",
+      "title": "Collect tags",
+      "field": "systems",
+      "code": [
+        "def add_tag(tag, tags=[]):",
+        "    \"\"\"Return a list of tags with tag appended.\"\"\"",
+        "    if tag not in tags:",
+        "        tags.append(tag)",
+        "    return tags",
+        "",
+        "first = add_tag(\"ai\")",
+        "second = add_tag(\"cloud\")  # expected [\"cloud\"], got [\"ai\", \"cloud\"]"
+      ],
+      "line": 0,
+      "kind": "Mutable default argument",
+      "why": "The default list is created once, when the function is defined, and shared by every call. Use tags=None and create a new list inside when it is None.",
+      "level": 2
+    },
+    {
+      "id": "bug-004",
+      "lang": "python",
+      "title": "Does the ledger balance?",
+      "field": "finance",
+      "code": [
+        "def is_balanced(debits, credits):",
+        "    \"\"\"True if the ledger balances to the cent.\"\"\"",
+        "    total_debits = sum(debits)",
+        "    total_credits = sum(credits)",
+        "    return total_debits == total_credits",
+        "",
+        "print(is_balanced([0.1, 0.2], [0.3]))  # prints False"
+      ],
+      "line": 4,
+      "kind": "Floating point equality",
+      "why": "0.1 + 0.2 is 0.30000000000000004 in binary floating point, so exact == fails. Compare with a tolerance like abs(a - b) < 0.005, or keep money in integer cents.",
+      "level": 2
+    },
+    {
+      "id": "bug-005",
+      "lang": "python",
+      "title": "Load settings",
+      "field": "systems",
+      "code": [
+        "import json",
+        "",
+        "def load_settings(path):",
+        "    f = open(path, encoding=\"utf-8\")",
+        "    settings = json.load(f)",
+        "    f.close",
+        "    return settings"
+      ],
+      "line": 5,
+      "kind": "Unclosed resource",
+      "why": "f.close without parentheses just names the method and never calls it, so the file stays open. Call f.close(), or better, use with open(path) as f.",
+      "level": 1
+    },
+    {
+      "id": "bug-006",
+      "lang": "python",
+      "title": "Progress percent",
+      "field": "systems",
+      "code": [
+        "def percent_done(done, total):",
+        "    \"\"\"Return progress as a whole-number percent, 0 to 100.\"\"\"",
+        "    if total == 0:",
+        "        return 0",
+        "    return done // total * 100",
+        "",
+        "print(percent_done(3, 4))  # expected 75, got 0"
+      ],
+      "line": 4,
+      "kind": "Integer division",
+      "why": "3 // 4 is 0 before the multiply ever happens. Multiply first: done * 100 // total.",
+      "level": 1
+    },
+    {
+      "id": "bug-007",
+      "lang": "python",
+      "title": "Download an uploaded file",
+      "field": "security",
+      "code": [
+        "import os",
+        "from flask import Flask, send_file, abort",
+        "",
+        "app = Flask(__name__)",
+        "UPLOAD_DIR = \"/srv/uploads\"",
+        "",
+        "@app.route(\"/files/<path:name>\")",
+        "def download(name):",
+        "    path = os.path.join(UPLOAD_DIR, name)",
+        "    if not os.path.isfile(path):",
+        "        abort(404)",
+        "    return send_file(path)"
+      ],
+      "line": 8,
+      "kind": "Path traversal",
+      "why": "A name like ../../etc/passwd walks out of the upload folder and serves any file the server can read. Use send_from_directory(UPLOAD_DIR, name), which rejects paths that escape.",
+      "level": 2
+    },
+    {
+      "id": "bug-008",
+      "lang": "python",
+      "title": "Charge a customer",
+      "field": "finance",
+      "code": [
+        "import os",
+        "import requests",
+        "",
+        "API_URL = \"https://api.example.com/v1/charges\"",
+        "API_KEY = \"prod-7f3a9c2e5b1d4e8f\"",
+        "",
+        "def create_charge(amount_cents, customer_id):",
+        "    headers = {\"Authorization\": f\"Bearer {API_KEY}\"}",
+        "    body = {\"amount\": amount_cents, \"customer\": customer_id}",
+        "    resp = requests.post(API_URL, json=body, headers=headers, timeout=10)",
+        "    resp.raise_for_status()",
+        "    return resp.json()"
+      ],
+      "line": 4,
+      "kind": "Hard-coded secret",
+      "why": "A production key in source code ends up in git history, logs and every laptop that clones the repo. Read it at runtime: API_KEY = os.environ[\"PAYMENTS_API_KEY\"].",
+      "level": 1
+    },
+    {
+      "id": "bug-009",
+      "lang": "python",
+      "title": "Verify a webhook signature",
+      "field": "security",
+      "code": [
+        "import hashlib",
+        "import hmac",
+        "import os",
+        "",
+        "SECRET = os.environ[\"WEBHOOK_SECRET\"].encode()",
+        "",
+        "def verify_webhook(body: bytes, signature: str) -> bool:",
+        "    expected = hmac.new(SECRET, body, hashlib.sha256).hexdigest()",
+        "    return expected == signature"
+      ],
+      "line": 8,
+      "kind": "Timing-unsafe comparison",
+      "why": "== stops at the first differing character, so response times leak how much of a guess is right. Use hmac.compare_digest(expected, signature), which takes the same time either way.",
+      "level": 2
+    },
+    {
+      "id": "bug-010",
+      "lang": "python",
+      "title": "Company email check",
+      "field": "security",
+      "code": [
+        "import re",
+        "",
+        "EMAIL = re.compile(r\"^([a-zA-Z0-9]+)*@example\\.com$\")",
+        "",
+        "def is_company_email(addr):",
+        "    return EMAIL.match(addr) is not None"
+      ],
+      "line": 2,
+      "kind": "Regex catastrophic backtracking",
+      "why": "The nested quantifier ([...]+)* gives exponentially many ways to split a long run of letters, so an input like 40 a's followed by ! can hang the server. Use ^[a-zA-Z0-9]+@example\\.com$.",
+      "level": 3
+    },
+    {
+      "id": "bug-011",
+      "lang": "python",
+      "title": "Has the token expired?",
+      "field": "security",
+      "code": [
+        "from datetime import datetime, timezone",
+        "",
+        "def is_expired(token):",
+        "    \"\"\"token[\"exp\"] is a Unix timestamp in seconds (UTC).\"\"\"",
+        "    expires_at = datetime.fromtimestamp(token[\"exp\"], tz=timezone.utc)",
+        "    now = datetime.now()",
+        "    return now >= expires_at"
+      ],
+      "line": 5,
+      "kind": "Timezone bug",
+      "why": "datetime.now() is naive local time, and comparing it with an aware UTC time raises TypeError. Use datetime.now(timezone.utc).",
+      "level": 2
+    },
+    {
+      "id": "bug-012",
+      "lang": "python",
+      "title": "Count with threads",
+      "field": "systems",
+      "code": [
+        "import threading",
+        "",
+        "counter = 0",
+        "lock = threading.Lock()",
+        "",
+        "def worker(n):",
+        "    global counter",
+        "    for _ in range(n):",
+        "        with threading.Lock():",
+        "            counter += 1"
+      ],
+      "line": 8,
+      "kind": "Race condition",
+      "why": "This makes a brand-new lock on every pass, so no two threads ever wait on the same lock and updates still get lost. Use the shared one: with lock:.",
+      "level": 3
+    },
+    {
+      "id": "bug-013",
+      "lang": "python",
+      "title": "Binary search",
+      "field": "systems",
+      "code": [
+        "def binary_search(xs, target):",
+        "    lo, hi = 0, len(xs) - 1",
+        "    while lo <= hi:",
+        "        mid = (lo + hi) // 2",
+        "        if xs[mid] == target:",
+        "            return mid",
+        "        if xs[mid] < target:",
+        "            lo = mid",
+        "        else:",
+        "            hi = mid - 1",
+        "    return -1"
+      ],
+      "line": 7,
+      "kind": "Infinite loop",
+      "why": "When lo and hi are next to each other, mid equals lo, so lo = mid makes no progress and the loop spins forever. Use lo = mid + 1.",
+      "level": 2
+    },
+    {
+      "id": "bug-014",
+      "lang": "python",
+      "title": "Softmax",
+      "field": "ai",
+      "code": [
+        "import numpy as np",
+        "",
+        "def softmax(logits):",
+        "    \"\"\"Turn raw model scores into probabilities that sum to 1.\"\"\"",
+        "    logits = np.asarray(logits, dtype=np.float64)",
+        "    exps = np.exp(logits)",
+        "    return exps / exps.sum()"
+      ],
+      "line": 5,
+      "kind": "Numeric overflow",
+      "why": "np.exp(1000) is inf, and inf / inf gives nan. Subtract the max first: np.exp(logits - logits.max()), which gives the same answer without overflowing.",
+      "level": 2
+    },
+    {
+      "id": "bug-015",
+      "lang": "python",
+      "title": "Classifier accuracy",
+      "field": "ai",
+      "code": [
+        "import numpy as np",
+        "",
+        "def accuracy(probs, labels):",
+        "    \"\"\"probs: (batch, num_classes) array. labels: (batch,) int array.\"\"\"",
+        "    preds = np.argmax(probs, axis=0)",
+        "    correct = (preds == labels).sum()",
+        "    return correct / len(labels)"
+      ],
+      "line": 4,
+      "kind": "Wrong axis",
+      "why": "axis=0 picks the best example for each class instead of the best class for each example. Use axis=1 to get one prediction per row.",
+      "level": 2
+    },
+    {
+      "id": "bug-016",
+      "lang": "javascript",
+      "title": "Render a comment",
+      "field": "security",
+      "code": [
+        "function renderComment(list, comment) {",
+        "  const li = document.createElement(\"li\");",
+        "  const name = document.createElement(\"strong\");",
+        "  name.textContent = comment.author;",
+        "  const body = document.createElement(\"p\");",
+        "  body.innerHTML = comment.text;",
+        "  li.append(name, body);",
+        "  list.appendChild(li);",
+        "}"
+      ],
+      "line": 5,
+      "kind": "XSS via innerHTML",
+      "why": "A comment containing <img src=x onerror=...> runs script in every reader's browser. Use body.textContent = comment.text, as the author line already does.",
+      "level": 1
+    },
+    {
+      "id": "bug-017",
+      "lang": "javascript",
+      "title": "Save a profile",
+      "field": "cloud",
+      "code": [
+        "async function saveProfile(db, userId, changes) {",
+        "  const user = await db.users.findById(userId);",
+        "  if (!user) throw new Error(\"not found\");",
+        "  Object.assign(user, changes);",
+        "  db.users.save(user);",
+        "  return { ok: true };",
+        "}"
+      ],
+      "line": 4,
+      "kind": "Missing await",
+      "why": "Without await the function reports success before the save finishes, and a failed save becomes an unhandled rejection. Write await db.users.save(user).",
+      "level": 2
+    },
+    {
+      "id": "bug-018",
+      "lang": "javascript",
+      "title": "Assign permissions",
+      "field": "security",
+      "code": [
+        "function applyRole(user) {",
+        "  if (user.role = \"admin\") {",
+        "    user.permissions = [\"read\", \"write\", \"delete\"];",
+        "  } else {",
+        "    user.permissions = [\"read\"];",
+        "  }",
+        "  return user;",
+        "}"
+      ],
+      "line": 1,
+      "kind": "Wrong comparison (= vs ===)",
+      "why": "A single = assigns \"admin\" to every user and the non-empty string is truthy, so everyone gets delete rights. Use user.role === \"admin\".",
+      "level": 1
+    },
+    {
+      "id": "bug-019",
+      "lang": "javascript",
+      "title": "Count the zeros",
+      "field": "systems",
+      "code": [
+        "function countZeros(values) {",
+        "  // values may contain numbers, strings, null and false",
+        "  let n = 0;",
+        "  for (const v of values) {",
+        "    if (v == 0) n++;",
+        "  }",
+        "  return n;",
+        "}",
+        "console.log(countZeros([0, \"\", false, \"0\", 5])); // expected 1, got 4"
+      ],
+      "line": 4,
+      "kind": "Wrong comparison (== vs ===)",
+      "why": "Loose == converts types, so \"\", false and \"0\" all equal 0. Use v === 0 to match only the number zero.",
+      "level": 2
+    },
+    {
+      "id": "bug-020",
+      "lang": "javascript",
+      "title": "Show a user's city",
+      "field": "systems",
+      "code": [
+        "function getCity(user) {",
+        "  // address is optional: some users never filled it in",
+        "  const city = user.address.city;",
+        "  return city ? city.trim() : \"Unknown\";",
+        "}",
+        "",
+        "console.log(getCity({ name: \"Ada\" }));"
+      ],
+      "line": 2,
+      "kind": "Null/undefined access",
+      "why": "When address is missing, user.address is undefined and reading .city throws a TypeError. Use optional chaining: user.address?.city.",
+      "level": 1
+    },
+    {
+      "id": "bug-021",
+      "lang": "javascript",
+      "title": "Median of numbers",
+      "field": "systems",
+      "code": [
+        "function median(nums) {",
+        "  const s = [...nums].sort();",
+        "  const mid = Math.floor(s.length / 2);",
+        "  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;",
+        "}",
+        "",
+        "console.log(median([10, 9, 2, 100, 3])); // expected 9, got 2"
+      ],
+      "line": 1,
+      "kind": "Wrong sort order",
+      "why": "sort() with no comparator sorts as strings, giving 10, 100, 2, 3, 9. Pass a numeric comparator: sort((a, b) => a - b).",
+      "level": 2
+    },
+    {
+      "id": "bug-022",
+      "lang": "javascript",
+      "title": "Upload every file",
+      "field": "cloud",
+      "code": [
+        "async function uploadAll(files, upload) {",
+        "  const results = [];",
+        "  files.forEach(async (file) => {",
+        "    results.push(await upload(file));",
+        "  });",
+        "  return results;",
+        "}"
+      ],
+      "line": 2,
+      "kind": "Missing await",
+      "why": "forEach ignores the promises its callback returns, so the function returns an empty array before any upload finishes. Use for (const file of files) { results.push(await upload(file)); } or await Promise.all(files.map(upload)).",
+      "level": 3
+    },
+    {
+      "id": "bug-023",
+      "lang": "javascript",
+      "title": "Is it New Year's Day?",
+      "field": "systems",
+      "code": [
+        "// Returns true if the date falls on 1 January (local time)",
+        "function isNewYearsDay(date) {",
+        "  const month = date.getMonth();",
+        "  const day = date.getDate();",
+        "  return month === 1 && day === 1;",
+        "}"
+      ],
+      "line": 4,
+      "kind": "Date bug (zero-based month)",
+      "why": "getMonth() counts from 0, so January is 0 and this checks 1 February. Compare month === 0.",
+      "level": 1
+    },
+    {
+      "id": "bug-024",
+      "lang": "c",
+      "title": "Greet a user",
+      "field": "security",
+      "code": [
+        "#include <stdio.h>",
+        "#include <string.h>",
+        "",
+        "void greet(const char *name) {",
+        "    char buf[16];",
+        "    strcpy(buf, name);",
+        "    printf(\"Hello, %s\\n\", buf);",
+        "}"
+      ],
+      "line": 5,
+      "kind": "Buffer overflow",
+      "why": "strcpy copies until the terminating NUL no matter how big buf is, so a long name overwrites the stack. Use snprintf(buf, sizeof buf, \"%s\", name).",
+      "level": 1
+    },
+    {
+      "id": "bug-025",
+      "lang": "c",
+      "title": "Free a linked list",
+      "field": "systems",
+      "code": [
+        "#include <stdlib.h>",
+        "",
+        "struct node { int value; struct node *next; };",
+        "",
+        "void free_list(struct node *head) {",
+        "    while (head != NULL) {",
+        "        struct node *next = head->next;",
+        "        free(head);",
+        "        head = head->next;",
+        "    }",
+        "}"
+      ],
+      "line": 8,
+      "kind": "Use after free",
+      "why": "head was just freed, so reading head->next touches freed memory. The pointer was already saved: write head = next.",
+      "level": 2
+    },
+    {
+      "id": "bug-026",
+      "lang": "c",
+      "title": "Allocate a grid",
+      "field": "security",
+      "code": [
+        "#include <stdlib.h>",
+        "#include <stdint.h>",
+        "",
+        "int32_t *alloc_grid(int32_t rows, int32_t cols) {",
+        "    if (rows <= 0 || cols <= 0) return NULL;",
+        "    int32_t count = rows * cols;",
+        "    return calloc(count, sizeof(int32_t));",
+        "}"
+      ],
+      "line": 5,
+      "kind": "Integer overflow",
+      "why": "rows * cols can exceed 2^31 and wrap, so calloc returns a tiny buffer that later writes overrun. Compute in size_t: size_t count = (size_t)rows * (size_t)cols.",
+      "level": 3
+    },
+    {
+      "id": "bug-027",
+      "lang": "c",
+      "title": "Copy a name",
+      "field": "security",
+      "code": [
+        "#include <string.h>",
+        "",
+        "/* dst_size is always at least 1 */",
+        "void copy_name(char *dst, size_t dst_size, const char *src) {",
+        "    size_t n = strlen(src);",
+        "    if (n > dst_size) n = dst_size;",
+        "    memcpy(dst, src, n);",
+        "    dst[n] = '\\0';",
+        "}"
+      ],
+      "line": 5,
+      "kind": "Off-by-one",
+      "why": "When n reaches dst_size, dst[n] writes one byte past the end. Leave room for the terminator: if (n >= dst_size) n = dst_size - 1.",
+      "level": 2
+    },
+    {
+      "id": "bug-028",
+      "lang": "c",
+      "title": "Check a PIN",
+      "field": "security",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "int check_pin(int entered, int stored) {",
+        "    int ok = 0;",
+        "    if (entered = stored) {",
+        "        ok = 1;",
+        "    }",
+        "    return ok;",
+        "}"
+      ],
+      "line": 4,
+      "kind": "Wrong comparison (= vs ==)",
+      "why": "= copies stored into entered, and any nonzero stored PIN makes the condition true, so every guess passes. Use entered == stored.",
+      "level": 1
+    },
+    {
+      "id": "bug-029",
+      "lang": "c",
+      "title": "Test a flag bit",
+      "field": "systems",
+      "code": [
+        "#include <stdint.h>",
+        "",
+        "/* Return 1 if the given flag bit is set in status. */",
+        "int has_flag(uint32_t status, uint32_t flag) {",
+        "    return status & flag != 0;",
+        "}"
+      ],
+      "line": 4,
+      "kind": "Wrong operator precedence",
+      "why": "!= binds tighter than &, so this computes status & (flag != 0), which only ever tests bit 0. Write (status & flag) != 0.",
+      "level": 2
+    },
+    {
+      "id": "bug-030",
+      "lang": "c",
+      "title": "Write a log line",
+      "field": "security",
+      "code": [
+        "#include <stdio.h>",
+        "",
+        "void log_message(FILE *log, const char *user_input) {",
+        "    fputs(\"[app] \", log);",
+        "    fprintf(log, user_input);",
+        "    fputc('\\n', log);",
+        "}"
+      ],
+      "line": 4,
+      "kind": "Format string vulnerability",
+      "why": "User text is used as the format, so %x leaks stack memory and %n can write to it. Use fputs(user_input, log) or fprintf(log, \"%s\", user_input).",
+      "level": 2
+    },
+    {
+      "id": "bug-031",
+      "lang": "sql",
+      "title": "Customers without a rep",
+      "field": "systems",
+      "code": [
+        "-- Active customers who have never been assigned a sales rep",
+        "SELECT id, name, signup_date",
+        "FROM customers",
+        "WHERE active = TRUE",
+        "  AND sales_rep_id = NULL",
+        "ORDER BY signup_date;"
+      ],
+      "line": 4,
+      "kind": "Wrong NULL comparison",
+      "why": "Anything = NULL is unknown, never true, so this always returns zero rows. Use sales_rep_id IS NULL.",
+      "level": 1
+    },
+    {
+      "id": "bug-032",
+      "lang": "sql",
+      "title": "Conversion rate",
+      "field": "finance",
+      "code": [
+        "-- Conversion rate per campaign, as a fraction between 0 and 1",
+        "SELECT campaign_id,",
+        "       COUNT(*) AS visits,",
+        "       SUM(CASE WHEN converted THEN 1 ELSE 0 END) AS conversions,",
+        "       SUM(CASE WHEN converted THEN 1 ELSE 0 END) / COUNT(*) AS rate",
+        "FROM visits",
+        "GROUP BY campaign_id;"
+      ],
+      "line": 4,
+      "kind": "Integer division",
+      "why": "In PostgreSQL and SQL Server, integer divided by integer drops the fraction, so every rate below 100% comes out 0. Multiply by 1.0 first or CAST to numeric.",
+      "level": 2
+    },
+    {
+      "id": "bug-033",
+      "lang": "sql",
+      "title": "Orders this year per user",
+      "field": "systems",
+      "code": [
+        "-- Every user, with their order count this year (0 if none)",
+        "SELECT u.id, u.email, COUNT(o.id) AS orders_this_year",
+        "FROM users u",
+        "LEFT JOIN orders o ON o.user_id = u.id",
+        "WHERE o.created_at >= DATE '2026-01-01'",
+        "GROUP BY u.id, u.email;"
+      ],
+      "line": 4,
+      "kind": "Filter undoes the outer join",
+      "why": "Users with no orders have NULL created_at, so the WHERE throws them out and the LEFT JOIN acts like an inner join. Move the condition into the ON clause: ON o.user_id = u.id AND o.created_at >= DATE '2026-01-01'.",
+      "level": 3
+    },
+    {
+      "id": "bug-034",
+      "lang": "sql",
+      "title": "Search products",
+      "field": "security",
+      "code": [
+        "CREATE FUNCTION search_products(term TEXT)",
+        "RETURNS SETOF products AS $$",
+        "BEGIN",
+        "  RETURN QUERY EXECUTE",
+        "    'SELECT * FROM products WHERE name ILIKE ''%' || term || '%''';",
+        "END;",
+        "$$ LANGUAGE plpgsql;"
+      ],
+      "line": 4,
+      "kind": "SQL injection",
+      "why": "Gluing term into dynamic SQL lets a search like x'; DROP TABLE products; -- run its own commands. Pass it as a parameter: EXECUTE '... ILIKE $1' USING '%' || term || '%'.",
+      "level": 3
+    },
+    {
+      "id": "bug-035",
+      "lang": "sql",
+      "title": "March revenue",
+      "field": "finance",
+      "code": [
+        "-- Total revenue in US dollars for March 2026 (paid_at is a timestamp)",
+        "SELECT SUM(amount_cents) / 100.0 AS revenue",
+        "FROM payments",
+        "WHERE status = 'succeeded'",
+        "  AND currency = 'USD'",
+        "  AND paid_at BETWEEN '2026-03-01' AND '2026-03-31';"
+      ],
+      "line": 5,
+      "kind": "Date range bug",
+      "why": "'2026-03-31' means midnight at the start of 31 March, so the whole last day of the month is missed. Use paid_at >= '2026-03-01' AND paid_at < '2026-04-01'.",
+      "level": 2
+    },
+    {
+      "id": "bug-036",
+      "lang": "go",
+      "title": "Count in goroutines",
+      "field": "systems",
+      "code": [
+        "func countAll(items []string) int {",
+        "    total := 0",
+        "    var wg sync.WaitGroup",
+        "    for range items {",
+        "        wg.Add(1)",
+        "        go func() { defer wg.Done(); total++ }()",
+        "    }",
+        "    wg.Wait()",
+        "    return total",
+        "}"
+      ],
+      "line": 5,
+      "kind": "Race condition",
+      "why": "Many goroutines do total++ at once without synchronization, so increments get lost (go test -race flags it). Guard it with a sync.Mutex or use atomic.AddInt64.",
+      "level": 2
+    },
+    {
+      "id": "bug-037",
+      "lang": "go",
+      "title": "Count lines in many files",
+      "field": "systems",
+      "code": [
+        "func countLines(paths []string) (int, error) {",
+        "    n := 0",
+        "    for _, p := range paths {",
+        "        f, err := os.Open(p)",
+        "        if err != nil {",
+        "            return 0, err",
+        "        }",
+        "        defer f.Close()",
+        "        n += countNewlines(f)",
+        "    }",
+        "    return n, nil",
+        "}"
+      ],
+      "line": 7,
+      "kind": "Unclosed resource",
+      "why": "defer runs when the function returns, not at the end of each loop pass, so every file stays open until the end and large inputs hit \"too many open files\". Call f.Close() after counting, or move the body into its own function.",
+      "level": 3
+    },
+    {
+      "id": "bug-038",
+      "lang": "go",
+      "title": "Average latency",
+      "field": "systems",
+      "code": [
+        "func averageMillis(samples []int32) int32 {",
+        "    if len(samples) == 0 {",
+        "        return 0",
+        "    }",
+        "    var sum int32",
+        "    for _, s := range samples {",
+        "        sum += s",
+        "    }",
+        "    return sum / int32(len(samples))",
+        "}"
+      ],
+      "line": 4,
+      "kind": "Integer overflow",
+      "why": "An int32 tops out near 2.1 billion, so summing a few million samples of a few thousand ms wraps negative. Accumulate in int64 and convert the result.",
+      "level": 2
+    },
+    {
+      "id": "bug-039",
+      "lang": "go",
+      "title": "Load a config file",
+      "field": "systems",
+      "code": [
+        "// Use defaults if the file is missing; otherwise parse it.",
+        "func loadConfig(path string) (*Config, error) {",
+        "    cfg := defaultConfig()",
+        "    if data, err := os.ReadFile(path); err == nil {",
+        "        cfg, err := parse(data)",
+        "        if err != nil {",
+        "            return nil, err",
+        "        }",
+        "        log.Printf(\"loaded %d keys from %s\", len(cfg.Keys), path)",
+        "    }",
+        "    return cfg, nil",
+        "}"
+      ],
+      "line": 4,
+      "kind": "Shadowed variable",
+      "why": ":= inside the block declares a new cfg that disappears at the closing brace, so the function always returns the defaults. Use plain assignment: cfg, err = parse(data).",
+      "level": 3
+    },
+    {
+      "id": "bug-040",
+      "lang": "go",
+      "title": "Decode a payment",
+      "field": "finance",
+      "code": [
+        "type Payment struct {",
+        "    ID       string `json:\"id\"`",
+        "    Amount   int64  `json:\"amount_cents\"`",
+        "    currency string `json:\"currency\"`",
+        "}",
+        "",
+        "func decodePayment(body []byte) (Payment, error) {",
+        "    var p Payment",
+        "    err := json.Unmarshal(body, &p)",
+        "    return p, err",
+        "}"
+      ],
+      "line": 3,
+      "kind": "Unexported field",
+      "why": "encoding/json can only fill exported fields, so the lowercase currency is silently left empty. Rename it Currency.",
+      "level": 2
+    }
+  ]
+}

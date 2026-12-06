@@ -1,0 +1,784 @@
+{
+  "questions": [
+    {
+      "id": "est-001",
+      "q": "How many transistors are in an Apple M3 Max chip?",
+      "answer": 92000000000,
+      "unit": "transistors",
+      "field": "hardware",
+      "hint": "A modern flagship chip is a few hundred square millimeters, and leading-edge processes pack hundreds of millions of transistors into each one.",
+      "why": "Apple's M3 Max has about 92 billion transistors. Hundreds of square millimeters of 3 nm silicon at a couple hundred million transistors per mm² lands you in the tens of billions.",
+      "source": {
+        "title": "Apple M3 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Apple_M3"
+      }
+    },
+    {
+      "id": "est-002",
+      "q": "How many transistors were on the Intel 4004, the first commercial microprocessor (1971)?",
+      "answer": 2300,
+      "unit": "transistors",
+      "field": "hardware",
+      "hint": "Moore's law doubles roughly every two years. Count back about 25 doublings from today's tens of billions.",
+      "why": "The 4004 had about 2,300 transistors. Halving 92 billion about 25 times gets you to a few thousand, which is Moore's law in one line.",
+      "source": {
+        "title": "Intel 4004 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Intel_4004"
+      }
+    },
+    {
+      "id": "est-003",
+      "q": "How many transistors are in an Nvidia H100 GPU, the chip that trained many frontier AI models?",
+      "answer": 80000000000,
+      "unit": "transistors",
+      "field": "ai",
+      "hint": "It is a huge die on a 4 nm-class process, in the same league as the biggest consumer chips.",
+      "why": "The H100 has 80 billion transistors on TSMC's N4 process, close to the M3 Max because both sit near the limit of what one die can hold.",
+      "source": {
+        "title": "Hopper (microarchitecture) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Hopper_(microarchitecture)"
+      }
+    },
+    {
+      "id": "est-004",
+      "q": "How many parameters does GPT-3 have?",
+      "answer": 175000000000,
+      "unit": "parameters",
+      "field": "ai",
+      "hint": "GPT-2 had 1.5 billion. GPT-3 was famous for being about 100 times bigger.",
+      "why": "GPT-3 has 175 billion parameters. At 2 bytes each that is about 350 GB of weights, far too big for one GPU of its day.",
+      "source": {
+        "title": "GPT-3 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/GPT-3"
+      }
+    },
+    {
+      "id": "est-005",
+      "q": "How many parameters did AlexNet have, the network that kicked off the deep learning boom in 2012?",
+      "answer": 60000000,
+      "unit": "parameters",
+      "field": "ai",
+      "hint": "It trained on two consumer gaming GPUs with 3 GB of memory each.",
+      "why": "AlexNet had about 60 million parameters, roughly 3,000 times fewer than GPT-3. Small enough to fit in a couple of gigabytes of GPU memory.",
+      "source": {
+        "title": "AlexNet - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AlexNet"
+      }
+    },
+    {
+      "id": "est-006",
+      "q": "How many chess positions per second could IBM's Deep Blue evaluate when it beat Kasparov in 1997?",
+      "answer": 200000000,
+      "unit": "positions per second",
+      "field": "ai",
+      "hint": "It had hundreds of custom chess chips, each checking millions of positions a second.",
+      "why": "Deep Blue searched about 200 million positions per second: 480 special chess chips doing a few hundred thousand each. Brute force, not intuition.",
+      "source": {
+        "title": "Deep Blue (chess computer) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)"
+      }
+    },
+    {
+      "id": "est-007",
+      "q": "AlphaFold predicts protein shapes. Roughly how many known proteins are there across all life forms?",
+      "answer": 200000000,
+      "unit": "proteins",
+      "field": "biotech",
+      "hint": "Think millions of sequenced species, each with thousands of proteins, with lots of overlap.",
+      "why": "There are over 200 million known proteins, while lab methods solved only about 170,000 structures in 60 years. That gap is why AlphaFold mattered.",
+      "source": {
+        "title": "AlphaFold - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AlphaFold"
+      }
+    },
+    {
+      "id": "est-008",
+      "q": "How many base pairs are in one copy of the human genome?",
+      "answer": 3100000000,
+      "unit": "base pairs",
+      "field": "biotech",
+      "hint": "It fits in about 750 MB if you store each letter in 2 bits.",
+      "why": "About 3.1 billion base pairs. At 2 bits per base that is roughly 775 MB, about one CD-ROM of data.",
+      "source": {
+        "title": "Human genome - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Human_genome"
+      }
+    },
+    {
+      "id": "est-009",
+      "q": "How many protein-coding genes does a human have?",
+      "answer": 20000,
+      "unit": "genes",
+      "field": "biotech",
+      "hint": "Far fewer than people guessed before the Human Genome Project. Think less than a roundworm's might suggest.",
+      "why": "About 19,000 to 20,000. Protein-coding genes make up only around 1 to 2 percent of the genome; the rest is regulation, repeats and mystery.",
+      "source": {
+        "title": "Human genome - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Human_genome"
+      }
+    },
+    {
+      "id": "est-010",
+      "q": "How many base pairs are in the genome of the gut bacterium E. coli?",
+      "answer": 4600000,
+      "unit": "base pairs",
+      "field": "biotech",
+      "hint": "A bacterium has a few thousand genes, each about a thousand base pairs long.",
+      "why": "About 4.6 million base pairs encoding roughly 4,300 proteins. About 4,000 genes times about 1,000 bases each gets you there.",
+      "source": {
+        "title": "Escherichia coli - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Escherichia_coli"
+      }
+    },
+    {
+      "id": "est-011",
+      "q": "How many different positions can a standard 3x3 Rubik's Cube reach?",
+      "answer": 43252003274489860000,
+      "unit": "positions",
+      "field": "math",
+      "hint": "Multiply the ways to arrange 8 corners and 12 edges, including their twists and flips, then divide out the impossible ones.",
+      "why": "43,252,003,274,489,856,000, about 4.3 × 10^19. It comes from 8! × 3^7 × 12! × 2^11 / 2.",
+      "source": {
+        "title": "Rubik's Cube - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rubik's_Cube"
+      }
+    },
+    {
+      "id": "est-012",
+      "q": "How many different orderings of a 52-card deck are there (52 factorial)?",
+      "answer": 8.0658e+67,
+      "unit": "orderings",
+      "field": "math",
+      "hint": "10! is about 3.6 million and 20! is about 2.4 × 10^18. Each extra factor past 20 adds more than one digit.",
+      "why": "52! is about 8.07 × 10^67. Every well-shuffled deck is almost certainly an order no one has ever held before.",
+      "source": {
+        "title": "Factorial - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Factorial"
+      }
+    },
+    {
+      "id": "est-013",
+      "q": "How many decimal digits does the largest known prime number have?",
+      "answer": 41024320,
+      "unit": "digits",
+      "field": "math",
+      "hint": "It is a Mersenne prime 2^p − 1 with p around 136 million. Digits are about p × log10(2).",
+      "why": "2^136,279,841 − 1 has 41,024,320 digits. Since log10(2) ≈ 0.301, 136 million × 0.301 ≈ 41 million.",
+      "source": {
+        "title": "Largest known prime number - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Largest_known_prime_number"
+      }
+    },
+    {
+      "id": "est-014",
+      "q": "Claude Shannon estimated the number of possible chess games. What is that lower bound?",
+      "answer": 1e+120,
+      "unit": "games",
+      "field": "math",
+      "hint": "About 1,000 options per pair of moves, for a typical game of about 40 move pairs.",
+      "why": "The Shannon number is 10^120: (10^3)^40. That dwarfs the roughly 10^80 atoms in the observable universe.",
+      "source": {
+        "title": "Shannon number - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shannon_number"
+      }
+    },
+    {
+      "id": "est-015",
+      "q": "How many Americans had personal records exposed in the 2017 Equifax breach?",
+      "answer": 147900000,
+      "unit": "people",
+      "field": "security",
+      "hint": "Equifax is one of three big US credit bureaus, so it holds files on most adults.",
+      "why": "About 147.9 million Americans, close to half the country, all through one unpatched Apache Struts web server.",
+      "source": {
+        "title": "2017 Equifax data breach - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/2017_Equifax_data_breach"
+      }
+    },
+    {
+      "id": "est-016",
+      "q": "How many Yahoo accounts were affected by its 2013 breach, once the full count came out?",
+      "answer": 3000000000,
+      "unit": "accounts",
+      "field": "security",
+      "hint": "Yahoo eventually admitted that every account it had was hit.",
+      "why": "All 3 billion accounts. The first report in 2016 said 1 billion; the full count came a year later.",
+      "source": {
+        "title": "Yahoo data breaches - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Yahoo_data_breaches"
+      }
+    },
+    {
+      "id": "est-017",
+      "q": "How much did the EFF spend in 1998 to build a machine that cracked DES encryption?",
+      "answer": 250000,
+      "unit": "US dollars",
+      "field": "security",
+      "hint": "It was a nonprofit project with custom chips, not a government budget.",
+      "why": "About US$250,000 for 1,856 custom chips. It proved the 56-bit DES standard could be broken in days by anyone with a modest budget.",
+      "source": {
+        "title": "EFF DES cracker - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/EFF_DES_cracker"
+      }
+    },
+    {
+      "id": "est-018",
+      "q": "How many machines did the 1988 Morris worm infect?",
+      "answer": 6000,
+      "unit": "computers",
+      "field": "security",
+      "hint": "The internet then had roughly 60,000 computers, and about a tenth were hit.",
+      "why": "Around 6,000 Unix machines, commonly cited as about 10 percent of the internet at the time.",
+      "source": {
+        "title": "Morris worm - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Morris_worm"
+      }
+    },
+    {
+      "id": "est-019",
+      "q": "How many possible passwords are there with exactly 8 lowercase letters?",
+      "answer": 208827064576,
+      "unit": "passwords",
+      "field": "security",
+      "hint": "26 choices for each of 8 positions. 26^2 is 676, and square that twice.",
+      "why": "26^8 = 208,827,064,576, about 2 × 10^11. A GPU testing billions of fast hashes per second runs through that in seconds to minutes, which is why length beats cleverness.",
+      "source": {
+        "title": "Password strength - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Password_strength"
+      }
+    },
+    {
+      "id": "est-020",
+      "q": "How many unique IPv4 addresses are there?",
+      "answer": 4294967296,
+      "unit": "addresses",
+      "field": "systems",
+      "hint": "An IPv4 address is 32 bits.",
+      "why": "2^32 = 4,294,967,296, fewer than one per person alive. That shortage is why NAT and IPv6 exist.",
+      "source": {
+        "title": "IPv4 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IPv4"
+      }
+    },
+    {
+      "id": "est-021",
+      "q": "A signed 32-bit Unix clock counts seconds from 1970. What is the largest number of seconds it can hold before overflowing in 2038?",
+      "answer": 2147483647,
+      "unit": "seconds",
+      "field": "systems",
+      "hint": "2^31 − 1. Sanity check: 68 years × 31.5 million seconds.",
+      "why": "2,147,483,647 seconds, reached on 19 January 2038. 68 years × about 31.6 million seconds per year gives the same answer.",
+      "source": {
+        "title": "Year 2038 problem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Year_2038_problem"
+      }
+    },
+    {
+      "id": "est-022",
+      "q": "If Unix time is stored as a signed 64-bit integer instead, how many years until it overflows?",
+      "answer": 292000000000,
+      "unit": "years",
+      "field": "systems",
+      "hint": "2^63 seconds, divided by about 3 × 10^7 seconds per year.",
+      "why": "About 292 billion years, roughly 21 times the age of the universe. The fix for 2038 is permanent.",
+      "source": {
+        "title": "Year 2038 problem - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Year_2038_problem"
+      }
+    },
+    {
+      "id": "est-023",
+      "q": "What was Amazon Web Services' revenue in 2025?",
+      "answer": 128700000000,
+      "unit": "US dollars",
+      "field": "cloud",
+      "hint": "AWS earned about $90 billion in 2023 and grew roughly 15 to 20 percent a year.",
+      "why": "About US$128.7 billion. AWS is a fraction of Amazon's revenue but most of its operating profit.",
+      "source": {
+        "title": "Amazon Web Services - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Amazon_Web_Services"
+      }
+    },
+    {
+      "id": "est-024",
+      "q": "IDC forecast how much data the world would generate in the year 2025. How many zettabytes?",
+      "answer": 175,
+      "unit": "zettabytes",
+      "field": "cloud",
+      "hint": "A zettabyte is a trillion gigabytes. Think billions of phones, cameras and sensors, each producing gigabytes a year.",
+      "why": "IDC forecast 175 zettabytes. Spread over 8 billion people that is about 20 terabytes each per year, most of it machine-made and never stored for long.",
+      "source": {
+        "title": "Zettabyte Era - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Zettabyte_Era"
+      }
+    },
+    {
+      "id": "est-025",
+      "q": "How much did Facebook pay to acquire WhatsApp in 2014?",
+      "answer": 19000000000,
+      "unit": "US dollars",
+      "field": "finance",
+      "hint": "WhatsApp had about 450 million users and around 50 employees. Think tens of dollars per user.",
+      "why": "US$19 billion, about $40 per user, Facebook's biggest acquisition. Bought for the users, not the revenue.",
+      "source": {
+        "title": "WhatsApp - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/WhatsApp"
+      }
+    },
+    {
+      "id": "est-026",
+      "q": "What peak market value did Facebook reach at its 2012 IPO?",
+      "answer": 104000000000,
+      "unit": "US dollars",
+      "field": "finance",
+      "hint": "It was one of the biggest tech IPOs ever, with about 900 million users.",
+      "why": "Over US$104 billion, roughly $115 per user at the time.",
+      "source": {
+        "title": "Initial public offering of Facebook - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Initial_public_offering_of_Facebook"
+      }
+    },
+    {
+      "id": "est-027",
+      "q": "You invest $1,000 at 7% a year, compounded annually, for 30 years. How many dollars do you end with?",
+      "answer": 7612.26,
+      "unit": "US dollars",
+      "field": "finance",
+      "hint": "Rule of 72: money at 7% doubles about every 10 years.",
+      "why": "1,000 × 1.07^30 ≈ $7,612. The rule of 72 says three doublings, so about $8,000. Close enough to plan a life with.",
+      "source": {
+        "title": "Compound interest - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Compound_interest"
+      }
+    },
+    {
+      "id": "est-028",
+      "q": "What is the maximum number of bitcoins that can ever exist?",
+      "answer": 21000000,
+      "unit": "bitcoins",
+      "field": "money",
+      "hint": "The block reward halves every four years, starting at 50, so the total is a geometric series.",
+      "why": "21 million. 210,000 blocks × 50 BTC × (1 + 1/2 + 1/4 + ...) = 210,000 × 100 = 21 million.",
+      "source": {
+        "title": "Bitcoin - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bitcoin"
+      }
+    },
+    {
+      "id": "est-029",
+      "q": "In 2010 a programmer bought two pizzas with bitcoin, the first known real-world purchase. How many bitcoins did he pay?",
+      "answer": 10000,
+      "unit": "bitcoins",
+      "field": "money",
+      "hint": "The pizzas were worth about $41 and a bitcoin was worth well under a cent.",
+      "why": "10,000 bitcoins. At under half a cent each that was about $41 then, and around a billion dollars at later prices.",
+      "source": {
+        "title": "History of bitcoin - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/History_of_bitcoin"
+      }
+    },
+    {
+      "id": "est-030",
+      "q": "The UN estimated world population crossed what number on 15 November 2022?",
+      "answer": 8000000000,
+      "unit": "people",
+      "field": "econ",
+      "hint": "It passed 7 billion in 2011, adding roughly a billion every 12 years.",
+      "why": "8 billion. It took about 300,000 years to reach the first billion and only 12 years to add the last one.",
+      "source": {
+        "title": "World population - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/World_population"
+      }
+    },
+    {
+      "id": "est-031",
+      "q": "What is the average distance from Earth to the Moon?",
+      "answer": 384399,
+      "unit": "kilometers",
+      "field": "space",
+      "hint": "About 30 Earth diameters, and Earth is about 12,700 km across.",
+      "why": "About 384,399 km. 30 × 12,742 km ≈ 382,000 km, and light covers it in about 1.3 seconds.",
+      "source": {
+        "title": "Lunar distance - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Lunar_distance"
+      }
+    },
+    {
+      "id": "est-032",
+      "q": "How far from Earth does the James Webb Space Telescope sit, at the L2 point?",
+      "answer": 1500000,
+      "unit": "kilometers",
+      "field": "space",
+      "hint": "About four times farther than the Moon, always on the night side of Earth.",
+      "why": "About 1.5 million km, roughly 4 lunar distances. Far enough to stay cold and dark, too far for astronauts to fix.",
+      "source": {
+        "title": "James Webb Space Telescope - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+      }
+    },
+    {
+      "id": "est-033",
+      "q": "How many light-years away is Proxima Centauri, the nearest star after the Sun?",
+      "answer": 4.25,
+      "unit": "light-years",
+      "field": "space",
+      "hint": "Its light takes a few years to reach us.",
+      "why": "About 4.25 light-years, roughly 40 trillion km. At Voyager 1's speed that is a trip of over 70,000 years.",
+      "source": {
+        "title": "Proxima Centauri - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Proxima_Centauri"
+      }
+    },
+    {
+      "id": "est-034",
+      "q": "What is the speed of light in a vacuum, in meters per second?",
+      "answer": 299792458,
+      "unit": "meters per second",
+      "field": "physics",
+      "hint": "Light goes around Earth about 7.5 times in one second, and Earth is about 40,000 km around.",
+      "why": "Exactly 299,792,458 m/s, fixed by definition since 1983. 7.5 × 40,000 km ≈ 300,000 km/s.",
+      "source": {
+        "title": "Speed of light - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Speed_of_light"
+      }
+    },
+    {
+      "id": "est-035",
+      "q": "How many seconds does sunlight take to reach Earth?",
+      "answer": 499,
+      "unit": "seconds",
+      "field": "physics",
+      "hint": "Earth is about 150 million km from the Sun. Divide by 300,000 km/s.",
+      "why": "About 499 seconds, or 8 minutes 19 seconds. 150,000,000 / 300,000 = 500.",
+      "source": {
+        "title": "Astronomical unit - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Astronomical_unit"
+      }
+    },
+    {
+      "id": "est-036",
+      "q": "What is the half-life of carbon-14, the clock behind radiocarbon dating?",
+      "answer": 5700,
+      "unit": "years",
+      "field": "physics",
+      "hint": "It has to be long enough to date the Egyptian pyramids, but short enough to vanish in fossils millions of years old.",
+      "why": "About 5,700 years. After about 10 half-lives (57,000 years) too little is left to measure, which limits the method to about 50,000 years.",
+      "source": {
+        "title": "Carbon-14 - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Carbon-14"
+      }
+    },
+    {
+      "id": "est-037",
+      "q": "How many joules of energy are in one ton of TNT, the unit used for explosions?",
+      "answer": 4184000000,
+      "unit": "joules",
+      "field": "energy",
+      "hint": "It is defined as 1,000 kg times about 4 megajoules per kilogram.",
+      "why": "Defined as 4.184 gigajoules. Petrol holds about 10 times more energy per kilogram than TNT; explosives are fast, not dense.",
+      "source": {
+        "title": "TNT equivalent - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/TNT_equivalent"
+      }
+    },
+    {
+      "id": "est-038",
+      "q": "How much power does sunlight deliver per square meter just above Earth's atmosphere?",
+      "answer": 1361,
+      "unit": "watts per square meter",
+      "field": "energy",
+      "hint": "Roughly the power of a hair dryer on every square meter.",
+      "why": "About 1,361 W/m². Times Earth's cross-section (about 1.3 × 10^14 m²) that is about 170,000 terawatts, roughly 10,000 times humanity's energy use.",
+      "source": {
+        "title": "Solar constant - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Solar_constant"
+      }
+    },
+    {
+      "id": "est-039",
+      "q": "What is the generating capacity of China's Three Gorges Dam, the largest power station on Earth?",
+      "answer": 22500,
+      "unit": "megawatts",
+      "field": "energy",
+      "hint": "It has 32 giant turbines of about 700 MW each.",
+      "why": "22,500 MW: 32 × 700 MW plus two small units. That is about 20 large nuclear reactors.",
+      "source": {
+        "title": "Three Gorges Dam - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Three_Gorges_Dam"
+      }
+    },
+    {
+      "id": "est-040",
+      "q": "How many megajoules of energy are in one kilogram of petrol (gasoline)?",
+      "answer": 46.4,
+      "unit": "megajoules per kilogram",
+      "field": "energy",
+      "hint": "A good lithium-ion battery stores under 1 MJ per kg. Petrol is dozens of times better.",
+      "why": "About 46.4 MJ/kg, roughly 50 to 100 times a lithium-ion battery. Electric motors waste much less of it, which narrows the gap.",
+      "source": {
+        "title": "Energy density - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Energy_density"
+      }
+    },
+    {
+      "id": "est-041",
+      "q": "About how many stone blocks were quarried to build the Great Pyramid of Giza?",
+      "answer": 2300000,
+      "unit": "blocks",
+      "field": "history",
+      "hint": "It weighs about 6 million tonnes, and a typical block weighs a few tonnes.",
+      "why": "An estimated 2.3 million blocks: 6 million tonnes / about 2.5 tonnes per block. Over 20 years that is one block every few minutes, day and night.",
+      "source": {
+        "title": "Great Pyramid of Giza - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+      }
+    },
+    {
+      "id": "est-042",
+      "q": "What was the explosive yield of the Hiroshima bomb, Little Boy?",
+      "answer": 15,
+      "unit": "kilotons of TNT",
+      "field": "history",
+      "hint": "Thousands of tons of TNT, but only about a kilogram of uranium actually fissioned.",
+      "why": "About 15 kilotons. Fission of under 1 kg of uranium released 15,000 tons of TNT's worth of energy, because E = mc².",
+      "source": {
+        "title": "Little Boy - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Little_Boy"
+      }
+    },
+    {
+      "id": "est-043",
+      "q": "How many neurons are in the human brain?",
+      "answer": 86000000000,
+      "unit": "neurons",
+      "field": "mind",
+      "hint": "Tens of billions, about the same order as the number of transistors in a top chip.",
+      "why": "About 86 billion neurons, plus about as many other cells. Each connects to thousands of others, so synapses number around a hundred trillion or more.",
+      "source": {
+        "title": "Human brain - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Human_brain"
+      }
+    },
+    {
+      "id": "est-044",
+      "q": "Dunbar's number: how many stable relationships can one person comfortably keep?",
+      "answer": 150,
+      "unit": "relationships",
+      "field": "mind",
+      "hint": "It is about the size of a village, a company of soldiers, or the point where a startup needs an org chart.",
+      "why": "About 150, extrapolated from primate brain size by Robin Dunbar. Many organizations split teams near that size.",
+      "source": {
+        "title": "Dunbar's number - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dunbar's_number"
+      }
+    },
+    {
+      "id": "est-045",
+      "q": "How many bones are in an adult human skeleton?",
+      "answer": 206,
+      "unit": "bones",
+      "field": "health",
+      "hint": "Babies have around 270, and some fuse as you grow.",
+      "why": "About 206. More than half are in the hands and feet.",
+      "source": {
+        "title": "Human skeleton - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Human_skeleton"
+      }
+    },
+    {
+      "id": "est-046",
+      "q": "Smallpox is estimated to have killed how many people in the 20th century alone?",
+      "answer": 300000000,
+      "unit": "people",
+      "field": "health",
+      "hint": "More than both world wars combined.",
+      "why": "Up to 300 million, before vaccination wiped it out in 1980. The only human disease ever eradicated.",
+      "source": {
+        "title": "Smallpox - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Smallpox"
+      }
+    },
+    {
+      "id": "est-047",
+      "q": "In Borges's story The Library of Babel, each book has 410 pages of 40 lines of about 80 letters. How many characters is one book?",
+      "answer": 1312000,
+      "unit": "characters",
+      "field": "philosophy",
+      "hint": "Multiply the three numbers.",
+      "why": "410 × 40 × 80 = 1,312,000. With 25 symbols that gives 25^1,312,000 possible books: finite, but beyond any meaning of big.",
+      "source": {
+        "title": "The Library of Babel - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/The_Library_of_Babel"
+      }
+    },
+    {
+      "id": "est-048",
+      "q": "If you live to 80, about how many weeks do you get?",
+      "answer": 4000,
+      "unit": "weeks",
+      "field": "philosophy",
+      "hint": "52 weeks a year.",
+      "why": "80 × 52 ≈ 4,160, the idea behind Oliver Burkeman's book Four Thousand Weeks. Small enough to count, which is the point.",
+      "source": {
+        "title": "Four Thousand Weeks: Time Management for Mortals - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Four_Thousand_Weeks:_Time_Management_for_Mortals"
+      }
+    },
+    {
+      "id": "est-049",
+      "q": "How many distinct colors can 24-bit color show?",
+      "answer": 16777216,
+      "unit": "colors",
+      "field": "design",
+      "hint": "8 bits each for red, green and blue.",
+      "why": "2^24 = 16,777,216. 256 levels per channel, cubed.",
+      "source": {
+        "title": "Color depth - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Color_depth"
+      }
+    },
+    {
+      "id": "est-050",
+      "q": "How many pixels are on a 4K UHD screen?",
+      "answer": 8294400,
+      "unit": "pixels",
+      "field": "design",
+      "hint": "3840 wide by 2160 tall.",
+      "why": "3840 × 2160 = 8,294,400, exactly four times 1080p.",
+      "source": {
+        "title": "4K resolution - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/4K_resolution"
+      }
+    },
+    {
+      "id": "est-051",
+      "q": "How many characters are encoded in Unicode 17.0?",
+      "answer": 159801,
+      "unit": "characters",
+      "field": "design",
+      "hint": "It covers almost every script ever written, plus emoji, but Chinese characters are the bulk of it.",
+      "why": "159,801 characters in Unicode 17.0, which added 4,803. Over half are CJK ideographs. The codespace has room for 1,114,112.",
+      "source": {
+        "title": "Unicode - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Unicode"
+      }
+    },
+    {
+      "id": "est-052",
+      "q": "How much did Peter Thiel invest in Facebook in 2004 as its first outside investor?",
+      "answer": 500000,
+      "unit": "US dollars",
+      "field": "startups",
+      "hint": "A typical angel check in 2004, for about a tenth of the company.",
+      "why": "US$500,000 for a 10.2% stake. Eight years later that stake was worth over a billion dollars.",
+      "source": {
+        "title": "Peter Thiel - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Peter_Thiel"
+      }
+    },
+    {
+      "id": "est-053",
+      "q": "How big was the first check for Google, written by Andy Bechtolsheim in 1998?",
+      "answer": 100000,
+      "unit": "US dollars",
+      "field": "startups",
+      "hint": "A single angel check, written before the company even legally existed.",
+      "why": "US$100,000. The check was made out to Google Inc. before Google Inc. had been incorporated.",
+      "source": {
+        "title": "History of Google - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/History_of_Google"
+      }
+    },
+    {
+      "id": "est-054",
+      "q": "What was the price of the Apple I computer in 1976?",
+      "answer": 666.66,
+      "unit": "US dollars",
+      "field": "startups",
+      "hint": "Wozniak liked repeating digits.",
+      "why": "US$666.66. Apple bought parts, marked them up, and sold about 200 units out of a garage.",
+      "source": {
+        "title": "Apple I - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Apple_I"
+      }
+    },
+    {
+      "id": "est-055",
+      "q": "What is the mass of NASA's Curiosity rover on Mars?",
+      "answer": 899,
+      "unit": "kilograms",
+      "field": "robotics",
+      "hint": "It is about the size of a small car.",
+      "why": "About 899 kg. Too heavy for airbags, so NASA lowered it on cables from a hovering rocket stage, the sky crane.",
+      "source": {
+        "title": "Curiosity (rover) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Curiosity_(rover)"
+      }
+    },
+    {
+      "id": "est-056",
+      "q": "NASA's Ingenuity helicopter was planned for 5 test flights on Mars. How many did it fly?",
+      "answer": 72,
+      "unit": "flights",
+      "field": "robotics",
+      "hint": "It lasted about three years before a rotor blade broke.",
+      "why": "72 flights, over 14 times the plan, with about 2 hours of total flight time in air 1 percent as dense as Earth's.",
+      "source": {
+        "title": "Ingenuity (helicopter) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ingenuity_(helicopter)"
+      }
+    },
+    {
+      "id": "est-057",
+      "q": "How far did NASA's Opportunity rover drive on Mars in total?",
+      "answer": 45.16,
+      "unit": "kilometers",
+      "field": "robotics",
+      "hint": "Planned for 90 days, it lasted about 14 years at a few meters a day on average.",
+      "why": "45.16 km, a marathon. About 5,000 sols times about 10 m per sol.",
+      "source": {
+        "title": "Opportunity (rover) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Opportunity_(rover)"
+      }
+    },
+    {
+      "id": "est-058",
+      "q": "IBM's 350, the first hard disk drive (1956), had 50 platters each 24 inches wide. How many characters could it store?",
+      "answer": 5000000,
+      "unit": "characters",
+      "field": "hardware",
+      "hint": "About the text of a few long books.",
+      "why": "5 million characters, about 3.75 MB. A cheap microSD card today holds tens of thousands of times more.",
+      "source": {
+        "title": "IBM 305 RAMAC - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/IBM_305_RAMAC"
+      }
+    },
+    {
+      "id": "est-059",
+      "q": "How many US patents did Thomas Edison register?",
+      "answer": 1093,
+      "unit": "patents",
+      "field": "ideas",
+      "hint": "He ran invention labs, starting at Menlo Park, for about 60 years.",
+      "why": "1,093 US patents, close to 20 a year over his working life. Most came from his lab team, not him alone.",
+      "source": {
+        "title": "Thomas Edison - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Thomas_Edison"
+      }
+    },
+    {
+      "id": "est-060",
+      "q": "How many legal positions are there on a 19x19 Go board?",
+      "answer": 2.08e+170,
+      "unit": "positions",
+      "field": "ideas",
+      "hint": "Each of 361 points is empty, black or white: 3^361 is an upper bound, and only about 1 percent are legal.",
+      "why": "About 2.08 × 10^170, computed exactly in 2016. 3^361 ≈ 1.7 × 10^172, and about 1.2 percent of those are legal.",
+      "source": {
+        "title": "Go (game) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Go_(game)"
+      }
+    }
+  ]
+}
