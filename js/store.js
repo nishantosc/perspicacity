@@ -67,9 +67,22 @@ export const store = {
 
   streak() {
     let n = 0, d = todayKey();
-    if (!state.activity[d]) d = addDays(d, -1);   // today not yet counted: streak continues from yesterday
-    while (state.activity[d]) { n++; d = addDays(d, -1); }
+    const on = x => state.activity[x] || state.frozen?.[x];
+    if (!on(d)) d = addDays(d, -1);   // today not yet counted: streak continues from yesterday
+    while (on(d)) { n++; d = addDays(d, -1); }
     return n;
+  },
+  // Streak freezes: earn one for every 7 days in a row (hold up to 2). A missed day uses one automatically.
+  freezes: () => state.freezes || 0,
+  applyFreezes() {
+    const t = todayKey(), y = addDays(t, -1);
+    if (state.activity[y] || state.frozen?.[y] || !(state.freezes > 0)) return 0;
+    // Find the gap back to the last active day; only fill it if the freezes cover all of it.
+    let gap = [], d = y;
+    while (!state.activity[d] && !state.frozen?.[d] && gap.length <= state.freezes) { gap.push(d); d = addDays(d, -1); }
+    if (gap.length > state.freezes || !(state.activity[d] || state.frozen?.[d])) return 0;
+    state.frozen ||= {}; gap.forEach(x => { state.frozen[x] = true; }); state.freezes -= gap.length; save();
+    return gap.length;
   },
   bestStreak() {
     const days = Object.keys(state.activity).sort();
@@ -90,4 +103,8 @@ export const store = {
   defaults: DEFAULT,
 };
 
-function bump() { const d = todayKey(); state.activity[d] = (state.activity[d] || 0) + 1; }
+function bump() {
+  const d = todayKey(), first = !state.activity[d];
+  state.activity[d] = (state.activity[d] || 0) + 1;
+  if (first) { const n = store.streak(); if (n > 0 && n % 7 === 0 && (state.freezes || 0) < 2) state.freezes = (state.freezes || 0) + 1; }
+}

@@ -17,9 +17,10 @@ export async function youView(root) {
   root.append(h('h1', {}, 'Your map'), h('p', { class: 'muted' }, `${rankTitle(lv.lvl)} · ${skyLabel().toLowerCase()} sky`),
     h('div', { class: 'stats3' },
       h('div', { class: 'stat' }, h('span', {}, String(lv.lvl)), h('small', {}, 'level')),
-      h('div', { class: 'stat' }, h('span', {}, String(store.streak())), h('small', {}, `streak (best ${store.bestStreak()})`)),
+      h('div', { class: 'stat' }, h('span', {}, String(store.streak())), h('small', {}, `streak (best ${store.bestStreak()})${store.freezes() ? ` · ${store.freezes()} freeze${store.freezes() > 1 ? 's' : ''}` : ''}`)),
       h('div', { class: 'stat' }, h('span', {}, String(lv.xp)), h('small', {}, 'XP'))));
 
+  root.append((await import('./brain.js')).profileCard());
   root.append(h('section', { class: 'card' }, h('h2', {}, icon('stars'), ' Map of computing'),
     h('p', { class: 'muted small' }, 'Every star is a day, paper or case. Finish it and the star lights up. Tap a star to open it.'),
     constellation(days, papers, cases)));

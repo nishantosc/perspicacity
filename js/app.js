@@ -25,6 +25,8 @@ const routes = [
   [/^\/random$/, async root => { root.append(h('p', { class: 'muted center' }, 'Rolling the dice…')); setTimeout(surprise, 50); }, ''],
   [/^\/play$/, (...a) => import('./views/play.js').then(m => m.playView(...a)), 'play'],
   [/^\/toy\/([\w-]+)$/, (...a) => import('./views/play.js').then(m => m.toyView(...a)), 'play'],
+  [/^\/brain$/, (...a) => import('./views/brain.js').then(m => m.brainView(...a)), 'play'],
+  [/^\/brain\/([\w-]+)$/, (...a) => import('./views/brain.js').then(m => m.brainView(...a)), 'play'],
   [/^\/arcade\/([\w-]+)$/, (...a) => import('./views/play.js').then(m => m.arcadeView(...a)), 'play'],
   [/^\/papers$/, (...a) => import('./views/papers.js').then(m => m.papersView(...a)), 'learn'],
   [/^\/paper\/([\w-]+)$/, (...a) => import('./views/papers.js').then(m => m.paperView(...a)), 'learn'],
@@ -88,6 +90,7 @@ store.onChange(s => {
   badgeTimer = setTimeout(() => { checkBadges().forEach((b, i) => setTimeout(() => badgeToast(b), 900 + i * 1600)); updateBadge(); }, 300);
 });
 noteTimeOfDay();
+{ const used = store.applyFreezes(); if (used) setTimeout(() => toast(`A streak freeze saved your ${store.streak()}-day streak.`), 2500); }
 showSplash();
 const musicBtn = document.getElementById('music');
 const drawMusic = () => { musicBtn?.replaceChildren(Object.assign(document.createElement('i'), { className: 'ti ti-' + (musicPlaying() ? 'music' : 'music-off') })); };

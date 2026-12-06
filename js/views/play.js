@@ -18,6 +18,14 @@ export async function playView(root) {
   if (sp) root.append(sparkCard(sp));
 
   root.append(h('div', { class: 'row center' }, h('button', { class: 'btn surprise-btn big', onclick: async () => (await import('./random.js')).surprise() }, icon('dice-5'), 'Surprise me')));
+  { // Brain gym: today's puzzle up front, the games one tap away
+    const { dailyDoneToday, dailyStreak } = await import('./brain.js');
+    const done = dailyDoneToday();
+    root.append(h('a', { class: 'card tile brain-tile', href: done ? '#/brain' : '#/brain/daily' },
+      h('div', { class: 'row between' }, h('span', { class: 'chip' }, icon('puzzle'), 'Brain gym'), h('span', { class: 'muted small' }, `Daily streak ${dailyStreak()}`)),
+      h('h3', {}, done ? 'Today’s puzzle is solved. Six brain games are waiting.' : 'Today’s daily puzzle is ready'),
+      h('p', { class: 'muted small' }, 'Bit grid, Gate keeper, Dual n-back, Hex sprint, Estimate it and Spot the bug, plus your brain profile.')));
+  }
   root.append(h('a', { class: 'card tile', href: '#/recall' }, h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('cards'), 'Recall deck')), h('p', { class: 'muted small' }, 'Swipe through the cards that are due today.')));
   root.append(questsCard());
 

@@ -82,7 +82,7 @@ const seen = new Set();
 (bundle.sparks || []).forEach(f => (f.sparks || []).forEach(s => seen.add(norm(s.fact))));
 (bundle.stories || []).forEach(f => (f.stories || []).forEach(s => seen.add(norm(s.title))));
 (bundle.papers || []).forEach(p => seen.add(norm(p.title)));
-for (const f of index.files.slice(-120)) (readJSON(join(outDir, f), { bits: [] }).bits || []).forEach(b => seen.add(norm(b.s?.fact || b.n?.title || b.x?.title)));
+for (const f of index.files.slice(-120)) (readJSON(join(outDir, f), { bits: [] }).bits || []).forEach(b => seen.add(norm(b.s?.fact || b.n?.title || b.x?.title || b.c?.title)));
 (bundle.investigations || []).forEach(x => seen.add(norm(x.title)));
 const sampleTitles = pick([...seen], 25);
 
@@ -175,6 +175,57 @@ ${list}`, { kind: 'verify' }));
   return made.filter((_, i) => ok.has(i));
 }
 
+// ---------- stage 2d: one full investigation a night (a real detective case), with every source link checked ----------
+// Shape matches docs/CONTENT-SPEC.md section 4, so it opens in the Investigations page like the hand-written cases.
+const arr = (v, a, b, n = 1) => Array.isArray(v) && v.length >= n && v.every(x => str(x, a, b));
+function cleanCase(b, field) {
+  if (!b || !str(b.title, 8, 90) || !str(b.date, 3, 40) || !str(b.hook, 40, 300) || !arr(b.setting, 60, 900, 2) || !arr(b.clues, 20, 400, 3) || !str(b.question, 8, 160) || !arr(b.reveal, 60, 1100, 2) || !arr(b.lessons, 10, 240, 3) || !str(b.impact, 10, 300)) return null;
+  const tl = b.timeline, o = b.options, rc = b.recall, cd = b.cards;
+  if (!Array.isArray(tl) || tl.length < 3 || !tl.every(e => str(e?.t, 1, 40) && str(e?.text, 5, 300))) return null;
+  if (!Array.isArray(o) || o.length < 3 || o.length > 4 || !o.every(x => str(x?.text, 3, 200) && str(x?.feedback, 10, 300)) || o.filter(x => x.correct === true).length !== 1) return null;
+  if (!Array.isArray(rc) || rc.length < 3 || !rc.every(r => str(r?.q, 8, 200) && Array.isArray(r.options) && r.options.length >= 3 && r.options.length <= 4 && Number.isInteger(r.answer) && r.answer >= 0 && r.answer < r.options.length && str(r.why, 8, 300))) return null;
+  if (!Array.isArray(cd) || cd.length < 2 || !cd.every(c => str(c?.front, 4, 200) && str(c?.back, 4, 300))) return null;
+  if (!Array.isArray(b.sources) || !b.sources.length) return null;
+  const c = {
+    title: b.title.trim(), date: b.date.trim(), field, hook: b.hook.trim(), setting: b.setting, timeline: tl.map(e => ({ t: e.t.trim(), text: e.text.trim() })),
+    clues: b.clues, question: b.question.trim(), options: o.map(x => ({ text: x.text.trim(), correct: x.correct === true, feedback: x.feedback.trim() })),
+    reveal: b.reveal, lessons: b.lessons, impact: b.impact.trim(), sources: b.sources.filter(s => str(s?.title, 3, 160) && /^https:\/\//.test(s?.url || '')),
+    recall: rc.map(r => ({ q: r.q, options: r.options, answer: r.answer, why: r.why })), cards: cd.map(x => ({ front: x.front, back: x.back })),
+  };
+  return { type: 'gcase', field, key: norm(c.title), c };
+}
+// A source only stays if it actually loads; a case with no working source is dropped.
+async function liveLinks(sources) {
+  if (FAKE) return sources;
+  const ok = [];
+  for (const s of sources) {
+    try { const r = await fetch(s.url, { redirect: 'follow', signal: AbortSignal.timeout(12000), headers: { 'user-agent': 'perspicacity-factory/1.0 (link check)' } }); if (r.ok) ok.push(s); } catch { }
+  }
+  return ok;
+}
+async function caseFiles() {
+  const field = pick(Object.keys(FIELD_NAMES), 1)[0];
+  const existing = [...(bundle.investigations || []).map(x => x.title), ...sampleTitles].slice(0, 70);
+  const prompt = `Write ONE detective case for a learning app, about a real, well-documented failure, outage, accident, scandal or scientific mystery in the field of ${FIELD_NAMES[field]} (or closely related). The player reads the setting, timeline and clues, then guesses the root cause from the options, then reads the reveal.
+Rules: only events you are highly confident about, with documented causes. Exact dates, numbers and names only if you are sure. No invented quotes. Plain, vivid, a little witty. The clues must be fair: together they point to the true cause without stating it. Wrong options must be plausible. Exactly one option is correct.
+Sources: 2 or 3 real URLs that exist, preferably the English Wikipedia article (https://en.wikipedia.org/wiki/Exact_Title) and an official report.
+Do not pick any of these, which already exist: ${existing.join('; ')}.
+Return JSON only, this exact shape:
+{"title":"max 80 characters","date":"e.g. 4 June 1996","hook":"one gripping sentence","setting":["2-3 short paragraphs"],"timeline":[{"t":"time or date","text":"what happened"}],"clues":["3-5 clues"],"question":"What caused it?","options":[{"text":"...","correct":false,"feedback":"one sentence"}],"reveal":["2-4 paragraphs: what really happened"],"lessons":["3-4 one-line lessons"],"impact":"one line: the cost or consequence","sources":[{"title":"...","url":"https://..."}],"recall":[{"q":"...","options":["a","b","c"],"answer":0,"why":"one sentence"}],"cards":[{"front":"...","back":"..."}]}
+recall has 3 questions about the big ideas, cards has 2-3 flashcards.`;
+  const made = fresh([cleanCase(parse(await ask(prompt, { kind: 'case' })), field)]);
+  if (!made.length) return [];
+  const cs = made[0];
+  cs.c.sources = await liveLinks(cs.c.sources);
+  if (!cs.c.sources.length) { console.warn('case dropped: no source link loads'); return []; }
+  const c = cs.c;
+  const verdict = parse(await ask(`Fact-check this detective case about a real event. Be strict: ok=false if any claim, date, number, name or the stated root cause is wrong, doubtful or invented, or if the option marked correct is not the documented cause.
+Return JSON only: {"verdicts":[{"i":0,"ok":true}]}
+
+0: ${c.title} (${c.date}). ${c.setting.join(' ')} Timeline: ${c.timeline.map(e => e.t + ' ' + e.text).join('; ')}. Clues: ${c.clues.join(' ')} Marked correct: ${c.options.find(o => o.correct).text}. Reveal: ${c.reveal.join(' ')} Impact: ${c.impact}`, { kind: 'verify' }));
+  return (verdict?.verdicts || []).some(v => v.i === 0 && v.ok === true) ? [cs] : [];
+}
+
 // ---------- stage 3: newest feed articles become bits (grounded with Google Search) ----------
 async function fromFeed() {
   const items = (readJSON(join(data, 'feed.json'), { items: [] }).items || []).filter(i => i.type === 'article' && !index.done.includes(i.url)).slice(0, 8);
@@ -210,6 +261,7 @@ function fake(kind, prompt) {
   const note = (t, k) => ({ type: 'note', kind: k, title: `Test note ${t}: the word quarantine`, body: `The word comes from quaranta giorni, forty days, the time ships waited outside Venice.\n\nIt shows how public health left its mark on everyday language ${t}.` });
   if (kind === 'story') return JSON.stringify({ bits: ['Story', 'Investigation'].map((k, i) => ({ type: 'gstory', kind: k, field: 'history', title: `Test ${k} ${n}: the lost ship`, date: 'May 1901', hook: 'A ship left port and was never seen again, and the reason took a century to find. This is a test story for the offline pipeline.', slides: [1, 2, 3, 4, 5].map(j => ({ h: `Part ${j}`, text: `This is slide ${j} of a canned test story used only to exercise the pipeline offline, with no real facts in it at all.` })), why: 'It proves the pipeline end to end without any network calls.', q: 'What is this story for?', options: ['Testing', 'News', 'Sport'], answer: 0 })) });
   if (kind === 'feed') return JSON.stringify(note(n, 'Fresh'));
+  if (kind === 'case') return JSON.stringify({ title: 'Test case ' + n + ': the silent cron job', date: 'March 2019', hook: 'A nightly job stopped running and nobody noticed for a month. This is a canned offline test case.', setting: ['A canned setting paragraph used only to exercise the factory pipeline offline, long enough to pass the shape checks.', 'A second canned paragraph so the setting has two parts, again only for offline testing of the pipeline.'], timeline: [{ t: 'Day 1', text: 'The job stops.' }, { t: 'Day 30', text: 'Someone notices.' }, { t: 'Day 31', text: 'It is fixed.' }], clues: ['The logs were empty for a month.', 'A config file was renamed.', 'No alert fired when the job went quiet.'], question: 'What caused it?', options: [{ text: 'A renamed config file', correct: true, feedback: 'Yes, the job could not find its config.' }, { text: 'A hacker', correct: false, feedback: 'No sign of an intrusion.' }, { text: 'A power cut', correct: false, feedback: 'The servers stayed up.' }], reveal: ['A canned reveal paragraph long enough to pass the shape checks for offline testing of the pipeline.', 'A second canned reveal paragraph, again only used to test the factory offline.'], lessons: ['Alert on silence, not just errors.', 'Test config changes.', 'Watch your cron jobs.'], impact: 'A month of missing reports.', sources: [{ title: 'Cron on Wikipedia', url: 'https://en.wikipedia.org/wiki/Cron' }], recall: [0, 1, 2].map(i => ({ q: 'Test question ' + i + '?', options: ['a', 'b', 'c'], answer: 0, why: 'Because it is a test.' })), cards: [{ front: 'Test front', back: 'Test back' }, { front: 'Test front 2', back: 'Test back 2' }] });
   if (kind === 'connect') return JSON.stringify({ bits: [{ ...note('c' + n, 'Connection'), src: 0 }, { type: 'skip', src: 1 }, { ...note('c2' + n, 'Connection'), src: 2 }] });
   if (kind === 'remix') return JSON.stringify({ bits: [{ ...spark('r' + n), src: 0 }, { ...note('r' + n, 'Analogy'), src: 0 }] });
   return JSON.stringify({ bits: [spark(n + 'a'), spark(n + 'b'), note(n + 'a', 'Myth vs fact'), note(n + 'b', 'What if'), spark(n + 'c')] });
@@ -220,12 +272,12 @@ const today = new Date().toISOString().slice(0, 10);
 const fields = pick(Object.keys(FIELD_NAMES), FIELDS_PER_RUN);
 const all = [];
 for (const f of fields) { try { const got = await newBits(f); console.log(f, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(f, 'failed:', e.message); if (/budget/.test(e.message)) break; } }
-for (const [name, stage] of [['remix', remix], ['stories', stories], ['connections', connections], ['feed', fromFeed]]) { try { const got = await stage(); console.log(name, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(name, 'failed:', e.message); } }
+for (const [name, stage] of [['remix', remix], ['stories', stories], ['case', caseFiles], ['connections', connections], ['feed', fromFeed]]) { try { const got = await stage(); console.log(name, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(name, 'failed:', e.message); } }
 
 const stamp = String(Date.now()).slice(-5), file = `${today}-${stamp}.json`;
 if (all.length) {
   mkdirSync(outDir, { recursive: true });
-  const bits = all.map((b, i) => ({ id: `${today}-${stamp}-${i}`, field: b.field, type: b.type, ...(b.s ? { s: b.s } : b.x ? { x: b.x } : { n: b.n }) }));
+  const bits = all.map((b, i) => ({ id: `${today}-${stamp}-${i}`, field: b.field, type: b.type, ...(b.s ? { s: b.s } : b.x ? { x: b.x } : b.c ? { c: b.c } : { n: b.n }) }));
   writeFileSync(join(outDir, file), JSON.stringify({ date: today, bits }, null, 1) + '\n');
   index.files.push(file);
 }

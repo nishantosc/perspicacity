@@ -84,7 +84,7 @@ async function buildPool() {
   wiki.forEach(w => out.push({ type: 'wiki', id: 'wk:' + w.t, field: w.field, w }));
   dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: f }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0 }, f.field, 'Fresh this week'));
   const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
-  ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (!flagged.has(id)) out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n, x: g.x }); });
+  ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (flagged.has(id)) return; if (g.type === 'gcase') { if (g.c) out.push({ type: 'case', id, field: g.field, x: { ...g.c, id: 'ai-' + g.id } }); return; } out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n, x: g.x }); });
   return out;
 }
 const pool = () => (poolP ||= buildPool());
@@ -142,7 +142,7 @@ const groupOf = b => {
 const inGroup = b => freshSub === 'all' || (freshSub === 'wiki' ? b.a?.source === 'Wikipedia' : groupOf(b) === freshSub);
 const AI_GROUPS = [['all', 'All'], ['quiz', 'Quizzes'], ['link', 'Connections'], ['word', 'Word origins'], ['myth', 'Myth vs fact'], ['num', 'Numbers'], ['story', 'Stories'], ['case', 'Investigations'], ['how', 'How it works'], ['think', 'Think'], ['news', 'From the news']];
 let aiSub = sessionStorage.getItem('pp.aiSub') || 'all';
-const aiGroupOf = b => b.type === 'gstory' ? (b.x?.kind === 'Investigation' ? 'case' : 'story') : b.type === 'spark' ? 'quiz' : ({ 'Word origin': 'word', 'Myth vs fact': 'myth', 'Mind-blowing number': 'num', 'Tiny story': 'story', 'How it works': 'how', 'Fresh': 'news', 'Connection': 'link' })[b.n?.kind] || 'think';
+const aiGroupOf = b => b.type === 'case' ? 'case' : b.type === 'gstory' ? (b.x?.kind === 'Investigation' ? 'case' : 'story') : b.type === 'spark' ? 'quiz' : ({ 'Word origin': 'word', 'Myth vs fact': 'myth', 'Mind-blowing number': 'num', 'Tiny story': 'story', 'How it works': 'how', 'Fresh': 'news', 'Connection': 'link' })[b.n?.kind] || 'think';
 const kindOf = b => b.type;
 // Only the newest Word of the day and the newest two Images of the day are kept, so the feed is not full of them.
 // For you only shows feed items from trusted sources (or an item flagged as a major headline); everything else lives in Fresh.
@@ -261,6 +261,35 @@ export async function bitsView(root, modeArg) {
     if (!card || card.classList.contains('in-reader') || e.target.closest('button, a, input, textarea, select, audio, video, img, label, .gem-inline, .opts, .story-slide, .video-poster, .flip')) return;
     openReader(card);
   });
+  // Phones: swipe a card right for Got it, left for "later" (it stays as Still waiting). Vertical scrolling is untouched.
+  {
+    let sx = 0, sy = 0, card = null, dx = 0, horiz = null;
+    const NO = '.story-slide, .flip, input, textarea, select, audio, video, .video-poster, .gem-inline, .opts, a, button';
+    feed.addEventListener('touchstart', e => {
+      const c = e.target.closest('.bit');
+      if (!c || c.classList.contains('in-reader') || e.target.closest(NO) || innerWidth > 900) { card = null; return; }
+      card = c; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; horiz = null;
+    }, { passive: true });
+    feed.addEventListener('touchmove', e => {
+      if (!card) return;
+      dx = e.touches[0].clientX - sx; const dy = e.touches[0].clientY - sy;
+      if (horiz === null && Math.abs(dx) + Math.abs(dy) > 12) horiz = Math.abs(dx) > Math.abs(dy) * 1.4;
+      if (!horiz) return;
+      card.style.transition = 'none'; card.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`;
+      card.dataset.swipe = dx > 60 ? 'got' : dx < -60 ? 'later' : '';
+    }, { passive: true });
+    feed.addEventListener('touchend', () => {
+      if (!card || !horiz) { card = null; return; }
+      const c = card; card = null;
+      const canFinish = !!c.querySelector('.bit-foot .bit-done, .bit-foot .btn.primary');
+      c.style.transition = 'transform .25s ease, opacity .25s';
+      if (dx > 90 && canFinish) { c.style.transform = 'translateX(110%) rotate(8deg)'; c.style.opacity = '0'; setTimeout(() => { c.querySelector('.bit-foot .bit-done, .bit-foot .btn.primary')?.click(); c.style.transform = ''; c.style.opacity = ''; delete c.dataset.swipe; nextCard(c); }, 230); }
+      else if (dx < -90) { c.style.transform = 'translateX(-110%) rotate(-8deg)'; c.style.opacity = '0'; buzz(5); setTimeout(() => { c.style.transform = ''; c.style.opacity = ''; delete c.dataset.swipe; nextCard(c); }, 230); }
+      else { c.style.transform = ''; delete c.dataset.swipe; }
+    });
+    const nextCard = c => { let n = c.nextElementSibling; while (n && !n.classList.contains('bit')) n = n.nextElementSibling; n?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    if (!localStorage.getItem('pp.swipeTip') && matchMedia('(pointer: coarse)').matches) { localStorage.setItem('pp.swipeTip', '1'); setTimeout(() => toast('Tip: swipe a card right for Got it, left for later'), 2500); }
+  }
   // Reels-style navigation: up/down buttons on the laptop, and the arrow keys or J and K.
   const cards = () => [...feed.querySelectorAll('.bit')];
   const current = () => { const mid = innerHeight / 2; let best = 0, bd = Infinity; cards().forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };

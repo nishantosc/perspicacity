@@ -43,7 +43,7 @@ export function readAloudButton(getText, label = 'Read aloud') {
 }
 
 // Puts a speaker button on every text card that has real content and no reader of its own.
-const SKIP = '.listen-bar, .gem-panel, .gem-inline, .gdrawer, .gchat, .quiz, .tabbar, .topbar, .settings, .theatre, .overlay, [data-nolisten]';
+const SKIP = '.listen-bar, .gem-panel, .gem-inline, .gdrawer, .gchat, .quiz, .tabbar, .topbar, .settings, .theatre, .overlay, .arcade, .demo-stage, [data-nolisten]';
 export function decorate(root) {
   root.querySelectorAll('.card, .spark, .story-slide').forEach(el => {
     if (el.tagName === 'A' || el.matches('.tile, .door, .stat') || el.closest(SKIP)) return;

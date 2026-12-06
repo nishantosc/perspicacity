@@ -44,6 +44,12 @@ export async function generated() {
   const shards = await Promise.all(files.map(f => safe('data/generated/' + f)));
   return shards.flatMap(sh => sh?.bits || []);
 }
+// Full investigations written by the nightly factory: AI-written, fact-checked, sources link-checked. Kept apart from the hand-written cases.
+export async function generatedCases() {
+  const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
+  return (await generated()).filter(b => b.type === 'gcase' && b.c && !flagged.has('gn:' + b.id)).map((b, i) => ({ ...b.c, id: 'ai-' + b.id, n: 'AI', ai: true, gid: 'gn:' + b.id }));
+}
+export async function anyInvestigation(id) { return (await investigation(id)) || (await generatedCases()).find(x => x.id === id); }
 export async function feed() { const ix = await index(); return (ix.feed && await safe('data/feed.json')) || { updated: null, items: [] }; }
 
 // Flatten a track into an ordered list of days with stable keys.
