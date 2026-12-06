@@ -27,6 +27,8 @@ const DEFAULT = () => ({
 });
 
 let state = load();
+// The XP you had when each day started, so recaps can show XP gained per day.
+{ const d = todayKey(); state.xpStart ||= {}; if (state.xpStart[d] == null) state.xpStart[d] = state.xp; }
 const listeners = new Set();
 
 function load() {

@@ -27,6 +27,7 @@ let combo = 0, lastDoneAt = 0;
 function celebrate() {
   const now = Date.now();
   combo = now - lastDoneAt < 75000 ? combo + 1 : 1; lastDoneAt = now;
+  { const d0 = todayKey(); if (combo > ((store.get().comboBest || {})[d0] || 0)) store.update(s => { (s.comboBest ||= {})[d0] = combo; }); }
   if (combo >= 3) {
     document.querySelector('.combo-pop')?.remove();
     const el = h('div', { class: 'combo-pop', role: 'status' }, icon('flame'), `Combo ×${combo}`);
@@ -43,7 +44,7 @@ function noteSeen(id) {
   const d = todayKey();
   store.update(s => { (s.bitState ||= {})[id] = { ...(s.bitState[id] || {}), seen: d }; s.bitsDay ||= {}; s.bitsDay[d] = (s.bitsDay[d] || 0) + 1; });
 }
-export function completeBit(id, quiet) {
+export function completeBit(id, quiet, field) {
   const d = todayKey();
   const prev = stateOf(id);
   const reviewing = isDue(prev);
@@ -53,6 +54,9 @@ export function completeBit(id, quiet) {
     Object.assign(b, { seen: b.seen || d, done: d, box, due: addDays(d, REVIEW_GAPS[box]) });
     (s.bitState ||= {})[id] = b;
     s.bitsDone ||= {}; s.bitsDone[d] = (s.bitsDone[d] || 0) + 1;
+    if (reviewing) { s.bitsReviewed ||= {}; s.bitsReviewed[d] = (s.bitsReviewed[d] || 0) + 1; }
+    if (field) { const fd = ((s.fieldDone ||= {})[d] ||= {}); fd[field] = (fd[field] || 0) + 1; }
+    (s.lastDone ||= []).unshift([id, d]); if (s.lastDone.length > 40) s.lastDone.length = 40;
     if ((s.bitsDone[d] || 0) <= DAILY_XP_CAP) s.xp += reviewing ? 2 : 3;
     s.activity[d] = (s.activity[d] || 0) + 1;
   });
@@ -440,7 +444,7 @@ async function randomVideos(all) {
   const list = [...unwatched, ...watched].slice(0, 40);
   if (!list.length) { toast('No videos yet'); return; }
   const { openPlayer } = await import('../player.js');
-  openPlayer(list.map(b => b.v), 0, { title: 'Random videos', maxMins: 30, onWatched: i => completeBit(list[i].id, true) });
+  openPlayer(list.map(b => b.v), 0, { title: 'Random videos', maxMins: 30, onWatched: i => completeBit(list[i].id, true, list[i].field) });
 }
 
 // ---------- Rendering ----------
@@ -473,11 +477,11 @@ function shell(b, kind, ic, onDone, ...body) {
     doneNote(); onDone?.();
   };
   if (due) footer.append(h('button', { class: 'btn small', onclick: () => { forgotBit(b.id); footer.replaceChildren(h('span', { class: 'muted small' }, 'No worries, it’s back tomorrow.')); } }, icon('refresh'), 'Forgot'),
-    h('button', { class: 'btn small primary', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Remembered'),
+    h('button', { class: 'btn small primary', onclick: () => { completeBit(b.id, false, b.field); finish(); } }, icon('check'), 'Remembered'),
     h('button', { class: 'btn small ghost bit-noreview', title: 'Stop reviewing this bit', onclick: () => { setNoReview(b.id, true); art.classList.add('is-done'); doneNote('Done with this one. It won’t come back.'); onDone?.(); toast('Won’t come back for review'); } }, icon('eye-off'), 'Stop reviewing'));
-  else if (!s?.done) footer.append(h('button', { class: 'btn small bit-done', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Got it'));
+  else if (!s?.done) footer.append(h('button', { class: 'btn small bit-done', onclick: () => { completeBit(b.id, false, b.field); finish(); } }, icon('check'), 'Got it'));
   else doneNote();
-  art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id); finish(); } };
+  art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id, false, b.field); finish(); } };
   const expand = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Open in reader', title: 'Open in full-screen reader', onclick: () => openReader(art) }, icon('arrows-maximize'));
   const bodyEl = h('div', { class: 'bit-body stack' }, ...body);
   const words = (bodyEl.textContent || '').trim().split(' ').length, secs = Math.max(10, Math.round(words / 3.3));
@@ -651,7 +655,7 @@ function render(b, onDone) {
         const { openPlayer } = await import('../player.js');
         const items = [...poster.closest('.bits-feed').querySelectorAll('button.bit-video')];
         const i = items.indexOf(poster), list = items.slice(i);
-        openPlayer(list.map(x => x._b.v), 0, { title: 'Bits', maxMins: 30, onWatched: j => { const art = list[j]?.closest('.bit'); art?._finish ? art._finish() : completeBit(list[j]._b.id, true); } });
+        openPlayer(list.map(x => x._b.v), 0, { title: 'Bits', maxMins: 30, onWatched: j => { const art = list[j]?.closest('.bit'); art?._finish ? art._finish() : completeBit(list[j]._b.id, true, list[j]._b.field); } });
       } }, h('img', { src: `https://i.ytimg.com/vi/${b.v.yt}/mqdefault.jpg`, alt: '', loading: 'lazy' }), h('span', { class: 'play' }, icon('player-play')));
       poster._b = b;
       el = shell(b, b.tag || 'Watch', 'player-play', onDone, h('div', { class: 'video-frame' }, poster), h('p', { class: 'bit-big' }, b.v.title),
