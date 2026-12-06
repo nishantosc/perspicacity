@@ -1,8 +1,9 @@
-import { h, icon } from '../util.js';
+import { h, icon, todayKey } from '../util.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { swipeDeck } from '../components.js';
-import { dueIds, deckStats } from '../srs.js';
+import { dueIds } from '../srs.js';
+import { glossaryCardList, syncGlossaryCards } from '../glossary.js';
 
 // Rebuild the card text from content (only ids live in storage).
 async function allCards() {
@@ -11,19 +12,25 @@ async function allCards() {
   for (const t of await C.tracks()) for (const d of C.trackDays(t)) add(d.key, d.cards || [], `${t.title} · ${d.title}`);
   for (const p of await C.papers()) add('paper:' + p.id, p.cards, p.title);
   for (const x of await C.investigations()) add('inv:' + x.id, x.cards, x.title);
+  // Your glossary words (only while the Glossary flashcards setting is on).
+  for (const c of glossaryCardList()) map.set(c.id, c);
   return map;
 }
 
 export async function recallView(root) {
-  const st = deckStats();
+  syncGlossaryCards();
+  const cards = await allCards();
+  // Glossary cards are hidden while the setting is off (or their word was deleted), so leave them out of the counts too.
+  const all = store.get().cards, today = todayKey();
+  const ids = Object.keys(all).filter(id => !id.startsWith('gl:') || cards.has(id));
+  const st = { total: ids.length, due: ids.filter(id => all[id].due <= today).length, mastered: ids.filter(id => all[id].box >= 4).length };
   root.append(h('h1', {}, 'Recall'),
     h('div', { class: 'stats3' },
       h('div', { class: 'stat' }, h('span', {}, String(st.due)), h('small', {}, 'due today')),
       h('div', { class: 'stat' }, h('span', {}, String(st.total)), h('small', {}, 'in deck')),
       h('div', { class: 'stat' }, h('span', {}, String(st.mastered)), h('small', {}, 'mastered'))));
-  const cards = await allCards();
   const due = dueIds().map(id => cards.get(id)).filter(Boolean);
-  if (!st.total) { root.append(h('div', { class: 'card center' }, icon('cards'), h('p', {}, 'Your deck is empty. Finishing a day, a paper or a case adds its cards here.'), h('a', { class: 'btn primary', href: '#/' }, 'Go to today'))); return; }
+  if (!st.total) { root.append(h('div', { class: 'card center' }, icon('cards'), h('p', {}, 'Your deck is empty. Finishing a day, a paper or a case adds its cards here, and so does every word you add to your glossary.'), h('a', { class: 'btn primary', href: '#/' }, 'Go to today'))); return; }
   if (!due.length) {
     root.append(h('div', { class: 'card center' }, icon('mood-happy'), h('p', {}, 'Nothing due. Come back tomorrow, or practise anyway.'),
       h('button', { class: 'btn', onclick: () => { root.querySelector('.card.center')?.replaceWith(swipeDeck([...cards.values()].filter(c => store.get().cards[c.id]).slice(0, 20))); } }, icon('refresh'), 'Practise 20 cards')));

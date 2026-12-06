@@ -1,4 +1,9 @@
 import { h, icon, md, toast, todayKey, addDays, FIELDS, fieldChip, fmtMins, esc } from '../util.js';
+import { recapSettings } from '../recap.js';
+import { glossarySettings } from '../glossary.js';
+import { deskSettings } from './desk.js';
+import { notifySettings } from '../notify.js';
+import { calendarSettings } from '../calendar.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { deckStats } from '../srs.js';
@@ -31,10 +36,14 @@ export async function youView(root) {
     ['#/library', 'books', 'Library', 'Books, podcasts, blogs, channels'],
     ['#/timeline', 'timeline', 'Timeline', 'History of computing, plus a game'],
     ['#/journal', 'notebook', 'Journal', `${store.get().journal.length} entries`],
+    ['#/glossary', 'vocabulary', 'Glossary', `${Object.values(store.get().glossary || {}).filter(t => t && !t.del).length} words you defined or quoted`],
+    ['#/crossword', 'grid-pattern', 'Crossword of the week', 'Built every Monday from the words you met'],
+    ['#/desk', 'device-desktop', 'Desk mode', 'A calm slideshow for a spare screen'],
     ['#/settings', 'settings', 'Settings', 'Theme, pace, sync between devices'],
   ];
   if (window.__installPrompt && !matchMedia('(display-mode: standalone)').matches) root.append(h('button', { class: 'btn primary', onclick: async () => { const p = window.__installPrompt; p.prompt(); await p.userChoice; window.__installPrompt = null; } }, icon('device-mobile'), 'Install Perspicacity as an app'));
   root.append(h('div', { class: 'grid2' }, links.map(([href, ic, t, d]) => h('a', { class: 'card tile', href }, h('h3', {}, icon(ic), ' ', t), h('p', { class: 'muted small' }, d)))));
+  try { root.append((await import('../recap.js')).recapHistory()); } catch (e) { console.warn(e); }
   root.append(h('p', { class: 'muted small center' }, `${Object.keys(store.get().done).length} things finished · ${st.total} cards · started ${store.get().created}`));
 }
 
@@ -202,15 +211,20 @@ export function journalView(root) {
   const list = h('div', { class: 'stack' });
   const draw = () => {
     const term = q.value.trim().toLowerCase();
-    const items = j.filter(e => !term || e.text.toLowerCase().includes(term));
-    list.replaceChildren(...(items.length ? items.map(e => h('div', { class: 'card' }, h('p', { class: 'muted small' }, `${e.date} · ${refLabel(e.ref)}`), h('p', {}, e.text))) : [h('p', { class: 'muted' }, j.length ? 'No matches.' : 'Your journal fills up as you add one line after each day, paper and case.')]));
+    const items = j.filter(e => !term || `${e.text} ${e.source || ''}`.toLowerCase().includes(term));
+    // Quotes saved from the selection toolbar: { type: 'quote', text, source, kind, url, ref: 'quote:<bit id or #route>' }
+    const quote = e => { const r = (e.ref || '').slice(6), back = r.startsWith('#') ? r : '#/bits';
+      return h('div', { class: 'card jq' }, h('blockquote', { class: 'jq-text' }, e.text),
+        h('p', { class: 'muted small jq-meta' }, e.source ? h('a', { href: back }, icon('arrow-back-up'), ' ', e.source) : h('a', { href: back }, 'Go back'),
+          e.kind ? ` · ${e.kind}` : '', ` · ${e.date}`, e.url ? [' · ', h('a', { href: e.url, target: '_blank', rel: 'noopener' }, icon('external-link'), ' Source')] : null)); };
+    list.replaceChildren(...(items.length ? items.map(e => e.type === 'quote' ? quote(e) : h('div', { class: 'card' }, h('p', { class: 'muted small' }, `${e.date} · ${refLabel(e.ref)}`), h('p', {}, e.text))) : [h('p', { class: 'muted' }, j.length ? 'No matches.' : 'Your journal fills up as you add one line after each day, paper and case.')]));
   };
   q.oninput = draw;
   root.append(h('a', { class: 'back', href: '#/you' }, icon('arrow-left'), 'You'), h('h1', {}, 'Journal'), q, list,
-    h('button', { class: 'btn', onclick: () => download('journal.md', j.map(e => `- ${e.date} (${refLabel(e.ref)}): ${e.text}`).join('\n')) }, icon('download'), 'Download as Markdown'));
+    h('button', { class: 'btn', onclick: () => download('journal.md', j.map(e => e.type === 'quote' ? `> ${e.text}\n> — ${e.source || 'Quote'}${e.kind ? ` (${e.kind})` : ''}, ${e.date}${e.url ? ` ${e.url}` : ''}\n` : `- ${e.date} (${refLabel(e.ref)}): ${e.text}`).join('\n')) }, icon('download'), 'Download as Markdown'));
   draw();
 }
-const refLabel = r => r.startsWith('day:') ? `Day ${r.split(':')[2]} (${FIELDS[r.split(':')[1]]?.name || r.split(':')[1]})` : r.startsWith('paper:') ? 'Paper' : r.startsWith('inv:') ? 'Case' : 'Note';
+const refLabel = r => r.startsWith('day:') ? `Day ${r.split(':')[2]} (${FIELDS[r.split(':')[1]]?.name || r.split(':')[1]})` : r.startsWith('paper:') ? 'Paper' : r.startsWith('inv:') ? 'Case' : r.startsWith('quote:') ? 'Quote' : 'Note';
 function download(name, text) { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/markdown' })), download: name }); document.body.append(a); a.click(); a.remove(); }
 
 // ---------- Settings ----------
@@ -273,7 +287,12 @@ export function settingsView(root) {
     sec('Recall deck',
       choice('Cards per session', 'sessionSize', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [0, 'All due cards']], 'How many due cards one Recall session shows.'),
       choice('Daily bits goal', 'bitsGoal', [[5, '5'], [10, '10'], [15, '15'], [20, '20'], [30, '30']], 'The ring next to the Bits title fills as you tap Got it. Hitting it gives a little celebration and +15 XP.'),
-      noReviewRow()),
+      noReviewRow(),
+      glossarySettings()),
+    sec('Recaps', recapSettings()),
+    deskSettings(),
+    notifySettings(),
+    calendarSettings(),
     sec('Catch-up order and fields', h('p', { class: 'muted small' }, 'Tracks run one field at a time in this order. Untick a field to skip its track, papers and cases.'), orderList),
     sec('Stay-current rotation', h('p', { class: 'muted small' }, 'After the catch-up, each weekday brings fresh content from one field.'), rotation),
     sec('Look',
@@ -281,6 +300,7 @@ export function settingsView(root) {
       choice('Theme', 'theme', [['time', 'Follow the sky (time of day)'], ['auto', 'Match device'], ['light', 'Light'], ['dark', 'Dark']], 'Follow the sky changes the background through dawn, day, dusk and night.', applyTheme),
       choice('Living background', 'ambience', [['full', 'Animated'], ['still', 'Still'], ['off', 'Off (plain)']], 'Stars, fireflies and the sky behind everything.', () => { applyTheme(); startSky(); }),
       toggle('Sounds', 'sound', 'Little chimes for right answers, finishing things and levelling up.'),
+      toggle('Look sounds', 'lookSounds', 'Each look has its own set of sounds: terminal clicks, ocean swells, wood and marimba. Off keeps the classic chimes everywhere.'),
       toggle('Calm music', 'music', 'Generated ambient music that follows the time of day. Toggle it any time with the note icon in the top bar.'),
       choice('Music volume', 'musicVolume', [[0.25, 'Quiet'], [0.45, 'Soft'], [0.6, 'Medium'], [0.85, 'Full']]),
       toggle('Welcome screen', 'splash', 'Greeting, quote and today’s plan when you open the app.'),

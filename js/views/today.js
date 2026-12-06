@@ -22,6 +22,11 @@ export async function todayView(root) {
       h('span', { class: 'chip', title: 'Level' }, icon('star'), `Level ${lv.lvl}`)),
     h('div', { class: 'bar', title: `${lv.into} / ${lv.need} XP to next level` }, h('div', { style: { width: `${Math.round(100 * lv.into / lv.need)}%` } }))));
 
+  try { // Recap cards: daily, 3-day and weekly, one at a time, dismissible
+    const R = await import('../recap.js');
+    const [rc] = R.pendingRecaps();
+    if (rc) root.append(R.recapCard(rc, { onDismiss: () => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })) }));
+  } catch (e) { console.warn(e); }
   const { day, index, total, doneCount, doneToday, limitReached } = await P.nextDay();
   if (day && limitReached) root.append(h('section', { class: 'card mission center' },
     h('h2', {}, icon('confetti'), " Today's mission is done"),

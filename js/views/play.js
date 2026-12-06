@@ -26,6 +26,13 @@ export async function playView(root) {
       h('h3', {}, done ? 'Today’s puzzle is solved. Six brain games are waiting.' : 'Today’s daily puzzle is ready'),
       h('p', { class: 'muted small' }, 'Bit grid, Gate keeper, Dual n-back, Hex sprint, Estimate it and Spot the bug, plus your brain profile.')));
   }
+  try { // Crossword of the week
+    const { crosswordStatus } = await import('./crossword.js');
+    const cw = crosswordStatus(), mm = x => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+    root.append(h('a', { class: 'card tile', href: '#/crossword' }, h('div', { class: 'row between' }, h('span', { class: 'chip' }, icon('grid-pattern'), 'Crossword of the week'), cw.best ? h('span', { class: 'muted small' }, `Best ${mm(cw.best)}`) : null),
+      h('h3', {}, cw.solved ? 'Solved this week. A new grid arrives on Monday.' : cw.started ? 'Pick up where you left off' : 'This week’s crossword is ready'),
+      h('p', { class: 'muted small' }, 'Built from the words and ideas you met last week. No AI, just your own reading.')));
+  } catch (e) { console.warn(e); }
   root.append(h('a', { class: 'card tile', href: '#/recall' }, h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('cards'), 'Recall deck')), h('p', { class: 'muted small' }, 'Swipe through the cards that are due today.')));
   root.append(questsCard());
 

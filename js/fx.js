@@ -111,25 +111,162 @@ function loop(t = 0) {
   if (!still) raf = requestAnimationFrame(loop);
 }
 
-// ---------- Sound (tiny synthesized chimes, off by default on first run is avoided: user can toggle) ----------
-let ac = null;
-function tone(freq, dur = .12, type = 'sine', vol = .06, when = 0) {
-  if (S().sound === false) return;
+// ---------- Sound (tiny synthesized cues; each look has its own quiet palette) ----------
+// One shared AudioContext and one shared noise buffer, created lazily. Nothing here ever throws.
+let ac = null, noiseBuf = null;
+function audio() {
+  if (S().sound === false) return null;
   try {
-    ac ||= new (window.AudioContext || window.webkitAudioContext)();
-    const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime + when;
+    if (!ac) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ac = new C(); }
+    if (ac.state === 'suspended') ac.resume().catch(() => { });
+    return ac;
+  } catch { return null; }
+}
+// The classic chime (unchanged).
+function tone(freq, dur = .12, type = 'sine', vol = .06, when = 0) {
+  const c = audio(); if (!c) return;
+  try {
+    const o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + when;
     o.type = type; o.frequency.setValueAtTime(freq, t0);
     g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
-    o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + .02);
+    o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + .02);
   } catch { }
 }
+// A shaped oscillator voice: attack, exponential decay, optional pitch glide and lowpass.
+function voice(freq, { dur = .12, type = 'sine', vol = .04, when = 0, attack = .006, glide = 0, lp = 0 } = {}) {
+  const c = audio(); if (!c) return;
+  try {
+    const t0 = c.currentTime + when, o = c.createOscillator(), g = c.createGain(), end = t0 + Math.max(dur, attack + .02);
+    o.type = type; o.frequency.setValueAtTime(freq, t0);
+    if (glide) o.frequency.exponentialRampToValueAtTime(glide, end);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(Math.min(vol, .06), t0 + attack); g.gain.exponentialRampToValueAtTime(.0001, end);
+    let n = o;
+    if (lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.Q.value = .5; n.connect(f); n = f; }
+    n.connect(g).connect(c.destination); o.start(t0); o.stop(end + .03);
+  } catch { }
+}
+// A filtered noise burst or swell.
+function noise({ dur = .04, vol = .03, when = 0, attack = .002, filter = 'bandpass', freq = 3000, to = 0, q = 1 } = {}) {
+  const c = audio(); if (!c) return;
+  try {
+    if (!noiseBuf || noiseBuf.sampleRate !== c.sampleRate) {
+      const len = Math.floor(c.sampleRate * 2); noiseBuf = c.createBuffer(1, len, c.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const t0 = c.currentTime + when, end = t0 + Math.max(dur, attack + .02);
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = noiseBuf;
+    f.type = filter; f.Q.value = q; f.frequency.setValueAtTime(freq, t0); if (to) f.frequency.exponentialRampToValueAtTime(to, end);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(Math.min(vol, .06), t0 + attack); g.gain.exponentialRampToValueAtTime(.0001, end);
+    s.connect(f).connect(g).connect(c.destination); s.start(t0, Math.random() * Math.max(0, 1.9 - dur)); s.stop(end + .03);
+  } catch { }
+}
+const seq = (fs, step, fn) => fs.forEach((f, i) => fn(f, i * step));
+
+// Instruments built from the voices above.
+const bleep = (f, when = 0, vol = .014, dur = .05) => voice(f, { type: 'square', dur, vol, when, attack: .002, lp: 2600 });
+const marimba = (f, when = 0, vol = .042) => { voice(f, { dur: .38, vol, when, attack: .003 }); voice(f * 4, { dur: .07, vol: vol * .3, when, attack: .002 }); voice(f * 10, { dur: .025, vol: vol * .1, when, attack: .001 }); };
+const wood = (f, when = 0, vol = .03) => { voice(f, { dur: .07, vol, when, attack: .002, glide: f * .82 }); noise({ dur: .02, vol: vol * .5, when, freq: f * 2.5, q: 3 }); };
+const bell = (f, when = 0, vol = .035, dur = .8) => { voice(f, { dur, vol, when, attack: .004 }); voice(f * 2.76, { dur: dur * .45, vol: vol * .28, when, attack: .003 }); voice(f * 5.4, { dur: dur * .2, vol: vol * .1, when, attack: .002 }); };
+const pad = (f, when = 0, vol = .026, dur = 1, attack = .14) => { voice(f, { dur, vol, when, attack }); voice(f * 1.004, { dur, vol: vol * .6, when, attack: attack * 1.2 }); voice(f * 2, { dur: dur * .7, vol: vol * .12, when, attack }); };
+const tick = (f, when = 0, vol = .022) => voice(f, { dur: .02, vol, when, attack: .001 });
+const ping = (f, when = 0, vol = .032, dur = .2) => { voice(f, { dur, vol, when, attack: .002 }); voice(f * 2, { dur: dur * .35, vol: vol * .14, when, attack: .002 }); };
+const swell = (when = 0, vol = .03, dur = .6, lo = 500, hi = 1300) => noise({ dur, vol, when, attack: dur * .4, filter: 'lowpass', freq: lo, to: hi, q: .4 });
+const pencilSet = k => {
+  const tapp = (when = 0, vol = .03, f = 3200) => noise({ dur: .03, vol, when, freq: f * k, q: 1.3 });
+  const swish = (when = 0, vol = .02, dur = .18) => noise({ dur, vol, when, attack: dur * .3, freq: 2400 * k, to: 4800 * k, q: .8 });
+  return {
+    tap: () => tapp(0, .028),
+    right: () => { tapp(0, .032, 2800); tapp(.08, .03, 4200); },
+    wrong: () => noise({ dur: .14, vol: .028, attack: .02, freq: 1500 * k, to: 900 * k, q: 1.5 }),
+    done: () => { seq([2800, 3400, 4000], .07, (f, t) => tapp(t, .03, f)); swish(.22); },
+    level: () => { seq([2400, 2800, 3200, 3700, 4300], .065, (f, t) => tapp(t, .03, f)); swish(.34, .024, .26); },
+    badge: () => { swish(0, .022, .16); tapp(.17, .032, 3600); tapp(.25, .03, 4400); },
+  };
+};
+
+const PALETTES = {
+  sky: {
+    tap: () => tone(660, .05, 'triangle', .03),
+    right: () => { tone(880, .09, 'sine', .05); tone(1320, .12, 'sine', .04, .07); },
+    wrong: () => tone(220, .16, 'sawtooth', .025),
+    done: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .14, 'triangle', .05, i * .07)),
+    level: () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .2, 'sine', .06, i * .08)),
+    badge: () => [784, 988, 1175].forEach((f, i) => tone(f, .18, 'triangle', .05, i * .09)),
+  },
+  terminal: {
+    tap: () => bleep(1400, 0, .01, .022),
+    right: () => { bleep(880, 0); bleep(1320, .06); },
+    wrong: () => { bleep(196, 0, .016, .09); bleep(147, .1, .016, .12); },
+    done: () => seq([880, 1175, 1760], .06, (f, t) => bleep(f, t)),
+    level: () => seq([523, 659, 784, 1047, 1319, 1568], .055, (f, t) => bleep(f, t, .015)),
+    badge: () => seq([1047, 1568, 1047, 2093], .07, (f, t) => bleep(f, t, .013)),
+  },
+  ocean: {
+    tap: () => noise({ dur: .12, vol: .022, attack: .03, filter: 'lowpass', freq: 900, q: .4 }),
+    right: () => { swell(0, .028, .45); voice(392, { dur: .5, vol: .034, attack: .05 }); voice(587, { dur: .55, vol: .026, attack: .05, when: .12 }); },
+    wrong: () => { swell(0, .018, .3, 300, 500); voice(147, { dur: .4, vol: .034, attack: .03, glide: 131 }); },
+    done: () => { swell(0, .03, .8); seq([294, 392, 440, 587], .12, (f, t) => voice(f, { dur: .6, vol: .03, attack: .04, when: t })); },
+    level: () => { swell(0, .032, 1.2, 400, 1600); seq([196, 294, 392, 440, 587, 784], .14, (f, t) => voice(f, { dur: .9, vol: .03, attack: .05, when: t })); },
+    badge: () => { swell(0, .028, .6); seq([440, 587, 740], .13, (f, t) => voice(f, { dur: .7, vol: .03, attack: .04, when: t })); },
+  },
+  forest: {
+    tap: () => wood(800, 0, .026),
+    right: () => { marimba(523); marimba(784, .09, .038); },
+    wrong: () => { wood(330, 0, .034); wood(262, .1, .03); },
+    done: () => seq([523, 659, 784, 1047], .08, (f, t) => marimba(f, t, .04)),
+    level: () => seq([392, 523, 659, 784, 1047, 1319], .09, (f, t) => marimba(f, t, .042)),
+    badge: () => { wood(1000, 0, .024); seq([659, 988, 1319], .1, (f, t) => marimba(f, .06 + t, .04)); },
+  },
+  ember: {
+    tap: () => bell(587, 0, .018, .25),
+    right: () => { bell(523, 0, .038, .7); bell(784, .1, .033, .8); },
+    wrong: () => bell(233, 0, .032, .6),
+    done: () => seq([392, 494, 587, 784], .1, (f, t) => bell(f, t, .034, .8)),
+    level: () => seq([262, 330, 392, 523, 659, 784], .11, (f, t) => bell(f, t, .036, 1.1)),
+    badge: () => seq([587, 740, 880], .12, (f, t) => bell(f, t, .034, .9)),
+  },
+  aurora: {
+    tap: () => pad(880, 0, .014, .2, .03),
+    right: () => { pad(659, 0, .028, .8, .12); pad(988, .1, .024, .9, .15); },
+    wrong: () => pad(233, 0, .028, .7, .1),
+    done: () => seq([523, 659, 784, 988], .12, (f, t) => pad(f, t, .024, 1, .15)),
+    level: () => seq([392, 523, 659, 784, 988, 1175], .14, (f, t) => pad(f, t, .024, 1.3, .2)),
+    badge: () => seq([784, 988, 1175], .15, (f, t) => pad(f, t, .024, 1.1, .15)),
+  },
+  mono: {
+    tap: () => tick(2400, 0, .018),
+    right: () => { tick(1800, 0, .024); tick(2700, .06, .02); },
+    wrong: () => voice(400, { dur: .06, vol: .024, attack: .002 }),
+    done: () => seq([1600, 2000, 2400], .07, (f, t) => tick(f, t)),
+    level: () => { seq([1200, 1500, 1800, 2100, 2400], .08, (f, t) => tick(f, t)); voice(2400, { dur: .16, vol: .016, attack: .002, when: .42 }); },
+    badge: () => seq([2000, 2000, 2700], .09, (f, t) => tick(f, t)),
+  },
+  paper: pencilSet(1),
+  dune: pencilSet(.82),
+  blueprint: {
+    tap: () => ping(1760, 0, .016, .06),
+    right: () => { ping(1319, 0, .034, .18); ping(1976, .07, .03, .22); },
+    wrong: () => { ping(330, 0, .03, .18); ping(247, .1, .026, .22); },
+    done: () => seq([1047, 1319, 1568, 2093], .06, (f, t) => ping(f, t, .03, .16)),
+    level: () => seq([784, 1047, 1319, 1568, 2093, 2637], .065, (f, t) => ping(f, t, .03, .2)),
+    badge: () => seq([1568, 2093, 2637], .08, (f, t) => ping(f, t, .03, .2)),
+  },
+};
+// The palette is read at call time, so switching looks takes effect immediately.
+function palette() {
+  if (S().lookSounds === false) return PALETTES.sky;
+  let id = 'sky'; try { id = localStorage.getItem('pp.look') || 'sky'; } catch { }
+  return PALETTES[id] || PALETTES.sky;
+}
+const play = name => { if (S().sound === false) return; try { palette()[name](); } catch { } };
 export const sfx = {
-  tap: () => tone(660, .05, 'triangle', .03),
-  right: () => { tone(880, .09, 'sine', .05); tone(1320, .12, 'sine', .04, .07); },
-  wrong: () => tone(220, .16, 'sawtooth', .025),
-  done: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .14, 'triangle', .05, i * .07)),
-  level: () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, .2, 'sine', .06, i * .08)),
-  badge: () => [784, 988, 1175].forEach((f, i) => tone(f, .18, 'triangle', .05, i * .09)),
+  tap: () => play('tap'),
+  right: () => play('right'),
+  wrong: () => play('wrong'),
+  done: () => play('done'),
+  level: () => play('level'),
+  badge: () => play('badge'),
 };
 export const buzz = (p = 12) => { if (S().haptics !== false && navigator.vibrate && navigator.userActivation?.hasBeenActive) try { navigator.vibrate(p); } catch { } };
 

@@ -4,7 +4,7 @@ import { h, icon } from './util.js';
 import { readText, stopSpeaking } from './listen.js';
 
 // Everything in this list is page furniture, not content.
-const DROP = 'a.btn, button, .chip, .bit-tag, .bit-act, .bit-side, .bit-foot, .listen-bar, .gem-inline, .gem-panel, .gdrawer, .ra-btn, video, iframe, .video-block, .quiz, .opts, textarea, input, select, label, nav, .badge, .bar, [data-nolisten], [hidden], .video-meta, .tiny, script, style';
+const DROP = 'a.btn, button, .chip, .bit-tag, .bit-meta, .bit-dots, .swipe-tags, .bit-act, .bit-side, .bit-foot, .listen-bar, .gem-inline, .gem-panel, .gdrawer, .ra-btn, video, iframe, .video-block, .quiz, .opts, textarea, input, select, label, nav, .badge, .bar, [data-nolisten], [hidden], .video-meta, .tiny, script, style';
 
 // The readable text of an element: headings, paragraphs and list items, nothing else.
 export function contentText(el) {
@@ -43,7 +43,7 @@ export function readAloudButton(getText, label = 'Read aloud') {
 }
 
 // Puts a speaker button on every text card that has real content and no reader of its own.
-const SKIP = '.listen-bar, .gem-panel, .gem-inline, .gdrawer, .gchat, .quiz, .tabbar, .topbar, .settings, .theatre, .overlay, .arcade, .demo-stage, [data-nolisten]';
+const SKIP = '.listen-bar, .gem-panel, .gem-inline, .gdrawer, .gchat, .quiz, .tabbar, .topbar, .settings, .theatre, .overlay, .arcade, .demo-stage, .recap-card, .cw-wrap, .cw-grid, .glossary, [data-nolisten]';
 export function decorate(root) {
   root.querySelectorAll('.card, .spark, .story-slide').forEach(el => {
     if (el.tagName === 'A' || el.matches('.tile, .door, .stat') || el.closest(SKIP)) return;

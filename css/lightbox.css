@@ -1,0 +1,73 @@
+/* Image viewer (js/lightbox.js). Always on a dark backdrop, so the theme variables are pinned to dark values here. */
+.lightbox.lbx{
+  --text:#eef2f6;--muted:#aab6c3;--glass-bg:rgba(13,20,29,.78);--glass-edge:rgba(255,255,255,.1);
+  --lbx-link:color-mix(in srgb,var(--accent) 55%,#fff);
+  position:fixed;inset:0;z-index:95;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:stretch;
+  width:100%;max-width:100vw;overflow:hidden;overscroll-behavior:contain;cursor:default;
+  padding-top:env(safe-area-inset-top);box-sizing:border-box;
+  background:rgba(4,7,11,calc(.96 * var(--lbx-fade,1)));color:var(--text);
+  -webkit-tap-highlight-color:transparent;animation:lbxFade .18s ease-out}
+.lbx.closing{opacity:0;transition:opacity .15s;pointer-events:none}
+@keyframes lbxFade{from{opacity:0}}
+
+.lbx .lbx-stage{position:relative;min-width:0;min-height:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.lbx .lbx-img{position:absolute;left:50%;top:50%;max-width:none;max-height:none;border-radius:0;margin:0;
+  transform-origin:50% 50%;will-change:transform;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;
+  transition:opacity .15s}
+.lbx .lbx-img.pending{opacity:0}
+.lbx .lbx-img.lbx-anim{transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .15s}
+.lbx.zoomed .lbx-img{cursor:grab}
+.lbx.panning .lbx-img{cursor:grabbing}
+.lbx .lbx-err{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding:1rem;text-align:center;color:var(--muted)}
+.lbx .lbx-err[hidden]{display:none}
+
+.lbx .lbx-load{position:absolute;left:0;right:0;top:0;height:2px;z-index:2;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent) 0 0/40% 100% no-repeat}
+.lbx.loading .lbx-load{opacity:1;animation:lbxLoad 1.1s linear infinite}
+@keyframes lbxLoad{from{background-position:-40% 0}to{background-position:140% 0}}
+
+/* prev / next: only for precise pointers; touch uses swipes */
+.lbx .lbx-nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;
+  display:none;place-items:center;padding:0;font-size:1.35rem;cursor:pointer;color:var(--text);
+  background:var(--glass-bg);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lbx .lbx-prev{left:14px}
+.lbx .lbx-next{right:14px}
+@media (hover:hover) and (pointer:fine){.lbx .lbx-nav{display:grid}}
+.lbx .lbx-nav[hidden]{display:none!important}
+.lbx .lbx-nav:disabled{opacity:.3;cursor:default}
+.lbx .lbx-nav:not(:disabled):hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+
+/* caption bar: its own grid row, so it never overlaps the image */
+.lbx .lbx-bar{display:flex;align-items:center;gap:.6rem;min-width:0;position:relative;z-index:3;
+  padding:.55rem max(.8rem,env(safe-area-inset-right)) calc(.55rem + env(safe-area-inset-bottom)) max(.8rem,env(safe-area-inset-left));
+  background:var(--glass-bg);border-top:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.lbx .lbx-cap{flex:1 1 auto;min-width:0}
+.lbx .lbx-title{margin:0;font-weight:600;font-size:.95rem;line-height:1.3;color:var(--text);overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lbx .lbx-credit{margin:.1rem 0 0;font-size:.8rem;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbx .lbx-title[hidden],.lbx .lbx-credit[hidden],.lbx .lbx-count[hidden]{display:none}
+.lbx .lbx-credit a{color:var(--lbx-link);text-decoration:none}
+.lbx .lbx-credit a:hover{text-decoration:underline}
+.lbx .lbx-count{flex:none;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lbx .lbx-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-width:44px;min-height:44px;padding:0 .8rem;
+  border-radius:12px;border:1px solid var(--glass-edge);background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-size:.9rem;cursor:pointer}
+.lbx .lbx-btn:hover{background:rgba(255,255,255,.12)}
+.lbx .lbx-btn .ti{font-size:1.15rem}
+.lbx .lbx-zoom{padding:0}
+.lbx button:focus-visible,.lbx a:focus-visible{outline:2px solid var(--lbx-link);outline-offset:2px}
+.lbx .lbx-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@media (max-width:420px){
+  .lbx .lbx-bar{gap:.45rem}
+  .lbx .lbx-close span{display:none}
+  .lbx .lbx-close{padding:0}
+  .lbx .lbx-title{font-size:.9rem}
+}
+@media (min-width:1000px){.lbx .lbx-bar{padding-left:max(1.4rem,env(safe-area-inset-left));padding-right:max(1.4rem,env(safe-area-inset-right))}}
+
+@media (prefers-reduced-motion:reduce){
+  .lightbox.lbx{animation:none}
+  .lbx.closing{transition:none}
+  .lbx .lbx-img,.lbx .lbx-img.lbx-anim{transition:none}
+  .lbx.loading .lbx-load{animation:none;background:var(--accent);opacity:.5}
+}

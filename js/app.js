@@ -15,6 +15,8 @@ import { startMusic, stopMusic, musicPlaying } from './music.js';
 import { period } from './fx.js';
 import { startSky, xpPop, levelUp, badgeToast, confetti, sfx } from './fx.js';
 import { checkBadges, noteTimeOfDay } from './game.js';
+import { initSelection } from './selection.js';
+import { initNotify } from './notify.js';
 
 const routes = [
   [/^\/?$/, (...a) => import('./views/today.js').then(m => m.todayView(...a)), 'today'],
@@ -40,6 +42,10 @@ const routes = [
   [/^\/library$/, (...a) => import('./views/you.js').then(m => m.libraryView(...a)), 'learn'],
   [/^\/timeline$/, (...a) => import('./views/you.js').then(m => m.timelineView(...a)), 'learn'],
   [/^\/journal$/, (...a) => import('./views/you.js').then(m => m.journalView(...a)), 'you'],
+  [/^\/glossary$/, (...a) => import('./glossary.js').then(m => m.glossaryView(...a)), 'you'],
+  [/^\/desk$/, (...a) => import('./views/desk.js').then(m => m.deskView(...a)), 'you'],
+  [/^\/crossword$/, (...a) => import('./views/crossword.js').then(m => m.crosswordView(...a)), 'play'],
+  [/^\/crossword\/([\w-]+)$/, (...a) => import('./views/crossword.js').then(m => m.crosswordView(...a)), 'play'],
   [/^\/settings$/, (...a) => import('./views/you.js').then(m => m.settingsView(...a)), 'you'],
 ];
 
@@ -64,11 +70,19 @@ async function render() {
     root.append(h('div', { class: 'card' }, h('p', { class: 'bad' }, 'Something went wrong loading this page.'), h('p', { class: 'muted small mono' }, String(e.message || e)), h('button', { class: 'btn', onclick: () => location.reload() }, 'Reload')));
   }
   if (id !== renderId) { if (typeof cleanup === 'function') cleanup(); return; }
-  main.replaceChildren(root);
-  decorate(main);
-  main.focus({ preventScroll: true });
-  if (!path.includes('/paper/') && !path.includes('/case/')) window.scrollTo(0, 0);
-  updateBadge();
+  // Smooth page changes: a short fade and 6px slide (View Transitions where supported), instant with Reduce motion.
+  const show = () => {
+    main.replaceChildren(root);
+    decorate(main);
+    main.focus({ preventScroll: true });
+    if (!path.includes('/paper/') && !path.includes('/case/')) window.scrollTo(0, 0);
+    try { root._afterShow?.(); } catch { }
+    updateBadge();
+  };
+  const still = store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || id === 1 || !main.querySelector(".view")) show();
+  else if (document.startViewTransition) { try { const t = document.startViewTransition(show); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p?.catch(() => { })); } catch { show(); } }
+  else { root.classList.add('view-in'); show(); }
 }
 
 function updateBadge() {
@@ -139,6 +153,8 @@ watchReadAloud(main);
 }
 initReadBar();
 initSync();
+initSelection();
+try { initNotify(); } catch (e) { console.warn(e); }
 let warnedFull = false;
 addEventListener('storagefull', () => { if (warnedFull) return; warnedFull = true; toast('Your browser storage is full, so progress may not save. Export a backup in Settings.'); });
 

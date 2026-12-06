@@ -1,0 +1,13 @@
+{
+  "type": "AdaptiveCard",
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "version": "1.5",
+  "body": [
+    { "type": "TextBlock", "text": "${label}", "size": "Small", "isSubtle": true, "weight": "Bolder", "wrap": true },
+    { "type": "TextBlock", "text": "${title}", "size": "Large", "weight": "Bolder", "wrap": true, "spacing": "Small" },
+    { "type": "TextBlock", "text": "${text}", "wrap": true, "spacing": "Small" }
+  ],
+  "actions": [
+    { "type": "Action.Execute", "title": "Open Perspicacity", "verb": "open" }
+  ]
+}

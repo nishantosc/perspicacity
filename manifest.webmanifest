@@ -11,5 +11,20 @@
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "widgets": [
+    {
+      "name": "Fact of the moment",
+      "short_name": "Fact",
+      "description": "One dated moment from the history of computing and science, new each day.",
+      "tag": "fact",
+      "ms_ac_template": "widgets/fact-template.json",
+      "data": "widgets/fact-data.json",
+      "type": "application/json",
+      "auth": false,
+      "update": 21600,
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }],
+      "screenshots": [{ "src": "icon-512.png", "sizes": "512x512", "label": "Fact of the moment widget" }]
+    }
   ]
 }

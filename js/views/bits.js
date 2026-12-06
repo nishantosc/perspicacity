@@ -8,6 +8,57 @@ import { sfx, buzz, confetti } from '../fx.js';
 import { speakOnce } from '../listen.js';
 import { toggleInline } from '../ai.js';
 import { readAloudButton, contentText } from '../readaloud.js';
+import { openLightbox, collectFeedImages } from '../lightbox.js';
+
+const reduceMotion = () => store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+// A small menu that is a popover on laptops and a bottom sheet on phones. Esc, a tap outside or picking an item closes it.
+export function popSheet(anchor, content, label) {
+  document.querySelector('.pop-wrap')?._close?.();
+  const phone = innerWidth <= 640;
+  const panel = h('div', { class: 'pop-sheet' + (phone ? ' bottom' : ''), role: 'dialog', 'aria-label': label }, phone ? h('div', { class: 'sheet-grab', 'aria-hidden': 'true' }) : null, content);
+  const wrap = h('div', { class: 'pop-wrap' + (phone ? ' bottom' : ''), onclick: e => { if (e.target === wrap) close(); } }, panel);
+  const back = document.activeElement;
+  const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } };
+  function close() {
+    if (!wrap.isConnected) return;
+    wrap.remove(); removeEventListener('keydown', onKey, true); removeEventListener('resize', close);
+    anchor?.setAttribute?.('aria-expanded', 'false'); back?.focus?.({ preventScroll: true });
+  }
+  wrap._close = close;
+  document.body.append(wrap);
+  anchor?.setAttribute?.('aria-expanded', 'true');
+  if (!phone && anchor) {
+    const r = anchor.getBoundingClientRect(), w = panel.offsetWidth, ht = panel.offsetHeight;
+    let top = r.bottom + 6; if (top + ht > innerHeight - 8) top = Math.max(8, r.top - ht - 6);
+    panel.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.right - w)) + 'px'; panel.style.top = top + 'px';
+  }
+  if (phone) { // drag the sheet down to close it
+    let y0 = null;
+    panel.addEventListener('touchstart', e => { y0 = panel.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+    panel.addEventListener('touchmove', e => { if (y0 == null) return; const dy = Math.max(0, e.touches[0].clientY - y0); panel.style.transform = dy ? `translateY(${dy}px)` : ''; }, { passive: true });
+    panel.addEventListener('touchend', e => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; if (dy > 80) close(); else panel.style.transform = ''; });
+  }
+  addEventListener('keydown', onKey, true); setTimeout(() => addEventListener('resize', close), 300);
+  panel.querySelector('button, a, [tabindex]')?.focus({ preventScroll: true });
+  return close;
+}
+
+// ---------- Mood: Quick, Deep or Play. Nothing by default; it lasts for this session only. ----------
+const MOODS = [['quick', 'bolt', 'Quick', 'Short things: sparks, flashcards, words and short videos'], ['deep', 'book-2', 'Deep', 'Stories, papers, cases and long reads, one at a time'], ['play', 'puzzle', 'Play', 'Quizzes, labs and brain games']];
+let mood = sessionStorage.getItem('pp.mood') || '';
+const textOf = b => b.s ? `${b.s.fact} ${b.s.q} ${(b.s.options || []).join(' ')}` : b.c ? `${b.c.front} ${b.c.back}` : b.e ? `${b.e.title || ''} ${b.e.text || ''}` : b.a ? `${b.a.title || ''} ${cleanText(b.a)}` : b.n ? `${b.n.title || ''} ${b.n.body || ''}` : '';
+const estSecs = b => b.type === 'video' ? (b.v?.mins || 4) * 60 : ['wiki', 'story', 'gstory', 'paper', 'case'].includes(b.type) ? 120 : Math.round(textOf(b).split(/\s+/).length / 3.3);
+const MOOD_OK = {
+  quick: b => ['spark', 'card', 'moment', 'otd'].includes(b.type) || (b.type === 'article' && b.a?.kind === 'Word of the day') || (b.type === 'video' && b.v?.mins > 0 && b.v.mins <= 5),
+  deep: b => ['story', 'gstory', 'paper', 'case', 'wiki'].includes(b.type) || (b.type === 'article' && (b.a?.kind === 'Featured article' || cleanText(b.a).length > 900)),
+  play: b => b.type === 'spark' || b.type === 'toy' || b.type === 'pin',
+};
+const byMood = b => !mood || MOOD_OK[mood]?.(b) !== false;
+const PINS = [{ type: 'pin', id: 'pin:daily', field: 'math' }, { type: 'pin', id: 'pin:gym', field: 'math' }];
+const musicMood = () => import('../music.js').then(m => m.setMusicMood?.(mood || null)).catch(() => { });
+const goalChime = p => import('../music.js').then(m => m.goalChime?.(p)).catch(() => { });
+// Coming back to Bits puts you where you were: same cards, same order, same scroll position.
+let lastFeed = null;
 
 const DAILY_XP_CAP = 80;
 const REVIEW_GAPS = [3, 9, 27, 81, 240]; // days until a finished bit comes back for review
@@ -34,6 +85,7 @@ function celebrate() {
     document.body.append(el); setTimeout(() => el.remove(), 1500);
   }
   const d = todayKey(), n = (store.get().bitsDone || {})[d] || 0;
+  { const g = goalOf(); const hit = [25, 50, 75, 100].filter(p => (n - 1) * 100 < p * g && n * 100 >= p * g).pop(); if (hit && !(store.get().bitsGoalHit || {})[d]) setTimeout(() => goalChime(hit), 350); }
   if (n === goalOf() && !(store.get().bitsGoalHit || {})[d]) {
     store.update(s => { (s.bitsGoalHit ||= {})[d] = true; s.xp += 15; });
     setTimeout(() => { confetti(140); sfx.done(); toast(`Daily goal reached: ${n} bits. +15 XP`); }, 250);
@@ -129,6 +181,8 @@ async function wikiToday() {
 
 // ---------- Ordering ----------
 const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
+const PRIMARY = ['for', 'fresh', 'review', 'saved'], MORE = ['watch', 'read', 'images', 'words', 'stories', 'ai'];
+const M = Object.fromEntries(MODES.map(m => [m[0], m]));
 const TYPES = { fresh: ['article'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card'], stories: ['story'] };
 // Fresh is split into topic sections; the choice is remembered for the session.
 const FRESH_GROUPS = [['all', 'All'], ['today', 'Today'], ['wiki', 'Wikipedia today'], ['tech', 'Tech & AI'], ['science', 'Science & space'], ['money', 'Money & world'], ['culture', 'Ideas & culture']];
@@ -221,23 +275,58 @@ export async function bitsView(root, modeArg) {
   root.classList.add('bits-view');
   let mode = modeArg || sessionStorage.getItem('pp.bitsMode') || 'for';
   const all = (await Promise.all([pool(), onThisDay(), wikiToday()])).flat();
-  const chips = h('div', { class: 'bits-modes', role: 'tablist' });
-  const randomBtn = h('button', { class: 'btn small primary bits-random', onclick: () => randomVideos(all) }, icon('dice-5'), 'Random video');
+  const byId = new Map(all.map(b => [b.id, b]));
+  const chips = h('div', { class: 'bits-modes', role: 'tablist', 'aria-label': 'Bits tabs' });
   const stats = h('div', { class: 'muted tiny bits-stats' });
-  const wildBtn = h('button', { class: 'btn small bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
+  const moodSeg = h('div', { class: 'mood-seg', role: 'group', 'aria-label': 'Mood' });
   const subs = h('div', { class: 'bits-subs', role: 'tablist', 'aria-label': 'Fresh sections' });
   // Daily goal ring: tap to change the goal. Topic button: narrow the feed to the fields you want right now.
   const goal = h('button', { class: 'goal-ring', title: 'Daily goal. Tap to change it.', onclick: () => {
     const opts = [5, 10, 15, 20, 30], next = opts[(opts.indexOf(goalOf()) + 1) % opts.length];
     store.update(s => { s.settings.bitsGoal = next; }); sfx.tap(); toast(`Daily goal: ${next} bits`); drawStats();
   } });
-  const topicBtn = h('button', { class: 'btn small bits-random topic-btn', onclick: () => openTopics(), 'aria-label': 'Choose topics' });
+  const topicBtn = h('button', { class: 'btn small topic-btn', onclick: () => openTopics(), 'aria-label': 'Choose topics' });
   const drawTopicBtn = () => {
     const names = [...topics].map(f => FIELDS[f].name);
     topicBtn.classList.toggle('on', topics.size > 0);
-    topicBtn.replaceChildren(icon('filter'), !names.length ? 'All topics' : names.length === 1 ? names[0] : `${names.length} topics`);
+    topicBtn.replaceChildren(icon('filter'), h('span', { class: 'tb-label' }, !names.length ? 'Topics' : names.length === 1 ? names[0] : `${names.length} topics`));
   };
-  const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('div', { class: 'row bits-title' }, h('h1', {}, 'Bits'), goal), h('div', { class: 'row' }, topicBtn, wildBtn, randomBtn)), chips, subs, stats);
+  const menuBtn = h('button', { class: 'btn small ghost bits-menu-btn', 'aria-label': 'More options', title: 'More options', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => openMenu() }, icon('dots'));
+  const head = h('div', { class: 'bits-head' },
+    h('div', { class: 'bits-bar' }, h('div', { class: 'bits-title' }, h('h1', {}, 'Bits'), goal), h('div', { class: 'bits-tools' }, topicBtn, menuBtn)),
+    chips, moodSeg, subs, stats);
+  // The ⋯ menu: reading comfort, layout, Browse, Wildcard, Random video and Desk mode in one place.
+  function openMenu() {
+    const lay = h('div', { class: 'menu-row', role: 'group', 'aria-label': 'Layout' });
+    const drawLay = () => lay.replaceChildren(h('span', { class: 'menu-label' }, 'Layout'), ...[['grid', 'layout-dashboard', 'Grid'], ['focus', 'cards', 'Focus']].map(([k, ic, label]) =>
+      h('button', { class: 'btn small ' + (layoutNow() === k ? 'primary' : 'ghost'), 'aria-pressed': String(layoutNow() === k), onclick: () => { setLayout(k); drawLay(); } }, icon(ic), label)));
+    drawLay();
+    const item = (ic, label, fn, key) => h('button', { class: 'menu-item', onclick: () => { close(); fn(); } }, icon(ic), h('span', {}, label), key ? h('kbd', {}, key) : null);
+    const body = h('div', { class: 'menu-body' },
+      h('div', { class: 'menu-row', role: 'group', 'aria-label': 'Reading comfort' }, h('span', { class: 'menu-label' }, 'Text'),
+        h('button', { class: 'btn small ghost', 'aria-label': 'Smaller text', onclick: () => bump(-0.08) }, 'A−'),
+        h('button', { class: 'btn small ghost', 'aria-label': 'Larger text', onclick: () => bump(0.08) }, 'A+'),
+        h('button', { class: 'btn small ghost', 'aria-label': 'High contrast', title: 'High contrast', onclick: () => { localStorage.setItem('pp.contrast', localStorage.getItem('pp.contrast') === '1' ? '0' : '1'); applyRead(); } }, icon('contrast'))),
+      lay,
+      item('layout-grid', 'Browse every section', openBrowse, '/'),
+      item('dice-5', 'Wildcard', async () => { const { surprise } = await import('./random.js'); surprise(); }),
+      item('player-play', 'Random video', () => randomVideos(all), 'V'),
+      item('device-desktop', 'Desk mode', () => { location.hash = '#/desk'; }));
+    const close = popSheet(menuBtn, body, 'Bits options');
+  }
+  // More ▾: the tabs that don't need to be on screen all the time, with their counts.
+  function openMore(btn) {
+    const list = h('div', { class: 'menu-body more-list' }, ...MORE.map(k => { const [, ic, label] = M[k], n = countOf({ mode: k }); return h('button', { class: 'menu-item' + (k === mode ? ' on' : ''), 'aria-current': k === mode ? 'true' : null, onclick: () => { close(); setMode(k); } }, icon(ic), h('span', {}, label), h('em', {}, String(n))); }));
+    const close = popSheet(btn, list, 'More tabs');
+  }
+  const setMode = k => { mode = k; sessionStorage.setItem('pp.bitsMode', k); start(); if (!reduceMotion()) feed.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); };
+  const drawMood = () => moodSeg.replaceChildren(h('span', { class: 'mood-label' }, 'Mood'), ...MOODS.map(([k, ic, label, tip]) =>
+    h('button', { class: 'mood-btn' + (mood === k ? ' on' : ''), 'aria-pressed': String(mood === k), title: tip, onclick: () => setMood(mood === k ? '' : k) }, icon(ic), label)));
+  const setMood = m => {
+    mood = m; m ? sessionStorage.setItem('pp.mood', m) : sessionStorage.removeItem('pp.mood');
+    layoutPick = null; sfx.tap(); musicMood(); drawLayout(); start();
+    if (!reduceMotion()) feed.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });
+  };
   function openTopics() {
     document.querySelector('.browse')?.remove();
     const pool = arrange(all, mode), count = f => pool.filter(b => b.field === f).length;
@@ -254,7 +343,11 @@ export async function bitsView(root, modeArg) {
     document.body.append(wrap); draw();
   }
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
-  root.append(head, feed);
+  const undoBtn = h('button', { class: 'btn ghost stack-undo', hidden: true, onclick: () => undo() }, icon('arrow-back-up'), 'Undo');
+  const gotBtn = h('button', { class: 'btn primary stack-got', onclick: () => stackAct(1) }, h('span', {}, 'Got it'), icon('arrow-right'));
+  const stackCtl = h('div', { class: 'stack-ctl', role: 'group', 'aria-label': 'Card stack' },
+    h('button', { class: 'btn stack-later', title: 'Later (←)', onclick: () => stackAct(-1) }, icon('arrow-left'), h('span', {}, 'Later')), undoBtn, gotBtn);
+  root.append(head, feed, stackCtl);
   // Masonry: every card claims as many 8px rows as its height needs, so cards of different heights pack with no gaps.
   const fit = el => { el.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((el.getBoundingClientRect().height + 14) / 8)); };
   const ro = new ResizeObserver(es => es.forEach(en => fit(en.target)));
@@ -262,7 +355,7 @@ export async function bitsView(root, modeArg) {
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(watch))).observe(feed, { childList: true });
   feed.addEventListener('click', e => {
     const card = e.target.closest('.bit');
-    if (!card || card.classList.contains('in-reader') || e.target.closest('button, a, input, textarea, select, audio, video, img, label, .gem-inline, .opts, .story-slide, .video-poster, .flip')) return;
+    if (!card || card.classList.contains('in-reader') || e.detail > 1 || Date.now() - (card._dragged || 0) < 400 || !getSelection().isCollapsed || e.target.closest('button, a, input, textarea, select, audio, video, img, label, .gem-inline, .opts, .story-slide, .video-poster, .flip')) return;
     openReader(card);
   });
   // Phones: swipe a card right for Got it, left for "later" (it stays as Still waiting). Vertical scrolling is untouched.
@@ -271,7 +364,7 @@ export async function bitsView(root, modeArg) {
     const NO = '.story-slide, .flip, input, textarea, select, audio, video, .video-poster, .gem-inline, .opts, a, button';
     feed.addEventListener('touchstart', e => {
       const c = e.target.closest('.bit');
-      if (!c || c.classList.contains('in-reader') || e.target.closest(NO) || innerWidth > 900) { card = null; return; }
+      if (!c || c.classList.contains('in-reader') || e.target.closest(NO) || innerWidth > 900 || isStack()) { card = null; return; }
       card = c; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; horiz = null;
     }, { passive: true });
     feed.addEventListener('touchmove', e => {
@@ -294,6 +387,95 @@ export async function bitsView(root, modeArg) {
     const nextCard = c => { let n = c.nextElementSibling; while (n && !n.classList.contains('bit')) n = n.nextElementSibling; n?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     if (!localStorage.getItem('pp.swipeTip') && matchMedia('(pointer: coarse)').matches) { localStorage.setItem('pp.swipeTip', '1'); setTimeout(() => toast('Tip: swipe a card right for Got it, left for later'), 2500); }
   }
+  // Phones: a long press on a card opens its action sheet (unless the press selected text).
+  {
+    let lp = null;
+    feed.addEventListener('touchstart', e => {
+      const c = e.target.closest('.bit'); clearTimeout(lp?.t);
+      if (!c || c.classList.contains('in-reader') || e.target.closest('button, a, input, textarea, select, audio, video, .flip, .story-slide')) { lp = null; return; }
+      const x = e.touches[0].clientX, y = e.touches[0].clientY;
+      lp = { x, y, t: setTimeout(() => { if (!getSelection().isCollapsed) return; c._dragged = Date.now(); buzz(10); cardSheet(c); }, 560) };
+    }, { passive: true });
+    feed.addEventListener('touchmove', e => { if (lp && Math.hypot(e.touches[0].clientX - lp.x, e.touches[0].clientY - lp.y) > 10) { clearTimeout(lp.t); lp = null; } }, { passive: true });
+    feed.addEventListener('touchend', () => { clearTimeout(lp?.t); lp = null; });
+    feed.addEventListener('contextmenu', e => { const c = e.target.closest('.bit'); if (c && matchMedia('(pointer: coarse)').matches && getSelection().isCollapsed && !e.target.closest('a, img')) e.preventDefault(); });
+  }
+  // Focus layout is a card stack: the top card with two peeking behind it. Drag right for Got it, left for Later
+  // (back of the deck, still waiting). Only a mostly horizontal drag counts, so scrolling a long card never swipes.
+  const isStack = () => root.dataset.layout === 'focus';
+  const topCard = () => feed.querySelector(':scope > .bit');
+  let lastAct = null, undoT = 0, drag = null;
+  const syncStack = () => {
+    const cs = [...feed.querySelectorAll(':scope > .bit')];
+    cs.forEach((c, i) => { if (isStack() && i > 0) c.setAttribute('inert', ''); else c.removeAttribute('inert'); });
+    if (!isStack()) return;
+    if (cs.length < 5) more(6);
+    const c = topCard();
+    const due = c && isDue(stateOf(c.dataset.id)), done = c?.classList.contains('is-done');
+    gotBtn.firstChild.textContent = !c ? 'Got it' : c.classList.contains('bit-pin') || done ? 'Next' : due ? 'Remembered' : 'Got it';
+    gotBtn.disabled = !c; stackCtl.querySelector('.stack-later').disabled = !c || cs.length < 2;
+    if (c && !c.querySelector(':scope > .swipe-tags')) c.append(h('div', { class: 'swipe-tags', 'aria-hidden': 'true' }, h('span', { class: 'sw-got' }, icon('check'), due ? 'Remembered' : 'Got it'), h('span', { class: 'sw-later' }, icon('clock'), 'Later')));
+  };
+  const fling = (c, dir, after) => {
+    if (reduceMotion()) { after(); return; }
+    c.style.transition = 'transform .26s ease-in, opacity .26s'; c.style.transform = `translateX(${dir * 115}%) rotate(${dir * 9}deg)`; c.style.opacity = '0';
+    setTimeout(after, 250);
+  };
+  const resetCard = c => { c.style.transition = ''; c.style.transform = ''; c.style.opacity = ''; c.style.removeProperty('--got'); c.style.removeProperty('--later'); c.classList.remove('dragging'); };
+  function stackAct(dir) {
+    const c = topCard(); if (!c || c._busy) return;
+    if (dir < 0 && feed.querySelectorAll(':scope > .bit').length < 2) { resetCard(c); return; }
+    c._busy = true;
+    const snap = JSON.stringify(store.get()), pin = c.classList.contains('bit-pin');
+    if (dir > 0 && !pin && !c.classList.contains('is-done')) c._finish?.();
+    if (dir < 0) { if (!pin) noteSeen(c.dataset.id); buzz(5); sfx.tap(); }
+    fling(c, dir, () => {
+      c._busy = false; resetCard(c);
+      if (dir > 0) c.remove(); else feed.append(c);
+      lastAct = { id: c.dataset.id, el: c, dir, snap: dir > 0 && !pin ? snap : null };
+      undoBtn.hidden = false; clearTimeout(undoT); undoT = setTimeout(() => { undoBtn.hidden = true; lastAct = null; }, 4000);
+      syncStack(); drawStats(); scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    });
+  }
+  function undo() {
+    if (!lastAct) return;
+    const { id, el, dir, snap } = lastAct; lastAct = null; undoBtn.hidden = true; clearTimeout(undoT);
+    if (snap) store.update(s => { const o = JSON.parse(snap); for (const k of Object.keys(s)) if (!(k in o)) delete s[k]; Object.assign(s, o); });
+    const b = byId.get(id) || PINS.find(p => p.id === id);
+    const fresh = dir > 0 && b ? mk(b) : el;
+    feed.prepend(fresh); sfx.tap(); syncStack(); drawStats();
+  }
+  feed.addEventListener('dragstart', e => { if (isStack()) e.preventDefault(); });
+  feed.addEventListener('pointerdown', e => {
+    if (!isStack() || e.button > 0) return;
+    const c = e.target.closest('.bit');
+    if (!c || c !== topCard() || c._busy || e.target.closest('input, textarea, select, audio, video, .story-slide, .gem-inline')) return;
+    drag = { c, x: e.clientX, y: e.clientY, dx: 0, horiz: null, id: e.pointerId };
+  });
+  const onMove = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y, c = drag.c;
+    if (drag.horiz === null) {
+      if (Math.abs(dx) + Math.abs(dy) < 10) return;
+      drag.horiz = Math.abs(dx) > Math.abs(dy) * 1.6;
+      if (!drag.horiz) { drag = null; return; }
+      try { c.setPointerCapture(e.pointerId); } catch { }
+      c.classList.add('dragging'); getSelection()?.removeAllRanges();
+    }
+    drag.dx = dx; c.style.transition = 'none';
+    c.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`;
+    c.style.setProperty('--got', Math.max(0, Math.min(1, dx / 110)).toFixed(2)); c.style.setProperty('--later', Math.max(0, Math.min(1, -dx / 110)).toFixed(2));
+  };
+  const onUp = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { c, dx, horiz } = drag; drag = null;
+    if (!horiz) return;
+    c._dragged = Date.now();
+    if (Math.abs(dx) > Math.min(130, c.offsetWidth * 0.28)) stackAct(dx > 0 ? 1 : -1);
+    else { c.style.transition = 'transform .25s ease'; c.style.transform = ''; c.style.removeProperty('--got'); c.style.removeProperty('--later'); c.classList.remove('dragging'); }
+  };
+  addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp);
+  feed.addEventListener('click', e => { const c = e.target.closest('.bit'); if (c && Date.now() - (c._dragged || 0) < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
   // Reels-style navigation: up/down buttons on the laptop, and the arrow keys or J and K.
   const cards = () => [...feed.querySelectorAll('.bit')];
   const current = () => { const mid = innerHeight / 2; let best = 0, bd = Infinity; cards().forEach((c, i) => { const r = c.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; };
@@ -303,6 +485,11 @@ export async function bitsView(root, modeArg) {
     if (!root.isConnected) { removeEventListener('keydown', onReelKey); return; }
     if (e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === '/') { e.preventDefault(); openBrowse(); return; }
+    if (isStack()) {
+      if (document.querySelector('.reader, .pop-wrap, .lightbox, .browse')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); stackAct(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stackAct(-1); } else if (e.key === 'u' && lastAct) undo();
+      return;
+    }
     if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); step(1); } else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); step(-1); }
   };
   addEventListener('keydown', onReelKey);
@@ -334,7 +521,7 @@ export async function bitsView(root, modeArg) {
     const fs = freshSub, as = aiSub;
     if (d.mode === 'fresh') freshSub = d.sub || 'all';
     if (d.mode === 'ai') aiSub = d.sub || 'all';
-    try { return arrange(all, d.mode).filter(byTopic).length; } finally { freshSub = fs; aiSub = as; }
+    try { return arrange(all, d.mode).filter(byTopic).filter(byMood).length; } finally { freshSub = fs; aiSub = as; }
   };
   function openBrowse() {
     document.querySelector('.browse')?.remove();
@@ -363,21 +550,11 @@ export async function bitsView(root, modeArg) {
   const applyRead = () => { document.documentElement.style.setProperty('--read-scale', String(+localStorage.getItem('pp.readScale') || 1)); document.documentElement.toggleAttribute('data-contrast', localStorage.getItem('pp.contrast') === '1'); };
   applyRead();
   const bump = d => { localStorage.setItem('pp.readScale', Math.min(1.4, Math.max(0.85, (+localStorage.getItem('pp.readScale') || 1) + d)).toFixed(2)); applyRead(); };
-  // Two layouts with the same polish: Grid (many compact cards at once) and Focus (one large, calm reading column).
-  const layoutCtl = h('div', { class: 'read-ctl layout-ctl', role: 'group', 'aria-label': 'Layout' });
-  const drawLayout = () => {
-    const cur = localStorage.getItem('pp.layout') === 'focus' ? 'focus' : 'grid';
-    root.dataset.layout = cur;
-    layoutCtl.replaceChildren(...[['grid', 'layout-dashboard', 'Grid: many cards at once'], ['focus', 'layout-rows', 'Focus: one large card at a time']].map(([k, ic, label]) =>
-      h('button', { class: 'btn small ' + (cur === k ? 'primary' : 'ghost'), 'aria-label': label, 'aria-pressed': String(cur === k), title: label, onclick: () => { localStorage.setItem('pp.layout', k); drawLayout(); } }, icon(ic))));
-  };
-  drawLayout();
-  head.firstChild.lastChild.prepend(layoutCtl);
-  head.firstChild.lastChild.prepend(h('div', { class: 'read-ctl', role: 'group', 'aria-label': 'Reading comfort' },
-    h('button', { class: 'btn small ghost', 'aria-label': 'Smaller text', title: 'Smaller text', onclick: () => bump(-0.08) }, 'A−'),
-    h('button', { class: 'btn small ghost', 'aria-label': 'Larger text', title: 'Larger text', onclick: () => bump(0.08) }, 'A+'),
-    h('button', { class: 'btn small ghost', 'aria-label': 'High contrast', title: 'High contrast', onclick: () => { localStorage.setItem('pp.contrast', localStorage.getItem('pp.contrast') === '1' ? '0' : '1'); applyRead(); } }, icon('contrast'))));
-  head.firstChild.lastChild.prepend(h('button', { class: 'btn small bits-random', onclick: openBrowse, 'aria-label': 'Browse all sections (press /)', title: 'Press /' }, icon('layout-grid'), 'Browse'));
+  // Two layouts: Grid (many compact cards at once) and Focus (a card stack, one at a time). Deep mood defaults to Focus.
+  let layoutPick = null;
+  const layoutNow = () => layoutPick || (mood === 'deep' ? 'focus' : localStorage.getItem('pp.layout') === 'focus' ? 'focus' : 'grid');
+  const setLayout = k => { if (mood === 'deep') layoutPick = k; else localStorage.setItem('pp.layout', k); drawLayout(); scrollTo({ top: 0 }); sfx.tap(); };
+  const drawLayout = () => { root.dataset.layout = layoutNow(); root.dataset.mood = mood; syncStack(); };
   let deck = [], io = null, onScroll = null;
 
   const drawStats = () => {
@@ -389,23 +566,40 @@ export async function bitsView(root, modeArg) {
     goal.setAttribute('aria-label', `${n} of ${g} bits today. Tap to change the daily goal.`);
     goal.innerHTML = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="gr-bg"/><circle cx="18" cy="18" r="15.5" class="gr-fg" stroke-dasharray="${(pct * 97.4).toFixed(1)} 97.4"/></svg><span>${n >= g ? '✓' : n}</span><em>${n >= g ? 'Goal hit' : `of ${g} today`}</em>`;
   };
-  const drawChips = () => chips.replaceChildren(...MODES.map(([k, ic, label]) => h('button', { class: 'chip-btn' + (k === mode ? ' on' : ''), role: 'tab', 'aria-selected': k === mode, onclick: () => { mode = k; sessionStorage.setItem('pp.bitsMode', k); start(); } }, icon(ic), label)));
+  const drawChips = () => {
+    const dueN = arrange(all, 'review').filter(byTopic).length;
+    const tab = k => { const [, ic, label] = M[k]; return h('button', { class: 'chip-btn' + (k === mode ? ' on' : ''), role: 'tab', 'aria-selected': String(k === mode), onclick: () => setMode(k) }, icon(ic), h('span', {}, label),
+      k === 'review' && dueN ? h('b', { class: 'tab-badge', 'aria-label': `${dueN} due` }, dueN > 99 ? '99+' : String(dueN)) : null); };
+    const inMore = MORE.includes(mode);
+    const moreBtn = h('button', { class: 'chip-btn more-tab' + (inMore ? ' on' : ''), 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => openMore(moreBtn) }, inMore ? icon(M[mode][1]) : null, h('span', {}, inMore ? M[mode][2] : 'More'), icon('chevron-down'));
+    chips.replaceChildren(...PRIMARY.map(tab), moreBtn);
+  };
 
   const drawSubs = () => {
     const groups = mode === 'fresh' ? FRESH_GROUPS : mode === 'ai' ? AI_GROUPS : null, cur = mode === 'fresh' ? freshSub : aiSub;
     subs.hidden = !groups;
     subs.replaceChildren(...(groups ? groups.map(([k, label]) => h('button', { class: 'sub-btn' + (k === cur ? ' on' : ''), role: 'tab', 'aria-selected': k === cur, onclick: () => { if (mode === 'fresh') { freshSub = k; sessionStorage.setItem('pp.freshSub', k); } else { aiSub = k; sessionStorage.setItem('pp.aiSub', k); } start(); } }, label)) : []));
   };
-  function start() {
-    drawChips(); drawSubs(); drawStats();
-    io?.disconnect(); feed.replaceChildren(); scrollTo({ top: 0 });
-    deck = arrange(all, mode).filter(byTopic);
+  const build = () => {
+    let d = arrange(all, mode).filter(byTopic).filter(byMood);
+    if (mood === 'quick') d = [...d.filter(b => b.pinned || estSecs(b) <= 60), ...d.filter(b => !b.pinned && estSecs(b) > 60)];
+    if (mood === 'play' && !['review', 'saved'].includes(mode)) d = [...PINS, ...d];
+    return d;
+  };
+  function start(restore) {
+    drawChips(); drawSubs(); drawStats(); drawMood();
+    io?.disconnect(); feed.replaceChildren(); if (!restore) scrollTo({ top: 0 });
+    lastAct = null; undoBtn.hidden = true;
+    deck = build();
+    if (restore) { const ids = new Set(restore.ids); deck = [...restore.ids.map(id => byId.get(id) || PINS.find(p => p.id === id)).filter(Boolean), ...deck.filter(b => !ids.has(b.id))]; }
     drawTopicBtn();
     if (!deck.length) {
       feed.append(h('div', { class: 'card center bits-empty' }, icon(mode === 'review' ? 'mood-happy' : 'bookmark'),
         h('p', {}, mode === 'review' ? 'Nothing to review right now. Finished bits come back here on a spaced schedule.' : mode === 'saved' ? 'Nothing saved yet. Tap the bookmark on any bit to keep it here.'
-          : topics.size ? 'Nothing left here for the topics you picked. Try another tab or widen the topics.' : (TYPES[mode] && !all.some(b => TYPES[mode].includes(b.type))) ? 'Coming soon: this mode is being stocked.' : 'You’ve finished everything in this mode. New bits arrive every week.'),
-        topics.size ? h('button', { class: 'btn small', onclick: () => { topics.clear(); localStorage.setItem('pp.topics', '[]'); start(); } }, icon('filter-off'), 'Show all topics') : null));
+          : mood ? `Nothing in ${M[mode][2]} fits the ${mood} mood right now.` : topics.size ? 'Nothing left here for the topics you picked. Try another tab or widen the topics.' : (TYPES[mode] && !all.some(b => TYPES[mode].includes(b.type))) ? 'Coming soon: this mode is being stocked.' : 'You’ve finished everything in this mode. New bits arrive every week.'),
+        h('div', { class: 'row center-row' }, mood ? h('button', { class: 'btn small primary', onclick: () => setMood('') }, icon('x'), 'Clear mood') : null,
+          topics.size ? h('button', { class: 'btn small', onclick: () => { topics.clear(); localStorage.setItem('pp.topics', '[]'); start(); } }, icon('filter-off'), 'Show all topics') : null)));
+      syncStack();
       return;
     }
     io = new IntersectionObserver(entries => entries.forEach(en => {
@@ -413,17 +607,21 @@ export async function bitsView(root, modeArg) {
       if (en.isIntersecting && en.intersectionRatio > .6) el._t = setTimeout(() => { noteSeen(el.dataset.id); }, 1500);
       else clearTimeout(el._t);
     }), { threshold: [0, .6] });
-    more(10);
+    more(restore ? Math.max(10, restore.ids.length) : 10);
+    syncStack();
   }
   function more(n = 8) {
     for (let k = 0; k < n; k++) {
-      if (!deck.length) { if (mode === 'for') deck = arrange(all, mode).filter(byTopic).filter(b => !feed.querySelector(`[data-id="${CSS.escape(b.id)}"]`)); if (!deck.length) return; }
-      const b = deck.shift();
-      const el = render(b, () => { drawStats(); });
-      el.dataset.id = b.id; feed.append(el); io.observe(el);
+      if (!deck.length) { if (mode === 'for') deck = build().filter(b => b.type !== 'pin' && !feed.querySelector(`[data-id="${CSS.escape(b.id)}"]`)); if (!deck.length) return; }
+      feed.append(mk(deck.shift()));
     }
   }
-  onScroll = () => { if (!feed.isConnected) { removeEventListener('scroll', onScroll); return; } if (scrollY + innerHeight * 3 > document.documentElement.scrollHeight) more(6); };
+  function mk(b) {
+    const el = b.type === 'pin' ? pinBit(b) : render(b, () => { drawStats(); if (isStack()) syncStack(); });
+    el.dataset.id = b.id; if (b.type !== 'pin') io?.observe(el);
+    return el;
+  }
+  onScroll = () => { if (!feed.isConnected) { removeEventListener('scroll', onScroll); return; } if (!isStack() && scrollY + innerHeight * 3 > document.documentElement.scrollHeight) more(6); };
   addEventListener('scroll', onScroll, { passive: true });
   const onKey = e => {
     if (!feed.isConnected) { removeEventListener('keydown', onKey); return; }
@@ -433,8 +631,16 @@ export async function bitsView(root, modeArg) {
     if (k === 'v') randomVideos(all);
   };
   addEventListener('keydown', onKey);
-  start();
-  return () => { io?.disconnect(); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); root.classList.remove('bits-view'); };
+  const feedKey = () => [mode, [...topics].sort().join(','), mood, freshSub, aiSub].join('|');
+  const back = lastFeed && lastFeed.key === feedKey() && Date.now() - lastFeed.t < 30 * 60 * 1000 ? lastFeed : null;
+  lastFeed = null;
+  drawLayout(); musicMood();
+  start(back);
+  if (back) root._afterShow = () => { const go = () => scrollTo({ top: back.y }); requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 200); };
+  return () => {
+    lastFeed = { key: feedKey(), ids: [...feed.querySelectorAll(':scope > .bit')].map(e => e.dataset.id).filter(Boolean), y: scrollY, t: Date.now() };
+    removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); removeEventListener('keydown', onReelKey);
+    document.querySelector('.pop-wrap')?._close?.(); io?.disconnect(); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); root.classList.remove('bits-view'); };
 }
 
 // Random video: a shuffled, unwatched-first stream of the best short videos, autoplaying full screen.
@@ -450,16 +656,16 @@ async function randomVideos(all) {
 // ---------- Rendering ----------
 function shell(b, kind, ic, onDone, ...body) {
   const s = stateOf(b.id), due = isDue(s);
-  const tag = due ? h('span', { class: 'bit-tag review' }, icon('repeat'), 'Review') : s?.seen && !s?.done ? h('span', { class: 'bit-tag wait' }, icon('hourglass'), 'Still waiting for you') : h('span', { class: 'bit-tag new' }, 'New');
+  const tag = due ? h('span', { class: 'bit-status review' }, 'Review') : s?.seen && !s?.done ? h('span', { class: 'bit-status wait' }, 'Still waiting') : h('span', { class: 'bit-status new' }, 'New');
   const saved = !!(store.get().savedBits || {})[b.id];
   const save = h('button', { class: 'btn ghost bit-act' + (saved ? ' on' : ''), 'aria-label': 'Save', onclick: e => {
     const on = !(store.get().savedBits || {})[b.id];
     store.update(x => { x.savedBits ||= {}; if (on) x.savedBits[b.id] = todayKey(); else delete x.savedBits[b.id]; });
-    e.currentTarget.classList.toggle('on', on); sfx.tap(); buzz(6); toast(on ? 'Saved' : 'Removed from saved');
+    save.classList.toggle('on', on); art.classList.toggle('is-saved', on); sfx.tap(); buzz(6); toast(on ? 'Saved' : 'Removed from saved');
   } }, icon('bookmark'));
   const say = readAloudButton(() => contentText(art.querySelector('.bit-body')), 'Read aloud'); say.classList.add('bit-act');
   const ask = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this bit', onclick: e => { const bit = e.currentTarget.closest('.bit'); toggleInline(bit, () => bit.querySelector('.bit-body')?.innerText || '', { inside: true }); } }, icon('sparkles'));
-  const art = h('article', { class: `bit bit-${b.type}` + (s?.done && !due ? ' is-done' : ''), style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } });
+  const art = h('article', { class: `bit bit-${b.type}` + (s?.done && !due ? ' is-done' : '') + (saved ? ' is-saved' : ''), style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } });
   const footer = h('div', { class: 'bit-foot row' });
   // After Got it, one tap keeps a bit out of review (for things you don't need to see again). Undo is always one tap away.
   const reviewToggle = () => {
@@ -485,9 +691,11 @@ function shell(b, kind, ic, onDone, ...body) {
   const expand = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Open in reader', title: 'Open in full-screen reader', onclick: () => openReader(art) }, icon('arrows-maximize'));
   const bodyEl = h('div', { class: 'bit-body stack' }, ...body);
   const words = (bodyEl.textContent || '').trim().split(' ').length, secs = Math.max(10, Math.round(words / 3.3));
-  const readTime = h('span', { class: 'bit-time muted tiny', title: 'Estimated reading time' }, icon('clock'), secs < 90 ? `${secs} s` : `${Math.round(secs / 60)} min`);
+  const readTime = h('span', { class: 'bit-time', title: 'Estimated reading time' }, b.type === 'video' && b.v?.mins ? `${b.v.mins} min` : secs < 90 ? `${secs} s` : `${Math.round(secs / 60)} min`);
   const more = h('button', { class: 'btn ghost small bit-more', onclick: () => { const on = art.classList.toggle('open'); more.textContent = on ? 'Show less' : 'Show more'; } }, 'Show more');
-  art.append(h('div', { class: 'bit-top row' }, h('span', { class: 'bit-kind' }, icon(ic), kind), fieldChip(b.field), tag, readTime, h('div', { class: 'bit-side' }, save, say, ask, expand)), bodyEl, footer);
+  const dots = h('button', { class: 'btn ghost bit-dots', 'aria-label': 'Card actions', 'aria-haspopup': 'dialog', onclick: () => cardSheet(art) }, icon('dots'));
+  const meta = h('div', { class: 'bit-meta' }, FIELDS[b.field] ? h('span', { class: 'bit-field' }, FIELDS[b.field].name) : null, tag, readTime);
+  art.append(h('div', { class: 'bit-top' }, h('span', { class: 'bit-kind' }, icon(ic), kind), h('div', { class: 'bit-side' }, save, say, ask, expand), dots), meta, bodyEl, footer);
   footer.append(more);
   // Long text cards show a preview with a fade; quizzes, flashcards and videos always show in full.
   requestAnimationFrame(() => requestAnimationFrame(() => { if (bodyEl.scrollHeight > 232 && !['spark', 'card', 'video', 'story'].includes(b.type)) art.classList.add('clamped'); else more.hidden = true; }));
@@ -530,11 +738,11 @@ function openReader(card) {
   };
   // Settings, remembered on this device. Defaults follow common reading research.
   const DEF = { theme: 'night', font: 'sans', space: 'normal', focus: '0' };
-  const pref = k => localStorage.getItem('pp.r.' + k) || DEF[k];
+  const pref = k => k === 'focus' && mood === 'deep' && !sessionStorage.getItem('pp.r.focus') ? '1' : (k === 'focus' && sessionStorage.getItem('pp.r.focus')) || localStorage.getItem('pp.r.' + k) || DEF[k];
   const apply = () => { for (const k of Object.keys(DEF)) wrap.dataset['r' + k] = pref(k); };
   const seg = (k, label, opts) => {
     const box = h('div', { class: 'rseg', role: 'group', 'aria-label': label });
-    const draw = () => box.replaceChildren(h('span', { class: 'rlabel' }, label), ...opts.map(([v, text]) => h('button', { class: 'btn small ' + (pref(k) === v ? 'primary' : 'ghost'), 'aria-pressed': String(pref(k) === v), onclick: () => { localStorage.setItem('pp.r.' + k, v); apply(); draw(); fit(); } }, text)));
+    const draw = () => box.replaceChildren(h('span', { class: 'rlabel' }, label), ...opts.map(([v, text]) => h('button', { class: 'btn small ' + (pref(k) === v ? 'primary' : 'ghost'), 'aria-pressed': String(pref(k) === v), onclick: () => { localStorage.setItem('pp.r.' + k, v); if (k === 'focus') sessionStorage.setItem('pp.r.focus', v); apply(); draw(); fit(); } }, text)));
     draw(); return box;
   };
   const scale = d => { const v = Math.min(1.5, Math.max(0.85, (+localStorage.getItem('pp.readScale') || 1) + d)); localStorage.setItem('pp.readScale', v.toFixed(2)); document.documentElement.style.setProperty('--read-scale', String(v)); fit(); };
@@ -592,9 +800,30 @@ function openReader(card) {
   fit(); setTimeout(fit, 120); setTimeout(fit, 500);
 }
 
-function openLightbox(src) {
-  const box = h('div', { class: 'lightbox', role: 'dialog', 'aria-label': 'Image', onclick: () => box.remove() }, h('img', { src, alt: '' }), h('button', { class: 'btn small lightbox-x', 'aria-label': 'Close' }, '✕'));
-  document.body.append(box);
+const zoomImg = e => { e.stopPropagation(); const { items, index } = collectFeedImages(e.currentTarget); openLightbox(items, index); };
+
+// Phones: every card action in one sheet (also opened by a long press). The reader bar keeps all of them too.
+function cardSheet(art) {
+  const press = sel => () => art.querySelector(sel)?.click();
+  const saved = art.classList.contains('is-saved');
+  const item = (ic, label, fn) => h('button', { class: 'menu-item', onclick: () => { close(); fn(); } }, icon(ic), h('span', {}, label));
+  const title = art.querySelector('.bit-big')?.textContent?.trim();
+  const body = h('div', { class: 'menu-body' }, title ? h('p', { class: 'sheet-title' }, title.length > 90 ? title.slice(0, 88) + '…' : title) : null,
+    item(saved ? 'bookmark-off' : 'bookmark', saved ? 'Remove from saved' : 'Save', press('.bit-side .bit-act[aria-label="Save"]')),
+    item('volume', 'Listen', press('.bit-side .bit-act[aria-label="Read aloud"]')),
+    item('sparkles', 'Ask Gemini', press('.bit-side .bit-act[aria-label^="Ask Gemini"]')),
+    item('arrows-maximize', 'Open in reader', () => openReader(art)));
+  const close = popSheet(art.querySelector('.bit-dots'), body, 'Card actions');
+}
+// Play mood pins the daily puzzle and the brain gym first.
+function pinBit(b) {
+  const daily = b.id === 'pin:daily';
+  const status = h('p', { class: 'muted small' }, daily ? 'One small puzzle a day. Keep the streak going.' : 'Bit grid, gate keeper, dual n-back, hex sprint, estimate it, spot the bug.');
+  if (daily) import('./brain.js').then(m => { if (m.dailyDoneToday?.()) status.textContent = 'Solved today. Come back tomorrow for the next one.'; }).catch(() => { });
+  return h('article', { class: 'bit bit-pin', style: { '--hue': 'var(--accent)' } },
+    h('div', { class: 'bit-top' }, h('span', { class: 'bit-kind' }, icon(daily ? 'calendar-star' : 'brain'), daily ? 'Daily puzzle' : 'Brain gym')),
+    h('div', { class: 'bit-body stack' }, h('p', { class: 'bit-big' }, daily ? 'Today’s puzzle is ready' : 'Train a skill in two minutes'), status,
+      h('a', { class: 'btn primary', href: daily ? '#/brain/daily' : '#/brain' }, icon('player-play'), daily ? 'Play today’s puzzle' : 'Open the brain gym')));
 }
 
 function render(b, onDone) {
@@ -617,7 +846,7 @@ function render(b, onDone) {
     case 'otd': {
       const p = b.e.pages?.[0];
       el = shell(b, 'On this day', 'calendar-event', onDone, h('div', { class: 'bit-year' }, String(b.e.year)),
-        p?.thumbnail ? h('img', { class: 'bit-img', src: p.thumbnail.source, alt: '', loading: 'lazy' }) : null,
+        p?.thumbnail ? h('img', { class: 'bit-img', src: p.thumbnail.source, alt: '', loading: 'lazy', onclick: zoomImg }) : null,
         h('p', { class: 'bit-big' }, b.e.text), p ? h('a', { href: p.content_urls?.mobile?.page || p.content_urls?.desktop?.page, target: '_blank', rel: 'noopener', class: 'small' }, icon('external-link'), ` ${p.normalizedtitle || p.title} on Wikipedia`) : null,
         h('p', { class: 'muted tiny' }, 'From Wikipedia’s “On this day”'));
       break;
@@ -629,11 +858,11 @@ function render(b, onDone) {
       wikiSummary(b.w.t).then(s => {
         if (!s) { body.textContent = ''; return; }
         title.textContent = s.title; body.textContent = s.extract;
-        if (s.thumbnail?.source) img.append(h('img', { class: 'bit-img', src: s.thumbnail.source, alt: '', loading: 'lazy' }));
+        if (s.thumbnail?.source) img.append(h('img', { class: 'bit-img', src: s.thumbnail.source, alt: s.title || '', loading: 'lazy', onclick: zoomImg }));
       });
       break;
     }
-    case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: b.a.title || '', loading: 'lazy', title: 'Tap to view full screen', onclick: e => openLightbox(e.currentTarget.src) }) : null,
+    case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: b.a.title || '', loading: 'lazy', title: 'Tap to view full screen', onclick: zoomImg }) : null,
       h('p', { class: 'bit-big' }, b.a.title), (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.note ? h('p', { class: 'muted tiny bit-note' }, icon(b.a.kind === 'Trending on Wikipedia' ? 'trending-up' : 'info-circle'), ' ', b.a.note) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
       h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`)); break;
     case 'note': {
