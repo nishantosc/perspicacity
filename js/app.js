@@ -13,7 +13,7 @@ const surprise = async () => (await import('./views/random.js')).surprise();
 import { showSplash } from './splash.js';
 import { startMusic, stopMusic, musicPlaying } from './music.js';
 import { period } from './fx.js';
-import { startSky, xpPop, levelUp, badgeToast } from './fx.js';
+import { startSky, xpPop, levelUp, badgeToast, confetti, sfx } from './fx.js';
 import { checkBadges, noteTimeOfDay } from './game.js';
 
 const routes = [
@@ -95,6 +95,21 @@ musicBtn?.addEventListener('click', () => { if (musicPlaying()) stopMusic(); els
 setInterval(drawMusic, 3000);
 document.getElementById('dice')?.addEventListener('click', surprise);
 addEventListener('keydown', e => { if (e.key === 'r' && !e.target.closest?.('input, textarea, select') && !e.ctrlKey && !e.metaKey && !e.altKey) surprise(); });
+// A little secret: the classic up-up-down-down code starts a party for a few seconds.
+{
+  const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let at = 0;
+  addEventListener('keydown', e => {
+    if (e.target.closest?.('input, textarea, select')) return;
+    at = e.key === code[at] ? at + 1 : e.key === code[0] ? 1 : 0;
+    if (at < code.length) return;
+    at = 0; sfx.level(); toast('Party mode! You found the secret.');
+    document.body.classList.add('party');
+    [0, 400, 800, 1200].forEach((t, i) => setTimeout(() => confetti(120, innerWidth * (0.2 + 0.2 * i), innerHeight * 0.3), t));
+    setTimeout(() => document.body.classList.remove('party'), 6000);
+    if (!store.get().secretFound) store.update(s => { s.secretFound = true; s.xp += 25; });
+  });
+}
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); window.__installPrompt = e; });
 startSky();
 setInterval(() => { applyTheme(); }, 5 * 60 * 1000); // follow the sky as the day moves on

@@ -81,5 +81,9 @@ export const FIELDS = {
   health: { name: 'Health', icon: 'heartbeat', hue: 'var(--f-health)' },
   philosophy: { name: 'Philosophy', icon: 'scale', hue: 'var(--f-philosophy)' },
   design: { name: 'Design', icon: 'palette', hue: 'var(--f-design)' },
+  physics: { name: 'Physics', icon: 'atom', hue: 'var(--f-physics)' },
+  hardware: { name: 'Hardware', icon: 'cpu-2', hue: 'var(--f-hardware)' },
+  startups: { name: 'Startups', icon: 'briefcase', hue: 'var(--f-startups)' },
+  robotics: { name: 'Robotics', icon: 'robot', hue: 'var(--f-robotics)' },
 };
 export const fieldChip = f => h('span', { class: 'chip', style: { background: 'color-mix(in srgb, ' + (FIELDS[f]?.hue || 'var(--accent)') + ' 16%, transparent)', color: 'color-mix(in srgb, ' + (FIELDS[f]?.hue || 'var(--accent)') + ' 55%, var(--text))' } }, icon(FIELDS[f]?.icon || 'point'), FIELDS[f]?.name || f);

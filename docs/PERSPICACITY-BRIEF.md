@@ -1,6 +1,6 @@
 # Perspicacity: the brief
 
-*Updated 2026-12-04. A short, feature-level overview for anyone (human or AI) picking up the project.*
+*Updated 2026-12-07. A short, feature-level overview for anyone (human or AI) picking up the project.*
 
 ---
 
@@ -21,7 +21,7 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 - **4,400+ hand-written bits** across **17 fields**: sparks (fact plus quiz), stories, rabbit holes, short videos, flashcards, landmark papers as stories, investigations (real disasters as detective cases), toys and games, and 100 timeline moments.
 - **364 daily missions** across 16 tracks, plus a curated library of books, podcasts, blogs, talks and 127 YouTube channels.
 - **49 live feeds** (NASA, Merriam-Webster Word of the Day, Atlas Obscura, Smithsonian, Nautilus, Finshots, Ars Technica, arXiv, TechCrunch and more).
-- **A nightly AI factory** that adds 30 to 55 new bits a night, fact-checked by a second pass, de-duplicated, labelled as AI-written, with a Report button.
+- **A nightly AI factory** that adds 30 to 55 new bits a night, fact-checked by a second pass, de-duplicated, labelled as AI-written, with a Report button. It now also writes **Connections**: one bit linking two facts from different fields (its own section in AI-made).
 
 ## The experience
 
@@ -33,12 +33,16 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 - *For you* is the original mix, with today's **Fact of the moment** pinned first as a normal card and the latest Word of the Day.
 - *Fresh* has the live feeds, newest first, in sections. *AI-made* holds everything the factory wrote, in topic sections. *Images* holds NASA and picture-of-the-day items. *Words* holds word-of-the-day items.
 - Every card has Save, Read aloud, Ask Gemini, open full screen, and **Got it**. Tapping Got it removes the card from your feed, and it returns later as a spaced review. Cards you skip stay as "Still waiting for you".
+- After Got it, **Don't review** keeps a bit out of review for good (undo is one tap; Settings shows how many and can bring them all back). Review cards also have **Stop reviewing**.
+- **Topics** filter: narrow any tab to one or several of the 17 fields, with live counts. Remembered on the device.
+- **Daily goal ring** next to the title (5 to 30 bits, tap to change): fills as you tap Got it, celebrates with confetti and +15 XP. Three Got its in quick succession show a **Combo** counter. Flashcards flip over like real cards.
+- **Wikipedia today** (in Fresh, plus the featured article in For you): today's featured article, picture of the day, In the news, and the most-read articles, human-written and fresh daily, a counterweight to the AI-made tab.
 - **Two layouts:** Grid (several columns, cards pack with no gaps) and Focus (one calm column with ↑/↓ and J/K stepping on wide screens).
 - **Browse and search** to jump to any section; a Wildcard and Random video for serendipity.
 
 **Full-screen reader:** tap a card to open it over a darkened, blurred background. A fixed bottom bar always stays reachable, with previous, next, Got it, read aloud and settings. It offers reading themes, fonts, spacing, a focus mode, fit-to-screen text and a two-column mode, plus progress and time left. Swipe or use keys to move between cards.
 
-**Looks (new):** switch the whole app from the palette icon in the top bar or in Settings. **Sky** (living time-of-day sky, the default), **Mono** (pure black and white with slow drifting light), **Paper** (warm light for long reading), **Ember** (warm dark with rising glow) and **Deep sea** (deep blue with slow waves). The choice is remembered and applied instantly with no flash. Glass-style cards, readable contrast in dark and light, and text-size and contrast controls.
+**Looks:** switch the whole app from the palette icon in the top bar or in Settings. **Sky** (living time-of-day sky, the default), **Mono** (pure black and white with slow drifting light), **Paper** (warm light for long reading), **Ember** (warm dark with rising glow), **Deep sea** (deep blue with slow waves), **Aurora** (northern lights over a starry night), **Forest** (deep green with fireflies), **Terminal** (phosphor green, scanlines, blinking cursor), **Blueprint** (drafting grid on engineering blue) and **Dune** (warm sand and terracotta, light). A "Surprise me with a look" button picks one at random. The choice is remembered and applied instantly with no flash. Glass-style cards, readable contrast in dark and light, and text-size and contrast controls.
 
 **Ask Gemini (the tutor):** on every card: explain simpler, deep dive (a full article), latest developments, quiz me, why it matters, go deeper, go sideways. Choose reply length, continue any answer in a full chat with memory, copy or listen. It automatically tries other models if one is busy. The key stays on the owner's device only.
 

@@ -270,7 +270,9 @@ export function settingsView(root) {
     listenSettings(),
     syncSettings(),
     sec('Recall deck',
-      choice('Cards per session', 'sessionSize', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [0, 'All due cards']], 'How many due cards one Recall session shows.')),
+      choice('Cards per session', 'sessionSize', [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [0, 'All due cards']], 'How many due cards one Recall session shows.'),
+      choice('Daily bits goal', 'bitsGoal', [[5, '5'], [10, '10'], [15, '15'], [20, '20'], [30, '30']], 'The ring next to the Bits title fills as you tap Got it. Hitting it gives a little celebration and +15 XP.'),
+      noReviewRow()),
     sec('Catch-up order and fields', h('p', { class: 'muted small' }, 'Tracks run one field at a time in this order. Untick a field to skip its track, papers and cases.'), orderList),
     sec('Stay-current rotation', h('p', { class: 'muted small' }, 'After the catch-up, each weekday brings fresh content from one field.'), rotation),
     sec('Look',
@@ -310,3 +312,15 @@ function listenSettings() {
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speakOnce('This is how Perspicacity will sound when it reads to you.') }, icon('volume'), 'Test voice')));
 }
 export { applyTheme } from '../theme.js';
+
+// Bits you kept out of review with "Don't review": see how many, and bring them all back in one tap.
+function noReviewRow() {
+  const row = h('div', { class: 'set-row' });
+  const draw = () => {
+    const ids = Object.entries(store.get().bitState || {}).filter(([, b]) => b.noReview).map(([id]) => id);
+    row.replaceChildren(h('div', {}, h('div', {}, 'Kept out of review'), h('div', { class: 'muted small' }, ids.length ? `${ids.length} finished bit${ids.length === 1 ? '' : 's'} you chose not to review. They stay learned.` : 'None yet. Tap “Don’t review” after Got it on any bit you don’t need to see again.')),
+      ids.length ? h('button', { class: 'btn small', onclick: () => { store.update(s => ids.forEach(id => { delete s.bitState[id].noReview; })); toast('They will come back for review'); draw(); } }, icon('repeat'), 'Bring them back') : h('span'));
+  };
+  draw();
+  return row;
+}

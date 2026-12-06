@@ -1,5 +1,5 @@
 // Looks: whole-app visual styles. Sky is the default living background; the others are calm, designed alternatives.
-import { h, icon } from './util.js';
+import { h, icon, toast } from './util.js';
 import { applyTheme } from './theme.js';
 import { startSky } from './fx.js';
 
@@ -9,6 +9,11 @@ export const LOOKS = [
   { id: 'paper', name: 'Paper', note: 'Warm paper for long reading', sw: ['#f3eee2', '#0f5f58'] },
   { id: 'ember', name: 'Ember', note: 'Warm dark with rising embers', sw: ['#140d0a', '#fb923c'] },
   { id: 'ocean', name: 'Deep sea', note: 'Deep blue with slow waves of light', sw: ['#04121f', '#38bdf8'] },
+  { id: 'aurora', name: 'Aurora', note: 'Northern lights swaying over a starry night', sw: ['#030c12', '#34d399'] },
+  { id: 'forest', name: 'Forest', note: 'Deep green with drifting fireflies', sw: ['#07110b', '#84cc16'] },
+  { id: 'terminal', name: 'Terminal', note: 'Phosphor green, scanlines and a blinking cursor', sw: ['#020604', '#4ade80'] },
+  { id: 'blueprint', name: 'Blueprint', note: 'Engineering blue with a drafting grid', sw: ['#0a2540', '#e0f2fe'] },
+  { id: 'dune', name: 'Dune', note: 'Warm sand and terracotta, light', sw: ['#f4e6d0', '#c2410c'] },
 ];
 export const getLook = () => { try { const v = localStorage.getItem('pp.look'); return LOOKS.some(l => l.id === v) ? v : 'sky'; } catch { return 'sky'; } };
 export function setLook(id) {
@@ -28,7 +33,8 @@ export function lookPicker() {
   };
   draw();
   document.addEventListener('looks:changed', draw);
-  return wrap;
+  const shuffleBtn = h('button', { class: 'btn small look-shuffle', onclick: () => { const others = LOOKS.filter(l => l.id !== getLook()); const l = others[Math.floor(Math.random() * others.length)]; setLook(l.id); toast(l.name + ': ' + l.note); } }, icon('arrows-shuffle'), 'Surprise me with a look');
+  return h('div', {}, wrap, shuffleBtn);
 }
 
 export function initLooks() {

@@ -7,12 +7,12 @@ const DEFAULT = () => ({
   created: todayKey(),
   settings: {
     theme: 'time', textSize: 'normal', reduceMotion: false, ambience: 'full', sound: true, haptics: true,
-    order: ['ai', 'security', 'systems', 'cloud', 'finance', 'money', 'biotech', 'space', 'econ', 'mind', 'energy', 'ideas', 'math', 'health', 'philosophy', 'design', 'history'], skipFields: [],
+    order: ['ai', 'security', 'systems', 'cloud', 'finance', 'money', 'biotech', 'space', 'econ', 'mind', 'energy', 'ideas', 'math', 'health', 'philosophy', 'design', 'history', 'physics', 'hardware', 'startups', 'robotics'], skipFields: [],
     missionsPerDay: 1, papersPerWeek: 1, casesPerWeek: 1,
     requireRecall: true, showJournal: true, showSide: true,
     autoplay: true, videoSpeed: 1, autoMarkWatched: true, theatre: true, videoFullscreen: true, autoplayNext: true,
     music: true, musicVolume: 0.6, splash: true, name: '',
-    sessionSize: 20, rate: 1, voice: '', voiceEngine: 'auto',
+    sessionSize: 20, bitsGoal: 10, rate: 1, voice: '', voiceEngine: 'auto',
     rotation: null,
   },
   done: {},        // itemKey -> date done. Keys: day:<track>:<n>, paper:<id>, inv:<id>, lib:<field>:<kind>:<i>, feed:<id>, demo:<id>
@@ -34,6 +34,7 @@ function load() {
     const raw = JSON.parse(localStorage.getItem(KEY));
     if (raw && raw.v === 1) {
       const st = { ...DEFAULT(), ...raw, settings: { ...DEFAULT().settings, ...raw.settings } };
+      for (const f of DEFAULT().settings.order) if (!st.settings.order.includes(f)) st.settings.order.push(f); // new fields join the end of a saved order
       if (st.settings.voiceEngine === 'ask') st.settings.voiceEngine = 'device';
       if (!st.settings.voiceV2) { st.settings.voiceEngine = 'auto'; st.settings.voiceV2 = true; } // Gemini voice first, device voice as the fallback
       if (raw.settings?.weeklyPace === false && raw.settings.papersPerWeek == null) { st.settings.papersPerWeek = 0; st.settings.casesPerWeek = 0; }

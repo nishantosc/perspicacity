@@ -15,7 +15,29 @@ const REVIEW_GAPS = [3, 9, 27, 81, 240]; // days until a finished bit comes back
 // ---------- State ----------
 const st = () => (store.get().bitState ||= {});
 const stateOf = id => st()[id] || null;
-const isDue = s => s?.done && s.due && s.due <= todayKey();
+const isDue = s => s?.done && !s.noReview && s.due && s.due <= todayKey();
+// "Don't review": a finished bit can be kept out of the review rotation for good (and brought back any time).
+export function setNoReview(id, on) {
+  store.update(s => { const b = (s.bitState ||= {})[id] ||= { seen: todayKey(), done: todayKey() }; if (on) b.noReview = true; else delete b.noReview; });
+  sfx.tap(); buzz(6);
+}
+// Daily goal and combos: small, optional nudges that make a session feel like a run.
+const goalOf = () => +(store.get().settings.bitsGoal || 10);
+let combo = 0, lastDoneAt = 0;
+function celebrate() {
+  const now = Date.now();
+  combo = now - lastDoneAt < 75000 ? combo + 1 : 1; lastDoneAt = now;
+  if (combo >= 3) {
+    document.querySelector('.combo-pop')?.remove();
+    const el = h('div', { class: 'combo-pop', role: 'status' }, icon('flame'), `Combo ×${combo}`);
+    document.body.append(el); setTimeout(() => el.remove(), 1500);
+  }
+  const d = todayKey(), n = (store.get().bitsDone || {})[d] || 0;
+  if (n === goalOf() && !(store.get().bitsGoalHit || {})[d]) {
+    store.update(s => { (s.bitsGoalHit ||= {})[d] = true; s.xp += 15; });
+    setTimeout(() => { confetti(140); sfx.done(); toast(`Daily goal reached: ${n} bits. +15 XP`); }, 250);
+  }
+}
 function noteSeen(id) {
   if (stateOf(id)?.seen) return;
   const d = todayKey();
@@ -35,6 +57,7 @@ export function completeBit(id, quiet) {
     s.activity[d] = (s.activity[d] || 0) + 1;
   });
   if (!quiet) { sfx.right(); buzz(8); }
+  celebrate();
 }
 function forgotBit(id) { store.update(s => { const b = s.bitState?.[id]; if (b) { b.box = 0; b.due = addDays(todayKey(), 1); } }); sfx.tap(); }
 
@@ -78,23 +101,48 @@ async function onThisDay() {
   } catch { return []; }
 }
 
+// "Wikipedia today": human-written and fresh every day, a counterweight to the nightly AI bits.
+// Today's featured article, picture of the day, the news, and what the world is reading right now.
+const strip = html => (html || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+async function wikiToday() {
+  const d = new Date(), y = d.getUTCFullYear(), mm = String(d.getUTCMonth() + 1).padStart(2, '0'), dd = String(d.getUTCDate()).padStart(2, '0');
+  const key = `pp.wtd.${y}${mm}${dd}`, published = `${y}-${mm}-${dd}`;
+  try {
+    const cached = sessionStorage.getItem(key);
+    if (cached) return JSON.parse(cached);
+    const data = await (await fetch(`https://en.wikipedia.org/api/rest_v1/feed/featured/${y}/${mm}/${dd}`)).json();
+    const out = [], id = s => `ar:wp:${published}:${s}`;
+    const page = p => p?.content_urls?.mobile?.page || p?.content_urls?.desktop?.page;
+    const art = (slug, field, a) => out.push({ type: 'article', id: id(slug), field, a: { source: 'Wikipedia', published, ...a } });
+    if (data.tfa) art('tfa', 'ideas', { kind: 'Featured article', title: data.tfa.titles?.normalized || data.tfa.title, summary: data.tfa.extract, image: data.tfa.originalimage?.source || data.tfa.thumbnail?.source, url: page(data.tfa), note: 'Wikipedia’s featured article today: one of its best-written pages.' });
+    if (data.image) art('pic', 'design', { kind: 'Picture of the day', title: strip(data.image.description?.text || data.image.title).slice(0, 160), image: data.image.thumbnail?.source || data.image.image?.source, url: data.image.file_page, summary: data.image.artist?.text ? 'By ' + strip(data.image.artist.text) : '' });
+    (data.news || []).slice(0, 5).forEach((n, i) => { const l = n.links?.[0]; art('news' + i, 'history', { kind: 'In the news', title: strip(n.story), summary: l?.extract || '', image: l?.thumbnail?.source, url: page(l) }); });
+    (data.mostread?.articles || []).filter(a => !/^(Main_Page|Special:|Wikipedia:|Portal:|File:|Help:)/.test(a.title) && a.extract).slice(0, 8).forEach((a, i) => art('read' + i, 'ideas', { kind: 'Trending on Wikipedia', title: a.titles?.normalized || a.title, summary: a.extract, image: a.thumbnail?.source, url: page(a), note: `${(a.views || 0).toLocaleString()} people read this yesterday${a.rank ? ` · #${a.rank} on Wikipedia` : ''}` }));
+    try { sessionStorage.setItem(key, JSON.stringify(out)); } catch { }
+    return out;
+  } catch { return []; }
+}
+
 // ---------- Ordering ----------
 const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
 const TYPES = { fresh: ['article'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card'], stories: ['story'] };
 // Fresh is split into topic sections; the choice is remembered for the session.
-const FRESH_GROUPS = [['all', 'All'], ['today', 'Today'], ['tech', 'Tech & AI'], ['science', 'Science & space'], ['money', 'Money & world'], ['culture', 'Ideas & culture']];
+const FRESH_GROUPS = [['all', 'All'], ['today', 'Today'], ['wiki', 'Wikipedia today'], ['tech', 'Tech & AI'], ['science', 'Science & space'], ['money', 'Money & world'], ['culture', 'Ideas & culture']];
 let freshSub = sessionStorage.getItem('pp.freshSub') || 'all';
+// Topic filter: narrow any tab to one or more fields. Remembered on this device.
+let topics = (() => { try { return new Set(JSON.parse(localStorage.getItem('pp.topics') || '[]').filter(f => FIELDS[f])); } catch { return new Set(); } })();
+const byTopic = b => !topics.size || topics.has(b.field);
 const groupOf = b => {
-  if (['Word of the day', 'Image of the day', 'Daily brief'].includes(b.a?.kind)) return 'today';
+  if (['Word of the day', 'Image of the day', 'Daily brief', 'Featured article', 'Picture of the day', 'In the news'].includes(b.a?.kind)) return 'today';
   if (['ai', 'systems', 'cloud', 'security'].includes(b.field)) return 'tech';
   if (['space', 'biotech', 'energy', 'math', 'health'].includes(b.field)) return 'science';
   if (['finance', 'money', 'econ'].includes(b.field)) return 'money';
   return 'culture';
 };
-const inGroup = b => freshSub === 'all' || groupOf(b) === freshSub;
-const AI_GROUPS = [['all', 'All'], ['quiz', 'Quizzes'], ['word', 'Word origins'], ['myth', 'Myth vs fact'], ['num', 'Numbers'], ['story', 'Stories'], ['case', 'Investigations'], ['how', 'How it works'], ['think', 'Think'], ['news', 'From the news']];
+const inGroup = b => freshSub === 'all' || (freshSub === 'wiki' ? b.a?.source === 'Wikipedia' : groupOf(b) === freshSub);
+const AI_GROUPS = [['all', 'All'], ['quiz', 'Quizzes'], ['link', 'Connections'], ['word', 'Word origins'], ['myth', 'Myth vs fact'], ['num', 'Numbers'], ['story', 'Stories'], ['case', 'Investigations'], ['how', 'How it works'], ['think', 'Think'], ['news', 'From the news']];
 let aiSub = sessionStorage.getItem('pp.aiSub') || 'all';
-const aiGroupOf = b => b.type === 'gstory' ? (b.x?.kind === 'Investigation' ? 'case' : 'story') : b.type === 'spark' ? 'quiz' : ({ 'Word origin': 'word', 'Myth vs fact': 'myth', 'Mind-blowing number': 'num', 'Tiny story': 'story', 'How it works': 'how', 'Fresh': 'news' })[b.n?.kind] || 'think';
+const aiGroupOf = b => b.type === 'gstory' ? (b.x?.kind === 'Investigation' ? 'case' : 'story') : b.type === 'spark' ? 'quiz' : ({ 'Word origin': 'word', 'Myth vs fact': 'myth', 'Mind-blowing number': 'num', 'Tiny story': 'story', 'How it works': 'how', 'Fresh': 'news', 'Connection': 'link' })[b.n?.kind] || 'think';
 const kindOf = b => b.type;
 // Only the newest Word of the day and the newest two Images of the day are kept, so the feed is not full of them.
 // For you only shows feed items from trusted sources (or an item flagged as a major headline); everything else lives in Fresh.
@@ -110,13 +158,13 @@ function arrange(all, mode) {
   if (mode === 'saved') return all.filter(b => saved[b.id]);
   if (mode === 'review') return shuffle(all.filter(b => isDue(stateOf(b.id))));
   const isGen = b => b.id.startsWith('gn:');
-  const isImg = b => b.type === 'article' && b.a?.kind === 'Image of the day';
+  const isImg = b => b.type === 'article' && (b.a?.kind === 'Image of the day' || b.a?.kind === 'Picture of the day');
   const isWord = b => b.type === 'article' && b.a?.kind === 'Word of the day';
   // AI-written bits and the daily images live only in their own tabs. For you keeps its original mix, plus Merriam-Webster's newest Word of the Day.
   const newestWord = all.filter(b => b.type === 'article' && b.a?.source === 'Merriam-Webster Word of the Day').sort((x, y) => (y.a.published || '').localeCompare(x.a.published || ''))[0]?.id;
   const base = mode === 'ai' ? all.filter(isGen) : mode === 'images' ? all.filter(isImg) : mode === 'words' ? all.filter(isWord)
     : TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type) && !isGen(b) && !isImg(b)) : all.filter(b => !isGen(b) && !isImg(b));
-  const items = mode === 'for' ? base.filter(b => b.type !== 'article' || b.id === newestWord) : base;
+  const items = mode === 'for' ? base.filter(b => b.type !== 'article' || b.id === newestWord || b.a?.kind === 'Featured article') : base;
   const stamp = b => (b.a?.published || b.published || '');
   const unseen = b => { const s = stateOf(b.id); return !s?.done || isDue(s); };
   if (mode === 'ai') { // everything the nightly factory wrote, newest first, in topic sections
@@ -144,6 +192,8 @@ function arrange(all, mode) {
   if (mode === 'for') { // today's fact of the moment: a normal card, pinned first until you tap Got it
     const ms = all.filter(b => b.type === 'moment');
     const today = ms.find(b => +b.id.split(':')[2] === Math.floor(Date.now() / 86400000) % ms.length);
+    const tfa = out.find(b => b.a?.kind === 'Featured article');
+    if (tfa) { out.splice(out.indexOf(tfa), 1); out.splice(Math.min(2, out.length), 0, tfa); }
     if (today && !stateOf(today.id)?.done) { today.pinned = true; const k = out.indexOf(today); if (k >= 0) out.splice(k, 1); out.unshift(today); }
   }
   return out;
@@ -166,13 +216,39 @@ function weave(items) {
 export async function bitsView(root, modeArg) {
   root.classList.add('bits-view');
   let mode = modeArg || sessionStorage.getItem('pp.bitsMode') || 'for';
-  const all = [...await pool(), ...await onThisDay()];
+  const all = (await Promise.all([pool(), onThisDay(), wikiToday()])).flat();
   const chips = h('div', { class: 'bits-modes', role: 'tablist' });
   const randomBtn = h('button', { class: 'btn small primary bits-random', onclick: () => randomVideos(all) }, icon('dice-5'), 'Random video');
   const stats = h('div', { class: 'muted tiny bits-stats' });
   const wildBtn = h('button', { class: 'btn small bits-random', onclick: async () => { const { surprise } = await import('./random.js'); surprise(); } }, icon('dice-5'), 'Wildcard');
   const subs = h('div', { class: 'bits-subs', role: 'tablist', 'aria-label': 'Fresh sections' });
-  const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('h1', {}, 'Bits'), h('div', { class: 'row' }, wildBtn, randomBtn)), chips, subs, stats);
+  // Daily goal ring: tap to change the goal. Topic button: narrow the feed to the fields you want right now.
+  const goal = h('button', { class: 'goal-ring', title: 'Daily goal. Tap to change it.', onclick: () => {
+    const opts = [5, 10, 15, 20, 30], next = opts[(opts.indexOf(goalOf()) + 1) % opts.length];
+    store.update(s => { s.settings.bitsGoal = next; }); sfx.tap(); toast(`Daily goal: ${next} bits`); drawStats();
+  } });
+  const topicBtn = h('button', { class: 'btn small bits-random topic-btn', onclick: () => openTopics(), 'aria-label': 'Choose topics' });
+  const drawTopicBtn = () => {
+    const names = [...topics].map(f => FIELDS[f].name);
+    topicBtn.classList.toggle('on', topics.size > 0);
+    topicBtn.replaceChildren(icon('filter'), !names.length ? 'All topics' : names.length === 1 ? names[0] : `${names.length} topics`);
+  };
+  const head = h('div', { class: 'bits-head' }, h('div', { class: 'row between' }, h('div', { class: 'row bits-title' }, h('h1', {}, 'Bits'), goal), h('div', { class: 'row' }, topicBtn, wildBtn, randomBtn)), chips, subs, stats);
+  function openTopics() {
+    document.querySelector('.browse')?.remove();
+    const pool = arrange(all, mode), count = f => pool.filter(b => b.field === f).length;
+    const list = h('div', { class: 'browse-list topic-list' });
+    const close = () => { wrap.remove(); localStorage.setItem('pp.topics', JSON.stringify([...topics])); start(); };
+    const draw = () => list.replaceChildren(
+      h('button', { class: 'browse-item' + (!topics.size ? ' on' : ''), onclick: () => { topics.clear(); draw(); } }, icon('world'), h('span', {}, 'All topics'), h('em', {}, String(pool.length))),
+      ...Object.entries(FIELDS).map(([f, v]) => h('button', { class: 'browse-item' + (topics.has(f) ? ' on' : ''), style: { '--hue': v.hue }, 'aria-pressed': String(topics.has(f)), onclick: () => { topics.has(f) ? topics.delete(f) : topics.add(f); sfx.tap(); draw(); } },
+        icon(v.icon), h('span', {}, v.name), h('em', {}, String(count(f))))));
+    const wrap = h('div', { class: 'browse', role: 'dialog', 'aria-label': 'Choose topics', onclick: e => { if (e.target === wrap) close(); } },
+      h('div', { class: 'browse-box' }, h('div', { class: 'row between' }, h('strong', {}, 'Topics'), h('span', { class: 'muted tiny' }, 'Pick one or several. Applies to every tab.'), h('button', { class: 'btn small primary', onclick: close }, 'Done')), list));
+    const esc = e => { if (e.key === 'Escape') { removeEventListener('keydown', esc); close(); } };
+    addEventListener('keydown', esc);
+    document.body.append(wrap); draw();
+  }
   const feed = h('div', { class: 'bits-feed', 'aria-label': 'Bits feed. Scroll or swipe for the next bit.' });
   root.append(head, feed);
   // Masonry: every card claims as many 8px rows as its height needs, so cards of different heights pack with no gaps.
@@ -182,7 +258,7 @@ export async function bitsView(root, modeArg) {
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(watch))).observe(feed, { childList: true });
   feed.addEventListener('click', e => {
     const card = e.target.closest('.bit');
-    if (!card || card.classList.contains('in-reader') || e.target.closest('button, a, input, textarea, select, audio, video, img, label, .gem-inline, .opts, .story-slide, .video-poster')) return;
+    if (!card || card.classList.contains('in-reader') || e.target.closest('button, a, input, textarea, select, audio, video, img, label, .gem-inline, .opts, .story-slide, .video-poster, .flip')) return;
     openReader(card);
   });
   // Reels-style navigation: up/down buttons on the laptop, and the arrow keys or J and K.
@@ -225,7 +301,7 @@ export async function bitsView(root, modeArg) {
     const fs = freshSub, as = aiSub;
     if (d.mode === 'fresh') freshSub = d.sub || 'all';
     if (d.mode === 'ai') aiSub = d.sub || 'all';
-    try { return arrange(all, d.mode).length; } finally { freshSub = fs; aiSub = as; }
+    try { return arrange(all, d.mode).filter(byTopic).length; } finally { freshSub = fs; aiSub = as; }
   };
   function openBrowse() {
     document.querySelector('.browse')?.remove();
@@ -274,7 +350,11 @@ export async function bitsView(root, modeArg) {
   const drawStats = () => {
     const s = st(), vals = Object.values(s), t = todayKey();
     const due = all.filter(b => isDue(s[b.id])).length, waiting = all.filter(b => s[b.id]?.seen && !s[b.id]?.done).length;
-    stats.textContent = `${(store.get().bitsDone || {})[t] || 0} finished today · ${waiting} waiting for you · ${due} to review · ${vals.filter(v => v.done).length} learned in total`;
+    const n = (store.get().bitsDone || {})[t] || 0, g = goalOf(), pct = Math.min(1, n / g);
+    stats.textContent = `${n} finished today · ${waiting} waiting for you · ${due} to review · ${vals.filter(v => v.done).length} learned in total`;
+    goal.classList.toggle('hit', n >= g);
+    goal.setAttribute('aria-label', `${n} of ${g} bits today. Tap to change the daily goal.`);
+    goal.innerHTML = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="gr-bg"/><circle cx="18" cy="18" r="15.5" class="gr-fg" stroke-dasharray="${(pct * 97.4).toFixed(1)} 97.4"/></svg><span>${n >= g ? '✓' : n}</span><em>${n >= g ? 'Goal hit' : `of ${g} today`}</em>`;
   };
   const drawChips = () => chips.replaceChildren(...MODES.map(([k, ic, label]) => h('button', { class: 'chip-btn' + (k === mode ? ' on' : ''), role: 'tab', 'aria-selected': k === mode, onclick: () => { mode = k; sessionStorage.setItem('pp.bitsMode', k); start(); } }, icon(ic), label)));
 
@@ -286,11 +366,13 @@ export async function bitsView(root, modeArg) {
   function start() {
     drawChips(); drawSubs(); drawStats();
     io?.disconnect(); feed.replaceChildren(); scrollTo({ top: 0 });
-    deck = arrange(all, mode);
+    deck = arrange(all, mode).filter(byTopic);
+    drawTopicBtn();
     if (!deck.length) {
       feed.append(h('div', { class: 'card center bits-empty' }, icon(mode === 'review' ? 'mood-happy' : 'bookmark'),
         h('p', {}, mode === 'review' ? 'Nothing to review right now. Finished bits come back here on a spaced schedule.' : mode === 'saved' ? 'Nothing saved yet. Tap the bookmark on any bit to keep it here.'
-          : (TYPES[mode] && !all.some(b => TYPES[mode].includes(b.type))) ? 'Coming soon: this mode is being stocked.' : 'You’ve finished everything in this mode. New bits arrive every week.')));
+          : topics.size ? 'Nothing left here for the topics you picked. Try another tab or widen the topics.' : (TYPES[mode] && !all.some(b => TYPES[mode].includes(b.type))) ? 'Coming soon: this mode is being stocked.' : 'You’ve finished everything in this mode. New bits arrive every week.'),
+        topics.size ? h('button', { class: 'btn small', onclick: () => { topics.clear(); localStorage.setItem('pp.topics', '[]'); start(); } }, icon('filter-off'), 'Show all topics') : null));
       return;
     }
     io = new IntersectionObserver(entries => entries.forEach(en => {
@@ -302,7 +384,7 @@ export async function bitsView(root, modeArg) {
   }
   function more(n = 8) {
     for (let k = 0; k < n; k++) {
-      if (!deck.length) { if (mode === 'for') deck = arrange(all, mode).filter(b => !feed.querySelector(`[data-id="${CSS.escape(b.id)}"]`)); if (!deck.length) return; }
+      if (!deck.length) { if (mode === 'for') deck = arrange(all, mode).filter(byTopic).filter(b => !feed.querySelector(`[data-id="${CSS.escape(b.id)}"]`)); if (!deck.length) return; }
       const b = deck.shift();
       const el = render(b, () => { drawStats(); });
       el.dataset.id = b.id; feed.append(el); io.observe(el);
@@ -346,10 +428,26 @@ function shell(b, kind, ic, onDone, ...body) {
   const ask = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this bit', onclick: e => { const bit = e.currentTarget.closest('.bit'); toggleInline(bit, () => bit.querySelector('.bit-body')?.innerText || '', { inside: true }); } }, icon('sparkles'));
   const art = h('article', { class: `bit bit-${b.type}` + (s?.done && !due ? ' is-done' : ''), style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } });
   const footer = h('div', { class: 'bit-foot row' });
-  const finish = () => { art.classList.add('is-done'); footer.replaceChildren(h('span', { class: 'good small' }, icon('circle-check'), due ? ' Reviewed. See you later.' : ' Learned. It will come back for review.')); onDone?.(); };
+  // After Got it, one tap keeps a bit out of review (for things you don't need to see again). Undo is always one tap away.
+  const reviewToggle = () => {
+    const off = !!stateOf(b.id)?.noReview;
+    return h('button', { class: 'btn small ghost bit-noreview' + (off ? ' on' : ''), title: off ? 'Bring it back into review' : 'Don’t bring this back for review', onclick: () => {
+      setNoReview(b.id, !off); doneNote(); toast(off ? 'It will come back for review' : 'Won’t come back for review');
+    } }, icon(off ? 'repeat' : 'eye-off'), off ? 'Review it after all' : 'Don’t review');
+  };
+  const doneNote = (text) => {
+    const off = !!stateOf(b.id)?.noReview;
+    footer.replaceChildren(h('span', { class: 'good small bit-learned' }, icon('circle-check'), ' ', text || (off ? 'Learned. Kept out of review.' : due ? 'Reviewed. See you later.' : 'Learned. It will come back for review.')), reviewToggle());
+  };
+  const finish = () => {
+    art.classList.add('is-done', 'just-done'); setTimeout(() => art.classList.remove('just-done'), 900);
+    doneNote(); onDone?.();
+  };
   if (due) footer.append(h('button', { class: 'btn small', onclick: () => { forgotBit(b.id); footer.replaceChildren(h('span', { class: 'muted small' }, 'No worries, it’s back tomorrow.')); } }, icon('refresh'), 'Forgot'),
-    h('button', { class: 'btn small primary', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Remembered'));
+    h('button', { class: 'btn small primary', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Remembered'),
+    h('button', { class: 'btn small ghost bit-noreview', title: 'Stop reviewing this bit', onclick: () => { setNoReview(b.id, true); art.classList.add('is-done'); doneNote('Done with this one. It won’t come back.'); onDone?.(); toast('Won’t come back for review'); } }, icon('eye-off'), 'Stop reviewing'));
   else if (!s?.done) footer.append(h('button', { class: 'btn small bit-done', onclick: () => { completeBit(b.id); finish(); } }, icon('check'), 'Got it'));
+  else doneNote();
   art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id); finish(); } };
   const expand = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Open in reader', title: 'Open in full-screen reader', onclick: () => openReader(art) }, icon('arrows-maximize'));
   const bodyEl = h('div', { class: 'bit-body stack' }, ...body);
@@ -472,10 +570,14 @@ function render(b, onDone) {
   switch (b.type) {
     case 'spark': el = shell(b, 'Spark', 'bolt', onDone, h('p', { class: 'bit-big', html: md(b.s.fact) }),
       ...quiz(b.s.q, b.s.options, b.s.answer, b.s.why, () => done(), b.s.source)); break;
-    case 'card': {
-      const back = h('p', { class: 'bit-big bit-back', hidden: true, html: md(b.c.back) });
-      el = shell(b, 'Flashcard', 'cards', onDone, h('p', { class: 'bit-big', html: md(b.c.front) }), back,
-        h('button', { class: 'btn', onclick: e => { back.hidden = false; e.currentTarget.remove(); sfx.tap(); } }, icon('eye'), 'Reveal'), h('p', { class: 'muted tiny' }, b.src));
+    case 'card': { // a real card that flips over: tap it (or Reveal) to see the answer
+      const back = h('div', { class: 'flip-face flip-back', 'aria-hidden': 'true', 'data-nolisten': '' }, h('span', { class: 'flip-label' }, 'Answer'), h('p', { class: 'bit-big bit-back', html: md(b.c.back) }));
+      const flip = h('div', { class: 'flip', role: 'button', tabindex: '0', 'aria-label': 'Flip the card' },
+        h('div', { class: 'flip-face flip-front' }, h('span', { class: 'flip-label' }, 'Question'), h('p', { class: 'bit-big', html: md(b.c.front) })), back);
+      const turn = () => { const on = flip.classList.toggle('flipped'); back.setAttribute('aria-hidden', String(!on)); on ? back.removeAttribute('data-nolisten') : back.setAttribute('data-nolisten', ''); reveal.replaceChildren(icon(on ? 'arrow-back-up' : 'eye'), on ? 'Flip back' : 'Reveal'); sfx.tap(); buzz(5); };
+      flip.addEventListener('click', turn); flip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); } });
+      const reveal = h('button', { class: 'btn', onclick: turn }, icon('eye'), 'Reveal');
+      el = shell(b, 'Flashcard', 'cards', onDone, flip, reveal, h('p', { class: 'muted tiny' }, b.src));
       break;
     }
     case 'moment': el = shell(b, b.pinned ? 'Fact of the moment' : 'Moment in history', 'hourglass', onDone, h('div', { class: 'bit-year' }, String(b.e.year)), h('p', { class: 'bit-big' }, b.e.title), h('p', { html: md(b.e.text) })); break;
@@ -499,7 +601,7 @@ function render(b, onDone) {
       break;
     }
     case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: b.a.title || '', loading: 'lazy', title: 'Tap to view full screen', onclick: e => openLightbox(e.currentTarget.src) }) : null,
-      h('p', { class: 'bit-big' }, b.a.title), (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
+      h('p', { class: 'bit-big' }, b.a.title), (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.note ? h('p', { class: 'muted tiny bit-note' }, icon(b.a.kind === 'Trending on Wikipedia' ? 'trending-up' : 'info-circle'), ' ', b.a.note) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
       h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`)); break;
     case 'note': {
       const flag = h('button', { class: 'btn ghost small', onclick: () => { const f = JSON.parse(localStorage.getItem('pp.flagged') || '[]'); f.push(b.id); localStorage.setItem('pp.flagged', JSON.stringify(f)); toast('Thanks, it will not show again'); el.remove(); } }, icon('flag'), 'Report wrong');

@@ -14,8 +14,8 @@ const FIELDS_PER_RUN = Number(process.env.FACTORY_FIELDS) || 6;
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 if (!KEY && !FAKE) { console.error('Set GEMINI_API_KEY to run the factory.'); process.exit(1); }
 
-const FIELD_NAMES = { ai: 'AI and machine learning', biotech: 'biology and biotechnology', cloud: 'cloud and software infrastructure', design: 'design and product', econ: 'economics', energy: 'energy and climate', finance: 'finance and markets', health: 'health and the human body', history: 'history', ideas: 'big ideas and how things work', math: 'mathematics', mind: 'psychology and the mind', money: 'personal money', philosophy: 'philosophy and ethics', security: 'security and privacy', space: 'space and astronomy', systems: 'computer systems and the internet' };
-const KINDS = ['Myth vs fact', 'Word origin', 'What if', 'Mind-blowing number', 'Tiny story', 'How it works', 'Analogy', 'Predict the outcome', 'Fresh'];
+const FIELD_NAMES = { ai: 'AI and machine learning', biotech: 'biology and biotechnology', cloud: 'cloud and software infrastructure', design: 'design and product', econ: 'economics', energy: 'energy and climate', finance: 'finance and markets', health: 'health and the human body', history: 'history', ideas: 'big ideas and how things work', math: 'mathematics', mind: 'psychology and the mind', money: 'personal money', philosophy: 'philosophy and ethics', security: 'security and privacy', space: 'space and astronomy', systems: 'computer systems and the internet', physics: 'physics', hardware: 'computer hardware and chips', startups: 'entrepreneurship and startups', robotics: 'robotics and control' };
+const KINDS = ['Myth vs fact', 'Word origin', 'What if', 'Mind-blowing number', 'Tiny story', 'How it works', 'Analogy', 'Predict the outcome', 'Fresh', 'Connection'];
 const pick = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
 const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().slice(0, 70);
 const readJSON = (p, fallback) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return fallback; } };
@@ -154,6 +154,27 @@ Avoid topics like these, which already exist: ${sampleTitles.join('; ')}.`;
   return made.filter((_, i) => ok.has(i));
 }
 
+// ---------- stage 2c: connect two ideas from different fields (the "aha" bits that make 17 fields worth having) ----------
+async function connections() {
+  const all = (bundle.sparks || []).flatMap(f => (f.sparks || []).map(s => ({ fact: s.fact, field: f.field }))).filter(s => s.fact);
+  const pairs = [];
+  for (let k = 0; k < 40 && pairs.length < 3; k++) { const [a, b] = pick(all, 2); if (a && b && a.field !== b.field) pairs.push([a, b]); }
+  if (!pairs.length) return [];
+  const prompt = `For each pair of facts below, write ONE "Connection" bit that reveals a genuine, non-obvious link between them: a shared principle, mechanism, pattern or piece of history. It should give the reader an "aha" and help them remember both ideas.
+Rules: only well-established facts; the link must be real, not a pun or a stretch. If there is no honest link for a pair, return {"type":"skip","src":<n>} for it.
+Return JSON {"bits":[...]}, one per pair, shape: {"type":"note","src":0,"kind":"Connection","title":"max 80 characters, name both ideas","body":"2-3 short paragraphs separated by a blank line, 50-110 words"}
+${pairs.map(([a, b], i) => `Pair ${i}: (${FIELD_NAMES[a.field]}) ${a.fact} || (${FIELD_NAMES[b.field]}) ${b.fact}`).join('\n')}`;
+  const made = fresh((parse(await ask(prompt, { kind: 'connect' }))?.bits || []).map(b => { const p = pairs[b?.src]; return p ? clean({ ...b, kind: 'Connection' }, p[0].field) : null; }));
+  if (!made.length) return [];
+  const list = made.map((b, i) => `${i}: ${b.n.title} - ${b.n.body}`).join('\n');
+  const verdict = parse(await ask(`Fact-check each item. Be strict: ok=false if any claim is wrong or doubtful, or if the link it draws is forced or misleading.
+Return JSON only: {"verdicts":[{"i":0,"ok":true}]}
+
+${list}`, { kind: 'verify' }));
+  const ok = new Set((verdict?.verdicts || []).filter(v => v.ok === true).map(v => v.i));
+  return made.filter((_, i) => ok.has(i));
+}
+
 // ---------- stage 3: newest feed articles become bits (grounded with Google Search) ----------
 async function fromFeed() {
   const items = (readJSON(join(data, 'feed.json'), { items: [] }).items || []).filter(i => i.type === 'article' && !index.done.includes(i.url)).slice(0, 8);
@@ -189,6 +210,7 @@ function fake(kind, prompt) {
   const note = (t, k) => ({ type: 'note', kind: k, title: `Test note ${t}: the word quarantine`, body: `The word comes from quaranta giorni, forty days, the time ships waited outside Venice.\n\nIt shows how public health left its mark on everyday language ${t}.` });
   if (kind === 'story') return JSON.stringify({ bits: ['Story', 'Investigation'].map((k, i) => ({ type: 'gstory', kind: k, field: 'history', title: `Test ${k} ${n}: the lost ship`, date: 'May 1901', hook: 'A ship left port and was never seen again, and the reason took a century to find. This is a test story for the offline pipeline.', slides: [1, 2, 3, 4, 5].map(j => ({ h: `Part ${j}`, text: `This is slide ${j} of a canned test story used only to exercise the pipeline offline, with no real facts in it at all.` })), why: 'It proves the pipeline end to end without any network calls.', q: 'What is this story for?', options: ['Testing', 'News', 'Sport'], answer: 0 })) });
   if (kind === 'feed') return JSON.stringify(note(n, 'Fresh'));
+  if (kind === 'connect') return JSON.stringify({ bits: [{ ...note('c' + n, 'Connection'), src: 0 }, { type: 'skip', src: 1 }, { ...note('c2' + n, 'Connection'), src: 2 }] });
   if (kind === 'remix') return JSON.stringify({ bits: [{ ...spark('r' + n), src: 0 }, { ...note('r' + n, 'Analogy'), src: 0 }] });
   return JSON.stringify({ bits: [spark(n + 'a'), spark(n + 'b'), note(n + 'a', 'Myth vs fact'), note(n + 'b', 'What if'), spark(n + 'c')] });
 }
@@ -198,7 +220,7 @@ const today = new Date().toISOString().slice(0, 10);
 const fields = pick(Object.keys(FIELD_NAMES), FIELDS_PER_RUN);
 const all = [];
 for (const f of fields) { try { const got = await newBits(f); console.log(f, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(f, 'failed:', e.message); if (/budget/.test(e.message)) break; } }
-for (const [name, stage] of [['remix', remix], ['stories', stories], ['feed', fromFeed]]) { try { const got = await stage(); console.log(name, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(name, 'failed:', e.message); } }
+for (const [name, stage] of [['remix', remix], ['stories', stories], ['connections', connections], ['feed', fromFeed]]) { try { const got = await stage(); console.log(name, '->', got.length, 'bits kept'); all.push(...got); } catch (e) { console.warn(name, 'failed:', e.message); } }
 
 const stamp = String(Date.now()).slice(-5), file = `${today}-${stamp}.json`;
 if (all.length) {

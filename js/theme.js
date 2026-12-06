@@ -1,6 +1,8 @@
 import { store } from './store.js';
 import { resolvedDark } from './fx.js';
-const FORCE = { mono: 'dark', paper: 'light', ember: 'dark', ocean: 'dark' };
+// Looks that always use a light or dark base (index.html carries the same map to avoid a flash on load).
+export const FORCED = { mono: 'dark', paper: 'light', ember: 'dark', ocean: 'dark', aurora: 'dark', forest: 'dark', terminal: 'dark', blueprint: 'dark', dune: 'light' };
+const FORCE = FORCED;
 export function applyTheme() {
   const st = store.get().settings, el = document.documentElement;
   let look = 'sky'; try { look = localStorage.getItem('pp.look') || 'sky'; } catch { }

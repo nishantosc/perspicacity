@@ -1,5 +1,5 @@
 // Offline support and speed: serve from cache instantly, refresh from the network in the background.
-const VERSION = 'v68';
+const VERSION = 'v69';
 const SHELL = ['./', 'index.html', 'css/app.css', 'css/layout.css', 'js/app.js', 'js/util.js', 'js/store.js', 'js/srs.js', 'js/content.js', 'js/plan.js',
   'js/components.js', 'js/listen.js', 'js/readbar.js', 'js/readaloud.js', 'js/sync.js', 'js/fx.js', 'js/looks.js', 'js/game.js', 'js/music.js', 'js/splash.js', 'js/player.js',
   'js/views/today.js', 'icon.svg', 'manifest.webmanifest', 'data/index.json', 'data/bundle.json', 'data/quotes.json'];
