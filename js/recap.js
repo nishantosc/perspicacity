@@ -50,7 +50,10 @@ export function buildRecap(kind, endDate, state = store.get(), now = new Date())
   const bits = sum(days, s.bitsDone);
   const reviewed = sum(days, s.bitsReviewed), cards = sum(days, s.reviews);
   const actions = sum(days, s.activity);
-  const combo = Math.max(0, ...days.map(d => +(s.comboBest || {})[d] || 0));
+  // Reels sessions (reels.sessions[day] = { cards, secs, combo }) count towards the same recap.
+  const rs = days.map(d => s.reels?.sessions?.[d]).filter(Boolean);
+  const reels = { cards: rs.reduce((a, x) => a + (+x.cards || 0), 0), mins: Math.round(rs.reduce((a, x) => a + (+x.secs || 0), 0) / 60) };
+  const combo = Math.max(0, ...days.map(d => +(s.comboBest || {})[d] || 0), ...rs.map(x => +x.combo || 0));
 
   const fieldCounts = {};
   for (const d of days) for (const [f, n] of Object.entries((s.fieldDone || {})[d] || {})) fieldCounts[f] = (fieldCounts[f] || 0) + n;
@@ -72,12 +75,12 @@ export function buildRecap(kind, endDate, state = store.get(), now = new Date())
   const idea = pick ? { id: pick[0], date: pick[1], saved: !!(s.savedBits || {})[pick[0]], quoted: isQuoted(s, pick[0]), title: null } : null;
 
   const perDay = days.map(d => ({ date: d, bits: +(s.bitsDone || {})[d] || 0, actions: +(s.activity || {})[d] || 0 }));
-  const empty = !actions && !bits && !arcade && !cards && !reviewed && !puzzles.length;
+  const empty = !actions && !bits && !arcade && !cards && !reviewed && !puzzles.length && !reels.cards;
 
   return {
     id: `${kind}:${end}`, kind, label: K.label, title: K.title,
     start: days[0], end, days,
-    bits, combo, reviews: reviewed + cards, reviewsBits: reviewed, reviewsCards: cards, actions,
+    bits, combo, reels, reviews: reviewed + cards, reviewsBits: reviewed, reviewsCards: cards, actions,
     topField: fields[0] || null, fields,
     streak: streakAt(s, end, todayKey(now)),
     xp: xpGained(s, days),
@@ -210,6 +213,7 @@ function statList(r) {
     { icon: 'repeat', value: r.reviews, label: r.reviews === 1 ? 'review' : 'reviews' },
     { icon: 'flame', value: r.streak, label: 'day streak' },
   ];
+  if (r.reels?.cards) out.push({ icon: 'player-play', value: r.reels.cards, label: `Reels card${r.reels.cards === 1 ? '' : 's'}` + (r.reels.mins ? ` · ${r.reels.mins} min` : '') });
   if (r.combo > 1) out.push({ icon: 'bolt', value: '×' + r.combo, label: 'best combo' });
   if (r.xp != null) out.push({ icon: 'star', value: '+' + r.xp, label: 'XP' });
   if (r.games.played || r.games.puzzles) out.push({ icon: 'puzzle', value: r.games.played + r.games.puzzles, label: r.games.played + r.games.puzzles === 1 ? 'game played' : 'games played' });

@@ -311,6 +311,7 @@ export async function bitsView(root, modeArg) {
       item('layout-grid', 'Browse every section', openBrowse, '/'),
       item('dice-5', 'Wildcard', async () => { const { surprise } = await import('./random.js'); surprise(); }),
       item('player-play', 'Random video', () => randomVideos(all), 'V'),
+      item('player-play', 'Open in Reels', () => { location.hash = '#/reels'; }),
       item('device-desktop', 'Desk mode', () => { location.hash = '#/desk'; }));
     const close = popSheet(menuBtn, body, 'Bits options');
   }
@@ -932,3 +933,13 @@ function wikiSummary(t) {
   wikiCache.set(t, p);
   return p;
 }
+
+// ---------- Shared with Reels (#/reels): same pool, schedule, saves, topics and mood ----------
+export const bitsPool = () => pool();
+export const extras = async () => (await Promise.all([onThisDay(), wikiToday()])).flat();
+export function setSharedTopics(arr) { topics = new Set((arr || []).filter(f => FIELDS[f])); }
+export const getMood = () => mood;
+export function setSharedMood(m) { mood = m || ''; m ? sessionStorage.setItem('pp.mood', m) : sessionStorage.removeItem('pp.mood'); musicMood(); }
+export const topicOk = b => byTopic(b);
+export const moodOk = b => byMood(b);
+export { arrange, stateOf, isDue, noteSeen, forgotBit, render, wikiSummary, randomVideos, cleanText, estSecs, goalOf, celebrate, openReader, cardSheet, PINS };

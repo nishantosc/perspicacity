@@ -1,0 +1,993 @@
+// Reels (#/reels): one card at a time, full screen, flick to the next. Same pool, review schedule, saves,
+// topics and mood as Bits (everything goes through the bits.js exports), so a card finished here is finished there.
+// Only three card nodes live in the DOM (previous, current, next) and only the current card may hold a YouTube player.
+import { h, icon, md, toast, FIELDS, todayKey, shuffle } from '../util.js';
+import { store } from '../store.js';
+import { sfx, buzz, confetti } from '../fx.js';
+import * as B from './bits.js';
+import { openLightbox } from '../lightbox.js';
+import { readText, stopSpeaking } from '../listen.js';
+import { contentText } from '../readaloud.js';
+import { openGeminiSheet } from '../ai.js';
+
+// ---------- Settings (settings.reels) ----------
+const RDEF = { sound: 'muted', autoFinish: true, swipeSound: false, reminder: 0, checkpoints: true };
+const RS = () => ({ ...RDEF, ...(store.get().settings.reels || {}) });
+const setRS = (k, v) => store.update(s => { s.settings.reels = { ...(s.settings.reels || {}), [k]: v }; });
+const reduced = () => !!store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Kinds ----------
+const LONG_MINS = 6;
+const isImg = b => b?.type === 'article' && /^(Image|Picture) of the day$/.test(b.a?.kind || '');
+const isWord = b => b?.type === 'article' && b.a?.kind === 'Word of the day';
+const kindOf = b => isImg(b) ? 'image' : isWord(b) ? 'word' : b.type === 'gstory' ? 'story' : b.type;
+const VISUAL = new Set(['video', 'image', 'word', 'moment', 'otd']);
+const TEXTY = new Set(['wiki', 'article', 'story', 'paper', 'case', 'note', 'toy']);
+const AUTO = new Set(['moment', 'otd', 'wiki', 'article', 'image', 'word', 'note']);
+const ICON = { spark: 'bolt', card: 'cards', moment: 'hourglass', otd: 'calendar-event', wiki: 'world', article: 'news', image: 'photo', word: 'speakerphone', note: 'sparkles', paper: 'file-text', case: 'fingerprint', toy: 'flask', story: 'slideshow', video: 'player-play' };
+const labelOf = b => {
+  const k = kindOf(b);
+  if (k === 'article' || k === 'image' || k === 'word') return b.a.kind || 'Fresh read';
+  if (k === 'video') return b.tag || 'Watch';
+  if (k === 'story') return b.x?.kind === 'Investigation' ? 'Investigation' : 'Story';
+  if (k === 'moment') return b.pinned ? 'Fact of the moment' : 'Moment in history';
+  return { spark: 'Spark', card: 'Flashcard', otd: 'On this day', wiki: 'Rabbit hole', note: b.n?.kind || 'Fresh bit', paper: 'Landmark paper', case: 'Unsolved mystery', toy: 'Lab' }[k] || 'Bit';
+};
+const titleOf = b => b.s ? b.s.fact : b.c ? b.c.front : b.type === 'moment' ? b.e.title : b.type === 'otd' ? b.e.text : b.w ? b.w.t.replace(/_/g, ' ') : b.a ? b.a.title : b.n ? b.n.title : b.p ? b.p.title : b.x ? b.x.title : b.t ? b.t.title : b.v ? b.v.title : '';
+const hueOf = f => FIELDS[f]?.hue || 'var(--accent)';
+const fieldName = f => FIELDS[f]?.name || '';
+const GAMES = [
+  ['hex', 'binary', 'Hex sprint, 60 s?', 'Binary, decimal and hex conversions against the clock. Streaks multiply your score.'],
+  ['nback', 'brain', 'Dual n-back, two minutes?', 'Did this square, or this letter, appear N steps ago? N rises as you improve.'],
+  ['bitgrid', 'grid-dots', 'One bit grid?', 'Fill the grid with 0s and 1s. No three alike in a row, half of each per line.'],
+  ['estimate', 'ruler-measure', 'Estimate it?', 'A Fermi question. Being within ten times the real answer still scores well.'],
+  ['gates', 'circuit-switch-closed', 'Gate keeper?', 'Flip the inputs of a logic circuit to light the bulb, in as few flips as you can.'],
+  ['bugs', 'bug', 'Spot the bug?', 'A short piece of code with one bug in it. Tap the line.'],
+];
+const wordsIn = s => (String(s || '').trim().match(/\S+/g) || []).length;
+const readSecs = text => Math.min(60, Math.max(4, Math.round(wordsIn(text) / 3.3)));
+const bigger = src => (src && /upload\.wikimedia\.org\/.+\/thumb\//.test(src)) ? src.replace(/\/\d+px-([^/]+)$/, '/800px-$1') : src;
+const plain = s => String(s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/[\u0080-\u009f]/g, ' ').replace(/\s+/g, ' ').trim();
+function parseWord(a) {
+  const t = plain(a.text || a.summary);
+  const m = t.match(/is:\s*\S+(?:\s\S+)?\s+\\([^\\]+)\\\s*([a-z]+)\s+(.*)$/i);
+  if (!m) return { word: a.title, def: t.replace(/^.*?is:\s*/, '') };
+  const parts = m[3].split(/\s*\/\/\s*/);
+  return { word: a.title, pron: m[1], pos: m[2], def: parts[0].trim(), ex: (parts[1] || '').replace(/\s*See the entry.*$/i, '').trim() };
+}
+
+// Topics are shared with Bits through localStorage (pp.topics). Bits reads them when it loads; setSharedTopics, if bits.js
+// offers it, keeps an already loaded Bits in step.
+const readTopics = () => { try { return new Set(JSON.parse(localStorage.getItem('pp.topics') || '[]').filter(f => FIELDS[f])); } catch { return new Set(); } };
+
+// ---------- Where you came from, and where you were ----------
+let resume = null;       // { all, gen, seq, pos, from, t, out }
+let lastOutside = null;  // the last hash that was not #/reels
+addEventListener('hashchange', e => { try { const o = new URL(e.oldURL).hash || '#/'; if (!/^#\/reels/.test(o)) lastOutside = o; } catch { } });
+const prevEntryHash = () => { try { const nav = window.navigation, i = nav.currentEntry.index; const p = i > 0 ? nav.entries()[i - 1] : null; return p?.url ? (new URL(p.url).hash || '#/') : null; } catch { return null; } };
+const cameFrom = () => { const p = prevEntryHash(); return (p && !/^#\/reels/.test(p)) ? p : (sessionStorage.getItem('pp.reelsFrom') || lastOutside || '#/'); };
+
+// ---------- One live YouTube player at a time ----------
+const yt = { frame: null, c: null, ready: false, time: 0, dur: 0, state: -1, hello: 0, rate: 1 };
+function ytCmd(func, args = []) { try { yt.frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args, id: 'reels', channel: 'widget' }), '*'); } catch { } }
+function ytStop() {
+  clearInterval(yt.hello);
+  if (yt.frame) { try { yt.frame.src = 'about:blank'; } catch { } yt.frame.remove(); }
+  yt.c?.el.classList.remove('rl-live', 'rl-playing');
+  Object.assign(yt, { frame: null, c: null, ready: false, time: 0, dur: 0, state: -1 });
+  import('../music.js').then(m => m.duck?.(false)).catch(() => { });
+}
+
+// ---------- The view ----------
+export async function reelsView(root) {
+  root.classList.add('reels-host');
+  const resumed = resume && Date.now() - resume.t < 30 * 60 * 1000 ? resume : null;
+  resume = null;
+  const from = resumed?.out ? resumed.from : cameFrom();
+  sessionStorage.removeItem('pp.reelsFrom');
+
+  // ----- Session (recorded at reels.sessions[day] = { cards, secs, combo, runs }) -----
+  const day = todayKey();
+  const base = { ...((store.get().reels || {}).sessions || {})[day] };
+  const sess = { cards: 0, secs: 0, combo: 0, finished: 0, streak: 0, lastAt: 0 };
+  const saveSession = () => {
+    if (!sess.cards && sess.secs < 5) return;
+    store.update(s => {
+      const r = (s.reels ||= {}), ss = (r.sessions ||= {});
+      ss[day] = { cards: (base.cards || 0) + sess.cards, secs: Math.round((base.secs || 0) + sess.secs), combo: Math.max(base.combo || 0, sess.combo), runs: (base.runs || 0) + 1 };
+    });
+  };
+  let soundOn = RS().sound === 'remember' ? !!RS().lastSound : false, soundHintShown = false;
+  let dailyDone = false;
+  import('./brain.js').then(m => { dailyDone = !!m.dailyDoneToday?.(); }).catch(() => { });
+
+  // ----- DOM -----
+  const stage = h('div', { class: 'rl-stage' });
+  const strip = h('div', { class: 'rl-strip', 'aria-hidden': 'true' }, h('i'));
+  const moodBtn = h('button', { class: 'rl-chip rl-mood', 'aria-haspopup': 'dialog', onclick: () => openMood() });
+  const goal = h('button', { class: 'rl-goal', title: 'Daily goal', onclick: () => toast(goalText()) });
+  const closeBtn = h('button', { class: 'rl-x', 'aria-label': 'Close Reels (Esc)', title: 'Close (Esc)', onclick: () => exit() }, icon('x'));
+  const top = h('div', { class: 'rl-top' }, closeBtn, moodBtn, h('span', { class: 'rl-grow' }), goal);
+  const undoPill = h('button', { class: 'rl-undo', hidden: true, onclick: () => undoFinish() }, icon('arrow-back-up'), 'Undo');
+  const soundChip = h('button', { class: 'rl-sound-chip', hidden: true, onclick: () => toggleSound() }, icon('volume'), 'Tap for sound');
+  const pull = h('div', { class: 'rl-pull', 'aria-hidden': 'true' }, icon('refresh'), h('span', {}, 'Pull for new picks'));
+  const live = h('div', { class: 'rl-sr', 'aria-live': 'polite' });
+  const rb = (ic, label, fn, key) => h('button', { class: 'rl-rb', 'aria-label': label + (key ? ` (${key})` : ''), title: label + (key ? ` (${key})` : ''), onclick: fn }, icon(ic), h('span', {}, label));
+  const saveB = rb('bookmark', 'Save', () => toggleSave(), 'S');
+  const listenB = rb('volume', 'Listen', () => toggleListen(), 'L');
+  const askB = rb('sparkles', 'Ask', () => ask());
+  const shareB = rb('share', 'Share', () => share());
+  const moreB = rb('dots', 'More', () => openMore());
+  moreB.setAttribute('aria-haspopup', 'dialog');
+  const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, saveB, listenB, askB, shareB, moreB);
+  const navB = (ic, label, keys, fn) => h('div', { class: 'rl-navi' }, h('button', { class: 'rl-nb', 'aria-label': label, title: label, onclick: fn }, icon(ic)), h('span', { class: 'rl-keys' }, ...keys.map(k => h('kbd', {}, k))));
+  const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['S', 'save'], ['M', 'mute'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
+  const frame = h('div', { class: 'rl-frame' }, stage, strip, top, pull, undoPill, soundChip, rail, nav);
+  const backdrop = h('div', { class: 'rl-backdrop', 'aria-hidden': 'true' });
+  const holder = h('div', { class: 'rl-holder', hidden: true }); // Bits cards opened in the reader live here
+  const wrap = h('div', { class: 'reels', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Reels. Swipe up or press the down arrow for the next card.' }, backdrop, frame, live, holder);
+  const late = () => { const hr = new Date().getHours(); return hr >= 23 || hr < 5; };
+  wrap.classList.toggle('rl-late', late());
+  document.body.append(wrap);
+  document.body.classList.add('reels-on');
+
+  // ----- Feed state -----
+  let all = resumed?.all || [];
+  const byId = new Map(all.map(b => [b.id, b]));
+  let gen = resumed?.gen || null, seq = resumed?.seq || [{ t: 'load' }], pos = resumed?.pos || 0;
+  const built = new Map(); // entry -> controller (only for seq[pos-1 .. pos+2])
+  const slots = { prev: null, cur: null, next: null };
+  let busy = false, commitT = 0, commitDir = 0, alive = true;
+
+  function makeGen(items, keep = []) {
+    const st = id => B.stateOf(id);
+    const topics = readTopics(), mood = B.getMood();
+    let hidden; try { hidden = new Set(JSON.parse(localStorage.getItem('pp.reels.hidden') || '[]')); } catch { hidden = new Set(); }
+    const ok = b => b && !hidden.has(b.id) && (!topics.size || topics.has(b.field)) && B.moodOk(b) && !(b.type === 'video' && mood === 'quick' && (b.v?.mins || 0) > LONG_MINS);
+    const arranged = B.arrange(items, 'for');
+    const imgs = items.filter(b => isImg(b) && b.a.image && !st(b.id)?.done).sort((x, y) => (y.a.published || '').localeCompare(x.a.published || '')).slice(0, 3);
+    const seen = new Set(), list = [];
+    for (const b of [...arranged, ...imgs]) if (!seen.has(b.id) && ok(b)) { seen.add(b.id); list.push(b); }
+    const due = [], wait = [], fresh = [];
+    for (const b of list) { const s = st(b.id); if (B.isDue(s)) due.push(b); else if (s?.done) continue; else if (s?.seen) wait.push(b); else fresh.push(b); }
+    imgs.filter(b => fresh.includes(b)).forEach(b => { fresh.splice(fresh.indexOf(b), 1); fresh.splice(Math.min(fresh.length, 3 + Math.floor(Math.random() * 8)), 0, b); });
+    if (mood === 'quick') { const short = fresh.filter(b => B.estSecs(b) <= 60), slow = fresh.filter(b => B.estSecs(b) > 60); fresh.length = 0; fresh.push(...short, ...slow); }
+    const pinned = list.find(b => b.pinned && !st(b.id)?.done);
+    const missed = () => shuffle(items.filter(b => ok(b) && !b.id.startsWith('gn:') && st(b.id)?.done && !B.isDue(st(b.id)) && !st(b.id)?.noReview));
+    return { due, wait: shuffle(wait), fresh, pinned, missed, miss: null, ok, used: new Set(keep), last: '', textRun: 0, sinceQuiz: 0, sinceReview: 0, sinceWait: 0, quizGap: 4 + Math.floor(Math.random() * 3), count: 0, ranOut: false, toldRanOut: false, pend: [], mood };
+  }
+  const take = (arr, pred) => { if (!arr) return null; const n = Math.min(arr.length, 60); for (let i = 0; i < n; i++) if (pred(arr[i])) return arr.splice(i, 1)[0]; return null; };
+  function pickBit() {
+    const g = gen;
+    if (g.pinned && !g.used.has(g.pinned.id)) { const b = g.pinned; [g.fresh, g.wait].forEach(a => { const i = a.indexOf(b); if (i >= 0) a.splice(i, 1); }); return [b, 'new']; }
+    const strict = b => !g.used.has(b.id) && kindOf(b) !== g.last && (g.textRun < 2 || VISUAL.has(kindOf(b)) || !TEXTY.has(kindOf(b)));
+    const loose = b => !g.used.has(b.id) && kindOf(b) !== g.last;
+    const any = b => !g.used.has(b.id);
+    const order = [];
+    if (g.due.length && g.sinceReview >= 6) order.push(['due', g.due]);
+    if (g.wait.length && (g.count < 2 || g.sinceWait >= 4)) order.push(['wait', g.wait]);
+    if (g.sinceQuiz >= g.quizGap) order.push(['quiz', null]);
+    order.push(['new', g.fresh], ['wait', g.wait], ['due', g.due]);
+    if (!g.fresh.length && !g.wait.length && !g.due.length) {
+      g.ranOut = true;
+      if (!g.miss?.length) g.miss = g.missed().filter(b => !seq.some(e => e.b === b));
+      order.push(['missed', g.miss]);
+    }
+    for (const pass of [strict, loose, any]) for (const [src, arr] of order) {
+      const b = src === 'quiz' ? (take(g.fresh, x => x.type === 'spark' && pass(x)) || take(g.wait, x => x.type === 'spark' && pass(x)) || take(g.due, x => x.type === 'spark' && pass(x))) : take(arr, pass);
+      if (b) return [b, src === 'quiz' ? (B.isDue(B.stateOf(b.id)) ? 'due' : B.stateOf(b.id)?.seen ? 'wait' : 'new') : src];
+    }
+    return null;
+  }
+  function nextEntry() {
+    if (!gen) return { t: 'load' };
+    if (gen.pend.length) return gen.pend.shift();
+    const got = pickBit();
+    if (!got) return { t: 'empty' };
+    const [b, src] = got, g = gen, k = kindOf(b);
+    g.used.add(b.id); g.count++;
+    g.textRun = TEXTY.has(k) ? g.textRun + 1 : 0; g.last = k;
+    if (b.type === 'spark') { g.sinceQuiz = 0; g.quizGap = 4 + Math.floor(Math.random() * 3); } else g.sinceQuiz++;
+    if (src === 'due') g.sinceReview = 0; else g.sinceReview++;
+    if (src === 'wait') g.sinceWait = 0; else g.sinceWait++;
+    const n = g.count;
+    if (n % 10 === 0 && RS().checkpoints) g.pend.push({ t: 'check' });
+    if (n % (g.mood === 'play' ? 5 : 15) === 0) g.pend.push({ t: 'game', g: GAMES[Math.floor(n / (g.mood === 'play' ? 5 : 15) - 1) % GAMES.length] });
+    if (n % 25 === 0 && !dailyDone) g.pend.push({ t: 'daily' });
+    return { t: 'bit', b, src };
+  }
+  const ensure = i => { while (seq.length <= i) { const e = nextEntry(); seq.push(e); if (e.t === 'load' || e.t === 'empty') break; } return seq[i]; };
+
+  // ----- Card controllers -----
+  const ctl = i => {
+    const e = ensure(i); if (!e) return null;
+    let c = built.get(e);
+    if (!c) { c = build(e, i); built.set(e, c); c.imgs.forEach(img => img.decode?.().catch(() => { })); }
+    c.i = i; c.el.setAttribute('aria-label', `Card ${i + 1}: ${c.label}${c.title ? '. ' + c.title.slice(0, 80) : ''}`);
+    return c;
+  };
+  const mount = i => { if (i < 0) return null; const c = ctl(i); if (!c) return null; if (c.el.parentNode !== stage) stage.append(c.el); return c; };
+  const unmount = c => { if (!c) return; c.leave?.(); c.el.remove(); };
+  function prune() {
+    const keep = new Set(seq.slice(Math.max(0, pos - 1), pos + 3));
+    for (const [e, c] of built) if (!keep.has(e)) { c.destroy?.(); built.delete(e); }
+    if (seq.length > 400 && pos > 300) { /* the history keeps entries only; nodes are pruned above */ }
+  }
+  function prepareAhead() {
+    ctl(pos + 2); // built in memory, images decoding
+    for (let k = pos + 1; k <= pos + 5 && k < seq.length + 3; k++) { const e = ensure(k); if (e?.t === 'bit' && e.b.type === 'wiki') B.wikiSummary(e.b.w.t); }
+    prune();
+  }
+
+  function build(e, i) {
+    const c = { e, b: e.b || null, i, imgs: [], label: '', title: '', elapsed: 0, done: false, autoSecs: 0 };
+    if (e.t === 'bit') {
+      const b = e.b, k = kindOf(b);
+      c.label = `${labelOf(b)}${fieldName(b.field) ? ', ' + fieldName(b.field) : ''}`; c.title = plain(titleOf(b));
+      c.el = h('section', { class: `rl-card rl-t-${k}`, role: 'region', 'aria-roledescription': 'card', style: { '--hue': hueOf(b.field) } });
+      const s = B.stateOf(b.id);
+      c.done = !!(s?.done && !B.isDue(s));
+      ({ spark: sparkCard, card: flashCard, video: videoCard, story: storyCard, paper: posterCard, case: posterCard, toy: posterCard }[k] || textCard)(c);
+      if (AUTO.has(k) && !c.autoSecs) c.autoSecs = readSecs(contentText(c.el));
+    } else {
+      c.label = { check: 'Checkpoint', game: 'Brain game', daily: 'Daily puzzle', calm: 'Session check', empty: 'Nothing here', load: 'Loading' }[e.t];
+      c.el = h('section', { class: `rl-card rl-t-${e.t} rl-special`, role: 'region', 'aria-roledescription': 'card', style: { '--hue': 'var(--accent)' } });
+      ({ check: checkCard, game: gameCard, daily: dailyCard, calm: calmCard, empty: emptyCard, load: loadCard }[e.t])(c);
+    }
+    if (c.done) c.el.classList.add('is-done');
+    return c;
+  }
+  // The kind line: icon, kind, field, a status tag and the auto-finish ring.
+  function kindLine(c, extra) {
+    const b = c.b, s = B.stateOf(b.id);
+    const tag = c.e.src === 'missed' ? 'Worth another look' : B.isDue(s) ? 'Review' : s?.seen && !s?.done ? 'Still waiting' : null;
+    c.ring = h('span', { class: 'rl-ring', 'aria-hidden': 'true', hidden: !c.autoSecs && !AUTO.has(kindOf(b)), html: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" class="rg-bg"/><circle cx="10" cy="10" r="8" class="rg-fg" pathLength="100" stroke-dasharray="0 100"/></svg><b>✓</b>' });
+    return h('div', { class: 'rl-kind' }, icon(ICON[kindOf(b)] || 'point'), h('span', {}, labelOf(b)), fieldName(b.field) ? h('span', { class: 'rl-field' }, '· ' + fieldName(b.field)) : null, tag ? h('span', { class: 'rl-tag' }, tag) : null, extra, c.ring);
+  }
+  // Bottom caption: kind, big title, two lines of text; "more" opens the rest in place, scrollable.
+  function caption(c, title, text, extras = []) {
+    const txt = text ? h('div', { class: 'rl-text rl-scroll' }, ...(Array.isArray(text) ? text : [text]).filter(Boolean).map(t => t instanceof Node ? t : h('p', { html: md(t) }))) : null;
+    const more = txt ? h('button', { class: 'rl-more', 'aria-expanded': 'false', onclick: () => { const on = cap.classList.toggle('open'); more.textContent = on ? 'less' : 'more'; more.setAttribute('aria-expanded', String(on)); } }, 'more') : null;
+    const cap = h('div', { class: 'rl-cap' }, kindLine(c), title ? h('h2', { class: 'rl-title' + (String(title).length > 70 ? ' long' : '') }, title) : null, txt, more, ...extras);
+    c.cap = cap; c.capMore = more; c.txt = txt;
+    return cap;
+  }
+  const img = (c, src, cls, alt = '') => { const el = h('img', { class: cls, src, alt, decoding: 'async', draggable: 'false' }); c.imgs.push(el); el.addEventListener('error', () => { el.hidden = true; }); return el; };
+  const blurBg = (c, src) => { c.bgSrc = src; return h('div', { class: 'rl-bg' }, img(c, src, 'rl-bg-img')); };
+  const ext = (href, label) => href ? h('a', { class: 'rl-link', href, target: '_blank', rel: 'noopener' }, icon('external-link'), label) : null;
+
+  function textCard(c) {
+    const b = c.b, k = kindOf(b), body = h('div', { class: 'rl-body' });
+    if (k === 'moment' || k === 'otd') {
+      const p = b.e.pages?.[0], pic = p?.originalimage?.source && (p.originalimage.width || 0) < 2400 ? p.originalimage.source : p?.thumbnail?.source;
+      if (pic) { c.el.prepend(blurBg(c, pic)); c.el.classList.add('has-bg'); c.zoom = [{ src: pic, title: p.normalizedtitle || p.title }]; }
+      body.append(h('div', { class: 'rl-year' }, String(b.e.year)));
+      c.el.append(body, caption(c, k === 'moment' ? b.e.title : null, k === 'moment' ? b.e.text : b.e.text, [p ? ext(p.content_urls?.mobile?.page || p.content_urls?.desktop?.page, `${p.normalizedtitle || p.title} on Wikipedia`) : null]));
+      if (k === 'otd') c.cap.querySelector('.rl-text')?.classList.add('rl-lead');
+      c.url = p?.content_urls?.desktop?.page;
+    } else if (k === 'wiki') {
+      const inset = h('div', { class: 'rl-inset' }), bg = h('div', { class: 'rl-bg' });
+      const t = h('h2', { class: 'rl-title' }, b.w.t.replace(/_/g, ' ')), why = h('p', { class: 'rl-why' }, b.w.why || '');
+      const extract = h('p');
+      const glyph = h('div', { class: 'rl-glyph' }, icon(ICON.wiki));
+      c.el.prepend(bg); body.append(glyph, inset);
+      const cap = caption(c, null, [why, extract], [ext(`https://en.wikipedia.org/wiki/${encodeURIComponent(b.w.t)}`, 'Read the full article')]);
+      cap.querySelector('.rl-kind').after(t);
+      c.el.append(body, cap);
+      c.url = `https://en.wikipedia.org/wiki/${encodeURIComponent(b.w.t)}`;
+      B.wikiSummary(b.w.t).then(s => {
+        if (!s) return;
+        t.textContent = s.title || t.textContent; c.title = s.title || c.title; extract.textContent = s.extract || '';
+        const src = bigger(s.thumbnail?.source);
+        if (src) {
+          const a = img(c, src, 'rl-inset-img', s.title || ''), g = img(c, s.thumbnail.source, 'rl-bg-img');
+          const show = () => { glyph.remove(); inset.append(a); bg.append(g); c.el.classList.add('has-bg'); c.bgSrc = s.thumbnail.source; c.zoom = [{ src: s.originalimage?.source || src, title: s.title }]; if (c === slots.cur) paintBackdrop(c); };
+          a.decode ? a.decode().then(show, show) : show();
+        }
+        fitMore(c);
+        c.autoSecs = readSecs(`${s.extract || ''} ${b.w.why || ''}`);
+      });
+    } else if (k === 'image') {
+      const a = b.a;
+      if (a.image) { c.el.prepend(h('div', { class: 'rl-full' }, img(c, a.image, 'rl-full-img', a.title || ''))); c.el.classList.add('has-full'); c.bgSrc = a.image; c.zoom = [{ src: a.image, title: a.title, credit: a.source }]; }
+      c.el.append(body, caption(c, a.title, [cleanSummary(a), a.note].filter(Boolean), [ext(a.url, `On ${a.source}`)]));
+      c.url = a.url;
+      c.dbl = () => openZoom(c); c.pinch = () => openZoom(c);
+    } else if (k === 'word') {
+      const a = b.a, w = parseWord(a);
+      let audio = null;
+      const ep = a.audio ? h('button', { class: 'rl-btn ghost', onclick: () => { if (!audio) { audio = new Audio(a.audio); audio.addEventListener('ended', () => ep.classList.remove('on')); } if (audio.paused) { audio.play().catch(() => { }); ep.classList.add('on'); } else { audio.pause(); ep.classList.remove('on'); } } }, icon('headphones'), 'Episode') : null;
+      const say = h('button', { class: 'rl-btn', onclick: () => readText(w.word) }, icon('volume'), 'Say it');
+      body.append(h('div', { class: 'rl-word' }, h('div', { class: 'rl-word-w', style: { '--len': String(Math.max(6, w.word.length)) } }, w.word), w.pron ? h('div', { class: 'rl-word-p' }, `\\${w.pron}\\`, w.pos ? h('em', {}, ' ' + w.pos) : null) : null, h('div', { class: 'rl-row' }, say, ep)));
+      c.el.append(body, caption(c, null, [w.def, w.ex ? h('p', { class: 'rl-ex' }, '“' + w.ex + '”') : null], [ext(a.url, `On ${a.source.replace(/ Word of the Day$/, '')}`)]));
+      c.leave = () => { audio?.pause(); ep?.classList.remove('on'); };
+      c.url = a.url;
+    } else if (k === 'article') {
+      const a = b.a;
+      if (a.image) { c.el.prepend(blurBg(c, a.image)); c.el.classList.add('has-bg'); body.append(h('div', { class: 'rl-inset' }, img(c, a.image, 'rl-inset-img', a.title || ''))); c.zoom = [{ src: a.image, title: a.title }]; }
+      else body.append(h('div', { class: 'rl-glyph' }, icon(ICON.article)));
+      c.el.append(body, caption(c, a.title, [cleanSummary(a), a.note ? h('p', { class: 'rl-note' }, a.note) : null], [a.audio ? h('audio', { controls: true, preload: 'none', src: a.audio, class: 'rl-audio' }) : null, ext(a.url, `Read on ${a.source}`)]));
+      c.url = a.url;
+    } else { // note (AI-written) and anything new
+      const n = b.n || {}, paras = String(n.body || '').split('\n').map(t => t.trim()).filter(Boolean);
+      body.append(h('div', { class: 'rl-glyph' }, icon(ICON.note)));
+      c.el.append(body, caption(c, n.title || titleOf(b), paras, [n.source?.url ? ext(n.source.url, 'Source: ' + (n.source.title || 'read more')) : null, h('p', { class: 'rl-fine' }, 'AI-written')]));
+      c.url = n.source?.url;
+    }
+  }
+  const cleanSummary = a => { const t = B.cleanText(a); return t && t !== a.title ? t : ''; };
+
+  function sparkCard(c) {
+    const s = c.b.s;
+    const fact = h('p', { class: 'rl-fact' + (s.fact.length > 170 ? ' long' : ''), html: md(s.fact) });
+    const why = h('div', { class: 'rl-why-box', hidden: true }, h('p', { html: md(s.why || '') }), s.source?.url ? ext(s.source.url, s.source.title || 'Source') : null);
+    const opts = h('div', { class: 'rl-opts', role: 'group', 'aria-label': 'Answers' });
+    (s.options || []).forEach((o, i) => opts.append(h('button', { class: 'rl-opt', onclick: () => choose(i) }, o)));
+    const q = h('div', { class: 'rl-q', hidden: true }, h('p', { class: 'rl-qtext' }, s.q), opts, why);
+    const hint = h('button', { class: 'rl-tap-hint', onclick: () => reveal() }, icon('hand-finger'), 'Tap for the question');
+    const box = h('div', { class: 'rl-spark rl-scroll' }, kindLine(c), fact, hint, q);
+    c.el.append(box);
+    let t = 0;
+    const reveal = () => { if (!q.hidden) return; clearTimeout(t); q.hidden = false; hint.hidden = true; c.el.classList.add('asked'); };
+    function choose(i) {
+      const right = i === s.answer;
+      [...opts.children].forEach((x, j) => { x.disabled = true; x.classList.toggle('rl-ok', j === s.answer); x.classList.toggle('rl-no', j === i && !right); });
+      right ? sfx.right() : sfx.wrong(); buzz(right ? 14 : 6);
+      why.hidden = false; finish(c);
+      requestAnimationFrame(() => why.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }));
+    }
+    c.enter = () => { clearTimeout(t); t = setTimeout(reveal, 2000); };
+    c.leave = () => clearTimeout(t);
+    c.tap = () => reveal();
+    c.pause = () => clearTimeout(t);
+  }
+
+  function flashCard(c) {
+    const b = c.b, due = B.isDue(B.stateOf(b.id));
+    const back = h('div', { class: 'rl-face rl-back', 'aria-hidden': 'true', 'data-nolisten': '' }, h('span', { class: 'rl-face-l' }, 'Answer'), h('p', { html: md(b.c.back) }));
+    const flip = h('div', { class: 'rl-flip' }, h('div', { class: 'rl-face rl-front' }, h('span', { class: 'rl-face-l' }, 'Question'), h('p', { html: md(b.c.front) })), back);
+    const grade = h('div', { class: 'rl-row rl-grade', hidden: true },
+      h('button', { class: 'rl-btn', onclick: () => { B.forgotBit(b.id); c.graded = true; grade.replaceChildren(h('p', { class: 'rl-fine' }, 'No worries, it’s back tomorrow.')); } }, icon('refresh'), 'Forgot'),
+      h('button', { class: 'rl-btn primary', onclick: () => { finish(c); c.graded = true; grade.replaceChildren(h('p', { class: 'rl-fine' }, 'Remembered. See you later.')); } }, icon('check'), 'Remembered'));
+    const flipBtn = h('button', { class: 'rl-btn ghost', onclick: () => turn() }, icon('rotate'), 'Flip');
+    c.el.append(h('div', { class: 'rl-cardbox rl-scroll' }, kindLine(c), flip, h('div', { class: 'rl-row' }, flipBtn), grade, b.src ? h('p', { class: 'rl-fine' }, b.src) : null));
+    function turn() {
+      const on = flip.classList.toggle('flipped'); c.flipped = c.flipped || on;
+      back.setAttribute('aria-hidden', String(!on)); on ? back.removeAttribute('data-nolisten') : back.setAttribute('data-nolisten', '');
+      if (due && !c.graded) grade.hidden = false;
+      sfx.tap(); buzz(5);
+    }
+    c.tap = () => turn();
+    c.leave = () => { if (c.flipped && !due && !c.done) finish(c, { quiet: true }); };
+  }
+
+  function videoCard(c) {
+    const v = c.b.v, long = (v.mins || 0) > LONG_MINS;
+    const poster = `https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg`;
+    c.el.prepend(blurBg(c, poster));
+    const vbox = h('div', { class: 'rl-vbox' }, img(c, poster, 'rl-poster', ''));
+    const shield = h('div', { class: 'rl-shield', 'aria-hidden': 'true' });
+    const play = h('div', { class: 'rl-play', 'aria-hidden': 'true' }, icon('player-play'));
+    vbox.append(play, shield);
+    const scrub = h('div', { class: 'rl-scrub', role: 'slider', 'aria-label': 'Video position', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0', tabindex: '-1' }, h('i'));
+    scrub.addEventListener('pointerdown', e => { e.stopPropagation(); if (!yt.dur || yt.c !== c) return; const r = scrub.getBoundingClientRect(); ytCmd('seekTo', [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * yt.dur, true]); });
+    c.el.append(...[h('div', { class: 'rl-body rl-vbody' }, vbox), long ? h('div', { class: 'rl-long' }, icon('clock'), `Long video · ${v.mins} min`) : null,
+      caption(c, v.title, [[v.by, v.mins ? `${v.mins} min` : ''].filter(Boolean).join(' · '), v.why].filter(Boolean)), scrub].filter(Boolean));
+    c.scrub = scrub; c.vbox = vbox; c.url = `https://www.youtube.com/watch?v=${v.yt}`;
+    c.enter = () => { if (!long || c.started) startVideo(c); if (!long && !soundOn && !soundHintShown) { soundHintShown = true; soundChip.hidden = false; } };
+    c.leave = () => { if (yt.c === c) ytStop(); soundChip.hidden = true; };
+    c.tap = () => { if (yt.c === c) toggleSound(); else { c.started = true; soundOn = true; if (RS().sound === 'remember') setRS('lastSound', true); startVideo(c); } };
+    c.pause = () => { if (yt.c === c) ytCmd('pauseVideo'); };
+    c.resume = () => { if (yt.c === c) ytCmd('playVideo'); };
+    c.progress = () => (yt.c === c && yt.dur) ? yt.time / yt.dur : 0;
+  }
+  function startVideo(c) {
+    ytStop();
+    const v = c.b.v;
+    const q = new URLSearchParams({ enablejsapi: '1', mute: '1', autoplay: '1', playsinline: '1', controls: '0', rel: '0', modestbranding: '1', iv_load_policy: '3', fs: '0', disablekb: '1', origin: location.origin });
+    if (v.start) q.set('start', String(v.start));
+    if (v.end) q.set('end', String(v.end));
+    const f = h('iframe', { class: 'rl-iframe', src: `https://www.youtube-nocookie.com/embed/${v.yt}?${q}`, allow: 'autoplay; encrypted-media; picture-in-picture', title: v.title, tabindex: '-1' });
+    Object.assign(yt, { frame: f, c, ready: false, time: 0, dur: 0, state: -1 });
+    c.vbox.querySelector('.rl-shield').before(f);
+    c.el.classList.add('rl-live');
+    let n = 0;
+    const hello = () => { try { f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'reels', channel: 'widget' }), '*'); } catch { } if (++n > 40 || yt.ready) clearInterval(yt.hello); };
+    f.addEventListener('load', () => { clearInterval(yt.hello); n = 0; hello(); yt.hello = setInterval(hello, 250); });
+  }
+  const onMessage = e => {
+    if (!yt.frame || e.source !== yt.frame.contentWindow) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+    if (!d || typeof d !== 'object') return;
+    if (d.event === 'onReady' || (d.event === 'initialDelivery' && !yt.ready)) {
+      yt.ready = true; clearInterval(yt.hello);
+      ytCmd('addEventListener', ['onStateChange']);
+      if (soundOn) { ytCmd('unMute'); import('../music.js').then(m => m.duck?.(true)).catch(() => { }); } else ytCmd('mute');
+      if (yt.rate !== 1) ytCmd('setPlaybackRate', [yt.rate]);
+      ytCmd('playVideo');
+    }
+    const info = d.info && typeof d.info === 'object' ? d.info : null;
+    if (info) {
+      if (typeof info.currentTime === 'number') yt.time = info.currentTime;
+      if (typeof info.duration === 'number' && info.duration > 0) yt.dur = info.duration;
+      if (typeof info.playerState === 'number') yt.state = info.playerState;
+    }
+    if (d.event === 'onStateChange' && typeof d.info === 'number') yt.state = d.info;
+    const c = yt.c; if (!c) return;
+    c.el.classList.toggle('rl-playing', yt.state === 1);
+    if (yt.dur && !c.done && (yt.time / yt.dur >= 0.7 || yt.state === 0)) finish(c);
+    if (yt.state === 0) { ytCmd('seekTo', [c.b.v.start || 0, true]); ytCmd('playVideo'); }
+  };
+  addEventListener('message', onMessage);
+  function toggleSound() {
+    soundOn = !soundOn; soundChip.hidden = true; soundHintShown = true;
+    if (RS().sound === 'remember') setRS('lastSound', soundOn);
+    if (yt.c) { ytCmd(soundOn ? 'unMute' : 'mute'); if (soundOn) ytCmd('playVideo'); }
+    import('../music.js').then(m => m.duck?.(soundOn && !!yt.c)).catch(() => { });
+    flash(soundOn ? 'volume' : 'volume-off');
+  }
+  const flash = ic => { if (!slots.cur) return; slots.cur.el.querySelector('.rl-flash')?.remove(); const f = h('div', { class: 'rl-flash', 'aria-hidden': 'true' }, icon(ic)); slots.cur.el.append(f); setTimeout(() => f.remove(), 700); };
+
+  function storyCard(c) {
+    const x = c.b.x, slides = x.slides || [];
+    const pages = [{ cover: true }, ...slides.map(s => ({ s })), ...((x.q || x.why) ? [{ end: true }] : [])];
+    let i = 0;
+    const bars = h('div', { class: 'rl-bars', 'aria-hidden': 'true' }, pages.map(() => h('i')));
+    const area = h('div', { class: 'rl-slide rl-scroll', 'aria-live': 'polite' });
+    const answered = { v: null };
+    const draw = (dir = 0) => {
+      const p = pages[i];
+      [...bars.children].forEach((b, k) => b.classList.toggle('on', k <= i));
+      if (p.cover) area.replaceChildren(h('p', { class: 'rl-fine' }, x.date || ''), h('h2', { class: 'rl-title' }, x.title), h('p', { class: 'rl-lead', html: md(x.hook || '') }), h('p', { class: 'rl-fine rl-swipe-tip' }, icon('hand-finger'), ' Tap the right side or swipe left for the next slide'));
+      else if (p.s) area.replaceChildren(h('h3', { class: 'rl-sh' }, p.s.h), h('p', { html: md(p.s.text) }));
+      else {
+        const box = [];
+        if (x.why) box.push(h('p', { class: 'rl-lead', html: md(x.why) }));
+        if (x.q) {
+          const opts = h('div', { class: 'rl-opts' });
+          (x.options || []).forEach((o, j) => opts.append(h('button', { class: 'rl-opt', disabled: answered.v != null, onclick: () => { answered.v = j; const right = j === x.answer; right ? sfx.right() : sfx.wrong(); buzz(right ? 14 : 6); [...opts.children].forEach((b, k) => { b.disabled = true; b.classList.toggle('rl-ok', k === x.answer); b.classList.toggle('rl-no', k === j && !right); }); finish(c); } }, o)));
+          if (answered.v != null) [...opts.children].forEach((b, k) => { b.classList.toggle('rl-ok', k === x.answer); b.classList.toggle('rl-no', k === answered.v && k !== x.answer); });
+          box.push(h('p', { class: 'rl-qtext' }, x.q), opts);
+        }
+        if (x.sources?.length) box.push(h('p', { class: 'rl-fine' }, 'Sources: ', x.sources.map((s, k) => [k ? ' · ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.title)])));
+        area.replaceChildren(...box);
+      }
+      area.scrollTop = 0;
+      if (dir && !reduced()) area.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' });
+      if (i >= slides.length && !c.done) finish(c);
+    };
+    const step = d => { const n = i + d; if (n < 0 || n >= pages.length) return false; i = n; sfx.tap(); buzz(4); draw(d); return true; };
+    c.el.append(h('div', { class: 'rl-story' }, bars, kindLine(c), area, h('div', { class: 'rl-row rl-story-nav' },
+      h('button', { class: 'rl-btn ghost', 'aria-label': 'Previous slide', onclick: () => step(-1) }, icon('chevron-left')),
+      h('button', { class: 'rl-btn ghost', 'aria-label': 'Next slide', onclick: () => step(1) }, icon('chevron-right')))));
+    c.hswipe = d => { step(d); return true; };
+    c.tap = (x0, y0, r) => { const fx = (x0 - r.left) / r.width; if (fx > 0.55) step(1); else if (fx < 0.3) step(-1); };
+    draw();
+  }
+
+  function posterCard(c) {
+    const b = c.b, t = b.type;
+    const d = t === 'paper' ? { meta: `${b.p.year} · ${b.p.authors}`, title: b.p.title, hook: b.p.hook, href: `#/paper/${b.p.id}`, cta: 'Read and play', ic: 'book' }
+      : t === 'case' ? { meta: b.x.date, title: b.x.title, hook: b.x.hook, href: `#/case/${b.x.id}`, cta: store.isDone('inv:' + b.x.id) ? 'Revisit the case' : 'Solve it', ic: 'search' }
+        : { meta: b.t.minutes ? `${b.t.minutes} min` : '', title: b.t.title, hook: b.t.hook, href: `#/toy/${b.t.id}`, cta: 'Play', ic: 'player-play' };
+    c.el.append(h('div', { class: 'rl-poster-card rl-scroll' }, kindLine(c), h('p', { class: 'rl-fine' }, d.meta || ''), h('h2', { class: 'rl-ptitle' }, d.title), h('p', { class: 'rl-lead', html: md(d.hook || '') }),
+      h('a', { class: 'rl-btn primary big', href: d.href, onclick: () => leaveFor(c) }, icon(d.ic), d.cta)));
+    c.open = () => { leaveFor(c); location.hash = d.href; };
+  }
+  // Opening a full page counts as finishing the card; Back returns here.
+  const leaveFor = c => { if (!c.done) finish(c, { quiet: true }); outbound = true; };
+  let outbound = false;
+
+  function checkCard(c) {
+    const d = todayKey(), n = (store.get().bitsDone || {})[d] || 0;
+    const items = (store.get().lastDone || []).filter(x => x[1] === d).map(x => byId.get(x[0])).filter(Boolean).slice(0, 3);
+    c.el.append(h('div', { class: 'rl-center rl-scroll' }, h('div', { class: 'rl-glyph' }, icon('flag-3')), h('p', { class: 'rl-kicker' }, 'Checkpoint'),
+      h('h2', { class: 'rl-ptitle' }, n === 1 ? '1 thing learned today' : `${n} things learned today`),
+      items.length ? h('ul', { class: 'rl-list' }, items.map(b => h('li', {}, icon(ICON[kindOf(b)] || 'point'), h('span', {}, (t => t.length > 110 ? t.slice(0, 106).replace(/\s+\S*$/, '') + '…' : t)(plain(titleOf(b))))))) : h('p', { class: 'rl-lead' }, 'Nothing finished yet. Staying on a card a few seconds, answering a spark or flipping a card all count.'),
+      gen?.ranOut && !gen.toldRanOut ? h('p', { class: 'rl-note' }, icon('info-circle'), ' You’ve seen everything new for now, so Reels is showing reviews and things you might have missed.') : null,
+      h('div', { class: 'rl-row' }, h('button', { class: 'rl-btn primary', onclick: () => go(1) }, icon('arrow-down'), 'Keep going'), h('button', { class: 'rl-btn', onclick: () => exit() }, icon('check'), 'Done for now'))));
+    c.enter = () => { if (gen?.ranOut) gen.toldRanOut = true; if (!c.cheered) { c.cheered = true; const r = frame.getBoundingClientRect(); confetti(36, r.left + r.width / 2, r.top + r.height * 0.3); sfx.done(); } };
+  }
+  function gameCard(c) {
+    const [id, ic, title, desc] = c.e.g;
+    c.el.append(h('div', { class: 'rl-center rl-scroll' }, h('div', { class: 'rl-glyph' }, icon(ic)), h('p', { class: 'rl-kicker' }, 'Brain gym'), h('h2', { class: 'rl-ptitle' }, title), h('p', { class: 'rl-lead' }, desc),
+      h('div', { class: 'rl-row' }, h('a', { class: 'rl-btn primary big', href: `#/brain/${id}`, onclick: () => { outbound = true; } }, icon('player-play'), 'Play'), h('button', { class: 'rl-btn ghost', onclick: () => go(1) }, 'Not now'))));
+    c.open = () => { outbound = true; location.hash = `#/brain/${id}`; };
+  }
+  function dailyCard(c) {
+    c.el.append(h('div', { class: 'rl-center rl-scroll' }, h('div', { class: 'rl-glyph' }, icon('calendar-star')), h('p', { class: 'rl-kicker' }, 'Daily puzzle'), h('h2', { class: 'rl-ptitle' }, 'Today’s puzzle is ready'), h('p', { class: 'rl-lead' }, 'The same small puzzle on every device today. One try, then share your result.'),
+      h('div', { class: 'rl-row' }, h('a', { class: 'rl-btn primary big', href: '#/brain/daily', onclick: () => { outbound = true; } }, icon('player-play'), 'Play today’s puzzle'), h('button', { class: 'rl-btn ghost', onclick: () => go(1) }, 'Later'))));
+    c.open = () => { outbound = true; location.hash = '#/brain/daily'; };
+  }
+  function calmCard(c) {
+    const mins = Math.max(1, Math.round(sess.secs / 60));
+    c.el.append(h('div', { class: 'rl-center rl-scroll' }, h('div', { class: 'rl-glyph' }, icon('leaf')), h('p', { class: 'rl-kicker' }, `${mins} minutes`), h('h2', { class: 'rl-ptitle' }, 'That’s a good session'),
+      h('p', { class: 'rl-lead' }, `${sess.cards} cards, ${sess.finished} finished. Everything you skipped will still be here next time.`),
+      h('div', { class: 'rl-row' }, h('button', { class: 'rl-btn primary', onclick: () => exit() }, icon('check'), 'Done for now'), h('button', { class: 'rl-btn', onclick: () => go(1) }, icon('arrow-down'), 'Keep going'))));
+  }
+  function emptyCard(c) {
+    const topics = readTopics(), mood = B.getMood();
+    c.el.append(h('div', { class: 'rl-center rl-scroll' }, h('div', { class: 'rl-glyph' }, icon('mood-empty')), h('h2', { class: 'rl-ptitle' }, 'Nothing here right now'),
+      h('p', { class: 'rl-lead' }, mood || topics.size ? 'Nothing fits this mood and these topics. Widen them to keep going.' : 'New cards arrive every week.'),
+      h('div', { class: 'rl-row' }, mood ? h('button', { class: 'rl-btn primary', onclick: () => setMood('') }, icon('x'), 'Clear mood') : null,
+        topics.size ? h('button', { class: 'rl-btn', onclick: () => saveTopics(new Set()) }, icon('filter-off'), 'All topics') : null)));
+  }
+  function loadCard(c) { c.el.append(h('div', { class: 'rl-center rl-skel', 'aria-busy': 'true' }, h('i'), h('i'), h('i', { class: 'short' }))); }
+
+  // ----- Finishing -----
+  let undoT = 0, undoCtx = null;
+  function snapFor(b) {
+    const s = store.get(), d = todayKey();
+    return JSON.stringify({ bs: s.bitState?.[b.id] ?? null, bd: s.bitsDone?.[d] ?? null, br: s.bitsReviewed?.[d] ?? null, fd: s.fieldDone?.[d]?.[b.field] ?? null, xp: s.xp, act: s.activity?.[d] ?? null, gh: s.bitsGoalHit?.[d] ?? null, cb: s.comboBest?.[d] ?? null });
+  }
+  function finish(c, { auto = false, quiet = false } = {}) {
+    const b = c.b; if (!b || c.done) return;
+    const s = B.stateOf(b.id); if (s?.done && !B.isDue(s)) { c.done = true; return; }
+    const snap = auto ? snapFor(b) : null;
+    B.completeBit(b.id, true, b.field);
+    c.done = true; c.el.classList.add('is-done', 'just-done'); setTimeout(() => c.el.classList.remove('just-done'), 900);
+    sess.finished++;
+    const now = Date.now(); sess.streak = now - sess.lastAt < 75000 ? sess.streak + 1 : 1; sess.lastAt = now; sess.combo = Math.max(sess.combo, sess.streak);
+    if (!quiet && !auto) buzz(10);
+    if (auto) {
+      undoCtx = { c, snap }; undoPill.hidden = false; clearTimeout(undoT);
+      undoT = setTimeout(() => { undoPill.hidden = true; undoCtx = null; }, 3000);
+    }
+    drawGoal(); drawRail();
+  }
+  function undoFinish() {
+    if (!undoCtx) return;
+    const { c, snap } = undoCtx, o = JSON.parse(snap), d = todayKey(), b = c.b;
+    undoCtx = null; undoPill.hidden = true; clearTimeout(undoT);
+    store.update(s => {
+      const set = (obj, k, v) => { if (!obj) return; if (v == null) delete obj[k]; else obj[k] = v; };
+      set(s.bitState ||= {}, b.id, o.bs); set(s.bitsDone ||= {}, d, o.bd); set(s.bitsReviewed, d, o.br);
+      set(s.fieldDone?.[d], b.field, o.fd); if (s.lastDone?.[0]?.[0] === b.id) s.lastDone.shift();
+      s.xp = o.xp; set(s.activity, d, o.act); set(s.bitsGoalHit, d, o.gh); set(s.comboBest, d, o.cb);
+    });
+    c.done = false; c.noAuto = true; c.elapsed = 0; c.el.classList.remove('is-done'); sess.finished = Math.max(0, sess.finished - 1); sess.streak = Math.max(0, sess.streak - 1);
+    sfx.tap(); drawGoal(); drawRail(); paintRing(c, 0);
+  }
+  const paintRing = (c, p) => {
+    if (!c?.ring) return;
+    c.ring.hidden = !c.autoSecs || !RS().autoFinish;
+    c.ring.classList.toggle('full', !!c.done);
+    c.ring.querySelector('.rg-fg')?.setAttribute('stroke-dasharray', `${(c.done ? 100 : Math.min(100, p * 100)).toFixed(1)} 100`);
+  };
+
+  // ----- Engine: placement and movement -----
+  const H = () => stage.clientHeight || innerHeight;
+  const order = () => [[slots.prev, -1], [slots.cur, 0], [slots.next, 1]];
+  function place(dy = 0, ms = 0, ease = 'cubic-bezier(.2,1.16,.36,1)') {
+    const hh = H(), rm = reduced();
+    for (const [c, k] of order()) {
+      if (!c) continue;
+      c.el.style.transition = ms ? `transform ${ms}ms ${ease}, opacity ${ms}ms ease` : 'none';
+      if (rm) { c.el.style.transform = k ? `translate3d(0,${k * hh}px,0)` : 'none'; c.el.style.opacity = k ? '0' : String(1 - Math.min(0.5, Math.abs(dy) / hh)); }
+      else { c.el.style.transform = `translate3d(0,${k * hh + dy}px,0)`; c.el.style.opacity = ''; }
+      c.el.toggleAttribute('inert', k !== 0); c.el.setAttribute('aria-hidden', String(k !== 0));
+    }
+  }
+  function go(dir) {
+    if (!alive) return;
+    if (busy) settleNow();
+    pull.classList.remove('show', 'ready');
+    if (dir < 0 && pos === 0) { place(0, 220); return; }
+    if (dir > 0 && (seq[pos]?.t === 'load' || seq[pos]?.t === 'empty')) { place(0, 220); return; }
+    const target = dir > 0 ? slots.next : slots.prev;
+    if (!target) { place(0, 220); return; }
+    busy = true; commitDir = dir;
+    slots.cur.leave?.(); stopListen();
+    clearTimeout(seenT);
+    const hh = H();
+    if (reduced()) {
+      target.el.style.transition = 'none'; target.el.style.transform = 'none'; target.el.style.opacity = '0';
+      void target.el.offsetWidth;
+      target.el.style.transition = 'opacity 180ms ease'; slots.cur.el.style.transition = 'opacity 180ms ease';
+      target.el.style.opacity = '1'; slots.cur.el.style.opacity = '0';
+      commitT = setTimeout(() => commit(dir), 190);
+    } else {
+      place(-dir * hh, 260);
+      commitT = setTimeout(() => commit(dir), 265);
+    }
+  }
+  function settleNow() { if (!busy) return; clearTimeout(commitT); commit(commitDir); }
+  function commit(dir) {
+    busy = false; pos += dir;
+    if (dir > 0) { unmount(slots.prev); slots.prev = slots.cur; slots.cur = slots.next; slots.next = mount(pos + 1); }
+    else { unmount(slots.next); slots.next = slots.cur; slots.cur = slots.prev; slots.prev = mount(pos - 1); }
+    place(0, 0); enterCurrent(); prepareAhead();
+    buzz(6); if (RS().swipeSound) sfx.tap();
+  }
+  let seenT = 0;
+  function enterCurrent() {
+    const c = slots.cur; if (!c) return;
+    c.elapsed = 0; c.seenAt = performance.now();
+    c.enter?.();
+    clearTimeout(seenT);
+    if (c.b) seenT = setTimeout(() => { if (slots.cur === c) { B.noteSeen(c.b.id); sess.cards++; } }, 1500);
+    else if (c.e.t !== 'load') seenT = setTimeout(() => { if (slots.cur === c) sess.cards++; }, 1500);
+    paintBackdrop(c); drawRail(); paintRing(c, 0); fitMore(c);
+    live.textContent = c.el.getAttribute('aria-label') || '';
+    maybeRemind();
+  }
+  // "more" only shows when the caption text is longer than its two lines.
+  function fitMore(c) { if (!c?.capMore || !c.txt?.isConnected || c.cap.classList.contains('open')) return; requestAnimationFrame(() => { c.capMore.hidden = c.txt.scrollHeight <= c.txt.clientHeight + 2; }); }
+  function paintBackdrop(c) {
+    backdrop.style.setProperty('--hue', c.b ? hueOf(c.b.field) : 'var(--accent)');
+    backdrop.style.backgroundImage = c.bgSrc ? `url("${c.bgSrc.replace(/"/g, '%22')}")` : '';
+    backdrop.classList.toggle('has-img', !!c.bgSrc);
+  }
+  function start(keepCurrent) {
+    if (keepCurrent && slots.cur) {
+      seq.length = pos + 1;
+      gen = makeGen(all, seq.filter(e => e.b).map(e => e.b.id));
+      if (slots.next) { unmount(slots.next); }
+      for (const [e, c] of built) if (!seq.includes(e)) { c.destroy?.(); built.delete(e); }
+      slots.next = mount(pos + 1); place(0, 0); prepareAhead();
+      return;
+    }
+    gen = makeGen(all);
+    [slots.prev, slots.cur, slots.next].forEach(unmount);
+    for (const c of built.values()) c.destroy?.();
+    built.clear(); seq = []; pos = 0;
+    slots.prev = null; slots.cur = mount(0); slots.next = mount(1);
+    place(0, 0); enterCurrent(); prepareAhead();
+  }
+  function refresh() {
+    sfx.tap(); buzz(8);
+    start(false);
+    if (!reduced()) stage.animate([{ opacity: 0.2, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    toast('Fresh picks');
+  }
+
+  // ----- Gestures -----
+  const ptrs = new Map();
+  let P = null, lpT = 0, tapT = 0, lastTap = null, lastDrag = 0, holding = false;
+  const scrollerOf = el => { const s = el.closest?.('.rl-scroll'); return s && s.scrollHeight > s.clientHeight + 2 ? s : null; };
+  const canScroll = (s, down) => down ? s.scrollTop + s.clientHeight < s.scrollHeight - 1 : s.scrollTop > 0;
+  const rubber = d => d < 0 ? d : Math.min(140, d * 0.45);
+  function hold(on) {
+    holding = on; wrap.classList.toggle('rl-clean', on);
+    if (on) { buzz(10); slots.cur?.pause?.(); } else slots.cur?.resume?.();
+  }
+  const onDown = e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 2) { clearTimeout(lpT); if (P && !P.axis && slots.cur?.pinch) { P = null; slots.cur.pinch(); } return; }
+    if (ptrs.size > 2) return;
+    if (busy) settleNow();
+    const r = stage.getBoundingClientRect(), t = performance.now();
+    const inter = !!e.target.closest('button, a, input, select, textarea, audio, label, .rl-scrub, [contenteditable]');
+    P = { id: e.pointerId, x: e.clientX, y: e.clientY, t, dx: 0, dy: 0, axis: null, s: [[t, e.clientX, e.clientY]], edge: e.clientX - r.left < 28, inter, sc: scrollerOf(e.target), r };
+    if (P.sc) P.top = P.sc.scrollTop;
+    clearTimeout(lpT);
+    if (!inter) lpT = setTimeout(() => { if (P && !P.axis) { P.long = true; hold(true); } }, 480);
+  };
+  const onMove = e => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (!P || e.pointerId !== P.id) return;
+    const dx = e.clientX - P.x, dy = e.clientY - P.y, t = performance.now();
+    P.s.push([t, e.clientX, e.clientY]); while (P.s.length > 2 && t - P.s[0][0] > 100) P.s.shift();
+    if (!P.axis) {
+      if (Math.hypot(dx, dy) < 9) return;
+      clearTimeout(lpT);
+      if (P.long) return;
+      P.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
+      if (P.axis === 'y' && P.sc && canScroll(P.sc, dy < 0)) P.axis = 'scroll';
+      try { stage.setPointerCapture(e.pointerId); } catch { }
+      getSelection()?.removeAllRanges?.();
+    }
+    if (e.cancelable) e.preventDefault();
+    if (P.axis === 'scroll') { P.sc.scrollTop = P.top - dy; return; }
+    if (P.axis === 'y') {
+      P.dy = dy;
+      if (pos === 0 && dy > 0) { const d = rubber(dy); place(d, 0); pull.classList.add('show'); pull.classList.toggle('ready', d > 70); pull.style.setProperty('--pull', d + 'px'); }
+      else place(dy, 0);
+    } else {
+      P.dx = dx;
+      const c = slots.cur; if (!c || reduced()) return;
+      const k = P.edge && dx > 0 ? 0.6 : 0.22;
+      c.el.style.transition = 'none'; c.el.style.transform = `translate3d(${dx * k}px,0,0)`;
+    }
+  };
+  const vel = p => { const a = p.s[0], b = p.s[p.s.length - 1], dt = Math.max(1, b[0] - a[0]); return [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt]; };
+  const onUp = e => {
+    ptrs.delete(e.pointerId);
+    if (!P || e.pointerId !== P.id) return;
+    const p = P; P = null; clearTimeout(lpT);
+    if (p.long) { hold(false); lastDrag = Date.now(); return; }
+    if (!p.axis) { if (!p.inter && e.type === 'pointerup') tap(e.clientX, e.clientY, p.r); return; }
+    lastDrag = Date.now();
+    const [vx, vy] = vel(p), hh = H();
+    if (p.axis === 'scroll') { if (!reduced() && Math.abs(vy) > 0.3) p.sc.scrollBy({ top: -vy * 220, behavior: 'smooth' }); return; }
+    if (p.axis === 'y') {
+      if (pos === 0 && p.dy > 0) { const ready = rubber(p.dy) > 70; pull.classList.remove('show', 'ready'); place(0, 240); if (ready && e.type === 'pointerup') refresh(); return; }
+      if (p.dy < 0 && (-vy > 0.3 || -p.dy > 0.2 * hh)) go(1);
+      else if (p.dy > 0 && (vy > 0.3 || p.dy > 0.2 * hh)) go(-1);
+      else place(0, 240);
+      return;
+    }
+    const c = slots.cur; if (c) { c.el.style.transition = 'transform 200ms ease'; c.el.style.transform = 'translate3d(0,0,0)'; }
+    const far = Math.abs(p.dx) > 70 || Math.abs(vx) > 0.35;
+    if (!far || e.type !== 'pointerup') return;
+    if (p.edge && p.dx > 0) exit();
+    else if (c?.hswipe) c.hswipe(p.dx < 0 ? 1 : -1);
+    else if (p.dx < 0) openCurrent();
+  };
+  function tap(x, y, r) {
+    const now = performance.now();
+    if (lastTap && now - lastTap.t < 300 && Math.hypot(x - lastTap.x, y - lastTap.y) < 40) { clearTimeout(tapT); lastTap = null; doubleTap(x, y); return; }
+    lastTap = { t: now, x, y };
+    const c = slots.cur;
+    clearTimeout(tapT);
+    tapT = setTimeout(() => { lastTap = null; if (slots.cur === c) c?.tap?.(x, y, r); }, 270);
+  }
+  function doubleTap(x, y) {
+    const c = slots.cur; if (!c) return;
+    if (c.dbl) { c.dbl(); return; }
+    if (!c.b) return;
+    const saved = !!(store.get().savedBits || {})[c.b.id];
+    if (!saved) toggleSave();
+    const r = wrap.getBoundingClientRect();
+    const burst = h('div', { class: 'rl-burst', 'aria-hidden': 'true', style: { left: (x - r.left) + 'px', top: (y - r.top) + 'px' } }, icon('bookmark-filled'));
+    wrap.append(burst); setTimeout(() => burst.remove(), 800);
+    if (saved) buzz(10);
+  }
+  stage.addEventListener('pointerdown', onDown);
+  addEventListener('pointermove', onMove, { passive: false });
+  addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp);
+  stage.addEventListener('contextmenu', e => { if (!e.target.closest('a, img.rl-full-img')) e.preventDefault(); });
+  stage.addEventListener('dragstart', e => e.preventDefault());
+  wrap.addEventListener('click', e => { if (Date.now() - lastDrag < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+  // Laptop wheel: one flick moves one card; a scrollable panel under the pointer scrolls first.
+  let wheelLock = false, wheelT = 0, wheelAcc = 0;
+  const onWheel = e => {
+    if (e.ctrlKey || overlayOpen()) return;
+    const sc = scrollerOf(e.target);
+    if (sc && canScroll(sc, e.deltaY > 0)) return;
+    e.preventDefault();
+    clearTimeout(wheelT); wheelT = setTimeout(() => { wheelLock = false; wheelAcc = 0; }, 200);
+    if (wheelLock) return;
+    wheelAcc += e.deltaY;
+    if (Math.abs(wheelAcc) < 30) return;
+    wheelLock = true; go(wheelAcc > 0 ? 1 : -1); wheelAcc = 0;
+  };
+  wrap.addEventListener('wheel', onWheel, { passive: false });
+
+  // Keys: ↓ J Space next · ↑ K previous · S save · M mute · L listen · Enter open · Esc exit
+  const overlayOpen = () => !!document.querySelector('.reader, .pop-wrap, .lightbox, .browse, .gchat, .theatre, .rl-sheet, .overlay');
+  const onKey = e => {
+    if (!alive || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (overlayOpen()) return;
+    if (document.querySelector('.gdrawer') && e.key === 'Escape') return;
+    const k = e.key, onBtn = e.target.closest?.('button, a');
+    const stop = () => { e.preventDefault(); e.stopPropagation(); };
+    if (k === 'ArrowDown' || k === 'j' || k === 'J' || (k === ' ' && !onBtn) || k === 'PageDown') { stop(); go(1); }
+    else if (k === 'ArrowUp' || k === 'k' || k === 'K' || k === 'PageUp') { stop(); go(-1); }
+    else if (k === 's' || k === 'S') { stop(); toggleSave(); }
+    else if (k === 'm' || k === 'M') { stop(); toggleSound(); }
+    else if (k === 'l' || k === 'L') { stop(); toggleListen(); }
+    else if (k === 'Enter' && !onBtn) { stop(); openCurrent(); }
+    else if (k === 'Escape') { stop(); exit(); }
+    else if (k === 'r' || k === 'R' || k === 'v' || k === 'V') e.stopPropagation(); // keep the app's global shortcuts out of Reels
+  };
+  addEventListener('keydown', onKey, true);
+
+  // ----- Rail actions -----
+  function drawRail() {
+    const c = slots.cur, b = c?.b;
+    rail.classList.toggle('rl-off', !b);
+    [saveB, listenB, askB, shareB].forEach(x => { x.disabled = !b; });
+    const saved = !!(b && (store.get().savedBits || {})[b.id]);
+    saveB.classList.toggle('on', saved); saveB.replaceChildren(icon(saved ? 'bookmark-filled' : 'bookmark'), h('span', {}, saved ? 'Saved' : 'Save'));
+    saveB.setAttribute('aria-pressed', String(saved));
+  }
+  function toggleSave() {
+    const b = slots.cur?.b; if (!b) return;
+    const on = !(store.get().savedBits || {})[b.id];
+    store.update(x => { x.savedBits ||= {}; if (on) x.savedBits[b.id] = todayKey(); else delete x.savedBits[b.id]; });
+    sfx.tap(); buzz(on ? 12 : 6); drawRail();
+    if (on && !reduced()) saveB.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
+    toast(on ? 'Saved' : 'Removed from saved');
+  }
+  let listening = false;
+  function stopListen() { if (listening) { stopSpeaking(); listening = false; listenB.classList.remove('on'); } }
+  function toggleListen() {
+    const c = slots.cur; if (!c?.b) return;
+    if (listening) { stopListen(); return; }
+    const text = contentText(c.el); if (!text.trim()) return;
+    listening = true; listenB.classList.add('on');
+    readText(text, { onEnd: () => { listening = false; listenB.classList.remove('on'); } });
+  }
+  function ask() { const c = slots.cur; if (!c?.b) return; openGeminiSheet(() => contentText(c.el), 'Ask Gemini'); }
+  async function share() {
+    const c = slots.cur; if (!c?.b) return;
+    const title = c.title || 'Perspicacity', url = c.url || (location.origin + location.pathname + '#/reels');
+    try { if (navigator.share) { await navigator.share({ title, text: title, url }); return; } } catch (err) { if (err?.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(`${title}\n${url}`); toast('Link copied'); } catch { toast('Could not share this one'); }
+  }
+  function openCurrent() {
+    const c = slots.cur; if (!c) return;
+    if (c.open) { c.open(); return; }
+    if (!c.b) return;
+    if (c.b.type === 'video') { fullPlayer(c); return; }
+    holder.replaceChildren();
+    const el = B.render(c.b, () => { const s = B.stateOf(c.b.id); if (s?.done && !B.isDue(s)) { c.done = true; c.el.classList.add('is-done'); paintRing(c, 1); drawGoal(); } });
+    el.dataset.id = c.b.id; holder.append(el);
+    B.openReader(el);
+  }
+  async function fullPlayer(c) {
+    ytStop();
+    const { openPlayer } = await import('../player.js');
+    openPlayer([c.b.v], 0, { title: 'Reels', onWatched: () => finish(c) });
+  }
+  const openZoom = c => { if (c.zoom?.length) { c.pause?.(); openLightbox(c.zoom, 0); } };
+  function openMore() {
+    const c = slots.cur, b = c?.b;
+    const item = (ic, label, fn) => h('button', { class: 'menu-item', onclick: () => { close(); fn(); } }, icon(ic), h('span', {}, label));
+    const off = b && !!B.stateOf(b.id)?.noReview;
+    const isVid = b?.type === 'video';
+    const speed = isVid ? h('div', { class: 'menu-row', role: 'group', 'aria-label': 'Speed' }, h('span', { class: 'menu-label' }, 'Speed'),
+      ...[1, 1.25, 1.5, 2].map(r => h('button', { class: 'btn small ' + (yt.rate === r ? 'primary' : 'ghost'), 'aria-pressed': String(yt.rate === r), onclick: () => { yt.rate = r; ytCmd('setPlaybackRate', [r]); close(); toast(`Speed ${r}×`); } }, r + '×'))) : null;
+    const body = h('div', { class: 'menu-body' },
+      c?.title ? h('p', { class: 'sheet-title' }, c.title.length > 90 ? c.title.slice(0, 88) + '…' : c.title) : null,
+      speed,
+      isVid ? item('player-play', 'Watch in the full player', () => fullPlayer(c)) : null,
+      b ? item(off ? 'repeat' : 'eye-off', off ? 'Review it after all' : 'Don’t review', () => { B.setNoReview(b.id, !off); if (!off) { c.done = true; c.el.classList.add('is-done'); } toast(off ? 'It will come back for review' : 'Won’t come back for review'); drawGoal(); }) : null,
+      b ? item(['paper', 'case', 'toy'].includes(b.type) ? 'external-link' : 'arrows-maximize', ['paper', 'case', 'toy'].includes(b.type) ? 'Open the full page' : 'Open in reader', () => openCurrent()) : null,
+      b ? item('flag', 'Report', () => report(c)) : null,
+      item('filter', 'Topics', () => openTopics()),
+      item('mood-smile', 'Mood', () => openMood()));
+    const close = B.popSheet(moreB, body, 'More actions');
+  }
+  function report(c) {
+    const id = c.b.id, key = id.startsWith('gn:') ? 'pp.flagged' : 'pp.reels.hidden';
+    try { const f = JSON.parse(localStorage.getItem(key) || '[]'); if (!f.includes(id)) f.push(id); localStorage.setItem(key, JSON.stringify(f)); } catch { }
+    toast('Thanks. You won’t see this one again.');
+    go(1);
+  }
+
+  // ----- Mood and topics -----
+  const MOODS = [['', 'arrows-shuffle', 'Mixed', 'A bit of everything'], ['quick', 'bolt', 'Quick', 'Short things first: sparks, flashcards, words, short videos'], ['deep', 'book-2', 'Deep', 'Stories, papers, cases and long reads. Cards wait twice as long'], ['play', 'puzzle', 'Play', 'Quizzes, labs and brain games']];
+  const drawMood = () => { const m = MOODS.find(x => x[0] === B.getMood()) || MOODS[0]; moodBtn.replaceChildren(icon(m[1]), h('span', {}, m[2]), icon('chevron-down')); moodBtn.setAttribute('aria-label', `Mood: ${m[2]}. Change mood`); };
+  function openMood() {
+    const cur = B.getMood();
+    const body = h('div', { class: 'menu-body' }, ...MOODS.map(([k, ic, label, tip]) => h('button', { class: 'menu-item' + (k === cur ? ' on' : ''), 'aria-pressed': String(k === cur), onclick: () => { close(); setMood(k); } }, icon(ic), h('span', {}, label, h('small', { class: 'muted rl-tip' }, tip)))));
+    const close = B.popSheet(moodBtn, body, 'Mood');
+  }
+  function setMood(m) {
+    if (m === B.getMood()) return;
+    B.setSharedMood(m); drawMood(); sfx.tap();
+    start(seq[pos]?.t === 'bit' || seq[pos]?.t === 'check');
+    toast(`Mood: ${(MOODS.find(x => x[0] === m) || MOODS[0])[2]}`);
+  }
+  function saveTopics(set) {
+    localStorage.setItem('pp.topics', JSON.stringify([...set]));
+    try { B.setSharedTopics?.([...set]); } catch { }
+    start(seq[pos]?.t === 'bit');
+  }
+  function openTopics() {
+    document.querySelector('.rl-sheet')?.remove();
+    const sel = readTopics(), list = h('div', { class: 'rl-topics' });
+    const draw = () => list.replaceChildren(
+      h('button', { class: 'rl-topic' + (!sel.size ? ' on' : ''), 'aria-pressed': String(!sel.size), onclick: () => { sel.clear(); draw(); } }, icon('world'), 'All topics'),
+      ...Object.entries(FIELDS).map(([f, v]) => h('button', { class: 'rl-topic' + (sel.has(f) ? ' on' : ''), style: { '--hue': v.hue }, 'aria-pressed': String(sel.has(f)), onclick: () => { sel.has(f) ? sel.delete(f) : sel.add(f); sfx.tap(); draw(); } }, icon(v.icon), v.name)));
+    const close = save => { sheet.remove(); removeEventListener('keydown', esc, true); if (save) saveTopics(sel); };
+    const esc = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(true); } };
+    const sheet = h('div', { class: 'rl-sheet', role: 'dialog', 'aria-label': 'Topics', onclick: e => { if (e.target === sheet) close(true); } },
+      h('div', { class: 'rl-sheet-box' }, h('div', { class: 'rl-sheet-head' }, h('strong', {}, 'Topics'), h('span', { class: 'rl-fine' }, 'Shared with Bits'), h('button', { class: 'rl-btn primary', onclick: () => close(true) }, 'Done')), list));
+    wrap.append(sheet); draw(); addEventListener('keydown', esc, true);
+    sheet.querySelector('button')?.focus({ preventScroll: true });
+  }
+
+  // ----- Goal ring -----
+  const goalText = () => { const n = (store.get().bitsDone || {})[todayKey()] || 0, g = B.goalOf(); return n >= g ? `Goal hit: ${n} finished today` : `${n} of ${g} finished today`; };
+  function drawGoal() {
+    const n = (store.get().bitsDone || {})[todayKey()] || 0, g = B.goalOf(), p = Math.min(1, n / g);
+    goal.classList.toggle('hit', n >= g); goal.setAttribute('aria-label', goalText());
+    goal.innerHTML = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="gr-bg"/><circle cx="18" cy="18" r="15.5" class="gr-fg" stroke-dasharray="${(p * 97.4).toFixed(1)} 97.4"/></svg><span>${n >= g ? '✓' : `${n}/${g}`}</span>`;
+  }
+
+  // ----- Ticker: progress strip, auto-finish, session time, reminder -----
+  let raf = 0, lastNow = performance.now(), saveAt = Date.now(), nextRemind = (RS().reminder || 0) * 60;
+  const kbdInside = () => { const a = document.activeElement; return !!(a && slots.cur?.el.contains(a) && a.matches?.(':focus-visible')); };
+  const paused = () => holding || document.hidden || overlayOpen() || !!document.querySelector('.gdrawer') || kbdInside();
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(0.5, (now - lastNow) / 1000); lastNow = now;
+    const c = slots.cur; if (!c || busy) return;
+    const stopped = paused();
+    if (!stopped) { c.elapsed += dt; if (c.e.t !== 'load') sess.secs += dt; }
+    const target = c.autoSecs ? c.autoSecs * (B.getMood() === 'deep' ? 2 : 1) : (c.b ? Math.max(6, Math.min(120, B.estSecs(c.b))) : 0);
+    const p = c.progress ? c.progress() : target ? Math.min(1, c.elapsed / target) : 0;
+    strip.firstChild.style.transform = `scaleX(${(c.done && !c.progress ? 1 : p).toFixed(4)})`;
+    if (c.vbox && c.scrub) c.scrub.firstChild.style.transform = `scaleX(${p.toFixed(4)})`;
+    if (c.autoSecs && RS().autoFinish && !c.done && !c.noAuto && c.b) {
+      paintRing(c, p);
+      if (c.elapsed >= target) { finish(c, { auto: true }); paintRing(c, 1); }
+    }
+    if (Date.now() - saveAt > 20000) { saveAt = Date.now(); saveSession(); }
+  }
+  function maybeRemind() {
+    const r = RS().reminder || 0;
+    if (!r || sess.secs < nextRemind || !gen) return;
+    nextRemind = sess.secs + r * 60;
+    const e = { t: 'calm' };
+    seq.splice(pos + 1, 0, e);
+    if (slots.next) unmount(slots.next);
+    slots.next = mount(pos + 1); place(0, 0); prepareAhead();
+  }
+  raf = requestAnimationFrame(tick);
+  const onVis = () => { if (document.hidden) { slots.cur?.pause?.(); saveSession(); } else slots.cur?.resume?.(); };
+  document.addEventListener('visibilitychange', onVis);
+  const onResize = () => { if (!busy) place(0, 0); };
+  addEventListener('resize', onResize);
+  const offStore = store.onChange(() => { if (alive) { drawGoal(); } });
+
+  // ----- Exit -----
+  function exit() {
+    if (!alive) return;
+    const target = from || '#/';
+    if (prevEntryHash() === target) history.back(); else location.hash = target;
+  }
+
+  // ----- Boot -----
+  drawMood(); drawGoal();
+  if (resumed && resumed.gen && resumed.seq?.length) {
+    slots.cur = mount(pos); slots.prev = mount(pos - 1); slots.next = mount(pos + 1);
+    place(0, 0); enterCurrent(); prepareAhead();
+  } else {
+    slots.cur = mount(0); place(0, 0); drawRail();
+    try {
+      const pool = await B.bitsPool();
+      if (!alive) return () => { };
+      all = pool.slice(); all.forEach(b => byId.set(b.id, b));
+      start(false);
+    } catch (err) { console.error(err); toast('Reels could not load. Check your connection.'); }
+    if (!localStorage.getItem('pp.reelsTip')) { localStorage.setItem('pp.reelsTip', '1'); setTimeout(() => alive && toast(matchMedia('(pointer: coarse)').matches ? 'Swipe up for the next card. Double-tap to save.' : '↓ or Space for the next card, S to save, Esc to leave'), 900); }
+  }
+  // Today's Wikipedia picks and On this day arrive from the network; they join the queue when ready.
+  B.extras().then(xs => {
+    if (!alive || !gen || !xs?.length) return;
+    const fresh = xs.filter(b => !byId.has(b.id));
+    fresh.forEach(b => { byId.set(b.id, b); all.push(b); });
+    const add = fresh.filter(b => gen.ok(b) && (b.type === 'otd' || isImg(b) || b.a?.kind === 'Featured article' || b.a?.kind === 'Picture of the day') && !B.stateOf(b.id)?.done);
+    add.forEach(b => gen.fresh.splice(Math.min(gen.fresh.length, 2 + Math.floor(Math.random() * 12)), 0, b));
+  }).catch(() => { });
+  setTimeout(() => wrap.focus?.({ preventScroll: true }), 0);
+  wrap.tabIndex = -1;
+
+  return () => {
+    alive = false;
+    saveSession();
+    resume = { all, gen, seq, pos, from, t: Date.now(), out: outbound };
+    cancelAnimationFrame(raf); clearTimeout(commitT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT);
+    removeEventListener('message', onMessage); removeEventListener('keydown', onKey, true);
+    removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
+    removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); offStore();
+    slots.cur?.leave?.(); ytStop(); stopListen();
+    for (const c of built.values()) c.destroy?.();
+    built.clear();
+    document.querySelector('.pop-wrap')?._close?.();
+    document.querySelector('.reader')?.querySelector('.reader-x')?.click();
+    wrap.remove(); document.body.classList.remove('reels-on'); root.classList.remove('reels-host');
+  };
+}
+
+// ---------- Settings: the Reels section ----------
+export function reelsSettings() {
+  const r = RS(), s = store.get().settings;
+  const row = (label, hint, ctl) => h(ctl.type === 'checkbox' ? 'label' : 'div', { class: 'set-row' }, h('div', {}, h('div', {}, label), hint ? h('div', { class: 'muted small' }, hint) : null), ctl);
+  const sel = (label, cur, opts, fn) => h('select', { 'aria-label': label, onchange: e => fn(e.target.value) }, opts.map(([v, t]) => h('option', { value: v, selected: String(cur) === String(v) }, t)));
+  const cb = (label, on, fn) => h('input', { type: 'checkbox', role: 'switch', 'aria-label': label, checked: !!on, onchange: e => fn(e.target.checked) });
+  return h('section', { class: 'card stack settings reels-settings' }, h('h2', {}, 'Reels'),
+    row('Start the app in', 'What opens when you launch Perspicacity', sel('Start the app in', s.startIn || 'today', [['today', 'Today'], ['bits', 'Bits'], ['reels', 'Reels']], v => store.update(x => { x.settings.startIn = v; }))),
+    row('Video sound', 'Videos play muted until you tap for sound', sel('Video sound', r.sound, [['muted', 'Start muted'], ['remember', 'Remember my choice']], v => setRS('sound', v))),
+    row('Auto-finish text cards', 'Staying on a card for its reading time marks it finished', cb('Auto-finish text cards', r.autoFinish, v => setRS('autoFinish', v))),
+    row('Swipe sound', 'A soft tick for each card (needs Sounds on)', cb('Swipe sound', r.swipeSound, v => setRS('swipeSound', v))),
+    row('Session reminder', 'A calm “that’s a good session” card after a while', sel('Session reminder', r.reminder, [[0, 'Off'], [10, '10 min'], [20, '20 min'], [30, '30 min']], v => setRS('reminder', +v))),
+    row('Checkpoint cards', 'Every 10 cards, a look at what you learned today', cb('Checkpoint cards', r.checkpoints, v => setRS('checkpoints', v))));
+}

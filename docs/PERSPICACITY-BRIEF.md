@@ -25,11 +25,11 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 
 ## The experience
 
-**Navigation:** a slim floating dock (Today, Bits, Learn, Play, You), a slim top bar, and a floating ✦ Ask Gemini button. Dock and button slide away while scrolling down.
+**Navigation:** a slim floating dock (Today, Bits, Reels, Learn, Play, You), a slim top bar, and a floating ✦ Ask Gemini button. Dock and button slide away while scrolling down.
 
 **Today:** one daily mission (Watch, Recall, One line). Finishing the day is never blocked. Includes a morning brief.
 
-**Bits (the main feed)** has tabs for **For you, Watch, Read, Fresh, AI-made, Images, Words, Stories, Review and Saved**:
+**Bits (the main feed)** has four main tabs, **For you, Fresh, Review and Saved**, and a **More** sheet for Watch, Read, Images, Words, Stories and AI-made. One toolbar holds the goal ring, Topics and a ⋯ menu (text size, contrast, layout, Browse, Wildcard, Random video, Open in Reels, Desk mode). A **mood switch** (Quick, Deep, Play) reshapes the feed:
 - *For you* is the original mix, with today's **Fact of the moment** pinned first as a normal card and the latest Word of the Day.
 - *Fresh* has the live feeds, newest first, in sections. *AI-made* holds everything the factory wrote, in topic sections. *Images* holds NASA and picture-of-the-day items. *Words* holds word-of-the-day items.
 - Every card has Save, Read aloud, Ask Gemini, open full screen, and **Got it**. Tapping Got it removes the card from your feed, and it returns later as a spaced review. Cards you skip stay as "Still waiting for you".
@@ -37,8 +37,10 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 - **Topics** filter: narrow any tab to one or several of the 17 fields, with live counts. Remembered on the device.
 - **Daily goal ring** next to the title (5 to 30 bits, tap to change): fills as you tap Got it, celebrates with confetti and +15 XP. Three Got its in quick succession show a **Combo** counter. Flashcards flip over like real cards.
 - **Wikipedia today** (in Fresh, plus the featured article in For you): today's featured article, picture of the day, In the news, and the most-read articles, human-written and fresh daily, a counterweight to the AI-made tab.
-- **Two layouts:** Grid (several columns, cards pack with no gaps) and Focus (one calm column with ↑/↓ and J/K stepping on wide screens).
+- **Two layouts:** Grid (several columns, cards pack with no gaps) and Focus, a **card stack**: drag right for Got it, left for Later, with Undo (← → and U on a keyboard). Cards are calm: one kind line, the title, a short meta line; actions show on hover or long press.
 - **Browse and search** to jump to any section; a Wildcard and Random video for serendipity.
+
+**Reels (#/reels):** one card at a time, full screen, flick up for the next. Same pool, reviews, saves, topics and mood as Bits, so a card finished in Reels is finished in Bits. Each kind gets its own full-screen look (big sparks with pill answers, 3D flashcards, huge years, stories with segment bars, muted autoplay videos with only one live player). Text cards finish themselves after their reading time, with a 3-second Undo. A checkpoint every 10 cards shows what you learned; a brain game every 15. Keys: ↓ J Space next, ↑ K back, S save, M mute, L listen, Enter open, Esc exit. Settings has a Reels section, including "Start the app in" Today, Bits or Reels and an optional session reminder.
 
 **Full-screen reader:** tap a card to open it over a darkened, blurred background. A fixed bottom bar always stays reachable, with previous, next, Got it, read aloud and settings. It offers reading themes, fonts, spacing, a focus mode, fit-to-screen text and a two-column mode, plus progress and time left. Swipe or use keys to move between cards.
 
@@ -65,7 +67,7 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 **Learn**
 - **Tracks:** a card grid with progress for every track and day.
 - **Landmark papers** told as stories, many with a small demo to play with.
-- **Investigations:** 43 real disasters as detective cases. Name the root cause and see how close you were.
+- **Investigations:** 47 real disasters as detective cases. Name the root cause and see how close you were.
 - **Library:** 151 books, 56 podcasts, 101 blogs, 72 talks and 127 YouTube channels, searchable.
 - **Timeline** of 100 moments in technology and ideas.
 - **Journal:** your daily lines, searchable and synced.
@@ -80,13 +82,17 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 - **Your map:** progress across fields, showing strengths and thin spots.
 - **Review tab** in Bits for anything due again.
 
-**Bits (the feed):** ten tabs, Got it to clear cards, Save, a Browse search, Wildcard and Random video, two layouts, and the full-screen reader. Today's Fact of the moment is pinned first.
+**Bits (the feed):** four tabs plus More, moods, Got it to clear cards, Save, a Browse search, Wildcard and Random video, Grid or the Focus card stack, a selection toolbar (define, save to glossary, quote, ask), a picture lightbox, and the full-screen reader. Today's Fact of the moment is pinned first.
+
+**Reels:** the whole feed as a full-screen, one-card-at-a-time flick, with checkpoints and gentle session limits.
+
+**Also:** a weekly **crossword** built from what you learned, a personal **glossary** that turns into flashcards, daily, 3-day and weekly **recaps**, **desk mode** (a calm full-screen slideshow for a spare screen), a daily notification and a home-screen widget, a calendar feed of science and tech dates, and sound palettes that match each look.
 
 **Gemini tutor on every card:** explain simpler, deep dive, latest developments, quiz me, why it matters, go deeper, go sideways. Pick the reply length, chat with memory, copy or listen. It keeps trying other models automatically if one is busy.
 
 **Read aloud:** natural Gemini voice with device-voice fallback, content only, with a mini-player on every page, plus a voice test page.
 
-**Looks and comfort:** five looks (Sky, Mono, Paper, Ember, Deep sea), a living animated background you can turn still or off, text size and contrast controls, light and dark themes that follow the sky, the device or your choice, reduced-motion support, and glass-style cards that stay readable.
+**Looks and comfort:** ten looks (Sky, Mono, Paper, Ember, Deep sea, Aurora, Forest, Terminal, Blueprint, Dune), a living animated background you can turn still or off, text size and contrast controls, light and dark themes that follow the sky, the device or your choice, reduced-motion support, and glass-style cards that stay readable.
 
 **Yours everywhere:** installable on phone and laptop, works offline for the core app, syncs progress, saved bits and journal across devices through your own private gist, and keeps your keys only on your device.
 

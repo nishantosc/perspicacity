@@ -7,6 +7,8 @@ Each day gives you **one mission**: watch the day's videos inside the app, answe
 - **a landmark paper**, told as a story, often with a small demo you can play with (Diffie–Hellman with paint, PageRank on a graph you draw, mining a toy Bitcoin block, and more), and
 - **an investigation**: a real disaster (Knight Capital, CrowdStrike, the xz backdoor and others) told as a detective case, where you guess the root cause before seeing what happened.
 
+Between missions there is **Bits**, a feed of thousands of short cards (sparks, stories, videos, rabbit holes, live feeds), and **Reels**, the same feed one full-screen card at a time.
+
 Flashcards from everything you finish go into a swipe deck with spaced repetition. A map of computing lights up as you go.
 
 ## Using it
@@ -14,6 +16,7 @@ Open the site and add it to your home screen. Your progress stays on your device
 
 ## How it's built
 - Plain HTML, CSS and JavaScript modules, with no build step. Hosted on GitHub Pages.
+- Styles: `css/app.css` holds tokens and base; `css/layout.css` continues in sections (components, layout, bits, reader, games, looks, responsive). Feature styles have their own files (reels, recap, lightbox, selection, desk, crossword).
 - Content is JSON in `data/`, written to the format in [`docs/CONTENT-SPEC.md`](docs/CONTENT-SPEC.md). Demos live in `demos/`.
 - `node tools/validate.mjs` checks all content; `node tools/build-index.mjs` regenerates `data/index.json` after adding files.
 - `node tools/yt.mjs search|check|channel` helps find and verify YouTube videos.

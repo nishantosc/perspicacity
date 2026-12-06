@@ -4,6 +4,7 @@ import { glossarySettings } from '../glossary.js';
 import { deskSettings } from './desk.js';
 import { notifySettings } from '../notify.js';
 import { calendarSettings } from '../calendar.js';
+import { reelsSettings } from './reels.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { deckStats } from '../srs.js';
@@ -293,6 +294,7 @@ export function settingsView(root) {
     deskSettings(),
     notifySettings(),
     calendarSettings(),
+    reelsSettings(),
     sec('Catch-up order and fields', h('p', { class: 'muted small' }, 'Tracks run one field at a time in this order. Untick a field to skip its track, papers and cases.'), orderList),
     sec('Stay-current rotation', h('p', { class: 'muted small' }, 'After the catch-up, each weekday brings fresh content from one field.'), rotation),
     sec('Look',

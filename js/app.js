@@ -22,6 +22,7 @@ const routes = [
   [/^\/?$/, (...a) => import('./views/today.js').then(m => m.todayView(...a)), 'today'],
   [/^\/learn$/, (...a) => import('./views/play.js').then(m => m.learnView(...a)), 'learn'],
   [/^\/bits$/, (...a) => import('./views/bits.js').then(m => m.bitsView(...a)), 'bits'],
+  [/^\/reels$/, (...a) => import('./views/reels.js').then(m => m.reelsView(...a)), 'reels'],
   [/^\/day\/([\w-]+)\/(\d+)$/, (...a) => import('./views/random.js').then(m => m.dayView(...a)), 'learn'],
   [/^\/talk\/([\w-]+)\/(\d+)$/, (...a) => import('./views/random.js').then(m => m.talkView(...a)), 'learn'],
   [/^\/random$/, async root => { root.append(h('p', { class: 'muted center' }, 'Rolling the dice…')); setTimeout(surprise, 50); }, ''],
@@ -81,7 +82,11 @@ async function render() {
   };
   const still = store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || id === 1 || !main.querySelector(".view")) show();
-  else if (document.startViewTransition) { try { const t = document.startViewTransition(show); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p?.catch(() => { })); } catch { show(); } }
+  else if (document.startViewTransition && document.visibilityState === 'visible') {
+    // If the browser never runs the transition (a tab that isn't being painted), show the page anyway.
+    let shown = false; const once = () => { if (shown) return; shown = true; show(); };
+    try { const t = document.startViewTransition(once); [t.ready, t.finished, t.updateCallbackDone].forEach(p => p?.catch(() => { })); setTimeout(once, 500); } catch { once(); }
+  }
   else { root.classList.add('view-in'); show(); }
 }
 
@@ -132,6 +137,8 @@ startSky();
 setInterval(() => { applyTheme(); }, 5 * 60 * 1000); // follow the sky as the day moves on
 window.addEventListener('hashchange', render);
 applyTheme();
+// "Start the app in": only on launch with no page in the address, so leaving Reels for Today never bounces back.
+{ const si = store.get().settings.startIn; if (!location.hash.replace(/^#\/?/, '') && (si === 'bits' || si === 'reels')) { history.replaceState(null, '', '#/'); history.pushState(null, '', '#/' + si); } }
 render();
 initGemini(); initLooks();
 // Mouse users with an auto-hiding OS taskbar: keep the bottom edge completely clear, so nothing of ours sits where the pointer pushes to reveal it.
