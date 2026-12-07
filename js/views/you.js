@@ -342,6 +342,8 @@ function listenSettings() {
     choice('Voice engine', 'voiceEngine', [['auto', 'Automatic (Gemini voice, then device voice)'], ['gemini', 'Gemini voice only'], ['device', 'Device voice (basic)']], 'Gemini voice is natural and works on any device once your Gemini key is saved. Device voices depend on your phone or browser (★ marks the better ones).'),
     choice('Gemini voice', 'geminiVoice', GEMINI_VOICES, 'Natural speech from Google through your Gemini key. Press Save & test in the Ask Gemini panel once so the app learns which speech model your key can use.'),
     h('div', { class: 'set-row' }, h('div', {}, 'Device voice'), sel),
+    h('label', { class: 'set-row' }, h('div', {}, h('div', {}, 'Keep the screen on while reading'), h('div', { class: 'muted small' }, 'Stops your phone from dimming and locking during a long listen, which would cut the voice off.')),
+      h('input', { type: 'checkbox', role: 'switch', 'aria-label': 'Keep the screen on while reading', checked: store.get().settings.keepAwake !== false, onchange: e => store.update(st => { st.settings.keepAwake = e.target.checked; }) })),
     h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => speakOnce('This is how Perspicacity will sound when it reads to you.') }, icon('volume'), 'Test voice')));
 }
 export { applyTheme } from '../theme.js';

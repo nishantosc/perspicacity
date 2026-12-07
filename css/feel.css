@@ -140,3 +140,6 @@
 }
 @keyframes vp-up{from{transform:translateY(40%);opacity:.4}}
 .reduce-motion .vp-sheet{animation:none}
+.vp-awake{flex-basis:100%;display:grid;grid-template-columns:auto 1fr;gap:0 .6rem;align-items:center;cursor:pointer;min-height:44px}
+.vp-awake input{width:1.2rem;height:1.2rem;accent-color:var(--accent);grid-row:span 2}
+.vp-awake .muted{font-size:.78rem}

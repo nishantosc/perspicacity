@@ -2,6 +2,7 @@
 import { h, icon, toast } from './util.js';
 import { store } from './store.js';
 import { voiceChip } from './voicepick.js';
+import { keepAwake } from './keepawake.js';
 import { geminiSpeak, geminiStop, geminiVoiceReady, geminiPause, geminiResume, setGeminiSpeed } from './gemini-voice.js';
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
@@ -39,7 +40,7 @@ function pickVoice() {
 export const engine = () => (['auto', 'gemini'].includes(store.get().settings.voiceEngine) && geminiVoiceReady()) ? 'gemini' : 'device';
 // The reader currently speaking via readText (drives the floating mini-player).
 let reader = null;
-const emit = () => window.dispatchEvent(new Event('readstate'));
+const emit = () => { keepAwake('reader', !!reader && !reader.paused); window.dispatchEvent(new Event('readstate')); };
 export const readerState = () => reader ? { active: true, paused: reader.paused, label: reader.label, rate: store.get().settings.rate || 1 } : { active: false };
 export const pauseReading = () => reader?.pause();
 export const resumeReading = () => reader?.resume();
@@ -71,7 +72,9 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
       el.offsetParent !== null && (el.classList.contains('say') || !el.closest('.quiz, .listen-bar, button, [data-nolisten], .opts, .video-meta, textarea, label, .say')) && speakable(el.textContent).length > 1);
   };
   const mark = el => { document.querySelectorAll('.speaking').forEach(e => e.classList.remove('speaking')); if (el) { el.classList.add('speaking'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } };
+  const awakeId = Symbol('bar');
   const refresh = () => {
+    keepAwake(awakeId, playing, () => bar.isConnected);
     btnPlay.replaceChildren(icon(playing ? 'player-pause' : 'player-play'), playing ? 'Pause' : (i > 0 ? 'Resume' : label));
     btnPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     pos.textContent = blocks.length ? `${Math.min(i + 1, blocks.length)} / ${blocks.length}${engine() === 'gemini' ? ' · Gemini voice' : ''}` : '';

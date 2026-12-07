@@ -6,6 +6,7 @@ import { store } from './store.js';
 import { rankedVoices, voiceScore, engine, readText, stopSpeaking, canSpeak } from './listen.js';
 import { GEMINI_VOICES, geminiVoiceReady } from './gemini-voice.js';
 import { openGeminiSheet } from './ai.js';
+import { recheckAwake } from './keepawake.js';
 
 const short = n => n.replace(/^(Microsoft|Google)\s+/i, '').replace(/\s*\(.*$/, '').replace(/\s+Online.*$/i, '').replace(/\s*-\s*English.*$/i, '').trim();
 
@@ -89,7 +90,9 @@ export function openVoicePicker() {
     h('div', { class: 'vp-grip' }),
     h('div', { class: 'vp-top' }, h('h2', {}, 'Reading voice'), h('button', { type: 'button', class: 'btn ghost small', 'aria-label': 'Close', onclick: close }, icon('x'))),
     h('p', { class: 'muted small vp-note' }, 'Tap a voice to hear it. Your choice is used for every read-aloud button, Listen bar and Reels.'),
-    list, h('div', { class: 'vp-foot' }, h('span', { class: 'small muted' }, 'Speed'), speeds));
+    list, h('div', { class: 'vp-foot' }, h('span', { class: 'small muted' }, 'Speed'), speeds,
+      h('label', { class: 'vp-awake small' }, h('input', { type: 'checkbox', role: 'switch', checked: s.keepAwake !== false, onchange: e => { store.update(x => { x.settings.keepAwake = e.target.checked; }); recheckAwake(); } }),
+        'Keep the screen on while reading', h('span', { class: 'muted' }, 'so a long listen doesn’t stop when the phone locks'))));
   const back = h('div', { class: 'vp-back', onclick: e => { if (e.target === back) close(); } }, sheet);
   redraw();
   window.addEventListener('voicechange', redraw);
