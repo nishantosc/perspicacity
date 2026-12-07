@@ -1,0 +1,145 @@
+/* Spot the scam (js/views/scam.js). Every selector lives under .scam.
+   The message itself is drawn like a screenshot: a light "device" surface in every look, so brand colours read the same everywhere. */
+.scam{min-width:0}
+@media(max-width:420px){.scam{padding:.7rem}}
+.scam .arcade-start p{max-width:38rem;margin-left:auto;margin-right:auto}
+.scam .hud h2{font-family:var(--mono)}
+
+/* Timer */
+.scam .sc-timer{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.scam .sc-timer>i{display:block;height:100%;background:var(--accent);transform-origin:left;will-change:transform}
+.scam .sc-timer.low>i{background:var(--bad)}
+.scam .hud-combo.good{color:var(--good)}
+.scam .hud-combo.bad{color:var(--bad)}
+
+.scam .sc-ctx{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;font-size:1rem;line-height:1.4;color:var(--text);min-width:0}
+.scam .sc-ctx>span:last-child{min-width:0;flex:1 1 14rem;overflow-wrap:anywhere}
+.scam .sc-status{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;min-height:2.6rem;padding:.45rem .7rem;border-radius:10px;background:var(--surface-2);font-size:.95rem;min-width:0;overflow-wrap:anywhere}
+.scam .sc-status code{font-family:var(--mono);color:var(--accent);word-break:break-all}
+.scam .sc-actions{gap:.5rem}
+.scam .sc-actions .btn{min-width:8.5rem}
+
+/* The message mock-up */
+.scam .sc-mock{--ink:#1d2330;--ink2:#5a6273;--line:#dde1e8;--paper:#fbfbfa;--hit:#0b7a4b;--miss:#c62828;
+  position:relative;min-width:0;max-width:44rem;width:100%;margin:0 auto;border-radius:16px;background:var(--paper);color:var(--ink);
+  box-shadow:0 0 0 1px var(--border),0 18px 40px -24px rgba(0,0,0,.55);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;text-align:left}
+.scam .sc-mock *{box-sizing:border-box}
+.scam .sc-mock p{margin:.55rem 0}
+.scam .sc-mock h3{font-size:1.1rem;margin:.6rem 0;color:var(--ink)}
+.scam .sc-zone{min-width:0;overflow-wrap:anywhere}
+.scam .sc-t{cursor:pointer;border-radius:5px;outline:none;transition:background .15s,box-shadow .15s}
+.scam .sc-mock:not(.sc-reveal) .sc-t:hover{background:rgba(30,60,140,.07)}
+.scam .sc-t:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.scam .sc-logo{display:inline-block;font-weight:800;font-size:1.25rem;letter-spacing:-.01em;color:var(--brand)}
+.scam .sc-logo::before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:.35em;border-radius:.25em;background:var(--brand);vertical-align:-.08em}
+.scam .sc-logo-bad{letter-spacing:.14em;font-weight:600;font-style:italic;transform:translateY(3px) rotate(-1.5deg)}
+.scam .sc-logo-bad::before{border-radius:50%;margin-right:.9em}
+.scam .sc-link{color:#1a56c4;text-decoration:underline;text-underline-offset:2px}
+.scam .sc-btnlink{display:inline-block;padding:.55rem 1rem;border-radius:8px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
+.scam .sc-fine{font-size:.85rem;color:var(--ink2)}
+.scam .sc-mock small{font-size:.85rem;color:var(--ink2)}
+
+/* Email */
+.scam .sc-ehead{padding:.8rem 1rem;border-bottom:1px solid var(--line);background:#f2f4f7;display:flex;flex-direction:column;gap:.2rem}
+.scam .sc-subj{font-weight:700;font-size:1.08rem;margin-bottom:.25rem}
+.scam .sc-hrow{display:grid;grid-template-columns:3.2rem minmax(0,1fr);gap:.4rem;align-items:baseline;font-size:.95rem}
+.scam .sc-k{color:var(--ink2);font-size:.85rem}
+.scam .sc-date{color:var(--ink2)}
+.scam .sc-atts{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem 1rem 0}
+.scam .sc-att{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:.95rem;max-width:100%;min-width:0}
+.scam .sc-att .ti{color:var(--ink2)}
+.scam .sc-ebody{padding:.4rem 1rem 1rem}
+
+/* Text message */
+.scam .sc-sms{max-width:26rem;border-radius:26px;background:#f4f5f8}
+.scam .sc-shead{display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);background:#fff}
+.scam .sc-avatar{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#c9ced8;color:#fff;font-size:1.3rem}
+.scam .sc-sfrom{display:flex;flex-direction:column;min-width:0}
+.scam .sc-sfrom .sc-v{font-weight:700}
+.scam .sc-stime{font-size:.8rem;color:var(--ink2)}
+.scam .sc-thread{display:flex;flex-direction:column;gap:.5rem;padding:1rem .9rem 1.2rem}
+.scam .sc-bubble{align-self:flex-start;max-width:88%;padding:.6rem .85rem;border-radius:18px 18px 18px 6px;background:#e4e7ee;color:var(--ink)}
+
+/* Login page */
+.scam .sc-bar{display:flex;align-items:center;gap:.6rem;padding:.55rem .8rem;background:#e9ecf1;border-bottom:1px solid var(--line)}
+.scam .sc-dots{display:flex;gap:5px;flex:none}
+.scam .sc-dots i{width:10px;height:10px;border-radius:50%;background:#c3c8d2}
+.scam .sc-url{flex:1;min-width:0;padding:.35rem .7rem;border-radius:99px;background:#fff;font-family:var(--mono);font-size:.92rem;color:var(--ink)}
+.scam .sc-lock{color:#3d7a52}
+.scam .sc-nolock{color:#b3261e;font-family:system-ui,sans-serif;font-weight:600}
+.scam .sc-page{padding:1rem 1.2rem 1.2rem;max-width:30rem;margin:0 auto}
+.scam .sc-center{text-align:center}
+.scam .sc-banner{margin:.6rem 0;padding:.55rem .7rem;border-radius:8px;background:#fdecea;color:#8c1d18;font-weight:600}
+.scam .sc-field{display:flex;flex-direction:column;gap:.2rem;margin:.6rem 0}
+.scam .sc-label{font-size:.9rem;color:var(--ink2)}
+.scam .sc-input{display:block;min-height:44px;padding:.55rem .7rem;border:1px solid #c5cbd6;border-radius:8px;background:#fff;color:var(--ink)}
+.scam .sc-btn{display:block;margin:.8rem 0 .4rem;padding:.65rem;border-radius:8px;background:var(--brand);color:#fff;text-align:center;font-weight:700}
+.scam .sc-blur{margin:.6rem 0;padding:1.2rem;border-radius:8px;background:#eef0f4;color:#9aa1ae;filter:blur(1.2px);text-align:center;font-weight:700}
+
+/* Invoice */
+.scam .sc-invoice{max-width:40rem}
+.scam .sc-paper{padding:1rem 1.2rem 1.2rem;background:#fff;border-top:6px solid var(--brand)}
+.scam .sc-inv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.5rem 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line)}
+.scam .sc-inv-head>span:last-child{font-size:.92rem;color:var(--ink2);text-align:right;margin-left:auto}
+.scam .sc-tbl{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.95rem;table-layout:fixed}
+.scam .sc-tbl th{text-align:left;font-size:.82rem;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--line);padding:.3rem .25rem}
+.scam .sc-tbl td{padding:.4rem .25rem;border-bottom:1px solid #eef0f3;vertical-align:top;overflow-wrap:anywhere}
+.scam .sc-tbl th:last-child,.scam .sc-tbl td:last-child{text-align:right;width:6.5rem}
+.scam .sc-total{text-align:right;font-weight:800;font-size:1.05rem}
+.scam .sc-note{margin:.6rem 0;padding:.5rem .7rem;border-left:4px solid #f0a020;background:#fff6e0}
+
+/* Feedback while playing */
+.scam .sc-found{background:rgba(11,122,75,.14)!important;box-shadow:0 0 0 2px var(--hit)}
+.scam .sc-ping-bad{animation:sc-bad .5s}
+@keyframes sc-bad{0%,60%{background:rgba(198,40,40,.22);box-shadow:0 0 0 2px var(--miss)}100%{background:transparent;box-shadow:none}}
+.scam .sc-shake{animation:sc-shake .3s}
+@keyframes sc-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* Review */
+.scam .sc-verdict{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.7rem .9rem;border-radius:12px;font-size:1.05rem;background:var(--surface-2)}
+.scam .sc-verdict .ti{font-size:1.4rem}
+.scam .sc-verdict.good .ti{color:var(--good)}
+.scam .sc-verdict.bad .ti{color:var(--bad)}
+.scam .sc-verdict .muted{margin-left:auto;font-family:var(--mono)}
+.scam .sc-review{display:grid;gap:1rem;min-width:0}
+@media(min-width:980px){.scam .sc-review{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.scam .sc-reveal [data-n]{position:relative}
+.scam .sc-reveal .sc-found,.scam .sc-reveal .sc-miss,.scam .sc-reveal .sc-good{border-radius:5px}
+.scam .sc-reveal .sc-miss{background:rgba(198,40,40,.12);box-shadow:0 0 0 2px var(--miss)}
+.scam .sc-reveal .sc-good{background:rgba(11,122,75,.12);box-shadow:0 0 0 2px var(--hit)}
+.scam .sc-reveal [data-n]::before{content:attr(data-n);display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;margin-right:.3em;padding:0 .2em;border-radius:99px;background:var(--hit);color:#fff;font:700 .78rem/1 system-ui,sans-serif;vertical-align:.12em;font-style:normal;letter-spacing:0;transform:none}
+.scam .sc-reveal .sc-miss[data-n]::before{background:var(--miss)}
+.scam .sc-reveal .sc-field[data-n]::before,.scam .sc-reveal .sc-banner[data-n]::before,.scam .sc-reveal .sc-note[data-n]::before,.scam .sc-reveal .sc-blur[data-n]::before{align-self:flex-start}
+.scam .sc-href{display:inline-flex;align-items:center;gap:.2rem;margin-left:.35rem;padding:.05rem .4rem;border-radius:6px;background:#1d2330;color:#fff;font:600 .78rem/1.5 var(--mono);word-break:break-all}
+.scam .sc-why{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.scam .sc-why li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.5rem;padding:.6rem .7rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--border)}
+.scam .sc-why p{margin:.2rem 0 0;font-size:1rem;line-height:1.45;color:var(--text)}
+.scam .sc-why strong{color:var(--text)}
+.scam .sc-n{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;font-weight:800;color:#fff;background:color-mix(in srgb,var(--good) 70%,#000)}
+.scam .sc-why-miss .sc-n{background:color-mix(in srgb,var(--bad) 75%,#000)}
+.scam .sc-tag{margin-left:.45rem;padding:.05rem .45rem;border-radius:99px;font-size:.78rem;font-weight:700;color:var(--bad);border:1px solid currentColor}
+
+/* Round summary */
+.scam .sc-sum{list-style:none;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:.4rem;width:min(100%,30rem);text-align:left}
+.scam .sc-sum li{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;gap:.5rem;align-items:center;padding:.5rem .7rem;border-radius:10px;background:var(--surface-2);font-size:1rem}
+.scam .sc-sum li.ok .ti{color:var(--good)}
+.scam .sc-sum li.miss .ti{color:var(--bad)}
+@media(max-width:480px){.scam .sc-sum li{grid-template-columns:1.6rem minmax(0,1fr)}.scam .sc-sum li>.muted{grid-column:2}}
+
+@media(prefers-reduced-motion:reduce){.scam .sc-shake,.scam .sc-ping-bad{animation:none}.scam .sc-t{transition:none}}
+
+/* Phones: keep every line of the mock-up at 16px or more */
+@media(max-width:600px){
+  .scam .sc-fine,.scam .sc-mock small,.scam .sc-k,.scam .sc-stime,.scam .sc-label,.scam .sc-tbl,.scam .sc-tbl th,.scam .sc-url,.scam .sc-hrow,.scam .sc-att,.scam .sc-inv-head>span:last-child{font-size:1rem}
+  .scam .sc-hrow{grid-template-columns:minmax(0,1fr);gap:0}
+  .scam .sc-tbl th:last-child,.scam .sc-tbl td:last-child{width:5.5rem}
+  .scam .sc-actions .btn{flex:1 1 9rem}
+}
+
+/* The mock-up keeps its own type in every look */
+.scam .sc-mock h3,.scam .sc-mock p,.scam .sc-mock li,.scam .sc-mock td,.scam .sc-mock th,.scam .sc-mock strong,.scam .sc-mock b{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:normal;text-transform:none}
+.scam .sc-url{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .4rem;border-radius:12px}
+.scam .sc-url>span{min-width:0;word-break:break-all}
+.scam .sc-url>.sc-lock,.scam .sc-url>.sc-nolock{flex:none;word-break:normal}
+@media(max-width:480px){.scam .sc-dots{display:none}}
+.scam .sc-btnlink.sc-found,.scam .sc-btnlink.sc-miss,.scam .sc-btn.sc-found,.scam .sc-btn.sc-miss{background:var(--brand)!important;color:#fff}

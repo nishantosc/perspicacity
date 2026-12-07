@@ -744,7 +744,7 @@ body:has(.bits-view) .topbar{max-width:min(96vw,1560px)}
 .bit-pin .bit-big{font-size:1.3rem}
 /* Focus layout: a card stack. The top card, two peeking behind it, buttons underneath. Grid stays as it was. */
 .stack-ctl{display:none}
-.bits-view[data-layout=focus] .bits-feed{display:block;position:relative;max-width:700px;margin:0 auto;padding-bottom:26px}
+.bits-view[data-layout=focus] .bits-feed{display:block;position:relative;width:100%;max-width:700px;margin:0 auto;padding-bottom:26px}
 .bits-view[data-layout=focus] .bits-feed>.bit{animation:none;max-width:none;margin:0;touch-action:pan-y;transition:transform .3s ease,opacity .3s,filter .3s}
 .bits-view[data-layout=focus] .bits-feed>.bit~.bit{position:absolute;top:0;left:0;right:0;bottom:26px;overflow:hidden;pointer-events:none;transform-origin:50% 100%;transform:translateY(12px) scale(.955);filter:saturate(.7) brightness(.94);z-index:2}
 .bits-view[data-layout=focus] .bits-feed>.bit~.bit~.bit{transform:translateY(24px) scale(.91);opacity:.6;z-index:1}
@@ -752,7 +752,7 @@ body:has(.bits-view) .topbar{max-width:min(96vw,1560px)}
 .bits-view[data-layout=focus] .bits-feed>.bit:first-of-type{z-index:3}
 .stack-ctl [hidden],.btn[hidden]{display:none}
 .bits-view[data-layout=focus] .bits-feed>.bit.dragging{user-select:none;cursor:grabbing}
-.bits-view[data-layout=focus] .stack-ctl{display:flex;justify-content:center;gap:.6rem;max-width:700px;margin:.9rem auto 0;flex-wrap:wrap}
+.bits-view[data-layout=focus] .stack-ctl{display:flex;justify-content:center;gap:.6rem;width:100%;max-width:700px;margin:.9rem auto 0;flex-wrap:wrap}
 .stack-ctl .btn{min-height:46px;min-width:7.5rem;justify-content:center}
 .swipe-tags{display:none}
 .bits-view[data-layout=focus] .swipe-tags{display:block;position:absolute;inset:0;pointer-events:none;border-radius:inherit}
@@ -1043,3 +1043,32 @@ html[data-look] body::before,html[data-look] body::after{content:"";position:fix
   .topbar .row .btn{min-width:34px;padding:0 .3rem}
   .topbar .brand{font-size:.9rem}
 }
+@media (max-width:640px){
+  /* Focus stack on phones: the top card and its buttons fit on one screen; long cards scroll inside. */
+  .bits-view[data-layout=focus] .bits-feed>.bit:first-of-type{max-height:calc(100dvh - var(--stack-top,250px) - 150px);min-height:min(320px,50dvh);overflow-y:auto;overscroll-behavior:contain;padding:1.1rem 1.1rem 1.25rem}
+  .bits-view[data-layout=focus] .bit-img{max-height:min(30dvh,240px);object-fit:cover}
+  .bits-view[data-layout=focus] .bit-big{font-size:calc(1.3rem * var(--read-scale,1))}
+  .bits-view[data-layout=focus] .stack-ctl{margin-top:.6rem;gap:.5rem}
+  .bits-view[data-layout=focus] .stack-ctl .btn{min-width:0;flex:1 1 0}
+  body:has(.bits-view[data-layout=focus]) .gem-fab{display:none}
+}
+
+/* Rabbit-hole briefs: the feed card shows the hook and first paragraph; the reader shows the whole brief. */
+.wb{display:flex;flex-direction:column;gap:.65rem}
+.wb p{margin:0}
+.wb-hook{font-weight:650;color:var(--text)}
+.bit:not(.in-reader) .wb-more{display:none}
+.bit.in-reader .wb-open{display:none}
+.wb-open{align-self:flex-start}
+.wb h4{margin:.4rem 0 .35rem;font-size:.95rem;color:var(--accent-text,var(--accent))}
+.wb-points ul{margin:0;padding-left:1.25em}
+.wb-points li{margin:.3em 0}
+.wb-points li::marker{color:var(--accent)}
+.wb-terms dl{margin:0;display:grid;gap:.15rem}
+.wb-terms dt{font-weight:700}
+.wb-terms dd{margin:0 0 .5rem;color:var(--muted)}
+.wb-next{padding:.7rem .9rem;border-radius:12px;background:var(--accent-soft);color:var(--text)}
+.wb-wiki{opacity:.85}
+.bit.in-reader .wb{max-width:62ch;margin-inline:auto;width:100%;gap:1rem}
+.bit.in-reader .wb p,.bit.in-reader .wb li,.bit.in-reader .wb dd,.bit.in-reader .wb dt{font-size:calc(1.14rem * var(--read-scale,1));line-height:1.8}
+.bit.in-reader .wb-hook{font-size:calc(1.24rem * var(--read-scale,1));line-height:1.6}

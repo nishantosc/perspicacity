@@ -33,6 +33,17 @@ export async function playView(root) {
       h('h3', {}, cw.solved ? 'Solved this week. A new grid arrives on Monday.' : cw.started ? 'Pick up where you left off' : 'This week’s crossword is ready'),
       h('p', { class: 'muted small' }, 'Built from the words and ideas you met last week. No AI, just your own reading.')));
   } catch (e) { console.warn(e); }
+  { // Daily word and time games, plus the incident desk
+    const daily = h('div', { class: 'grid2 daily-games' });
+    const tile = (href, ic, chip, title, sub, done) => daily.append(h('a', { class: 'card tile' + (done ? ' done' : ''), href },
+      h('div', { class: 'row between' }, h('span', { class: 'chip' }, icon(ic), chip), done ? h('span', { class: 'good small' }, icon('circle-check'), ' Done today') : null),
+      h('h3', {}, title), h('p', { class: 'muted small' }, sub)));
+    try { const { connectionsStatus } = await import('./connections.js'); const s = connectionsStatus(); tile('#/connections', 'layout-grid', 'Connections', s.done ? (s.won ? 'Grid solved. A new one tomorrow.' : 'Out of guesses. A new grid tomorrow.') : 'Sixteen terms, four hidden groups', `${s.label}${s.streak ? ` · Streak ${s.streak}` : ''}`, s.done); } catch (e) { console.warn(e); }
+    try { const { timelineDropStatus } = await import('./timelinedrop.js'); const s = timelineDropStatus(); tile('#/timeline-drop', 'timeline-event', 'Timeline drop', s.done ? `Today: ${s.score} / 100` : 'Five events. Drag them into order.', s.label, s.done); } catch (e) { console.warn(e); }
+    try { const { incidentStatus } = await import('./incident.js'); const s = incidentStatus(); tile('#/incident', 'urgent', 'Incident commander', 'You’re on call for a real disaster', s.label, s.done); } catch (e) { console.warn(e); }
+    try { tile('#/boss', 'swords', 'Field bosses', 'Ten questions to finish a track', 'A finale per track, with a health bar and one retry. Win a trophy for your map.', false); } catch (e) { console.warn(e); }
+    if (daily.children.length) root.append(h('h2', { class: 'section-title' }, icon('calendar-star'), ' Daily games'), daily);
+  }
   root.append(h('a', { class: 'card tile', href: '#/recall' }, h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('cards'), 'Recall deck')), h('p', { class: 'muted small' }, 'Swipe through the cards that are due today.')));
   root.append(questsCard());
 
@@ -45,8 +56,12 @@ export async function playView(root) {
     ['year', 'clock-bolt', 'Guess the year', 'Five moments in computing history. Slide to the year. Closer means more points.', `Best: ${best.yearBest || 0}`, true],
     ['rootcause', 'fingerprint', 'Root-cause rapid', 'Cases you’ve solved, shuffled. Name the cause in seconds.', `Best: ${best.rcBest || 0}`, true],
   ];
+  const extra = [];
+  try { const { scamStatus } = await import('./scam.js'); const s = scamStatus(); extra.push(['#/scam', 'fish-hook', 'Spot the scam', 'A fake email, text, login page or invoice. Tap every giveaway before time runs out.', `Best: ${s.best || 0}`]); } catch (e) { console.warn(e); }
+  try { const { logicRushStatus } = await import('./logicrush.js'); const s = logicRushStatus(); extra.push(['#/logicrush', 'circuit-switch-open', 'Logic rush', 'Gates fall. Flip the inputs so each output lights up before it lands. Faster and faster.', `Best: ${s.best || 0}`]); } catch (e) { console.warn(e); }
   games.forEach(([id, ic, t, d, b, ok]) => arcade.append(h('a', { class: 'card tile game-tile', href: ok ? `#/arcade/${id}` : null, 'aria-disabled': ok ? null : 'true' },
     h('div', { class: 'game-ico' }, icon(ic)), h('h3', {}, t), h('p', { class: 'muted small' }, ok ? d : 'Unlocks once sparks are published.'), h('span', { class: 'chip' }, icon('trophy'), b))));
+  extra.forEach(([href, ic, t, d, b]) => arcade.append(h('a', { class: 'card tile game-tile', href }, h('div', { class: 'game-ico' }, icon(ic)), h('h3', {}, t), h('p', { class: 'muted small' }, d), h('span', { class: 'chip' }, icon('trophy'), b))));
   root.append(arcade);
 
   const toys = await C.playground();

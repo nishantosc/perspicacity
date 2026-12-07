@@ -27,6 +27,7 @@ export async function youView(root) {
       h('div', { class: 'stat' }, h('span', {}, String(lv.xp)), h('small', {}, 'XP'))));
 
   root.append((await import('./brain.js')).profileCard());
+  try { root.append((await import('./boss.js')).trophyBadges()); } catch (e) { console.warn(e); }
   root.append(h('section', { class: 'card' }, h('h2', {}, icon('stars'), ' Map of computing'),
     h('p', { class: 'muted small' }, 'Every star is a day, paper or case. Finish it and the star lights up. Tap a star to open it.'),
     constellation(days, papers, cases)));
@@ -130,6 +131,14 @@ export async function tracksView(root, id) {
     });
     root.append(sec);
   });
+  // The finale: a boss built from the whole track.
+  try {
+    const { bossStatus } = await import('./boss.js');
+    const bs = bossStatus(t.id, t);
+    root.append(h('a', { class: 'card tile', href: '#/boss/' + t.id, style: { '--hue': FIELDS[t.field]?.hue } },
+      h('h3', {}, icon(bs.won ? 'trophy' : 'swords'), bs.won ? ' Boss defeated. Rematch?' : bs.unlocked ? ' Face the boss' : ' Practise the boss'),
+      h('p', { class: 'muted small' }, bs.won ? 'Your trophy is on your map.' : bs.unlocked ? 'Ten questions from the whole track. Win a trophy.' : `Unlocks at ${bs.need} of ${bs.total} days (${bs.done} done). Practise any time.`)));
+  } catch (e) { console.warn(e); }
 }
 
 // ---------- Library ----------

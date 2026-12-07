@@ -37,7 +37,8 @@ const bundle = {
   sparks: index.sparks.map(f => read('sparks', f)),
   stories: index.stories.map(f => read('stories', f)),
   shorts: index.shorts.map(f => read('shorts', f)),
-  wiki: index.wiki.map(f => read('wiki', f)),
+  // Rabbit-hole briefs stay out of the bundle (they would double its size); the app fetches a field's file when a brief opens.
+  wiki: index.wiki.map(f => { const w = read('wiki', f); return { ...w, file: f, topics: (w.topics || []).map(({ brief, ...t }) => (brief ? { ...t, hasBrief: true } : t)) }; }),
   timeline: index.timeline ? JSON.parse(readFileSync(join(data, 'timeline.json'), 'utf8')) : [],
 };
 writeFileSync(join(data, 'bundle.json'), JSON.stringify(bundle));

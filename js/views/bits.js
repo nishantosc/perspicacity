@@ -406,10 +406,12 @@ export async function bitsView(root, modeArg) {
   const isStack = () => root.dataset.layout === 'focus';
   const topCard = () => feed.querySelector(':scope > .bit');
   let lastAct = null, undoT = 0, drag = null;
+  let retried = false;
   const syncStack = () => {
     const cs = [...feed.querySelectorAll(':scope > .bit')];
     cs.forEach((c, i) => { if (isStack() && i > 0) c.setAttribute('inert', ''); else c.removeAttribute('inert'); });
     if (!isStack()) return;
+    if (feed.isConnected) { const t = Math.round(feed.getBoundingClientRect().top + scrollY); if (t > 0) root.style.setProperty('--stack-top', t + 'px'); } else if (!retried) { retried = true; requestAnimationFrame(() => { if (feed.isConnected) syncStack(); }); }
     if (cs.length < 5) more(6);
     const c = topCard();
     const due = c && isDue(stateOf(c.dataset.id)), done = c?.classList.contains('is-done');
@@ -655,6 +657,19 @@ async function randomVideos(all) {
 }
 
 // ---------- Rendering ----------
+// The parts of a rabbit-hole brief. In the feed only the hook and first paragraph show (CSS hides .wb-more);
+// the reader shows all of it.
+export function briefNodes(br, open) {
+  return [
+    br.hook ? h('p', { class: 'wb-hook' }, br.hook) : null,
+    ...(br.body || []).map((t, i) => h('p', { class: 'wb-p' + (i ? ' wb-more' : ''), html: md(t) })),
+    open ? h('button', { class: 'btn small wb-open', onclick: e => { e.stopPropagation(); open(); } }, icon('book-2'), 'Read the brief') : null,
+    br.points?.length ? h('div', { class: 'wb-more wb-points' }, h('h4', {}, 'Key points'), h('ul', {}, br.points.map(p => h('li', { html: md(p) })))) : null,
+    br.terms?.length ? h('div', { class: 'wb-more wb-terms' }, h('h4', {}, 'Words to know'), h('dl', {}, br.terms.flatMap(t => [h('dt', {}, t.term), h('dd', {}, t.plain)]))) : null,
+    br.next ? h('p', { class: 'wb-more wb-next' }, icon('arrow-forward-up'), ' ', h('strong', {}, 'Go deeper: '), br.next) : null,
+  ].filter(Boolean);
+}
+
 function shell(b, kind, ic, onDone, ...body) {
   const s = stateOf(b.id), due = isDue(s);
   const tag = due ? h('span', { class: 'bit-status review' }, 'Review') : s?.seen && !s?.done ? h('span', { class: 'bit-status wait' }, 'Still waiting') : h('span', { class: 'bit-status new' }, 'New');
@@ -853,14 +868,20 @@ function render(b, onDone) {
       break;
     }
     case 'wiki': {
-      const img = h('div', { class: 'bit-img-wrap' }), body = h('p', { class: 'bit-extract' }, 'Loading…'), title = h('p', { class: 'bit-big' }, b.w.t.replace(/_/g, ' '));
-      const link = h('a', { href: `https://en.wikipedia.org/wiki/${encodeURIComponent(b.w.t)}`, target: '_blank', rel: 'noopener', class: 'small' }, icon('external-link'), ' Read the full article');
+      // An in-app brief written for this card; Wikipedia stays one tap away for anyone who wants the full article.
+      const img = h('div', { class: 'bit-img-wrap' }), body = h('div', { class: 'wb' }, h('p', { class: 'bit-extract muted' }, 'Loading…')), title = h('p', { class: 'bit-big' }, b.w.t.replace(/_/g, ' '));
+      const link = h('a', { href: `https://en.wikipedia.org/wiki/${encodeURIComponent(b.w.t)}`, target: '_blank', rel: 'noopener', class: 'small wb-wiki' }, icon('world'), ' Explore on Wikipedia');
       el = shell(b, 'Rabbit hole', 'world', onDone, img, title, h('p', { class: 'small accent' }, b.w.why), body, link);
-      wikiSummary(b.w.t).then(s => {
-        if (!s) { body.textContent = ''; return; }
-        title.textContent = s.title; body.textContent = s.extract;
+      let extract = '';
+      const sum = wikiSummary(b.w.t).then(s => {
+        if (!s) return;
+        title.textContent = s.title; extract = s.extract || '';
         if (s.thumbnail?.source) img.append(h('img', { class: 'bit-img', src: s.thumbnail.source, alt: s.title || '', loading: 'lazy', onclick: zoomImg }));
       });
+      C.wikiBrief(b.w).then(async br => {
+        if (br) { body.replaceChildren(...briefNodes(br, () => openReader(el))); return; }
+        await sum; body.replaceChildren(extract ? h('p', { class: 'bit-extract' }, extract) : '');
+      }).catch(() => body.replaceChildren());
       break;
     }
     case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: b.a.title || '', loading: 'lazy', title: 'Tap to view full screen', onclick: zoomImg }) : null,

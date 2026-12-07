@@ -3,6 +3,7 @@
 // Only three card nodes live in the DOM (previous, current, next) and only the current card may hold a YouTube player.
 import { h, icon, md, toast, FIELDS, todayKey, shuffle } from '../util.js';
 import { store } from '../store.js';
+import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import * as B from './bits.js';
 import { openLightbox } from '../lightbox.js';
@@ -11,7 +12,7 @@ import { contentText } from '../readaloud.js';
 import { openGeminiSheet } from '../ai.js';
 
 // ---------- Settings (settings.reels) ----------
-const RDEF = { sound: 'muted', autoFinish: true, swipeSound: false, reminder: 0, checkpoints: true };
+const RDEF = { sound: 'muted', swipeSound: false, reminder: 0, checkpoints: true };
 const RS = () => ({ ...RDEF, ...(store.get().settings.reels || {}) });
 const setRS = (k, v) => store.update(s => { s.settings.reels = { ...(s.settings.reels || {}), [k]: v }; });
 const reduced = () => !!store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -100,29 +101,31 @@ export async function reelsView(root) {
   let soundOn = RS().sound === 'remember' ? !!RS().lastSound : false, soundHintShown = false;
   let dailyDone = false;
   import('./brain.js').then(m => { dailyDone = !!m.dailyDoneToday?.(); }).catch(() => { });
+  let tdropDone = true;
+  import('./timelinedrop.js').then(m => { tdropDone = !!m.timelineDropStatus?.().done; }).catch(() => { });
 
   // ----- DOM -----
   const stage = h('div', { class: 'rl-stage' });
   const strip = h('div', { class: 'rl-strip', 'aria-hidden': 'true' }, h('i'));
   const moodBtn = h('button', { class: 'rl-chip rl-mood', 'aria-haspopup': 'dialog', onclick: () => openMood() });
-  const goal = h('button', { class: 'rl-goal', title: 'Daily goal', onclick: () => toast(goalText()) });
   const closeBtn = h('button', { class: 'rl-x', 'aria-label': 'Close Reels (Esc)', title: 'Close (Esc)', onclick: () => exit() }, icon('x'));
-  const top = h('div', { class: 'rl-top' }, closeBtn, moodBtn, h('span', { class: 'rl-grow' }), goal);
+  const top = h('div', { class: 'rl-top' }, closeBtn, moodBtn, h('span', { class: 'rl-grow' }));
   const undoPill = h('button', { class: 'rl-undo', hidden: true, onclick: () => undoFinish() }, icon('arrow-back-up'), 'Undo');
   const soundChip = h('button', { class: 'rl-sound-chip', hidden: true, onclick: () => toggleSound() }, icon('volume'), 'Tap for sound');
-  const pull = h('div', { class: 'rl-pull', 'aria-hidden': 'true' }, icon('refresh'), h('span', {}, 'Pull for new picks'));
   const live = h('div', { class: 'rl-sr', 'aria-live': 'polite' });
   const rb = (ic, label, fn, key) => h('button', { class: 'rl-rb', 'aria-label': label + (key ? ` (${key})` : ''), title: label + (key ? ` (${key})` : ''), onclick: fn }, icon(ic), h('span', {}, label));
+  const gotB = rb('circle-check', 'Got it', () => gotIt(), 'G');
+  gotB.classList.add('rl-got');
   const saveB = rb('bookmark', 'Save', () => toggleSave(), 'S');
   const listenB = rb('volume', 'Listen', () => toggleListen(), 'L');
   const askB = rb('sparkles', 'Ask', () => ask());
   const shareB = rb('share', 'Share', () => share());
   const moreB = rb('dots', 'More', () => openMore());
   moreB.setAttribute('aria-haspopup', 'dialog');
-  const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, saveB, listenB, askB, shareB, moreB);
+  const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, saveB, listenB, askB, shareB, moreB);
   const navB = (ic, label, keys, fn) => h('div', { class: 'rl-navi' }, h('button', { class: 'rl-nb', 'aria-label': label, title: label, onclick: fn }, icon(ic)), h('span', { class: 'rl-keys' }, ...keys.map(k => h('kbd', {}, k))));
-  const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['S', 'save'], ['M', 'mute'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
-  const frame = h('div', { class: 'rl-frame' }, stage, strip, top, pull, undoPill, soundChip, rail, nav);
+  const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['S', 'save'], ['M', 'mute'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
+  const frame = h('div', { class: 'rl-frame' }, stage, strip, top, undoPill, soundChip, rail, nav);
   const backdrop = h('div', { class: 'rl-backdrop', 'aria-hidden': 'true' });
   const holder = h('div', { class: 'rl-holder', hidden: true }); // Bits cards opened in the reader live here
   const wrap = h('div', { class: 'reels', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Reels. Swipe up or press the down arrow for the next card.' }, backdrop, frame, live, holder);
@@ -137,7 +140,7 @@ export async function reelsView(root) {
   let gen = resumed?.gen || null, seq = resumed?.seq || [{ t: 'load' }], pos = resumed?.pos || 0;
   const built = new Map(); // entry -> controller (only for seq[pos-1 .. pos+2])
   const slots = { prev: null, cur: null, next: null };
-  let busy = false, commitT = 0, commitDir = 0, alive = true;
+  let alive = true;
 
   function makeGen(items, keep = []) {
     const st = id => B.stateOf(id);
@@ -194,6 +197,7 @@ export async function reelsView(root) {
     if (n % 10 === 0 && RS().checkpoints) g.pend.push({ t: 'check' });
     if (n % (g.mood === 'play' ? 5 : 15) === 0) g.pend.push({ t: 'game', g: GAMES[Math.floor(n / (g.mood === 'play' ? 5 : 15) - 1) % GAMES.length] });
     if (n % 25 === 0 && !dailyDone) g.pend.push({ t: 'daily' });
+    if (n === 12 && !tdropDone) g.pend.push({ t: 'tdrop' });
     return { t: 'bit', b, src };
   }
   const ensure = i => { while (seq.length <= i) { const e = nextEntry(); seq.push(e); if (e.t === 'load' || e.t === 'empty') break; } return seq[i]; };
@@ -206,15 +210,13 @@ export async function reelsView(root) {
     c.i = i; c.el.setAttribute('aria-label', `Card ${i + 1}: ${c.label}${c.title ? '. ' + c.title.slice(0, 80) : ''}`);
     return c;
   };
-  const mount = i => { if (i < 0) return null; const c = ctl(i); if (!c) return null; if (c.el.parentNode !== stage) stage.append(c.el); return c; };
-  const unmount = c => { if (!c) return; c.leave?.(); c.el.remove(); };
+  const stops = e => !e || e.t === 'load' || e.t === 'empty';
   function prune() {
-    const keep = new Set(seq.slice(Math.max(0, pos - 1), pos + 3));
-    for (const [e, c] of built) if (!keep.has(e)) { c.destroy?.(); built.delete(e); }
-    if (seq.length > 400 && pos > 300) { /* the history keeps entries only; nodes are pruned above */ }
+    const keep = new Set(seq.slice(Math.max(0, pos - 1), pos + 4));
+    for (const [e, c] of built) if (!keep.has(e)) { if (c.el.parentNode) c.el.remove(); c.destroy?.(); built.delete(e); }
   }
   function prepareAhead() {
-    ctl(pos + 2); // built in memory, images decoding
+    if (!seq.slice(pos, pos + 3).some(stops)) ctl(pos + 3); // built in memory, images decoding
     for (let k = pos + 1; k <= pos + 5 && k < seq.length + 3; k++) { const e = ensure(k); if (e?.t === 'bit' && e.b.type === 'wiki') B.wikiSummary(e.b.w.t); }
     prune();
   }
@@ -230,9 +232,9 @@ export async function reelsView(root) {
       ({ spark: sparkCard, card: flashCard, video: videoCard, story: storyCard, paper: posterCard, case: posterCard, toy: posterCard }[k] || textCard)(c);
       if (AUTO.has(k) && !c.autoSecs) c.autoSecs = readSecs(contentText(c.el));
     } else {
-      c.label = { check: 'Checkpoint', game: 'Brain game', daily: 'Daily puzzle', calm: 'Session check', empty: 'Nothing here', load: 'Loading' }[e.t];
+      c.label = { check: 'Checkpoint', tdrop: 'Timeline drop', game: 'Brain game', daily: 'Daily puzzle', calm: 'Session check', empty: 'Nothing here', load: 'Loading' }[e.t];
       c.el = h('section', { class: `rl-card rl-t-${e.t} rl-special`, role: 'region', 'aria-roledescription': 'card', style: { '--hue': 'var(--accent)' } });
-      ({ check: checkCard, game: gameCard, daily: dailyCard, calm: calmCard, empty: emptyCard, load: loadCard }[e.t])(c);
+      ({ check: checkCard, tdrop: tdropCard, game: gameCard, daily: dailyCard, calm: calmCard, empty: emptyCard, load: loadCard }[e.t])(c);
     }
     if (c.done) c.el.classList.add('is-done');
     return c;
@@ -244,10 +246,10 @@ export async function reelsView(root) {
     c.ring = h('span', { class: 'rl-ring', 'aria-hidden': 'true', hidden: !c.autoSecs && !AUTO.has(kindOf(b)), html: '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" class="rg-bg"/><circle cx="10" cy="10" r="8" class="rg-fg" pathLength="100" stroke-dasharray="0 100"/></svg><b>✓</b>' });
     return h('div', { class: 'rl-kind' }, icon(ICON[kindOf(b)] || 'point'), h('span', {}, labelOf(b)), fieldName(b.field) ? h('span', { class: 'rl-field' }, '· ' + fieldName(b.field)) : null, tag ? h('span', { class: 'rl-tag' }, tag) : null, extra, c.ring);
   }
-  // Bottom caption: kind, big title, two lines of text; "more" opens the rest in place, scrollable.
+  // Bottom caption: kind, big title, a few lines of text; "Read" opens the whole card in the full-screen reader.
   function caption(c, title, text, extras = []) {
-    const txt = text ? h('div', { class: 'rl-text rl-scroll' }, ...(Array.isArray(text) ? text : [text]).filter(Boolean).map(t => t instanceof Node ? t : h('p', { html: md(t) }))) : null;
-    const more = txt ? h('button', { class: 'rl-more', 'aria-expanded': 'false', onclick: () => { const on = cap.classList.toggle('open'); more.textContent = on ? 'less' : 'more'; more.setAttribute('aria-expanded', String(on)); } }, 'more') : null;
+    const txt = text ? h('div', { class: 'rl-text', onclick: () => { if (!c.capMore?.hidden) openCurrent(); } }, ...(Array.isArray(text) ? text : [text]).filter(Boolean).map(t => t instanceof Node ? t : h('p', { html: md(t) }))) : null;
+    const more = txt ? h('button', { class: 'rl-more', 'aria-haspopup': 'dialog', onclick: () => openCurrent() }, icon('book-2'), 'Read') : null;
     const cap = h('div', { class: 'rl-cap' }, kindLine(c), title ? h('h2', { class: 'rl-title' + (String(title).length > 70 ? ' long' : '') }, title) : null, txt, more, ...extras);
     c.cap = cap; c.capMore = more; c.txt = txt;
     return cap;
@@ -271,13 +273,15 @@ export async function reelsView(root) {
       const extract = h('p');
       const glyph = h('div', { class: 'rl-glyph' }, icon(ICON.wiki));
       c.el.prepend(bg); body.append(glyph, inset);
-      const cap = caption(c, null, [why, extract], [ext(`https://en.wikipedia.org/wiki/${encodeURIComponent(b.w.t)}`, 'Read the full article')]);
+      const cap = caption(c, null, [why, extract], [ext(`https://en.wikipedia.org/wiki/${encodeURIComponent(b.w.t)}`, 'Explore on Wikipedia')]);
+      c.longRead = true; // the Read button opens the full in-app brief
+      C.wikiBrief(b.w).then(br => { if (!br) return; c.brief = true; why.textContent = br.hook || b.w.why || ''; extract.innerHTML = md(br.body?.[0] || ''); fitMore(c); }).catch(() => { });
       cap.querySelector('.rl-kind').after(t);
       c.el.append(body, cap);
       c.url = `https://en.wikipedia.org/wiki/${encodeURIComponent(b.w.t)}`;
       B.wikiSummary(b.w.t).then(s => {
         if (!s) return;
-        t.textContent = s.title || t.textContent; c.title = s.title || c.title; extract.textContent = s.extract || '';
+        t.textContent = s.title || t.textContent; c.title = s.title || c.title; if (!c.brief) extract.textContent = s.extract || '';
         const src = bigger(s.thumbnail?.source);
         if (src) {
           const a = img(c, src, 'rl-inset-img', s.title || ''), g = img(c, s.thumbnail.source, 'rl-bg-img');
@@ -358,7 +362,6 @@ export async function reelsView(root) {
       sfx.tap(); buzz(5);
     }
     c.tap = () => turn();
-    c.leave = () => { if (c.flipped && !due && !c.done) finish(c, { quiet: true }); };
   }
 
   function videoCard(c) {
@@ -454,7 +457,6 @@ export async function reelsView(root) {
       }
       area.scrollTop = 0;
       if (dir && !reduced()) area.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' });
-      if (i >= slides.length && !c.done) finish(c);
     };
     const step = d => { const n = i + d; if (n < 0 || n >= pages.length) return false; i = n; sfx.tap(); buzz(4); draw(d); return true; };
     c.el.append(h('div', { class: 'rl-story' }, bars, kindLine(c), area, h('div', { class: 'rl-row rl-story-nav' },
@@ -474,8 +476,8 @@ export async function reelsView(root) {
       h('a', { class: 'rl-btn primary big', href: d.href, onclick: () => leaveFor(c) }, icon(d.ic), d.cta)));
     c.open = () => { leaveFor(c); location.hash = d.href; };
   }
-  // Opening a full page counts as finishing the card; Back returns here.
-  const leaveFor = c => { if (!c.done) finish(c, { quiet: true }); outbound = true; };
+  // Opening a full page leaves Reels; Back returns here. Only Got it (or finishing the page itself) marks the card.
+  const leaveFor = () => { outbound = true; };
   let outbound = false;
 
   function checkCard(c) {
@@ -483,7 +485,7 @@ export async function reelsView(root) {
     const items = (store.get().lastDone || []).filter(x => x[1] === d).map(x => byId.get(x[0])).filter(Boolean).slice(0, 3);
     c.el.append(h('div', { class: 'rl-center rl-scroll' }, h('div', { class: 'rl-glyph' }, icon('flag-3')), h('p', { class: 'rl-kicker' }, 'Checkpoint'),
       h('h2', { class: 'rl-ptitle' }, n === 1 ? '1 thing learned today' : `${n} things learned today`),
-      items.length ? h('ul', { class: 'rl-list' }, items.map(b => h('li', {}, icon(ICON[kindOf(b)] || 'point'), h('span', {}, (t => t.length > 110 ? t.slice(0, 106).replace(/\s+\S*$/, '') + '…' : t)(plain(titleOf(b))))))) : h('p', { class: 'rl-lead' }, 'Nothing finished yet. Staying on a card a few seconds, answering a spark or flipping a card all count.'),
+      items.length ? h('ul', { class: 'rl-list' }, items.map(b => h('li', {}, icon(ICON[kindOf(b)] || 'point'), h('span', {}, (t => t.length > 110 ? t.slice(0, 106).replace(/\s+\S*$/, '') + '…' : t)(plain(titleOf(b))))))) : h('p', { class: 'rl-lead' }, 'Nothing finished yet. Tap Got it on a card, answer a spark or grade a flashcard and it counts here and in Bits.'),
       gen?.ranOut && !gen.toldRanOut ? h('p', { class: 'rl-note' }, icon('info-circle'), ' You’ve seen everything new for now, so Reels is showing reviews and things you might have missed.') : null,
       h('div', { class: 'rl-row' }, h('button', { class: 'rl-btn primary', onclick: () => go(1) }, icon('arrow-down'), 'Keep going'), h('button', { class: 'rl-btn', onclick: () => exit() }, icon('check'), 'Done for now'))));
     c.enter = () => { if (gen?.ranOut) gen.toldRanOut = true; if (!c.cheered) { c.cheered = true; const r = frame.getBoundingClientRect(); confetti(36, r.left + r.width / 2, r.top + r.height * 0.3); sfx.done(); } };
@@ -493,6 +495,15 @@ export async function reelsView(root) {
     c.el.append(h('div', { class: 'rl-center rl-scroll' }, h('div', { class: 'rl-glyph' }, icon(ic)), h('p', { class: 'rl-kicker' }, 'Brain gym'), h('h2', { class: 'rl-ptitle' }, title), h('p', { class: 'rl-lead' }, desc),
       h('div', { class: 'rl-row' }, h('a', { class: 'rl-btn primary big', href: `#/brain/${id}`, onclick: () => { outbound = true; } }, icon('player-play'), 'Play'), h('button', { class: 'rl-btn ghost', onclick: () => go(1) }, 'Not now'))));
     c.open = () => { outbound = true; location.hash = `#/brain/${id}`; };
+  }
+  // Today's Timeline drop, played right in the feed. Its drags stop propagation, so they never scroll the feed.
+  function tdropCard(c) {
+    const box = h('div', { class: 'rl-center rl-scroll rl-tdrop' });
+    c.el.append(box);
+    import('./timelinedrop.js').then(m => {
+      const el = m.timelineDropCard(() => { tdropDone = true; sess.finished++; });
+      box.append(el); c.destroy = () => el.stop?.();
+    }).catch(() => box.append(h('p', { class: 'rl-lead' }, 'Timeline drop could not load.')));
   }
   function dailyCard(c) {
     c.el.append(h('div', { class: 'rl-center rl-scroll' }, h('div', { class: 'rl-glyph' }, icon('calendar-star')), h('p', { class: 'rl-kicker' }, 'Daily puzzle'), h('h2', { class: 'rl-ptitle' }, 'Today’s puzzle is ready'), h('p', { class: 'rl-lead' }, 'The same small puzzle on every device today. One try, then share your result.'),
@@ -515,89 +526,109 @@ export async function reelsView(root) {
   function loadCard(c) { c.el.append(h('div', { class: 'rl-center rl-skel', 'aria-busy': 'true' }, h('i'), h('i'), h('i', { class: 'short' }))); }
 
   // ----- Finishing -----
-  let undoT = 0, undoCtx = null;
+  let undoT = 0, undoCtx = null, gotT = 0;
   function snapFor(b) {
     const s = store.get(), d = todayKey();
     return JSON.stringify({ bs: s.bitState?.[b.id] ?? null, bd: s.bitsDone?.[d] ?? null, br: s.bitsReviewed?.[d] ?? null, fd: s.fieldDone?.[d]?.[b.field] ?? null, xp: s.xp, act: s.activity?.[d] ?? null, gh: s.bitsGoalHit?.[d] ?? null, cb: s.comboBest?.[d] ?? null });
   }
-  function finish(c, { auto = false, quiet = false } = {}) {
+  function finish(c, { quiet = false, undoable = false } = {}) {
     const b = c.b; if (!b || c.done) return;
-    const s = B.stateOf(b.id); if (s?.done && !B.isDue(s)) { c.done = true; return; }
-    const snap = auto ? snapFor(b) : null;
+    const s = B.stateOf(b.id); if (s?.done && !B.isDue(s)) { c.done = true; c.el.classList.add('is-done'); drawRail(); return; }
+    c.snap = snapFor(b);
     B.completeBit(b.id, true, b.field);
     c.done = true; c.el.classList.add('is-done', 'just-done'); setTimeout(() => c.el.classList.remove('just-done'), 900);
     sess.finished++;
     const now = Date.now(); sess.streak = now - sess.lastAt < 75000 ? sess.streak + 1 : 1; sess.lastAt = now; sess.combo = Math.max(sess.combo, sess.streak);
-    if (!quiet && !auto) buzz(10);
-    if (auto) {
-      undoCtx = { c, snap }; undoPill.hidden = false; clearTimeout(undoT);
-      undoT = setTimeout(() => { undoPill.hidden = true; undoCtx = null; }, 3000);
+    if (!quiet) buzz(10);
+    if (undoable) {
+      undoCtx = c; undoPill.hidden = false; clearTimeout(undoT);
+      undoT = setTimeout(() => { undoPill.hidden = true; undoCtx = null; }, 4000);
     }
-    drawGoal(); drawRail();
+    drawRail(); paintRing(c);
   }
-  function undoFinish() {
-    if (!undoCtx) return;
-    const { c, snap } = undoCtx, o = JSON.parse(snap), d = todayKey(), b = c.b;
-    undoCtx = null; undoPill.hidden = true; clearTimeout(undoT);
+  function undoFinish(c = undoCtx) {
+    if (!c?.snap || !c.done) return;
+    const o = JSON.parse(c.snap), d = todayKey(), b = c.b;
+    c.snap = null; clearTimeout(gotT);
+    if (undoCtx === c) { undoCtx = null; undoPill.hidden = true; clearTimeout(undoT); }
     store.update(s => {
       const set = (obj, k, v) => { if (!obj) return; if (v == null) delete obj[k]; else obj[k] = v; };
       set(s.bitState ||= {}, b.id, o.bs); set(s.bitsDone ||= {}, d, o.bd); set(s.bitsReviewed, d, o.br);
       set(s.fieldDone?.[d], b.field, o.fd); if (s.lastDone?.[0]?.[0] === b.id) s.lastDone.shift();
       s.xp = o.xp; set(s.activity, d, o.act); set(s.bitsGoalHit, d, o.gh); set(s.comboBest, d, o.cb);
     });
-    c.done = false; c.noAuto = true; c.elapsed = 0; c.el.classList.remove('is-done'); sess.finished = Math.max(0, sess.finished - 1); sess.streak = Math.max(0, sess.streak - 1);
-    sfx.tap(); drawGoal(); drawRail(); paintRing(c, 0);
+    c.done = false; c.el.classList.remove('is-done'); sess.finished = Math.max(0, sess.finished - 1); sess.streak = Math.max(0, sess.streak - 1);
+    sfx.tap(); drawRail(); paintRing(c);
   }
-  const paintRing = (c, p) => {
+  // Got it: the only way a plain card counts as finished. It syncs with Bits (same store), then moves on.
+  function gotIt() {
+    const c = slots.cur; if (!c?.b) return;
+    if (c.done) { if (c.snap) { undoFinish(c); toast('Not finished after all'); } else toast('Already finished'); return; }
+    finish(c, { undoable: true });
+    sfx.right?.();
+    if (!reduced()) gotB.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.28)' }, { transform: 'scale(1)' }], { duration: 320, easing: 'ease-out' });
+    clearTimeout(gotT);
+    gotT = setTimeout(() => { if (alive && slots.cur === c && !overlayOpen() && !P) go(1); }, 700);
+  }
+  const paintRing = c => {
     if (!c?.ring) return;
-    c.ring.hidden = !c.autoSecs || !RS().autoFinish;
+    c.ring.hidden = !c.done;
     c.ring.classList.toggle('full', !!c.done);
-    c.ring.querySelector('.rg-fg')?.setAttribute('stroke-dasharray', `${(c.done ? 100 : Math.min(100, p * 100)).toFixed(1)} 100`);
   };
 
-  // ----- Engine: placement and movement -----
+  // ----- Engine: a native scroll-snap feed -----
+  // Every entry up to a few cards ahead has a full-height cell in the scroller; only the cells next to the
+  // current one hold a card. The browser does the scrolling, so it always follows the finger and never locks.
+  const cells = [];
   const H = () => stage.clientHeight || innerHeight;
-  const order = () => [[slots.prev, -1], [slots.cur, 0], [slots.next, 1]];
-  function place(dy = 0, ms = 0, ease = 'cubic-bezier(.2,1.16,.36,1)') {
-    const hh = H(), rm = reduced();
-    for (const [c, k] of order()) {
-      if (!c) continue;
-      c.el.style.transition = ms ? `transform ${ms}ms ${ease}, opacity ${ms}ms ease` : 'none';
-      if (rm) { c.el.style.transform = k ? `translate3d(0,${k * hh}px,0)` : 'none'; c.el.style.opacity = k ? '0' : String(1 - Math.min(0.5, Math.abs(dy) / hh)); }
-      else { c.el.style.transform = `translate3d(0,${k * hh + dy}px,0)`; c.el.style.opacity = ''; }
-      c.el.toggleAttribute('inert', k !== 0); c.el.setAttribute('aria-hidden', String(k !== 0));
-    }
+  let settleT = 0, aim = null, aheadT = 0;
+  function layout() {
+    let last = pos + 3;
+    for (let i = pos; i <= last; i++) { const e = ensure(i); if (stops(e)) { last = e ? i : i - 1; break; } }
+    let end = seq.findIndex(stops); if (end < 0) end = seq.length - 1;
+    const want = Math.max(0, Math.min(end, Math.max(last, cells.length - 1)));
+    while (cells.length <= want) { const cell = h('div', { class: 'rl-cell' }); cells.push(cell); stage.append(cell); }
+    while (cells.length > want + 1) cells.pop().remove();
+    const lo = Math.max(0, pos - 1), hi = Math.min(want, pos + 2);
+    cells.forEach((cell, i) => {
+      if (i >= lo && i <= hi) { const c = ctl(i); if (c && cell.firstChild !== c.el) cell.replaceChildren(c.el); }
+      else if (cell.firstChild) cell.replaceChildren();
+      const on = i === pos;
+      if (cell.inert === on) cell.inert = !on;
+      cell.setAttribute('aria-hidden', String(!on));
+    });
+    slots.prev = pos > 0 ? built.get(seq[pos - 1]) || null : null;
+    slots.cur = built.get(seq[pos]) || null;
+    slots.next = pos + 1 <= want ? built.get(seq[pos + 1]) || null : null;
   }
+  const jump = () => { stage.scrollTop = pos * H(); };
+  function setPos(i) {
+    if (i === pos || i < 0 || !cells[i]) return;
+    slots.cur?.leave?.(); stopListen(); clearTimeout(seenT); clearTimeout(gotT);
+    if (slots.cur) slots.cur.el.style.transform = '';
+    pos = i; layout(); enterCurrent();
+    clearTimeout(aheadT); aheadT = setTimeout(() => { if (alive) prepareAhead(); }, 160);
+    buzz(6); if (RS().swipeSound) sfx.tap();
+  }
+  const onScroll = () => {
+    const hh = H(), i = Math.max(0, Math.min(cells.length - 1, Math.round(stage.scrollTop / hh)));
+    if (i !== pos) setPos(i);
+    clearTimeout(settleT); settleT = setTimeout(() => { aim = null; }, 160);
+  };
+  stage.addEventListener('scroll', onScroll, { passive: true });
+  // Buttons, keys and the wheel outside the stage move one card; repeated presses chain smoothly.
   function go(dir) {
     if (!alive) return;
-    if (busy) settleNow();
-    pull.classList.remove('show', 'ready');
-    if (dir < 0 && pos === 0) { place(0, 220); return; }
-    if (dir > 0 && (seq[pos]?.t === 'load' || seq[pos]?.t === 'empty')) { place(0, 220); return; }
-    const target = dir > 0 ? slots.next : slots.prev;
-    if (!target) { place(0, 220); return; }
-    busy = true; commitDir = dir;
-    slots.cur.leave?.(); stopListen();
-    clearTimeout(seenT);
-    const hh = H();
-    if (reduced()) {
-      target.el.style.transition = 'none'; target.el.style.transform = 'none'; target.el.style.opacity = '0';
-      void target.el.offsetWidth;
-      target.el.style.transition = 'opacity 180ms ease'; slots.cur.el.style.transition = 'opacity 180ms ease';
-      target.el.style.opacity = '1'; slots.cur.el.style.opacity = '0';
-      commitT = setTimeout(() => commit(dir), 190);
-    } else {
-      place(-dir * hh, 260);
-      commitT = setTimeout(() => commit(dir), 265);
-    }
+    const to = (aim ?? pos) + dir;
+    if (to < 0 || !cells[to]) { nudge(dir); return; }
+    aim = to;
+    stage.scrollTo({ top: to * H(), behavior: reduced() ? 'auto' : 'smooth' });
+    clearTimeout(settleT); settleT = setTimeout(() => { aim = null; }, 900);
   }
-  function settleNow() { if (!busy) return; clearTimeout(commitT); commit(commitDir); }
-  function commit(dir) {
-    busy = false; pos += dir;
-    if (dir > 0) { unmount(slots.prev); slots.prev = slots.cur; slots.cur = slots.next; slots.next = mount(pos + 1); }
-    else { unmount(slots.next); slots.next = slots.cur; slots.cur = slots.prev; slots.prev = mount(pos - 1); }
-    place(0, 0); enterCurrent(); prepareAhead();
-    buzz(6); if (RS().swipeSound) sfx.tap();
+  function nudge(dir) {
+    aim = null;
+    if (reduced() || !slots.cur) return;
+    slots.cur.el.animate([{ transform: 'none' }, { transform: `translate3d(0,${-dir * 22}px,0)` }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
   }
   let seenT = 0;
   function enterCurrent() {
@@ -607,32 +638,33 @@ export async function reelsView(root) {
     clearTimeout(seenT);
     if (c.b) seenT = setTimeout(() => { if (slots.cur === c) { B.noteSeen(c.b.id); sess.cards++; } }, 1500);
     else if (c.e.t !== 'load') seenT = setTimeout(() => { if (slots.cur === c) sess.cards++; }, 1500);
-    paintBackdrop(c); drawRail(); paintRing(c, 0); fitMore(c);
+    paintBackdrop(c); drawRail(); paintRing(c); fitMore(c);
     live.textContent = c.el.getAttribute('aria-label') || '';
     maybeRemind();
   }
-  // "more" only shows when the caption text is longer than its two lines.
-  function fitMore(c) { if (!c?.capMore || !c.txt?.isConnected || c.cap.classList.contains('open')) return; requestAnimationFrame(() => { c.capMore.hidden = c.txt.scrollHeight <= c.txt.clientHeight + 2; }); }
+  // "Read" only shows when the caption text is longer than the lines it has.
+  function fitMore(c) { if (!c?.capMore || !c.txt?.isConnected) return; requestAnimationFrame(() => { c.capMore.hidden = c.txt.scrollHeight <= c.txt.clientHeight + 2 && !c.longRead; }); }
   function paintBackdrop(c) {
     backdrop.style.setProperty('--hue', c.b ? hueOf(c.b.field) : 'var(--accent)');
     backdrop.style.backgroundImage = c.bgSrc ? `url("${c.bgSrc.replace(/"/g, '%22')}")` : '';
     backdrop.classList.toggle('has-img', !!c.bgSrc);
   }
   function start(keepCurrent) {
+    aim = null;
     if (keepCurrent && slots.cur) {
       seq.length = pos + 1;
       gen = makeGen(all, seq.filter(e => e.b).map(e => e.b.id));
-      if (slots.next) { unmount(slots.next); }
-      for (const [e, c] of built) if (!seq.includes(e)) { c.destroy?.(); built.delete(e); }
-      slots.next = mount(pos + 1); place(0, 0); prepareAhead();
+      for (const [e, c] of built) if (!seq.includes(e)) { c.el.remove(); c.destroy?.(); built.delete(e); }
+      while (cells.length > pos + 1) cells.pop().remove();
+      layout(); prepareAhead();
       return;
     }
     gen = makeGen(all);
-    [slots.prev, slots.cur, slots.next].forEach(unmount);
+    slots.cur?.leave?.();
     for (const c of built.values()) c.destroy?.();
     built.clear(); seq = []; pos = 0;
-    slots.prev = null; slots.cur = mount(0); slots.next = mount(1);
-    place(0, 0); enterCurrent(); prepareAhead();
+    cells.splice(0).forEach(x => x.remove());
+    layout(); jump(); enterCurrent(); prepareAhead();
   }
   function refresh() {
     sfx.tap(); buzz(8);
@@ -641,12 +673,9 @@ export async function reelsView(root) {
     toast('Fresh picks');
   }
 
-  // ----- Gestures -----
+  // ----- Gestures (vertical scrolling is native; these handle taps, holds, pinches and sideways swipes) -----
   const ptrs = new Map();
   let P = null, lpT = 0, tapT = 0, lastTap = null, lastDrag = 0, holding = false;
-  const scrollerOf = el => { const s = el.closest?.('.rl-scroll'); return s && s.scrollHeight > s.clientHeight + 2 ? s : null; };
-  const canScroll = (s, down) => down ? s.scrollTop + s.clientHeight < s.scrollHeight - 1 : s.scrollTop > 0;
-  const rubber = d => d < 0 ? d : Math.min(140, d * 0.45);
   function hold(on) {
     holding = on; wrap.classList.toggle('rl-clean', on);
     if (on) { buzz(10); slots.cur?.pause?.(); } else slots.cur?.resume?.();
@@ -656,11 +685,9 @@ export async function reelsView(root) {
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ptrs.size === 2) { clearTimeout(lpT); if (P && !P.axis && slots.cur?.pinch) { P = null; slots.cur.pinch(); } return; }
     if (ptrs.size > 2) return;
-    if (busy) settleNow();
     const r = stage.getBoundingClientRect(), t = performance.now();
-    const inter = !!e.target.closest('button, a, input, select, textarea, audio, label, .rl-scrub, [contenteditable]');
-    P = { id: e.pointerId, x: e.clientX, y: e.clientY, t, dx: 0, dy: 0, axis: null, s: [[t, e.clientX, e.clientY]], edge: e.clientX - r.left < 28, inter, sc: scrollerOf(e.target), r };
-    if (P.sc) P.top = P.sc.scrollTop;
+    const inter = !!e.target.closest('button, a, input, select, textarea, audio, label, .rl-scrub, [contenteditable], .td-root');
+    P = { id: e.pointerId, type: e.pointerType, x: e.clientX, y: e.clientY, t, dx: 0, dy: 0, axis: null, s: [[t, e.clientX, e.clientY]], edge: e.clientX - r.left < 28, inter, r };
     clearTimeout(lpT);
     if (!inter) lpT = setTimeout(() => { if (P && !P.axis) { P.long = true; hold(true); } }, 480);
   };
@@ -673,23 +700,23 @@ export async function reelsView(root) {
       if (Math.hypot(dx, dy) < 9) return;
       clearTimeout(lpT);
       if (P.long) return;
-      P.axis = Math.abs(dy) >= Math.abs(dx) ? 'y' : 'x';
-      if (P.axis === 'y' && P.sc && canScroll(P.sc, dy < 0)) P.axis = 'scroll';
-      try { stage.setPointerCapture(e.pointerId); } catch { }
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        // Touch and pen: the browser scrolls. A mouse drag moves one card on release.
+        if (P.type !== 'mouse' || P.inter) { P = null; return; }
+        P.axis = 'my';
+      } else {
+        if (P.inter && !e.target.closest?.('.rl-card')) { P = null; return; }
+        P.axis = 'x';
+        try { stage.setPointerCapture(e.pointerId); } catch { }
+      }
       getSelection()?.removeAllRanges?.();
     }
     if (e.cancelable) e.preventDefault();
-    if (P.axis === 'scroll') { P.sc.scrollTop = P.top - dy; return; }
-    if (P.axis === 'y') {
-      P.dy = dy;
-      if (pos === 0 && dy > 0) { const d = rubber(dy); place(d, 0); pull.classList.add('show'); pull.classList.toggle('ready', d > 70); pull.style.setProperty('--pull', d + 'px'); }
-      else place(dy, 0);
-    } else {
-      P.dx = dx;
-      const c = slots.cur; if (!c || reduced()) return;
-      const k = P.edge && dx > 0 ? 0.6 : 0.22;
-      c.el.style.transition = 'none'; c.el.style.transform = `translate3d(${dx * k}px,0,0)`;
-    }
+    if (P.axis === 'my') { P.dy = dy; return; }
+    P.dx = dx;
+    const c = slots.cur; if (!c || reduced()) return;
+    const k = P.edge && dx > 0 ? 0.6 : 0.22;
+    c.el.style.transition = 'none'; c.el.style.transform = `translate3d(${dx * k}px,0,0)`;
   };
   const vel = p => { const a = p.s[0], b = p.s[p.s.length - 1], dt = Math.max(1, b[0] - a[0]); return [(b[1] - a[1]) / dt, (b[2] - a[2]) / dt]; };
   const onUp = e => {
@@ -699,16 +726,9 @@ export async function reelsView(root) {
     if (p.long) { hold(false); lastDrag = Date.now(); return; }
     if (!p.axis) { if (!p.inter && e.type === 'pointerup') tap(e.clientX, e.clientY, p.r); return; }
     lastDrag = Date.now();
-    const [vx, vy] = vel(p), hh = H();
-    if (p.axis === 'scroll') { if (!reduced() && Math.abs(vy) > 0.3) p.sc.scrollBy({ top: -vy * 220, behavior: 'smooth' }); return; }
-    if (p.axis === 'y') {
-      if (pos === 0 && p.dy > 0) { const ready = rubber(p.dy) > 70; pull.classList.remove('show', 'ready'); place(0, 240); if (ready && e.type === 'pointerup') refresh(); return; }
-      if (p.dy < 0 && (-vy > 0.3 || -p.dy > 0.2 * hh)) go(1);
-      else if (p.dy > 0 && (vy > 0.3 || p.dy > 0.2 * hh)) go(-1);
-      else place(0, 240);
-      return;
-    }
-    const c = slots.cur; if (c) { c.el.style.transition = 'transform 200ms ease'; c.el.style.transform = 'translate3d(0,0,0)'; }
+    const [vx, vy] = vel(p);
+    if (p.axis === 'my') { if (e.type === 'pointerup' && (Math.abs(p.dy) > 60 || Math.abs(vy) > 0.4)) go(p.dy < 0 ? 1 : -1); return; }
+    const c = slots.cur; if (c) { c.el.style.transition = 'transform 200ms ease'; c.el.style.transform = ''; }
     const far = Math.abs(p.dx) > 70 || Math.abs(vx) > 0.35;
     if (!far || e.type !== 'pointerup') return;
     if (p.edge && p.dx > 0) exit();
@@ -741,12 +761,20 @@ export async function reelsView(root) {
   stage.addEventListener('dragstart', e => e.preventDefault());
   wrap.addEventListener('click', e => { if (Date.now() - lastDrag < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
 
-  // Laptop wheel: one flick moves one card; a scrollable panel under the pointer scrolls first.
+  // Laptop wheel and trackpad: one flick moves one card (touch scrolling stays native). A scrollable panel under
+  // the pointer scrolls first.
+  const scrollerOf = (el, down) => {
+    for (let n = el; n && n !== stage && n !== wrap; n = n.parentElement) {
+      if (n.scrollHeight > n.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(n).overflowY)) {
+        if (down ? n.scrollTop + n.clientHeight < n.scrollHeight - 1 : n.scrollTop > 0) return n;
+      }
+    }
+    return null;
+  };
   let wheelLock = false, wheelT = 0, wheelAcc = 0;
   const onWheel = e => {
-    if (e.ctrlKey || overlayOpen()) return;
-    const sc = scrollerOf(e.target);
-    if (sc && canScroll(sc, e.deltaY > 0)) return;
+    if (e.ctrlKey || overlayOpen() || e.target.closest?.('.rl-sheet, .pop-wrap')) return;
+    if (scrollerOf(e.target, e.deltaY > 0)) return;
     e.preventDefault();
     clearTimeout(wheelT); wheelT = setTimeout(() => { wheelLock = false; wheelAcc = 0; }, 200);
     if (wheelLock) return;
@@ -757,10 +785,10 @@ export async function reelsView(root) {
   wrap.addEventListener('wheel', onWheel, { passive: false });
 
   // Keys: ↓ J Space next · ↑ K previous · S save · M mute · L listen · Enter open · Esc exit
-  const overlayOpen = () => !!document.querySelector('.reader, .pop-wrap, .lightbox, .browse, .gchat, .theatre, .rl-sheet, .overlay');
+  const overlayOpen = () => !!document.querySelector('.reader, .pop-wrap, .lightbox, .browse, .gchat, .theatre, .rl-sheet, .overlay, .air');
   const onKey = e => {
     if (!alive || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable], .td-root')) return;
     if (overlayOpen()) return;
     if (document.querySelector('.gdrawer') && e.key === 'Escape') return;
     const k = e.key, onBtn = e.target.closest?.('button, a');
@@ -768,6 +796,7 @@ export async function reelsView(root) {
     if (k === 'ArrowDown' || k === 'j' || k === 'J' || (k === ' ' && !onBtn) || k === 'PageDown') { stop(); go(1); }
     else if (k === 'ArrowUp' || k === 'k' || k === 'K' || k === 'PageUp') { stop(); go(-1); }
     else if (k === 's' || k === 'S') { stop(); toggleSave(); }
+    else if (k === 'g' || k === 'G') { stop(); gotIt(); }
     else if (k === 'm' || k === 'M') { stop(); toggleSound(); }
     else if (k === 'l' || k === 'L') { stop(); toggleListen(); }
     else if (k === 'Enter' && !onBtn) { stop(); openCurrent(); }
@@ -780,7 +809,11 @@ export async function reelsView(root) {
   function drawRail() {
     const c = slots.cur, b = c?.b;
     rail.classList.toggle('rl-off', !b);
-    [saveB, listenB, askB, shareB].forEach(x => { x.disabled = !b; });
+    [gotB, saveB, listenB, askB, shareB].forEach(x => { x.disabled = !b; });
+    const done = !!c?.done;
+    gotB.classList.toggle('on', done); gotB.setAttribute('aria-pressed', String(done));
+    gotB.replaceChildren(icon(done ? 'circle-check-filled' : 'circle-check'), h('span', {}, done ? 'Finished. Tap to undo' : 'Got it'));
+    gotB.title = done ? (c.snap ? 'Finished. Tap to undo' : 'Finished') : 'Got it (G)';
     const saved = !!(b && (store.get().savedBits || {})[b.id]);
     saveB.classList.toggle('on', saved); saveB.replaceChildren(icon(saved ? 'bookmark-filled' : 'bookmark'), h('span', {}, saved ? 'Saved' : 'Save'));
     saveB.setAttribute('aria-pressed', String(saved));
@@ -815,7 +848,7 @@ export async function reelsView(root) {
     if (!c.b) return;
     if (c.b.type === 'video') { fullPlayer(c); return; }
     holder.replaceChildren();
-    const el = B.render(c.b, () => { const s = B.stateOf(c.b.id); if (s?.done && !B.isDue(s)) { c.done = true; c.el.classList.add('is-done'); paintRing(c, 1); drawGoal(); } });
+    const el = B.render(c.b, () => { const s = B.stateOf(c.b.id); if (s?.done && !B.isDue(s)) { c.done = true; c.el.classList.add('is-done'); paintRing(c); drawRail(); } });
     el.dataset.id = c.b.id; holder.append(el);
     B.openReader(el);
   }
@@ -836,9 +869,10 @@ export async function reelsView(root) {
       c?.title ? h('p', { class: 'sheet-title' }, c.title.length > 90 ? c.title.slice(0, 88) + '…' : c.title) : null,
       speed,
       isVid ? item('player-play', 'Watch in the full player', () => fullPlayer(c)) : null,
-      b ? item(off ? 'repeat' : 'eye-off', off ? 'Review it after all' : 'Don’t review', () => { B.setNoReview(b.id, !off); if (!off) { c.done = true; c.el.classList.add('is-done'); } toast(off ? 'It will come back for review' : 'Won’t come back for review'); drawGoal(); }) : null,
+      b ? item(off ? 'repeat' : 'eye-off', off ? 'Review it after all' : 'Don’t review', () => { B.setNoReview(b.id, !off); if (!off) { c.done = true; c.el.classList.add('is-done'); } toast(off ? 'It will come back for review' : 'Won’t come back for review'); drawRail(); }) : null,
       b ? item(['paper', 'case', 'toy'].includes(b.type) ? 'external-link' : 'arrows-maximize', ['paper', 'case', 'toy'].includes(b.type) ? 'Open the full page' : 'Open in reader', () => openCurrent()) : null,
       b ? item('flag', 'Report', () => report(c)) : null,
+      item('refresh', 'New picks', () => refresh()),
       item('filter', 'Topics', () => openTopics()),
       item('mood-smile', 'Mood', () => openMood()));
     const close = B.popSheet(moreB, body, 'More actions');
@@ -883,14 +917,6 @@ export async function reelsView(root) {
     sheet.querySelector('button')?.focus({ preventScroll: true });
   }
 
-  // ----- Goal ring -----
-  const goalText = () => { const n = (store.get().bitsDone || {})[todayKey()] || 0, g = B.goalOf(); return n >= g ? `Goal hit: ${n} finished today` : `${n} of ${g} finished today`; };
-  function drawGoal() {
-    const n = (store.get().bitsDone || {})[todayKey()] || 0, g = B.goalOf(), p = Math.min(1, n / g);
-    goal.classList.toggle('hit', n >= g); goal.setAttribute('aria-label', goalText());
-    goal.innerHTML = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" class="gr-bg"/><circle cx="18" cy="18" r="15.5" class="gr-fg" stroke-dasharray="${(p * 97.4).toFixed(1)} 97.4"/></svg><span>${n >= g ? '✓' : `${n}/${g}`}</span>`;
-  }
-
   // ----- Ticker: progress strip, auto-finish, session time, reminder -----
   let raf = 0, lastNow = performance.now(), saveAt = Date.now(), nextRemind = (RS().reminder || 0) * 60;
   const kbdInside = () => { const a = document.activeElement; return !!(a && slots.cur?.el.contains(a) && a.matches?.(':focus-visible')); };
@@ -898,17 +924,12 @@ export async function reelsView(root) {
   function tick(now) {
     raf = requestAnimationFrame(tick);
     const dt = Math.min(0.5, (now - lastNow) / 1000); lastNow = now;
-    const c = slots.cur; if (!c || busy) return;
+    const c = slots.cur; if (!c) return;
     const stopped = paused();
     if (!stopped) { c.elapsed += dt; if (c.e.t !== 'load') sess.secs += dt; }
-    const target = c.autoSecs ? c.autoSecs * (B.getMood() === 'deep' ? 2 : 1) : (c.b ? Math.max(6, Math.min(120, B.estSecs(c.b))) : 0);
-    const p = c.progress ? c.progress() : target ? Math.min(1, c.elapsed / target) : 0;
+    const p = c.progress ? c.progress() : 0;
     strip.firstChild.style.transform = `scaleX(${(c.done && !c.progress ? 1 : p).toFixed(4)})`;
     if (c.vbox && c.scrub) c.scrub.firstChild.style.transform = `scaleX(${p.toFixed(4)})`;
-    if (c.autoSecs && RS().autoFinish && !c.done && !c.noAuto && c.b) {
-      paintRing(c, p);
-      if (c.elapsed >= target) { finish(c, { auto: true }); paintRing(c, 1); }
-    }
     if (Date.now() - saveAt > 20000) { saveAt = Date.now(); saveSession(); }
   }
   function maybeRemind() {
@@ -917,15 +938,15 @@ export async function reelsView(root) {
     nextRemind = sess.secs + r * 60;
     const e = { t: 'calm' };
     seq.splice(pos + 1, 0, e);
-    if (slots.next) unmount(slots.next);
-    slots.next = mount(pos + 1); place(0, 0); prepareAhead();
+    cells.slice(pos + 1).forEach(x => x.replaceChildren());
+    layout(); prepareAhead();
   }
   raf = requestAnimationFrame(tick);
   const onVis = () => { if (document.hidden) { slots.cur?.pause?.(); saveSession(); } else slots.cur?.resume?.(); };
   document.addEventListener('visibilitychange', onVis);
-  const onResize = () => { if (!busy) place(0, 0); };
+  const onResize = () => { if (aim == null) jump(); };
   addEventListener('resize', onResize);
-  const offStore = store.onChange(() => { if (alive) { drawGoal(); } });
+  const offStore = store.onChange(() => { if (alive) drawRail(); });
 
   // ----- Exit -----
   function exit() {
@@ -935,12 +956,11 @@ export async function reelsView(root) {
   }
 
   // ----- Boot -----
-  drawMood(); drawGoal();
+  drawMood();
   if (resumed && resumed.gen && resumed.seq?.length) {
-    slots.cur = mount(pos); slots.prev = mount(pos - 1); slots.next = mount(pos + 1);
-    place(0, 0); enterCurrent(); prepareAhead();
+    layout(); jump(); enterCurrent(); prepareAhead();
   } else {
-    slots.cur = mount(0); place(0, 0); drawRail();
+    layout(); drawRail();
     try {
       const pool = await B.bitsPool();
       if (!alive) return () => { };
@@ -964,7 +984,7 @@ export async function reelsView(root) {
     alive = false;
     saveSession();
     resume = { all, gen, seq, pos, from, t: Date.now(), out: outbound };
-    cancelAnimationFrame(raf); clearTimeout(commitT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT);
+    cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(aheadT); clearTimeout(gotT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT);
     removeEventListener('message', onMessage); removeEventListener('keydown', onKey, true);
     removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
     removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); offStore();
@@ -986,7 +1006,6 @@ export function reelsSettings() {
   return h('section', { class: 'card stack settings reels-settings' }, h('h2', {}, 'Reels'),
     row('Start the app in', 'What opens when you launch Perspicacity', sel('Start the app in', s.startIn || 'today', [['today', 'Today'], ['bits', 'Bits'], ['reels', 'Reels']], v => store.update(x => { x.settings.startIn = v; }))),
     row('Video sound', 'Videos play muted until you tap for sound', sel('Video sound', r.sound, [['muted', 'Start muted'], ['remember', 'Remember my choice']], v => setRS('sound', v))),
-    row('Auto-finish text cards', 'Staying on a card for its reading time marks it finished', cb('Auto-finish text cards', r.autoFinish, v => setRS('autoFinish', v))),
     row('Swipe sound', 'A soft tick for each card (needs Sounds on)', cb('Swipe sound', r.swipeSound, v => setRS('swipeSound', v))),
     row('Session reminder', 'A calm “that’s a good session” card after a while', sel('Session reminder', r.reminder, [[0, 'Off'], [10, '10 min'], [20, '20 min'], [30, '30 min']], v => setRS('reminder', +v))),
     row('Checkpoint cards', 'Every 10 cards, a look at what you learned today', cb('Checkpoint cards', r.checkpoints, v => setRS('checkpoints', v))));

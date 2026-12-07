@@ -1,0 +1,526 @@
+{
+  "note": "Spot the scam scenarios. Every brand, person, number and domain here is invented. Markup is a small HTML subset: span, a, b, strong, em, p, div, ul, ol, li, table, thead, tbody, tr, th, td, br, small, h3. Allowed attributes: class, data-flag (a giveaway), data-good (a reassuring sign, legit messages only), data-href (where a link really goes). Links are never followed.",
+  "scenarios": [
+    {
+      "id": "e-nw-locked",
+      "format": "email",
+      "legit": false,
+      "brand": { "name": "Northwind Bank", "color": "#0b5cab" },
+      "context": "You bank with Northwind Bank. Its website is northwindbank.com.",
+      "from": "Northwind Bank &lt;<span data-flag='dom'>security@northwind-bank-alerts.co</span>&gt;",
+      "to": "you@mailbox.example",
+      "subject": "<span data-flag='urg'>URGENT: Account suspended. Act within 24 hours</span>",
+      "date": "Mon 08:12",
+      "body": "<p><span class='sc-logo'>Northwind Bank</span></p><p><span data-flag='greet'>Dear Valued Customer,</span></p><p>We noticed unusual sign-in activity on your account. For your safety we have placed a temporary hold on your cards.</p><p>To restore access, confirm your details below. <span data-flag='urg2'>If you do not respond within 24 hours your account will be permanently closed.</span></p><p><a class='sc-btnlink' data-flag='link' data-href='http://nwb-verify-login.top/restore'>Restore my account at northwindbank.com</a></p><p>You will be asked to confirm <span data-flag='ask'>your full card number, expiry date and PIN</span>.</p><p>Thank you,<br>Northwind Security Team</p>",
+      "flags": [
+        { "id": "dom", "label": "Lookalike sender", "why": "The real bank writes from northwindbank.com. \"northwind-bank-alerts.co\" is a different domain anyone could register." },
+        { "id": "urg", "label": "Shouty urgency", "why": "Capital letters and a short deadline push you to act before you think. Banks rarely threaten closure by email." },
+        { "id": "greet", "label": "Generic greeting", "why": "Your own bank knows your name. \"Dear Valued Customer\" suggests a mass mailing." },
+        { "id": "urg2", "label": "Threat of closure", "why": "A second threat in the body. Fear is the main tool of this kind of message." },
+        { "id": "link", "label": "Link goes somewhere else", "why": "The button text says northwindbank.com, but the link really goes to nwb-verify-login.top. Hover or long-press to check before you tap." },
+        { "id": "ask", "label": "Asks for your PIN", "why": "No bank asks for your PIN by email or on a web form. That request alone proves it is a scam." }
+      ]
+    },
+    {
+      "id": "e-pp-fee",
+      "format": "email",
+      "legit": false,
+      "brand": { "name": "ParcelPoint", "color": "#d35400" },
+      "context": "You are waiting for a parcel. ParcelPoint's real site is parcelpoint.com.",
+      "from": "ParcelPoint Delivery &lt;<span data-flag='dom'>noreply@parcelpoint-redelivery.info</span>&gt;",
+      "to": "you@mailbox.example",
+      "subject": "Delivery attempt failed for parcel #PP-77120",
+      "date": "Tue 14:03",
+      "attachments": ["<span data-flag='att'>Delivery_Label.html</span>"],
+      "body": "<p><span class='sc-logo'>ParcelPoint</span></p><p><span data-flag='greet'>Dear customer,</span></p><p>Our driver could not deliver your parcel today because <span data-flag='fee'>a redelivery fee of $1.99 is unpaid</span>.</p><p><span data-flag='urg'>Your parcel will be returned to sender in 12 hours</span> unless the fee is paid.</p><p>Open the attached label or <a class='sc-link' data-href='http://parcelpoint-redelivery.info/pay'>pay the fee here</a> to choose a new date.</p><p>ParcelPoint Customer Care</p>",
+      "flags": [
+        { "id": "dom", "label": "Lookalike sender", "why": "parcelpoint-redelivery.info is not parcelpoint.com. Scammers add words like \"redelivery\" to borrow a real name." },
+        { "id": "att", "label": "Odd attachment type", "why": "An .html attachment opens a web page from your own device, a common way to hide a fake payment form from filters." },
+        { "id": "greet", "label": "Generic greeting", "why": "A courier that has your address normally has your name too." },
+        { "id": "fee", "label": "Tiny surprise fee", "why": "A small fee feels harmless, but the goal is your card details. Real couriers do not charge to try again." },
+        { "id": "urg", "label": "Short deadline", "why": "A 12 hour countdown is there to stop you from checking the tracking number on the real site." }
+      ]
+    },
+    {
+      "id": "e-ceo-gifts",
+      "format": "email",
+      "legit": false,
+      "brand": { "name": "Brightwater Studio", "color": "#127475" },
+      "context": "You work at Brightwater Studio. Your CEO is Dana Whitfield, dana@brightwater.co.",
+      "from": "Dana Whitfield &lt;<span data-flag='dom'>dana.whitfield.ceo@quickpost-mail.net</span>&gt;",
+      "to": "you@brightwater.co",
+      "subject": "Quick favour",
+      "date": "Fri 16:47",
+      "body": "<p>Hi, are you at your desk?</p><p><span data-flag='urg'>I'm stuck in a board meeting and need this done in the next hour.</span> Please <span data-flag='ask'>buy eight $100 store gift cards</span> for client thank-you gifts. Scratch the backs and <span data-flag='codes'>email me photos of the codes</span>.</p><p><span data-flag='secret'>Keep this between us for now, it's a surprise.</span> I'll sort out the expense claim with you on Monday.</p><p>Dana<br><small>Sent from my phone</small></p>",
+      "flags": [
+        { "id": "dom", "label": "Not the company address", "why": "Dana's real address is on brightwater.co. A boss writing from a free mail service is a classic warning sign." },
+        { "id": "urg", "label": "Busy and in a hurry", "why": "\"In a meeting\" explains why you can't call to check, and the deadline stops you from asking anyone." },
+        { "id": "ask", "label": "Gift cards", "why": "Gift cards are untraceable and hard to refund. No real business pays clients this way." },
+        { "id": "codes", "label": "Send the codes", "why": "Once someone has the codes, the money is gone. Only scammers want photos of the backs." },
+        { "id": "secret", "label": "Asks for secrecy", "why": "Secrecy cuts you off from the colleagues who would spot the trick." }
+      ]
+    },
+    {
+      "id": "e-cn-storage",
+      "format": "email",
+      "legit": false,
+      "brand": { "name": "Cloudnest", "color": "#4c5fd5" },
+      "context": "You keep your photos in Cloudnest. Its site is cloudnest.com.",
+      "from": "Cloudnest Support &lt;<span data-flag='dom'>support@mail-cloudnest-storage.net</span>&gt;",
+      "to": "you@mailbox.example",
+      "subject": "Your storage is full: photos will be deleted",
+      "date": "Wed 07:30",
+      "body": "<p><span class='sc-logo sc-logo-bad' data-flag='logo'>Cloud nest</span></p><p>Hello user,</p><p>Your Cloudnest storage is 100% full. <span data-flag='urg'>All your photos and videos will be deleted today</span> unless you upgrade.</p><p>Special offer: <span data-flag='pay'>50 GB for only $0.99, paid by card on the next page</span>.</p><p><a class='sc-btnlink' data-flag='link' data-href='http://cloudnest-upgrade.click/offer'>Upgrade at cloudnest.com</a></p><p>The Cloudnest Team</p>",
+      "flags": [
+        { "id": "dom", "label": "Lookalike sender", "why": "mail-cloudnest-storage.net is not cloudnest.com, even though the brand name is in it." },
+        { "id": "logo", "label": "Wrong logo", "why": "The logo is split into two words and sits off line. Big brands are careful with their logos." },
+        { "id": "urg", "label": "Everything deleted today", "why": "Real services warn you weeks ahead and do not wipe your files the same day." },
+        { "id": "pay", "label": "Too good a deal", "why": "A tiny price on a page you reach from an email is bait to collect your card number." },
+        { "id": "link", "label": "Link goes somewhere else", "why": "The button says cloudnest.com, but it really points to cloudnest-upgrade.click." }
+      ]
+    },
+    {
+      "id": "e-fw-macros",
+      "format": "email",
+      "legit": false,
+      "brand": { "name": "Fernway Energy", "color": "#2e7d32" },
+      "context": "You pay Fernway Energy by direct debit. Its bills come from fernway.com.",
+      "from": "Fernway Billing &lt;<span data-flag='dom'>billing@fernway-invoices.com</span>&gt;",
+      "to": "you@mailbox.example",
+      "subject": "Overdue invoice 88213",
+      "date": "Thu 11:15",
+      "attachments": ["<span data-flag='att'>Invoice_88213.zip</span>"],
+      "body": "<p><span class='sc-logo'>Fernway Energy</span></p><p><span data-flag='greet'>Dear Sir/Madam,</span></p><p>Our records show your energy bill is overdue. The full invoice is in the attached file.</p><p>After opening the document, <span data-flag='macro'>click \"Enable editing\" and \"Enable content\" to view it</span>.</p><p><span data-flag='urg'>Supply may be disconnected if payment is not received by tomorrow.</span></p><p>Regards,<br>Fernway Accounts</p>",
+      "flags": [
+        { "id": "dom", "label": "Lookalike sender", "why": "Your bills come from fernway.com, not fernway-invoices.com." },
+        { "id": "att", "label": "Zipped attachment", "why": "Real bills are a PDF or a link to your account. A .zip file often hides harmful software." },
+        { "id": "greet", "label": "Generic greeting", "why": "Your supplier knows your name and account number. This email shows neither." },
+        { "id": "macro", "label": "\"Enable content\"", "why": "Asking you to enable editing or content is how a booby-trapped document runs its code." },
+        { "id": "urg", "label": "Disconnection threat", "why": "You pay by direct debit, so an overdue bill is unlikely, and suppliers must give proper notice before cutting supply." }
+      ]
+    },
+    {
+      "id": "e-calder-refund",
+      "format": "email",
+      "legit": false,
+      "brand": { "name": "Calder Revenue Office", "color": "#5b3a8c" },
+      "context": "You live in the (invented) country of Calder. Its tax office website is revenue.calder.gov.",
+      "from": "Calder Revenue Office &lt;<span data-flag='dom'>refunds@calder-tax-refund.com</span>&gt;",
+      "to": "you@mailbox.example",
+      "subject": "<span data-flag='lure'>You are due a tax refund of $412.60</span>",
+      "date": "Sat 09:58",
+      "body": "<p><span class='sc-logo'>Calder Revenue Office</span></p><p>After the annual calculation of your fiscal activity we have determined that you are eligible to receive a refund.</p><p>To receive it, <a class='sc-link' data-flag='link' data-href='http://calder-tax-refund.com/claim'>submit the refund form</a> and <span data-flag='ask'>sign in with your online banking username and password</span> so we can pay the money straight in.</p><p><span data-flag='urg'>Unclaimed refunds expire after 3 days.</span></p>",
+      "flags": [
+        { "id": "dom", "label": "Not a government address", "why": "Tax offices use their official government domain. A .com with \"tax-refund\" in it is not one." },
+        { "id": "lure", "label": "Free money", "why": "An unexpected refund is the bait. Tax offices usually pay refunds automatically or tell you by post." },
+        { "id": "link", "label": "Link to the scam site", "why": "The form lives on the same fake domain. Hover to see it never touches the real tax office." },
+        { "id": "ask", "label": "Wants your bank password", "why": "Nobody needs your bank password to pay you. They only need it to empty your account." },
+        { "id": "urg", "label": "Expiry deadline", "why": "A 3 day limit pressures you to act now instead of checking on the official site." }
+      ]
+    },
+    {
+      "id": "e-nw-statement",
+      "format": "email",
+      "legit": true,
+      "brand": { "name": "Northwind Bank", "color": "#0b5cab" },
+      "context": "You bank with Northwind Bank. Its website is northwindbank.com. You chose paperless statements last year.",
+      "from": "Northwind Bank &lt;<span data-good='dom'>statements@northwindbank.com</span>&gt;",
+      "to": "sam.ortiz@mailbox.example",
+      "subject": "Your November statement is ready",
+      "date": "Mon 06:00",
+      "body": "<p><span class='sc-logo'>Northwind Bank</span></p><p><span data-good='name'>Hi Sam,</span></p><p>Your statement for the account ending 3381 is ready to view. There is nothing you need to do.</p><p>To see it, <span data-good='link'>sign in as usual at <a class='sc-link' data-href='https://northwindbank.com/statements'>northwindbank.com</a></span> or open the Northwind app.</p><p><span data-good='never'>We will never ask for your PIN or full password by email, text or phone.</span></p><p>Northwind Bank</p>",
+      "good": [
+        { "id": "dom", "label": "Real domain", "why": "The sender is on northwindbank.com, the bank's own domain." },
+        { "id": "name", "label": "Uses your name", "why": "It greets you by name and only shows the last four digits of the account." },
+        { "id": "link", "label": "Link matches", "why": "The link text and the real target are both northwindbank.com, and it suggests the app as well." },
+        { "id": "never", "label": "No pressure, no requests", "why": "No deadline, no attachment, and it reminds you what the bank will never ask for." }
+      ]
+    },
+    {
+      "id": "e-kestrel-booking",
+      "format": "email",
+      "legit": true,
+      "brand": { "name": "Kestrel Air", "color": "#b0003a" },
+      "context": "You booked a Kestrel Air flight to Lisbon yesterday on kestrelair.com.",
+      "from": "Kestrel Air &lt;<span data-good='dom'>bookings@kestrelair.com</span>&gt;",
+      "to": "you@mailbox.example",
+      "subject": "Booking confirmed: KA 402 to Lisbon, ref QX7T2M",
+      "date": "Tue 19:21",
+      "body": "<p><span class='sc-logo'>Kestrel Air</span></p><p><span data-good='name'>Hello Alex,</span></p><p>Thanks for booking with us. <span data-good='detail'>Flight KA 402, 14 March, 07:35. Booking reference QX7T2M. Paid with card ending 4417.</span></p><p>You can choose seats and add bags in <a class='sc-link' data-good='link' data-href='https://kestrelair.com/manage/QX7T2M'>Manage booking</a>.</p><p>Check-in opens 24 hours before departure. Have a good trip.</p>",
+      "good": [
+        { "id": "dom", "label": "Real domain", "why": "It comes from kestrelair.com, where you booked." },
+        { "id": "name", "label": "Personal", "why": "It uses your name, which a scammer sending millions of emails rarely has." },
+        { "id": "detail", "label": "Matches what you did", "why": "The flight, date and card ending match the booking you made yesterday." },
+        { "id": "link", "label": "Link matches", "why": "Manage booking really points to kestrelair.com, and nothing asks you to pay or log in again." }
+      ]
+    },
+
+    {
+      "id": "s-pp-customs",
+      "format": "sms",
+      "legit": false,
+      "brand": { "name": "ParcelPoint", "color": "#d35400" },
+      "context": "A text arrives while you wait for a parcel. ParcelPoint's real site is parcelpoint.com.",
+      "from": "<span data-flag='num'>+1 (555) 013-2291</span>",
+      "time": "Today 10:41",
+      "bubbles": [
+        "ParcelPoint: Your parcel is on hold. <span data-flag='fee'>A customs fee of $1.45 is unpaid.</span> <span data-flag='urg'>Pay within 12h or it will be returned.</span> <a class='sc-link' data-flag='link' data-href='http://pp-hold.top/xk2'>pp-hold.top/xk2</a>"
+      ],
+      "flags": [
+        { "id": "num", "label": "Random mobile number", "why": "Big firms text from a short code or their name, not from a random personal number." },
+        { "id": "fee", "label": "Small unexpected fee", "why": "Tiny fees are the classic hook to get your card details on a fake page." },
+        { "id": "urg", "label": "Deadline", "why": "The 12 hour limit is pressure, not policy." },
+        { "id": "link", "label": "Not the real site", "why": "pp-hold.top has nothing to do with parcelpoint.com. Check tracking by typing the real address yourself." }
+      ]
+    },
+    {
+      "id": "s-nw-otp",
+      "format": "sms",
+      "legit": false,
+      "brand": { "name": "Northwind Bank", "color": "#0b5cab" },
+      "context": "You bank with Northwind Bank. You did not make any payment this morning.",
+      "from": "Northwind",
+      "time": "Today 08:02",
+      "bubbles": [
+        "Northwind: A payment of $649.00 to J. Morales was attempted from your account.",
+        "<span data-flag='ask'>If this was NOT you, reply with the 6-digit code we just sent</span> <span data-flag='urg'>within 10 minutes</span> to cancel it.",
+        "Or <span data-flag='call'>call our fraud team on +1 (555) 019-4470</span>."
+      ],
+      "flags": [
+        { "id": "ask", "label": "Asks for your code", "why": "One-time codes let someone sign in or approve a payment as you. Your bank never asks you to send one back." },
+        { "id": "urg", "label": "10 minute limit", "why": "Panic about a fake payment is the whole trick. A short limit stops you from calling the number on your card." },
+        { "id": "call", "label": "Number in the text", "why": "Call the number on the back of your card, not one in a message. Scammers can fake the sender name, so it lands in your real bank thread." }
+      ]
+    },
+    {
+      "id": "s-hi-mum",
+      "format": "sms",
+      "legit": false,
+      "brand": { "name": "Unknown", "color": "#607d8b" },
+      "context": "A text from a number you don't know.",
+      "from": "+1 (555) 014-8836",
+      "time": "Today 21:17",
+      "bubbles": [
+        "<span data-flag='new'>Hi Mum, it's me. Dropped my phone in the sink, this is my new number</span> x",
+        "<span data-flag='nocall'>Can't call, the mic on this one is broken.</span> <span data-flag='ask'>Could you pay a bill for me? It's $780, I'll pay you back tomorrow</span>",
+        "<span data-flag='urg'>It has to go today or I get a late fee</span>. I'll send the bank details now"
+      ],
+      "flags": [
+        { "id": "new", "label": "\"New number\"", "why": "A new number with no name is how these scams explain why you don't recognise the sender." },
+        { "id": "nocall", "label": "Can't talk", "why": "An excuse not to call means you can't hear that it isn't your child. Call the old number to check." },
+        { "id": "ask", "label": "Asks for money", "why": "A money request soon after \"new number\" is the pattern of this scam." },
+        { "id": "urg", "label": "Has to be today", "why": "Urgency stops you from checking with the person through another channel." }
+      ]
+    },
+    {
+      "id": "s-bl-code",
+      "format": "sms",
+      "legit": false,
+      "brand": { "name": "Brightline Mobile", "color": "#00897b" },
+      "context": "You have a Brightline Mobile phone plan. You just got a sign-in code you did not ask for.",
+      "from": "<span data-flag='num'>+1 (555) 017-6602</span>",
+      "time": "Today 13:55",
+      "bubbles": [
+        "Brightline Mobile: Hi, this is Jamie from Brightline support. <span data-flag='mistake'>We sent a verification code to your phone by mistake.</span>",
+        "<span data-flag='ask'>Please reply with the code so we can cancel it</span>, <span data-flag='urg'>otherwise your line will be suspended tonight</span>."
+      ],
+      "flags": [
+        { "id": "num", "label": "Ordinary mobile number", "why": "Support teams do not text from personal mobile numbers." },
+        { "id": "mistake", "label": "The \"mistake\" story", "why": "The code arrived because someone is trying to sign in to your account right now. The story covers for it." },
+        { "id": "ask", "label": "Send the code back", "why": "A code is a key. Whoever has it can take over your account." },
+        { "id": "urg", "label": "Suspension threat", "why": "A threat to cut your line makes you hurry." }
+      ]
+    },
+    {
+      "id": "s-sb-prize",
+      "format": "sms",
+      "legit": false,
+      "brand": { "name": "StreamBox", "color": "#c62828" },
+      "context": "You have a StreamBox account. Its site is streambox.com.",
+      "from": "<span data-flag='num'>+1 (555) 012-0954</span>",
+      "time": "Yesterday 18:30",
+      "bubbles": [
+        "<span data-flag='prize'>Congratulations! You are one of 5 lucky StreamBox members chosen to win a free 12 month subscription!</span>",
+        "Claim now at <a class='sc-link' data-flag='link' data-href='http://streambox-rewards.win/claim'>streambox-rewards.win</a>. <span data-flag='fee'>Just pay $2 shipping for your welcome pack.</span>"
+      ],
+      "flags": [
+        { "id": "num", "label": "Random number", "why": "A company prize would come from the company's own name or app, not a random mobile." },
+        { "id": "prize", "label": "Prize you didn't enter", "why": "You can't win a draw you never entered." },
+        { "id": "link", "label": "Odd web address", "why": "streambox-rewards.win is not streambox.com. The .win ending is a hint too." },
+        { "id": "fee", "label": "Pay to receive a prize", "why": "Real prizes do not need a fee. The $2 is how they get your card." }
+      ]
+    },
+    {
+      "id": "s-toll",
+      "format": "sms",
+      "legit": false,
+      "brand": { "name": "Metro Toll", "color": "#ef6c00" },
+      "context": "You drove on the (invented) Metro Toll road last month. You pay tolls through an account that tops up by itself.",
+      "from": "<span data-flag='num'>tolls.notice@quickpost-mail.net</span>",
+      "time": "Today 07:12",
+      "bubbles": [
+        "Metro Toll: You have an unpaid toll of $3.80. <span data-flag='fine'>A late fee of $50.00 will be added</span> <span data-flag='urg'>if not paid today</span>.",
+        "Pay now: <a class='sc-link' data-flag='link' data-href='http://metrotoll-pay.xyz/settle'>metrotoll-pay.xyz</a>"
+      ],
+      "flags": [
+        { "id": "num", "label": "Sent from an email address", "why": "Texts that come from an email address on a free mail service are a sign of bulk spam, not an official notice." },
+        { "id": "fine", "label": "Huge fine for a tiny toll", "why": "A $50 fee on a $3.80 toll is designed to scare you into paying straight away." },
+        { "id": "urg", "label": "Today only", "why": "Official toll agencies send notices by post and give you weeks." },
+        { "id": "link", "label": "Cheap domain", "why": "metrotoll-pay.xyz is not an official site. Pay only through your toll account or the agency's real site." }
+      ]
+    },
+    {
+      "id": "s-nw-code-legit",
+      "format": "sms",
+      "legit": true,
+      "brand": { "name": "Northwind Bank", "color": "#0b5cab" },
+      "context": "You are signing in to the Northwind Bank app right now, and it said it would text you a code.",
+      "from": "<span data-good='sender'>Northwind</span>",
+      "time": "Now",
+      "bubbles": [
+        "<span data-good='code'>Northwind Bank: 482913 is your code to sign in.</span> <span data-good='never'>Never share this code. We will never call or text to ask for it.</span>"
+      ],
+      "good": [
+        { "id": "sender", "label": "Expected sender", "why": "It arrives in the bank's usual thread, at the moment you asked for it." },
+        { "id": "code", "label": "You asked for it", "why": "You started the sign-in, so this code is expected. Typing it into the app is fine." },
+        { "id": "never", "label": "No link, no request", "why": "It has no link and warns you not to share the code. It wants nothing back." }
+      ]
+    },
+    {
+      "id": "s-pp-track-legit",
+      "format": "sms",
+      "legit": true,
+      "brand": { "name": "ParcelPoint", "color": "#d35400" },
+      "context": "You ordered shoes from Tallow &amp; Co. The order page said ParcelPoint would deliver today.",
+      "from": "<span data-good='sender'>ParcelPoint</span>",
+      "time": "Today 09:05",
+      "bubbles": [
+        "ParcelPoint: <span data-good='detail'>Your Tallow &amp; Co parcel PP-48213 arrives today between 2pm and 4pm.</span>",
+        "Track or change delivery at <a class='sc-link' data-good='link' data-href='https://parcelpoint.com/t/48213'>parcelpoint.com/t/48213</a>. <span data-good='nopay'>Nothing to pay.</span>"
+      ],
+      "good": [
+        { "id": "sender", "label": "Named sender", "why": "It comes from the ParcelPoint sender name, not a random number." },
+        { "id": "detail", "label": "Matches your order", "why": "The shop and the day match what you ordered." },
+        { "id": "link", "label": "Real domain", "why": "The link goes to parcelpoint.com, the real site." },
+        { "id": "nopay", "label": "No fee", "why": "It asks for no money and no personal details." }
+      ]
+    },
+    {
+      "id": "s-job",
+      "format": "sms",
+      "legit": false,
+      "brand": { "name": "Unknown", "color": "#607d8b" },
+      "context": "A text from a number you don't know. You have not applied for any jobs.",
+      "from": "+1 (555) 018-3317",
+      "time": "Today 12:20",
+      "bubbles": [
+        "Hello! I'm Mia, a recruiter. <span data-flag='cold'>Your profile was recommended to us</span> for a part-time remote role.",
+        "<span data-flag='money'>Earn $300 to $800 a day</span> just by rating products online, 60 minutes a day.",
+        "<span data-flag='chat'>Add me on a chat app to start</span>. <span data-flag='deposit'>A small $50 deposit unlocks your first task.</span>"
+      ],
+      "flags": [
+        { "id": "cold", "label": "Out of the blue", "why": "You never applied. \"Your profile was recommended\" is vague on purpose." },
+        { "id": "money", "label": "Too much pay", "why": "Hundreds a day for an hour of easy clicks is not a real job." },
+        { "id": "chat", "label": "Move to another app", "why": "Moving you to a chat app takes you away from spam filters and records." },
+        { "id": "deposit", "label": "Pay to work", "why": "Real employers pay you. A deposit to \"unlock\" tasks is the scam." }
+      ]
+    },
+
+    {
+      "id": "l-nw-fake",
+      "format": "login",
+      "legit": false,
+      "brand": { "name": "Northwind Bank", "color": "#0b5cab" },
+      "context": "You tapped a link in an email and this page opened. Northwind's real site is northwindbank.com.",
+      "url": "<span data-flag='http' class='sc-nolock'>Not secure</span> <span data-flag='url'>northwind-bank.secure-login.top/signin</span>",
+      "body": "<div class='sc-center'><span class='sc-logo'>Northwind Bank</span></div><div class='sc-banner' data-flag='urg'>Your account is locked. Verify within 10 minutes to avoid closure.</div><div class='sc-field'><span class='sc-label'>Username</span><span class='sc-input'></span></div><div class='sc-field'><span class='sc-label'>Password</span><span class='sc-input'>••••••••</span></div><div class='sc-field' data-flag='card'><span class='sc-label'>Card number and PIN</span><span class='sc-input'></span></div><div class='sc-btn'>Verify and continue</div><p class='sc-fine'><span data-flag='year'>© 2019 Northwind Bank</span> · Privacy · Help</p>",
+      "flags": [
+        { "id": "http", "label": "Not secure", "why": "Your bank's sign-in page always uses a secure connection. A \"Not secure\" warning on a login page is a red flag." },
+        { "id": "url", "label": "Wrong domain", "why": "The real domain is the part just before the first slash: secure-login.top. \"northwind-bank\" is only a decoration in front of it." },
+        { "id": "urg", "label": "Countdown banner", "why": "A 10 minute limit on a login page pushes you to type before you look." },
+        { "id": "card", "label": "Card and PIN on a login form", "why": "Signing in never needs your card number and PIN together." },
+        { "id": "year", "label": "Stale copyright", "why": "An old year in the footer often means a copied page that nobody maintains." }
+      ]
+    },
+    {
+      "id": "l-cn-homoglyph",
+      "format": "login",
+      "legit": false,
+      "brand": { "name": "Cloudnest", "color": "#4c5fd5" },
+      "context": "A friend's \"shared album\" link opened this page. Cloudnest's real site is cloudnest.com.",
+      "url": "<span class='sc-lock'>🔒</span> <span data-flag='url'>cIoudnest.com/shared/album</span>",
+      "body": "<div class='sc-center'><span class='sc-logo sc-logo-bad' data-flag='logo'>Cloudn est</span></div><h3 class='sc-center'>Sign in to see 24 shared photos</h3><div class='sc-field'><span class='sc-label' data-flag='email'>Sign in with your email account password</span><span class='sc-input'></span></div><div class='sc-field'><span class='sc-label'>Email address</span><span class='sc-input'>you@mailbox.example</span></div><div class='sc-btn'>View album</div><p class='sc-fine'>Works with any email provider</p>",
+      "flags": [
+        { "id": "url", "label": "Lookalike letters", "why": "It says cIoudnest with a capital I, not cloudnest with a lower-case l. The padlock only means the connection is encrypted, not that the site is real." },
+        { "id": "logo", "label": "Broken logo", "why": "The wordmark is split in the wrong place. A real brand would never ship that." },
+        { "id": "email", "label": "Wants your email password", "why": "A photo service should ask for its own password, never the password to your email account." }
+      ]
+    },
+    {
+      "id": "l-orbitly-appeal",
+      "format": "login",
+      "legit": false,
+      "brand": { "name": "Orbitly", "color": "#6a1b9a" },
+      "context": "You got a direct message saying your Orbitly account broke copyright rules. Orbitly's site is orbitly.com.",
+      "url": "<span class='sc-lock'>🔒</span> <span data-flag='url'>orbitly-appeal-center.com/case/88172</span>",
+      "body": "<div class='sc-center'><span class='sc-logo'>Orbitly</span></div><div class='sc-banner' data-flag='urg'>Your account will be deleted in 24 hours for copyright violation.</div><p>If you think this is a mistake, submit an appeal.</p><div class='sc-field'><span class='sc-label'>Username</span><span class='sc-input'></span></div><div class='sc-field'><span class='sc-label'>Password</span><span class='sc-input'></span></div><div class='sc-field' data-flag='otp'><span class='sc-label'>6-digit code from your authenticator app</span><span class='sc-input'></span></div><div class='sc-btn'>Submit appeal</div>",
+      "flags": [
+        { "id": "url", "label": "Not Orbitly's domain", "why": "orbitly-appeal-center.com is a separate domain. Appeals happen inside the real app or on orbitly.com." },
+        { "id": "urg", "label": "Deletion threat", "why": "Fear of losing your account is the hook. Real copyright notices give you time and a clear process." },
+        { "id": "otp", "label": "Asks for your 2FA code", "why": "Sending your password and a live code lets them sign in as you right away, even with two-factor turned on." }
+      ]
+    },
+    {
+      "id": "l-qp-subdomain",
+      "format": "login",
+      "legit": false,
+      "brand": { "name": "Quillpay", "color": "#00695c" },
+      "context": "A text said a Quillpay payment needed checking. Quillpay's real site is quillpay.com.",
+      "url": "<span class='sc-lock'>🔒</span> <span data-flag='url'>quillpay.com.verify-session.net/review</span>",
+      "body": "<div class='sc-center'><span class='sc-logo'>Quillpay</span></div><h3 class='sc-center'>Confirm it's you</h3><div class='sc-field'><span class='sc-label'>Email</span><span class='sc-input'></span></div><div class='sc-field'><span class='sc-label'>Password</span><span class='sc-input'></span></div><div class='sc-field' data-flag='ask'><span class='sc-label'>Mother's maiden name</span><span class='sc-input'></span></div><div class='sc-btn'>Confirm</div><p class='sc-fine' data-flag='typo'>Secured by Quilpay Protect</p>",
+      "flags": [
+        { "id": "url", "label": "Subdomain trick", "why": "Read the domain from the right: it ends in verify-session.net. \"quillpay.com\" is just a prefix the scammer chose." },
+        { "id": "ask", "label": "Security question", "why": "Answers like your mother's maiden name unlock account recovery. A normal sign-in never asks." },
+        { "id": "typo", "label": "Misspelled brand", "why": "\"Quilpay\" with one l. Small spelling slips are common on copied pages." }
+      ]
+    },
+    {
+      "id": "l-lumen-docs",
+      "format": "login",
+      "legit": false,
+      "brand": { "name": "Lumen Docs", "color": "#1565c0" },
+      "context": "An email from a supplier you have never used says \"Invoice shared with you\". Lumen Docs lives at docs.lumen.com.",
+      "url": "<span class='sc-lock'>🔒</span> <span data-flag='url'>lumen-docs.web-share.app/view</span>",
+      "body": "<div class='sc-center'><span class='sc-logo'>Lumen Docs</span></div><div class='sc-blur' data-flag='blur'>INVOICE 2291 · Amount due ····</div><h3 class='sc-center'>Sign in to view this document</h3><div class='sc-field' data-flag='any'><span class='sc-label'>Choose your email provider: Work email, Personal email, Other</span><span class='sc-input'></span></div><div class='sc-field'><span class='sc-label'>Password</span><span class='sc-input'></span></div><div class='sc-btn'>Open document</div>",
+      "flags": [
+        { "id": "url", "label": "Wrong domain", "why": "The page is on web-share.app, not lumen.com. Free hosting is cheap for scammers." },
+        { "id": "blur", "label": "Blurred teaser", "why": "A blurred document is bait to make you curious enough to sign in." },
+        { "id": "any", "label": "\"Any provider\" login", "why": "A real document service signs you in with its own account. A form that accepts any email password is collecting them." }
+      ]
+    },
+    {
+      "id": "l-pinecrest-legit",
+      "format": "login",
+      "legit": true,
+      "brand": { "name": "Pinecrest University", "color": "#1b5e20" },
+      "context": "You typed your university's portal address yourself to check your timetable. The university's domain is pinecrest.edu.",
+      "url": "<span class='sc-lock'>🔒</span> <span data-good='url'>login.pinecrest.edu/portal</span>",
+      "body": "<div class='sc-center'><span class='sc-logo'>Pinecrest University</span></div><h3 class='sc-center'>Student portal</h3><div class='sc-field'><span class='sc-label'>Student ID</span><span class='sc-input'></span></div><div class='sc-field'><span class='sc-label'>Password</span><span class='sc-input'></span></div><div class='sc-btn'>Sign in</div><p class='sc-fine'><span data-good='help'><a class='sc-link' data-href='https://login.pinecrest.edu/reset'>Forgot password?</a> · IT help desk, ext. 4400</span></p>",
+      "good": [
+        { "id": "url", "label": "Right domain", "why": "login.pinecrest.edu ends in pinecrest.edu, the university's own domain. A subdomain on the left is fine." },
+        { "id": "help", "label": "Normal, calm page", "why": "It asks only for your ID and password, has no deadline, and its links stay on the same domain." }
+      ]
+    },
+    {
+      "id": "l-nw-legit",
+      "format": "login",
+      "legit": true,
+      "brand": { "name": "Northwind Bank", "color": "#0b5cab" },
+      "context": "You opened your bookmark for online banking. Northwind's real site is northwindbank.com.",
+      "url": "<span class='sc-lock'>🔒</span> <span data-good='url'>online.northwindbank.com/login</span>",
+      "body": "<div class='sc-center'><span class='sc-logo'>Northwind Bank</span></div><div class='sc-field'><span class='sc-label'>Customer number</span><span class='sc-input'></span></div><div class='sc-field'><span class='sc-label'>Password</span><span class='sc-input'></span></div><div class='sc-btn'>Sign in</div><p class='sc-fine'><span data-good='note'>We will never ask for your PIN or a one-time code by phone or email.</span> © 2026 Northwind Bank</p>",
+      "good": [
+        { "id": "url", "label": "Domain ends right", "why": "online.northwindbank.com ends in northwindbank.com. Compare with northwind-bank.secure-login.top, which does not." },
+        { "id": "note", "label": "Plain request", "why": "Only a customer number and password, a current year, and a safety reminder. You reached it from your own bookmark." }
+      ]
+    },
+
+    {
+      "id": "i-lumen-bank-change",
+      "format": "invoice",
+      "legit": false,
+      "brand": { "name": "Lumen Office Supplies", "color": "#37474f" },
+      "context": "Your firm buys paper and toner from Lumen Office Supplies every month. Their email domain is lumenoffice.com.",
+      "body": "<div class='sc-inv-head'><span class='sc-logo'>Lumen Office Supplies</span><span>Invoice LOS-10482<br>Due: <span data-flag='urg'>today, to avoid account suspension</span></span></div><p>Bill to: Brightwater Studio</p><table class='sc-tbl'><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody><tr><td>A4 paper, 5 boxes</td><td>5</td><td>$145.00</td></tr><tr><td>Toner, black</td><td>2</td><td>$188.00</td></tr></tbody></table><p class='sc-total'>Total due: $333.00</p><div class='sc-note' data-flag='change'>Please note our bank details have changed. Use only the new account below.</div><p>Payee: <span data-flag='payee'>J. Halvorsen</span><br>Account: 5511 0098 2231 · Sort code 40-11-92</p><p class='sc-fine'>Questions: <span data-flag='dom'>accounts@lumen-office-supplies.co</span></p>",
+      "flags": [
+        { "id": "urg", "label": "Due today", "why": "A regular monthly supplier suddenly demanding same-day payment is unusual." },
+        { "id": "change", "label": "\"Our bank details changed\"", "why": "This is the core of invoice fraud. Always confirm new bank details by phoning a number you already have." },
+        { "id": "payee", "label": "Payee is a person", "why": "Payments to a company should go to the company's name, not to an individual." },
+        { "id": "dom", "label": "Lookalike contact", "why": "Their real domain is lumenoffice.com. lumen-office-supplies.co only looks similar." }
+      ]
+    },
+    {
+      "id": "i-domain-solicit",
+      "format": "invoice",
+      "legit": false,
+      "brand": { "name": "Domain Registry Services", "color": "#455a64" },
+      "context": "Your firm owns the web address brightwater.co and renews it each year through another company.",
+      "body": "<div class='sc-inv-head'><span class='sc-logo' data-flag='name'>Domain Registry Services</span><span>Notice 55-2281</span></div><p>Domain: brightwater.co</p><table class='sc-tbl'><thead><tr><th>Service</th><th>Term</th><th>Amount</th></tr></thead><tbody><tr><td>Search engine listing</td><td>1 year</td><td><span data-flag='price'>$389.00</span></td></tr></tbody></table><p class='sc-total'>Amount payable: $389.00</p><p><span data-flag='pay'>Payment by gift card or crypto transfer only.</span></p><p class='sc-fine' data-flag='fine'>This is not a bill. This is a solicitation. You are under no obligation to pay unless you accept this offer.</p>",
+      "flags": [
+        { "id": "name", "label": "Official-sounding name", "why": "A generic name like \"Domain Registry Services\" is chosen to look like the company you really use." },
+        { "id": "price", "label": "Strange product, high price", "why": "A \"search engine listing\" costs nothing on its own. This is a made-up service at a big price." },
+        { "id": "pay", "label": "Gift cards or crypto", "why": "Real suppliers take bank transfers or cards. Untraceable payment methods are a scam signal." },
+        { "id": "fine", "label": "The small print", "why": "Tucked away at the bottom, it admits this is not a bill at all." }
+      ]
+    },
+    {
+      "id": "i-shield-renewal",
+      "format": "invoice",
+      "legit": false,
+      "brand": { "name": "Shieldwall Antivirus", "color": "#c62828" },
+      "context": "This arrived as an email. You do not remember buying antivirus software.",
+      "body": "<div class='sc-inv-head'><span class='sc-logo'>Shieldwall Antivirus</span><span>Order #SW-7731-22</span></div><p><span data-flag='greet'>Dear Member,</span> your subscription has been <span data-flag='auto'>automatically renewed</span>.</p><table class='sc-tbl'><thead><tr><th>Product</th><th>Term</th><th>Amount</th></tr></thead><tbody><tr><td>Shieldwall Total Security, 5 devices</td><td>3 years</td><td><span data-flag='price'>$499.99</span></td></tr></tbody></table><p class='sc-total'>Charged: $499.99</p><p><span data-flag='call'>Not you? Call our billing desk within 24 hours on +1 (555) 016-2048 for a refund.</span></p>",
+      "flags": [
+        { "id": "greet", "label": "No name", "why": "A real receipt shows your name and the card or account that was charged." },
+        { "id": "auto", "label": "Product you never bought", "why": "A renewal of something you never had is designed to make you call in alarm." },
+        { "id": "price", "label": "Big scary amount", "why": "The large charge is there to panic you. Check your actual bank statement instead." },
+        { "id": "call", "label": "Call us for a refund", "why": "On the call they ask to \"remote in\" to your computer or for bank details to send the refund. That is the real scam." }
+      ]
+    },
+    {
+      "id": "i-paid-twice",
+      "format": "invoice",
+      "legit": false,
+      "brand": { "name": "Harbor Print Co.", "color": "#283593" },
+      "context": "Your firm paid Harbor Print Co. invoice HP-2207 two weeks ago.",
+      "body": "<div class='sc-inv-head'><span class='sc-logo'>Harbor Print Co.</span><span><span data-flag='dup'>SECOND NOTICE · Invoice HP-2207</span></span></div><table class='sc-tbl'><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>Flyers, 2000</td><td>$240.00</td></tr><tr><td>Posters, 50</td><td>$160.00</td></tr></tbody></table><p class='sc-total'>Total due: <span data-flag='math'>$460.00</span></p><p>Pay to: Harbor Print Co.<br><span data-flag='abroad'>Account at Coastal Trust, overseas branch, IBAN XX00 0000 1234 5678</span></p>",
+      "flags": [
+        { "id": "dup", "label": "Invoice you already paid", "why": "Scammers who see old invoices resend them hoping someone pays twice. Check your records first." },
+        { "id": "math", "label": "Numbers don't add up", "why": "$240 plus $160 is $400, not $460. Always check the sum." },
+        { "id": "abroad", "label": "New overseas account", "why": "A local printer suddenly using a foreign bank account is a strong sign the details were swapped." }
+      ]
+    },
+    {
+      "id": "i-crypto-po",
+      "format": "invoice",
+      "legit": false,
+      "brand": { "name": "Vantage Consulting", "color": "#4e342e" },
+      "context": "This invoice arrived by email. Nobody at your firm has heard of Vantage Consulting.",
+      "body": "<div class='sc-inv-head'><span class='sc-logo'>Vantage Consulting</span><span><span data-flag='noaddr'>Invoice 001</span></span></div><p><span data-flag='greet'>To whom it may concern,</span></p><table class='sc-tbl'><thead><tr><th>Service</th><th>Amount</th></tr></thead><tbody><tr><td data-flag='vague'>Consulting services as agreed</td><td>$1,250.00</td></tr></tbody></table><p class='sc-total'>Total: $1,250.00</p><p><span data-flag='crypto'>Pay in Bitcoin only to wallet bc1q-example-7f3k9</span>. <span data-flag='urg'>Payment within 2 hours avoids a collections referral.</span></p>",
+      "flags": [
+        { "id": "noaddr", "label": "No address or tax number", "why": "Invoice number 001 and no address, phone or tax ID. Real businesses must show who they are." },
+        { "id": "greet", "label": "To whom it may concern", "why": "A real supplier knows who ordered the work." },
+        { "id": "vague", "label": "Vague service", "why": "\"Services as agreed\" with no dates, names or purchase order means there was no agreement." },
+        { "id": "crypto", "label": "Crypto only", "why": "Crypto payments cannot be reversed. No ordinary consultant insists on it." },
+        { "id": "urg", "label": "2 hour threat", "why": "A tiny window plus a collections threat is pressure, not process." }
+      ]
+    },
+    {
+      "id": "i-fernway-legit",
+      "format": "invoice",
+      "legit": true,
+      "brand": { "name": "Fernway Energy", "color": "#2e7d32" },
+      "context": "Your monthly Fernway Energy bill. You pay it by direct debit.",
+      "body": "<div class='sc-inv-head'><span class='sc-logo'>Fernway Energy</span><span>Account 2209-4471<br>Bill date 1 Dec</span></div><p><span data-good='name'>Sam Ortiz, 14 Alder Row</span></p><table class='sc-tbl'><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody><tr><td>Electricity, 1 to 30 Nov, 212 kWh</td><td>$58.30</td></tr><tr><td>Standing charge, 30 days</td><td>$11.70</td></tr></tbody></table><p class='sc-total'><span data-good='sum'>Total: $70.00</span></p><p><span data-good='dd'>Nothing to do: this will be collected by direct debit on 15 Dec.</span></p><p class='sc-fine'><span data-good='contact'>Questions? Sign in at fernway.com or call the number on the back of your meter card.</span></p>",
+      "good": [
+        { "id": "name", "label": "Your name and address", "why": "It shows your real name, address and account number." },
+        { "id": "sum", "label": "Sum checks out", "why": "$58.30 plus $11.70 is $70.00." },
+        { "id": "dd", "label": "Usual payment method", "why": "It uses the direct debit you already set up and asks you to do nothing." },
+        { "id": "contact", "label": "Points you to known channels", "why": "It sends you to the site and number you already know, not to a new link." }
+      ]
+    },
+    {
+      "id": "i-tallow-legit",
+      "format": "invoice",
+      "legit": true,
+      "brand": { "name": "Tallow &amp; Co", "color": "#8d6e63" },
+      "context": "You ordered running shoes and socks from Tallow &amp; Co an hour ago.",
+      "body": "<div class='sc-inv-head'><span class='sc-logo'>Tallow &amp; Co</span><span>Receipt for order TC-30915</span></div><p><span data-good='name'>Thanks, Alex.</span></p><table class='sc-tbl'><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead><tbody><tr><td>Trail runner, size 9</td><td>1</td><td>$89.00</td></tr><tr><td>Running socks, 3 pack</td><td>1</td><td>$12.00</td></tr><tr><td>Delivery</td><td></td><td>$4.00</td></tr></tbody></table><p class='sc-total'><span data-good='sum'>Paid: $105.00</span></p><p><span data-good='paid'>Paid with card ending 4417. No further action needed.</span></p>",
+      "good": [
+        { "id": "name", "label": "Matches your order", "why": "Your name and the items you just bought." },
+        { "id": "sum", "label": "Sum checks out", "why": "$89 plus $12 plus $4 is $105." },
+        { "id": "paid", "label": "Already paid", "why": "It is a receipt, not a demand. It asks for nothing." }
+      ]
+    }
+  ]
+}

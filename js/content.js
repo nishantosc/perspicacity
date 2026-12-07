@@ -35,7 +35,17 @@ let sparksFlat = null;
 export async function sparks() { return (sparksFlat ||= (await part('sparks', 'sparks')).flatMap(f => (f.sparks || []).map(x => ({ ...x, field: f.field })))); }
 export async function stories() { return (await part('stories', 'stories')).flatMap(f => f.stories || []); }
 export async function shorts() { return (await part('shorts', 'shorts')).flatMap(f => (f.shorts || []).map(x => ({ ...x, field: f.field }))); }
-export async function wiki() { return (await part('wiki', 'wiki')).flatMap(f => (f.topics || []).map(x => ({ ...x, field: f.field }))); }
+export async function wiki() { return (await part('wiki', 'wiki')).flatMap(f => (f.topics || []).map(x => ({ ...x, field: f.field, file: f.file }))); }
+// A rabbit hole's in-app brief: hook, body, key points, words to know and a question to go deeper.
+const briefFiles = {};
+export async function wikiBrief(w) {
+  if (!w) return null;
+  if (w.brief) return w.brief;
+  const file = w.file || (w.field ? w.field + '.json' : null);
+  if (!file) return null;
+  const f = await (briefFiles[file] ||= safe(`data/wiki/${file}`));
+  return f?.topics?.find(x => x.t === w.t)?.brief || null;
+}
 export async function timeline() { const b = await bundle(); if (b) return b.timeline || []; const ix = await index(); return ix.timeline ? (await safe('data/timeline.json')) || [] : []; }
 // Nightly bits written by the content factory: one small file per night, newest first, loaded lazily.
 export async function generated() {

@@ -1,0 +1,124 @@
+/* Field boss (js/views/boss.js). The view root has class .boss; the trophy shelf on the You page is .boss-trophies. */
+.boss{--hue:var(--accent);min-width:0}
+.boss .boss-crumbs{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}
+.boss .back{min-height:44px}
+
+/* List of all bosses */
+.boss .boss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:.8rem;min-width:0}
+.boss .boss-tile{display:flex;flex-direction:column;gap:.6rem;text-decoration:none;color:var(--text);min-width:0;border-color:color-mix(in srgb,var(--hue) 30%,var(--border))}
+.boss .boss-tile:hover{background:var(--surface-2)}
+.boss .boss-tile:focus-visible{outline:2px solid var(--hue);outline-offset:2px}
+.boss .boss-tile-top{display:flex;gap:.75rem;align-items:center;min-width:0}
+.boss .boss-tile-name{min-width:0;overflow-wrap:anywhere}
+.boss .boss-tile-name h3{margin:0 0 .1rem;font-size:1.05rem;line-height:1.25}
+.boss .boss-ava{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;font-size:1.6rem;color:var(--hue);background:color-mix(in srgb,var(--hue) 16%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hue) 40%,transparent)}
+.boss .boss-tile .bar>div{background:var(--hue);animation:none}
+.boss .boss-tile-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.3rem .6rem}
+.boss .boss-state{display:inline-flex;align-items:center;gap:.3rem;font-weight:600}
+.boss .boss-state.ready{color:var(--hue)}
+.boss .boss-locked .boss-ava{filter:grayscale(.7);opacity:.7}
+.boss .boss-won .boss-ava{box-shadow:inset 0 0 0 2px var(--good)}
+.boss .boss-hearts-mini{color:var(--bad);display:inline-flex;gap:1px}
+
+/* Shared portrait */
+.boss .boss-portrait{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:2.1rem;color:var(--hue);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--hue) 34%,var(--surface)),color-mix(in srgb,var(--hue) 10%,var(--surface)) 70%);box-shadow:0 0 0 2px color-mix(in srgb,var(--hue) 55%,transparent),0 10px 30px -12px color-mix(in srgb,var(--hue) 70%,transparent)}
+.boss .boss-portrait.big{width:112px;height:112px;font-size:3.6rem;margin:0 auto}
+.boss .boss-portrait.beaten{filter:grayscale(.6);opacity:.75}
+
+/* Intro */
+.boss .boss-stage{min-width:0;padding:1.2rem;transition:box-shadow .2s}
+@media(max-width:420px){.boss .boss-stage{padding:.8rem}}
+.boss .boss-intro,.boss .boss-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7rem;padding:.6rem 0;min-width:0;overflow-wrap:anywhere}
+.boss .boss-intro h1,.boss .boss-end h1{margin:.2rem 0 0;font-size:1.6rem;line-height:1.2}
+.boss .boss-flavour{max-width:36rem;margin:0;font-size:1.05rem;line-height:1.5;font-style:italic;color:color-mix(in srgb,var(--text) 85%,var(--hue))}
+.boss .boss-rules{list-style:none;margin:.2rem 0;padding:0;display:flex;flex-direction:column;gap:.35rem;text-align:left;max-width:30rem}
+.boss .boss-rules li{display:flex;gap:.5rem;align-items:flex-start;line-height:1.4}
+.boss .boss-rules .ti{color:var(--hue);margin-top:.15rem;flex:none}
+.boss .boss-note{margin:0;max-width:32rem;padding:.55rem .8rem;border-radius:12px;background:var(--surface-2);line-height:1.4}
+.boss .boss-note.good{background:color-mix(in srgb,var(--good) 14%,var(--surface));color:var(--text)}
+.boss .boss-note.good .ti{color:var(--good)}
+.boss .boss-actions{flex-wrap:wrap;gap:.5rem;justify-content:center}
+.boss .boss-actions .btn{min-height:44px}
+
+/* Fight */
+.boss .boss-fight{display:flex;flex-direction:column;gap:.8rem;min-width:0;position:relative}
+.boss .boss-arena{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.7rem 1rem;padding:.8rem;border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--hue) 14%,var(--surface)),var(--surface-2));border:1px solid color-mix(in srgb,var(--hue) 30%,var(--border));min-width:0}
+.boss .boss-side{display:flex;gap:.8rem;align-items:center;flex:1 1 240px;min-width:0}
+.boss .boss-side-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3rem}
+.boss .boss-name{font-size:1.05rem;line-height:1.2;overflow-wrap:anywhere}
+.boss .boss-hp{height:14px;border-radius:99px;background:color-mix(in srgb,var(--bad) 14%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 35%,transparent);overflow:hidden}
+.boss .boss-hp-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 80%,#000 0%),color-mix(in srgb,var(--bad) 65%,#ffc94d));transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.boss .boss-hp-text{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.boss .boss-you{display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;flex:none}
+.boss .boss-hearts{display:inline-flex;gap:.15rem;font-size:1.5rem;color:var(--bad)}
+.boss .boss-meta{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center;min-width:0}
+.boss .boss-src{overflow-wrap:anywhere;min-width:0}
+.boss .boss-q{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.boss .boss-prompt{margin:0;font-size:1.15rem;line-height:1.45;font-weight:600;overflow-wrap:anywhere}
+.boss .boss-claim{margin:0;padding:.7rem .9rem;border-left:3px solid var(--hue);border-radius:0 10px 10px 0;background:var(--surface-2);font-size:1.02rem;line-height:1.5;overflow-wrap:anywhere}
+.boss .boss-opts{display:grid;gap:.5rem;min-width:0}
+.boss .boss-opts.tf{grid-template-columns:1fr 1fr}
+.boss .boss-opts .btn.opt{min-height:48px;font-size:1rem;line-height:1.4;gap:.6rem;align-items:center;overflow-wrap:anywhere;min-width:0}
+.boss .boss-opts.tf .btn.opt{justify-content:center;font-weight:700}
+.boss .boss-opts kbd{flex:none;display:inline-grid;place-items:center;min-width:1.6rem;height:1.6rem;border-radius:6px;font:600 .8rem var(--mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--border)}
+@media(hover:none){.boss .boss-opts kbd{display:none}}
+.boss .boss-type{display:flex;gap:.5rem;flex-wrap:wrap;min-width:0}
+.boss .boss-input{flex:1 1 200px;min-width:0;min-height:48px;padding:.55rem .8rem;font:inherit;font-size:1.05rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.boss .boss-input:focus{outline:2px solid var(--hue);outline-offset:1px}
+.boss .boss-input:disabled{opacity:.7}
+.boss .boss-type .btn{min-height:48px}
+.boss .boss-q>.btn.ghost{align-self:flex-start;min-height:44px}
+.boss .boss-fb{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.boss .boss-fb:empty{display:none}
+.boss .boss-fb p{margin:0;padding:.7rem .9rem;border-radius:12px;background:var(--surface-2);line-height:1.5;overflow-wrap:anywhere}
+.boss .boss-fb .btn{align-self:flex-end;min-height:44px}
+.boss .boss-quit{align-self:flex-start;min-height:44px}
+.boss .boss-fight.practice .boss-arena{border-style:dashed}
+
+/* Hits, hurts, floating text */
+.boss .boss-float{position:absolute;left:50%;top:40%;transform:translate(-50%,0);font-weight:800;font-size:1.4rem;pointer-events:none;animation:boss-float .9s ease-out forwards;text-shadow:0 2px 8px color-mix(in srgb,var(--bg) 70%,transparent)}
+.boss .boss-float.good{color:var(--good)}
+.boss .boss-float.bad{color:var(--bad)}
+@keyframes boss-float{from{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}to{opacity:0;transform:translate(-50%,-34px) scale(1)}}
+.boss .boss-portrait.hit{animation:boss-hit .45s ease-out}
+@keyframes boss-hit{0%{transform:none;filter:none}15%{transform:translateX(-6px) rotate(-6deg) scale(.94);filter:brightness(1.8)}35%{transform:translateX(6px) rotate(5deg)}55%{transform:translateX(-4px) rotate(-3deg)}75%{transform:translateX(2px)}100%{transform:none;filter:none}}
+.boss .boss-stage.hurt{animation:boss-hurt .5s ease-out}
+@keyframes boss-hurt{0%{box-shadow:inset 0 0 0 0 transparent}25%{box-shadow:inset 0 0 0 3px var(--bad),inset 0 0 40px color-mix(in srgb,var(--bad) 30%,transparent)}100%{box-shadow:inset 0 0 0 0 transparent}}
+
+/* End screens */
+.boss .boss-trophy{display:grid;place-items:center;width:120px;height:120px;border-radius:50%;font-size:4rem;color:#ffc94d;background:radial-gradient(circle,color-mix(in srgb,#ffc94d 30%,var(--surface)),var(--surface) 70%);box-shadow:0 0 0 3px color-mix(in srgb,#ffc94d 60%,transparent),0 0 50px -6px color-mix(in srgb,#ffc94d 70%,transparent);animation:boss-trophy .9s cubic-bezier(.2,1.6,.4,1) both}
+.boss .boss-trophy.practice{color:var(--hue);background:radial-gradient(circle,color-mix(in srgb,var(--hue) 22%,var(--surface)),var(--surface) 70%);box-shadow:0 0 0 3px color-mix(in srgb,var(--hue) 50%,transparent)}
+@keyframes boss-trophy{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.boss .boss-end.win h1{color:var(--text)}
+.boss .boss-portrait.gloat{animation:boss-gloat 1.6s ease-in-out infinite alternate}
+@keyframes boss-gloat{from{transform:translateY(0)}to{transform:translateY(-6px) scale(1.03)}}
+.boss .boss-score{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap}
+.boss .boss-score>div{display:flex;flex-direction:column;align-items:center;gap:.1rem}
+.boss .boss-score .boss-hearts{font-size:1.6rem;min-height:2.2rem;align-items:center}
+
+/* Calm when motion is reduced */
+.reduce-motion .boss *,.boss.boss-still *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.boss *{animation:none!important;transition:none!important}}
+
+@media(max-width:420px){
+  .boss .boss-arena{padding:.65rem}
+  .boss .boss-portrait{width:52px;height:52px;font-size:1.7rem}
+  .boss .boss-portrait.big{width:92px;height:92px;font-size:3rem}
+  .boss .boss-you{flex-direction:row;align-items:center;gap:.5rem;width:100%;justify-content:space-between}
+  .boss .boss-intro h1,.boss .boss-end h1{font-size:1.35rem}
+  .boss .boss-prompt{font-size:1.05rem}
+}
+
+/* Trophy shelf (You page) */
+.boss-trophies{min-width:0}
+.boss-trophies h2 .ti{color:#e0a800}
+.boss-trophies .boss-shelf{display:flex;flex-wrap:wrap;gap:.5rem;min-width:0}
+.boss-trophies .boss-shelf>p{margin:0}
+.boss-trophies .boss-badge{--hue:var(--accent);display:inline-flex;align-items:center;gap:.55rem;min-height:44px;max-width:100%;padding:.4rem .75rem .4rem .45rem;border-radius:999px;text-decoration:none;color:var(--text);background:color-mix(in srgb,var(--hue) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--hue) 40%,var(--border))}
+.boss-trophies .boss-badge:hover{background:color-mix(in srgb,var(--hue) 20%,var(--surface))}
+.boss-trophies .boss-badge:focus-visible{outline:2px solid var(--hue);outline-offset:2px}
+.boss-trophies .boss-badge-ico{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-size:1.15rem;color:#ffc94d;background:color-mix(in srgb,var(--hue) 45%,#1a1a1a)}
+.boss-trophies .boss-badge-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.boss-trophies .boss-badge-txt strong{font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.boss-trophies .boss-badge-txt small{font-size:.85rem}
+.boss-trophies .boss-badge.more{padding-left:.85rem;background:var(--surface-2);border-color:var(--border)}

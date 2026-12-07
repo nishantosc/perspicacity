@@ -1,6 +1,6 @@
 // Gemini. Your key stays in this browser only (localStorage) and is never synced.
 // Flow: paste key -> app lists the models your key can use -> picks the most reliable -> keeps trying others if busy.
-import { h, md, toast } from './util.js';
+import { h, md, toast, icon } from './util.js';
 import { readAloudButton } from './readaloud.js';
 
 const KEY = 'pp.gemini.key', MODEL = 'pp.gemini.model', MODELS = 'pp.gemini.models', CACHE = 'pp.gemini.cache', LENGTH = 'pp.gemini.length';
@@ -195,6 +195,113 @@ function answerNode(text) {
   return box;
 }
 
+// ---- Readable answers: a small Markdown subset (headings, lists, quotes, code, bold titles) as real elements ----
+export function richAnswer(text) {
+  const NL = String.fromCharCode(10);
+  const lines = String(text || '').replace(new RegExp(String.fromCharCode(13), 'g'), '').split(NL);
+  const out = h('div', { class: 'air-prose' });
+  let list = null, para = [], code = null;
+  const flushPara = () => { if (para.length) { out.append(h('p', { html: md(para.join(' ')) })); para = []; } };
+  const endList = () => { list = null; };
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (code) { if (/^```/.test(line.trim())) { out.append(h('pre', {}, h('code', {}, code.join(NL)))); code = null; } else code.push(raw); continue; }
+    if (/^```/.test(line.trim())) { flushPara(); endList(); code = []; continue; }
+    if (!line.trim()) { flushPara(); endList(); continue; }
+    let m;
+    if ((m = line.match(/^\s{0,3}(#{1,4})\s+(.*)$/))) { flushPara(); endList(); out.append(h(m[1].length <= 2 ? 'h3' : 'h4', { html: md(m[2].replace(/[*#]+$/g, '').trim()) })); continue; }
+    if ((m = line.match(/^\s*\*\*([^*]{2,80})\*\*:?\s*$/))) { flushPara(); endList(); out.append(h('h4', { html: md(m[1]) })); continue; }
+    if ((m = line.match(/^\s*>\s?(.*)$/))) { flushPara(); endList(); out.append(h('blockquote', { html: md(m[1]) })); continue; }
+    if ((m = line.match(/^(\s*)([-*•]|\d{1,2}[.)])\s+(.*)$/))) {
+      flushPara();
+      const ordered = /\d/.test(m[2]), tag = ordered ? 'ol' : 'ul';
+      if (!list || list.tagName.toLowerCase() !== tag) { list = h(tag, {}); out.append(list); }
+      list.append(h('li', { html: md(m[3]) }));
+      continue;
+    }
+    if (list && /^\s{2,}\S/.test(raw)) { list.lastElementChild?.insertAdjacentHTML('beforeend', ' ' + md(line.trim())); continue; }
+    endList(); para.push(line.trim());
+  }
+  if (code) out.append(h('pre', {}, h('code', {}, code.join(NL))));
+  flushPara();
+  return out;
+}
+
+// ---- The answer reader: one calm, full-attention place for every Gemini answer ----
+// Opens over everything (Bits, Reels, the reader), blurs what is behind, and always has a close button.
+let openReader = null;
+export function openAnswerReader({ label = 'Gemini', src = '', prompt = null, answer = null, pending = null } = {}) {
+  openReader?.close(true);
+  const context = topicOf(src);
+  const history = [{ role: 'system', content: systemFor(context) }];
+  const body = h('div', { class: 'air-body', tabindex: '-1' });
+  const scroller = h('div', { class: 'air-scroll' }, body);
+  const bar = h('div', { class: 'air-progress' }, h('i', {}));
+  let lastAnswer = '';
+  const listen = readAloudButton(() => lastAnswer, 'Read this answer aloud');
+  const copy = h('button', { class: 'btn small ghost', 'aria-label': 'Copy answer', title: 'Copy', onclick: () => navigator.clipboard?.writeText(lastAnswer).then(() => toast('Copied')) }, icon('copy'));
+  const chat = h('button', { class: 'btn small ghost', 'aria-label': 'Continue in full chat', title: 'Continue in chat', onclick: () => { const seed = { prompt: history[1]?.content, answer: lastAnswer }; close(); openGeminiChat(src, seed); } }, icon('messages'));
+  const x = h('button', { class: 'btn air-close', 'aria-label': 'Close answer', title: 'Close (Esc)', onclick: () => close() }, icon('x'));
+  const input = h('textarea', { rows: 1, placeholder: 'Ask a follow-up…', 'aria-label': 'Ask a follow-up question' });
+  const sendBtn = h('button', { class: 'btn primary', 'aria-label': 'Send', onclick: () => follow() }, icon('arrow-up'));
+  const panel = h('div', { class: 'air-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Gemini answer' },
+    h('div', { class: 'air-head' }, h('span', { class: 'air-title' }, h('span', { class: 'gem-spark' }, '✦'), ' ', label), h('div', { class: 'air-tools' }, listen, copy, chat, x)),
+    bar, scroller,
+    h('div', { class: 'air-foot' }, input, sendBtn));
+  const wrap = h('div', { class: 'air', onclick: e => { if (e.target === wrap) close(); } }, panel);
+  const block = (q, a) => {
+    const sec = h('section', { class: 'air-turn' });
+    if (q) sec.append(h('p', { class: 'air-q' }, q));
+    const ans = h('div', { class: 'air-a' }, h('p', { class: 'muted air-thinking' }, h('span', { class: 'air-dots' }, h('i'), h('i'), h('i')), ' Thinking…'));
+    sec.append(ans); body.append(sec);
+    return ans;
+  };
+  const fill = (ans, text) => { lastAnswer = text; ans.replaceChildren(richAnswer(text)); onScroll(); };
+  const fail = (ans, e) => ans.replaceChildren(h('p', { class: 'bad' }, e.message || String(e)));
+  async function follow() {
+    const q = input.value.trim(); if (!q) return;
+    input.value = ''; sendBtn.disabled = true;
+    history.push({ role: 'user', content: q });
+    const ans = block(q);
+    ans.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    try { const a = await ask(history); history.push({ role: 'assistant', content: a }); fill(ans, a); } catch (e) { history.pop(); fail(ans, e); }
+    sendBtn.disabled = false;
+  }
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); follow(); } });
+  input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(140, input.scrollHeight) + 'px'; });
+  const onScroll = () => { const max = scroller.scrollHeight - scroller.clientHeight; bar.firstChild.style.width = max > 4 ? `${Math.round(100 * scroller.scrollTop / max)}%` : '100%'; };
+  scroller.addEventListener('scroll', onScroll, { passive: true });
+  const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } };
+  // Phone back gesture closes the answer instead of leaving the page.
+  try { window.history.pushState({ air: 1 }, ''); } catch { }
+  const onPop = () => close(true);
+  let closed = false;
+  function close(fromPop) {
+    if (closed) return; closed = true;
+    removeEventListener('keydown', onKey, true); removeEventListener('popstate', onPop);
+    if (!fromPop && window.history.state?.air) try { window.history.back(); } catch { }
+    wrap.classList.add('out'); setTimeout(() => wrap.remove(), 200);
+    document.documentElement.classList.remove('air-open');
+    if (openReader === api) openReader = null;
+  }
+  addEventListener('keydown', onKey, true); addEventListener('popstate', onPop);
+  document.body.append(wrap); document.documentElement.classList.add('air-open');
+  setTimeout(() => x.focus({ preventScroll: true }), 30);
+  // Swipe down on the header closes it on phones.
+  { const head = panel.querySelector('.air-head'); let y0 = null;
+    head.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; try { head.setPointerCapture(e.pointerId); } catch { } });
+    head.addEventListener('pointermove', e => { if (y0 != null && e.pointerType !== 'mouse') panel.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+    head.addEventListener('pointerup', e => { const d = y0 == null ? 0 : e.clientY - y0; y0 = null; panel.style.transform = ''; if (d > 90) close(); });
+    head.addEventListener('pointercancel', () => { y0 = null; panel.style.transform = ''; }); }
+  const first = block(null);
+  if (prompt) history.push({ role: 'user', content: prompt });
+  if (answer != null) { history.push({ role: 'assistant', content: answer }); fill(first, answer); }
+  else if (pending) pending.then(a => { if (prompt) history.push({ role: 'assistant', content: a }); fill(first, a); }, e => fail(first, e));
+  const api = { close, el: wrap };
+  openReader = api;
+  return api;
+}
+
 // `opts.auto` runs one button as soon as the panel opens, so a specific button gives its answer straight away.
 export function geminiPanel(src, opts = {}) {
   const out = h('div', { class: 'gem-out small pre', 'aria-live': 'polite' });
@@ -202,32 +309,35 @@ export function geminiPanel(src, opts = {}) {
   const fullBtn = h('button', { class: 'btn small', onclick: () => openGeminiChat(src, last) }, 'Continue in chat');
   const copyBtn = h('button', { class: 'btn small ghost', onclick: () => { navigator.clipboard?.writeText(last?.answer || '').then(() => toast('Copied')); } }, 'Copy');
   const actions = h('div', { class: 'row gem-actions-row', hidden: true }, readAloudButton(() => last?.answer || '', 'Read this answer aloud'), fullBtn, copyBtn);
-  const run = async prompt => {
+  // Answers open in the answer reader; the panel keeps a one-line way back to the last one.
+  const run = async (prompt, label = 'Your question') => {
     actions.hidden = true;
+    const pending = ask(prompt);
     out.replaceChildren(h('p', { class: 'muted gem-thinking' }, 'Thinking…'));
+    openAnswerReader({ label, src, prompt, pending });
     try {
-      const answer = await ask(prompt, m => out.replaceChildren(h('p', { class: 'muted' }, m)));
-      last = { prompt, answer };
-      out.replaceChildren(answerNode(answer));
+      const answer = await pending;
+      last = { prompt, answer, label };
+      out.replaceChildren(h('button', { class: 'btn small gem-reopen', onclick: () => openAnswerReader({ label, src, prompt, answer }) }, icon('book-2'), ` Open answer: ${label}`));
       actions.hidden = false;
     } catch (e) { out.replaceChildren(h('p', { class: 'bad' }, e.message)); }
   };
-  const fire = (instr, useLength) => {
+  const fire = (instr, useLength, label) => {
     const t = topicOf(src);
     if (!t) return out.replaceChildren(h('p', { class: 'muted' }, 'Nothing to send from this part of the page yet.'));
-    run(withContext(useLength ? `${instr} ${lengthHint()}` : instr, t));
+    run(withContext(useLength ? `${instr} ${lengthHint()}` : instr, t), label);
   };
   const ready = !!geminiKey() && !!activeModel();
   const settings = settingsBlock(() => { panel.replaceWith(geminiPanel(src, opts)); });
 
   const buttons = h('div', { class: 'row gem-btns' }, BUTTONS.map(([label, instr, useLength]) =>
-    h('button', { class: 'btn small', disabled: !ready, onclick: () => fire(instr, useLength) }, label)));
+    h('button', { class: 'btn small', disabled: !ready, onclick: () => fire(instr, useLength, label) }, label)));
 
   const input = h('input', { type: 'text', placeholder: 'Ask about this…', disabled: !ready, 'aria-label': 'Ask Gemini a question' });
   const send = () => {
     const q = input.value.trim(); if (!q) return;
     const t = topicOf(src);
-    run(`Answer clearly. ${lengthHint()}${t ? `\n\nText from the app:\n"""\n${t}\n"""` : ''}\n\nQuestion: ${q}`);
+    run(`Answer clearly. ${lengthHint()}${t ? `\n\nText from the app:\n"""\n${t}\n"""` : ''}\n\nQuestion: ${q}`, q.length > 60 ? q.slice(0, 57) + '…' : q);
     input.value = '';
   };
   input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
@@ -238,7 +348,7 @@ export function geminiPanel(src, opts = {}) {
   const panel = h('section', { class: 'gem-panel gem-compact' },
     ready ? null : h('details', { class: 'gem-details', open: true }, h('summary', { class: 'small' }, 'Set up Gemini'), settingsBlock(() => { panel.replaceWith(geminiPanel(src, opts)); })),
     buttons, chat, out, actions, ready ? more : null);
-  if (opts.auto && ready) { const b = BUTTONS.find(x => x[0] === opts.auto); if (b) setTimeout(() => fire(b[1], b[2]), 0); }
+  if (opts.auto && ready) { const b = BUTTONS.find(x => x[0] === opts.auto); if (b) setTimeout(() => fire(b[1], b[2], b[0]), 0); }
   return panel;
 }
 
@@ -248,7 +358,7 @@ export function openGeminiChat(src, seed) {
   const history = [{ role: 'system', content: systemFor(context) }];
   if (seed?.prompt && seed?.answer) history.push({ role: 'user', content: seed.prompt }, { role: 'assistant', content: seed.answer });
   const log = h('div', { class: 'gchat-log', 'aria-live': 'polite' });
-  const bubble = (role, text, noRead) => { const b = h('div', { class: 'gchat-msg ' + role }, role === 'assistant' ? [h('div', { class: 'pre', html: md(text) }), noRead ? null : readAloudButton(() => text, 'Read this reply aloud')] : h('div', {}, text)); log.append(b); log.scrollTop = log.scrollHeight; return b; };
+  const bubble = (role, text, noRead) => { const b = h('div', { class: 'gchat-msg ' + role }, role === 'assistant' ? [richAnswer(text), noRead ? null : readAloudButton(() => text, 'Read this reply aloud')] : h('div', {}, text)); log.append(b); log.scrollTop = log.scrollHeight; return b; };
   if (seed?.answer) { bubble('user', 'Earlier question about this text'); bubble('assistant', seed.answer); }
   else bubble('assistant', context ? 'Ask me anything about the text you were looking at, or anything else you’re curious about.' : 'Ask me anything you’re curious about.', true);
   const input = h('textarea', { rows: 1, placeholder: 'Message Gemini…', 'aria-label': 'Message' });
@@ -263,7 +373,7 @@ export function openGeminiChat(src, seed) {
     try {
       const answer = await ask(history, m => { pending.firstChild.textContent = m; });
       history.push({ role: 'assistant', content: answer });
-      pending.replaceChildren(h('div', { class: 'pre', html: md(answer) }), readAloudButton(() => answer, 'Read this reply aloud'));
+      pending.replaceChildren(richAnswer(answer), readAloudButton(() => answer, 'Read this reply aloud'));
     } catch (e) { history.pop(); pending.replaceChildren(h('p', { class: 'bad' }, e.message)); }
     sendBtn.disabled = false; log.scrollTop = log.scrollHeight; input.focus();
   };
@@ -293,7 +403,11 @@ export function toggleInline(host, src, opts = {}) {
 // A drawer above the dock for the floating button. The page behind stays readable and scrollable.
 export function openGeminiSheet(src, title = 'Ask Gemini', opts = {}) {
   document.querySelector('.gdrawer')?.remove();
-  const close = () => { drawer.classList.add('out'); setTimeout(() => drawer.remove(), 180); };
+  const close = () => { removeEventListener('pointerdown', outside, true); removeEventListener('keydown', esc, true); drawer.classList.add('out'); setTimeout(() => drawer.remove(), 180); };
+  // Tapping anywhere else, or Esc, closes it, so it never lingers behind a card.
+  const outside = e => { if (!drawer.isConnected) return close(); if (!drawer.contains(e.target) && !e.target.closest?.('.gem-fab, .air, .gchat')) close(); };
+  const esc = e => { if (e.key === 'Escape' && !document.querySelector('.air')) { e.stopPropagation(); close(); } };
+  setTimeout(() => { addEventListener('pointerdown', outside, true); addEventListener('keydown', esc, true); }, 0);
   const drawer = h('div', { class: 'gdrawer', role: 'region', 'aria-label': title },
     h('div', { class: 'gdrawer-grip' }),
     h('div', { class: 'row between gdrawer-head' }, h('span', { class: 'gem-spark' }, '✦ ' + title), h('button', { class: 'btn small ghost', onclick: close, 'aria-label': 'Close' }, '✕')),

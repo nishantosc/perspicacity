@@ -7,7 +7,7 @@ Each day gives you **one mission**: watch the day's videos inside the app, answe
 - **a landmark paper**, told as a story, often with a small demo you can play with (Diffie–Hellman with paint, PageRank on a graph you draw, mining a toy Bitcoin block, and more), and
 - **an investigation**: a real disaster (Knight Capital, CrowdStrike, the xz backdoor and others) told as a detective case, where you guess the root cause before seeing what happened.
 
-Between missions there is **Bits**, a feed of thousands of short cards (sparks, stories, videos, rabbit holes, live feeds), and **Reels**, the same feed one full-screen card at a time.
+Between missions there is **Bits**, a feed of thousands of short cards (sparks, stories, videos, rabbit holes, live feeds), and **Reels**, the same feed one full-screen card at a time. Play has daily games (Connections, Timeline drop, Incident commander, Field bosses) next to the arcade.
 
 Flashcards from everything you finish go into a swipe deck with spaced repetition. A map of computing lights up as you go.
 
