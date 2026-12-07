@@ -1,19 +1,23 @@
 // Looks: whole-app visual styles. Sky is the default living background; the others are calm, designed alternatives.
 import { h, icon, toast } from './util.js';
 import { applyTheme } from './theme.js';
-import { startSky } from './fx.js';
+import { startSky, sfx } from './fx.js';
 
 export const LOOKS = [
-  { id: 'sky', name: 'Sky', note: 'Time-of-day sky, stars and fireflies', sw: ['#0b1b2e', '#2dd4bf'] },
-  { id: 'mono', name: 'Mono', note: 'Black and white, minimal, slow drifting light', sw: ['#000', '#fff'] },
-  { id: 'paper', name: 'Paper', note: 'Warm paper for long reading', sw: ['#f3eee2', '#0f5f58'] },
-  { id: 'ember', name: 'Ember', note: 'Warm dark with rising embers', sw: ['#140d0a', '#fb923c'] },
-  { id: 'ocean', name: 'Deep sea', note: 'Deep blue with slow waves of light', sw: ['#04121f', '#38bdf8'] },
-  { id: 'aurora', name: 'Aurora', note: 'Northern lights swaying over a starry night', sw: ['#030c12', '#34d399'] },
-  { id: 'forest', name: 'Forest', note: 'Deep green with drifting fireflies', sw: ['#07110b', '#84cc16'] },
-  { id: 'terminal', name: 'Terminal', note: 'Phosphor green, scanlines and a blinking cursor', sw: ['#020604', '#4ade80'] },
-  { id: 'blueprint', name: 'Blueprint', note: 'Engineering blue with a drafting grid', sw: ['#0a2540', '#e0f2fe'] },
-  { id: 'dune', name: 'Dune', note: 'Warm sand and terracotta, light', sw: ['#f4e6d0', '#c2410c'] },
+  { id: 'sky', name: 'Sky', note: 'A living sky over a faint star chart' },
+  { id: 'obsidian', name: 'Obsidian', note: 'Black lacquer, gold guilloché, slow sheen' },
+  { id: 'blueprint', name: 'Blueprint', note: 'Drafting grid, compass and construction lines' },
+  { id: 'neon', name: 'Neon grid', note: 'Synthwave sun over a moving grid floor' },
+  { id: 'nebula', name: 'Nebula', note: 'Violet star dust and a turning galaxy' },
+  { id: 'aurora', name: 'Aurora', note: 'Northern lights over a starfield' },
+  { id: 'ocean', name: 'Deep sea', note: 'Sonar rings, caustics and bubbles' },
+  { id: 'ember', name: 'Ember', note: 'A honeycomb forge with rising sparks' },
+  { id: 'forest', name: 'Forest', note: 'Topographic map and fireflies' },
+  { id: 'terminal', name: 'Terminal', note: 'Phosphor dot grid and scanlines' },
+  { id: 'mono', name: 'Mono', note: 'Dot matrix and a drifting spotlight' },
+  { id: 'studio', name: 'Studio', note: 'Bright, frosted pastel light' },
+  { id: 'paper', name: 'Paper', note: 'A dotted journal page for long reading' },
+  { id: 'dune', name: 'Dune', note: 'Wind ripples in sand under a low sun' },
 ];
 export const getLook = () => { try { const v = localStorage.getItem('pp.look'); return LOOKS.some(l => l.id === v) ? v : 'sky'; } catch { return 'sky'; } };
 export function setLook(id) {
@@ -21,6 +25,7 @@ export function setLook(id) {
   applyTheme();
   if (id === 'sky') startSky();
   document.dispatchEvent(new CustomEvent('looks:changed'));
+  try { sfx.done(); } catch { }
 }
 
 export function lookPicker() {
@@ -28,7 +33,7 @@ export function lookPicker() {
   const draw = () => {
     const cur = getLook();
     wrap.replaceChildren(...LOOKS.map(l => h('button', { class: 'look-opt' + (l.id === cur ? ' on' : ''), role: 'radio', 'aria-checked': String(l.id === cur), onclick: () => { setLook(l.id); draw(); } },
-      h('span', { class: 'look-sw', style: { background: `linear-gradient(135deg, ${l.sw[0]} 55%, ${l.sw[1]} 55%)` } }),
+      h('span', { class: 'look-sw', 'data-sw': l.id, 'aria-hidden': 'true' }, h('span', { class: 'look-aa' }, 'Aa')),
       h('span', { class: 'look-name' }, l.name), h('span', { class: 'look-note' }, l.note))));
   };
   draw();

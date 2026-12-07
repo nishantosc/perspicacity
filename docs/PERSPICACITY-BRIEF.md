@@ -50,7 +50,7 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 
 **Full-screen reader:** tap a card to open it over a darkened, blurred background. A fixed bottom bar always stays reachable, with previous, next, Got it, read aloud and settings. It offers reading themes, fonts, spacing, a focus mode, fit-to-screen text and a two-column mode, plus progress and time left. Swipe or use keys to move between cards.
 
-**Looks:** switch the whole app from the palette icon in the top bar or in Settings. **Sky** (living time-of-day sky, the default), **Mono** (pure black and white with slow drifting light), **Paper** (warm light for long reading), **Ember** (warm dark with rising glow), **Deep sea** (deep blue with slow waves), **Aurora** (northern lights over a starry night), **Forest** (deep green with fireflies), **Terminal** (phosphor green, scanlines, blinking cursor), **Blueprint** (drafting grid on engineering blue) and **Dune** (warm sand and terracotta, light). A "Surprise me with a look" button picks one at random. The choice is remembered and applied instantly with no flash. Glass-style cards, readable contrast in dark and light, and text-size and contrast controls.
+**Looks:** switch the whole app from the palette icon in the top bar or in Settings. Fourteen looks, and every one has its own structural background (the drafting-grid idea from Blueprint, done for all of them), its own type, a slow light layer and fine film grain: **Sky** (living time-of-day sky over a faint star chart, the default), **Obsidian** (black lacquer, gold guilloché, a slow sheen, serif headings), **Blueprint** (drafting grid, compass circles and construction lines), **Neon grid** (synthwave sun over a moving grid floor), **Nebula** (violet star dust and a turning galaxy), **Aurora** (northern lights over a starfield), **Deep sea** (sonar rings, caustics and bubbles), **Ember** (honeycomb forge with rising sparks), **Forest** (topographic map and fireflies), **Terminal** (phosphor dot grid and scanlines, mono type), **Mono** (dot matrix and a drifting spotlight), **Studio** (bright frosted pastel light), **Paper** (dotted journal page) and **Dune** (wind ripples under a low sun). The same pattern textures every Reels card, and each tile in the picker is a live miniature of its background. **Each look also sounds like itself:** tap and answer sounds and the background music change with it (Obsidian an electric piano, Neon a synthwave arpeggio and pulse, Deep sea waves, Ember crackle, Forest crickets and birds, Dune desert wind, Terminal chip bleeps, and so on); picking a look plays its signature phrase. Turning off look sounds in Settings brings back the Sky sounds and time-of-day music. A "Surprise me with a look" button picks one at random; the choice is remembered and applied instantly with no flash.
 
 **Ask Gemini (the tutor):** on every card: explain simpler, deep dive (a full article), latest developments, quiz me, why it matters, go deeper, go sideways. Choose reply length, continue any answer in a full chat with memory, copy or listen. It automatically tries other models if one is busy. The key stays on the owner's device only.
 
@@ -98,7 +98,7 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 
 **Read aloud:** natural Gemini voice with device-voice fallback, content only, with a mini-player on every page, plus a voice test page.
 
-**Looks and comfort:** ten looks (Sky, Mono, Paper, Ember, Deep sea, Aurora, Forest, Terminal, Blueprint, Dune), a living animated background you can turn still or off, text size and contrast controls, light and dark themes that follow the sky, the device or your choice, reduced-motion support, and glass-style cards that stay readable.
+**Looks and comfort:** fourteen looks, each with its own patterned background, type and sound (Sky, Obsidian, Blueprint, Neon grid, Nebula, Aurora, Deep sea, Ember, Forest, Terminal, Mono, Studio, Paper, Dune), a living animated background you can turn still or off, text size and contrast controls, light and dark themes that follow the sky, the device or your choice, reduced-motion support, and glass-style cards that stay readable.
 
 **Yours everywhere:** installable on phone and laptop, works offline for the core app, syncs progress, saved bits and journal across devices through your own private gist, and keeps your keys only on your device.
 
@@ -132,7 +132,7 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 5. **Makes you good in conversation:** after a few months you carry stories, numbers and frameworks into most talks.
 6. **Fits how you like to learn:** read, listen, watch, play or chat. Mixing them makes ideas easier to hold.
 7. **Built to be read:** a full-screen reader with reading themes, fonts, focus mode and two columns, plus Grid and Focus layouts.
-8. **Feels like yours:** five looks, including a minimal black-and-white one, and a fresh Fact of the moment each day that you clear with Got it.
+8. **Feels like yours:** fourteen looks, each with its own background, type and music, and a fresh Fact of the moment each day that you clear with Got it.
 
 **Built on proven ideas:** retrieval practice, spaced repetition, curiosity gaps (predict, then reveal), dual coding (hearing while reading) and interleaving (mixing fields).
 

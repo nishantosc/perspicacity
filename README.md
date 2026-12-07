@@ -16,7 +16,7 @@ Open the site and add it to your home screen. Your progress stays on your device
 
 ## How it's built
 - Plain HTML, CSS and JavaScript modules, with no build step. Hosted on GitHub Pages.
-- Styles: `css/app.css` holds tokens and base; `css/layout.css` continues in sections (components, layout, bits, reader, games, looks, responsive). Feature styles have their own files (reels, recap, lightbox, selection, desk, crossword).
+- Styles: `css/app.css` holds tokens and base; `css/layout.css` continues in sections (components, layout, bits, reader, games, responsive). `css/looks.css` holds every look: tokens, type, background patterns and the picker. Feature styles have their own files (reels, recap, lightbox, selection, desk, crossword).
 - Content is JSON in `data/`, written to the format in [`docs/CONTENT-SPEC.md`](docs/CONTENT-SPEC.md). Demos live in `demos/`.
 - `node tools/validate.mjs` checks all content; `node tools/build-index.mjs` regenerates `data/index.json` after adding files.
 - `node tools/yt.mjs search|check|channel` helps find and verify YouTube videos.

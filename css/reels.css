@@ -269,21 +269,7 @@ html[data-contrast] .reels .rl-card.has-full::after{background:linear-gradient(1
 }
 @media (min-width:768px) and (max-height:560px){.reels .rl-nav{gap:.5rem}.reels .rl-keys-more{display:none}}
 
-/* ---------- Looks: the field hue is blended into each look, with a matching texture ---------- */
-:root[data-look=paper] .reels,:root[data-look=dune] .reels{--rl-mix:24%;--rl-mix2:9%;--rl-glow:30%}
-:root[data-theme=light] .reels{--rl-mix:22%;--rl-mix2:8%;--rl-glow:28%}
-:root[data-look=paper] .reels .rl-card{--rl-pattern:radial-gradient(rgba(60,45,20,.035) .8px,transparent 1px) 0 0/4px 4px}
-:root[data-look=dune] .reels .rl-card{--rl-pattern:radial-gradient(90% 50% at 50% 115%,rgba(194,65,12,.16),transparent 70%)}
-:root[data-look=mono] .reels .rl-card,:root[data-look=mono] .reels .rl-backdrop,:root[data-look=mono] .reels .rl-topic{--hue:#8c8c8c!important}
-:root[data-look=mono] .reels .rl-card{--rl-mix:16%;--rl-glow:22%;--rl-pattern:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 0/100% 48px}
-:root[data-look=mono] .reels .rl-bg-img,:root[data-look=mono] .reels .rl-poster{filter:grayscale(1) blur(30px)}
-:root[data-look=ember] .reels .rl-card{--rl-pattern:radial-gradient(80% 45% at 30% 112%,rgba(251,110,40,.28),transparent 70%)}
-:root[data-look=ocean] .reels .rl-card{--rl-pattern:repeating-linear-gradient(115deg,transparent 0 70px,rgba(120,200,255,.05) 70px 72px)}
-:root[data-look=aurora] .reels .rl-card{--rl-pattern:radial-gradient(70% 40% at 15% 0%,rgba(52,211,153,.22),transparent 70%),radial-gradient(60% 40% at 90% 8%,rgba(167,139,250,.2),transparent 70%)}
-:root[data-look=forest] .reels .rl-card{--rl-pattern:radial-gradient(70% 45% at 0% 100%,rgba(132,204,22,.16),transparent 70%)}
-:root[data-look=terminal] .reels .rl-card{--rl-mix:16%;--rl-glow:24%;--rl-pattern:repeating-linear-gradient(0deg,rgba(74,222,128,.05) 0 1px,transparent 1px 3px)}
-:root[data-look=terminal] .reels .rl-title,:root[data-look=terminal] .reels .rl-ptitle,:root[data-look=terminal] .reels .rl-fact,:root[data-look=terminal] .reels .rl-word-w{font-family:var(--mono,ui-monospace,monospace);letter-spacing:-.02em}
-:root[data-look=blueprint] .reels .rl-card{--rl-pattern:linear-gradient(rgba(200,225,255,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(200,225,255,.07) 1px,transparent 1px) 0 0/28px 28px}
+/* Looks: patterns and per-look tweaks for Reels live in looks.css */
 
 /* ---------- Reduce motion: cross-fades only, nothing bounces ---------- */
 .reduce-motion .reels *,.reduce-motion .reels *::before,.reduce-motion .reels *::after{animation:none!important}

@@ -171,6 +171,8 @@ const bell = (f, when = 0, vol = .035, dur = .8) => { voice(f, { dur, vol, when,
 const pad = (f, when = 0, vol = .026, dur = 1, attack = .14) => { voice(f, { dur, vol, when, attack }); voice(f * 1.004, { dur, vol: vol * .6, when, attack: attack * 1.2 }); voice(f * 2, { dur: dur * .7, vol: vol * .12, when, attack }); };
 const tick = (f, when = 0, vol = .022) => voice(f, { dur: .02, vol, when, attack: .001 });
 const ping = (f, when = 0, vol = .032, dur = .2) => { voice(f, { dur, vol, when, attack: .002 }); voice(f * 2, { dur: dur * .35, vol: vol * .14, when, attack: .002 }); };
+const ep = (f, when = 0, vol = .03, dur = .9) => { voice(f, { dur, vol, when, attack: .004, lp: 2600 }); voice(f * 1.003, { type: 'triangle', dur: dur * .8, vol: vol * .35, when, attack: .006 }); voice(f * 2, { dur: dur * .3, vol: vol * .22, when, attack: .002 }); };
+const synth = (f, when = 0, vol = .018, dur = .16, lp = 2200) => { voice(f, { type: 'sawtooth', dur, vol, when, attack: .004, lp }); voice(f * 1.007, { type: 'sawtooth', dur, vol: vol * .7, when, attack: .004, lp }); };
 const swell = (when = 0, vol = .03, dur = .6, lo = 500, hi = 1300) => noise({ dur, vol, when, attack: dur * .4, filter: 'lowpass', freq: lo, to: hi, q: .4 });
 const pencilSet = k => {
   const tapp = (when = 0, vol = .03, f = 3200) => noise({ dur: .03, vol, when, freq: f * k, q: 1.3 });
@@ -251,6 +253,42 @@ const PALETTES = {
     done: () => seq([1047, 1319, 1568, 2093], .06, (f, t) => ping(f, t, .03, .16)),
     level: () => seq([784, 1047, 1319, 1568, 2093, 2637], .065, (f, t) => ping(f, t, .03, .2)),
     badge: () => seq([1568, 2093, 2637], .08, (f, t) => ping(f, t, .03, .2)),
+  },
+  // Obsidian: a warm electric piano, major-seventh voicings.
+  obsidian: {
+    tap: () => ep(1175, 0, .014, .25),
+    right: () => { ep(587, 0, .034); ep(880, .08, .028); ep(1109, .16, .024); },
+    wrong: () => { ep(277, 0, .03, .7); ep(262, .12, .026, .8); },
+    done: () => seq([294, 370, 440, 554, 740], .08, (f, t) => ep(f, t, .028)),
+    level: () => seq([220, 277, 330, 415, 554, 659, 831], .085, (f, t) => ep(f, t, .028, 1.3)),
+    badge: () => seq([554, 740, 880, 1109], .09, (f, t) => ep(f, t, .026)),
+  },
+  // Neon grid: detuned saw synth through a lowpass, arpeggios in A minor.
+  neon: {
+    tap: () => synth(880, 0, .008, .05),
+    right: () => { synth(659, 0); synth(988, .07); },
+    wrong: () => { synth(165, 0, .02, .2, 700); synth(147, .1, .02, .26, 600); },
+    done: () => seq([440, 523, 659, 880], .07, (f, t) => synth(f, t)),
+    level: () => seq([220, 330, 440, 523, 659, 880, 1047], .065, (f, t) => synth(f, t, .016, .22)),
+    badge: () => seq([659, 880, 1319, 880, 1319], .06, (f, t) => synth(f, t, .014)),
+  },
+  // Nebula: slow lydian pads with a shimmer a fifth above.
+  nebula: {
+    tap: () => pad(1397, 0, .01, .18, .02),
+    right: () => { pad(698, 0, .024, .9, .1); pad(1047, .12, .018, 1, .14); pad(988, .24, .014, 1, .15); },
+    wrong: () => pad(196, 0, .028, .9, .1),
+    done: () => seq([349, 440, 494, 659, 880], .13, (f, t) => { pad(f, t, .02, 1.2, .16); pad(f * 1.5, t + .05, .008, 1, .2); }),
+    level: () => seq([175, 262, 349, 440, 494, 659, 880], .15, (f, t) => pad(f, t, .022, 1.5, .2)),
+    badge: () => seq([698, 988, 1319], .16, (f, t) => pad(f, t, .02, 1.2, .16)),
+  },
+  // Studio: a bright marimba and glass taps, C major pentatonic.
+  studio: {
+    tap: () => ping(2093, 0, .012, .05),
+    right: () => { marimba(1047, 0, .034); marimba(1568, .08, .03); },
+    wrong: () => { marimba(330, 0, .036); marimba(294, .11, .03); },
+    done: () => seq([784, 880, 1047, 1319, 1568], .065, (f, t) => marimba(f, t, .032)),
+    level: () => seq([523, 659, 784, 1047, 1319, 1568, 2093], .07, (f, t) => marimba(f, t, .032)),
+    badge: () => { ping(2637, 0, .02, .2); seq([1047, 1319, 1568], .08, (f, t) => marimba(f, .05 + t, .032)); },
   },
 };
 // The palette is read at call time, so switching looks takes effect immediately.

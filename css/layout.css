@@ -951,63 +951,6 @@ html[data-theme=light][data-contrast]{--text:#000000;--muted:#25303a;--border:rg
 :root[data-theme=light] .bit-tag.wait{color:#7a4f00}
 :root[data-theme=light] .tabbar a{color:#3d4752}
 :root[data-theme=light] .tabbar a.active{color:var(--accent-text)}
-/* Shared: calm animated layers behind everything for non-sky looks */
-html[data-look]{background:var(--bg)}
-html[data-look] body{background:transparent}
-:root[data-look] body::after{background:none}
-html[data-look] body::before,html[data-look] body::after{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none}
-/* MONO: pure black and white, minimal */
-:root[data-look=mono]{--bg:#000;--surface:#0c0c0c;--surface-2:#171717;--text:#f5f5f5;--muted:#b4b4b4;--border:rgba(255,255,255,.18);--accent:#fff;--on-accent:#000;--accent-soft:rgba(255,255,255,.1);--good:#e6e6e6;--bad:#e6e6e6;--warn:#cfcfcf;--glass-bg:rgba(10,10,10,.72);--glass-edge:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.06);--glass-shadow:rgba(0,0,0,.85)}
-:root[data-look=mono] body::before{background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;animation:mono-grid 40s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 15%,transparent 75%)}
-:root[data-look=mono] body::after{background:radial-gradient(40% 36% at 25% 30%,rgba(255,255,255,.12),transparent 70%),radial-gradient(34% 30% at 78% 70%,rgba(255,255,255,.09),transparent 70%);animation:mono-drift 26s ease-in-out infinite alternate}
-:root[data-look=mono] .bit,:root[data-look=mono] .card{--hue:#f5f5f5!important}
-:root[data-look=mono] .chip,:root[data-look=mono] .chip-btn{background:rgba(255,255,255,.1)!important;color:var(--text)!important}
-:root[data-look=mono] .chip-btn.on{background:#fff!important;color:#000!important}
-:root[data-look=mono] img,:root[data-look=mono] video,:root[data-look=mono] .bit-video{filter:grayscale(1) contrast(1.05)}
-:root[data-look=mono] .bit-year,:root[data-look=mono] .bit-kind{color:#fff}
-/* PAPER: warm light for long reading */
-:root[data-look=paper]{--bg:#f1ebdc;--surface:#fffcf4;--surface-2:#ece4d2;--text:#2a251d;--muted:#5d5546;--border:rgba(60,45,20,.16);--accent:#0f5f58;--on-accent:#fff;--accent-soft:#d9ece6;--glass-bg:rgba(255,252,244,.82);--glass-edge:rgba(60,45,20,.12);--glass-hi:rgba(255,255,255,.7);--glass-shadow:rgba(70,50,20,.25)}
-:root[data-look=paper] body::before{background:radial-gradient(50% 40% at 15% 10%,rgba(255,226,170,.55),transparent 70%),radial-gradient(45% 40% at 90% 85%,rgba(190,220,205,.5),transparent 70%);animation:paper-breathe 30s ease-in-out infinite alternate}
-/* EMBER: warm dark with rising glow */
-:root[data-look=ember]{--bg:#120b08;--surface:#1c1210;--surface-2:#2a1b16;--text:#f5ebe4;--muted:#c8b5a8;--border:rgba(255,200,170,.16);--accent:#fb923c;--on-accent:#2a1204;--accent-soft:rgba(251,146,60,.16);--glass-bg:rgba(24,13,9,.68);--glass-edge:rgba(255,190,150,.12);--glass-hi:rgba(255,190,150,.06);--glass-shadow:rgba(0,0,0,.75)}
-:root[data-look=ember] body::before{background:radial-gradient(60% 45% at 30% 105%,rgba(251,100,30,.34),transparent 70%),radial-gradient(50% 40% at 80% 110%,rgba(250,170,60,.22),transparent 70%);animation:ember-rise 14s ease-in-out infinite alternate}
-:root[data-look=ember] body::after{background-image:radial-gradient(2px 2px at 20% 80%,rgba(255,190,110,.8),transparent),radial-gradient(2px 2px at 55% 90%,rgba(255,150,70,.7),transparent),radial-gradient(1.5px 1.5px at 80% 85%,rgba(255,210,140,.7),transparent),radial-gradient(1.5px 1.5px at 38% 95%,rgba(255,170,90,.7),transparent);background-size:100% 100%;animation:ember-sparks 18s linear infinite}
-/* OCEAN: deep blue with slow light waves */
-:root[data-look=ocean]{--bg:#04101c;--surface:#0a1b2c;--surface-2:#112840;--text:#e8f3fb;--muted:#a9c0d2;--border:rgba(150,210,255,.16);--accent:#38bdf8;--on-accent:#04202f;--accent-soft:rgba(56,189,248,.15);--glass-bg:rgba(6,18,32,.66);--glass-edge:rgba(150,210,255,.12);--glass-hi:rgba(150,210,255,.06);--glass-shadow:rgba(0,0,0,.75)}
-:root[data-look=ocean] body::before{background:radial-gradient(70% 50% at 20% 20%,rgba(56,189,248,.2),transparent 70%),radial-gradient(60% 50% at 85% 80%,rgba(20,110,200,.28),transparent 70%);animation:ocean-wave 20s ease-in-out infinite alternate}
-:root[data-look=ocean] body::after{background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(120,200,255,.05) 90px 92px);animation:ocean-lines 60s linear infinite}
-/* Look accent text + status chips */
-:root[data-look=mono]{--accent-text:#fff}
-:root[data-look=paper]{--accent-text:#0b4f49}
-:root[data-look=ember]{--accent-text:#fdba74}
-:root[data-look=ocean]{--accent-text:#7dd3fc}
-:root[data-look=mono] .bit-tag{background:rgba(255,255,255,.1)!important;color:#f5f5f5!important}
-:root[data-look=mono] .tabbar a.on,:root[data-look=mono] .tabbar a[aria-current]{color:#fff}
-:root[data-look=mono] .tabbar a.on::before,:root[data-look=mono] .tabbar a[aria-current]::before{background:rgba(255,255,255,.16)}
-/* AURORA: night sky with slow northern lights */
-:root[data-look=aurora]{--bg:#030c12;--surface:#08161d;--surface-2:#0e222b;--text:#e8f7f3;--muted:#a7c6be;--border:rgba(140,255,220,.15);--accent:#34d399;--on-accent:#022417;--accent-soft:rgba(52,211,153,.14);--accent-text:#6ee7b7;--glass-bg:rgba(4,16,22,.66);--glass-edge:rgba(140,255,220,.12);--glass-hi:rgba(140,255,220,.05);--glass-shadow:rgba(0,0,0,.8)}
-:root[data-look=aurora] body::before{background:radial-gradient(60% 30% at 28% 30%,rgba(52,211,153,.5),transparent 70%),radial-gradient(50% 26% at 72% 22%,rgba(45,212,191,.42),transparent 70%),radial-gradient(45% 24% at 55% 46%,rgba(163,230,53,.22),transparent 70%),radial-gradient(40% 30% at 85% 75%,rgba(56,189,248,.18),transparent 70%);filter:blur(22px);animation:aurora-sway 18s ease-in-out infinite alternate}
-:root[data-look=aurora] body::after{background-image:radial-gradient(1.2px 1.2px at 12% 30%,#fff,transparent),radial-gradient(1px 1px at 34% 62%,#fff,transparent),radial-gradient(1.3px 1.3px at 58% 44%,#fff,transparent),radial-gradient(1px 1px at 76% 70%,#fff,transparent),radial-gradient(1.2px 1.2px at 90% 36%,#fff,transparent),radial-gradient(1px 1px at 22% 84%,#fff,transparent),radial-gradient(1px 1px at 66% 88%,#fff,transparent);opacity:.55;animation:aurora-twinkle 7s ease-in-out infinite alternate}
-/* FOREST: deep green with drifting fireflies */
-:root[data-look=forest]{--bg:#07110b;--surface:#0d1a12;--surface-2:#14261a;--text:#eef5ec;--muted:#b3c6b2;--border:rgba(190,240,170,.14);--accent:#84cc16;--on-accent:#152400;--accent-soft:rgba(132,204,22,.15);--accent-text:#bef264;--glass-bg:rgba(9,20,13,.68);--glass-edge:rgba(190,240,170,.11);--glass-hi:rgba(190,240,170,.05);--glass-shadow:rgba(0,0,0,.8)}
-:root[data-look=forest] body::before{background:radial-gradient(60% 40% at 50% 115%,rgba(60,120,40,.35),transparent 70%),radial-gradient(40% 30% at 85% 10%,rgba(200,240,150,.1),transparent 70%),linear-gradient(180deg,transparent 60%,rgba(0,0,0,.4));animation:paper-breathe 28s ease-in-out infinite alternate}
-:root[data-look=forest] body::after{background-image:radial-gradient(3px 3px at 18% 60%,rgba(214,255,140,.9),transparent),radial-gradient(2.5px 2.5px at 42% 78%,rgba(214,255,140,.75),transparent),radial-gradient(3px 3px at 68% 52%,rgba(230,255,160,.8),transparent),radial-gradient(2px 2px at 84% 74%,rgba(214,255,140,.7),transparent),radial-gradient(2.5px 2.5px at 30% 40%,rgba(214,255,140,.6),transparent);animation:fireflies 16s ease-in-out infinite alternate}
-/* TERMINAL: phosphor green on black, a nod to the machines this app is about */
-:root[data-look=terminal]{--bg:#020604;--surface:#050d08;--surface-2:#0a170f;--text:#d7ffe4;--muted:#86c79b;--border:rgba(74,222,128,.22);--accent:#4ade80;--on-accent:#02170a;--accent-soft:rgba(74,222,128,.12);--accent-text:#86efac;--good:#4ade80;--glass-bg:rgba(2,8,5,.78);--glass-edge:rgba(74,222,128,.18);--glass-hi:rgba(74,222,128,.05);--glass-shadow:rgba(0,0,0,.9)}
-:root[data-look=terminal] body::before{background:radial-gradient(70% 60% at 50% 45%,rgba(74,222,128,.09),transparent 75%)}
-:root[data-look=terminal] body::after{inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.22) 2px 3px);animation:crt-flicker 6s steps(1) infinite}
-:root[data-look=terminal] h1,:root[data-look=terminal] .bit-year{text-shadow:0 0 12px rgba(74,222,128,.45)}
-:root[data-look=terminal] .bits-head h1::after{content:"_";animation:blink 1.1s steps(1) infinite;margin-left:.1em}
-:root[data-look=terminal] .chip-btn.on{color:#02170a!important}
-/* BLUEPRINT: engineering blue with a drafting grid */
-:root[data-look=blueprint]{--bg:#0a2540;--surface:#0e2d4d;--surface-2:#143a60;--text:#f0f7ff;--muted:#b6cde4;--border:rgba(200,225,255,.22);--accent:#7dd3fc;--on-accent:#06233b;--accent-soft:rgba(125,211,252,.15);--accent-text:#bae6fd;--glass-bg:rgba(10,37,64,.72);--glass-edge:rgba(200,225,255,.18);--glass-hi:rgba(255,255,255,.05);--glass-shadow:rgba(2,10,20,.75)}
-:root[data-look=blueprint] body::before{inset:0;background-image:linear-gradient(rgba(200,225,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(200,225,255,.12) 1px,transparent 1px),linear-gradient(rgba(200,225,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(200,225,255,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
-:root[data-look=blueprint] body::after{background:radial-gradient(50% 40% at 80% 20%,rgba(125,211,252,.16),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(255,255,255,.06),transparent 70%);animation:paper-breathe 26s ease-in-out infinite alternate}
-:root[data-look=blueprint] .bit,:root[data-look=blueprint] .card{border-style:dashed!important}
-/* DUNE: warm sand and terracotta, light */
-:root[data-look=dune]{--bg:#f4e6d0;--surface:#fff8ee;--surface-2:#f0dfc6;--text:#33241a;--muted:#6b5443;--border:rgba(120,70,30,.18);--accent:#c2410c;--on-accent:#fff;--accent-soft:#fbe1cf;--accent-text:#9a3412;--glass-bg:rgba(255,248,238,.8);--glass-edge:rgba(120,70,30,.14);--glass-hi:rgba(255,255,255,.65);--glass-shadow:rgba(120,70,30,.25)}
-:root[data-look=dune] body::before{background:radial-gradient(45% 35% at 82% 12%,rgba(255,196,120,.7),transparent 70%),radial-gradient(70% 35% at 30% 100%,rgba(214,150,90,.35),transparent 70%);animation:paper-breathe 32s ease-in-out infinite alternate}
-:root[data-look=dune] body::after{background:repeating-radial-gradient(ellipse 140% 40% at 50% 120%,transparent 0 38px,rgba(160,95,40,.06) 38px 40px);animation:dune-drift 50s linear infinite alternate}
 
 /* ========== Responsive: screen sizes, input types and motion preferences ========== */
 @media (min-width:900px){

@@ -1,0 +1,185 @@
+/* Looks: every look has its own colours, type, a structural background pattern (the blueprint idea, done for all of them),
+   a slow light layer and fine film grain. The pattern also textures each Reels card and the look picker's swatches.
+   Variables each look sets:
+     --lk-base     the mesh behind everything (html background)
+     --lk-pattern  the signature pattern (body::before, Reels cards, swatches)
+     --lk-glow     slow moving light (body::after), --lk-anim its animation
+     --lk-mask     how the pattern fades towards the edges
+     --display     the heading face, --accent-2 the second stop of accent gradients */
+
+/* ========== Type ========== */
+:root{--font:"Inter Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono Variable",ui-monospace,"Cascadia Code",Consolas,monospace;--serif:"Fraunces Variable",Charter,"Iowan Old Style",Georgia,serif;--grotesk:"Space Grotesk Variable","Inter Variable",system-ui,sans-serif;--display:var(--font);
+  --grain-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --lk-grain:var(--grain-light)}
+:root[data-theme=light]{--lk-grain:var(--grain-dark)}
+h1,h2,.brand{font-family:var(--display)}
+.reels .rl-title,.reels .rl-ptitle{font-family:var(--display)}
+h1,h2{letter-spacing:-.022em}
+.brand{letter-spacing:-.01em;font-weight:700}
+::selection{background:color-mix(in srgb,var(--accent) 36%,transparent);color:inherit}
+
+/* ========== The layers ========== */
+html[data-look]{background:var(--lk-grain),var(--lk-base,var(--bg));background-color:var(--bg);background-attachment:fixed}
+html[data-look] body{background:transparent}
+html body::before,html body::after{content:"";position:fixed;pointer-events:none;z-index:-1}
+html body::before{inset:0;background:var(--lk-pattern,none);-webkit-mask-image:var(--lk-mask);mask-image:var(--lk-mask);animation:var(--lk-panim,none)}
+html[data-look] body::after{inset:-15%;background:var(--lk-glow,none);animation:var(--lk-anim,none)}
+:root{--lk-mask:radial-gradient(ellipse 130% 105% at 50% 35%,#000 40%,rgba(0,0,0,.3) 100%)}
+canvas.sky{z-index:-2!important}
+
+/* ========== SKY (default): a faint star chart over the living sky ========== */
+:root:not([data-look]),.look-sw[data-sw=sky]{--lk-pattern:radial-gradient(circle,rgba(220,240,255,.16) 1px,transparent 1.6px) 0 0/34px 34px,repeating-radial-gradient(circle at 50% 160%,transparent 0 139px,rgba(200,240,255,.055) 140px 141px),linear-gradient(90deg,transparent calc(50% - .5px),rgba(200,240,255,.05) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px));--accent-2:#38bdf8}
+:root[data-theme=light]:not([data-look]){--lk-pattern:radial-gradient(circle,rgba(15,60,80,.14) 1px,transparent 1.6px) 0 0/34px 34px,repeating-radial-gradient(circle at 50% 160%,transparent 0 139px,rgba(15,80,100,.06) 140px 141px)}
+.look-sw[data-sw=sky]{--bg:#0b1b2e;--accent:#2dd4bf;--text:#eef2f6;--lk-base:radial-gradient(80% 70% at 20% 10%,rgba(45,212,191,.35),transparent 60%),radial-gradient(70% 60% at 90% 30%,rgba(56,189,248,.28),transparent 60%),linear-gradient(#0b1b2e,#071019)}
+
+/* ========== BLUEPRINT: a drafting sheet with a compass, construction lines and a title block ========== */
+:root[data-look=blueprint],.look-sw[data-sw=blueprint]{--bg:#0a2540;--surface:#0e2d4d;--surface-2:#143a60;--text:#f0f7ff;--muted:#b6cde4;--border:rgba(200,225,255,.22);--accent:#7dd3fc;--accent-2:#e0f2fe;--on-accent:#06233b;--accent-soft:rgba(125,211,252,.15);--accent-text:#bae6fd;--glass-bg:rgba(10,37,64,.72);--glass-edge:rgba(200,225,255,.2);--glass-hi:rgba(255,255,255,.06);--glass-shadow:rgba(2,10,20,.75);--display:var(--grotesk);
+  --lk-base:radial-gradient(90% 70% at 80% 0%,#12406b,transparent 65%),radial-gradient(80% 70% at 0% 100%,#0b2f52,transparent 60%),#0a2540;
+  --lk-pattern:radial-gradient(circle at 86% 16%,transparent 0 119px,rgba(200,225,255,.2) 119px 120px,transparent 120px 179px,rgba(200,225,255,.12) 179px 180px,transparent 180px),
+    linear-gradient(90deg,transparent calc(86% - .5px),rgba(200,225,255,.16) calc(86% - .5px) calc(86% + .5px),transparent calc(86% + .5px)),
+    linear-gradient(transparent calc(16% - .5px),rgba(200,225,255,.16) calc(16% - .5px) calc(16% + .5px),transparent calc(16% + .5px)),
+    linear-gradient(rgba(200,225,255,.13) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(200,225,255,.13) 1px,transparent 1px) 0 0/120px 120px,
+    linear-gradient(rgba(200,225,255,.05) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(200,225,255,.05) 1px,transparent 1px) 0 0/24px 24px;
+  --lk-mask:linear-gradient(#000,#000);
+  --lk-glow:radial-gradient(45% 38% at 80% 18%,rgba(125,211,252,.18),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(255,255,255,.07),transparent 70%);--lk-anim:lk-breathe 26s ease-in-out infinite alternate}
+:root[data-look=blueprint] .bit,:root[data-look=blueprint] .card{border-style:dashed!important}
+
+/* ========== MONO: a dot matrix with a single drifting spotlight ========== */
+:root[data-look=mono],.look-sw[data-sw=mono]{--bg:#000;--surface:#0c0c0c;--surface-2:#171717;--text:#f5f5f5;--muted:#b4b4b4;--border:rgba(255,255,255,.18);--accent:#fff;--accent-2:#9a9a9a;--on-accent:#000;--accent-soft:rgba(255,255,255,.1);--accent-text:#fff;--good:#e6e6e6;--bad:#e6e6e6;--warn:#cfcfcf;--glass-bg:rgba(10,10,10,.72);--glass-edge:rgba(255,255,255,.14);--glass-hi:rgba(255,255,255,.07);--glass-shadow:rgba(0,0,0,.85);--display:var(--grotesk);
+  --lk-base:radial-gradient(70% 60% at 50% 0%,#151515,transparent 70%),#000;
+  --lk-pattern:radial-gradient(circle,rgba(255,255,255,.2) 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(circle at 50% 42%,transparent 0 229px,rgba(255,255,255,.1) 229px 230px,transparent 230px);
+  --lk-mask:radial-gradient(ellipse 90% 75% at 50% 40%,#000 20%,transparent 85%);
+  --lk-glow:radial-gradient(34% 30% at 28% 30%,rgba(255,255,255,.13),transparent 70%),radial-gradient(30% 28% at 76% 70%,rgba(255,255,255,.08),transparent 70%);--lk-anim:mono-drift 26s ease-in-out infinite alternate}
+:root[data-look=mono] .bit,:root[data-look=mono] .card{--hue:#f5f5f5!important}
+:root[data-look=mono] .chip,:root[data-look=mono] .chip-btn{background:rgba(255,255,255,.1)!important;color:var(--text)!important}
+:root[data-look=mono] .chip-btn.on{background:#fff!important;color:#000!important}
+:root[data-look=mono] img,:root[data-look=mono] video,:root[data-look=mono] .bit-video{filter:grayscale(1) contrast(1.05)}
+:root[data-look=mono] .bit-year,:root[data-look=mono] .bit-kind{color:#fff}
+:root[data-look=mono] .bit-tag{background:rgba(255,255,255,.1)!important;color:#f5f5f5!important}
+:root[data-look=mono] .tabbar a.on,:root[data-look=mono] .tabbar a[aria-current]{color:#fff}
+
+/* ========== PAPER: a dotted journal page with a margin rule and paper grain ========== */
+:root[data-look=paper],.look-sw[data-sw=paper]{--bg:#f1ebdc;--surface:#fffcf4;--surface-2:#ece4d2;--text:#2a251d;--muted:#5d5546;--border:rgba(60,45,20,.16);--accent:#0f5f58;--accent-2:#2f8f7f;--on-accent:#fff;--accent-soft:#d9ece6;--accent-text:#0b4f49;--glass-bg:rgba(255,252,244,.82);--glass-edge:rgba(60,45,20,.12);--glass-hi:rgba(255,255,255,.75);--glass-shadow:rgba(70,50,20,.22);--display:var(--serif);
+  --lk-base:radial-gradient(60% 50% at 12% 6%,rgba(255,226,170,.55),transparent 70%),radial-gradient(55% 50% at 92% 90%,rgba(190,220,205,.5),transparent 70%),#f1ebdc;
+  --lk-pattern:radial-gradient(circle,rgba(60,45,20,.24) 1px,transparent 1.5px) 0 0/24px 24px,linear-gradient(90deg,transparent 46px,rgba(190,70,60,.2) 46px 47px,transparent 47px 50px,rgba(190,70,60,.12) 50px 51px,transparent 51px);
+  --lk-glow:radial-gradient(40% 35% at 85% 10%,rgba(255,236,190,.5),transparent 70%);--lk-anim:lk-breathe 30s ease-in-out infinite alternate}
+
+/* ========== DUNE: wind ripples in sand under a low sun ========== */
+:root[data-look=dune],.look-sw[data-sw=dune]{--bg:#f4e6d0;--surface:#fff8ee;--surface-2:#f0dfc6;--text:#33241a;--muted:#6b5443;--border:rgba(120,70,30,.18);--accent:#c2410c;--accent-2:#ea8a3a;--on-accent:#fff;--accent-soft:#fbe1cf;--accent-text:#9a3412;--glass-bg:rgba(255,248,238,.8);--glass-edge:rgba(120,70,30,.14);--glass-hi:rgba(255,255,255,.65);--glass-shadow:rgba(120,70,30,.22);--display:var(--serif);
+  --lk-base:linear-gradient(180deg,#f8e2c2,#f4e6d0 45%,#eed6b6),#f4e6d0;
+  --lk-pattern:repeating-radial-gradient(ellipse 190% 70% at 20% 125%,transparent 0 21px,rgba(150,80,30,.13) 21px 22.5px),repeating-radial-gradient(ellipse 160% 60% at 95% -30%,transparent 0 27px,rgba(150,80,30,.08) 27px 28.5px);
+  --lk-mask:linear-gradient(180deg,rgba(0,0,0,.35),#000 55%);
+  --lk-glow:radial-gradient(circle at 80% 14%,rgba(255,250,235,.95) 0 3.5%,rgba(255,196,120,.55) 4%,transparent 26%),radial-gradient(70% 35% at 30% 100%,rgba(214,150,90,.3),transparent 70%);--lk-anim:lk-breathe 32s ease-in-out infinite alternate}
+
+/* ========== EMBER: a honeycomb forge with rising sparks and heat ========== */
+:root[data-look=ember],.look-sw[data-sw=ember]{--bg:#120b08;--surface:#1c1210;--surface-2:#2a1b16;--text:#f5ebe4;--muted:#c8b5a8;--border:rgba(255,200,170,.16);--accent:#fb923c;--accent-2:#f43f5e;--on-accent:#2a1204;--accent-soft:rgba(251,146,60,.16);--accent-text:#fdba74;--glass-bg:rgba(24,13,9,.7);--glass-edge:rgba(255,190,150,.13);--glass-hi:rgba(255,190,150,.07);--glass-shadow:rgba(0,0,0,.75);--display:var(--serif);
+  --lk-base:radial-gradient(90% 55% at 40% 115%,#4a1a08,transparent 70%),radial-gradient(60% 40% at 95% 105%,#3a1306,transparent 70%),#120b08;
+  --lk-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='103.92'%3E%3Cpath d='M30 0L60 17.32V51.96L30 69.28L0 51.96V17.32Z M30 69.28V103.92' fill='none' stroke='%23ffb27a' stroke-opacity='.13' stroke-width='1'/%3E%3C/svg%3E") 0 0/60px 103.92px;
+  --lk-mask:linear-gradient(0deg,#000 10%,rgba(0,0,0,.25) 85%);
+  --lk-glow:radial-gradient(2.5px 2.5px at 20% 80%,rgba(255,200,120,.95),transparent),radial-gradient(2px 2px at 55% 90%,rgba(255,150,70,.85),transparent),radial-gradient(1.8px 1.8px at 80% 85%,rgba(255,210,140,.85),transparent),radial-gradient(1.6px 1.6px at 38% 95%,rgba(255,170,90,.8),transparent),radial-gradient(2px 2px at 68% 76%,rgba(255,120,60,.8),transparent),radial-gradient(60% 40% at 30% 105%,rgba(251,100,30,.3),transparent 70%);--lk-anim:ember-sparks 16s linear infinite}
+
+/* ========== DEEP SEA: sonar rings, light caustics and drifting bubbles ========== */
+:root[data-look=ocean],.look-sw[data-sw=ocean]{--bg:#04101c;--surface:#0a1b2c;--surface-2:#112840;--text:#e8f3fb;--muted:#a9c0d2;--border:rgba(150,210,255,.16);--accent:#38bdf8;--accent-2:#2dd4bf;--on-accent:#04202f;--accent-soft:rgba(56,189,248,.15);--accent-text:#7dd3fc;--glass-bg:rgba(6,18,32,.68);--glass-edge:rgba(150,210,255,.13);--glass-hi:rgba(150,210,255,.07);--glass-shadow:rgba(0,0,0,.75);
+  --lk-base:linear-gradient(180deg,#0a2a44,#04101c 55%,#020810),#04101c;
+  --lk-pattern:repeating-radial-gradient(circle at 50% 108%,transparent 0 51px,rgba(120,200,255,.1) 51px 52px),radial-gradient(circle,rgba(200,235,255,.5) 1px,transparent 2px) 0 0/97px 131px,radial-gradient(circle,rgba(200,235,255,.3) 1.5px,transparent 2.5px) 40px 60px/151px 173px;
+  --lk-mask:linear-gradient(0deg,#000 15%,rgba(0,0,0,.35) 90%);
+  --lk-glow:radial-gradient(40% 18% at 30% 0%,rgba(120,220,255,.22),transparent 70%),radial-gradient(30% 14% at 72% 4%,rgba(120,220,255,.16),transparent 70%),repeating-linear-gradient(105deg,transparent 0 70px,rgba(140,220,255,.045) 70px 74px,transparent 74px 130px);--lk-anim:ocean-wave 20s ease-in-out infinite alternate}
+
+/* ========== AURORA: curtains of light over a starfield and polar arcs ========== */
+:root[data-look=aurora],.look-sw[data-sw=aurora]{--bg:#030c12;--surface:#08161d;--surface-2:#0e222b;--text:#e8f7f3;--muted:#a7c6be;--border:rgba(140,255,220,.15);--accent:#34d399;--accent-2:#a78bfa;--on-accent:#022417;--accent-soft:rgba(52,211,153,.14);--accent-text:#6ee7b7;--glass-bg:rgba(4,16,22,.68);--glass-edge:rgba(140,255,220,.13);--glass-hi:rgba(140,255,220,.06);--glass-shadow:rgba(0,0,0,.8);--display:var(--grotesk);
+  --lk-base:radial-gradient(70% 40% at 30% 25%,rgba(52,211,153,.2),transparent 70%),radial-gradient(60% 36% at 75% 18%,rgba(167,139,250,.16),transparent 70%),linear-gradient(180deg,#04141c,#030c12 60%),#030c12;
+  --lk-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='%23fff'%3E%3Ccircle cx='12' cy='30' r='.9' opacity='.8'/%3E%3Ccircle cx='70' cy='12' r='.6' opacity='.5'/%3E%3Ccircle cx='130' cy='50' r='1.1' opacity='.9'/%3E%3Ccircle cx='200' cy='22' r='.7' opacity='.6'/%3E%3Ccircle cx='40' cy='110' r='.7' opacity='.5'/%3E%3Ccircle cx='100' cy='150' r='1' opacity='.75'/%3E%3Ccircle cx='170' cy='120' r='.6' opacity='.45'/%3E%3Ccircle cx='225' cy='170' r='.9' opacity='.7'/%3E%3Ccircle cx='20' cy='200' r='.6' opacity='.5'/%3E%3Ccircle cx='150' cy='215' r='.8' opacity='.6'/%3E%3Ccircle cx='85' cy='228' r='.5' opacity='.4'/%3E%3C/svg%3E") 0 0/240px 240px,repeating-radial-gradient(ellipse 120% 80% at 50% 140%,transparent 0 63px,rgba(140,255,220,.07) 63px 64px);
+  --lk-mask:linear-gradient(180deg,#000 30%,rgba(0,0,0,.45));
+  --lk-glow:radial-gradient(60% 26% at 28% 28%,rgba(52,211,153,.5),transparent 70%),radial-gradient(50% 22% at 72% 20%,rgba(45,212,191,.4),transparent 70%),radial-gradient(45% 20% at 55% 42%,rgba(167,139,250,.25),transparent 70%),radial-gradient(40% 30% at 85% 75%,rgba(56,189,248,.14),transparent 70%);--lk-anim:aurora-sway 18s ease-in-out infinite alternate}
+:root[data-look=aurora] body::after{filter:blur(22px)}
+
+/* ========== FOREST: a topographic map with drifting fireflies ========== */
+:root[data-look=forest],.look-sw[data-sw=forest]{--bg:#07110b;--surface:#0d1a12;--surface-2:#14261a;--text:#eef5ec;--muted:#b3c6b2;--border:rgba(190,240,170,.14);--accent:#84cc16;--accent-2:#facc15;--on-accent:#152400;--accent-soft:rgba(132,204,22,.15);--accent-text:#bef264;--glass-bg:rgba(9,20,13,.7);--glass-edge:rgba(190,240,170,.12);--glass-hi:rgba(190,240,170,.06);--glass-shadow:rgba(0,0,0,.8);--display:var(--serif);
+  --lk-base:radial-gradient(80% 50% at 50% 115%,#1b3a18,transparent 70%),radial-gradient(50% 40% at 85% 0%,#14261a,transparent 70%),#07110b;
+  --lk-pattern:repeating-radial-gradient(ellipse 60% 48% at 18% 28%,transparent 0 23px,rgba(190,240,170,.085) 23px 24px),repeating-radial-gradient(ellipse 55% 46% at 88% 82%,transparent 0 29px,rgba(190,240,170,.07) 29px 30px);
+  --lk-glow:radial-gradient(3px 3px at 18% 60%,rgba(214,255,140,.95),transparent),radial-gradient(2.5px 2.5px at 42% 78%,rgba(214,255,140,.8),transparent),radial-gradient(3px 3px at 68% 52%,rgba(230,255,160,.85),transparent),radial-gradient(2px 2px at 84% 74%,rgba(214,255,140,.75),transparent),radial-gradient(2.5px 2.5px at 30% 40%,rgba(214,255,140,.65),transparent),radial-gradient(2px 2px at 58% 30%,rgba(250,230,120,.6),transparent);--lk-anim:fireflies 16s ease-in-out infinite alternate}
+
+/* ========== TERMINAL: a phosphor dot grid, scanlines and a vignette ========== */
+:root[data-look=terminal],.look-sw[data-sw=terminal]{--bg:#020604;--surface:#050d08;--surface-2:#0a170f;--text:#d7ffe4;--muted:#86c79b;--border:rgba(74,222,128,.22);--accent:#4ade80;--accent-2:#a3e635;--on-accent:#02170a;--accent-soft:rgba(74,222,128,.12);--accent-text:#86efac;--good:#4ade80;--glass-bg:rgba(2,8,5,.8);--glass-edge:rgba(74,222,128,.2);--glass-hi:rgba(74,222,128,.06);--glass-shadow:rgba(0,0,0,.9);--display:var(--mono);
+  --lk-base:radial-gradient(75% 65% at 50% 45%,#06200f,transparent 75%),#020604;
+  --lk-pattern:radial-gradient(circle,rgba(74,222,128,.26) .9px,transparent 1.4px) 0 0/16px 16px,repeating-linear-gradient(90deg,transparent 0 159px,rgba(74,222,128,.08) 159px 160px);
+  --lk-mask:radial-gradient(ellipse 85% 80% at 50% 45%,#000 30%,transparent 95%);
+  --lk-glow:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.24) 2px 3px);--lk-anim:crt-flicker 6s steps(1) infinite}
+:root[data-look=terminal] body::after{inset:0}
+:root[data-look=terminal] h1,:root[data-look=terminal] .bit-year{text-shadow:0 0 14px rgba(74,222,128,.5)}
+:root[data-look=terminal] h1,:root[data-look=terminal] h2{letter-spacing:-.04em}
+:root[data-look=terminal] .bits-head h1::after{content:"_";animation:blink 1.1s steps(1) infinite;margin-left:.1em}
+:root[data-look=terminal] .chip-btn.on{color:#02170a!important}
+
+/* ========== OBSIDIAN: black lacquer, a gold guilloché and a slow sheen ========== */
+:root[data-look=obsidian],.look-sw[data-sw=obsidian]{--bg:#0a0907;--surface:#14120f;--surface-2:#1e1b16;--text:#f6efe2;--muted:#bdb3a2;--border:rgba(230,200,140,.17);--accent:#d9b26a;--accent-2:#f6e3b4;--on-accent:#1a1206;--accent-soft:rgba(217,178,106,.14);--accent-text:#ecd09a;--good:#9fd5a0;--glass-bg:rgba(16,14,11,.74);--glass-edge:rgba(230,200,140,.18);--glass-hi:rgba(255,235,190,.08);--glass-shadow:rgba(0,0,0,.85);--display:var(--serif);
+  --lk-base:radial-gradient(80% 60% at 50% -10%,#2a2114,transparent 65%),radial-gradient(60% 50% at 100% 100%,#17120a,transparent 70%),#0a0907;
+  --lk-pattern:repeating-radial-gradient(circle at 0% 0%,transparent 0 13px,rgba(230,195,120,.07) 13px 14px),repeating-radial-gradient(circle at 100% 0%,transparent 0 13px,rgba(230,195,120,.07) 13px 14px),repeating-radial-gradient(circle at 50% 50%,transparent 0 33px,rgba(230,195,120,.05) 33px 34px);
+  --lk-mask:radial-gradient(ellipse 95% 80% at 50% 30%,#000 25%,transparent 90%);
+  --lk-glow:linear-gradient(115deg,transparent 35%,rgba(255,225,160,.09) 45%,rgba(255,240,200,.14) 50%,rgba(255,225,160,.09) 55%,transparent 65%);--lk-anim:lk-sheen 14s ease-in-out infinite}
+:root[data-look=obsidian] h1{color:#f3e2bd;text-shadow:0 0 22px rgba(230,190,120,.25)}
+
+/* ========== NEON GRID: synthwave — a moving grid floor, a striped sun and stars ========== */
+:root[data-look=neon],.look-sw[data-sw=neon]{--bg:#0d0221;--surface:#170736;--surface-2:#22104a;--text:#fbeaff;--muted:#c9b2e0;--border:rgba(255,120,230,.2);--accent:#ff3ec8;--accent-2:#22d3ee;--on-accent:#24001a;--accent-soft:rgba(255,62,200,.16);--accent-text:#ff9be6;--glass-bg:rgba(20,5,45,.7);--glass-edge:rgba(255,120,230,.2);--glass-hi:rgba(255,160,240,.08);--glass-shadow:rgba(5,0,15,.85);--display:var(--grotesk);
+  --lk-base:linear-gradient(180deg,#0d0221,#2a0845 46%,#5b0f5e 52%,#0d0221 53%),#0d0221;
+  --lk-pattern:linear-gradient(rgba(255,62,200,.55) 1.5px,transparent 1.5px) 0 100%/100% 26px,linear-gradient(90deg,rgba(255,62,200,.4) 1.5px,transparent 1.5px) 50% 100%/34px 100%;
+  --lk-glow:radial-gradient(circle at 50% 44%,#ffd86b 0,#ff7a59 9%,#ff3ec8 15%,transparent 15.5%),radial-gradient(1px 1px at 12% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 30% 22%,#fff,transparent),radial-gradient(1px 1px at 70% 9%,#fff,transparent),radial-gradient(1.3px 1.3px at 86% 26%,#fff,transparent),radial-gradient(1px 1px at 52% 6%,#fff,transparent),radial-gradient(60% 18% at 50% 50%,rgba(255,62,200,.35),transparent 70%);--lk-anim:none}
+:root[data-look=neon] body::before{inset:auto -60% -12% -60%;height:58vh;transform:perspective(300px) rotateX(60deg);transform-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%);--lk-panim:neon-floor 5s linear infinite}
+:root[data-look=neon] body::after{inset:0;-webkit-mask-image:linear-gradient(#000 0 52%,transparent 52%);mask-image:linear-gradient(#000 0 52%,transparent 52%)}
+:root[data-look=neon] h1{text-shadow:0 0 18px rgba(255,62,200,.55),0 0 2px rgba(255,200,240,.8)}
+.look-sw[data-sw=neon]{--lk-pattern:radial-gradient(circle at 50% 48%,#ffd86b 0,#ff7a59 5%,#ff3ec8 9%,transparent 9.5%),repeating-linear-gradient(0deg,rgba(255,62,200,.45) 0 1px,transparent 1px 10px) 0 100%/100% 45% no-repeat,repeating-linear-gradient(90deg,rgba(255,62,200,.35) 0 1px,transparent 1px 14px) 0 100%/100% 45% no-repeat}
+
+/* ========== NEBULA: violet star dust and a slowly turning galaxy ========== */
+:root[data-look=nebula],.look-sw[data-sw=nebula]{--bg:#07051a;--surface:#110c2a;--surface-2:#1a1440;--text:#efeaff;--muted:#b8afd8;--border:rgba(190,170,255,.18);--accent:#a78bfa;--accent-2:#f0abfc;--on-accent:#160b33;--accent-soft:rgba(167,139,250,.16);--accent-text:#c4b5fd;--glass-bg:rgba(14,10,36,.7);--glass-edge:rgba(190,170,255,.16);--glass-hi:rgba(220,200,255,.07);--glass-shadow:rgba(2,0,10,.85);--display:var(--grotesk);
+  --lk-base:radial-gradient(60% 50% at 75% 25%,rgba(124,58,237,.35),transparent 70%),radial-gradient(55% 45% at 15% 80%,rgba(219,39,119,.22),transparent 70%),radial-gradient(40% 35% at 40% 40%,rgba(56,189,248,.12),transparent 70%),#07051a;
+  --lk-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' fill='%23e9dcff'%3E%3Ccircle cx='8' cy='18' r='.8' opacity='.9'/%3E%3Ccircle cx='60' cy='40' r='.5' opacity='.6'/%3E%3Ccircle cx='110' cy='12' r='1.1' opacity='.95'/%3E%3Ccircle cx='170' cy='60' r='.6' opacity='.55'/%3E%3Ccircle cx='30' cy='90' r='.6' opacity='.5'/%3E%3Ccircle cx='90' cy='120' r='.9' opacity='.8'/%3E%3Ccircle cx='150' cy='100' r='.5' opacity='.5'/%3E%3Ccircle cx='190' cy='150' r='.8' opacity='.7'/%3E%3Ccircle cx='50' cy='170' r='.5' opacity='.45'/%3E%3Ccircle cx='125' cy='185' r='.7' opacity='.65'/%3E%3C/svg%3E") 0 0/200px 200px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='330' fill='%23fff'%3E%3Ccircle cx='40' cy='60' r='1.4' opacity='.85'/%3E%3Ccircle cx='250' cy='120' r='1.2' opacity='.7'/%3E%3Ccircle cx='150' cy='280' r='1.5' opacity='.8'/%3E%3C/svg%3E") 0 0/330px 330px;
+  --lk-mask:linear-gradient(#000,#000);
+  --lk-glow:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(167,139,250,.16) 50deg,transparent 110deg,rgba(240,171,252,.12) 180deg,transparent 240deg,rgba(56,189,248,.1) 300deg,transparent 360deg);--lk-anim:lk-spin 120s linear infinite}
+:root[data-look=nebula] body::after{inset:-40%;filter:blur(40px)}
+
+/* ========== STUDIO: bright, frosted and calm — pastel light on a fine dot grid ========== */
+:root[data-look=studio],.look-sw[data-sw=studio]{--bg:#f6f5fb;--surface:#ffffff;--surface-2:#efedf7;--text:#17151f;--muted:#57546b;--border:rgba(30,20,60,.1);--accent:#5b5bd6;--accent-2:#c05bd6;--on-accent:#fff;--accent-soft:#e8e8fb;--accent-text:#4040b4;--glass-bg:rgba(255,255,255,.66);--glass-edge:rgba(30,20,60,.09);--glass-hi:rgba(255,255,255,.95);--glass-shadow:rgba(40,30,90,.18);
+  --lk-base:radial-gradient(50% 40% at 10% 0%,#e3e1ff,transparent 70%),radial-gradient(45% 40% at 95% 15%,#ffe1f1,transparent 70%),radial-gradient(55% 45% at 70% 100%,#dff6f2,transparent 70%),#f6f5fb;
+  --lk-pattern:radial-gradient(circle,rgba(40,30,90,.18) .9px,transparent 1.4px) 0 0/20px 20px;
+  --lk-mask:radial-gradient(ellipse 100% 80% at 50% 0%,#000 25%,transparent 90%);
+  --lk-glow:radial-gradient(28% 24% at 22% 30%,rgba(140,130,255,.22),transparent 70%),radial-gradient(26% 22% at 78% 60%,rgba(255,140,200,.18),transparent 70%),radial-gradient(24% 20% at 45% 85%,rgba(90,210,190,.16),transparent 70%);--lk-anim:mono-drift 30s ease-in-out infinite alternate}
+
+/* ========== Premium surfaces, shared by every look ========== */
+.btn.primary,a.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2,var(--accent)))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 28px -12px color-mix(in srgb,var(--accent) 80%,transparent)!important}
+.btn.primary:hover{filter:brightness(1.06) saturate(1.05)}
+.card,.bit{box-shadow:inset 0 1px 0 var(--glass-hi,rgba(255,255,255,.05)),0 1px 2px rgba(0,0,0,.12),0 24px 48px -30px var(--glass-shadow,rgba(0,0,0,.75))}
+.tabbar a.active{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 24%,transparent),color-mix(in srgb,var(--accent-2,var(--accent)) 16%,transparent))!important;box-shadow:inset 0 1px 0 var(--glass-hi),0 0 0 1px color-mix(in srgb,var(--accent) 32%,transparent),0 6px 18px -8px color-mix(in srgb,var(--accent) 70%,transparent)!important}
+.topbar .row{box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 30px -18px var(--glass-shadow)}
+
+/* ========== Reels: the look's pattern textures every card ========== */
+.reels .rl-card{--rl-pattern:var(--lk-pattern);--rl-pattern-o:.75}
+:root[data-look=neon] .reels .rl-card{--rl-pattern:linear-gradient(transparent 59.6%,rgba(255,62,200,.7) 59.6% 60%,transparent 60%),radial-gradient(circle at 50% 56%,rgba(255,216,107,.85) 0,rgba(255,122,89,.75) 4.5%,rgba(255,62,200,.6) 8%,transparent 8.4%),repeating-linear-gradient(0deg,rgba(255,62,200,.3) 0 1px,transparent 1px 22px) 0 100%/100% 40% no-repeat,repeating-linear-gradient(90deg,rgba(255,62,200,.22) 0 1px,transparent 1px 30px) 0 100%/100% 40% no-repeat}
+:root[data-look=paper] .reels,:root[data-look=dune] .reels,:root[data-look=studio] .reels{--rl-mix:24%;--rl-mix2:9%;--rl-glow:30%}
+:root[data-theme=light] .reels{--rl-mix:22%;--rl-mix2:8%;--rl-glow:28%}
+:root[data-look=mono] .reels .rl-card,:root[data-look=mono] .reels .rl-backdrop,:root[data-look=mono] .reels .rl-topic{--hue:#8c8c8c!important}
+:root[data-look=mono] .reels .rl-card{--rl-mix:16%;--rl-glow:22%}
+:root[data-look=mono] .reels .rl-bg-img,:root[data-look=mono] .reels .rl-poster{filter:grayscale(1) blur(30px)}
+:root[data-look=terminal] .reels .rl-card,:root[data-look=obsidian] .reels .rl-card{--rl-mix:16%;--rl-glow:24%}
+:root[data-look=terminal] .reels .rl-title,:root[data-look=terminal] .reels .rl-ptitle,:root[data-look=terminal] .reels .rl-fact,:root[data-look=terminal] .reels .rl-word-w{font-family:var(--mono);letter-spacing:-.03em}
+.reels .rl-backdrop::before{content:"";position:absolute;inset:60px;background:var(--lk-pattern,none);opacity:.6;pointer-events:none}
+
+/* ========== Look picker: each tile is a live miniature of its background ========== */
+.look-grid{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))!important;gap:.6rem!important}
+.look-opt{position:relative;padding:.45rem .45rem .6rem!important;border-radius:16px!important;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,border-color .18s}
+.look-opt:hover{transform:translateY(-2px)}
+.look-opt.on{border-color:transparent!important;box-shadow:0 0 0 2px var(--accent),0 12px 28px -14px color-mix(in srgb,var(--accent) 80%,transparent)!important}
+.look-sw{position:relative;height:64px!important;border-radius:11px!important;overflow:hidden;background:var(--lk-pattern,none),var(--lk-base,var(--bg))!important;border:1px solid rgba(127,127,127,.25)!important}
+.look-sw::after{content:"";position:absolute;right:8px;bottom:8px;width:26px;height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));box-shadow:0 0 12px var(--accent)}
+.look-sw .look-aa{position:absolute;left:8px;bottom:5px;font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1;color:var(--text)}
+.look-name{padding:0 .2rem}
+.look-note{padding:0 .2rem}
+.look-pop{max-height:min(78vh,640px);overflow-y:auto;overscroll-behavior:contain;background:color-mix(in srgb,var(--surface) 96%,transparent)!important;box-shadow:inset 0 1px 0 var(--glass-hi),0 30px 80px -20px rgba(0,0,0,.7)!important}
+
+/* ========== Motion ========== */
+@keyframes lk-breathe{0%{transform:scale(1)}100%{transform:scale(1.08) translate3d(2%,2%,0)}}
+@keyframes lk-sheen{0%{transform:translate3d(-35%,0,0)}55%,100%{transform:translate3d(35%,0,0)}}
+@keyframes lk-spin{to{transform:rotate(360deg)}}
+@keyframes neon-floor{to{background-position:0 calc(100% + 26px),50% 100%}}
+html[data-ambience=still] body::before,html[data-ambience=still] body::after,html.reduce-motion body::before,html.reduce-motion body::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){html body::before,html body::after{animation:none!important}}
