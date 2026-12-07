@@ -80,7 +80,9 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 - **Journal:** your daily lines, searchable and synced.
 
 **Play**
-- **Arcade:** Spark blitz (60-second quick-fire), True or false, Guess the year, and Root-cause rapid, each with a personal best.
+- **Arcade:** Spark blitz (60-second quick-fire), True or false, Guess the year, Root-cause rapid, each with a personal best, and **Head to head**: two players pass one device, take turns on questions from the same field (or everything mixed), and score 10 per right answer plus up to 10 for speed, with a hand-over screen so nobody sees the other's question, a winner screen and a shareable result.
+- **Labs end with Explain it back:** after every lab you write what it showed in your own words, then tick the key ideas you covered (or ask Gemini for kind feedback). Explanations go to your journal. New lab: **Guess the next word**, a tiny language model whose every chance you can see, with a temperature dial.
+- **This day in tech:** a hand-checked moment from tech and science history for every day of the year, pinned near the top of Bits and Reels.
 - **Playground:** 19 interactive toys that teach by playing.
 - **Achievements** wall.
 

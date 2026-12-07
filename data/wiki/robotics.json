@@ -294,6 +294,582 @@
         ],
         "next": "How do controllers on the ground operate a robot arm in space despite communication delays?"
       }
+    },
+    {
+      "t": "Inverse_kinematics",
+      "why": "Working out how to bend each joint so a robot's hand lands where you want.",
+      "brief": {
+        "hook": "Reaching for a cup feels effortless, but working out the joint angles to do it is a maths problem that can have many answers or none at all.",
+        "body": [
+          "Kinematics is the study of motion without worrying about forces. For a robot arm, forward kinematics asks: if I set each joint to these angles, where does the hand end up? That is straightforward to calculate.",
+          "Inverse kinematics asks the reverse: I want the hand here, pointing this way, so what should each joint do? This is much harder, because the equations tangle together.",
+          "There may be several answers. You can touch your nose with your elbow up or down. There may be none, if the target is out of reach. And near certain poses, called singularities, tiny hand movements need huge joint movements.",
+          "Simple arms can be solved with exact formulas. More complex ones use numerical methods that nudge the joints step by step toward the goal. The same maths animates characters in films and games, so their feet land on stairs and hands grab handles."
+        ],
+        "points": [
+          "Forward kinematics goes from joint angles to hand position.",
+          "Inverse kinematics goes from desired hand position to joint angles.",
+          "It can have many solutions, none, or awkward singular poses."
+        ],
+        "terms": [
+          {
+            "term": "end effector",
+            "plain": "The tool or hand at the end of a robot arm."
+          },
+          {
+            "term": "singularity",
+            "plain": "A pose where the arm loses the ability to move in some direction."
+          }
+        ],
+        "next": "Why does a human arm have more joints than it strictly needs?"
+      }
+    },
+    {
+      "t": "Lidar",
+      "why": "Laser ranging that lets robots and cars see in 3D, and archaeologists see through jungle.",
+      "brief": {
+        "hook": "Laser scanners flown over the Guatemalan jungle revealed tens of thousands of hidden Maya structures without anyone cutting down a tree.",
+        "body": [
+          "Lidar measures distance with light. It fires a laser pulse, times how long the reflection takes to come back, and since light's speed is known, works out how far away the surface is.",
+          "Sweep the laser across a scene very quickly and you get a point cloud: millions of measured points forming a 3D picture. Unlike a camera, lidar measures depth directly and works in the dark.",
+          "Many self driving cars use spinning or solid state lidar units to map their surroundings. Robots use it for mapping and avoiding obstacles, and some phones now include small lidar sensors.",
+          "From the air, a few pulses slip through gaps in the leaves and reach the ground. Filtering out the trees reveals the land beneath. In 2018 researchers announced that such a survey in northern Guatemala had uncovered tens of thousands of previously unknown Maya structures."
+        ],
+        "points": [
+          "Lidar measures distance by timing reflected laser pulses.",
+          "It builds 3D point clouds and works without daylight.",
+          "Airborne lidar can map ground hidden under forest."
+        ],
+        "terms": [
+          {
+            "term": "time of flight",
+            "plain": "Measuring distance by how long a signal takes to bounce back."
+          },
+          {
+            "term": "point cloud",
+            "plain": "A large set of 3D points describing a scene."
+          }
+        ],
+        "next": "Why did Tesla bet on cameras alone while others used lidar?"
+      }
+    },
+    {
+      "t": "Boston_Dynamics",
+      "why": "The company whose dancing, backflipping robots set the public image of robotics.",
+      "brief": {
+        "hook": "Some of the world's most famous robots are known mostly from viral videos, and the company behind them changed owners three times in under a decade.",
+        "body": [
+          "Boston Dynamics is an American robotics company known for robots that walk, run and balance with uncanny agility. It was spun out of the Massachusetts Institute of Technology in 1992 by Marc Raibert, who had studied hopping and running machines.",
+          "Much early work was funded by the US military's research agency DARPA. BigDog, a four legged robot meant to carry loads over rough ground, became famous for staying upright when kicked or slipping on ice.",
+          "Google bought the company in 2013, SoftBank in 2017, and Hyundai took control in 2020 and 2021. Its dog-like robot Spot went on sale for industrial inspection, and Stretch was built to unload boxes in warehouses.",
+          "Its humanoid, Atlas, became known for parkour and backflips. In 2024 the company retired the hydraulic Atlas and unveiled a new all electric version aimed at real work. Its videos shaped how the public imagines robots, though many are carefully rehearsed demonstrations."
+        ],
+        "points": [
+          "Boston Dynamics grew out of MIT research on legged robots.",
+          "It passed from Google to SoftBank to Hyundai.",
+          "Spot and Atlas made dynamic legged robots famous."
+        ],
+        "terms": [
+          {
+            "term": "legged locomotion",
+            "plain": "Moving on legs rather than wheels."
+          },
+          {
+            "term": "hydraulics",
+            "plain": "Using pressurised fluid to drive powerful movement."
+          }
+        ],
+        "next": "Will humanoid robots ever be cheaper than purpose built machines?"
+      }
+    },
+    {
+      "t": "Soft_robotics",
+      "why": "Robots made of squishy materials, inspired by octopuses rather than factory arms.",
+      "brief": {
+        "hook": "In 2016 Harvard researchers built a small robot octopus with no hard parts at all, powered by a chemical reaction instead of a battery.",
+        "body": [
+          "Soft robotics builds robots from flexible materials such as silicone rubber, instead of metal and rigid plastic. They bend and squeeze like living tissue.",
+          "Nature is the inspiration. Octopus arms, elephant trunks and worms move well without any bones. Soft robots often move by pumping air or fluid into chambers, which inflate and curl the body.",
+          "Softness makes them safer around people and better at handling delicate or oddly shaped objects. Soft grippers can pick up fruit, eggs and baked goods without crushing them, which is hard for rigid hands.",
+          "The challenge is control. A rigid arm has a few joints to track; a soft body can bend in endless ways. The Harvard Octobot showed what is possible, inflating its arms with gas made from a liquid fuel, but most soft robots are still tethered or slow."
+        ],
+        "points": [
+          "Soft robots are made from flexible materials like silicone.",
+          "They are safer and gentler with delicate objects.",
+          "Sensing and controlling a flexible body is still hard."
+        ],
+        "terms": [
+          {
+            "term": "compliance",
+            "plain": "How easily something bends or gives under force."
+          },
+          {
+            "term": "pneumatic actuator",
+            "plain": "A part that moves when filled with compressed air."
+          }
+        ],
+        "next": "Could soft robots one day work inside the human body?"
+      }
+    },
+    {
+      "t": "Uncanny_valley",
+      "why": "Why nearly human robots and animations can feel deeply creepy.",
+      "brief": {
+        "hook": "One of the most quoted ideas in robotics came from a short 1970 essay in a Japanese magazine that took decades to be widely read in English.",
+        "body": [
+          "The uncanny valley is the idea that as a robot or animated figure looks more human, people like it more, until it gets very close to human. Then the feeling suddenly drops into unease or revulsion.",
+          "The Japanese roboticist Masahiro Mori proposed it in 1970. He drew a graph of human likeness against how familiar or comfortable something feels. The dip just before full human likeness is the valley.",
+          "Mori suggested movement makes the effect stronger. A still figure might be fine, but jerky or slightly wrong motion can feel like something is badly off. He pointed to prosthetic hands and corpses as examples.",
+          "His advice to designers was to aim for the safe side, making robots clearly non human rather than nearly human. Research since has found evidence for the effect in some settings but not all, and why it happens is still debated."
+        ],
+        "points": [
+          "Almost but not quite human figures can feel eerie.",
+          "Masahiro Mori proposed the idea in 1970.",
+          "Movement can deepen the effect, and its causes are still debated."
+        ],
+        "terms": [
+          {
+            "term": "human likeness",
+            "plain": "How closely something resembles a real person."
+          },
+          {
+            "term": "anthropomorphism",
+            "plain": "Giving human traits to non human things."
+          }
+        ],
+        "next": "Should robot designers avoid making robots look human at all?"
+      }
+    },
+    {
+      "t": "Three_Laws_of_Robotics",
+      "why": "Asimov's famous robot rules, which his own stories showed going wrong.",
+      "brief": {
+        "hook": "The famous laws meant to keep robots safe were written by a science fiction author whose stories mostly showed them failing in unexpected ways.",
+        "body": [
+          "Isaac Asimov introduced the Three Laws of Robotics in his 1942 short story Runaround. A robot may not harm a human or, through inaction, allow a human to come to harm. It must obey humans unless that conflicts with the first law. And it must protect itself unless that conflicts with the first two.",
+          "The laws sound neat, but Asimov used them as a source of puzzles. His stories turn on loopholes, conflicts between laws, and confusion over what counts as harm or as a human.",
+          "In Runaround itself, a robot gets stuck circling a danger zone, caught between a weak order and its urge to protect itself. Later Asimov added a zeroth law, putting humanity as a whole above any one person.",
+          "Asimov also coined the word robotics. Real engineers rarely use his laws directly, because concepts like harm are too vague to program. But they still shape debates about making AI and robots safe."
+        ],
+        "points": [
+          "Asimov set out three rules ranking human safety, obedience and self preservation.",
+          "His stories explored how the laws break down.",
+          "Vague ideas like harm make them hard to program."
+        ],
+        "terms": [
+          {
+            "term": "robotics",
+            "plain": "The field of designing and building robots; a word Asimov coined."
+          },
+          {
+            "term": "AI alignment",
+            "plain": "Making sure AI systems pursue the goals people actually intend."
+          }
+        ],
+        "next": "Why is it so hard to write rules that machines cannot misinterpret?"
+      }
+    },
+    {
+      "t": "Unimate",
+      "why": "The first industrial robot, which started work in a car factory in 1961.",
+      "brief": {
+        "hook": "The first industrial robot appeared on The Tonight Show, where it putted a golf ball and poured a drink.",
+        "body": [
+          "Unimate was the first industrial robot. It was a large arm that followed instructions stored on a magnetic drum, repeating the same movements precisely.",
+          "The inventor George Devol filed his patent in 1954. He teamed up with the engineer Joseph Engelberger, and together they founded Unimation. Engelberger is often called the father of robotics.",
+          "In 1961 the first Unimate went to work at a General Motors plant in New Jersey. It took hot pieces of die cast metal from a machine and stacked them, a dangerous job for people.",
+          "Unimate showed that programmable arms could do dirty, repetitive and risky factory work. Industrial robots spread through car factories in the following decades, and the robot arm remains the most common kind of robot in the world."
+        ],
+        "points": [
+          "Unimate was the first industrial robot.",
+          "It started work at General Motors in 1961, handling hot metal.",
+          "Devol and Engelberger founded Unimation to build it."
+        ],
+        "terms": [
+          {
+            "term": "industrial robot",
+            "plain": "A programmable machine used for manufacturing tasks."
+          },
+          {
+            "term": "die casting",
+            "plain": "Forcing molten metal into a mould to make parts."
+          }
+        ],
+        "next": "How did Japan become the world leader in industrial robots?"
+      }
+    },
+    {
+      "t": "Robot_Operating_System",
+      "why": "The open source toolkit most robotics researchers build on.",
+      "brief": {
+        "hook": "The Robot Operating System is not actually an operating system.",
+        "body": [
+          "The Robot Operating System, or ROS, is a free, open source collection of software libraries and tools for building robots. It runs on top of a normal operating system, usually Linux.",
+          "It started at Stanford around 2007 and was developed further by Willow Garage, a robotics research company. The goal was to stop every lab rewriting the same basic code for each new robot.",
+          "ROS splits a robot's software into small programs called nodes, such as one for a camera, one for mapping and one for motor control. Nodes talk by publishing and subscribing to named streams of messages, called topics. This makes it easy to swap parts and share code.",
+          "It became the standard in research and spread into industry. ROS 2, a redesign, improved real time performance and security so it could be used in commercial products."
+        ],
+        "points": [
+          "ROS is open source robot software, not a true operating system.",
+          "It began at Stanford and Willow Garage around 2007.",
+          "Software is split into nodes that exchange messages on topics."
+        ],
+        "terms": [
+          {
+            "term": "middleware",
+            "plain": "Software that connects programs and lets them exchange data."
+          },
+          {
+            "term": "publish subscribe",
+            "plain": "A messaging pattern where senders post to topics and listeners receive them."
+          }
+        ],
+        "next": "Why does sharing code matter so much for progress in robotics?"
+      }
+    },
+    {
+      "t": "Degrees_of_freedom_(mechanics)",
+      "why": "Counting the independent ways something can move, the first question in robot design.",
+      "brief": {
+        "hook": "Your arm has seven degrees of freedom, one more than it needs to place your hand anywhere, which is why you can move your elbow while keeping your hand still.",
+        "body": [
+          "Degrees of freedom count the independent ways a body can move. A bead on a wire has one. A free object in space has six: three for moving along each axis and three for rotating around them.",
+          "For a robot arm, each joint usually adds one degree of freedom. To place a hand at any position and point it in any direction, an arm needs at least six.",
+          "The human arm has seven: three at the shoulder, one at the elbow and three around the wrist and forearm. The extra one makes it redundant. You can hold a cup steady while swinging your elbow out of the way.",
+          "Many industrial robots have six joints for this reason. Seven joint arms, like some research and space robots, can reach around obstacles more easily, at the cost of more complicated control."
+        ],
+        "points": [
+          "An object in space has six degrees of freedom.",
+          "A robot arm needs at least six joints to reach any pose.",
+          "A seventh adds flexibility, as in the human arm."
+        ],
+        "terms": [
+          {
+            "term": "redundancy",
+            "plain": "Having more joints than needed, giving several ways to reach the same pose."
+          },
+          {
+            "term": "pose",
+            "plain": "An object's position together with its orientation."
+          }
+        ],
+        "next": "How do robots choose between many possible ways to reach the same pose?"
+      }
+    },
+    {
+      "t": "Servomotor",
+      "why": "The small motor with built in feedback that moves robot joints to exact positions.",
+      "brief": {
+        "hook": "A cheap hobby servo is told where to point simply by how long each electrical pulse lasts, measured in fractions of a millisecond.",
+        "body": [
+          "A servomotor is a motor paired with a sensor and a controller, so it can move to and hold a precise position, speed or force.",
+          "It works by feedback. The sensor reports where the motor actually is. The controller compares that with where it should be and drives the motor to close the gap, often using a PID controller.",
+          "Hobby servos, found in model aircraft and small robots, are told their target position through a pulse sent many times a second. The width of each pulse, around one to two milliseconds, sets the angle.",
+          "Industrial servos are far more powerful and precise. They drive robot arms, machine tools and camera rigs. The basic idea is the same: measure, compare and correct, over and over."
+        ],
+        "points": [
+          "A servo combines a motor, a sensor and a controller.",
+          "Feedback lets it reach and hold an exact position.",
+          "Hobby servos read their target from the width of a pulse."
+        ],
+        "terms": [
+          {
+            "term": "feedback loop",
+            "plain": "Measuring the result and using it to adjust the next action."
+          },
+          {
+            "term": "encoder",
+            "plain": "A sensor that reports a motor's position or rotation."
+          }
+        ],
+        "next": "Why do some robots use stepper motors instead of servos?"
+      }
+    },
+    {
+      "t": "Roomba",
+      "why": "The robot vacuum that became the most widely owned robot in homes.",
+      "brief": {
+        "hook": "The first Roombas did not map your home at all; they bumbled around using simple behaviours borrowed from insect inspired research robots.",
+        "body": [
+          "The Roomba is a robot vacuum cleaner made by iRobot, first sold in 2002. It became one of the best known consumer robots.",
+          "iRobot was founded in 1990 by three MIT roboticists: Colin Angle, Helen Greiner and Rodney Brooks. Brooks was known for behaviour based robotics, which builds intelligence from simple reactions rather than detailed planning.",
+          "Early Roombas followed that philosophy. They spiralled, followed walls and bounced off obstacles in semi random patterns, covering a room eventually without knowing where they were. Later models added cameras and mapping to clean in neat rows.",
+          "Roomba showed that a cheap robot doing one modest job could sell in the millions. In 2022 Amazon agreed to buy iRobot, but the deal was abandoned in 2024 after scrutiny from European regulators."
+        ],
+        "points": [
+          "Roomba launched in 2002 and sold in the millions.",
+          "Early models used simple behaviours instead of maps.",
+          "It grew out of behaviour based robotics at MIT."
+        ],
+        "terms": [
+          {
+            "term": "behaviour based robotics",
+            "plain": "Building robot intelligence from simple reactive behaviours."
+          },
+          {
+            "term": "coverage",
+            "plain": "How completely a robot passes over an area."
+          }
+        ],
+        "next": "How do newer robot vacuums build maps of your home?"
+      }
+    },
+    {
+      "t": "Da_Vinci_Surgical_System",
+      "why": "The surgical robot used in millions of operations, always controlled by a human.",
+      "brief": {
+        "hook": "It is called a surgical robot, but it does not make a single move on its own; every motion comes from a surgeon's hands.",
+        "body": [
+          "The da Vinci Surgical System, made by Intuitive Surgical, is a robotic platform for keyhole surgery. US regulators cleared it for general surgery in 2000.",
+          "The surgeon sits at a console, often across the room, looking into a 3D view from a camera inside the patient. Hand controls drive thin robotic arms holding instruments through small cuts.",
+          "The system filters out hand tremor and can scale movements down, so a large hand motion becomes a tiny, precise one. Its wristed instruments can bend in ways straight keyhole tools cannot.",
+          "It is a teleoperated tool, not an autonomous robot. It has been used in millions of procedures, especially prostate and gynaecological surgery. Studies disagree on how much it improves outcomes compared with standard keyhole surgery, given its high cost."
+        ],
+        "points": [
+          "Da Vinci is a teleoperated robot for keyhole surgery.",
+          "It filters tremor and scales down the surgeon's movements.",
+          "It does nothing on its own; the surgeon controls every move."
+        ],
+        "terms": [
+          {
+            "term": "teleoperation",
+            "plain": "Controlling a machine remotely, with a human making the decisions."
+          },
+          {
+            "term": "minimally invasive surgery",
+            "plain": "Operating through small cuts instead of large openings."
+          }
+        ],
+        "next": "Will surgical robots ever perform operations on their own?"
+      }
+    },
+    {
+      "t": "Mars_rover",
+      "why": "Robots driving on another planet, where help is many minutes away.",
+      "brief": {
+        "hook": "The Opportunity rover was designed to work for about 90 Martian days and kept going for nearly fifteen years.",
+        "body": [
+          "A Mars rover is a robotic vehicle that drives across the surface of Mars. The first was NASA's small Sojourner, which landed in 1997 and roved for a few months.",
+          "The twin rovers Spirit and Opportunity landed in 2004. Opportunity found strong evidence that liquid water once soaked the rocks, and it kept working until a dust storm in 2018.",
+          "Driving on Mars is a robotics problem. Radio signals take several minutes, up to more than twenty, to travel each way, so engineers cannot steer in real time. Rovers use cameras and onboard software to plan safe paths themselves.",
+          "Curiosity landed in 2012 and Perseverance in 2021, carrying the Ingenuity helicopter, the first powered aircraft to fly on another planet. China's Zhurong rover also landed in 2021."
+        ],
+        "points": [
+          "Rovers have explored Mars since Sojourner in 1997.",
+          "Opportunity outlived its planned mission many times over.",
+          "Signal delays force rovers to navigate partly on their own."
+        ],
+        "terms": [
+          {
+            "term": "sol",
+            "plain": "A Martian day, about 40 minutes longer than an Earth day."
+          },
+          {
+            "term": "autonomous navigation",
+            "plain": "A robot choosing its own path without live human control."
+          }
+        ],
+        "next": "How did Ingenuity fly in Mars's very thin air?"
+      }
+    },
+    {
+      "t": "Swarm_robotics",
+      "why": "Many simple robots following local rules to achieve something together.",
+      "brief": {
+        "hook": "In 2014 Harvard researchers got over a thousand tiny robots, each the size of a coin, to arrange themselves into shapes like a star and a letter K.",
+        "body": [
+          "Swarm robotics coordinates large numbers of simple robots. Instead of a central controller, each robot follows a few local rules, reacting to its nearby neighbours.",
+          "The inspiration is social insects. Ants find short paths to food and termites build mounds with no leader or blueprint. The group's behaviour emerges from many small interactions.",
+          "In 2014 a Harvard team led by Radhika Nagpal and Michael Rubenstein used 1,024 cheap Kilobots that self assembled into shapes. Each robot only talked to those near it, yet together they formed the target pattern, slowly.",
+          "Swarms promise robustness: lose a few robots and the group carries on. Ideas include search and rescue, environmental monitoring and drone light shows. Making swarm behaviour reliable outside the lab remains a challenge."
+        ],
+        "points": [
+          "Swarms use many simple robots following local rules.",
+          "Group behaviour emerges without a central leader.",
+          "Losing individual robots does not stop the swarm."
+        ],
+        "terms": [
+          {
+            "term": "emergent behaviour",
+            "plain": "Group patterns arising from simple individual rules."
+          },
+          {
+            "term": "decentralised",
+            "plain": "Without a single central controller."
+          }
+        ],
+        "next": "What can robot swarms learn from how ants find food?"
+      }
+    },
+    {
+      "t": "Powered_exoskeleton",
+      "why": "Wearable robots that add strength or help paralysed people walk.",
+      "brief": {
+        "hook": "One of the first powered exoskeletons, built in the 1960s to multiply a wearer's strength, was so heavy and unstable that it was never safely used as a full suit.",
+        "body": [
+          "A powered exoskeleton is a wearable machine with motors or hydraulics at the joints. It moves with the wearer to add strength, reduce strain or restore movement.",
+          "General Electric's Hardiman project in the late 1960s aimed to let a person lift very heavy loads. The full suit proved too heavy, slow and dangerous, and only parts of it ever worked.",
+          "Medical exoskeletons have had more success. In 2014 US regulators cleared ReWalk, which lets some people with spinal cord injuries stand and walk with crutches. These suits read shifts in posture to decide when to step.",
+          "Lighter, sometimes unpowered, exosuits now help factory and warehouse workers lift and reach overhead with less strain. The hard problems are power supply, weight and moving naturally with the body."
+        ],
+        "points": [
+          "Exoskeletons are wearable machines that assist movement.",
+          "Early military and industrial suits were too heavy to work well.",
+          "Medical exoskeletons help some paralysed people walk."
+        ],
+        "terms": [
+          {
+            "term": "exoskeleton",
+            "plain": "An external frame that supports and moves with the body."
+          },
+          {
+            "term": "spinal cord injury",
+            "plain": "Damage to the spinal cord that can cause paralysis."
+          }
+        ],
+        "next": "Could exoskeletons ever be as easy to wear as clothing?"
+      }
+    },
+    {
+      "t": "R.U.R.",
+      "why": "The 1920 Czech play that gave the world the word robot.",
+      "brief": {
+        "hook": "The word robot comes from a 1920 Czech play, and its robots were not machines of metal but artificial people grown from a kind of synthetic flesh.",
+        "body": [
+          "R.U.R. stands for Rossum's Universal Robots, a play by the Czech writer Karel Čapek. It was published in 1920 and first performed in 1921.",
+          "The word robot comes from the Czech robota, meaning forced labour. Čapek credited his brother Josef, a painter, with suggesting it.",
+          "In the play, a factory mass produces robots as cheap workers. They look human and are made from organic material, closer to what we might call androids or clones than to metal machines.",
+          "The robots eventually rebel and wipe out almost all of humanity. The play was quickly translated and staged around the world, launching the idea of the robot uprising that runs through science fiction to this day."
+        ],
+        "points": [
+          "R.U.R. introduced the word robot in 1920.",
+          "Robot comes from robota, Czech for forced labour.",
+          "Its robots were artificial people who rebel against humanity."
+        ],
+        "terms": [
+          {
+            "term": "android",
+            "plain": "A robot or artificial being designed to look human."
+          }
+        ],
+        "next": "Why do so many robot stories end with machines turning on their makers?"
+      }
+    },
+    {
+      "t": "Actuator",
+      "why": "The muscles of a robot: the parts that turn energy into movement.",
+      "brief": {
+        "hook": "Building a robot's muscles is often harder than building its brain, because nothing matches biological muscle for strength, speed and efficiency together.",
+        "body": [
+          "An actuator is the part of a machine that makes it move. It takes energy, usually electrical, hydraulic or pneumatic, and turns it into motion.",
+          "Electric motors are the most common. They are clean, precise and easy to control, and often use gears to trade speed for force.",
+          "Hydraulic actuators use pressurised fluid and are very strong for their size, which is why diggers and some legged robots use them. Pneumatic actuators use compressed air; they are light and springy but harder to control precisely.",
+          "Choosing actuators shapes everything about a robot: its weight, strength, speed, noise and battery life. Engineers keep searching for artificial muscles that combine the strengths of these types."
+        ],
+        "points": [
+          "Actuators turn energy into motion.",
+          "Electric, hydraulic and pneumatic types each have trade offs.",
+          "Actuator choice shapes a robot's weight, strength and endurance."
+        ],
+        "terms": [
+          {
+            "term": "torque",
+            "plain": "A twisting force, like turning a wrench."
+          },
+          {
+            "term": "gearbox",
+            "plain": "A set of gears that trades speed for force."
+          }
+        ],
+        "next": "Why did Boston Dynamics move Atlas from hydraulic to electric actuators?"
+      }
+    },
+    {
+      "t": "Monte_Carlo_localization",
+      "why": "How a lost robot works out where it is by keeping thousands of guesses.",
+      "brief": {
+        "hook": "A robot that does not know where it is can find itself by holding thousands of guesses at once and keeping only the ones that fit what it sees.",
+        "body": [
+          "Monte Carlo localization lets a robot estimate its position on a known map. It is a type of particle filter, introduced by Dieter Fox, Wolfram Burgard, Frank Dellaert and Sebastian Thrun in 1999.",
+          "The robot scatters many particles across the map, each a guess of where it might be and which way it faces. When it moves, every particle moves the same way, with a little added randomness.",
+          "When the robot senses something, like a wall a metre ahead, each particle is scored by how well that reading fits its guessed spot. Good guesses are copied, poor ones are dropped. Over time the particles cluster around the true position.",
+          "Because it keeps many hypotheses, it can handle uncertainty, such as a corridor that looks the same in several places. With a few extra random particles, it can even recover when a robot is picked up and moved, known as the kidnapped robot problem."
+        ],
+        "points": [
+          "The robot tracks many guesses, called particles, of its position.",
+          "Particles that match sensor readings survive and multiply.",
+          "It can recover from being lost or moved unexpectedly."
+        ],
+        "terms": [
+          {
+            "term": "particle filter",
+            "plain": "Estimating something by tracking many weighted random guesses."
+          },
+          {
+            "term": "localization",
+            "plain": "A robot working out where it is."
+          }
+        ],
+        "next": "How is localization different from building the map at the same time?"
+      }
+    },
+    {
+      "t": "Amazon_Robotics",
+      "why": "Warehouse robots that bring shelves to people instead of people walking to shelves.",
+      "brief": {
+        "hook": "In Amazon's robot warehouses, workers do not walk the aisles; the shelves come to them.",
+        "body": [
+          "Amazon Robotics began as Kiva Systems, founded in 2003 by Mick Mountz with roboticists including Raffaello D'Andrea and Peter Wurman. Mountz had seen how much time warehouse workers spent walking.",
+          "Kiva's idea was goods to person. Squat orange robots slide under portable shelf units, lift them and drive them to a worker at a picking station. Workers stay put, and robots handle the walking.",
+          "The robots navigate using markers on the floor and central software that plans their routes to avoid collisions. Shelves holding popular items can be kept nearer the stations.",
+          "Amazon bought Kiva in 2012 for about 775 million dollars and stopped selling the robots to other companies. It renamed the unit Amazon Robotics and now runs a very large fleet of robots across its warehouses, alongside human workers."
+        ],
+        "points": [
+          "Kiva robots bring shelves to workers rather than the reverse.",
+          "Amazon bought Kiva in 2012 for about 775 million dollars.",
+          "Central software routes huge fleets of robots around warehouses."
+        ],
+        "terms": [
+          {
+            "term": "goods to person",
+            "plain": "A warehouse system that brings items to a stationary worker."
+          },
+          {
+            "term": "fleet management",
+            "plain": "Software that coordinates many robots at once."
+          }
+        ],
+        "next": "Why is picking individual items still hard for robots?"
+      }
+    },
+    {
+      "t": "ASIMO",
+      "why": "Honda's humanoid that made walking robots famous around the world.",
+      "brief": {
+        "hook": "A car company spent decades building a walking, stair climbing humanoid robot, starting with experimental legs in 1986.",
+        "body": [
+          "ASIMO was a humanoid robot made by Honda, unveiled in 2000. It was about the height of a child and could walk, climb stairs and later run.",
+          "Honda began researching walking robots in 1986 with its E series, which were little more than pairs of legs. These led to the P series of larger humanoids and then to ASIMO.",
+          "ASIMO walked using the zero moment point method, carefully keeping its balance point within its feet. Later versions could run, recognise faces and respond to simple voice commands.",
+          "ASIMO became a global ambassador for robotics, appearing at events and museums. Honda ended its development in 2018 and it gave its final regular demonstrations in 2022, but its research fed into Honda's later work on balance and mobility."
+        ],
+        "points": [
+          "ASIMO was Honda's humanoid robot, unveiled in 2000.",
+          "It grew from leg experiments Honda began in 1986.",
+          "It balanced using the zero moment point method."
+        ],
+        "terms": [
+          {
+            "term": "humanoid",
+            "plain": "A robot shaped roughly like a human body."
+          },
+          {
+            "term": "zero moment point",
+            "plain": "The point on the ground where a walking robot's forces balance."
+          }
+        ],
+        "next": "Why do newer humanoids walk so differently from ASIMO?"
+      }
     }
   ]
 }

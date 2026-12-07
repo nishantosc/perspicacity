@@ -146,7 +146,21 @@ async function buildPool() {
 const pool = () => (poolP ||= buildPool());
 
 // "On this day" from Wikipedia: fresh history every day.
+// This day in tech history: one hand-checked entry for every day of the year (data/onthisday.json).
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+let techDayP = null;
+export function techDay(d = new Date()) {
+  const mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
+  return (techDayP ||= fetch('data/onthisday.json').then(r => r.ok ? r.json() : null).catch(() => null)).then(j => {
+    const e = j?.days?.[`${mm}-${dd}`];
+    return e ? { type: 'moment', tday: true, id: `td:${mm}${dd}:${e.year}`, field: e.field || 'history', e: { ...e, when: `${d.getDate()} ${MONTHS[d.getMonth()]}` } } : null;
+  });
+}
 async function onThisDay() {
+  const t = await techDay();
+  return [...(t ? [t] : []), ...await wikiOnThisDay()];
+}
+async function wikiOnThisDay() {
   const d = new Date(), mm = String(d.getMonth() + 1).padStart(2, '0'), dd = String(d.getDate()).padStart(2, '0');
   const key = `pp.otd.${mm}${dd}`;
   try {
@@ -248,11 +262,14 @@ function arrange(all, mode) {
     i++;
   }
   if (mode === 'for') { // today's fact of the moment: a normal card, pinned first until you tap Got it
-    const ms = all.filter(b => b.type === 'moment');
+    const ms = all.filter(b => b.type === 'moment' && b.id.startsWith('tl:'));
     const today = ms.find(b => +b.id.split(':')[2] === Math.floor(Date.now() / 86400000) % ms.length);
     const tfa = out.find(b => b.a?.kind === 'Featured article');
     if (tfa) { out.splice(out.indexOf(tfa), 1); out.splice(Math.min(2, out.length), 0, tfa); }
     if (today && !stateOf(today.id)?.done) { today.pinned = true; const k = out.indexOf(today); if (k >= 0) out.splice(k, 1); out.unshift(today); }
+    // This day in tech sits right after it.
+    const td = out.find(b => b.tday);
+    if (td) { out.splice(out.indexOf(td), 1); out.splice(Math.min(1, out.length), 0, td); }
   }
   return out;
 }
@@ -858,7 +875,7 @@ function render(b, onDone) {
       el = shell(b, 'Flashcard', 'cards', onDone, flip, reveal, h('p', { class: 'muted tiny' }, b.src));
       break;
     }
-    case 'moment': el = shell(b, b.pinned ? 'Fact of the moment' : 'Moment in history', 'hourglass', onDone, h('div', { class: 'bit-year' }, String(b.e.year)), h('p', { class: 'bit-big' }, b.e.title), h('p', { html: md(b.e.text) })); break;
+    case 'moment': el = shell(b, b.tday ? `This day in tech · ${b.e.when}` : b.pinned ? 'Fact of the moment' : 'Moment in history', b.tday ? 'calendar-event' : 'hourglass', onDone, h('div', { class: 'bit-year' }, String(b.e.year)), h('p', { class: 'bit-big' }, b.e.title), h('p', { html: md(b.e.text) }), b.e.url ? h('p', { class: 'small' }, h('a', { href: b.e.url, target: '_blank', rel: 'noopener' }, icon('external-link'), ' Read more')) : null); break;
     case 'otd': {
       const p = b.e.pages?.[0];
       el = shell(b, 'On this day', 'calendar-event', onDone, h('div', { class: 'bit-year' }, String(b.e.year)),

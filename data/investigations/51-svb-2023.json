@@ -1,0 +1,65 @@
+{
+  "id": "svb-2023",
+  "n": 51,
+  "date": "8 to 12 March 2023",
+  "title": "Silicon Valley Bank: a run at internet speed",
+  "field": "finance",
+  "hook": "The 16th-largest bank in America lost $42 billion of deposits in a single day and was shut down 48 hours after announcing a plan to raise money.",
+  "setting": [
+    "Silicon Valley Bank (SVB) was the bank of the tech world. Roughly half of US venture-backed start-ups banked there, along with their founders and the venture capital funds that backed them. By the end of 2022 it had about $209 billion of assets, making it the 16th-largest bank in the United States.",
+    "During the start-up boom of 2020 and 2021, money poured in. Deposits roughly doubled in a year, from $62 billion in March 2020 to $124 billion in March 2021, and kept growing. A bank has to put deposits to work, and loan demand did not grow nearly as fast, so SVB bought a huge portfolio of bonds, mostly long-term US government and mortgage bonds, which are very safe from default.",
+    "Its customers were unusual. Most kept far more than the $250,000 that US deposit insurance protects, and they all knew each other, talked in the same group chats and listened to the same handful of investors."
+  ],
+  "timeline": [
+    { "t": "2020-2021", "text": "Deposits surge. SVB invests much of the money in long-dated bonds at the low interest rates of the time." },
+    { "t": "Mar 2022", "text": "The Federal Reserve starts raising interest rates quickly to fight inflation. Prices of existing low-rate bonds fall." },
+    { "t": "Apr 2022", "text": "SVB's chief risk officer steps down. The post stays empty until January 2023." },
+    { "t": "End 2022", "text": "Unrealised losses on bonds SVB plans to hold to maturity exceed $15 billion, close to the bank's total equity of about $16 billion. Start-ups, raising less money, are drawing down deposits." },
+    { "t": "8 Mar 2023", "text": "SVB announces it has sold about $21 billion of bonds at a loss of about $1.8 billion and plans to raise $2.25 billion of new capital." },
+    { "t": "9 Mar 2023", "text": "Venture investors tell their companies to pull money out. Customers withdraw $42 billion in a day; more is queued for the next morning." },
+    { "t": "10 Mar 2023", "text": "California regulators close SVB and hand it to the FDIC. It is the second-largest bank failure in US history at the time." },
+    { "t": "12 Mar 2023", "text": "Regulators promise to protect all SVB deposits, including uninsured ones, and the Fed launches an emergency lending programme. Signature Bank is closed the same day." },
+    { "t": "26 Mar 2023", "text": "First Citizens BancShares agrees to buy SVB's deposits and loans." }
+  ],
+  "clues": [
+    "SVB's problem bonds were not risky in the usual sense: the US government and its agencies were always going to pay them back in full.",
+    "When interest rates rise, older bonds paying low rates become worth less if you have to sell them before they mature.",
+    "Most of SVB's deposits were above the $250,000 insurance limit, so those depositors could lose money if the bank failed.",
+    "SVB's depositors were concentrated in one industry and closely connected; many took advice from the same venture capital firms.",
+    "Customers could move millions of dollars from their phones in minutes, at any hour."
+  ],
+  "question": "What caused Silicon Valley Bank to fail so fast?",
+  "options": [
+    { "text": "Its start-up customers defaulted on their loans", "correct": false, "feedback": "Loan losses were not the issue. SVB's losses came from safe bonds that had fallen in value as interest rates rose." },
+    { "text": "It invested in risky crypto assets", "correct": false, "feedback": "That was a different bank's story. SVB's portfolio was mostly government-backed bonds." },
+    { "text": "Long-term bonds lost value as rates rose, and a concentrated base of uninsured depositors ran the moment that loss became visible", "correct": true, "feedback": "Yes. Interest rate risk created a hidden hole, and flighty, uninsured, closely connected deposits turned it into a lightning-fast bank run." },
+    { "text": "A fraud by its executives", "correct": false, "feedback": "No fraud caused the collapse. It was a failure of basic risk management, visible in public filings." }
+  ],
+  "reveal": [
+    "Banks borrow short and lend long: deposits can leave any day, while loans and bonds pay back over years. SVB took this to an extreme. It put a flood of 2020-21 deposits into long-term bonds paying little more than 1-2%. When the Fed raised rates fast in 2022, new bonds paid much more, so SVB's old ones were worth far less on the market. Because SVB classed most of them as 'held to maturity', its accounts did not have to show the loss, but anyone reading the notes could see it was roughly as big as the bank's whole capital.",
+    "At the same time, start-ups were raising less money and burning their cash, so deposits drained. On 8 March SVB sold bonds to raise cash, locking in a $1.8 billion loss, and said it needed new capital. To its depositors, that read as: the bank is in trouble.",
+    "What followed was one of the fastest bank runs ever recorded. Because most deposits were uninsured, the rational move for each depositor was to get out first. Because they were connected, the panic spread through group chats and investor calls within hours, and online banking let them act instantly. $42 billion left on 9 March, and the bank was closed the next morning.",
+    "Regulators feared runs at other banks, so on 12 March they guaranteed all SVB and Signature deposits and created a lending facility for banks holding underwater bonds. The Fed's own review later criticised both SVB's management and its supervisors for not acting on clear warning signs."
+  ],
+  "lessons": [
+    "Safe from default is not the same as safe: interest rate risk can be just as deadly.",
+    "Match how long your money is tied up to how quickly it can be asked for back.",
+    "Concentrated, uninsured, connected depositors can run in hours, not weeks.",
+    "Accounting choices can hide a loss on paper, but not from people who read the footnotes."
+  ],
+  "impact": "About $209 billion in assets; the largest US bank failure since 2008 and a weekend of emergency action to stop runs spreading.",
+  "sources": [
+    { "title": "Collapse of Silicon Valley Bank (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank" },
+    { "title": "Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank (April 2023)", "url": "https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf" }
+  ],
+  "recall": [
+    { "q": "Why did SVB's government bonds lose value?", "options": ["The US government defaulted", "Interest rates rose, making older low-rate bonds worth less", "They were counterfeit", "SVB lost the paperwork"], "answer": 1, "why": "When new bonds pay more, existing low-rate bonds are worth less if sold early." },
+    { "q": "Why did SVB's depositors run so quickly?", "options": ["Most were uninsured, connected and could move money instantly", "The bank closed its branches", "The Fed told them to", "Interest on deposits was cut"], "answer": 0, "why": "Uninsured depositors had every reason to leave first, and the news spread through tight networks in hours." },
+    { "q": "What triggered the run on 9 March?", "options": ["A cyber attack", "A CEO resignation", "SVB announcing a loss on bond sales and a plan to raise capital", "A credit-rating upgrade"], "answer": 2, "why": "The announcement made the hidden loss real and signalled the bank needed help." }
+  ],
+  "cards": [
+    { "front": "SVB in one line", "back": "A bank put a deposit boom into long-term bonds, lost value when rates rose, and suffered a $42 billion one-day run by uninsured tech depositors in March 2023." },
+    { "front": "What is interest rate risk?", "back": "The risk that rising rates reduce the value of assets locked in at old, lower rates. It hurts even bonds that will certainly be repaid." },
+    { "front": "Why is deposit insurance a run-stopper?", "back": "Insured depositors know they'll get their money back, so they have no reason to rush. Uninsured depositors do, and that rush can sink a bank." }
+  ]
+}

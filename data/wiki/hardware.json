@@ -298,6 +298,586 @@
         ],
         "next": "How do chipmakers today fix bugs after chips have shipped, using microcode updates?"
       }
+    },
+    {
+      "t": "Moore's_law",
+      "why": "The prediction that set the pace of the whole computer industry for fifty years.",
+      "brief": {
+        "hook": "A forecast in a 1965 magazine article, drawn from just a handful of data points, ended up steering a trillion dollar industry for half a century.",
+        "body": [
+          "Moore's law is the observation that the number of transistors on a chip doubles roughly every two years. It is not a law of nature. It is a trend, and for decades a target.",
+          "Gordon Moore, then at Fairchild Semiconductor, wrote in 1965 that the number of components on a chip had been doubling every year and would likely keep doing so for a decade. In 1975 he revised the pace to a doubling every two years. Three years after the first article he co-founded Intel.",
+          "The trend held so long partly because the industry treated it as a plan. Chipmakers, toolmakers and designers lined up their roadmaps to hit the next doubling on time, so the prediction helped make itself come true.",
+          "The surprise is how much of modern life rests on it. Cheap phones, cloud computing and modern AI all depend on decades of shrinking transistors. In recent years the doubling has slowed and become far more expensive, and engineers now get gains from new tricks such as stacking chips and splitting them into chiplets."
+        ],
+        "points": [
+          "Moore's law says transistor counts double about every two years.",
+          "It is an industry trend and target, not a law of physics.",
+          "The pace has slowed as transistors approach atomic sizes."
+        ],
+        "terms": [
+          {
+            "term": "transistor count",
+            "plain": "How many transistors fit on a single chip."
+          },
+          {
+            "term": "roadmap",
+            "plain": "A shared industry plan for what technology should arrive when."
+          }
+        ],
+        "next": "If Moore's law is ending, where will the next big gains in computing come from?"
+      }
+    },
+    {
+      "t": "Integrated_circuit",
+      "why": "The leap from wiring parts by hand to printing whole circuits on one chip.",
+      "brief": {
+        "hook": "The first integrated circuit was built in the summer of 1958 by a new engineer who had to stay at work because he had not yet earned any holiday.",
+        "body": [
+          "An integrated circuit, or chip, puts many electronic parts, such as transistors, resistors and the wires between them, onto one small piece of semiconductor. Before it, each part was made separately and joined by hand.",
+          "By the late 1950s engineers faced what was called the tyranny of numbers. Bigger circuits needed thousands of hand soldered connections, and every joint was a chance for failure. Making everything from one piece of material solved this.",
+          "Jack Kilby at Texas Instruments built a working chip from germanium in 1958 while most of his colleagues were on vacation. Months later Robert Noyce at Fairchild Semiconductor designed a silicon version using the planar process, with flat layers and wiring printed on top. Noyce's approach is the one industry adopted.",
+          "Kilby received the Nobel Prize in Physics in 2000. Noyce had died in 1990, and Nobel prizes are not awarded after death, so the honour went to only one of the two inventors."
+        ],
+        "points": [
+          "An integrated circuit puts a whole circuit on one piece of semiconductor.",
+          "Kilby and Noyce invented it independently around 1958 and 1959.",
+          "Noyce's flat silicon design became the basis for modern chips."
+        ],
+        "terms": [
+          {
+            "term": "tyranny of numbers",
+            "plain": "The problem that big circuits needed too many hand made connections to be reliable."
+          },
+          {
+            "term": "planar process",
+            "plain": "Building a chip as flat layers on silicon, so parts and wiring can be printed."
+          }
+        ],
+        "next": "How did printing circuits with light let chips shrink so fast?"
+      }
+    },
+    {
+      "t": "Dynamic_random-access_memory",
+      "why": "Your computer's main memory, and why it forgets unless constantly reminded.",
+      "brief": {
+        "hook": "Your computer's main memory is always forgetting, and it has to rewrite every single bit many times a second just to keep it.",
+        "body": [
+          "DRAM is the main working memory in computers and phones. Each bit is stored as a tiny electric charge in a capacitor, guarded by a single transistor. Charged means one, empty means zero.",
+          "The catch is that the charge leaks away within fractions of a second. So the memory chip constantly reads and rewrites every row, a process called refresh. Turn off the power and everything is lost, which is why it is called volatile memory.",
+          "Robert Dennard at IBM invented the one transistor memory cell in the late 1960s. Its simplicity let memory makers pack in huge numbers of bits cheaply. Intel's 1103, released in 1970, was the first commercially successful DRAM chip.",
+          "Cells are now packed so tightly that they can disturb each other. In 2014 researchers showed that hammering one row with rapid reads could flip bits in neighbouring rows. This flaw, called Rowhammer, was later turned into real security attacks."
+        ],
+        "points": [
+          "DRAM stores each bit as charge in a tiny capacitor.",
+          "The charge leaks, so the chip must refresh every bit constantly.",
+          "Dense packing makes cells vulnerable to Rowhammer bit flips."
+        ],
+        "terms": [
+          {
+            "term": "capacitor",
+            "plain": "A tiny component that stores electric charge."
+          },
+          {
+            "term": "volatile",
+            "plain": "Memory that loses its contents when power is cut."
+          }
+        ],
+        "next": "Why is memory speed, not processor speed, often the real bottleneck?"
+      }
+    },
+    {
+      "t": "Flash_memory",
+      "why": "The memory in phones, USB sticks and SSDs that remembers without power.",
+      "brief": {
+        "hook": "Flash memory got its name because erasing it reminded one engineer of a camera flash.",
+        "body": [
+          "Flash memory stores data without needing power. It is inside phones, memory cards, USB sticks and solid state drives.",
+          "Each cell is a transistor with an extra layer that can trap electric charge, surrounded by insulation. To write, electrons are pushed through the insulation using quantum tunnelling. Trapped charge stays put for years, which changes how easily the transistor switches and so stores a bit.",
+          "Fujio Masuoka invented it at Toshiba in the early 1980s. A colleague suggested the name flash because a whole block could be erased at once. Masuoka later sued Toshiba over his reward for the invention, and the case was settled.",
+          "Flash has a weakness: each cell can only be written and erased a limited number of times before the insulation wears out. Drives hide this with wear levelling, spreading writes evenly so no single cell dies early."
+        ],
+        "points": [
+          "Flash keeps data without power by trapping charge in each cell.",
+          "It was invented at Toshiba by Fujio Masuoka in the early 1980s.",
+          "Cells wear out, so drives spread writes around with wear levelling."
+        ],
+        "terms": [
+          {
+            "term": "non-volatile",
+            "plain": "Memory that keeps its data when the power is off."
+          },
+          {
+            "term": "wear levelling",
+            "plain": "Spreading writes evenly so no part of the drive wears out first."
+          }
+        ],
+        "next": "How do solid state drives pack several bits into a single cell?"
+      }
+    },
+    {
+      "t": "Graphics_processing_unit",
+      "why": "Chips built for video games that turned out to power modern AI.",
+      "brief": {
+        "hook": "Chips designed to draw explosions in video games turned out to be exactly what artificial intelligence needed.",
+        "body": [
+          "A GPU is a processor built to do many simple calculations at the same time. A normal CPU has a few powerful cores; a GPU has thousands of small ones working in parallel.",
+          "This design came from graphics. Every frame of a game means working out colours for millions of pixels, and each pixel can be computed mostly on its own. Nvidia marketed its GeForce 256 in 1999 as the world's first GPU.",
+          "Researchers noticed that the same parallel power suited science and maths. In 2006 Nvidia launched CUDA, which let programmers use GPUs for general computing, not just graphics.",
+          "The turning point came in 2012, when the AlexNet image recognition network was trained on two gaming GPUs and crushed its rivals. Training neural networks is mostly multiplying huge grids of numbers, a perfect fit. GPUs became the engine of the AI boom."
+        ],
+        "points": [
+          "GPUs use thousands of small cores to compute in parallel.",
+          "They were built for graphics, where each pixel can be worked on separately.",
+          "Their parallel maths made them the workhorse of modern AI."
+        ],
+        "terms": [
+          {
+            "term": "parallel computing",
+            "plain": "Doing many calculations at the same time instead of one after another."
+          },
+          {
+            "term": "CUDA",
+            "plain": "Nvidia's platform for running general programs on its GPUs."
+          }
+        ],
+        "next": "Why do AI companies now design their own chips instead of only buying GPUs?"
+      }
+    },
+    {
+      "t": "RISC-V",
+      "why": "A free, open chip instruction set that anyone can build on.",
+      "brief": {
+        "hook": "Most chip instruction sets are guarded and licensed for fees, but this one is free for anyone, and it began as a university project.",
+        "body": [
+          "An instruction set architecture is the list of basic commands a processor understands, such as add, load and jump. It is the contract between software and hardware. The big ones, like x86 and ARM, are owned by companies.",
+          "RISC-V started at the University of California, Berkeley in 2010. Researchers wanted a clean, simple instruction set for teaching and research that nobody could lock away. The V marks it as Berkeley's fifth RISC design.",
+          "It is open: anyone can design and sell a RISC-V chip without paying licence fees. The standard is managed by a non-profit, RISC-V International, which moved its base to Switzerland in 2020.",
+          "RISC-V is modular. A small core set of instructions is required, and optional extensions add features like floating point maths. It has spread fastest in small embedded chips, such as controllers inside storage drives and gadgets, and is growing into bigger processors."
+        ],
+        "points": [
+          "RISC-V is an open instruction set anyone can use without licence fees.",
+          "It began at UC Berkeley in 2010.",
+          "Its modular design lets chips include only the features they need."
+        ],
+        "terms": [
+          {
+            "term": "instruction set architecture",
+            "plain": "The basic commands a processor understands; the contract between software and hardware."
+          },
+          {
+            "term": "embedded chip",
+            "plain": "A processor built into a device to do a fixed job."
+          }
+        ],
+        "next": "Could an open instruction set ever challenge ARM in phones?"
+      }
+    },
+    {
+      "t": "Field-programmable_gate_array",
+      "why": "A chip whose circuits you can rewire after it leaves the factory.",
+      "brief": {
+        "hook": "Most chips are frozen forever once made, but this one can be rewired into a different circuit in seconds.",
+        "body": [
+          "A field programmable gate array, or FPGA, is a chip full of small logic blocks and a mesh of switchable wires between them. Loading a configuration file connects them into whatever digital circuit you want.",
+          "The name means it can be programmed in the field, after manufacture, rather than at the factory. You can fix a bug or change the design by loading a new configuration.",
+          "Xilinx released the first commercially successful FPGA in 1985. Today FPGAs are used to prototype chips before expensive manufacturing, in telecom gear, in scientific instruments and by trading firms chasing tiny speed advantages.",
+          "The trade off: an FPGA is slower, larger and more power hungry than a custom chip doing the same job. But it costs far less to get started, so it wins when volumes are small or the design keeps changing."
+        ],
+        "points": [
+          "An FPGA is a chip whose circuit can be reconfigured after manufacture.",
+          "It is popular for prototyping and low volume, fast changing designs.",
+          "It is less efficient than a custom chip but far cheaper to start with."
+        ],
+        "terms": [
+          {
+            "term": "logic block",
+            "plain": "A small unit that can be set to perform a simple digital function."
+          },
+          {
+            "term": "ASIC",
+            "plain": "A custom chip designed for one specific job."
+          }
+        ],
+        "next": "When does it make sense to turn an FPGA design into a custom chip?"
+      }
+    },
+    {
+      "t": "Heat_sink",
+      "why": "The finned metal block that lets processors run without cooking themselves.",
+      "brief": {
+        "hook": "Almost every bit of electricity a processor uses ends up as heat, and getting rid of it now limits how fast chips can run.",
+        "body": [
+          "A heat sink is a block of metal, usually with many thin fins, that carries heat away from a hot component and passes it to the air. The fins add surface area, which is what lets heat escape.",
+          "Aluminium is common because it is light and cheap. Copper conducts heat better but is heavier and costs more. Many coolers add heat pipes, sealed tubes where a liquid boils at the hot end and condenses at the cool end, moving heat very quickly.",
+          "Even polished metal surfaces are rough at a microscopic level, leaving tiny air gaps that block heat. Thermal paste fills those gaps between the chip and the heat sink.",
+          "Cooling matters more than ever. Since Dennard scaling broke down in the mid 2000s, shrinking transistors no longer reduces power density for free. Chips can have more transistors than they can safely switch on at once, so heat, not size, often sets the limit."
+        ],
+        "points": [
+          "Heat sinks move heat from a chip into the air through many fins.",
+          "Thermal paste fills microscopic gaps between chip and metal.",
+          "Heat is now a main limit on how fast chips can run."
+        ],
+        "terms": [
+          {
+            "term": "heat pipe",
+            "plain": "A sealed tube where a liquid evaporates and condenses to carry heat fast."
+          },
+          {
+            "term": "thermal paste",
+            "plain": "A compound that fills tiny gaps so heat flows from chip to cooler."
+          }
+        ],
+        "next": "Why are data centres moving to liquid cooling for AI chips?"
+      }
+    },
+    {
+      "t": "Von_Neumann_architecture",
+      "why": "The basic design of almost every computer, from a 1945 report.",
+      "brief": {
+        "hook": "The blueprint for nearly every computer comes from a 1945 draft report that carried only one man's name, though others helped shape the ideas.",
+        "body": [
+          "The von Neumann architecture is a computer design where the program and the data live in the same memory. A processor fetches instructions from memory one by one, then carries them out.",
+          "Earlier machines were often programmed by rewiring cables and setting switches. Storing the program in memory meant you could change what the computer did just by loading new instructions.",
+          "The idea was set out in the First Draft of a Report on the EDVAC, written by mathematician John von Neumann in 1945. It drew on discussions with J. Presper Eckert and John Mauchly, who built ENIAC. The draft circulated with only von Neumann's name on it, which upset them and complicated their patent hopes.",
+          "The design has a built in weakness. Instructions and data share one path to memory, and processors are much faster than memory. John Backus named this the von Neumann bottleneck in 1977. Caches and many other tricks exist mainly to work around it."
+        ],
+        "points": [
+          "Programs and data share the same memory in this design.",
+          "It was described in von Neumann's 1945 EDVAC report.",
+          "The shared path to memory creates the von Neumann bottleneck."
+        ],
+        "terms": [
+          {
+            "term": "stored program",
+            "plain": "Keeping a computer's instructions in memory so they can be changed easily."
+          },
+          {
+            "term": "von Neumann bottleneck",
+            "plain": "The speed limit caused by a processor waiting on memory."
+          }
+        ],
+        "next": "How do CPU caches hide the gap between fast processors and slow memory?"
+      }
+    },
+    {
+      "t": "CPU_cache",
+      "why": "The small, fast memory that keeps processors from waiting around.",
+      "brief": {
+        "hook": "A modern processor would spend most of its time idle if not for a few megabytes of memory sitting right next to it.",
+        "body": [
+          "A CPU cache is a small, very fast memory built into the processor. It keeps copies of data the processor has used recently or is likely to use soon.",
+          "The reason is speed. Fetching data from main memory can take around a hundred nanoseconds, while a processor can do a basic step in a fraction of one. Without a cache it would spend hundreds of steps waiting each time.",
+          "Caches work because programs are predictable. Data used once is often used again soon, and data next to it is often used next. So the cache keeps recent data and loads it in small chunks called cache lines.",
+          "Modern chips have levels. Level 1 is tiny and fastest, sitting beside each core. Level 2 is larger and a bit slower, and level 3 is bigger still and often shared between cores. Writing code that uses the cache well can speed a program up many times over."
+        ],
+        "points": [
+          "A cache keeps recently used data close to the processor.",
+          "It works because programs tend to reuse nearby data.",
+          "Caches come in levels, from tiny and fast to larger and slower."
+        ],
+        "terms": [
+          {
+            "term": "cache line",
+            "plain": "The fixed size chunk of memory a cache loads at once."
+          },
+          {
+            "term": "locality",
+            "plain": "The habit of programs to reuse recent and nearby data."
+          }
+        ],
+        "next": "How did the Spectre attack use the cache to leak secrets?"
+      }
+    },
+    {
+      "t": "Reduced_instruction_set_computer",
+      "why": "The design idea behind ARM chips and nearly every phone processor.",
+      "brief": {
+        "hook": "The way to make a faster processor, it turned out, was to have it do less with each instruction.",
+        "body": [
+          "RISC stands for reduced instruction set computer. The idea is to give a processor a small set of simple, uniform instructions that each run quickly, rather than many complex ones.",
+          "In the 1970s, chips were often designed with rich, complicated instructions to make programming easier. Researchers found that compilers rarely used the fancy ones. Simple instructions were easier to pipeline, so the chip could work on several at once.",
+          "John Cocke's 801 project at IBM explored the idea first. In the early 1980s, David Patterson's team at Berkeley and John Hennessy's at Stanford built influential RISC chips. Hennessy and Patterson shared the 2018 Turing Award for this work.",
+          "RISC ideas won widely. ARM processors, which follow RISC principles, run nearly every smartphone. Even Intel and AMD chips, built for the older x86 instruction set, translate complex instructions into simpler internal steps."
+        ],
+        "points": [
+          "RISC uses a small set of simple, fast instructions.",
+          "Simple instructions made pipelining much easier.",
+          "ARM, inside most phones, is built on RISC principles."
+        ],
+        "terms": [
+          {
+            "term": "compiler",
+            "plain": "A program that turns human written code into machine instructions."
+          },
+          {
+            "term": "pipelining",
+            "plain": "Overlapping the steps of several instructions, like an assembly line."
+          }
+        ],
+        "next": "Why did Apple move its Mac computers from Intel chips to its own ARM designs?"
+      }
+    },
+    {
+      "t": "Spectre_(security_vulnerability)",
+      "why": "A flaw in how nearly every modern processor speeds itself up.",
+      "brief": {
+        "hook": "A trick that made processors faster for two decades turned out to leak secrets, and the flaw was named after a ghost because it would haunt us for a long time.",
+        "body": [
+          "Spectre is a family of security flaws made public in January 2018, alongside a related flaw called Meltdown. It affected processors from Intel, AMD and ARM, so it reached almost every computer and phone.",
+          "Modern chips use speculative execution. Rather than wait to learn which way a program will go, the processor guesses and runs ahead. If it guessed wrong, it throws away the results. Spectre showed the work is not fully thrown away.",
+          "An attacker tricks the processor into speculatively reading secret data. The results are discarded, but the data leaves traces in the cache. By timing how long memory reads take, the attacker can work out what the secret was.",
+          "Researchers including Jann Horn at Google Project Zero and Paul Kocher found it independently. The name comes from speculative execution, and its creators said it would haunt the industry for a long time. Fixes came as software patches and changed chip designs, often costing some speed."
+        ],
+        "points": [
+          "Spectre abuses speculative execution, a core speed trick.",
+          "Secret data leaks through cache timing side channels.",
+          "Fixes required both software patches and new chip designs."
+        ],
+        "terms": [
+          {
+            "term": "speculative execution",
+            "plain": "A processor running ahead on a guess before knowing it is needed."
+          },
+          {
+            "term": "side channel",
+            "plain": "Leaking information through effects like timing rather than direct access."
+          }
+        ],
+        "next": "Can speed and security ever be fully reconciled in processor design?"
+      }
+    },
+    {
+      "t": "Wafer_(electronics)",
+      "why": "The thin disc of ultra pure silicon that every chip starts life on.",
+      "brief": {
+        "hook": "Chips start as slices of silicon so pure that impurities are measured in parts per billion, cut from a single giant crystal.",
+        "body": [
+          "A wafer is a thin, round slice of semiconductor, usually silicon, on which chips are built. Hundreds of chips can be made side by side on one wafer, then cut apart.",
+          "It starts with a single crystal. In the Czochralski process, a small seed crystal is dipped into molten silicon and slowly pulled up while turning. Atoms line up behind it, forming a large cylinder called an ingot, with every atom in the same crystal pattern.",
+          "The ingot is sliced into discs and polished until extremely flat. Leading factories use wafers 300 millimetres across, about the size of a dinner plate.",
+          "Bigger wafers lower the cost per chip, but switching sizes means replacing a whole industry's machines. A planned move to 450 millimetre wafers was largely shelved, because the cost of new equipment outweighed the savings."
+        ],
+        "points": [
+          "Chips are built side by side on thin slices of pure silicon.",
+          "The silicon is grown as one large crystal before slicing.",
+          "Leading fabs use 300 millimetre wafers."
+        ],
+        "terms": [
+          {
+            "term": "ingot",
+            "plain": "A large single crystal cylinder of silicon before it is sliced."
+          },
+          {
+            "term": "yield",
+            "plain": "The share of chips on a wafer that work correctly."
+          }
+        ],
+        "next": "Why does a single speck of dust matter so much on a wafer?"
+      }
+    },
+    {
+      "t": "TSMC",
+      "why": "The Taiwanese company that manufactures most of the world's most advanced chips.",
+      "brief": {
+        "hook": "The company that makes most of the world's most advanced chips designs almost none of its own.",
+        "body": [
+          "TSMC, the Taiwan Semiconductor Manufacturing Company, is the world's largest contract chipmaker. Companies like Apple, Nvidia and AMD design chips, then pay TSMC to manufacture them.",
+          "It was founded in 1987 by Morris Chang, who had spent decades at Texas Instruments, with backing from the Taiwanese government. He started it in his mid fifties.",
+          "Chang's bet was the pure play foundry: a factory that only makes chips for others and never competes with its customers. Before this, most chip companies had to build their own very expensive factories. TSMC made it possible to start a chip company with only designers, known as a fabless company.",
+          "The model worked spectacularly. TSMC now produces most of the world's leading edge chips. That concentration on one island has made it central to debates about supply chains and geopolitics."
+        ],
+        "points": [
+          "TSMC manufactures chips designed by other companies.",
+          "Morris Chang founded it in 1987 with Taiwanese government support.",
+          "Its foundry model made fabless chip companies possible."
+        ],
+        "terms": [
+          {
+            "term": "foundry",
+            "plain": "A factory that manufactures chips designed by other companies."
+          },
+          {
+            "term": "fabless",
+            "plain": "A chip company that designs chips but has no factory of its own."
+          }
+        ],
+        "next": "Why is building a leading edge chip factory so hard to copy elsewhere?"
+      }
+    },
+    {
+      "t": "Intel_4004",
+      "why": "The first commercially sold microprocessor, born from a calculator deal.",
+      "brief": {
+        "hook": "The first commercially sold microprocessor was designed for a Japanese calculator company, and Intel had to buy back the rights to sell it.",
+        "body": [
+          "The Intel 4004, released in 1971, put a computer's entire central processor on one chip. It had about 2,300 transistors and worked with 4 bits of data at a time.",
+          "It began as a custom order. The Japanese company Busicom asked Intel to build a set of chips for its calculators. Ted Hoff and Stanley Mazor proposed a general purpose processor instead, and Federico Faggin, working with Busicom's Masatoshi Shima, did the detailed design.",
+          "Busicom originally held exclusive rights. Intel negotiated them back, partly in exchange for lower prices, so it could sell the chip to anyone. That deal opened the door to Intel's future in processors.",
+          "Faggin etched his initials, F.F., onto the chip. Within a decade microprocessors were in personal computers, and the 4004's descendants would come to dominate computing."
+        ],
+        "points": [
+          "The 4004 put a whole processor on one chip in 1971.",
+          "It was built for Busicom's calculators.",
+          "Intel bought back the rights so it could sell it widely."
+        ],
+        "terms": [
+          {
+            "term": "microprocessor",
+            "plain": "A computer's central processing unit on a single chip."
+          },
+          {
+            "term": "4-bit",
+            "plain": "Handling data in chunks of four binary digits at a time."
+          }
+        ],
+        "next": "How did Intel go from memory chips to dominating PC processors?"
+      }
+    },
+    {
+      "t": "Application-specific_integrated_circuit",
+      "why": "Custom chips that do one job far better than general processors.",
+      "brief": {
+        "hook": "In Bitcoin mining, general purpose computers were wiped out within a few years by chips that can do exactly one thing.",
+        "body": [
+          "An ASIC, or application specific integrated circuit, is a chip designed for one particular job. A general processor can run any program; an ASIC trades that flexibility for speed and efficiency.",
+          "Because every transistor serves the one task, an ASIC can be many times faster and use far less power than a general chip doing the same work.",
+          "The downside is cost and rigidity. Designing a modern ASIC can cost a fortune before the first chip is made, and once made it cannot be changed. They pay off only when the task is fixed and the volume is large.",
+          "Bitcoin shows the pattern. Mining started on ordinary processors, moved to GPUs, and then from 2013 to dedicated ASICs that only compute Bitcoin's hash function. Google's Tensor Processing Units and the chips that decode video in phones are other examples."
+        ],
+        "points": [
+          "An ASIC is a chip built for one specific task.",
+          "It is far faster and more efficient than a general processor at that task.",
+          "It is costly to design and cannot be changed after manufacture."
+        ],
+        "terms": [
+          {
+            "term": "general purpose processor",
+            "plain": "A chip that can run any program, like a CPU."
+          },
+          {
+            "term": "hash function",
+            "plain": "A calculation that turns data into a fixed size fingerprint."
+          }
+        ],
+        "next": "When should a company build its own chip rather than buy one?"
+      }
+    },
+    {
+      "t": "Hard_disk_drive",
+      "why": "Spinning magnetic platters that stored most of the world's data for decades.",
+      "brief": {
+        "hook": "The first hard drive weighed about a tonne and held roughly the data of one photo from a modern phone.",
+        "body": [
+          "A hard disk drive stores data magnetically on spinning metal or glass platters. A read and write head, on a moving arm, flips tiny magnetic regions to record ones and zeros.",
+          "IBM shipped the first one in 1956, as part of its RAMAC computer. The IBM 350 used fifty large platters, stood about as tall as a person and stored about 3.75 megabytes.",
+          "The head never touches the platter. It flies on a thin cushion of air created by the spinning disc, only nanometres above the surface. A speck of dust or a sharp knock can cause a head crash that destroys data.",
+          "Solid state drives, built from flash memory, have replaced hard drives in most laptops because they are faster and have no moving parts. But hard drives remain cheaper per gigabyte, so data centres still use them for vast amounts of storage."
+        ],
+        "points": [
+          "Hard drives store data magnetically on spinning platters.",
+          "IBM's first drive in 1956 held about 3.75 megabytes.",
+          "They are still used where cheap bulk storage matters."
+        ],
+        "terms": [
+          {
+            "term": "platter",
+            "plain": "A spinning disc coated with magnetic material that holds the data."
+          },
+          {
+            "term": "head crash",
+            "plain": "When the read head touches the spinning platter and damages it."
+          }
+        ],
+        "next": "Will solid state drives ever fully replace spinning disks?"
+      }
+    },
+    {
+      "t": "Branch_predictor",
+      "why": "The part of a processor that constantly guesses where your program is going.",
+      "brief": {
+        "hook": "Your processor is constantly guessing what your program will do next, and it is usually right well over nine times in ten.",
+        "body": [
+          "Programs are full of branches, points where the code goes one way or another, like an if statement. A processor has to know which way it goes before it can fetch the next instructions.",
+          "Modern processors are pipelined: many instructions are in progress at once, like cars on an assembly line. Waiting to find out each branch's result would stall the line. So the processor predicts the outcome and keeps going.",
+          "A branch predictor learns from history. If a loop has gone round many times, it probably will again. Modern predictors track patterns across many branches and are highly accurate.",
+          "When the guess is wrong, the processor throws away the work and restarts on the right path, wasting many cycles. Speculative work on wrong guesses also turned out to be the root of the Spectre security flaw."
+        ],
+        "points": [
+          "Branch predictors guess which way code will go before it is known.",
+          "Good predictions keep the processor's pipeline full.",
+          "Wrong guesses waste work and can leak data, as Spectre showed."
+        ],
+        "terms": [
+          {
+            "term": "branch",
+            "plain": "A point where a program chooses between two paths."
+          },
+          {
+            "term": "misprediction",
+            "plain": "A wrong guess that forces the processor to throw work away."
+          }
+        ],
+        "next": "Why does sorted data sometimes make the same code run much faster?"
+      }
+    },
+    {
+      "t": "Tensor_Processing_Unit",
+      "why": "Google's custom AI chip, built because ordinary chips could not keep up.",
+      "brief": {
+        "hook": "The AlphaGo program that beat Lee Sedol at Go in 2016 ran on a secret Google chip that the world learned about that same year.",
+        "body": [
+          "A Tensor Processing Unit, or TPU, is a chip Google designed specifically for neural networks. It is an ASIC: built for one kind of work rather than general computing.",
+          "Google began using TPUs in its data centres in 2015 and revealed them in 2016. Its engineers had worried that if people used features like voice search heavily, running the neural networks on ordinary chips would need far more data centres.",
+          "Neural networks mostly multiply large grids of numbers. The TPU is built around a systolic array, a grid of simple units that pass numbers to their neighbours, doing many multiplications in a steady rhythm. The first TPU also used lower precision numbers, which are cheaper and good enough for AI.",
+          "Later TPU generations handle training as well as running models and are linked into large pods. Google uses them for its own models and rents them to cloud customers, as an alternative to Nvidia GPUs."
+        ],
+        "points": [
+          "TPUs are custom Google chips for neural network maths.",
+          "They were used internally from 2015 and revealed in 2016.",
+          "They rely on systolic arrays and lower precision numbers."
+        ],
+        "terms": [
+          {
+            "term": "systolic array",
+            "plain": "A grid of simple processors passing data along in rhythm."
+          },
+          {
+            "term": "precision",
+            "plain": "How many digits a number keeps; less precision is cheaper to compute."
+          }
+        ],
+        "next": "Will custom AI chips eventually beat general purpose GPUs?"
+      }
+    },
+    {
+      "t": "Cleanroom",
+      "why": "The ultra clean rooms where chips are made, because one speck of dust can ruin one.",
+      "brief": {
+        "hook": "The air in a chip factory is far cleaner than in a hospital operating theatre, because a single particle of dust can ruin a chip.",
+        "body": [
+          "A cleanroom is a space where airborne particles are kept to extremely low levels. They are used to make chips, medicines and spacecraft.",
+          "Chip features are now far smaller than a speck of dust, or even a bacterium. A single particle landing on a wafer can break a circuit, so cleanliness directly affects how many working chips a factory produces.",
+          "The modern design came from Willis Whitfield at Sandia National Laboratories in 1960. He used a steady, even flow of filtered air from ceiling to floor, sweeping particles away instead of letting them swirl. It was adopted around the world within a few years.",
+          "People are the biggest source of dirt, shedding skin flakes and fibres constantly. That is why workers wear full body suits, nicknamed bunny suits, and why modern factories move wafers in sealed pods handled by machines."
+        ],
+        "points": [
+          "Cleanrooms keep airborne particles extremely low.",
+          "Laminar airflow, invented in 1960, sweeps particles away.",
+          "Humans are the main source of contamination, hence bunny suits."
+        ],
+        "terms": [
+          {
+            "term": "laminar flow",
+            "plain": "Air moving in smooth, parallel streams instead of swirling."
+          },
+          {
+            "term": "bunny suit",
+            "plain": "The full body protective suit worn in chip cleanrooms."
+          }
+        ],
+        "next": "How do chip factories handle wafers without human hands touching them?"
+      }
     }
   ]
 }

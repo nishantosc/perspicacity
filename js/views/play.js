@@ -55,6 +55,7 @@ export async function playView(root) {
     ['truefalse', 'checks', 'True or false', '45 seconds of true-or-false from everything you’ve learned. Gut instinct, fast.', `Best: ${best.tfBest || 0}`, true],
     ['year', 'clock-bolt', 'Guess the year', 'Five moments in computing history. Slide to the year. Closer means more points.', `Best: ${best.yearBest || 0}`, true],
     ['rootcause', 'fingerprint', 'Root-cause rapid', 'Cases you’ve solved, shuffled. Name the cause in seconds.', `Best: ${best.rcBest || 0}`, true],
+    ['duel', 'swords', 'Head to head', 'Two players, one phone. Take turns on the same kind of question; fast right answers score more.', `Duels: ${best.duels || 0}`, sparks.length >= 20],
   ];
   const extra = [];
   try { const { scamStatus } = await import('./scam.js'); const s = scamStatus(); extra.push(['#/scam', 'fish-hook', 'Spot the scam', 'A fake email, text, login page or invoice. Tap every giveaway before time runs out.', `Best: ${s.best || 0}`]); } catch (e) { console.warn(e); }
@@ -140,8 +141,54 @@ export async function toyView(root, id) {
     } }) || null;
   } catch (e) { stage.replaceChildren(h('p', { class: 'bad' }, 'This toy failed to load. ' + e.message)); }
   const learn = h('section', { class: 'card prose' }, h('h2', {}, icon('bulb'), ' What you just played with'), ...paras(t.learn));
-  root.append(listenBar(() => learn, { label: 'Listen' }), learn);
+  root.append(listenBar(() => learn, { label: 'Listen' }), learn, explainBack(t));
   return () => cleanup?.();
+}
+
+// Explain it back: say what the lab showed in your own words, then check it against the key ideas (or ask Gemini).
+// Putting an idea into your own words is one of the strongest ways to make it stick.
+function explainBack(t) {
+  const key = 'explain:' + t.id;
+  const prompt = t.explain?.prompt || `In two or three sentences, explain to a friend what “${t.title}” showed you and why it matters.`;
+  const points = t.explain?.points || (t.cards || []).map(c => c.back);
+  const ta = h('textarea', { rows: 4, placeholder: 'Write it as if you were telling someone over coffee…', 'aria-label': 'Your explanation' });
+  ta.value = store.get().explained?.[t.id] || '';
+  const out = h('div', { class: 'stack explain-out' });
+  const saveText = () => store.update(s => { (s.explained ||= {})[t.id] = ta.value.trim(); });
+  const reward = () => {
+    if (store.isDone(key)) return;
+    store.markDone(key, 5);
+    store.update(s => { s.journal ||= []; s.journal.unshift({ id: 'ex-' + Date.now(), date: todayKey(), ref: 'toy:' + t.id, text: `Explained “${t.title}”: ${ta.value.trim()}` }); });
+    sfx.right(); toast('Nice explaining. Saved to your journal.');
+  };
+  const tooShort = () => { if (ta.value.trim().length >= 15) return false; toast('Write a sentence or two first.'); ta.focus(); return true; };
+  const compare = () => {
+    if (tooShort()) return;
+    saveText();
+    let ticked = 0;
+    const list = h('ul', { class: 'explain-points' }, points.map(p => {
+      const cb = h('input', { type: 'checkbox', onchange: () => { ticked += cb.checked ? 1 : -1; if (ticked >= Math.ceil(points.length / 2)) reward(); } });
+      return h('li', {}, h('label', { class: 'explain-pt' }, cb, h('span', { html: md(p) })));
+    }));
+    out.replaceChildren(h('p', { class: 'muted small' }, 'Tick the ideas your explanation covered:'), list);
+  };
+  const askAI = async btn => {
+    if (tooShort()) return;
+    saveText(); btn.disabled = true;
+    const status = h('p', { class: 'muted small' }, 'Asking Gemini…'); out.replaceChildren(status);
+    try {
+      const { ask } = await import('../ai.js');
+      const q = `A learner just used an interactive lab called "${t.title}". The key ideas are:\n- ${points.join('\n- ')}\n\nThe prompt was: ${prompt}\nTheir explanation: «${ta.value.trim()}»\n\nIn under 90 words, kindly say what they got right, gently correct anything wrong, and name the one key idea they missed (if any). Plain English, no headings.`;
+      const reply = await ask(q, m => { status.textContent = m; });
+      out.replaceChildren(h('div', { class: 'prose', html: md(reply) }));
+      reward();
+    } catch (e) { out.replaceChildren(h('p', { class: 'bad small' }, 'Gemini could not answer: ' + (e.message || e)), h('button', { class: 'btn small', onclick: compare }, 'Compare with the key ideas instead')); }
+    btn.disabled = false;
+  };
+  const row = h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: compare }, icon('list-check'), 'Compare with the key ideas'));
+  import('../ai.js').then(m => { if (m.geminiKey()) { const b = h('button', { class: 'btn', onclick: () => askAI(b) }, icon('sparkles'), 'Ask Gemini for feedback'); row.append(b); } }).catch(() => { });
+  return h('section', { class: 'card stack explain-back' + (store.isDone(key) ? ' done' : '') },
+    h('h2', {}, icon('message-2'), ' Explain it back'), h('p', { class: 'muted' }, prompt), ta, row, out);
 }
 
 // ---------- Arcade games ----------
@@ -149,7 +196,7 @@ export async function arcadeView(root, id) {
   root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'));
   const stage = h('div', { class: 'arcade card' });
   root.append(stage);
-  const games = { blitz, truefalse, year, rootcause };
+  const games = { blitz, truefalse, year, rootcause, duel };
   if (!games[id]) { stage.append(h('p', {}, 'Game not found.')); return; }
   return games[id](stage);
 }
@@ -199,6 +246,81 @@ async function blitz(stage) {
   };
   startScreen(stage, 'Spark blitz', '60 seconds of quick-fire questions. Three right in a row doubles your points; six triples them.', 'bolt', go);
   return () => stop();
+}
+
+// Head to head: two players share one device. Each round both get a question from the same field, one after the
+// other, with a hand-over screen in between so nobody sees the other's question. A right answer scores 10 points
+// plus up to 10 more for speed.
+async function duel(stage) {
+  const all = (await C.sparks()).filter(q => q.q && q.options?.length >= 3);
+  const saved = store.get().duelNames || ['Player 1', 'Player 2'];
+  const names = [...saved];
+  let rounds = 5, field = 'mix';
+  const setup = () => {
+    const nameIn = i => { const inp = h('input', { value: names[i], maxlength: 18, 'aria-label': `Player ${i + 1} name`, oninput: () => { names[i] = inp.value.trim() || `Player ${i + 1}`; } }); return inp; };
+    const fields = ['mix', ...new Set(all.map(q => q.field))].filter(f => f === 'mix' || all.filter(q => q.field === f).length >= 12);
+    const fieldSel = h('select', { 'aria-label': 'Topic', onchange: () => { field = fieldSel.value; } }, fields.map(f => h('option', { value: f, selected: f === field }, f === 'mix' ? 'Everything, mixed' : FIELDS[f]?.name || f)));
+    const roundSel = h('select', { 'aria-label': 'Rounds', onchange: () => { rounds = +roundSel.value; } }, [3, 5, 7, 10].map(n => h('option', { value: n, selected: n === rounds }, `${n} rounds`)));
+    stage.replaceChildren(h('div', { class: 'stack duel-setup' },
+      h('div', { class: 'center' }, h('div', { class: 'game-ico big' }, icon('swords')), h('h1', {}, 'Head to head'), h('p', { class: 'muted' }, 'Two players, one device. Pass it back and forth; nobody sees the other’s question. Right answers score 10, plus up to 10 for speed.')),
+      h('div', { class: 'duel-names' }, h('label', { class: 'stack' }, h('span', { class: 'muted small' }, 'Player 1'), nameIn(0)), h('span', { class: 'duel-vs' }, 'vs'), h('label', { class: 'stack' }, h('span', { class: 'muted small' }, 'Player 2'), nameIn(1))),
+      h('div', { class: 'row' }, fieldSel, roundSel),
+      h('button', { class: 'btn primary big', onclick: start }, icon('player-play'), 'Start the duel')));
+  };
+  let deck = [], score = [0, 0], right = [0, 0], round = 0, turn = 0, timerStop = () => { };
+  function start() {
+    store.update(s => { s.duelNames = [...names]; });
+    const pool = field === 'mix' ? all : all.filter(q => q.field === field);
+    deck = shuffle(pool); score = [0, 0]; right = [0, 0]; round = 0; turn = 0;
+    handover();
+  }
+  const scoreBar = () => h('div', { class: 'duel-score' }, [0, 1].map(i => h('div', { class: 'duel-p' + (i === turn ? ' on' : '') }, h('span', { class: 'muted small' }, names[i]), h('b', {}, String(score[i])))), h('span', { class: 'muted small duel-round' }, `Round ${Math.min(round + 1, rounds)} of ${rounds}`));
+  function handover() {
+    stage.replaceChildren(h('div', { class: 'center stack duel-hand' }, scoreBar(), h('div', { class: 'game-ico big' }, icon('hand-finger')), h('h2', {}, `Pass to ${names[turn]}`), h('p', { class: 'muted' }, `${names[turn]}, tap when you’re ready. The clock starts straight away.`),
+      h('button', { class: 'btn primary big', onclick: ask }, 'I’m ready')));
+  }
+  function ask() {
+    const q = deck.pop(); if (!q) return finish();
+    const t0 = performance.now(), LIMIT = 15;
+    const timer = h('span', { class: 'hud-num' }, String(LIMIT));
+    let answered = false;
+    const opts = h('div', { class: 'stack opts' }, q.options.map((o, i) => h('button', { class: 'btn opt', onclick: e => pick(i, e.currentTarget) }, o)));
+    stage.replaceChildren(h('div', { class: 'stack' }, scoreBar(), h('div', { class: 'row between' }, h('b', {}, names[turn]), h('span', {}, icon('clock'), ' ', timer)), h('p', { class: 'q' }, q.q), opts));
+    timerStop = countdown(LIMIT, l => { timer.textContent = l; }, () => pick(-1, null));
+    function pick(i, btn) {
+      if (answered) return; answered = true; timerStop();
+      const ok = i === q.answer, secs = (performance.now() - t0) / 1000;
+      const pts = ok ? 10 + Math.max(0, Math.round(10 * (1 - secs / LIMIT))) : 0;
+      score[turn] += pts; if (ok) right[turn]++;
+      opts.querySelectorAll('button').forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('right'); });
+      if (btn && !ok) btn.classList.add('wrong');
+      ok ? sfx.right() : sfx.wrong();
+      opts.after(h('div', { class: 'card duel-why' }, h('p', {}, h('b', {}, ok ? `Right! +${pts}` : i < 0 ? 'Out of time.' : 'Not quite.'), ' ', q.why || ''), h('p', { class: 'muted small', html: md(q.fact || '') }),
+        h('button', { class: 'btn primary', onclick: next }, turn === 1 && round + 1 >= rounds ? 'See who won' : 'Next')));
+    }
+  }
+  function next() {
+    if (turn === 1) round++;
+    turn = 1 - turn;
+    if (round >= rounds) return finish();
+    handover();
+  }
+  function finish() {
+    timerStop();
+    const w = score[0] === score[1] ? -1 : score[0] > score[1] ? 0 : 1;
+    store.update(s => { s.stats ||= {}; s.stats.duels = (s.stats.duels || 0) + 1; s.xp += 10; });
+    G.noteArcade?.();
+    sfx.level(); confetti(140);
+    const text = `Perspicacity head to head: ${names[0]} ${score[0]} – ${score[1]} ${names[1]}${w < 0 ? ' (a draw!)' : `, ${names[w]} wins`}.`;
+    stage.replaceChildren(h('div', { class: 'center stack arcade-start' }, h('div', { class: 'game-ico big' }, icon(w < 0 ? 'scale' : 'trophy')),
+      h('h1', {}, w < 0 ? 'A draw!' : `${names[w]} wins!`),
+      h('div', { class: 'duel-final' }, [0, 1].map(i => h('div', { class: 'duel-p' + (i === w ? ' on' : '') }, h('span', {}, names[i]), h('b', {}, String(score[i])), h('span', { class: 'muted small' }, `${right[i]} of ${rounds} right`)))),
+      h('div', { class: 'row center' }, h('button', { class: 'btn primary', onclick: start }, icon('refresh'), 'Rematch'),
+        h('button', { class: 'btn', onclick: async () => { try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); toast('Result copied'); } } catch { } } }, icon('share'), 'Share'),
+        h('button', { class: 'btn ghost', onclick: setup }, 'Change players'))));
+  }
+  setup();
+  return () => timerStop();
 }
 
 async function truefalse(stage) {

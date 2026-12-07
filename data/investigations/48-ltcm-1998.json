@@ -1,0 +1,66 @@
+{
+  "id": "ltcm-1998",
+  "n": 48,
+  "date": "August to September 1998",
+  "title": "LTCM: when the geniuses ran out of time",
+  "field": "finance",
+  "hook": "A hedge fund run by star traders and two Nobel prize winners made 40% a year, then lost $4.6 billion in a few months and had to be rescued by Wall Street.",
+  "setting": [
+    "Long-Term Capital Management (LTCM) started trading in February 1994 with about $1 billion of investors' money. It was led by John Meriwether, a famous bond trader from Salomon Brothers, and its partners included the economists Myron Scholes and Robert Merton, who would share the 1997 Nobel prize in economics for their work on pricing options.",
+    "LTCM's main idea was **convergence trading**. It looked for pairs of very similar assets whose prices had drifted apart, for example an older US Treasury bond and a brand-new one that pays almost the same, and bet that the gap would close. Each bet earned only a sliver, so LTCM borrowed heavily to make the slivers add up to big returns.",
+    "It worked brilliantly. After fees, investors earned about 21% in 1994, 43% in 1995 and 41% in 1996. At the end of 1997 LTCM even handed $2.7 billion back to investors, because it had more capital than it could use. Its computer models said a really bad month was extremely unlikely."
+  ],
+  "timeline": [
+    { "t": "Feb 1994", "text": "LTCM starts trading with about $1 billion of capital." },
+    { "t": "1995-1996", "text": "Returns of over 40% a year after fees make it one of the most admired funds in the world." },
+    { "t": "Late 1997", "text": "LTCM returns $2.7 billion to investors but keeps the size of its bets, so its borrowing grows relative to its capital." },
+    { "t": "Early 1998", "text": "About $4.7 billion of capital supports roughly $125 billion of borrowing and derivatives with a face value of about $1.25 trillion." },
+    { "t": "May-Jun 1998", "text": "The fund loses about 6% and then about 10% in two months as spreads move against it." },
+    { "t": "17 Aug 1998", "text": "Russia devalues the rouble and defaults on its domestic debt. Investors everywhere rush into the safest, most easily sold assets." },
+    { "t": "End Aug 1998", "text": "LTCM has lost $1.85 billion of capital in a single month. Its trades are all moving the wrong way at once." },
+    { "t": "23 Sep 1998", "text": "Brought together by the New York Fed, 14 banks put about $3.6 billion into LTCM in return for 90% of the fund, to avoid a fire sale." },
+    { "t": "Early 2000", "text": "After an orderly wind-down, LTCM is dissolved. Total losses were about $4.6 billion." }
+  ],
+  "clues": [
+    "LTCM held hundreds of different trades in many countries, from bond spreads in Europe to merger bets and stock-option volatility. On paper it was very diversified.",
+    "Almost every trade had the same shape: buy the slightly riskier or less easily sold asset, sell the safer, more popular one, and wait for the gap to shrink.",
+    "Its debt was more than 25 times its capital, so a loss of a few percent on its positions could wipe out a big chunk of its equity.",
+    "Its risk models were built on a few years of calm, normal market data.",
+    "Wall Street banks knew roughly what LTCM owned, and many had copied its trades."
+  ],
+  "question": "Why did LTCM lose almost everything in a few weeks?",
+  "options": [
+    { "text": "A rogue trader hid losing positions from the partners", "correct": false, "feedback": "There was no hidden fraud: the partners knew their positions well. The trades failed exactly as designed, just in a world the models said wouldn't happen." },
+    { "text": "It bet the whole fund on Russian government bonds", "correct": false, "feedback": "Russia was the trigger, and LTCM did have some Russian exposure, but most of the losses came from trades in rich-country bonds, swaps and stock options far from Russia." },
+    { "text": "Huge borrowing on trades that all relied on calm, liquid markets, so when everyone fled to safety they all lost at once and LTCM could not wait", "correct": true, "feedback": "Yes. The many trades were secretly one trade, a bet that panic would not happen, and 25-to-1 leverage meant LTCM ran out of capital before the gaps could close." },
+    { "text": "A computer error in its pricing models placed the wrong trades", "correct": false, "feedback": "The models computed what they were designed to. The problem was the assumption inside them that the future would look like the calm recent past." }
+  ],
+  "reveal": [
+    "LTCM's trades looked diversified, but they shared one hidden bet: that markets would stay calm and that investors would keep paying only a small premium for safety and easy selling. When Russia defaulted in August 1998, investors around the world dumped anything risky or hard to sell and piled into the safest assets. Every gap LTCM had bet would close got wider instead, all at the same time.",
+    "In normal times that would only be painful: wait, and the gaps should come back. But LTCM had borrowed more than 25 dollars for every dollar of its own money. Losses ate its capital so fast that lenders demanded more collateral, and it had nowhere near enough. It could not wait for the convergence it was sure would come.",
+    "Its size made things worse. Its positions were so large, and so widely copied by banks, that trying to sell would have pushed prices further against it and against everyone holding the same trades. In September the New York Fed, fearing a fire sale that could damage the whole financial system, called LTCM's main creditors together. Fourteen banks put in about $3.6 billion; Bear Stearns declined. No government money was used, but the rescue set a precedent that worried many people.",
+    "A famous line, often credited to Keynes, sums it up: markets can stay irrational longer than you can stay solvent. LTCM's partners may have been right about the long run, and many of the spreads did eventually narrow. They just did not survive long enough to collect."
+  ],
+  "lessons": [
+    "Leverage turns a small, temporary loss into a permanent one, because it can force you to sell at the worst moment.",
+    "Many positions can be one bet: in a crisis, correlations jump towards one.",
+    "Models built on calm data underestimate rare, violent events; ask what happens if everyone wants to sell at once.",
+    "Liquidity is not a constant. The ability to exit disappears exactly when you need it most."
+  ],
+  "impact": "About $4.6 billion lost; a $3.6 billion private rescue organised by the New York Fed to avoid wider market damage.",
+  "sources": [
+    { "title": "Long-Term Capital Management (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Long-Term_Capital_Management" },
+    { "title": "Near Failure of Long-Term Capital Management (Federal Reserve History)", "url": "https://www.federalreservehistory.org/essays/ltcm-near-failure" },
+    { "title": "Long-Term Capital Management: Regulators Need to Focus Greater Attention on Systemic Risk (GAO, 1999)", "url": "https://www.gao.gov/products/ggd-00-3" }
+  ],
+  "recall": [
+    { "q": "What was LTCM's basic trading idea?", "options": ["Betting on single company stocks", "Betting that price gaps between very similar assets would close", "Buying gold before crises", "Lending to start-ups"], "answer": 1, "why": "Convergence trading earns a small amount on each gap, so LTCM used heavy borrowing to make it pay." },
+    { "q": "Why did LTCM's 'diversified' trades all lose together?", "options": ["They were secretly the same bet that markets would stay calm and liquid", "The fund's computers crashed", "Regulators froze them", "They were all in Russian bonds"], "answer": 0, "why": "In a flight to safety, every 'buy risky, sell safe' trade loses at the same time." },
+    { "q": "What did leverage do to LTCM in 1998?", "options": ["It protected it from losses", "It let it wait out the crisis", "It made it so lenders could force it to sell before prices recovered", "Nothing, because it had no debt"], "answer": 2, "why": "At more than 25-to-1, losses ate its capital and collateral calls left no time to wait." }
+  ],
+  "cards": [
+    { "front": "LTCM in one line", "back": "A Nobel-laureate hedge fund borrowed over 25 times its capital on convergence trades, and lost $4.6 billion when the 1998 Russian default sent investors fleeing to safety." },
+    { "front": "What is a flight to liquidity?", "back": "In a panic, investors sell anything risky or hard to trade and buy the safest, most easily sold assets. Gaps between 'safe' and 'slightly risky' widen sharply." },
+    { "front": "Why can you be right and still go bust?", "back": "If you are leveraged, losses along the way can force you to sell before your bet pays off. Markets can stay irrational longer than you can stay solvent." }
+  ]
+}

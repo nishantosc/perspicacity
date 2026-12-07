@@ -1,0 +1,64 @@
+{
+  "id": "barings-1995",
+  "n": 49,
+  "date": "1992 to 26 February 1995",
+  "title": "Barings: the account numbered 88888",
+  "field": "finance",
+  "hook": "Britain's oldest merchant bank, founded in 1762, was destroyed by one young trader in Singapore and a secret account.",
+  "setting": [
+    "Barings Bank was founded in London in 1762 and had helped finance the Louisiana Purchase in 1803. By the 1990s it was a respected, conservative merchant bank, and like many banks it was adding trading in futures and options to its business.",
+    "In 1992 Barings sent Nick Leeson, a young back-office specialist, to Singapore to run its new futures business on the Singapore International Monetary Exchange (SIMEX). He traded contracts tied to Japan's Nikkei 225 stock index and Japanese bonds.",
+    "Leeson soon appeared to be a star. He reported large profits from what was supposed to be low-risk arbitrage: buying Nikkei futures in one market and selling the same contract in another, earning tiny price differences. Head office in London was delighted, and paid big bonuses on the back of his results."
+  ],
+  "timeline": [
+    { "t": "1992", "text": "Leeson starts running Barings' new Singapore futures operation. An error account, number 88888, is set up there." },
+    { "t": "1992-1994", "text": "Leeson hides losing trades in account 88888 while reporting profits to London." },
+    { "t": "End 1994", "text": "The hidden losses in account 88888 reach about £208 million." },
+    { "t": "Late 1994", "text": "Leeson sells large numbers of Nikkei options, a bet that the index will stay in a narrow range." },
+    { "t": "17 Jan 1995", "text": "The Kobe (Great Hanshin) earthquake strikes Japan. The Nikkei falls sharply." },
+    { "t": "Jan-Feb 1995", "text": "Leeson buys huge amounts of Nikkei futures, betting on a rebound. London keeps sending cash to cover margin calls. The Nikkei keeps falling." },
+    { "t": "23 Feb 1995", "text": "Leeson flees Singapore, leaving a note saying \"I'm sorry\"." },
+    { "t": "26 Feb 1995", "text": "Barings is declared insolvent. Losses are £827 million (about $1.4 billion), twice its available trading capital." },
+    { "t": "Mar 1995", "text": "Dutch bank ING buys Barings for £1. Leeson is arrested in Frankfurt; he is later sentenced to six and a half years in a Singapore prison." }
+  ],
+  "clues": [
+    "Leeson ran both the trading desk and the back office that recorded and settled the trades, so he checked his own work.",
+    "His 'arbitrage' was supposed to be almost risk-free, yet it produced profits far bigger than such trading normally makes.",
+    "London kept sending hundreds of millions of pounds to Singapore to meet margin calls, without being able to match them to clients or to the positions it knew about.",
+    "An internal audit in 1994 recommended separating Leeson's trading and back-office roles. It was not done.",
+    "Account 88888 did not appear in the reports London received; Leeson controlled what was sent."
+  ],
+  "question": "What made it possible for one trader to sink a 233-year-old bank?",
+  "options": [
+    { "text": "The Kobe earthquake caused an unforeseeable market crash", "correct": false, "feedback": "The earthquake turned losses into a catastrophe, but £208 million was already hidden before it struck. A sound bank would have caught that long before." },
+    { "text": "SIMEX allowed illegal trading and covered it up", "correct": false, "feedback": "The exchange was not hiding anything; it was Barings' own controls that failed to see what its trader was doing." },
+    { "text": "Leeson controlled both trading and its record-keeping, so he could hide losses in a secret account while head office trusted his reported profits", "correct": true, "feedback": "Yes. With no separation of duties and no one questioning results that were too good to be true, the losses grew unseen until they were bigger than the bank." },
+    { "text": "Barings was already insolvent from other bad loans", "correct": false, "feedback": "Barings was solvent and profitable until Leeson's hidden losses; his trading alone wiped out its capital." }
+  ],
+  "reveal": [
+    "Leeson's real trading was not low-risk arbitrage. He made unauthorised, one-way bets on where the Nikkei and Japanese bonds would go, and when they lost he booked them to error account 88888, a number chosen for luck. Because he also ran the back office, he could make the account invisible to London and create the impression of steady profits. By the end of 1994 the hidden losses were about £208 million.",
+    "To recover, he took bigger risks. He sold options that would pay off only if the Nikkei stayed calm. Then on 17 January 1995 the Kobe earthquake hit and the index fell. Leeson doubled down, buying vast numbers of Nikkei futures to try to push the market up and win everything back. It did not work, and each fall brought margin calls that London paid without asking hard questions.",
+    "When he fled on 23 February, the total loss reached £827 million, twice the bank's available capital. A rescue by other banks failed, Barings was declared insolvent on 26 February, and ING bought it for one pound. The Bank of England's later investigation blamed not just Leeson but a serious failure of management and internal controls at Barings."
+  ],
+  "lessons": [
+    "Separate duties: the person who makes a trade must never be the one who records and checks it.",
+    "Profits that are too good to be true deserve as much scrutiny as losses.",
+    "Follow the cash: unexplained transfers to cover margin calls are a red flag.",
+    "Audit findings only help if someone acts on them."
+  ],
+  "impact": "£827 million lost; Britain's oldest merchant bank collapsed and was sold for £1.",
+  "sources": [
+    { "title": "Barings Bank (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Barings_Bank" },
+    { "title": "Nick Leeson (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Nick_Leeson" }
+  ],
+  "recall": [
+    { "q": "What was account 88888 used for?", "options": ["Client deposits", "Hiding Leeson's trading losses", "Paying bonuses", "Exchange fees"], "answer": 1, "why": "Leeson booked losing trades to this error account and kept it out of reports to London." },
+    { "q": "Which control failure mattered most at Barings?", "options": ["Weak passwords", "No insurance", "One person ran both trading and settlement", "Too many auditors"], "answer": 2, "why": "Without separation of duties, Leeson could hide his own losses." },
+    { "q": "What did the Kobe earthquake do to Leeson's position?", "options": ["Made his options profitable", "Pushed the Nikkei down, deepening his losses and prompting bigger bets", "Closed the exchange for a month", "Nothing"], "answer": 1, "why": "He was betting on a calm or rising Nikkei; the fall led him to double down." }
+  ],
+  "cards": [
+    { "front": "Barings in one line", "back": "A trader in Singapore hid losses in a secret account while also running his own back office, and lost £827 million, twice the bank's capital." },
+    { "front": "What is separation of duties?", "back": "Splitting a process so no one person controls it end to end, for example trading versus recording trades. It is what stops one person hiding a mistake or fraud." },
+    { "front": "Why do losing traders double down?", "back": "Hidden losses create pressure to win everything back with bigger bets. Without controls, that makes the losses grow faster." }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "next-word",
+  "title": "Guess the next word",
+  "field": "ai",
+  "minutes": 5,
+  "hook": "A chatbot writes one word at a time, picking from a list of chances. Here is a model small enough to see every chance, and a dial that makes it bolder.",
+  "demo": "next-word",
+  "learn": [
+    "A language model does one thing over and over: given the text so far, it produces a chance for every possible next word (strictly, every next token, which can be a whole word or a piece of one). Then one is picked, added to the text, and the process repeats. A long answer is just thousands of these single steps in a row.",
+    "This toy model gets its chances by counting. It looked at 20 sentences and noted which word came after each pair of words. Real models replace counting with a neural network trained on trillions of words, which lets them handle sentences they have never seen. But the output is the same kind of thing: a list of next words with chances.",
+    "Temperature controls how the pick is made. At 0 the model always takes the most likely word, so the same start gives the same answer every time. Higher temperatures flatten the chances, so less likely words get picked more often. That makes writing more varied and surprising, and also more likely to wander off into nonsense.",
+    "This is why a chatbot can give a different answer when you ask again, and why it can sound confident while being wrong. It picks words that are likely to come next, not words it has checked are true."
+  ],
+  "cards": [
+    { "front": "What does a language model produce at each step?", "back": "A chance (probability) for every possible next token, from which one is picked." },
+    { "front": "What does temperature 0 do?", "back": "Always picks the single most likely next token, so the same input gives the same output." },
+    { "front": "Why can a higher temperature cause nonsense?", "back": "It flattens the chances, so unlikely tokens get picked more often and the text can drift." }
+  ],
+  "explain": {
+    "prompt": "Explain to a friend how a chatbot writes an answer, and what the temperature setting changes.",
+    "points": ["It writes one word (token) at a time", "Each step gives every possible next word a chance", "One word is picked and the process repeats", "Low temperature picks the likeliest word; high temperature picks riskier words"]
+  }
+}

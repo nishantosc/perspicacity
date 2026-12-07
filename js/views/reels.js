@@ -31,7 +31,7 @@ const labelOf = b => {
   if (k === 'article' || k === 'image' || k === 'word') return b.a.kind || 'Fresh read';
   if (k === 'video') return b.tag || 'Watch';
   if (k === 'story') return b.x?.kind === 'Investigation' ? 'Investigation' : 'Story';
-  if (k === 'moment') return b.pinned ? 'Fact of the moment' : 'Moment in history';
+  if (k === 'moment') return b.tday ? `This day in tech · ${b.e.when}` : b.pinned ? 'Fact of the moment' : 'Moment in history';
   return { spark: 'Spark', card: 'Flashcard', otd: 'On this day', wiki: 'Rabbit hole', note: b.n?.kind || 'Fresh bit', paper: 'Landmark paper', case: 'Unsolved mystery', toy: 'Lab' }[k] || 'Bit';
 };
 const titleOf = b => b.s ? b.s.fact : b.c ? b.c.front : b.type === 'moment' ? b.e.title : b.type === 'otd' ? b.e.text : b.w ? b.w.t.replace(/_/g, ' ') : b.a ? b.a.title : b.n ? b.n.title : b.p ? b.p.title : b.x ? b.x.title : b.t ? b.t.title : b.v ? b.v.title : '';
@@ -283,7 +283,7 @@ export async function reelsView(root) {
       const p = b.e.pages?.[0], pic = p?.originalimage?.source && (p.originalimage.width || 0) < 2400 ? p.originalimage.source : p?.thumbnail?.source;
       if (pic) { c.el.prepend(blurBg(c, pic)); c.el.classList.add('has-bg'); c.zoom = [{ src: pic, title: p.normalizedtitle || p.title }]; }
       body.append(h('div', { class: 'rl-year' }, String(b.e.year)));
-      c.el.append(body, caption(c, k === 'moment' ? b.e.title : null, k === 'moment' ? b.e.text : b.e.text, [p ? ext(p.content_urls?.mobile?.page || p.content_urls?.desktop?.page, `${p.normalizedtitle || p.title} on Wikipedia`) : null]));
+      c.el.append(body, caption(c, k === 'moment' ? b.e.title : null, k === 'moment' ? b.e.text : b.e.text, [p ? ext(p.content_urls?.mobile?.page || p.content_urls?.desktop?.page, `${p.normalizedtitle || p.title} on Wikipedia`) : b.e.url ? ext(b.e.url, 'Read more') : null]));
       if (k === 'otd') c.cap.querySelector('.rl-text')?.classList.add('rl-lead');
       c.url = p?.content_urls?.desktop?.page;
     } else if (k === 'wiki') {

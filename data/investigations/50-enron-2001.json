@@ -1,0 +1,66 @@
+{
+  "id": "enron-2001",
+  "n": 50,
+  "date": "1997 to 2 December 2001",
+  "title": "Enron: profits made of mirrors",
+  "field": "finance",
+  "hook": "Fortune called it America's most innovative company six years running. Within months of that, it was bankrupt, and its auditor was gone too.",
+  "setting": [
+    "Enron started as a Houston natural gas pipeline company and, under chairman Ken Lay and later CEO Jeff Skilling, reinvented itself as an energy trader and 'new economy' star. It traded gas and electricity contracts, built an online trading platform, and even tried to trade internet bandwidth.",
+    "Wall Street loved it. Reported revenue soared, profits rose quarter after quarter and the share price hit $90.75 in August 2000. Fortune magazine named Enron 'America's Most Innovative Company' six years in a row. Employees were encouraged to hold Enron shares in their retirement plans, and many did.",
+    "Its finances were famously hard to understand. Analysts who asked for a clear balance sheet were sometimes brushed off. The CFO, Andrew Fastow, ran a web of partnerships with names like Chewco, LJM and the Raptors, some of which he personally managed and profited from."
+  ],
+  "timeline": [
+    { "t": "Jan 1992", "text": "The SEC approves Enron's use of mark-to-market accounting for its gas trading contracts." },
+    { "t": "1999", "text": "Fastow sets up the LJM partnerships, which do deals with Enron while he manages them." },
+    { "t": "Aug 2000", "text": "Enron's share price peaks at $90.75." },
+    { "t": "14 Aug 2001", "text": "Skilling resigns as CEO after about six months, citing personal reasons." },
+    { "t": "15 Aug 2001", "text": "Vice-president Sherron Watkins sends Lay an anonymous warning that Enron could 'implode in a wave of accounting scandals'." },
+    { "t": "16 Oct 2001", "text": "Enron reports a quarterly loss and a $1.2 billion cut to shareholders' equity linked to Fastow's partnerships." },
+    { "t": "Nov 2001", "text": "Enron restates its results back to 1997, cutting earnings by nearly $600 million. Rival Dynegy agrees to buy it, then walks away on 28 November." },
+    { "t": "2 Dec 2001", "text": "Enron files for bankruptcy with $63.4 billion of assets, the largest in US history at that point." },
+    { "t": "2002-2006", "text": "Auditor Arthur Andersen is convicted of obstruction for shredding documents and collapses. The Sarbanes-Oxley Act is passed. Skilling and Lay are convicted of fraud in 2006." }
+  ],
+  "clues": [
+    "Under mark-to-market accounting, Enron could book the entire expected profit of a multi-year deal on the day it was signed, based on its own estimates of future prices.",
+    "Enron moved struggling assets and debts into partnerships that did not appear on its own balance sheet.",
+    "Several of those partnerships were 'hedged' or backed with Enron's own shares, so they only worked while Enron's share price stayed high.",
+    "The CFO ran some of the partnerships that were buying assets from Enron, so he sat on both sides of the deals.",
+    "Enron's reported profits kept rising, but the cash its business actually generated did not keep pace."
+  ],
+  "question": "How did Enron appear so profitable while it was heading for collapse?",
+  "options": [
+    { "text": "Its energy trading business was genuinely profitable but rivals stole its customers in 2001", "correct": false, "feedback": "Some trading was real, but the headline profits were inflated by accounting tricks; competition did not cause the collapse." },
+    { "text": "It booked future profits up front and hid debt and losses in off-balance-sheet partnerships propped up by its own shares", "correct": true, "feedback": "Yes. Aggressive estimates created paper profits today, and the partnerships hid the bad news, until a falling share price made the whole structure unravel." },
+    { "text": "California's energy crisis bankrupted it", "correct": false, "feedback": "Enron actually profited from California's 2000-01 crisis. Its downfall came from its accounts, not from that market." },
+    { "text": "Its online trading platform was hacked", "correct": false, "feedback": "No hack was involved. Investors lost trust once the truth about the partnerships came out." }
+  ],
+  "reveal": [
+    "Enron's accounting did two things at once. First, mark-to-market accounting let it book the full value of long contracts on day one, using its own optimistic forecasts. If a deal later went badly, the profit had already been reported, so Enron needed ever bigger new deals to keep the numbers growing.",
+    "Second, Fastow's special-purpose partnerships hid the damage. Enron 'sold' poor assets to them and booked gains; it parked debt there so its own balance sheet looked healthy; and it used them to 'hedge' its investments. But the partnerships were largely financed with Enron's own stock. That meant the protection only worked if Enron shares stayed high, which is like insuring your house with a policy that pays out in bricks from the same house.",
+    "In 2001 the share price began to slide, the hedges failed, and in October Enron had to admit a $1.2 billion hit to equity. Confidence collapsed, lenders and trading partners pulled back, and a rescue merger fell apart. Enron went bankrupt on 2 December 2001. Thousands of employees lost their jobs and much of their retirement savings. Arthur Andersen, one of the world's five big audit firms, was convicted for destroying documents and effectively ceased to exist; though the Supreme Court later overturned the conviction, it was too late.",
+    "Congress responded with the Sarbanes-Oxley Act of 2002, which made CEOs and CFOs personally certify their accounts and tightened rules on auditors and internal controls."
+  ],
+  "lessons": [
+    "Follow the cash: profits that never turn into cash are a warning sign.",
+    "A hedge backed by your own shares is not a hedge; it fails exactly when you need it.",
+    "Conflicts of interest, like a CFO on both sides of a deal, corrupt judgement even when everything is 'disclosed'.",
+    "If nobody can explain how a company makes money, that is information in itself."
+  ],
+  "impact": "A $63.4 billion bankruptcy, employees' savings wiped out, the end of Arthur Andersen and new US accounting law (Sarbanes-Oxley).",
+  "sources": [
+    { "title": "Enron scandal (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enron_scandal" },
+    { "title": "Enron (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Enron" },
+    { "title": "Sarbanes-Oxley Act (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sarbanes%E2%80%93Oxley_Act" }
+  ],
+  "recall": [
+    { "q": "What did mark-to-market accounting let Enron do?", "options": ["Book a long deal's expected profit up front", "Avoid paying tax", "Hide employees", "Borrow from the Fed"], "answer": 0, "why": "It counted estimated future profits immediately, so bad estimates inflated today's results." },
+    { "q": "Why did Enron's partnership 'hedges' fail?", "options": ["They were illegal in Texas", "They were backed by Enron's own shares, which fell", "The partners stole the money", "They were in a foreign currency"], "answer": 1, "why": "Protection funded by your own stock disappears when your stock drops." },
+    { "q": "Which law came directly out of Enron and similar scandals?", "options": ["Glass-Steagall", "Dodd-Frank", "Sarbanes-Oxley", "GDPR"], "answer": 2, "why": "Sarbanes-Oxley (2002) made executives certify accounts and strengthened audit rules." }
+  ],
+  "cards": [
+    { "front": "Enron in one line", "back": "An energy 'innovator' that booked future profits up front and hid debt in partnerships backed by its own stock, going bankrupt in December 2001." },
+    { "front": "What is an off-balance-sheet entity?", "back": "A separate company that holds assets or debts so they don't show up on the parent's books. Fine when genuine; dangerous when used to hide risk the parent still bears." },
+    { "front": "Profits vs cash flow", "back": "Profits depend on accounting estimates; cash is what actually comes in. A big, persistent gap between them deserves questions." }
+  ]
+}
