@@ -3,231 +3,1554 @@
   "topics": [
     {
       "t": "Mathematics",
-      "why": "The study of patterns, structure and quantity."
+      "why": "The study of patterns, structure and quantity.",
+      "brief": {
+        "hook": "Mathematics is the art of finding patterns so reliable that, once proved, they stay true for everyone, everywhere, forever.",
+        "body": [
+          "Mathematics is the study of quantity, shape, structure and change. It began with practical jobs: counting goods, measuring fields, tracking the seasons. Over thousands of years it grew into a huge body of ideas, from arithmetic and geometry to probability and logic.",
+          "What sets it apart is proof. A scientist gathers evidence, and a new experiment can overturn a theory. A mathematician starts from a few basic assumptions, called axioms, and uses strict logic to reach conclusions. The Pythagorean theorem about right triangles was proved over two thousand years ago and has never needed revision.",
+          "Maths is the working language of science and technology. Physics is written in equations. Your phone's encryption relies on facts about prime numbers. Search engines, weather forecasts and medical trials all depend on linear algebra, calculus and statistics.",
+          "A surprising detail: ideas pursued purely out of curiosity often find uses much later. Number theory was long seen as the most useless branch, and the English mathematician G. H. Hardy took pride in that. Today it protects online banking. Non-Euclidean geometry, studied as a logical puzzle in the 1800s, became the geometry of Einstein's general relativity."
+        ],
+        "points": [
+          "Maths builds certainty through proof, not experiment.",
+          "It supplies the language of science and computing.",
+          "Pure ideas often find practical uses decades later."
+        ],
+        "terms": [
+          {
+            "term": "axiom",
+            "plain": "A starting assumption accepted without proof."
+          }
+        ],
+        "next": "Why does abstract maths describe the physical world so well?"
+      }
     },
     {
       "t": "Euclid's_Elements",
-      "why": "The most influential textbook ever, built on proof."
+      "why": "The most influential textbook ever, built on proof.",
+      "brief": {
+        "hook": "Written around 300 BC, Euclid's Elements taught geometry for over two thousand years and showed how to build knowledge from a few simple rules.",
+        "body": [
+          "The Elements is a collection of 13 books by the Greek mathematician Euclid, who worked in Alexandria around 300 BC. It covers flat geometry, ratios, whole numbers and solid shapes. Much of it gathered results already known, but Euclid organised them into one logical chain.",
+          "The method is the point. Euclid begins with definitions, a few common notions and five postulates, such as the claim that a straight line can be drawn between any two points. Every later result, called a proposition, is proved using only these and earlier propositions. Book I ends with a proof of the Pythagorean theorem. Book IX proves that there are infinitely many primes.",
+          "The book became one of the most copied and printed texts in history. It was translated into Arabic and Latin and was used in schools into the 20th century. Readers from Isaac Newton to Abraham Lincoln studied it as a model of clear reasoning.",
+          "The fifth postulate, about parallel lines, always looked less obvious than the others. For centuries people tried to prove it from the other four and failed. In the 1800s mathematicians realised it could be replaced with a different assumption, which gave birth to non-Euclidean geometries."
+        ],
+        "points": [
+          "Thirteen books built from definitions, postulates and proofs.",
+          "Set the model of proof used ever since.",
+          "Its doubtful fifth postulate led to new geometries."
+        ],
+        "terms": [
+          {
+            "term": "postulate",
+            "plain": "A basic assumption taken as true to start reasoning."
+          },
+          {
+            "term": "proposition",
+            "plain": "A statement proved from earlier ones."
+          }
+        ],
+        "next": "What happens to geometry if you drop the parallel postulate?"
+      }
     },
     {
       "t": "Mathematical_proof",
-      "why": "How mathematicians know something is true forever."
+      "why": "How mathematicians know something is true forever.",
+      "brief": {
+        "hook": "A proof is an argument so airtight that no future discovery can ever overturn it.",
+        "body": [
+          "A mathematical proof is a chain of logical steps showing that a statement must be true. Each step follows from axioms (accepted starting points), definitions, or results already proved. Once a proof is checked and accepted, the result holds in every case, not just the ones tested.",
+          "Take the claim that the square root of 2 cannot be written as a fraction. The classic proof by contradiction assumes it can, as a fraction in lowest terms, then shows that both top and bottom must be even. That breaks the lowest terms assumption, so the assumption was false. Another common technique is induction: prove a statement for 1, then show each case implies the next.",
+          "Proof is what makes maths different from science. Science can only gather evidence. A pattern can hold for billions of cases and still fail at the next one. Mathematicians want certainty, and proof is how they get it.",
+          "Some proofs are now too long for humans to check easily. The four colour theorem, which says any flat map needs at most four colours so that neighbours differ, was proved in 1976 with heavy computer help. That sparked debate about whether a proof nobody can read in full really counts. Today some mathematicians use proof assistants, programs that check every step."
+        ],
+        "points": [
+          "Each step follows strictly from accepted facts.",
+          "Checking many examples is never enough on its own.",
+          "Computers now help find and verify some proofs."
+        ],
+        "terms": [
+          {
+            "term": "proof by contradiction",
+            "plain": "Assume the opposite, then show it leads to nonsense."
+          },
+          {
+            "term": "induction",
+            "plain": "Prove the first case, then show each case implies the next."
+          }
+        ],
+        "next": "Can a computer-checked proof give the same understanding as a human one?"
+      }
     },
     {
       "t": "Pythagorean_theorem",
-      "why": "The most famous theorem, with hundreds of proofs."
+      "why": "The most famous theorem, with hundreds of proofs.",
+      "brief": {
+        "hook": "In any right-angled triangle, the squares on the two short sides add up exactly to the square on the longest side.",
+        "body": [
+          "The Pythagorean theorem says that in a right-angled triangle, a squared plus b squared equals c squared. Here a and b are the two shorter sides and c is the hypotenuse, the side opposite the right angle. A triangle with sides 3, 4 and 5 is the classic example: 9 plus 16 equals 25.",
+          "It is named after the Greek thinker Pythagoras, who lived around 500 BC, but he was not the first to know it. A Babylonian clay tablet called Plimpton 322, over a thousand years older, lists sets of numbers that fit the rule. Ancient Indian texts called the Sulba Sutras also state it. Whether Pythagoras himself proved it is unclear.",
+          "The theorem lets you find distances you cannot measure directly. It underlies the distance formula used in maps, computer graphics and navigation. Builders have long used a rope knotted into a 3, 4, 5 triangle to make square corners.",
+          "There are hundreds of known proofs. A 20th century book by Elisha Loomis collected more than 300 of them. One was found by James Garfield in 1876, a few years before he became president of the United States. Some proofs rearrange squares, some use similar triangles, and some need almost no words, just a picture."
+        ],
+        "points": [
+          "a squared plus b squared equals c squared.",
+          "Known to Babylonians long before Pythagoras.",
+          "Hundreds of distinct proofs exist, including one by a president."
+        ],
+        "terms": [
+          {
+            "term": "hypotenuse",
+            "plain": "The longest side of a right triangle, opposite the right angle."
+          }
+        ],
+        "next": "Do any three whole numbers fit a cubed plus b cubed equals c cubed?"
+      }
     },
     {
       "t": "0",
-      "why": "The number India gave the world."
+      "why": "The number India gave the world.",
+      "brief": {
+        "hook": "Zero seems like nothing, yet treating it as a real number transformed arithmetic and made modern computing possible.",
+        "body": [
+          "Zero plays two roles. It is a placeholder, marking an empty position, as in 205 versus 25. And it is a number in its own right, something you can add, subtract and multiply with. Several ancient cultures had the first idea. The second came later.",
+          "The Babylonians used a placeholder symbol, and the Maya had a zero in their calendar counts. But treating zero as a number is credited to Indian mathematicians. In 628 AD Brahmagupta wrote rules for it, such as a number minus itself gives zero and any number times zero gives zero. Indian numerals with zero spread through the Islamic world and reached Europe around the 12th and 13th centuries.",
+          "With zero, place-value notation becomes simple and powerful. Ten symbols can write any number, and long multiplication or division becomes routine. Binary code, the basis of all digital computers, uses just two digits: 0 and 1.",
+          "Zero still causes trouble. Dividing by zero has no sensible answer, so mathematicians leave it undefined. Brahmagupta tried to give zero divided by zero a value, which later mathematicians rejected. In computing, an unguarded division by zero can crash a program."
+        ],
+        "points": [
+          "Zero is both a placeholder and a number.",
+          "Indian mathematicians first gave rules for computing with it.",
+          "Division by zero remains undefined."
+        ],
+        "terms": [
+          {
+            "term": "placeholder",
+            "plain": "A symbol marking an empty position in a number."
+          }
+        ],
+        "next": "How did Indian numerals travel all the way to Europe?"
+      }
     },
     {
       "t": "Hindu–Arabic_numeral_system",
-      "why": "The place-value digits invented in India."
+      "why": "The place-value digits invented in India.",
+      "brief": {
+        "hook": "The ten digits you use every day were developed in India, carried west by scholars in the Islamic world, and only slowly accepted in Europe.",
+        "body": [
+          "The Hindu-Arabic system uses ten symbols, 0 to 9, and place value. A digit's worth depends on its position, so in 333 each 3 means something different: three hundreds, three tens and three ones. Zero fills empty places, letting you tell 33 from 303.",
+          "The system grew in India over several centuries and was well established by around the 7th century. The Persian scholar al-Khwarizmi wrote about it in the 9th century, and his work helped spread it through the Islamic world. In 1202 Leonardo of Pisa, known as Fibonacci, promoted it in Europe in his book Liber Abaci, showing merchants how it simplified bookkeeping.",
+          "Compared with Roman numerals, the gain is huge. Try multiplying MCMXCIV by XLVII on paper. With place value, the same sum, 1994 times 47, follows a routine taught to children. The system made arithmetic available to ordinary people rather than specialists with counting boards.",
+          "Acceptance in Europe was slow. Merchants worried that handwritten digits were easy to alter, and some cities and guilds restricted their use in official records for a time. Also, the digit shapes Europe adopted came from western Arabic forms, which differ from the numerals used in much of the Arab world today."
+        ],
+        "points": [
+          "Ten digits plus place value can write any number.",
+          "Born in India, spread through the Islamic world.",
+          "Made written arithmetic easy for everyone."
+        ],
+        "terms": [
+          {
+            "term": "place value",
+            "plain": "A digit's worth depends on its position in the number."
+          }
+        ],
+        "next": "How did al-Khwarizmi's name turn into the word algorithm?"
+      }
     },
     {
       "t": "Brahmagupta",
-      "why": "First to give rules for computing with zero."
+      "why": "First to give rules for computing with zero.",
+      "brief": {
+        "hook": "In 628 AD an Indian astronomer wrote down how to add, subtract and multiply with zero and with negative numbers.",
+        "body": [
+          "Brahmagupta was an Indian mathematician and astronomer born in 598 AD. He worked in Bhillamala, in present-day Rajasthan. His main book, the Brahmasphutasiddhanta, written in 628, covered astronomy along with a large amount of mathematics, all written in verse.",
+          "He is best known for treating zero as a number with its own rules. He stated that a number plus zero is unchanged and that a number times zero is zero. He also gave rules for negative numbers, describing them as debts and positive numbers as fortunes. A debt times a debt, he explained, is a fortune: two negatives multiply to a positive.",
+          "His work went beyond arithmetic. He gave a formula for the area of a four-sided shape whose corners lie on a circle, and methods for solving certain equations in whole numbers. His books were translated into Arabic in the 8th century and influenced scholars in Baghdad.",
+          "Not all his rules survived. He said zero divided by zero equals zero, which mathematicians now treat as undefined. Yet he got most things right centuries before Europe was comfortable with negative numbers. Many European writers still treated them with suspicion in the 1500s."
+        ],
+        "points": [
+          "Wrote the first known rules for arithmetic with zero.",
+          "Treated negatives as debts and positives as fortunes.",
+          "His work reached Baghdad and shaped Islamic mathematics."
+        ],
+        "terms": [
+          {
+            "term": "negative number",
+            "plain": "A number below zero, like a debt."
+          }
+        ],
+        "next": "Why did Europe resist negative numbers for so long?"
+      }
     },
     {
       "t": "Aryabhata",
-      "why": "Indian astronomer-mathematician of the 5th century."
+      "why": "Indian astronomer-mathematician of the 5th century.",
+      "brief": {
+        "hook": "Writing around 499 AD at age 23, Aryabhata suggested the Earth spins on its axis and gave pi accurate to four decimal places.",
+        "body": [
+          "Aryabhata was an Indian mathematician and astronomer born in 476 AD. His main surviving work, the Aryabhatiya, is a short book of verses covering arithmetic, algebra, trigonometry and astronomy. He states in it that he was 23 years old when he wrote it.",
+          "He gave pi as about 3.1416, using a recipe: add 4 to 100, multiply by 8, add 62,000, and the result is roughly the circumference of a circle 20,000 across. That is 62,832 divided by 20,000. He also produced a table of sine values, an early step in trigonometry, the maths of angles and triangles.",
+          "In astronomy he proposed that the Earth rotates daily on its axis, explaining why the stars seem to move across the sky. He explained eclipses by the shadows of the Earth and Moon rather than by mythical causes. His estimate of the length of the year was close to the modern value.",
+          "India's first satellite, launched in 1975, was named Aryabhata in his honour. Curiously, his compact verse style wrote numbers using syllables rather than digits. The verses are so brief that much of what we understand comes through later commentators who explained them."
+        ],
+        "points": [
+          "Gave pi as about 3.1416 around 499 AD.",
+          "Proposed that the Earth spins on its axis.",
+          "Explained eclipses with shadows, not myths."
+        ],
+        "terms": [
+          {
+            "term": "sine",
+            "plain": "A ratio linking an angle in a right triangle to its sides."
+          }
+        ],
+        "next": "How did Indian astronomy influence the Islamic world?"
+      }
     },
     {
       "t": "Kerala_school_of_astronomy_and_mathematics",
-      "why": "Infinite series centuries before Newton."
+      "why": "Infinite series centuries before Newton.",
+      "brief": {
+        "hook": "In southern India, a line of teachers found endless sums for pi and sine roughly two centuries before European mathematicians did.",
+        "body": [
+          "The Kerala school was a line of astronomers and mathematicians in Kerala, southern India, active from about the 14th to the 16th century. It was founded by Madhava of Sangamagrama. Later members included Nilakantha Somayaji and Jyesthadeva, and knowledge passed from teacher to student.",
+          "Their big achievement was infinite series. An infinite series is a sum that goes on forever but settles toward a fixed value. They found that pi divided by 4 equals 1 minus 1/3 plus 1/5 minus 1/7, and so on without end. They also had series for sine and cosine, and used correction terms to get accurate values from only a few steps.",
+          "These results anticipate parts of calculus, which Newton and Leibniz developed in the late 1600s. In Europe the series for pi is often named after Leibniz or James Gregory. Historians now often call it the Madhava-Leibniz series to recognise the earlier Indian work.",
+          "Much of the school's reasoning survives in the Yuktibhasa, written in Malayalam around 1530 by Jyesthadeva. It is unusual because it gives explanations and derivations, not just results. Whether any of this knowledge reached Europe through traders or missionaries is debated, and there is no firm evidence that it did."
+        ],
+        "points": [
+          "Found infinite series for pi, sine and cosine.",
+          "Worked roughly two centuries before Newton and Leibniz.",
+          "The Yuktibhasa preserved their reasoning in Malayalam."
+        ],
+        "terms": [
+          {
+            "term": "infinite series",
+            "plain": "An endless sum that approaches a fixed value."
+          }
+        ],
+        "next": "Did Kerala's mathematics ever reach Europe?"
+      }
     },
     {
       "t": "Madhava_of_Sangamagrama",
-      "why": "Founder of the Kerala school and of calculus-style series."
+      "why": "Founder of the Kerala school and of calculus-style series.",
+      "brief": {
+        "hook": "Around 1400, a teacher in Kerala found an exact formula for pi as an endless sum, centuries before Europe did.",
+        "body": [
+          "Madhava of Sangamagrama lived roughly from the mid 1300s to the early 1400s in Kerala, southern India. He founded the Kerala school of astronomy and mathematics. Almost none of his own writing on series survives. We know his results mainly because later students quoted and credited him.",
+          "His key idea was expressing quantities as infinite series, sums with endless terms that approach an exact value. He found that pi equals 4 times the sum 1 minus 1/3 plus 1/5 minus 1/7 and so on. That series closes in on pi very slowly, so he added clever correction terms. With such methods he computed pi correctly to about 11 decimal places.",
+          "He also found infinite series for sine, cosine and arctangent. In Europe these are linked with Newton, Gregory and Leibniz, who worked in the 1600s. Because he came first, historians often call them Madhava series. Many see his work as an early step toward calculus, the maths of change.",
+          "The hard part of this story is the evidence. Since his own texts on these topics are lost, his achievements are reconstructed from later works such as the Yuktibhasa. That is normal for older science, but it means exact dates and methods carry some uncertainty."
+        ],
+        "points": [
+          "Founded the Kerala school around 1400.",
+          "Found infinite series for pi, sine and cosine.",
+          "Known mainly through quotes by later students."
+        ],
+        "terms": [
+          {
+            "term": "converge",
+            "plain": "Get ever closer to a fixed value as terms are added."
+          }
+        ],
+        "next": "How do correction terms make a slow series fast?"
+      }
     },
     {
       "t": "Srinivasa_Ramanujan",
-      "why": "The self-taught genius whose notebooks still yield results."
+      "why": "The self-taught genius whose notebooks still yield results.",
+      "brief": {
+        "hook": "A largely self-taught clerk from Madras wrote to Cambridge in 1913, and his letter full of strange formulas changed his life.",
+        "body": [
+          "Srinivasa Ramanujan was born in 1887 in southern India. He had little formal training in advanced maths and failed college exams because he neglected subjects other than mathematics. Working mostly alone from books, he filled notebooks with thousands of results on series, fractions and numbers.",
+          "In 1913, while working as a clerk in Madras, he wrote to G. H. Hardy at Cambridge with pages of formulas. Hardy saw that some were known, some were wrong, and some were unlike anything he had seen. Ramanujan came to Cambridge in 1914. Together they produced major work, including a formula for counting partitions, the ways to split a number into sums.",
+          "He was elected a Fellow of the Royal Society in 1918. But his health failed while in England. He returned to India and died in 1920, aged just 32. His notebooks, and a lost notebook found in 1976, have kept mathematicians busy for decades, with ideas now used in number theory and physics.",
+          "A famous story: Hardy visited him in hospital and said his taxi number, 1729, seemed dull. Ramanujan replied that it is the smallest number that can be written as the sum of two cubes in two different ways. 1729 equals 1 cubed plus 12 cubed, and also 9 cubed plus 10 cubed."
+        ],
+        "points": [
+          "Largely self-taught, yet produced thousands of results.",
+          "Worked with Hardy at Cambridge from 1914.",
+          "Died at 32; his notebooks still yield new work."
+        ],
+        "terms": [
+          {
+            "term": "partition",
+            "plain": "A way of writing a number as a sum of positive whole numbers."
+          }
+        ],
+        "next": "What did mathematicians find in Ramanujan's lost notebook?"
+      }
     },
     {
       "t": "Prime_number",
-      "why": "The atoms of arithmetic."
+      "why": "The atoms of arithmetic.",
+      "brief": {
+        "hook": "Primes are numbers that cannot be split into smaller whole-number factors, and every other whole number is built from them.",
+        "body": [
+          "A prime number is a whole number greater than 1 whose only divisors are 1 and itself. The first few are 2, 3, 5, 7, 11 and 13. A number like 12 is not prime because it equals 3 times 4. Such numbers are called composite.",
+          "Primes are the building blocks of multiplication. Every whole number above 1 can be written as a product of primes in exactly one way, ignoring order. For example, 60 is 2 times 2 times 3 times 5. There are infinitely many primes, but they thin out as numbers grow. Near one million, only about 1 number in 14 is prime.",
+          "Primes protect the internet. RSA encryption, used widely since the late 1970s, relies on a lopsided fact. Multiplying two huge primes is easy, but working backward from the product to find the two primes is extremely hard for ordinary computers.",
+          "Primes look random up close yet follow strict laws on average. Simple questions remain open. Are there infinitely many twin primes, pairs like 11 and 13 that differ by 2? Nobody knows. The largest known primes are found by computer searches and have tens of millions of digits."
+        ],
+        "points": [
+          "Primes have no divisors except 1 and themselves.",
+          "Every whole number factors uniquely into primes.",
+          "Online encryption depends on primes being hard to recover."
+        ],
+        "terms": [
+          {
+            "term": "composite",
+            "plain": "A whole number that is a product of smaller ones."
+          },
+          {
+            "term": "twin primes",
+            "plain": "Two primes that differ by exactly 2."
+          }
+        ],
+        "next": "Why is factoring big numbers so hard for computers?"
+      }
     },
     {
       "t": "Fundamental_theorem_of_arithmetic",
-      "why": "Every number factors uniquely into primes."
+      "why": "Every number factors uniquely into primes.",
+      "brief": {
+        "hook": "Every whole number above 1 has a unique prime recipe, like a fingerprint that no other number shares.",
+        "body": [
+          "The fundamental theorem of arithmetic says that every whole number greater than 1 can be written as a product of primes, and that there is only one way to do it, apart from the order. For example, 84 is 2 times 2 times 3 times 7. No other collection of primes multiplies to 84.",
+          "The first part, that such a factorisation exists, is easy: keep splitting a number until only primes remain. The second part, uniqueness, is the subtle one. It rests on a fact found in Euclid's Elements: if a prime divides a product of two numbers, it must divide at least one of them. Gauss gave the first clear, complete statement and proof in 1801.",
+          "Uniqueness is what lets primes act as the atoms of arithmetic. It explains why every fraction has exactly one form in lowest terms, and why methods for finding common divisors work. Much of number theory quietly relies on it.",
+          "The surprise is that uniqueness can fail in other number systems. If you allow numbers of the form a plus b times the square root of minus 5, then 6 can be split into unbreakable pieces in two different ways. In the 1800s, overlooking this kind of failure sank at least one attempted proof of Fermat's Last Theorem."
+        ],
+        "points": [
+          "Every number above 1 is a product of primes.",
+          "That product is unique apart from order.",
+          "Uniqueness fails in some other number systems."
+        ],
+        "terms": [
+          {
+            "term": "factorisation",
+            "plain": "Writing a number as a product of smaller numbers."
+          }
+        ],
+        "next": "How did mathematicians rescue unique factorisation in larger number systems?"
+      }
     },
     {
       "t": "Euclid's_theorem",
-      "why": "There are infinitely many primes."
+      "why": "There are infinitely many primes.",
+      "brief": {
+        "hook": "Around 300 BC Euclid proved there is no largest prime, using an argument short enough to fit on a napkin.",
+        "body": [
+          "Euclid's theorem says there are infinitely many prime numbers. It appears in Book IX of Euclid's Elements, written around 300 BC. It is one of the oldest proofs still taught in nearly its original form.",
+          "The idea goes like this. Suppose you have any finite list of primes. Multiply them all together and add 1. Call the result N. Dividing N by any prime on your list leaves a remainder of 1, so none of them divides it. So N is either a new prime or is divisible by some prime not on your list. Either way, the list was incomplete. Example: 2 times 3 times 5 times 7, plus 1, is 211, which is prime.",
+          "Since no finite list can contain every prime, there must be infinitely many. This settles a basic question about the building blocks of arithmetic, and it shows how a short argument can say something about every number at once.",
+          "A common mistake is to think N itself is always prime. It is not. 2 times 3 times 5 times 7 times 11 times 13, plus 1, equals 30,031, which is 59 times 509. The proof only needs N to have some prime factor missing from the list. Many other proofs exist, including one by Euler using infinite sums."
+        ],
+        "points": [
+          "There is no largest prime number.",
+          "Multiply known primes, add 1, find a new prime factor.",
+          "The resulting number need not be prime itself."
+        ],
+        "terms": [],
+        "next": "How are the primes spread out among the whole numbers?"
+      }
     },
     {
       "t": "Riemann_hypothesis",
-      "why": "The most famous unsolved problem about primes."
+      "why": "The most famous unsolved problem about primes.",
+      "brief": {
+        "hook": "A guess made in 1859 about where one special function equals zero would tell us exactly how evenly the primes are spread.",
+        "body": [
+          "In 1859 the German mathematician Bernhard Riemann wrote a short paper on counting prime numbers. He studied the zeta function, which starts as the endless sum 1 plus 1/2 to a power s, plus 1/3 to the power s, and so on. He extended it to complex numbers, numbers with a real part and an imaginary part.",
+          "Riemann showed that the zeros of this function, the inputs where it equals zero, control how primes are distributed. Some zeros are easy and called trivial. He guessed that all the others lie on a single straight line, where the real part equals one half. That guess is the Riemann hypothesis.",
+          "If true, it would give the tightest possible bounds on how far the count of primes can stray from its expected value. Many published results are proved assuming it. It is one of the seven Millennium Prize Problems, with a million dollar reward from the Clay Mathematics Institute.",
+          "Computers have checked that trillions of the nontrivial zeros all sit on the line. Yet that is not proof, since a counterexample could hide very far out. Surprisingly, the spacing between the zeros resembles patterns physicists see in the energy levels of heavy atomic nuclei, a link nobody fully understands."
+        ],
+        "points": [
+          "Claims all nontrivial zeta zeros lie on one line.",
+          "Would pin down how evenly primes are spread.",
+          "Trillions of zeros checked, still unproved since 1859."
+        ],
+        "terms": [
+          {
+            "term": "zeta function",
+            "plain": "A function built from an endless sum, closely tied to the primes."
+          },
+          {
+            "term": "complex number",
+            "plain": "A number with a real part and an imaginary part."
+          }
+        ],
+        "next": "What would change in mathematics if the Riemann hypothesis were false?"
+      }
     },
     {
       "t": "Fermat's_Last_Theorem",
-      "why": "A 350-year-old puzzle solved by Wiles."
+      "why": "A 350-year-old puzzle solved by Wiles.",
+      "brief": {
+        "hook": "A note scribbled in a book margin around 1637 claimed a proof too large to fit, and it took 358 years to find one.",
+        "body": [
+          "Fermat's Last Theorem says no positive whole numbers a, b and c can satisfy a to the n plus b to the n equals c to the n, when n is bigger than 2. For n equal to 2 there are endless solutions, like 3, 4 and 5. For cubes and higher powers, there are none.",
+          "Pierre de Fermat, a French lawyer and amateur mathematician, wrote the claim in the margin of his copy of Arithmetica, an ancient Greek book by Diophantus. He added that he had a wonderful proof that the margin was too narrow to hold. No such proof was ever found, and most experts doubt he had a correct one. He did prove the case n equals 4.",
+          "For centuries, leading mathematicians proved special cases. The breakthrough came via an unexpected link to elliptic curves, a type of equation studied in geometry. In 1994 Andrew Wiles, building on work by others and with help from Richard Taylor to fix a gap, completed a proof that was published in 1995.",
+          "Wiles had worked on it in near secrecy for about seven years. His first announcement in 1993 contained an error, which took over a year to repair. The proof runs to more than 100 pages and uses tools that did not exist in Fermat's time. Its methods have since helped prove much more."
+        ],
+        "points": [
+          "No whole-number solutions exist for powers above 2.",
+          "Fermat claimed a proof but never recorded one.",
+          "Andrew Wiles proved it, published in 1995."
+        ],
+        "terms": [
+          {
+            "term": "elliptic curve",
+            "plain": "A type of cubic equation with rich geometric structure."
+          }
+        ],
+        "next": "What are elliptic curves, and why do they matter for cryptography?"
+      }
     },
     {
       "t": "Pi",
-      "why": "The circle constant that shows up everywhere."
+      "why": "The circle constant that shows up everywhere.",
+      "brief": {
+        "hook": "Divide any circle's distance around by its width and you always get the same number, 3.14159..., whose digits never end or repeat.",
+        "body": [
+          "Pi is the ratio of a circle's circumference to its diameter, the width through its centre. It is the same for every circle, from a coin to a planet's orbit. Its value starts 3.14159, and the digits continue forever without settling into a repeating pattern.",
+          "Ancient people knew pi was a bit more than 3. Around 250 BC Archimedes trapped it between two values by drawing shapes with 96 sides inside and outside a circle. He showed pi lies between 3 10/71 and 3 1/7, which is why 22/7 is a common approximation. The Chinese mathematician Zu Chongzhi found 355/113 in the 5th century, correct to six decimal places.",
+          "Pi shows up far beyond circles. It appears in the bell curve used in statistics, in formulas for waves and pendulums, and in the chance that two random whole numbers share no common factor. It is irrational, meaning it is not a fraction, which Johann Lambert proved in the 1760s.",
+          "Engineers rarely need many digits. NASA has said that about 15 decimal places is plenty for its interplanetary navigation. Yet computers have now calculated pi to more than 100 trillion digits, mostly to test hardware and algorithms."
+        ],
+        "points": [
+          "Pi is circumference divided by diameter, for every circle.",
+          "Its digits never end and never repeat.",
+          "It appears in statistics, waves and number theory."
+        ],
+        "terms": [
+          {
+            "term": "irrational number",
+            "plain": "A number that cannot be written as a fraction of whole numbers."
+          }
+        ],
+        "next": "Why does pi turn up in problems that have no circles?"
+      }
     },
     {
       "t": "E_(mathematical_constant)",
-      "why": "The number of natural growth."
+      "why": "The number of natural growth.",
+      "brief": {
+        "hook": "If a bank paid 100 percent interest compounded every instant, one pound would grow to e, about 2.718 pounds, in a year.",
+        "body": [
+          "The number e is about 2.71828. Like pi, it is irrational, so its digits never end or repeat. It is the base of natural logarithms and the natural rate for anything that grows or decays in proportion to its current size.",
+          "It was found through money. In 1683 Jacob Bernoulli asked what happens when interest is added more often. With 100 percent yearly interest, adding it once gives 2. Twice a year gives 2.25. Monthly gives about 2.61. As the steps become endlessly frequent, the total approaches a limit: e. Leonhard Euler later named it and calculated it to many decimals.",
+          "Its special feature is that the function e to the power x is its own rate of change. At every point, its slope equals its height. That makes it the natural language for population growth, radioactive decay, cooling coffee and the spread of infections. Many formulas in physics and finance contain it.",
+          "e also turns up where nothing grows. Shuffle a deck of cards and ask how likely it is that no card stays in its original position. The answer gets very close to 1 divided by e, about 37 percent. Euler's identity links e with pi, i, 1 and 0 in one equation."
+        ],
+        "points": [
+          "e is about 2.718 and its digits never repeat.",
+          "Discovered through continuously compounded interest.",
+          "e to the x is its own rate of change."
+        ],
+        "terms": [
+          {
+            "term": "logarithm",
+            "plain": "The power you raise a base to, to get a given number."
+          },
+          {
+            "term": "compound interest",
+            "plain": "Interest earned on earlier interest as well as the original sum."
+          }
+        ],
+        "next": "Why does e appear in the card shuffling problem?"
+      }
     },
     {
       "t": "Euler's_identity",
-      "why": "Five fundamental constants in one equation."
+      "why": "Five fundamental constants in one equation.",
+      "brief": {
+        "hook": "One short equation, e to the power i pi, plus 1, equals 0, ties together five of the most important numbers in mathematics.",
+        "body": [
+          "Euler's identity states that e raised to the power i times pi, plus 1, equals 0. It contains e (about 2.718, the base of natural growth), i (the square root of minus 1), pi (about 3.14159), and the numbers 1 and 0. It also uses addition, multiplication and powers once each.",
+          "It is a special case of Euler's formula, which says e to the power i times x equals cos x plus i times sin x. Leonhard Euler published that formula in 1748. Here is the idea: raising e to an imaginary power does not make something grow. Instead it moves a point around a circle. Turn by pi, which is half a circle, and you land at minus 1. Add 1 and you get 0.",
+          "Euler's formula is not just pretty. It links exponential growth to rotation and waves. Electrical engineers use it to handle alternating current, and physicists use it in quantum mechanics and signal processing.",
+          "Polls of mathematicians have ranked the identity among the most beautiful equations. Yet it is not clear that Euler ever wrote it in exactly this tidy form. It carries his name because it follows directly from his formula."
+        ],
+        "points": [
+          "Links e, i, pi, 1 and 0 in one equation.",
+          "Imaginary powers of e trace out a circle.",
+          "Its parent formula is used in engineering and physics."
+        ],
+        "terms": [
+          {
+            "term": "imaginary number",
+            "plain": "A multiple of i, the square root of minus 1."
+          }
+        ],
+        "next": "How does Euler's formula help engineers analyse waves?"
+      }
     },
     {
       "t": "Leonhard_Euler",
-      "why": "The most prolific mathematician in history."
+      "why": "The most prolific mathematician in history.",
+      "brief": {
+        "hook": "Even after losing nearly all his sight, Euler kept producing mathematics at a pace few have ever matched.",
+        "body": [
+          "Leonhard Euler was a Swiss mathematician born in Basel in 1707. He studied under Johann Bernoulli and spent his career at the scientific academies of St Petersburg and Berlin. He died in St Petersburg in 1783.",
+          "His output was enormous. His collected works, a project still being finished, run to more than 70 volumes. He shaped calculus, number theory, mechanics, optics and astronomy. In 1736 he solved the Seven Bridges of Königsberg puzzle, founding graph theory. He also solved the Basel problem, showing that 1 plus 1/4 plus 1/9 plus 1/16 and so on equals pi squared divided by 6.",
+          "Much of today's notation comes from him. He popularised the symbol pi for the circle constant, introduced e for the growth constant and i for the square root of minus 1, and wrote f(x) for a function. Textbooks still follow the style he set.",
+          "Euler lost the sight of one eye in his early thirties and became almost totally blind around 1771. His productivity barely dropped. Using a powerful memory and mental arithmetic, he dictated papers to his sons and assistants, and a large share of his work came after he lost his sight."
+        ],
+        "points": [
+          "Collected works fill more than 70 volumes.",
+          "Introduced notation like e, i and f(x).",
+          "Kept working at full pace after going blind."
+        ],
+        "terms": [
+          {
+            "term": "notation",
+            "plain": "The symbols mathematicians use to write ideas."
+          }
+        ],
+        "next": "How did Euler solve the Basel problem?"
+      }
     },
     {
       "t": "Carl_Friedrich_Gauss",
-      "why": "The prince of mathematicians."
+      "why": "The prince of mathematicians.",
+      "brief": {
+        "hook": "At 18, Gauss showed how to draw a regular 17-sided shape with ruler and compass, something nobody had managed in two thousand years.",
+        "body": [
+          "Carl Friedrich Gauss was a German mathematician born in 1777 in Brunswick to a poor family. His talent showed early, and the local duke paid for his education. He spent most of his career in Göttingen, directing its observatory, and died there in 1855.",
+          "In 1796 he showed a regular 17-sided polygon can be drawn with only a straightedge and compass, which the ancient Greeks never achieved. In 1801, aged 24, he published Disquisitiones Arithmeticae, a book that organised number theory as a modern subject. That same year he predicted where the lost dwarf planet Ceres would reappear, using a method of fitting data now called least squares.",
+          "His work spans number theory, statistics, geometry, astronomy, magnetism and land surveying. The bell curve is often called the Gaussian distribution. A unit of magnetic field strength is named the gauss. With Wilhelm Weber he also built an early electric telegraph in 1833.",
+          "Gauss published only what he considered polished, so many discoveries stayed in his notebooks. He explored non-Euclidean geometry but never published it. A popular story says that as a schoolboy he quickly summed the numbers 1 to 100 by pairing them up. The tale is probably embellished, though the pairing trick is real."
+        ],
+        "points": [
+          "Founded modern number theory with an 1801 book.",
+          "Predicted where the dwarf planet Ceres would reappear.",
+          "Kept many discoveries unpublished, including non-Euclidean geometry."
+        ],
+        "terms": [
+          {
+            "term": "least squares",
+            "plain": "A method for fitting a line or curve to noisy data."
+          }
+        ],
+        "next": "Which regular polygons can be drawn with ruler and compass, and why?"
+      }
     },
     {
       "t": "Calculus",
-      "why": "The mathematics of change."
+      "why": "The mathematics of change.",
+      "brief": {
+        "hook": "Calculus is the maths of change, letting you find the speed of a falling apple at one exact instant.",
+        "body": [
+          "Calculus studies how things change and how small pieces add up. It has two main parts. Differential calculus finds rates of change, like speed at a single moment. Integral calculus adds up endless tiny pieces, for example to find the area under a curve or the distance travelled at a changing speed.",
+          "Isaac Newton and Gottfried Leibniz developed it independently in the late 1600s. The link between the two parts is the fundamental theorem of calculus: finding rates and finding totals are reverse operations. For example, if a car has travelled t squared metres after t seconds, its speed at any moment is 2t metres per second.",
+          "Calculus became the language of physics. Newton used it to explain planetary orbits. Today engineers use it to design bridges and aircraft, economists use it to study how costs change, and machine learning relies on derivatives to train neural networks step by step.",
+          "For over a century calculus worked without solid foundations. Its methods used infinitely small quantities that critics found absurd. In 1734 the philosopher George Berkeley mocked them as \"ghosts of departed quantities\". Only in the 1800s did mathematicians such as Cauchy and Weierstrass put calculus on firm ground using limits."
+        ],
+        "points": [
+          "Derivatives measure rates of change.",
+          "Integrals add up infinitely many small pieces.",
+          "The two are reverse operations."
+        ],
+        "terms": [
+          {
+            "term": "derivative",
+            "plain": "The rate at which a quantity changes at one instant."
+          },
+          {
+            "term": "integral",
+            "plain": "The total built up from many tiny pieces."
+          }
+        ],
+        "next": "How did limits finally make calculus rigorous?"
+      }
     },
     {
       "t": "Isaac_Newton",
-      "why": "Calculus, gravity and the laws of motion."
+      "why": "Calculus, gravity and the laws of motion.",
+      "brief": {
+        "hook": "During a plague year away from Cambridge, a young Isaac Newton laid foundations for calculus, optics and his theory of gravity.",
+        "body": [
+          "Isaac Newton was an English mathematician and physicist. He was born on Christmas Day 1642, by the calendar England used then, and died in 1727. He spent much of his career at Cambridge, later ran the Royal Mint in London, and served as President of the Royal Society.",
+          "In 1665 and 1666, when plague closed Cambridge, he worked at his family home in Woolsthorpe. In this period he developed early calculus, which he called fluxions, experimented with light, and began thinking about gravity. He showed with prisms that white light is a mixture of colours.",
+          "In 1687 he published the Principia. It set out three laws of motion and the law of universal gravitation, which says every mass attracts every other with a force that weakens with the square of the distance. With these he explained the orbits of planets, the tides and the paths of comets. His physics guided science for over 200 years, until Einstein's relativity refined it.",
+          "Newton also spent many years on alchemy and biblical study, writing a great deal that went unpublished in his lifetime. He fought a bitter dispute with Leibniz over who invented calculus. A Royal Society report in 1712 sided with Newton, and Newton himself had a hand in writing it."
+        ],
+        "points": [
+          "Developed calculus and the laws of motion.",
+          "Explained planetary orbits with universal gravitation.",
+          "Fought Leibniz bitterly over credit for calculus."
+        ],
+        "terms": [
+          {
+            "term": "Principia",
+            "plain": "Newton's 1687 book setting out motion and gravity."
+          }
+        ],
+        "next": "Where did Newton's theory of gravity fall short, and how did Einstein fix it?"
+      }
     },
     {
       "t": "Gottfried_Wilhelm_Leibniz",
-      "why": "Co-inventor of calculus and binary arithmetic."
+      "why": "Co-inventor of calculus and binary arithmetic.",
+      "brief": {
+        "hook": "Leibniz gave calculus the symbols students still use today, and he championed counting in binary centuries before computers.",
+        "body": [
+          "Gottfried Wilhelm Leibniz was a German philosopher and mathematician, born in Leipzig in 1646. He died in Hanover in 1716. He worked as a diplomat, librarian and adviser to nobles, and wrote on law, logic, religion and history as well as maths.",
+          "In the 1670s he developed calculus independently of Newton, and he published first, in 1684. His notation won. The dy/dx symbol for a rate of change and the long S symbol for an integral are both his. They make calculations feel like ordinary algebra, which helped calculus spread across continental Europe.",
+          "He also built one of the first mechanical calculators able to multiply, called the stepped reckoner. In 1703 he published an account of binary arithmetic, which writes all numbers using just 0 and 1. He linked it to the ancient Chinese book the I Ching. Today every digital computer works in binary.",
+          "His final years were bitter. Newton's supporters accused him of copying calculus, and a Royal Society report sided with Newton. Historians now agree that both men invented it independently. In the end, it is Leibniz's notation, not Newton's, that most of the world adopted."
+        ],
+        "points": [
+          "Invented calculus independently and published first, in 1684.",
+          "His dy/dx and integral sign are still standard.",
+          "Promoted binary arithmetic, now the basis of computing."
+        ],
+        "terms": [
+          {
+            "term": "binary",
+            "plain": "Writing numbers using only the digits 0 and 1."
+          }
+        ],
+        "next": "Why did Leibniz's notation make calculus easier to use than Newton's?"
+      }
     },
     {
       "t": "Limit_(mathematics)",
-      "why": "Making infinity rigorous."
+      "why": "Making infinity rigorous.",
+      "brief": {
+        "hook": "Limits let mathematicians talk precisely about getting closer and closer to a value, without ever needing to reach infinity.",
+        "body": [
+          "A limit is the value a quantity approaches as something else changes. Consider the sequence 1/2, 3/4, 7/8, 15/16 and so on. The terms never reach 1, but they get as close to 1 as you like. We say the limit is 1.",
+          "Limits make calculus work. To find a car's speed at an instant, you measure the distance covered over shorter and shorter time gaps and see what value the average speed approaches. The idea also explains how an endless sum can have a finite total. The sum 1/2 plus 1/4 plus 1/8 and so on has a limit of exactly 1.",
+          "In the 1800s Augustin-Louis Cauchy and then Karl Weierstrass gave the modern precise definition, often called the epsilon-delta definition. Roughly, it says: however small a target window you choose, the values eventually all fall inside it. This removed the vague talk of infinitely small quantities that had troubled calculus since Newton.",
+          "Limits resolve old puzzles. The Greek thinker Zeno argued that to cross a room you must first cross half, then half the rest, forever, so motion seems impossible. With limits, infinitely many steps can add up to a finite distance and a finite time. A related surprise: 0.999 repeating forever equals exactly 1."
+        ],
+        "points": [
+          "A limit is the value a sequence approaches.",
+          "Limits give calculus its rigorous foundation.",
+          "Infinitely many steps can add to a finite total."
+        ],
+        "terms": [
+          {
+            "term": "sequence",
+            "plain": "An ordered list of numbers, possibly endless."
+          },
+          {
+            "term": "epsilon-delta",
+            "plain": "The precise way to define a limit using tiny tolerances."
+          }
+        ],
+        "next": "Why does 0.999 repeating equal exactly 1?"
+      }
     },
     {
       "t": "Infinity",
-      "why": "The concept that breaks intuition."
+      "why": "The concept that breaks intuition.",
+      "brief": {
+        "hook": "Infinity is not a very large number; it is an idea that breaks everyday rules, and mathematicians had to learn to handle it carefully.",
+        "body": [
+          "Infinity describes something without end. Ancient Greek thinkers separated potential infinity, a process that can always continue, like counting, from actual infinity, a completed endless collection. For centuries many mathematicians accepted only the first kind.",
+          "Infinity behaves strangely. In 1638 Galileo noticed that the perfect squares, 1, 4, 9, 16 and so on, can be paired one to one with all the whole numbers, even though most whole numbers are not squares. Hilbert's Hotel makes a similar point: a hotel with infinitely many rooms, all full, can still take a new guest by moving everyone up one room.",
+          "In the late 1800s Georg Cantor turned infinity into precise mathematics. He showed that infinite sets can be compared by pairing their members, and that some infinities are strictly bigger than others. The real numbers, for example, cannot be paired off with the whole numbers.",
+          "In calculus, infinity is usually handled through limits rather than as a number. Saying something tends to infinity means it grows without bound. Physicists treat infinite answers as warning signs. When a theory predicts infinite density, as at the centre of a black hole, it usually means the theory has reached the edge of where it works."
+        ],
+        "points": [
+          "Infinite sets can be paired with parts of themselves.",
+          "Some infinities are larger than others.",
+          "In physics, infinite answers often signal a broken theory."
+        ],
+        "terms": [
+          {
+            "term": "one-to-one correspondence",
+            "plain": "Pairing two sets so each item has exactly one partner."
+          }
+        ],
+        "next": "How can one infinity be bigger than another?"
+      }
     },
     {
       "t": "Georg_Cantor",
-      "why": "Proved some infinities are bigger than others."
+      "why": "Proved some infinities are bigger than others.",
+      "brief": {
+        "hook": "Georg Cantor proved that infinity comes in different sizes, an idea so unsettling that some leading mathematicians of his day attacked it.",
+        "body": [
+          "Georg Cantor was a German mathematician, born in St Petersburg in 1845. He spent his career at the University of Halle and died in 1918. He created set theory, the study of collections of objects, which became a foundation for much of modern mathematics.",
+          "His key move was to compare infinite sets by pairing their elements. If two sets can be matched one to one, they have the same size, called cardinality. He showed that the whole numbers and the fractions have the same size, which surprises most people. But in 1874, and more simply in 1891, he proved the real numbers cannot be paired with the whole numbers. They form a larger infinity.",
+          "He went further, showing there is an endless ladder of ever larger infinities. For any set, the set of all its subsets is strictly bigger. He named infinite sizes using the Hebrew letter aleph. He also posed the continuum hypothesis, asking whether any infinity sits between the whole numbers and the real numbers.",
+          "His ideas met fierce resistance, notably from Leopold Kronecker. Cantor suffered repeated bouts of depression and spent time in hospital. Yet David Hilbert later defended his work, and set theory became standard. The continuum hypothesis turned out to be neither provable nor disprovable from the usual axioms."
+        ],
+        "points": [
+          "Compared infinite sets by pairing their elements.",
+          "Showed the real numbers are a larger infinity.",
+          "His ideas were resisted, then became foundational."
+        ],
+        "terms": [
+          {
+            "term": "cardinality",
+            "plain": "The size of a set, including infinite ones."
+          },
+          {
+            "term": "subset",
+            "plain": "A collection made from some of a set's elements."
+          }
+        ],
+        "next": "Why can the continuum hypothesis never be settled by the standard axioms?"
+      }
     },
     {
       "t": "Cantor's_diagonal_argument",
-      "why": "The proof that real numbers outnumber integers."
+      "why": "The proof that real numbers outnumber integers.",
+      "brief": {
+        "hook": "With a simple trick of changing one digit per row, Cantor showed that no list could ever contain every real number.",
+        "body": [
+          "Cantor's diagonal argument, published in 1891, proves that the real numbers are uncountable. A set is countable if its members can be listed in order, first, second, third and so on, with each one eventually appearing. The whole numbers are countable. The real numbers, meaning all possible decimals, are not.",
+          "Suppose someone claims a complete list of the real numbers between 0 and 1. Write them as decimals, one per row. Now build a new number. Make its first digit different from the first digit of row one, its second digit different from the second digit of row two, and so on down the diagonal. The new number differs from every row in at least one place, so it is not on the list. Any list must miss something.",
+          "This shows there are strictly more real numbers than whole numbers, even though both are infinite. The same diagonal trick reappears in many key results. Alan Turing used a version to show that some problems cannot be solved by any computer program, and similar reasoning lies behind Gödel's incompleteness theorems.",
+          "One subtle detail: some numbers have two decimal forms, like 0.4999 repeating and 0.5. Careful versions of the proof avoid the digits 0 and 9 when building the new number, to sidestep this problem."
+        ],
+        "points": [
+          "No list can contain every real number.",
+          "Change one digit per row to build a missing number.",
+          "The trick underlies key results by Turing and Gödel."
+        ],
+        "terms": [
+          {
+            "term": "countable",
+            "plain": "Able to be listed one by one, even if endless."
+          },
+          {
+            "term": "uncountable",
+            "plain": "Too many to list, even with an endless list."
+          }
+        ],
+        "next": "How did Turing use diagonal reasoning to show some problems are unsolvable?"
+      }
     },
     {
       "t": "Gödel's_incompleteness_theorems",
-      "why": "Some truths can never be proven."
+      "why": "Some truths can never be proven.",
+      "brief": {
+        "hook": "In 1931 Kurt Gödel proved that any rich enough system of mathematical rules contains true statements it can never prove.",
+        "body": [
+          "Gödel's incompleteness theorems are two results in logic published in 1931. They concern formal systems, sets of axioms and rules precise enough that a machine could check every proof. The theorems apply to any consistent system strong enough to do basic arithmetic.",
+          "The first theorem says such a system is incomplete. There will always be statements in its language that it can neither prove nor disprove. Gödel showed this by encoding statements as numbers and building a sentence that, in effect, says of itself that it cannot be proved in the system. If the system is consistent, that sentence is true but unprovable.",
+          "The second theorem says such a system cannot prove its own consistency, meaning it cannot show from within that it will never produce a contradiction. This ended David Hilbert's hope of placing all of mathematics on a complete foundation that could verify itself.",
+          "The theorems are often stretched too far. They do not mean that everything is uncertain or that maths is broken. They apply to specific formal systems. Most everyday mathematics is unaffected, and a statement unprovable in one system can be proved in a stronger one, which then has unprovable statements of its own."
+        ],
+        "points": [
+          "Rich formal systems contain true but unprovable statements.",
+          "No such system can prove its own consistency.",
+          "They do not make all mathematics uncertain."
+        ],
+        "terms": [
+          {
+            "term": "formal system",
+            "plain": "A precise set of axioms and rules for deriving results."
+          },
+          {
+            "term": "consistent",
+            "plain": "Never able to prove a contradiction."
+          }
+        ],
+        "next": "Which concrete maths problems have turned out to be unprovable?"
+      }
     },
     {
       "t": "Kurt_Gödel",
-      "why": "The logician who shook the foundations of maths."
+      "why": "The logician who shook the foundations of maths.",
+      "brief": {
+        "hook": "At 25, Kurt Gödel proved there are limits to mathematical proof, and later became Einstein's regular walking companion in Princeton.",
+        "body": [
+          "Kurt Gödel was a logician born in 1906 in Brno, then part of Austria-Hungary. He studied in Vienna, where he attended meetings of the Vienna Circle, a group of philosophers interested in logic and science. He died in Princeton in 1978.",
+          "In 1929 he proved the completeness theorem, showing that standard logic is strong enough to prove everything that follows logically from a set of axioms. Then in 1931 came his incompleteness theorems, showing that any consistent system rich enough for arithmetic contains true statements it cannot prove. He was 25.",
+          "In 1940 he left Nazi-controlled Austria and settled at the Institute for Advanced Study in Princeton. There he became close friends with Albert Einstein, and the two often walked together. Gödel also showed that the continuum hypothesis cannot be disproved from the standard axioms of set theory. He even found solutions to Einstein's equations of gravity that allow loops in time.",
+          "He suffered from severe anxiety and feared being poisoned. In his last years he would eat only food prepared by his wife, Adele. When she was hospitalised, he stopped eating, and he died of starvation. It was a sad end for one of the sharpest minds in the history of logic."
+        ],
+        "points": [
+          "Proved the incompleteness theorems in 1931, aged 25.",
+          "Close friend of Einstein in Princeton.",
+          "Found time-loop solutions to Einstein's equations."
+        ],
+        "terms": [
+          {
+            "term": "logician",
+            "plain": "A specialist in the rules of valid reasoning."
+          }
+        ],
+        "next": "How did Gödel find universes with time loops in Einstein's equations?"
+      }
     },
     {
       "t": "Set_theory",
-      "why": "The foundation most mathematics is built on."
+      "why": "The foundation most mathematics is built on.",
+      "brief": {
+        "hook": "Almost all of modern mathematics can be built from one simple idea: a collection of things, called a set.",
+        "body": [
+          "Set theory studies sets, which are collections of objects called elements. The set of primes below 10 is {2, 3, 5, 7}. Sets can contain numbers, points, other sets, or nothing at all. The set with no elements is called the empty set.",
+          "Georg Cantor developed set theory in the late 1800s to study infinity. Logicians soon realised it could serve as a foundation for everything else. Numbers themselves can be defined as sets: zero as the empty set, one as the set containing the empty set, and so on. Functions, shapes and spaces can be built the same way.",
+          "The early, informal version ran into trouble. Around 1901 Bertrand Russell asked about the set of all sets that do not contain themselves. Does it contain itself? Either answer leads to a contradiction. To avoid such paradoxes, mathematicians wrote careful axioms. The most widely used system is called ZFC, after Ernst Zermelo, Abraham Fraenkel and the axiom of choice. It took shape in the early 20th century.",
+          "ZFC cannot settle every question. The continuum hypothesis asks whether any infinity lies between the whole numbers and the real numbers. Gödel in 1940 and Paul Cohen in 1963 showed that ZFC can neither prove nor disprove it. Both answers are consistent with the axioms."
+        ],
+        "points": [
+          "Nearly all of maths can be built from sets.",
+          "Russell's paradox forced careful axioms.",
+          "Some questions are independent of the standard axioms."
+        ],
+        "terms": [
+          {
+            "term": "ZFC",
+            "plain": "The standard list of axioms for set theory."
+          },
+          {
+            "term": "axiom of choice",
+            "plain": "A rule letting you pick one item from each of many sets."
+          }
+        ],
+        "next": "What is the axiom of choice, and why was it controversial?"
+      }
     },
     {
       "t": "Linear_algebra",
-      "why": "Vectors and matrices, the language of machine learning."
+      "why": "Vectors and matrices, the language of machine learning.",
+      "brief": {
+        "hook": "Every photo filter, search ranking and chatbot reply depends on the same humble tool: multiplying grids of numbers together.",
+        "body": [
+          "Linear algebra studies vectors, matrices and linear equations. A vector is a list of numbers, which you can picture as an arrow with a direction and length. A matrix is a grid of numbers that transforms vectors, for example by rotating, stretching or flipping them.",
+          "A classic use is solving many equations at once. Suppose 2 apples and 1 banana cost 5, and 1 apple and 3 bananas cost 10. A systematic method called Gaussian elimination finds that an apple costs 1 and a banana 3, and the same method handles systems with thousands of unknowns. A Chinese text, The Nine Chapters on the Mathematical Art, described a similar method about two thousand years ago.",
+          "It is now the backbone of computing. Computer graphics move 3D scenes using matrices. Google's original PageRank treated the web as a giant matrix. Machine learning models, including large language models, are mostly huge matrix multiplications, which is why graphics chips built for this work power modern AI.",
+          "The word linear sounds limiting, since it refers to straight lines and flat planes. Yet many curved, complicated problems are solved by zooming in until they look nearly straight. That trick is why linear algebra appears in nearly every branch of science and engineering."
+        ],
+        "points": [
+          "Vectors are lists of numbers; matrices transform them.",
+          "Solves huge systems of equations efficiently.",
+          "Modern AI runs mostly on matrix multiplication."
+        ],
+        "terms": [
+          {
+            "term": "vector",
+            "plain": "A list of numbers, often pictured as an arrow."
+          },
+          {
+            "term": "matrix",
+            "plain": "A rectangular grid of numbers."
+          }
+        ],
+        "next": "Why are graphics chips so good at matrix maths?"
+      }
     },
     {
       "t": "Matrix_(mathematics)",
-      "why": "Grids of numbers that transform space."
+      "why": "Grids of numbers that transform space.",
+      "brief": {
+        "hook": "A matrix is just a grid of numbers, yet it can rotate a video game world, describe a network or run a neural network.",
+        "body": [
+          "A matrix is a rectangular array of numbers arranged in rows and columns. A 2 by 3 matrix has two rows and three columns. Matrices can be added and, more importantly, multiplied, following a rule that combines the rows of one with the columns of the other.",
+          "The key idea is that a matrix represents a transformation. Multiply a point's coordinates by the right 2 by 2 matrix and the point rotates by 90 degrees. Another matrix doubles every length. Doing two transformations in a row is the same as multiplying their matrices, which is why game engines and design software use them constantly.",
+          "Matrices also store relationships. A table showing which cities have direct flights between them is a matrix. Multiplying it by itself reveals which cities are linked by exactly two flights. In statistics and machine learning, a data set is usually stored as a matrix with one row per example.",
+          "Matrix multiplication breaks a rule of ordinary arithmetic. With numbers, 3 times 5 equals 5 times 3. With matrices, A times B is often different from B times A. Rotating and then reflecting a shape can give a different result from reflecting and then rotating. The term matrix was coined by James Joseph Sylvester in 1850."
+        ],
+        "points": [
+          "A grid of numbers that can represent a transformation.",
+          "Multiplying matrices chains transformations together.",
+          "Order matters: A times B can differ from B times A."
+        ],
+        "terms": [
+          {
+            "term": "array",
+            "plain": "An arrangement of items in rows and columns."
+          }
+        ],
+        "next": "What does a matrix's determinant tell you about a transformation?"
+      }
     },
     {
       "t": "Eigenvalues_and_eigenvectors",
-      "why": "Directions a transformation only stretches."
+      "why": "Directions a transformation only stretches.",
+      "brief": {
+        "hook": "When a transformation twists space, a few special directions stay pointing the same way, only stretched, and they reveal its hidden structure.",
+        "body": [
+          "Apply a matrix to most vectors and they change direction. An eigenvector is a special vector that keeps its direction and is only stretched or shrunk. The stretch factor is its eigenvalue. If a vector doubles in length, its eigenvalue is 2. If it flips to point backwards, the eigenvalue is negative.",
+          "A simple example: stretch a rubber sheet sideways by a factor of 3. Arrows pointing left or right stay on their line and become three times longer, so they are eigenvectors with eigenvalue 3. Arrows pointing straight up are unchanged, with eigenvalue 1. Diagonal arrows tilt, so they are not eigenvectors.",
+          "Eigenvalues expose how complex systems behave. They give the natural vibration frequencies of bridges and buildings, which engineers check to avoid dangerous resonance. In quantum mechanics, measurable energy levels are eigenvalues. Google's original PageRank scored web pages using an eigenvector of the web's link matrix. Data scientists use them in principal component analysis to find the main patterns in data.",
+          "The word eigen is German for own or characteristic. A surprise: rotating a flat plane by 90 degrees has no real eigenvectors at all, because every direction turns. Its eigenvalues turn out to be imaginary numbers."
+        ],
+        "points": [
+          "Eigenvectors keep their direction under a transformation.",
+          "Eigenvalues tell how much they are stretched.",
+          "They reveal vibrations, quantum energies and data patterns."
+        ],
+        "terms": [
+          {
+            "term": "eigenvector",
+            "plain": "A direction a transformation only stretches, never turns."
+          },
+          {
+            "term": "eigenvalue",
+            "plain": "The stretch factor along an eigenvector."
+          },
+          {
+            "term": "principal component analysis",
+            "plain": "A method to find the main directions of variation in data."
+          }
+        ],
+        "next": "How did PageRank use an eigenvector to rank the web?"
+      }
     },
     {
       "t": "Probability_theory",
-      "why": "The mathematics of uncertainty."
+      "why": "The mathematics of uncertainty.",
+      "brief": {
+        "hook": "A puzzle about splitting the stakes of an unfinished game led two French mathematicians to found the mathematics of chance in 1654.",
+        "body": [
+          "Probability theory is the mathematics of uncertainty. A probability is a number from 0, meaning impossible, to 1, meaning certain. A fair coin landing heads has probability 0.5. Rolling a six on a fair die has probability 1/6.",
+          "The subject took shape in 1654 when Blaise Pascal and Pierre de Fermat exchanged letters about the problem of points: how to divide the stakes fairly when a game of chance is stopped early. Their method of counting possible futures founded the field. In 1933 Andrey Kolmogorov gave it modern axioms, putting it on the same footing as other branches of maths.",
+          "Probability underpins insurance, weather forecasts, medical trials, finance, genetics and machine learning. Quantum mechanics, the physics of tiny particles, makes predictions that are probabilities rather than certainties. Statistics, the science of learning from data, is built on probability theory.",
+          "Human intuition about chance is often poor. People expect random sequences to switch back and forth more than they really do, so a run of five heads feels suspicious, though such a run is likely to appear somewhere in 100 tosses. The gambler's fallacy is the belief that after many reds, black is due. A fair roulette wheel has no memory."
+        ],
+        "points": [
+          "Probabilities run from 0, impossible, to 1, certain.",
+          "Founded by Pascal and Fermat in 1654.",
+          "Intuition about randomness is often wrong."
+        ],
+        "terms": [
+          {
+            "term": "gambler's fallacy",
+            "plain": "Wrongly believing past random results change future odds."
+          }
+        ],
+        "next": "Why do random sequences contain more streaks than we expect?"
+      }
     },
     {
       "t": "Bayes'_theorem",
-      "why": "How to update beliefs with evidence."
+      "why": "How to update beliefs with evidence.",
+      "brief": {
+        "hook": "A positive test for a rare disease often means you probably do not have it, and Bayes' theorem explains why.",
+        "body": [
+          "Bayes' theorem is a rule for updating a belief when new evidence arrives. It combines how likely something was beforehand, called the prior, with how well the evidence fits it. The result is an updated belief, called the posterior. It is named after Thomas Bayes, an English minister whose essay on it was published in 1763, after his death.",
+          "Take a disease that affects 1 in 1,000 people and a test that is 99 percent accurate for both sick and healthy people. Test 100,000 people. About 100 are sick, and 99 of them test positive. Of the 99,900 healthy people, 1 percent, or 999, also test positive. So of about 1,098 positives, only 99 are truly sick: around 9 percent.",
+          "This reasoning matters in medicine, law, spam filters and science. Doctors use it to interpret screening tests. Courts have seen wrongful convictions when the chance of evidence given innocence was confused with the chance of innocence given the evidence, a mistake called the prosecutor's fallacy.",
+          "Pierre-Simon Laplace developed the same ideas independently and used them far more widely. For much of the 20th century Bayesian methods were controversial, because priors can seem subjective. Cheap computing has since made them central to statistics and machine learning."
+        ],
+        "points": [
+          "Combine prior belief with the strength of new evidence.",
+          "With rare conditions, most positive tests can be false alarms.",
+          "Confusing the two directions causes real legal errors."
+        ],
+        "terms": [
+          {
+            "term": "prior",
+            "plain": "What you believed before seeing new evidence."
+          },
+          {
+            "term": "posterior",
+            "plain": "Your updated belief after taking the evidence into account."
+          }
+        ],
+        "next": "How do spam filters use Bayes' theorem?"
+      }
     },
     {
       "t": "Monty_Hall_problem",
-      "why": "The puzzle that fooled professional mathematicians."
+      "why": "The puzzle that fooled professional mathematicians.",
+      "brief": {
+        "hook": "Three doors, one car, two goats: switching doubles your chances of winning, and thousands of people insisted it could not be true.",
+        "body": [
+          "The Monty Hall problem is based on an American game show, Let's Make a Deal, hosted by Monty Hall. You pick one of three doors. Behind one is a car; behind the others are goats. The host, who knows where the car is, opens one of the other doors to reveal a goat. He then offers you the chance to switch to the remaining closed door. Should you?",
+          "Yes. Switching wins two times out of three. Your first pick is right only 1 time in 3. So 2 times in 3, the car is behind one of the other two doors. The host always opens a goat door among those two, so in those cases the remaining door holds the car. Staying wins only 1 time in 3.",
+          "In 1990 Marilyn vos Savant gave this answer in her Parade magazine column. She received thousands of letters saying she was wrong, many from people with doctorates. The mathematician Paul Erdős is reported to have stayed unconvinced until he saw a computer simulation.",
+          "The key is the host's knowledge. If he opened a door at random and just happened to show a goat, switching would win only half the time. How the evidence was produced changes the answer. Imagining 100 doors, where the host opens 98 goat doors, makes the logic feel much more obvious."
+        ],
+        "points": [
+          "Switching wins two times out of three.",
+          "The host's knowledge is what makes switching better.",
+          "Thousands of readers, including PhDs, rejected the answer."
+        ],
+        "terms": [],
+        "next": "Why does a host who opens doors at random change the odds?"
+      }
     },
     {
       "t": "Birthday_problem",
-      "why": "Why 23 people give a 50% chance of a shared birthday."
+      "why": "Why 23 people give a 50% chance of a shared birthday.",
+      "brief": {
+        "hook": "Put just 23 people in a room and there is a better than even chance that two of them share a birthday.",
+        "body": [
+          "The birthday problem asks how many people you need before two probably share a birthday. Ignoring leap years and assuming birthdays are spread evenly, the answer is 23, which gives about a 50.7 percent chance. With 70 people, the chance is over 99.9 percent.",
+          "The trick is to count pairs, not people. With 23 people there are 253 possible pairs, and each pair is a chance for a match. It is easiest to work out the chance that all birthdays differ. The second person avoids the first with probability 364/365, the third avoids both with 363/365, and so on. Multiply these together and the result drops below one half at 23 people.",
+          "People often guess a much bigger number, because they picture someone matching their own birthday. That needs about 253 other people for a 50 percent chance. The gap shows how poorly intuition handles many small chances combined.",
+          "The same maths matters in computer security. A birthday attack uses it to find two inputs that produce the same hash, a short digital fingerprint, much faster than you might expect. That is why secure hash functions use very long outputs. In real populations, birthdays are not perfectly even, which makes a match slightly more likely, not less."
+        ],
+        "points": [
+          "23 people give about a 50.7 percent chance of a match.",
+          "Count pairs, not people: 23 people make 253 pairs.",
+          "The same maths powers birthday attacks on hash functions."
+        ],
+        "terms": [
+          {
+            "term": "hash",
+            "plain": "A short fingerprint computed from a piece of data."
+          },
+          {
+            "term": "birthday attack",
+            "plain": "Finding two inputs with the same hash by exploiting pair counting."
+          }
+        ],
+        "next": "How long must a hash be to resist a birthday attack?"
+      }
     },
     {
       "t": "Law_of_large_numbers",
-      "why": "Why averages stabilise."
+      "why": "Why averages stabilise.",
+      "brief": {
+        "hook": "One coin toss is unpredictable, but the share of heads in a million tosses will land very close to one half.",
+        "body": [
+          "The law of large numbers says that as you repeat a random experiment many times, the average result settles toward the expected value. Flip a fair coin 10 times and you might get 7 heads. Flip it 10,000 times and the share of heads will very likely be close to 50 percent.",
+          "Jacob Bernoulli proved the first version. It was published in 1713 in his book Ars Conjectandi, several years after his death. Later mathematicians strengthened it into the weak and strong laws, which describe two different senses in which averages settle down.",
+          "This law is why casinos and insurers can plan with confidence. Any single bet or policy is uncertain, but across millions of them the average is predictable. It also explains why larger samples give more reliable surveys and clinical trials.",
+          "It is often misread. The law does not say that past results get balanced out. If a coin shows 10 heads in a row, the next toss is still a fair 50 percent chance. What happens instead is that an early excess gets diluted by many later tosses, not corrected. There is also a catch: some heavy-tailed distributions, where extreme values are common enough, have no stable average at all, so the law does not apply."
+        ],
+        "points": [
+          "Averages settle toward expected values over many trials.",
+          "Casinos and insurers rely on it.",
+          "Early streaks get diluted, not corrected."
+        ],
+        "terms": [
+          {
+            "term": "expected value",
+            "plain": "The long-run average result of a random process."
+          },
+          {
+            "term": "heavy-tailed",
+            "plain": "Having extreme values far more often than a bell curve predicts."
+          }
+        ],
+        "next": "Why do some distributions have no average at all?"
+      }
     },
     {
       "t": "Central_limit_theorem",
-      "why": "Why the bell curve is everywhere."
+      "why": "Why the bell curve is everywhere.",
+      "brief": {
+        "hook": "Add up enough random effects of almost any kind, and their total takes the shape of a bell curve.",
+        "body": [
+          "The central limit theorem says that when you add or average many independent random quantities, the result tends to follow a normal distribution, the bell curve. This holds even if the individual quantities are not bell shaped themselves, as long as their spread is finite.",
+          "Roll one die and each number from 1 to 6 is equally likely, a flat shape. Roll two and add them, and 7 becomes the most common total, a triangle shape. Add ten dice and the totals form a smooth bell centred on 35. Abraham de Moivre found an early version for coin tosses in 1733, and Pierre-Simon Laplace extended it.",
+          "This is why the bell curve is everywhere. Heights, measurement errors and test scores are shaped by many small independent factors. It is also why pollsters can state a margin of error: the average of a random sample is roughly normal, so its uncertainty can be estimated.",
+          "The theorem has limits. It needs many roughly independent pieces and a finite variance, a measure of spread. Financial returns and disaster losses sometimes break these conditions, producing more extreme events than a bell curve predicts. Assuming a bell curve in such cases has led to costly underestimates of risk."
+        ],
+        "points": [
+          "Sums of many random effects form a bell curve.",
+          "Works even when each effect is not bell shaped.",
+          "Fails when extremes dominate, as in some financial data."
+        ],
+        "terms": [
+          {
+            "term": "normal distribution",
+            "plain": "The symmetric bell-shaped curve seen in many measurements."
+          },
+          {
+            "term": "variance",
+            "plain": "A measure of how spread out values are."
+          }
+        ],
+        "next": "Why do financial crashes happen more often than the bell curve predicts?"
+      }
     },
     {
       "t": "Normal_distribution",
-      "why": "The bell curve."
+      "why": "The bell curve.",
+      "brief": {
+        "hook": "Plot the heights of thousands of adults and you get a symmetric hill, the bell curve, the most used shape in statistics.",
+        "body": [
+          "The normal distribution, also called the Gaussian distribution or bell curve, describes data that cluster around an average and thin out evenly on both sides. It is fully described by two numbers: the mean, which is its centre, and the standard deviation, which measures how spread out it is.",
+          "A handy rule of thumb: about 68 percent of values fall within one standard deviation of the mean, about 95 percent within two, and about 99.7 percent within three. IQ scores are designed to be normal with a mean of 100 and a standard deviation of 15, so roughly 95 percent of people score between 70 and 130.",
+          "It appears so often because of the central limit theorem: anything shaped by many small independent effects tends to be normal. Gauss used it in the early 1800s to model errors in astronomical measurements, which is why it carries his name, though Abraham de Moivre had found it earlier. Much of statistics, from confidence intervals to factory quality control, assumes it.",
+          "Many things are not normal. Incomes, city sizes and earthquake strengths have long tails, with extreme values far more common than a bell curve allows. Under a normal model, a value six standard deviations from the mean should turn up only about twice in a billion tries."
+        ],
+        "points": [
+          "Defined by a mean and a standard deviation.",
+          "68, 95 and 99.7 percent within one, two, three deviations.",
+          "Many real quantities have longer tails than it predicts."
+        ],
+        "terms": [
+          {
+            "term": "mean",
+            "plain": "The average value."
+          },
+          {
+            "term": "standard deviation",
+            "plain": "A typical distance of values from the average."
+          }
+        ],
+        "next": "Which real-world data follow power laws instead of bell curves?"
+      }
     },
     {
       "t": "Statistics",
-      "why": "Learning from data."
+      "why": "Learning from data.",
+      "brief": {
+        "hook": "Statistics is the craft of drawing reliable conclusions from incomplete, noisy data, and of knowing how far to trust them.",
+        "body": [
+          "Statistics is the science of collecting, summarising and interpreting data. Descriptive statistics summarise what you have, with averages, spreads and charts. Inferential statistics go further, using a sample to draw conclusions about a larger group, together with a measure of uncertainty.",
+          "A national poll might ask about 1,000 people. If they are chosen at random, the result is usually within about 3 percentage points of the true figure for the whole country. What matters most is how the sample is chosen, not how big a share of the population it covers. A huge but biased sample can be badly wrong. In 1936 the Literary Digest magazine polled millions of people and predicted that Franklin Roosevelt would lose. He won by a landslide.",
+          "Statistics underpins medicine, economics, sport and science. Randomised controlled trials, which assign treatments by chance, are the standard way to test whether drugs work. Ronald Fisher developed many of these methods in the early 20th century.",
+          "Correlation does not prove causation. Ice cream sales and drownings rise together, but hot weather drives both. Another trap is the p-value. It is widely misunderstood, and its misuse has contributed to many studies that fail to replicate."
+        ],
+        "points": [
+          "Samples can reveal facts about whole populations.",
+          "How a sample is chosen matters more than its size.",
+          "Correlation alone does not show causation."
+        ],
+        "terms": [
+          {
+            "term": "sample",
+            "plain": "The part of a population that is actually measured."
+          },
+          {
+            "term": "p-value",
+            "plain": "How surprising the data would be if nothing real were happening."
+          },
+          {
+            "term": "randomised controlled trial",
+            "plain": "A test where chance decides who gets which treatment."
+          }
+        ],
+        "next": "Why do so many published findings fail to replicate?"
+      }
     },
     {
       "t": "Simpson's_paradox",
-      "why": "When combining groups reverses a trend."
+      "why": "When combining groups reverses a trend.",
+      "brief": {
+        "hook": "A treatment can work better for small cases and better for large cases, yet look worse when everyone is combined.",
+        "body": [
+          "Simpson's paradox happens when a trend that appears in several groups reverses or disappears when the groups are combined. It is not an arithmetic error. It arises when groups differ in size and in some hidden factor that affects the outcome. It is named after Edward Simpson, who described it in 1951, though others had noticed it earlier.",
+          "A well-known medical study compared two treatments for kidney stones. Treatment A had a higher success rate for small stones, and also for large stones. Yet overall, treatment B looked better. The reason: A was used far more often on large stones, which are harder to treat. Those difficult cases dragged A's overall average down.",
+          "A famous case came from the University of California, Berkeley, in 1973. Overall, men were admitted to graduate school at a higher rate than women. But department by department, women did about as well or better in most. Women had applied more often to highly competitive departments with low admission rates.",
+          "The lesson is that numbers alone cannot tell you which view is right. You need to understand the causes. Whether to combine or split the data depends on how the hidden factor relates to the outcome. That is why careful analysts think about cause and effect before trusting averages."
+        ],
+        "points": [
+          "Trends within groups can reverse when groups combine.",
+          "Hidden factors and unequal group sizes cause it.",
+          "Choosing the right view requires knowing the causes."
+        ],
+        "terms": [
+          {
+            "term": "confounder",
+            "plain": "A hidden factor that influences both the grouping and the outcome."
+          }
+        ],
+        "next": "How do causal diagrams help decide which statistics to trust?"
+      }
     },
     {
       "t": "Graph_theory",
-      "why": "Networks of nodes and edges."
+      "why": "Networks of nodes and edges.",
+      "brief": {
+        "hook": "Friendships, flight routes, the internet and molecules all become the same kind of object: dots joined by lines.",
+        "body": [
+          "In graph theory, a graph is not a chart. It is a set of points, called nodes or vertices, joined by lines called edges. Nodes might be people and edges friendships, or nodes might be cities and edges roads. Edges can have directions, like one-way streets, or weights, like distances.",
+          "The field began in 1736 when Leonhard Euler solved the Seven Bridges of Königsberg puzzle. Since then it has grown to tackle problems like finding the shortest route between two places, which navigation apps solve with methods descended from Dijkstra's algorithm, published in 1959. Another classic result is the four colour theorem: any flat map can be coloured with four colours so that neighbouring regions always differ.",
+          "Graphs model almost any network. Search engines rank web pages using their links. Epidemiologists track how disease spreads through contacts. Chemists represent molecules as graphs of atoms and bonds. Social media platforms suggest friends by looking at people a few steps away from you.",
+          "A counter-intuitive finding is the friendship paradox: on average, your friends have more friends than you do. This is not a social failing. People with many friends appear on many friend lists, so they are overcounted when you look at a typical person's friends. It holds in most real social networks."
+        ],
+        "points": [
+          "Graphs are nodes connected by edges.",
+          "They model roads, social networks and molecules.",
+          "Your friends tend to have more friends than you."
+        ],
+        "terms": [
+          {
+            "term": "node",
+            "plain": "A point in a graph, such as a person or city."
+          },
+          {
+            "term": "edge",
+            "plain": "A link connecting two nodes."
+          }
+        ],
+        "next": "How does a navigation app find the shortest route through millions of roads?"
+      }
     },
     {
       "t": "Seven_Bridges_of_Königsberg",
-      "why": "The puzzle that founded graph theory."
+      "why": "The puzzle that founded graph theory.",
+      "brief": {
+        "hook": "Could you stroll through 18th century Königsberg crossing each of its seven bridges exactly once? Euler proved you could not.",
+        "body": [
+          "Königsberg, a Prussian city now called Kaliningrad in Russia, sat on the Pregel River. The river surrounded an island and split the city into four land areas, linked by seven bridges. The puzzle was whether you could walk a route that crossed every bridge exactly once.",
+          "In 1736 Leonhard Euler showed it was impossible. He ignored distances and street layouts. He treated each land area as a point and each bridge as a line between points. Then he counted how many bridges touched each area. A walk passes through an area by arriving and leaving, which uses bridges in pairs. So every area except the start and end must touch an even number of bridges. In Königsberg, all four areas touched an odd number.",
+          "This simple shift, keeping only what is connected to what, founded graph theory. It also anticipated topology, the study of properties that survive stretching. Today a route using every edge exactly once is called an Euler path. The same logic helps plan routes for mail delivery and street cleaning.",
+          "The city has changed a great deal. Bombing in the Second World War and later rebuilding destroyed or replaced several of the original bridges. With today's different set of bridges, a walk crossing each one exactly once is possible."
+        ],
+        "points": [
+          "Euler proved the walk impossible in 1736.",
+          "He reduced the city to points and lines.",
+          "Odd bridge counts at more than two places rule it out."
+        ],
+        "terms": [
+          {
+            "term": "Euler path",
+            "plain": "A route that uses every edge exactly once."
+          }
+        ],
+        "next": "When does a network allow a walk that uses every edge and returns home?"
+      }
     },
     {
       "t": "P_versus_NP_problem",
-      "why": "The biggest open question in computer science."
+      "why": "The biggest open question in computer science.",
+      "brief": {
+        "hook": "If every puzzle whose answer is easy to check were also easy to solve, much of modern encryption would collapse.",
+        "body": [
+          "P versus NP asks whether every problem whose solution can be checked quickly can also be solved quickly. P is the class of problems a computer can solve in polynomial time, meaning the work grows at a manageable rate as the input grows. NP is the class of problems whose proposed solutions can be checked that fast.",
+          "Sudoku shows the difference. Checking a filled grid is easy. Solving a blank one is much harder, and for giant versions of Sudoku no fast method is known. The same pattern shows up in scheduling, route planning and packing problems. Many of these are NP-complete, meaning a fast method for any one of them would give fast methods for every problem in NP.",
+          "The question was stated precisely by Stephen Cook in 1971, with related work by Leonid Levin. It is one of the Millennium Prize Problems, worth a million dollars. Most experts believe P does not equal NP, but nobody has proved it.",
+          "A proof either way would matter enormously. If P equalled NP with a practical method, much of today's public-key encryption could be broken, and many hard planning problems would become easy. Yet even the expected answer is hard to prove: researchers have shown that several natural proof techniques cannot settle it."
+        ],
+        "points": [
+          "Asks if easy to check means easy to solve.",
+          "NP-complete problems stand or fall together.",
+          "Most experts think P is not NP; unproved since 1971."
+        ],
+        "terms": [
+          {
+            "term": "polynomial time",
+            "plain": "Work that grows at a manageable rate as inputs get bigger."
+          },
+          {
+            "term": "NP-complete",
+            "plain": "The hardest problems in NP; solving one fast solves them all."
+          }
+        ],
+        "next": "What makes a problem NP-complete?"
+      }
     },
     {
       "t": "Algorithm",
-      "why": "Step-by-step procedures, the heart of computing."
+      "why": "Step-by-step procedures, the heart of computing.",
+      "brief": {
+        "hook": "An algorithm is a recipe precise enough for a machine to follow, and the oldest ones still in use are over two thousand years old.",
+        "body": [
+          "An algorithm is a finite list of clear steps that solves a problem or completes a task. A cooking recipe is a loose example. The long division taught in school is a real one: follow the steps and you always get the answer.",
+          "Euclid's algorithm, from around 300 BC, finds the greatest common divisor of two numbers. For 48 and 18, divide and keep the remainder: 48 divided by 18 leaves 12, 18 divided by 12 leaves 6, and 12 divided by 6 leaves 0. The answer is 6. The word algorithm comes from the name of al-Khwarizmi, a Persian scholar of the 9th century.",
+          "Computers are algorithm machines. Sorting, searching, compressing files, encrypting messages and recommending videos are all done by algorithms. Computer scientists compare them by how their running time grows with the size of the input. A good sorting method handles a million items in tens of millions of steps, while a naive one might take around a trillion.",
+          "Some problems have no algorithm at all. In 1936 Alan Turing proved that no program can decide, for every possible program and input, whether it will eventually stop. This is called the halting problem. It shows that even unlimited computing power has fixed logical limits."
+        ],
+        "points": [
+          "A finite, precise list of steps that solves a problem.",
+          "Euclid's algorithm is over two thousand years old.",
+          "Some problems provably have no algorithm."
+        ],
+        "terms": [
+          {
+            "term": "greatest common divisor",
+            "plain": "The largest number that divides two numbers exactly."
+          },
+          {
+            "term": "halting problem",
+            "plain": "Deciding whether any program will finish; impossible in general."
+          }
+        ],
+        "next": "Why can no program solve the halting problem?"
+      }
     },
     {
       "t": "Fourier_transform",
-      "why": "Breaking any signal into waves."
+      "why": "Breaking any signal into waves.",
+      "brief": {
+        "hook": "Any sound, from a violin note to a crowd's roar, can be rebuilt by adding together simple waves of different pitches.",
+        "body": [
+          "The Fourier transform takes a signal that changes over time and reveals which frequencies it contains. A frequency is how many times a wave repeats each second. A musical chord, for example, is a mix of a few notes. The transform separates the mix and shows how strong each note is.",
+          "It is named after Joseph Fourier, a French mathematician who in 1807 argued that the flow of heat could be described using sums of simple waves. Many mathematicians were sceptical, since his claim seemed to cover even jagged, broken shapes. Over the following century it was made precise and became one of the most used tools in science.",
+          "It is everywhere in technology. MP3 audio and JPEG images use related transforms to discard detail our senses barely notice, which shrinks files. MRI scanners build images from Fourier data. Wi-Fi and mobile networks send many signals at once on different frequencies. The fast Fourier transform, popularised by James Cooley and John Tukey in 1965, made these calculations quick enough for everyday devices.",
+          "Gauss had found a version of the fast method around 1805, but it went unpublished in his lifetime. There is also a built-in trade-off: a signal cannot be pinned down sharply in both time and frequency at once, a cousin of the uncertainty principle in quantum physics."
+        ],
+        "points": [
+          "Breaks signals into their component frequencies.",
+          "Underpins audio, image compression, MRI and wireless.",
+          "The fast Fourier transform made it practical."
+        ],
+        "terms": [
+          {
+            "term": "frequency",
+            "plain": "How many times a wave repeats each second."
+          },
+          {
+            "term": "signal",
+            "plain": "Any quantity that changes over time, like sound pressure."
+          }
+        ],
+        "next": "How does JPEG decide which image detail to throw away?"
+      }
     },
     {
       "t": "Complex_number",
-      "why": "Numbers with an imaginary part that make physics work."
+      "why": "Numbers with an imaginary part that make physics work.",
+      "brief": {
+        "hook": "Mathematicians invented a square root of minus one to solve equations, called it imaginary, and then found physics could not do without it.",
+        "body": [
+          "A complex number has two parts: a real part and an imaginary part. The imaginary unit, written i, is defined so that i times i equals minus 1. No ordinary number does that. A complex number looks like 3 plus 4i. You can picture it as a point on a flat plane, 3 steps right and 4 steps up.",
+          "They first appeared in 16th century Italy. Gerolamo Cardano and Rafael Bombelli found that formulas for solving cubic equations sometimes needed square roots of negative numbers along the way, even when the final answers were ordinary numbers. René Descartes later called such numbers imaginary, a name meant dismissively that stuck.",
+          "Multiplying by i rotates a point by 90 degrees around the centre of that plane. This makes complex numbers ideal for anything that rotates or oscillates. Electrical engineers use them to analyse alternating current. Quantum mechanics is written in complex numbers at its core. Every polynomial equation has a solution among the complex numbers, a result called the fundamental theorem of algebra.",
+          "Acceptance was slow. Even Euler, who used them freely, sometimes reasoned about them in ways later seen as careless. Picturing them as points on a plane, an idea promoted in the early 1800s by Gauss among others, helped make them respectable."
+        ],
+        "points": [
+          "i is defined so that i times i equals minus 1.",
+          "Multiplying by i is a 90 degree rotation.",
+          "Essential in electrical engineering and quantum physics."
+        ],
+        "terms": [
+          {
+            "term": "imaginary unit",
+            "plain": "The number i, whose square is minus 1."
+          },
+          {
+            "term": "polynomial",
+            "plain": "An expression built from powers of a variable, like x squared plus 1."
+          }
+        ],
+        "next": "Why does quantum mechanics need complex numbers?"
+      }
     },
     {
       "t": "Fractal",
-      "why": "Infinite complexity from simple rules."
+      "why": "Infinite complexity from simple rules.",
+      "brief": {
+        "hook": "Zoom in on a fern, a coastline or a lightning bolt and you keep finding smaller copies of the same rough pattern.",
+        "body": [
+          "A fractal is a shape that shows detail at every scale, often repeating similar patterns as you zoom in. This property is called self-similarity. A simple example is the Koch snowflake: start with a triangle, add a smaller triangle to the middle of each side, and repeat forever.",
+          "Benoit Mandelbrot coined the word fractal in 1975, from the Latin fractus, meaning broken. In a 1967 paper on the coastline of Britain, he pointed out that a coastline's measured length depends on the length of your ruler. A shorter ruler follows more nooks and gives a longer total. The Koch snowflake shows the extreme case: it has an infinitely long edge but encloses a finite area.",
+          "Fractals capture the roughness of nature better than smooth shapes do. Trees, rivers, lungs, blood vessels and mountain ranges have fractal-like branching. Engineers have used fractal patterns to design compact antennas, and film studios use fractal methods to generate realistic landscapes.",
+          "Fractals can have dimensions that are not whole numbers. A line is one dimensional and a filled square is two dimensional. The Koch curve has a dimension of about 1.26, more than a line but less than a surface. This number measures how thoroughly the shape fills space as you zoom in."
+        ],
+        "points": [
+          "Fractals show detail at every scale.",
+          "Coastline length depends on the ruler you use.",
+          "They can have fractional dimensions, like 1.26."
+        ],
+        "terms": [
+          {
+            "term": "self-similarity",
+            "plain": "Small parts look like the whole."
+          },
+          {
+            "term": "dimension",
+            "plain": "A measure of how fully a shape fills space."
+          }
+        ],
+        "next": "How do you calculate a fractal's dimension?"
+      }
     },
     {
       "t": "Mandelbrot_set",
-      "why": "The most famous fractal."
+      "why": "The most famous fractal.",
+      "brief": {
+        "hook": "A single rule, square a number and add a constant, produces a boundary of endless, intricate detail.",
+        "body": [
+          "The Mandelbrot set is a collection of complex numbers, which can be drawn as points on a flat plane. For each point c, start with zero, square it and add c, then repeat with the result. If the numbers stay within a fixed size forever, c is in the set. If they grow without limit, it is not.",
+          "Plot the points that stay bounded and you get a black shape like a heart-shaped body with round buds attached. Colouring the other points by how quickly they escape reveals spirals, seahorse-like curls and tiny copies of the whole set along the edge. You can zoom in forever and keep finding new detail.",
+          "The set is named after Benoit Mandelbrot, who studied and popularised it at IBM around 1980, using computers to draw it. Decades earlier, in the 1910s, Pierre Fatou and Gaston Julia had studied related repeated functions, but without computers they could not see the pictures. The set became a symbol of fractals and chaos and helped spark wide interest in computer art.",
+          "The rule is simple enough for a beginner programmer, yet the set is very hard to analyse. Its boundary has a fractal dimension of exactly 2, proved by Mitsuhiro Shishikura in the 1990s. Some basic questions about its shape are still unsolved."
+        ],
+        "points": [
+          "Defined by repeatedly squaring and adding a constant.",
+          "Its edge shows endless detail and tiny copies.",
+          "Its boundary has fractal dimension exactly 2."
+        ],
+        "terms": [
+          {
+            "term": "iterate",
+            "plain": "Repeat a step, feeding each result back in."
+          },
+          {
+            "term": "bounded",
+            "plain": "Never growing beyond some fixed size."
+          }
+        ],
+        "next": "What are Julia sets, and how do they relate to the Mandelbrot set?"
+      }
     },
     {
       "t": "Chaos_theory",
-      "why": "Deterministic but unpredictable systems."
+      "why": "Deterministic but unpredictable systems.",
+      "brief": {
+        "hook": "A system with no randomness at all can still be impossible to predict, because tiny differences grow until they dominate.",
+        "body": [
+          "Chaos theory studies deterministic systems, ones where the future is fully set by the present, that are still unpredictable in practice. The reason is sensitive dependence on initial conditions. Two starting states that differ by a tiny amount drift apart rapidly, so any small measurement error eventually ruins a forecast.",
+          "The meteorologist Edward Lorenz stumbled on this around 1961. He reran a weather simulation using a number rounded from six decimal places to three, and the forecast soon became completely different. A later talk of his asked whether a butterfly flapping its wings in Brazil could set off a tornado in Texas, which gave us the phrase butterfly effect.",
+          "Chaos helps explain why detailed weather forecasts lose accuracy after a week or two, however good computers become. It appears in dripping taps, heart rhythms, planetary orbits and animal population models. Henri Poincaré had glimpsed it in the late 1880s while studying how three bodies move under gravity.",
+          "Chaos is not the same as randomness. Chaotic systems often trace structured shapes called strange attractors. Even a double pendulum, two rods hinged together, swings chaotically. And chaos does not mean nothing can be predicted: long-term climate averages can be projected even though the weather on a particular day months ahead cannot."
+        ],
+        "points": [
+          "Deterministic systems can still be unpredictable.",
+          "Tiny starting differences grow very quickly.",
+          "Chaos is structured, not random."
+        ],
+        "terms": [
+          {
+            "term": "deterministic",
+            "plain": "Fully decided by its current state, with no chance involved."
+          },
+          {
+            "term": "strange attractor",
+            "plain": "The intricate shape a chaotic system's motion settles onto."
+          }
+        ],
+        "next": "Why can climate be projected when weather cannot be forecast far ahead?"
+      }
     },
     {
       "t": "Topology",
-      "why": "The geometry of stretching, where a mug is a doughnut."
+      "why": "The geometry of stretching, where a mug is a doughnut.",
+      "brief": {
+        "hook": "To a topologist, a coffee mug and a doughnut are the same shape, because each has exactly one hole.",
+        "body": [
+          "Topology is the study of properties that survive stretching, bending and squeezing, but not cutting or gluing. Distances and angles do not matter. What matters are features like how many holes a shape has and whether it is all in one piece.",
+          "Imagine a mug made of soft clay. You can squash the cup part into the thick ring of the handle without tearing anything, ending with a doughnut shape. Both have one hole, so topologists treat them as equivalent. A ball and a doughnut are different, because no amount of stretching can create or remove a hole.",
+          "Topology grew from Euler's Königsberg bridges puzzle and developed in the late 1800s through the work of Henri Poincaré. It is now central to modern mathematics and physics. The 2016 Nobel Prize in Physics went to David Thouless, Duncan Haldane and Michael Kosterlitz for using topology to explain unusual states of matter. It is also used in data analysis and in studying how DNA tangles.",
+          "The Poincaré conjecture, a famous question from 1904 about three-dimensional shapes, was one of the Millennium Prize Problems. Grigori Perelman proved it in the early 2000s. He then declined both the Fields Medal and the million dollar prize."
+        ],
+        "points": [
+          "Studies properties unchanged by stretching or bending.",
+          "A mug and a doughnut both have one hole.",
+          "Perelman proved the Poincaré conjecture and refused the prize."
+        ],
+        "terms": [
+          {
+            "term": "conjecture",
+            "plain": "A statement believed true but not yet proved."
+          }
+        ],
+        "next": "What does the Poincaré conjecture actually say?"
+      }
     },
     {
       "t": "Non-Euclidean_geometry",
-      "why": "When parallel lines meet."
+      "why": "When parallel lines meet.",
+      "brief": {
+        "hook": "On the surface of the Earth, triangles can have more than 180 degrees and lines that start out parallel can meet.",
+        "body": [
+          "Euclid's geometry rests on five postulates. The fifth, the parallel postulate, implies that through a point off a line there is exactly one parallel line. For two thousand years many tried to prove it from the other four. Non-Euclidean geometry is what you get when you replace it.",
+          "In the 1820s and 1830s Nikolai Lobachevsky and János Bolyai independently developed hyperbolic geometry, where infinitely many parallels pass through that point and triangle angles add to less than 180 degrees. Gauss had reached similar ideas privately. Elliptic geometry, like the surface of a sphere, has no parallels at all. Lines of longitude run side by side at the equator, yet meet at the poles. A triangle with one corner at the North Pole and two on the equator can have three right angles.",
+          "These geometries proved that the parallel postulate could not be derived from the others. Both are as logically consistent as Euclid's. That showed geometry is a choice of axioms, not a single fixed truth about space.",
+          "The practical twist came in 1915. Einstein's general relativity describes gravity as the curving of space and time, using curved geometry developed by Bernhard Riemann. GPS satellites must correct for relativity to give accurate positions, so non-Euclidean ideas end up in your phone."
+        ],
+        "points": [
+          "Replacing the parallel postulate gives new consistent geometries.",
+          "On a sphere, triangle angles add to more than 180.",
+          "Einstein's gravity uses curved, non-Euclidean geometry."
+        ],
+        "terms": [
+          {
+            "term": "hyperbolic geometry",
+            "plain": "A geometry where triangle angles add to less than 180 degrees."
+          },
+          {
+            "term": "elliptic geometry",
+            "plain": "A geometry like a sphere's surface, with no parallel lines."
+          }
+        ],
+        "next": "How can astronomers measure whether our universe is curved?"
+      }
     },
     {
       "t": "Information_theory",
-      "why": "Shannon's mathematics of communication."
+      "why": "Shannon's mathematics of communication.",
+      "brief": {
+        "hook": "In 1948 Claude Shannon showed how to measure information in bits, and set hard limits on how much any channel can carry.",
+        "body": [
+          "Information theory is the mathematical study of how information is measured, stored and sent. It was founded by Claude Shannon, an American engineer at Bell Labs, in a 1948 paper called A Mathematical Theory of Communication.",
+          "Shannon's key insight was that information is the reduction of uncertainty. He measured it in bits, a term his paper made widely known. One bit answers one fair yes-or-no question. A fair coin toss gives 1 bit. Picking one letter at random from 26 gives about 4.7 bits. Real English text carries far less per letter, because letters are predictable. That predictability is why files can be compressed.",
+          "He also proved that every noisy channel, such as a phone line or radio link, has a maximum rate called its capacity. Below it, clever error-correcting codes can make mistakes as rare as you like. Above it, reliable transmission is impossible. This guided the design of modems, mobile networks, deep-space probes, QR codes and streaming video.",
+          "Shannon called his measure of uncertainty entropy, the same word used in physics for disorder. The formulas match in form, and the link between information and physical entropy is studied seriously today. Shannon was also playful: he built juggling machines and a mechanical mouse that learned its way through a maze."
+        ],
+        "points": [
+          "Information is measured in bits of reduced uncertainty.",
+          "Every channel has a maximum reliable capacity.",
+          "Predictable data can be compressed."
+        ],
+        "terms": [
+          {
+            "term": "bit",
+            "plain": "The answer to one fair yes-or-no question."
+          },
+          {
+            "term": "entropy",
+            "plain": "The average uncertainty, or information, in a source."
+          },
+          {
+            "term": "error-correcting code",
+            "plain": "Extra data added so receivers can fix transmission mistakes."
+          }
+        ],
+        "next": "How do error-correcting codes let space probes send clear images across billions of kilometres?"
+      }
     },
     {
       "t": "Exponential_growth",
-      "why": "The pattern humans constantly underestimate."
+      "why": "The pattern humans constantly underestimate.",
+      "brief": {
+        "hook": "Fold a sheet of paper 42 times and, in theory, the stack would reach beyond the Moon.",
+        "body": [
+          "Exponential growth happens when something grows by a fixed percentage each period, rather than by a fixed amount. Linear growth adds the same amount each step: 2, 4, 6, 8. Exponential growth multiplies: 2, 4, 8, 16. Early on the two look similar. Later the exponential one leaves the other far behind.",
+          "An old legend tells of a ruler who agreed to pay rice on a chessboard: one grain on the first square, two on the second, four on the third, doubling each time. The last square alone would need over 9 quintillion grains, far more rice than the world grows. A handy shortcut: divide 70 by a growth rate in percent to estimate the doubling time. Something growing at 7 percent a year doubles in about 10 years.",
+          "Exponential patterns drive compound interest, population growth, early epidemics, nuclear chain reactions and, for decades, the number of transistors on computer chips, a trend known as Moore's law. Understanding it matters for decisions like acting early in an outbreak, while the numbers still look small.",
+          "People consistently underestimate it, a tendency researchers call exponential growth bias. Yet nothing in the real world grows exponentially forever. Limits on food, space or resources eventually slow growth, often bending it into an S-shaped curve."
+        ],
+        "points": [
+          "Growth by a fixed percentage, not a fixed amount.",
+          "Doubling time is roughly 70 divided by the growth rate.",
+          "Real growth eventually slows into an S-shaped curve."
+        ],
+        "terms": [
+          {
+            "term": "doubling time",
+            "plain": "How long a growing quantity takes to double."
+          },
+          {
+            "term": "Moore's law",
+            "plain": "The trend of chip transistor counts doubling about every two years."
+          }
+        ],
+        "next": "Why do outbreaks look slow at first and then suddenly overwhelming?"
+      }
     },
     {
       "t": "Millennium_Prize_Problems",
-      "why": "Seven unsolved problems worth a million dollars each."
+      "why": "Seven unsolved problems worth a million dollars each.",
+      "brief": {
+        "hook": "In 2000 a foundation offered a million dollars each for seven hard problems; more than 25 years later, only one has been solved.",
+        "body": [
+          "The Millennium Prize Problems are seven unsolved problems announced by the Clay Mathematics Institute in Paris in May 2000. Each carries a prize of one million US dollars for a correct solution that is published and accepted by experts. The idea echoed David Hilbert's famous list of 23 problems, presented in Paris in 1900.",
+          "The seven are: the Riemann hypothesis, about prime numbers; P versus NP, about the limits of fast computation; the Navier-Stokes problem, about whether the equations of fluid flow always have smooth solutions; the Yang-Mills problem, about the maths behind particle physics; the Hodge conjecture and the Birch and Swinnerton-Dyer conjecture, about deep links between algebra and geometry; and the Poincaré conjecture, about three-dimensional shapes.",
+          "Only the Poincaré conjecture has been solved, by the Russian mathematician Grigori Perelman, in papers posted online in 2002 and 2003. Experts spent several years checking his work. In 2010 the Clay Institute awarded him the prize, and he declined it. He had already turned down the Fields Medal in 2006.",
+          "The money is not really the point. Each problem sits at the heart of a large field, and attempts on them produce new mathematics along the way. Some, like P versus NP, could also have major effects on computing and security if solved."
+        ],
+        "points": [
+          "Seven problems, one million dollars each, announced in 2000.",
+          "Only the Poincaré conjecture has been solved.",
+          "Perelman declined both the prize and the Fields Medal."
+        ],
+        "terms": [
+          {
+            "term": "Navier-Stokes equations",
+            "plain": "Equations describing how fluids like water and air flow."
+          },
+          {
+            "term": "conjecture",
+            "plain": "A statement believed true but not yet proved."
+          }
+        ],
+        "next": "Why is it so hard to prove that fluid flow equations always behave?"
+      }
     }
   ]
 }

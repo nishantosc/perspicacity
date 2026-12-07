@@ -3,219 +3,1665 @@
   "topics": [
     {
       "t": "Energy",
-      "why": "The capacity to do work, in all its forms."
+      "why": "The capacity to do work, in all its forms.",
+      "brief": {
+        "hook": "Everything that moves, heats up, glows or grows is spending energy, and none of it ever truly disappears.",
+        "body": [
+          "Physicists define energy as the capacity to do work, meaning the ability to push something over a distance or change its state. It comes in many forms: kinetic energy of motion, potential energy stored by position, chemical energy in fuel and food, heat, light, and the energy locked inside atomic nuclei.",
+          "The standard unit is the joule. One joule is roughly the energy needed to lift a small apple one metre. A food calorie, the kind on nutrition labels, is about 4,200 joules, so a 2,000 calorie diet supplies around 8 million joules a day. That is similar to the energy in a cup or so of petrol.",
+          "Most of daily life is energy changing form. A power station turns chemical energy in coal into heat, then motion, then electricity. Your phone turns that electricity into light and sound. At each step some energy leaks away as low grade heat, which is why engines, chargers and even your body get warm.",
+          "A surprising point is that energy and mass are two faces of the same thing. Einstein's equation E = mc² says a tiny amount of mass holds an enormous amount of energy. That is the source of power in both the Sun and nuclear reactors. The idea of energy itself only took its modern shape in the 1800s, when scientists realised heat and motion were interchangeable."
+        ],
+        "points": [
+          "Energy is the capacity to do work, in many interchangeable forms.",
+          "The joule is the standard unit; a food calorie is about 4,200 joules.",
+          "Every energy conversion loses some energy as waste heat."
+        ],
+        "terms": [
+          {
+            "term": "kinetic energy",
+            "plain": "Energy an object has because it is moving."
+          },
+          {
+            "term": "potential energy",
+            "plain": "Energy stored because of position, like water behind a dam."
+          },
+          {
+            "term": "joule",
+            "plain": "The standard unit for measuring energy."
+          }
+        ],
+        "next": "If energy is never lost, why do we talk about running out of it?"
+      }
     },
     {
       "t": "Conservation_of_energy",
-      "why": "Energy is never created or destroyed."
+      "why": "Energy is never created or destroyed.",
+      "brief": {
+        "hook": "You cannot win and you cannot cheat: the total amount of energy in a closed system never changes, no matter what happens inside it.",
+        "body": [
+          "The law of conservation of energy says energy can change form but cannot be created or destroyed. If you add up all the energy in an isolated system before and after any event, the totals match.",
+          "Think of a roller coaster. At the top of the first hill the car has lots of potential energy from its height. As it drops, that turns into kinetic energy, the energy of motion. Friction and air resistance turn some into heat and sound, which is why each later hill must be lower. The total stays the same; it just spreads out.",
+          "The principle was pieced together in the 1840s. James Joule showed through careful experiments that a fixed amount of mechanical work always produced the same amount of heat. Julius von Mayer and Hermann von Helmholtz framed it as a general law. It became the first law of thermodynamics and rules out any perpetual motion machine that claims to produce energy from nothing.",
+          "A counter-intuitive twist came in the 1930s. In some radioactive decays, energy seemed to vanish. Rather than drop the law, Wolfgang Pauli proposed that an unseen particle was carrying the missing energy away. That particle, the neutrino, was finally detected in 1956. Trust in conservation of energy led directly to a discovery."
+        ],
+        "points": [
+          "Energy changes form but the total in a closed system stays constant.",
+          "It rules out perpetual motion machines that create energy from nothing.",
+          "Missing energy in radioactive decay led to predicting the neutrino."
+        ],
+        "terms": [
+          {
+            "term": "isolated system",
+            "plain": "A setup where no energy or matter enters or leaves."
+          },
+          {
+            "term": "perpetual motion machine",
+            "plain": "An imagined machine that runs forever without any energy input."
+          }
+        ],
+        "next": "If energy is always conserved, why can't we reuse waste heat forever?"
+      }
     },
     {
       "t": "Laws_of_thermodynamics",
-      "why": "The rules that govern energy and its limits."
+      "why": "The rules that govern energy and its limits.",
+      "brief": {
+        "hook": "Four short rules explain why engines waste heat, why coffee cools, and why no machine can ever be perfectly efficient.",
+        "body": [
+          "Thermodynamics is the science of heat, work and energy. It grew out of efforts in the 1800s to build better steam engines, and it ended up describing everything from stars to living cells. Its core ideas are summed up in four laws.",
+          "The zeroth law says that if two objects are each at the same temperature as a third, they are at the same temperature as each other. That is what makes thermometers work. The first law says energy is conserved: heat added to a system goes into raising its internal energy or doing work. The second law says that heat flows naturally from hot to cold, and that entropy, a measure of disorder, never decreases in an isolated system. The third law says you can never cool anything all the way to absolute zero, minus 273.15 degrees Celsius.",
+          "The second law is the one with the biggest practical bite. It means no engine can turn all its heat into useful work. A car engine typically converts only around a quarter to a third of its fuel energy into motion. The rest leaves as heat through the exhaust and radiator.",
+          "A popular joke version captures the mood: you can't win, you can't break even, and you can't get out of the game. The odd numbering is real too. The zeroth law was named last, in the 1930s, because it seemed more basic than the others."
+        ],
+        "points": [
+          "Energy is conserved, but useful energy always degrades into waste heat.",
+          "No heat engine can be 100 percent efficient.",
+          "Absolute zero can be approached but never reached."
+        ],
+        "terms": [
+          {
+            "term": "entropy",
+            "plain": "A measure of how spread out or disordered energy is."
+          },
+          {
+            "term": "absolute zero",
+            "plain": "The lowest possible temperature, minus 273.15 degrees Celsius."
+          }
+        ],
+        "next": "What exactly is entropy, and why does it give time a direction?"
+      }
     },
     {
       "t": "Entropy",
-      "why": "Why heat flows one way and time has a direction."
+      "why": "Why heat flows one way and time has a direction.",
+      "brief": {
+        "hook": "Eggs break but never unbreak, and the reason is a single number that almost always goes up.",
+        "body": [
+          "Entropy is a measure of how spread out energy is, or how many ways the parts of a system can be arranged without changing how it looks overall. A tidy, concentrated state has low entropy. A mixed, spread out state has high entropy.",
+          "The idea came from Rudolf Clausius in the 1860s while studying heat engines. Later, Ludwig Boltzmann explained it with counting. Imagine a box with a gas squeezed into one corner. There are vastly more ways for the molecules to be spread through the whole box than to sit in the corner. So if you let them move randomly, they spread out, simply because that is overwhelmingly more likely.",
+          "The second law of thermodynamics says the total entropy of an isolated system never decreases. That is why heat flows from hot to cold, why milk mixes into coffee but never separates, and why engines must dump waste heat. Many physicists see it as the reason time seems to have a direction: the past is the low entropy end.",
+          "A common puzzle is life itself. Living things are highly ordered, which seems to break the rule. They do not, because they are not isolated. Plants and animals lower their own entropy by taking in energy, ultimately from the Sun, and releasing more disorder into their surroundings as heat. Overall, entropy still rises."
+        ],
+        "points": [
+          "Entropy measures how spread out or disordered energy is.",
+          "In an isolated system, total entropy never decreases.",
+          "Life stays ordered by exporting disorder to its surroundings."
+        ],
+        "terms": [
+          {
+            "term": "second law of thermodynamics",
+            "plain": "The rule that total entropy of an isolated system never decreases."
+          },
+          {
+            "term": "isolated system",
+            "plain": "A setup where no energy or matter enters or leaves."
+          }
+        ],
+        "next": "If entropy always rises, why did the universe start in such a low entropy state?"
+      }
     },
     {
       "t": "Carnot_cycle",
-      "why": "The maximum efficiency any heat engine can reach."
+      "why": "The maximum efficiency any heat engine can reach.",
+      "brief": {
+        "hook": "In 1824 a young French engineer worked out the speed limit for every heat engine, before anyone knew what heat really was.",
+        "body": [
+          "The Carnot cycle is an idealised engine described by Sadi Carnot in 1824. A heat engine takes heat from a hot source, turns some of it into work, and dumps the rest into a cold sink. Steam engines, car engines and power stations all follow this pattern.",
+          "Carnot imagined a perfect engine with no friction and no wasted heat leaks, running through four smooth steps of expansion and compression. He showed that even this perfect engine cannot convert all its heat into work. Its best possible efficiency depends only on the temperatures of the hot and cold sides. In modern form: efficiency equals one minus the cold temperature divided by the hot temperature, both measured from absolute zero.",
+          "For example, a steam turbine with steam at about 600 degrees Celsius (around 870 kelvin) and cooling water at about 30 degrees Celsius (around 300 kelvin) has a Carnot limit of roughly 65 percent. Real plants reach well under that, often 35 to 45 percent. This is why engineers keep pushing for hotter steam and why power stations need huge cooling towers.",
+          "The surprising part is that Carnot got the right answer using a wrong theory. He believed heat was an invisible fluid called caloric. His reasoning still held up, and it became a foundation of the second law of thermodynamics. He died of cholera in 1832, aged 36, before his work was widely recognised."
+        ],
+        "points": [
+          "No heat engine can beat the Carnot efficiency limit.",
+          "The limit depends only on the hot and cold temperatures.",
+          "Hotter heat sources and colder sinks allow higher efficiency."
+        ],
+        "terms": [
+          {
+            "term": "heat engine",
+            "plain": "A machine that turns heat flowing from hot to cold into work."
+          },
+          {
+            "term": "kelvin",
+            "plain": "A temperature scale starting at absolute zero, with Celsius-sized steps."
+          }
+        ],
+        "next": "How close do modern combined cycle gas plants get to the Carnot limit?"
+      }
     },
     {
       "t": "Steam_engine",
-      "why": "The machine that powered the Industrial Revolution."
+      "why": "The machine that powered the Industrial Revolution.",
+      "brief": {
+        "hook": "Boiling water to push a piston sounds simple, yet it moved factories, ships and trains and launched the modern economy.",
+        "body": [
+          "A steam engine burns fuel to boil water. The steam expands and pushes a piston or spins a turbine, turning heat into motion. It was the first practical way to get large amounts of mechanical power anywhere, not just beside a river or a windy hill.",
+          "Thomas Newcomen built the first commercially successful steam engine in 1712 to pump water out of mines. It was very inefficient. In the 1760s and 1770s James Watt added a separate condenser, so the main cylinder no longer had to be heated and cooled on every stroke. This cut fuel use dramatically. Watt and his partner Matthew Boulton then sold engines that could turn machinery in factories.",
+          "Steam power reshaped Britain and then the world. Factories no longer needed waterwheels, so they could be built in cities. Steam locomotives and steamships shrank travel times. By the late 1800s, coal fired steam was the backbone of industry. The unit of power, the watt, is named after James Watt.",
+          "A less obvious legacy is in science. Trying to understand and improve steam engines led to thermodynamics, the science of heat and work. And steam is not gone. Most electricity from coal and nuclear plants still comes from steam spinning a turbine, a direct descendant of these engines."
+        ],
+        "points": [
+          "Steam engines turn heat from burning fuel into mechanical motion.",
+          "Watt's separate condenser made steam power far more efficient.",
+          "Most coal and nuclear electricity still comes from steam turbines."
+        ],
+        "terms": [
+          {
+            "term": "condenser",
+            "plain": "A chamber that cools steam back into water."
+          },
+          {
+            "term": "turbine",
+            "plain": "A wheel with blades spun by moving steam, gas, water or air."
+          }
+        ],
+        "next": "Why did steam engines make coal, rather than wood, the fuel of industry?"
+      }
     },
     {
       "t": "Internal_combustion_engine",
-      "why": "The engine that put the world on wheels."
+      "why": "The engine that put the world on wheels.",
+      "brief": {
+        "hook": "Thousands of tiny controlled explosions every minute are what move most of the world's cars, trucks, ships and planes.",
+        "body": [
+          "An internal combustion engine burns fuel inside the engine itself, rather than in a separate boiler like a steam engine. The hot gases from burning push directly on a piston or turbine blades, turning chemical energy into motion.",
+          "Most car engines use the four stroke cycle patented by Nikolaus Otto in the 1870s. The piston draws in fuel and air, compresses it, the mixture is ignited by a spark and pushes the piston down, and then the exhaust is pushed out. Rudolf Diesel developed an engine in the 1890s that ignites fuel by compression alone, which is more efficient. Karl Benz built one of the first practical motor cars in 1885 and 1886.",
+          "Because liquid fuels pack so much energy into a small tank, these engines made personal cars, trucks, tractors and aircraft possible. Henry Ford's Model T, from 1908, brought cars to ordinary families. Modern life, from suburbs to global shipping, was built around them.",
+          "The downside is waste and pollution. A typical petrol car engine turns only about a quarter to a third of its fuel energy into motion; the rest is heat. Burning the fuel also releases carbon dioxide and local air pollutants. That is the main reason governments are now encouraging electric vehicles, whose motors waste far less energy."
+        ],
+        "points": [
+          "Fuel burns inside the engine, pushing pistons or turbine blades directly.",
+          "Dense liquid fuels made cars, trucks and planes practical.",
+          "Most fuel energy is lost as heat, not turned into motion."
+        ],
+        "terms": [
+          {
+            "term": "four stroke cycle",
+            "plain": "Intake, compression, power, exhaust: the repeating steps of most car engines."
+          },
+          {
+            "term": "compression ignition",
+            "plain": "Igniting fuel using the heat of squeezed air, as diesels do."
+          }
+        ],
+        "next": "Why are electric motors so much more efficient than combustion engines?"
+      }
     },
     {
       "t": "Electricity",
-      "why": "Moving charge, the most versatile form of energy."
+      "why": "Moving charge, the most versatile form of energy.",
+      "brief": {
+        "hook": "Electricity is not a fuel but a carrier: the most flexible way ever found to move energy from where it is made to where it is used.",
+        "body": [
+          "Electricity is the set of effects caused by electric charge, most often the flow of electrons through a wire. That flow is called current. The push that drives it is voltage. Together they deliver power, measured in watts.",
+          "A water analogy helps. Voltage is like water pressure, current is like the rate of flow, and a resistance is like a narrow pipe. A 1,000 watt kettle on a 230 volt supply draws a little over 4 amps of current. Run it for an hour and you use one kilowatt hour, the unit on most electricity bills.",
+          "Electricity matters because it can be made from almost any energy source, sent long distances almost instantly, and turned back into light, heat, motion or computation at the other end. In the late 1800s scientists such as Michael Faraday and James Clerk Maxwell explained how electricity and magnetism are linked. Engineers then built generators, motors and grids, and electric light and motors transformed homes and factories.",
+          "A surprising detail: in a wire, individual electrons drift very slowly, often less than a millimetre per second. Yet a lamp turns on almost the instant you flip the switch. That is because the electric field that pushes them travels along the wire at a large fraction of the speed of light, nudging electrons everywhere at once."
+        ],
+        "points": [
+          "Electricity is the flow of charge, driven by voltage.",
+          "It can be made from almost any energy source.",
+          "Electrons drift slowly; the push travels near light speed."
+        ],
+        "terms": [
+          {
+            "term": "voltage",
+            "plain": "The electrical push that drives current, like water pressure."
+          },
+          {
+            "term": "current",
+            "plain": "The rate at which electric charge flows, measured in amps."
+          },
+          {
+            "term": "kilowatt hour",
+            "plain": "Energy used by a 1,000 watt device running for one hour."
+          }
+        ],
+        "next": "How does spinning a magnet actually create electricity?"
+      }
     },
     {
       "t": "Michael_Faraday",
-      "why": "Discoverer of electromagnetic induction."
+      "why": "Discoverer of electromagnetic induction.",
+      "brief": {
+        "hook": "A bookbinder's apprentice with almost no formal schooling discovered how to make electricity from magnetism, and powered the modern world.",
+        "body": [
+          "Michael Faraday (1791 to 1867) was an English scientist born into a poor family. He left school early and became an apprentice bookbinder, reading the science books he bound. After attending lectures by the chemist Humphry Davy, he got a job as Davy's assistant at the Royal Institution in London in 1813.",
+          "In 1831 Faraday showed that moving a magnet near a coil of wire makes an electric current flow in the wire. This is called electromagnetic induction. He also built an early dynamo, a copper disc spinning between magnet poles that produced a steady current. Earlier, in 1821, he had demonstrated a simple electric motor.",
+          "Induction is the principle behind almost all electricity generation today. Every coal, gas, nuclear, hydro and wind plant spins magnets past coils, just as Faraday did. Transformers, which make long distance power lines possible, also rely on it. Faraday's idea of invisible lines of force filling space inspired James Clerk Maxwell's equations of electromagnetism.",
+          "Faraday was a weak mathematician, yet he became one of the most influential physicists in history through careful experiments and clear thinking. He was also a gifted communicator. He started the Royal Institution's Christmas Lectures for young people, a tradition that still runs. The unit of capacitance, the farad, is named after him."
+        ],
+        "points": [
+          "In 1831 Faraday discovered that moving magnets create electric currents.",
+          "That induction principle drives nearly every power station today.",
+          "He had little schooling and relied on experiments over mathematics."
+        ],
+        "terms": [
+          {
+            "term": "electromagnetic induction",
+            "plain": "Making a current flow by changing the magnetic field near a wire."
+          },
+          {
+            "term": "dynamo",
+            "plain": "An early generator that turns motion into electric current."
+          }
+        ],
+        "next": "How did Maxwell turn Faraday's lines of force into equations?"
+      }
     },
     {
       "t": "Electric_generator",
-      "why": "Turning motion into electricity."
+      "why": "Turning motion into electricity.",
+      "brief": {
+        "hook": "Spin a magnet near a coil of wire and electricity flows; almost every power station on Earth is a giant version of that trick.",
+        "body": [
+          "An electric generator converts motion into electricity. It works by electromagnetic induction, discovered by Michael Faraday in 1831: when a magnetic field changes near a coil of wire, a current flows in the wire.",
+          "In a typical power station generator, a heavy rotor carrying an electromagnet spins inside a ring of copper coils called the stator. Something has to turn the rotor. In coal, gas and nuclear plants it is a steam turbine. In hydro plants it is falling water, and in wind farms it is the blades. Large generators can produce hundreds of megawatts each, enough for hundreds of thousands of homes.",
+          "Generators made the electrical age possible. Before practical dynamos arrived in the 1860s and 1870s, electricity came mainly from batteries and was expensive and weak. Cheap generated power enabled electric lighting, motors and eventually whole national grids. The same machine run backwards is an electric motor, turning electricity into motion.",
+          "A surprising fact: in most grids every big generator must spin in lockstep with all the others, matching the grid frequency of 50 or 60 cycles per second. If demand suddenly jumps, these heavy spinning machines slow down slightly, and the grid frequency dips. Operators watch that frequency closely as a live signal of whether supply and demand are balanced."
+        ],
+        "points": [
+          "Generators turn motion into electricity using electromagnetic induction.",
+          "Steam, water or wind usually supplies the spinning motion.",
+          "Grid generators all spin in step at 50 or 60 hertz."
+        ],
+        "terms": [
+          {
+            "term": "rotor",
+            "plain": "The spinning part of a generator or motor."
+          },
+          {
+            "term": "stator",
+            "plain": "The stationary coils surrounding the rotor."
+          },
+          {
+            "term": "grid frequency",
+            "plain": "How many times per second alternating current reverses, usually 50 or 60."
+          }
+        ],
+        "next": "How do solar panels, which have no spinning parts, keep the grid stable?"
+      }
     },
     {
       "t": "War_of_the_currents",
-      "why": "Edison versus Tesla and Westinghouse, AC versus DC."
+      "why": "Edison versus Tesla and Westinghouse, AC versus DC.",
+      "brief": {
+        "hook": "In the 1880s and 1890s, Thomas Edison fought a bitter public battle over how electricity should flow, and lost.",
+        "body": [
+          "The war of the currents was a commercial and public relations fight in the United States over which electrical system would power the country. Thomas Edison's companies backed direct current, or DC, which flows steadily in one direction. George Westinghouse, using patents from Nikola Tesla and others, backed alternating current, or AC, which reverses direction many times a second.",
+          "Edison's DC system had a big weakness. At the low voltages used in homes, it could only be sent about a mile or so before too much energy was lost, so power stations had to be close to customers. AC could be stepped up to high voltage with transformers for efficient long distance transmission, then stepped down for safe use at home.",
+          "Edison's side campaigned that AC was dangerous, publicising electrocutions of animals and backing its use in the first electric chair, first used in 1890. AC still won. Westinghouse lit the 1893 Chicago World's Fair, and in 1895 a hydroelectric plant at Niagara Falls began sending AC power, with a line to the city of Buffalo following in 1896. AC became the global standard.",
+          "The twist is that DC is making a comeback. Modern electronics can convert DC voltages efficiently, and high voltage DC lines now carry power over very long distances and undersea cables with lower losses than AC. Solar panels and batteries are also naturally DC."
+        ],
+        "points": [
+          "Edison backed DC; Westinghouse and Tesla backed AC.",
+          "AC won because transformers made long distance transmission practical.",
+          "High voltage DC is now used for very long links."
+        ],
+        "terms": [
+          {
+            "term": "direct current (DC)",
+            "plain": "Electricity flowing steadily in one direction, like from a battery."
+          },
+          {
+            "term": "alternating current (AC)",
+            "plain": "Electricity that reverses direction many times per second."
+          },
+          {
+            "term": "transformer",
+            "plain": "A device that raises or lowers AC voltage."
+          }
+        ],
+        "next": "Why does high voltage reduce energy losses in power lines?"
+      }
     },
     {
       "t": "Alternating_current",
-      "why": "How power travels across countries."
+      "why": "How power travels across countries.",
+      "brief": {
+        "hook": "The electricity in your wall socket reverses direction 50 or 60 times a second, and that constant flipping is what lets it cross countries.",
+        "body": [
+          "Alternating current, or AC, is electricity that regularly reverses direction. In most of the world, including India and Europe, it flips at 50 cycles per second, or 50 hertz. In North America it is 60 hertz. A battery, by contrast, supplies direct current that flows one way.",
+          "AC's great advantage is the transformer. A transformer uses two coils of wire around an iron core to raise or lower voltage, but it only works with changing current. Power losses in a wire rise with the square of the current. So power stations step voltage up to hundreds of thousands of volts, which lets the same power travel with much lower current and far smaller losses. Near homes, transformers step it back down to around 230 or 120 volts.",
+          "This made large, distant power stations practical. A dam in the mountains or a coal plant near a mine could supply cities hundreds of kilometres away. AC won the war of the currents in the 1890s and became the basis of nearly every national grid.",
+          "A counter-intuitive detail: the 230 volts on a socket is an average of sorts. The voltage actually swings up to about 325 volts and down to minus 325 volts on each cycle. The quoted figure is the root mean square value, which gives the same heating effect as a steady 230 volts would."
+        ],
+        "points": [
+          "AC reverses direction 50 or 60 times per second.",
+          "Transformers make high voltage, low loss transmission possible.",
+          "High voltage means lower current and much smaller losses."
+        ],
+        "terms": [
+          {
+            "term": "hertz",
+            "plain": "Cycles per second."
+          },
+          {
+            "term": "transformer",
+            "plain": "A device that raises or lowers AC voltage."
+          },
+          {
+            "term": "root mean square",
+            "plain": "A kind of average that matches the heating effect of steady current."
+          }
+        ],
+        "next": "Why did different countries end up with 50 or 60 hertz?"
+      }
     },
     {
       "t": "Electrical_grid",
-      "why": "The largest machine humanity has built."
+      "why": "The largest machine humanity has built.",
+      "brief": {
+        "hook": "Every second, power stations must produce almost exactly as much electricity as everyone is using, across a machine spanning whole countries.",
+        "body": [
+          "An electrical grid is the network that links power stations to homes and businesses. It has three main parts: generation, where electricity is made; transmission, high voltage lines that carry it long distances; and distribution, lower voltage lines that deliver it locally. Substations with transformers change the voltage between these stages.",
+          "The hard part is balance. Large grids store very little energy, so supply must match demand moment by moment. Operators forecast demand, schedule plants, and keep reserves ready for when a plant trips offline or millions of people switch on kettles at once. If supply falls short, the grid frequency drops. If it drops too far, protective systems cut off customers to prevent wider damage.",
+          "Failures show how interconnected grids are. In July 2012, northern India suffered two major blackouts on consecutive days, with the second affecting areas home to over 600 million people. In 2003, a cascading failure blacked out about 50 million people in the north eastern United States and Canada.",
+          "The grid is often called the largest machine ever built, because synchronised AC grids keep all their generators spinning in step over huge areas. India now runs one synchronised national grid. Adding lots of solar and wind is changing grid design, since output varies with weather, pushing operators toward batteries, better forecasting and stronger long distance links."
+        ],
+        "points": [
+          "Grids move power through generation, transmission and distribution.",
+          "Supply and demand must be balanced every moment.",
+          "Variable solar and wind are reshaping how grids are run."
+        ],
+        "terms": [
+          {
+            "term": "transmission",
+            "plain": "High voltage lines carrying power long distances."
+          },
+          {
+            "term": "distribution",
+            "plain": "Lower voltage local lines that deliver power to buildings."
+          },
+          {
+            "term": "substation",
+            "plain": "A site where transformers change voltage between grid stages."
+          }
+        ],
+        "next": "How do grid operators keep the lights on when the wind drops suddenly?"
+      }
     },
     {
       "t": "Fossil_fuel",
-      "why": "Ancient sunlight that powers most of civilisation."
+      "why": "Ancient sunlight that powers most of civilisation.",
+      "brief": {
+        "hook": "When you burn coal, oil or gas you are releasing sunlight that plants captured hundreds of millions of years ago.",
+        "body": [
+          "Fossil fuels are coal, oil and natural gas. They formed from the buried remains of ancient plants and marine organisms, transformed by heat and pressure over millions of years. The energy in them began as sunlight, captured by photosynthesis long before humans existed.",
+          "They are rich in carbon and hydrogen, which release a lot of heat when burned. They are also easy to store and transport, which made them ideal for factories, power stations, cars and ships. Today fossil fuels still supply roughly 80 percent of the world's primary energy, a share that has fallen only slowly over decades.",
+          "Fossil fuels powered the Industrial Revolution and the huge rise in living standards that followed. They also come with heavy costs. Burning them releases carbon dioxide, the main driver of climate change, and air pollutants linked to millions of early deaths each year. They are finite too: the world uses them far faster than nature makes them.",
+          "A striking way to see their power: a single litre of petrol holds roughly as much energy as a fit person can deliver through hard physical work over several days. That cheap, concentrated energy replaced human and animal muscle almost everywhere, which helps explain why moving away from fossil fuels is so difficult."
+        ],
+        "points": [
+          "Coal, oil and gas formed from ancient buried life.",
+          "They still supply roughly 80 percent of global primary energy.",
+          "Burning them is the main cause of climate change."
+        ],
+        "terms": [
+          {
+            "term": "primary energy",
+            "plain": "Energy in its raw form, before conversion, like coal or sunlight."
+          },
+          {
+            "term": "photosynthesis",
+            "plain": "How plants use sunlight to turn carbon dioxide and water into sugar."
+          }
+        ],
+        "next": "Why has the fossil fuel share of energy fallen so slowly despite cheap renewables?"
+      }
     },
     {
       "t": "Coal",
-      "why": "The fuel of industrialisation, still dominant in India's power."
+      "why": "The fuel of industrialisation, still dominant in India's power.",
+      "brief": {
+        "hook": "The black rock that fired the Industrial Revolution still generates more of the world's electricity than any other single source.",
+        "body": [
+          "Coal is a combustible rock made mostly of carbon. It formed from plants that grew in ancient swamps, especially during the Carboniferous period around 300 to 360 million years ago. Buried under layers of sediment, the plant matter was slowly compressed into peat, then lignite, and finally harder coals.",
+          "Coal fuelled the steam engines of the 1700s and 1800s, first in Britain and then across the world. Today it is used mainly to generate electricity and to make steel. In a coal power plant, the coal is ground into powder and burned to boil water, and the steam spins a turbine connected to a generator.",
+          "Coal is also the dirtiest major fuel. It emits more carbon dioxide per unit of energy than oil or gas, and it releases soot, sulphur dioxide and mercury. London's Great Smog of 1952, caused largely by coal smoke, killed thousands of people in a few days. China is by far the largest coal consumer, and India is second. In India coal still produces around 70 percent of electricity.",
+          "A surprising fact: global coal use has not simply declined. Rich countries such as the UK have cut it sharply. The UK closed its last coal power station in 2024. But rising demand in Asia has kept world coal consumption near record levels in recent years."
+        ],
+        "points": [
+          "Coal formed from ancient swamp plants compressed over millions of years.",
+          "It emits the most carbon dioxide per unit of energy.",
+          "India still gets most of its electricity from coal."
+        ],
+        "terms": [
+          {
+            "term": "lignite",
+            "plain": "Soft brown coal with lower energy content."
+          },
+          {
+            "term": "Carboniferous",
+            "plain": "A geological period when vast coal-forming forests grew."
+          }
+        ],
+        "next": "What would it take for India to reduce its reliance on coal power?"
+      }
     },
     {
       "t": "Petroleum",
-      "why": "Oil and how it shaped the 20th century."
+      "why": "Oil and how it shaped the 20th century.",
+      "brief": {
+        "hook": "A dark liquid pumped from rock became the lifeblood of the 20th century, shaping wars, cities, and the balance of world power.",
+        "body": [
+          "Petroleum, or crude oil, is a liquid mixture of hydrocarbons, molecules made of hydrogen and carbon. It formed from tiny marine organisms buried on ancient sea floors and cooked by heat and pressure over millions of years.",
+          "Crude oil is separated in refineries by heating it and collecting the parts that boil at different temperatures. This gives petrol, diesel, jet fuel, heating oil and the raw materials for plastics. The modern oil industry is usually dated to 1859, when Edwin Drake drilled a well in Pennsylvania. Early on, the main product was kerosene for lamps.",
+          "Oil's energy density and ease of transport made it the fuel of cars, trucks, ships and aircraft. That gave it enormous strategic value. Control of oil fields mattered in both world wars, and the 1973 oil crisis showed how supply cuts could shake rich economies. Oil is still the world's largest single source of primary energy, at around 30 percent, and the world uses roughly 100 million barrels a day.",
+          "A detail that surprises many people: a large share of each barrel is not burned in engines at all. A meaningful fraction goes into plastics, fertilisers, asphalt, lubricants and chemicals. So even a world of electric cars would still use some oil for materials."
+        ],
+        "points": [
+          "Crude oil is refined into fuels and raw materials for plastics.",
+          "Oil is the largest single source of world primary energy.",
+          "Its strategic value has shaped wars and global politics."
+        ],
+        "terms": [
+          {
+            "term": "hydrocarbon",
+            "plain": "A molecule made only of hydrogen and carbon atoms."
+          },
+          {
+            "term": "refinery",
+            "plain": "A plant that separates crude oil into useful products."
+          },
+          {
+            "term": "barrel",
+            "plain": "The standard oil unit, about 159 litres."
+          }
+        ],
+        "next": "How did the 1973 oil embargo change the way countries think about energy?"
+      }
     },
     {
       "t": "1973_oil_crisis",
-      "why": "The embargo that showed the world's dependence on oil."
+      "why": "The embargo that showed the world's dependence on oil.",
+      "brief": {
+        "hook": "In late 1973, a handful of oil producers cut supplies, and within months the price of oil roughly quadrupled.",
+        "body": [
+          "The 1973 oil crisis began in October 1973, during the Yom Kippur War between Israel and a coalition led by Egypt and Syria. Arab members of the oil exporters' group OAPEC announced an embargo on countries seen as supporting Israel, including the United States and the Netherlands. They also cut production.",
+          "The effect was sharp. By early 1974 the price of oil had risen from around 3 dollars a barrel to around 12. In the United States drivers queued for hours at petrol stations, and some places limited sales to odd or even number plates on alternate days. Many rich economies slid into recession, with high inflation at the same time, a mix called stagflation. The embargo was lifted in March 1974.",
+          "The crisis changed energy policy for decades. Countries created strategic oil reserves and founded the International Energy Agency in 1974. The US introduced fuel economy standards for cars and a national 55 mile per hour speed limit. France accelerated a huge nuclear power programme, and Japan invested heavily in efficiency. Small, fuel efficient Japanese cars gained ground in America.",
+          "A counter-intuitive outcome: high prices encouraged oil exploration elsewhere, including the North Sea and Alaska. Within a decade, new supply and lower demand helped trigger a price collapse in the mid 1980s. The crisis both exposed dependence on oil and helped loosen the grip of the producers who caused it."
+        ],
+        "points": [
+          "An Arab oil embargo in 1973 roughly quadrupled oil prices.",
+          "It caused fuel queues, recession and high inflation in rich countries.",
+          "It led to strategic reserves, efficiency rules and nuclear expansion."
+        ],
+        "terms": [
+          {
+            "term": "embargo",
+            "plain": "An official ban on trade with certain countries."
+          },
+          {
+            "term": "stagflation",
+            "plain": "A stagnant economy combined with high inflation."
+          }
+        ],
+        "next": "How did the 1973 shock push France to build so many nuclear reactors?"
+      }
     },
     {
       "t": "Natural_gas",
-      "why": "The bridge fuel, and its methane problem."
+      "why": "The bridge fuel, and its methane problem.",
+      "brief": {
+        "hook": "Natural gas burns cleaner than coal, but if even a small share leaks unburned, much of its climate advantage disappears.",
+        "body": [
+          "Natural gas is a fossil fuel made mostly of methane, a simple molecule of one carbon atom and four hydrogen atoms. It is found underground, often alongside oil, and is piped or shipped as a super cold liquid called LNG. It is used to heat homes, cook, generate electricity and make fertiliser.",
+          "When burned to make electricity, gas emits roughly half the carbon dioxide of coal for the same power. Modern combined cycle gas plants use the hot exhaust from a gas turbine to make steam for a second turbine, reaching efficiencies around 60 percent. Gas plants can also ramp up and down quickly, which helps balance grids.",
+          "This is why gas has been called a bridge fuel. In the United States, cheap gas from fracking, a technique that cracks open shale rock with high pressure fluid, displaced much coal power from the late 2000s and helped cut emissions.",
+          "The catch is methane itself. Unburned methane is a powerful greenhouse gas, trapping over 80 times as much heat as carbon dioxide over 20 years. Leaks from wells, pipelines and equipment can erase much of gas's advantage over coal. Satellites now spot large leaks from space. Gas can also be a security risk, as Europe found in 2022 when Russian supplies were cut and prices spiked."
+        ],
+        "points": [
+          "Natural gas is mostly methane and burns cleaner than coal.",
+          "Methane leaks can wipe out much of its climate advantage.",
+          "Gas plants ramp quickly, helping balance variable renewables."
+        ],
+        "terms": [
+          {
+            "term": "methane",
+            "plain": "The main component of natural gas, a potent greenhouse gas."
+          },
+          {
+            "term": "LNG",
+            "plain": "Liquefied natural gas, cooled to liquid so it can be shipped."
+          },
+          {
+            "term": "fracking",
+            "plain": "Cracking underground rock with high pressure fluid to release gas or oil."
+          }
+        ],
+        "next": "How do satellites detect methane leaks from space?"
+      }
     },
     {
       "t": "Greenhouse_effect",
-      "why": "How some gases trap heat."
+      "why": "How some gases trap heat.",
+      "brief": {
+        "hook": "Without a natural greenhouse effect Earth would be frozen solid, averaging about minus 18 degrees Celsius instead of about 15.",
+        "body": [
+          "The greenhouse effect is how certain gases in the atmosphere keep the planet warmer than it would otherwise be. Sunlight passes through the air and warms the ground. The warm ground gives off heat as infrared radiation. Greenhouse gases such as water vapour, carbon dioxide and methane absorb some of that infrared and send part of it back down.",
+          "The result is a warm blanket. Without it, Earth's average surface temperature would be around minus 18 degrees Celsius. With it, the average is about 15 degrees. Nitrogen and oxygen, which make up most of the air, do not absorb infrared this way, so a small fraction of trace gases does the work.",
+          "The science is old. In 1856 Eunice Foote showed that a glass cylinder of carbon dioxide heated more in sunlight than one of ordinary air. Around 1859 John Tyndall measured how gases absorb heat radiation. In 1896 Svante Arrhenius calculated that doubling carbon dioxide would warm the planet by several degrees.",
+          "The name is slightly misleading. A real greenhouse stays warm mainly because its glass stops warm air from rising and mixing away, not because of infrared trapping. The planetary version works differently, but the label stuck. Adding more carbon dioxide strengthens the effect, which is the basic physics behind climate change."
+        ],
+        "points": [
+          "Greenhouse gases absorb infrared heat leaving Earth's surface.",
+          "Without them Earth would average about minus 18 degrees Celsius.",
+          "Adding more carbon dioxide strengthens the effect and warms the planet."
+        ],
+        "terms": [
+          {
+            "term": "infrared radiation",
+            "plain": "Invisible heat radiation given off by warm objects."
+          },
+          {
+            "term": "greenhouse gas",
+            "plain": "A gas that absorbs and re-emits infrared heat, like carbon dioxide."
+          }
+        ],
+        "next": "Venus has a runaway greenhouse effect; could anything similar happen on Earth?"
+      }
     },
     {
       "t": "Climate_change",
-      "why": "The defining environmental challenge of the century."
+      "why": "The defining environmental challenge of the century.",
+      "brief": {
+        "hook": "Earth has warmed by roughly 1.2 to 1.3 degrees Celsius since the late 1800s, and nearly all of it traces back to human activity.",
+        "body": [
+          "Climate change today means the long term warming of the planet and the shifts in weather that come with it, driven mainly by greenhouse gases from burning fossil fuels, cutting forests and farming. Earth's climate has changed naturally in the past, but the current warming is unusually fast and its main cause is human.",
+          "Carbon dioxide in the air has risen from about 280 parts per million before the Industrial Revolution to over 420 today. The world has warmed by roughly 1.2 degrees Celsius over that period, and some recent years have been warmer still. The Intergovernmental Panel on Climate Change, which reviews the science, states that human influence is unequivocal.",
+          "The effects are already visible: more intense heatwaves, heavier downpours in many regions, shrinking glaciers and Arctic sea ice, and rising seas. Sea level has risen by roughly 20 centimetres since 1900. Warming threatens crops, water supplies, coral reefs and low lying coastal cities, and the poorest countries often face the greatest risks while having emitted the least.",
+          "A counter-intuitive point: warming continues as long as emissions continue, because carbon dioxide lingers in the atmosphere for centuries. Stopping further warming requires cutting net emissions to roughly zero, not just slowing their growth. That is why targets focus on reaching net zero, rather than simply reducing emissions a bit."
+        ],
+        "points": [
+          "Earth has warmed about 1.2 degrees Celsius, mostly from human emissions.",
+          "Carbon dioxide has risen from about 280 to over 420 ppm.",
+          "Stopping warming requires net emissions near zero."
+        ],
+        "terms": [
+          {
+            "term": "parts per million (ppm)",
+            "plain": "How many molecules of a gas are in every million air molecules."
+          },
+          {
+            "term": "net zero",
+            "plain": "Emissions balanced by removals, so no net addition to the atmosphere."
+          },
+          {
+            "term": "IPCC",
+            "plain": "The UN body that assesses climate science."
+          }
+        ],
+        "next": "What do the IPCC's scenarios say about warming under different emission paths?"
+      }
     },
     {
       "t": "Carbon_dioxide_in_the_atmosphere_of_Earth",
-      "why": "The rising CO2 curve and what it means."
+      "why": "The rising CO2 curve and what it means.",
+      "brief": {
+        "hook": "A gas making up only about 0.04 percent of the air controls much of Earth's temperature, and humans have raised it by half.",
+        "body": [
+          "Carbon dioxide, or CO2, is a gas made of one carbon atom and two oxygen atoms. It is a small part of the atmosphere, roughly 420 molecules in every million. It is essential for life, since plants use it in photosynthesis, and it is a key greenhouse gas that traps heat.",
+          "Before the Industrial Revolution, CO2 levels were about 280 parts per million. Air bubbles trapped in Antarctic ice show that over the past 800,000 years, levels swung between roughly 180 in ice ages and 300 in warm periods. Today's level of over 420 is about 50 percent above pre-industrial and higher than anything in that ice core record.",
+          "Most of the rise comes from burning fossil fuels, with deforestation adding more. Humans now emit tens of billions of tonnes of CO2 a year. Roughly half stays in the atmosphere. The rest is absorbed by oceans and land plants. Ocean uptake slows warming, but it makes seawater more acidic, which harms shellfish and corals.",
+          "A neat detail: scientists can tell the extra CO2 comes from fossil fuels. Carbon from ancient plants has a distinctive mix of carbon isotopes, versions of carbon with different weights. As fossil carbon builds up, the atmosphere's isotope mix shifts in exactly the way expected, like a fingerprint."
+        ],
+        "points": [
+          "CO2 has risen from about 280 to over 420 parts per million.",
+          "Current levels exceed anything in 800,000 years of ice core records.",
+          "Oceans absorb much of it, becoming more acidic."
+        ],
+        "terms": [
+          {
+            "term": "ice core",
+            "plain": "A cylinder of ancient ice holding trapped air bubbles from the past."
+          },
+          {
+            "term": "isotope",
+            "plain": "A version of an element with a slightly different atomic weight."
+          },
+          {
+            "term": "ocean acidification",
+            "plain": "Seawater becoming more acidic as it absorbs CO2."
+          }
+        ],
+        "next": "How do scientists read past climates from bubbles in Antarctic ice?"
+      }
     },
     {
       "t": "Keeling_Curve",
-      "why": "The iconic measurement of rising CO2."
+      "why": "The iconic measurement of rising CO2.",
+      "brief": {
+        "hook": "One scientist's careful measurements on a Hawaiian volcano produced a jagged rising line that became the signature graph of climate change.",
+        "body": [
+          "The Keeling Curve is a graph of carbon dioxide in the atmosphere, measured continuously since 1958 at the Mauna Loa Observatory in Hawaii. It is named after Charles David Keeling, the American scientist at the Scripps Institution of Oceanography who started the measurements.",
+          "Keeling chose Mauna Loa because it sits high on a remote island in the Pacific, far from cities and forests that would distort local readings. He developed precise instruments and insisted on careful calibration. In 1958 the level was around 315 parts per million. It passed 400 in the 2010s and is now above 420.",
+          "The curve showed two things clearly. First, a steady, accelerating rise, year after year, matching the growth of fossil fuel burning. Second, a yearly wiggle like a sawtooth. CO2 falls each northern summer as plants grow and absorb it, then rises in winter as leaves decay. It is like watching the planet breathe.",
+          "A surprising part of the story is how close the record came to ending. Funding for the measurements was threatened more than once in the early years. Had they stopped, the world would have lost its clearest long term evidence. After Keeling died in 2005, his son Ralph Keeling continued the work at Scripps."
+        ],
+        "points": [
+          "Continuous CO2 measurements at Mauna Loa began in 1958.",
+          "CO2 has risen from about 315 to over 420 ppm since then.",
+          "A yearly wiggle shows northern plants growing and decaying."
+        ],
+        "terms": [
+          {
+            "term": "Mauna Loa",
+            "plain": "A large volcano in Hawaii, home to the measuring station."
+          },
+          {
+            "term": "calibration",
+            "plain": "Checking an instrument against known standards so readings are accurate."
+          }
+        ],
+        "next": "Why is the yearly wiggle bigger in the northern hemisphere than the southern?"
+      }
     },
     {
       "t": "Paris_Agreement",
-      "why": "The global climate deal and its targets."
+      "why": "The global climate deal and its targets.",
+      "brief": {
+        "hook": "In December 2015 nearly every country on Earth agreed on a shared goal for limiting warming, but left each to set its own effort.",
+        "body": [
+          "The Paris Agreement is an international climate treaty adopted in December 2015 at the COP21 summit in Paris and in force from November 2016. Almost every country has joined. Its central aim is to hold global warming to well below 2 degrees Celsius above pre-industrial levels, while pursuing efforts to limit it to 1.5 degrees.",
+          "Unlike the earlier Kyoto Protocol, which set binding targets mainly for rich countries, Paris works bottom up. Each country writes its own plan, called a nationally determined contribution. These plans are not legally enforced, but countries must report progress and are expected to submit stronger plans roughly every five years. A periodic global stocktake checks collective progress.",
+          "Paris matters because it brought developed and developing countries under one framework and gave a clear target that shaped corporate and national net zero pledges. It also includes commitments on finance, with richer countries expected to help poorer ones cut emissions and adapt.",
+          "A sobering detail: even if all current pledges were fully met, assessments by the UN suggest the world would still warm well above 1.5 degrees, likely somewhere between about 2 and 3 degrees by 2100. The United States has withdrawn from the agreement more than once, showing how participation can shift with national politics."
+        ],
+        "points": [
+          "Aims to keep warming well below 2 degrees, ideally 1.5.",
+          "Each country sets its own non-binding emissions plan.",
+          "Current pledges still fall short of the 1.5 degree goal."
+        ],
+        "terms": [
+          {
+            "term": "COP",
+            "plain": "Conference of the Parties, the annual UN climate summit."
+          },
+          {
+            "term": "nationally determined contribution",
+            "plain": "A country's own climate plan under the Paris Agreement."
+          },
+          {
+            "term": "global stocktake",
+            "plain": "A periodic review of collective progress toward Paris goals."
+          }
+        ],
+        "next": "What is the difference between 1.5 and 2 degrees of warming in real impacts?"
+      }
     },
     {
       "t": "Renewable_energy",
-      "why": "Energy that does not run out."
+      "why": "Energy that does not run out.",
+      "brief": {
+        "hook": "Sunlight striking Earth in about an hour and a half carries roughly as much energy as humanity uses in a whole year.",
+        "body": [
+          "Renewable energy comes from sources that are naturally replenished on human timescales: sunlight, wind, flowing water, the Earth's internal heat, and biomass such as wood and crop waste. Unlike coal or oil, these do not run out when used.",
+          "For most of history renewables were all people had: firewood, watermills, windmills and muscle. In the 20th century hydroelectric dams became the main modern renewable. Since about 2010, solar panels and wind turbines have fallen dramatically in cost and now make up most new power capacity added worldwide each year.",
+          "Renewables matter for two reasons. Most of them emit little or no greenhouse gas while running, so they are central to tackling climate change. And countries that import fossil fuels can make more of their own energy from local sun and wind, which improves energy security. Renewables now supply around 30 percent of the world's electricity, although a smaller share of total energy, since transport and heating still rely heavily on fossil fuels.",
+          "The main challenge is that sun and wind are variable. Solar stops at night and wind rises and falls. Running a grid on them needs storage, flexible demand, long transmission lines and backup. A counter-intuitive point: the cheaper renewables get, the more the hard problem shifts from generating power to timing and moving it."
+        ],
+        "points": [
+          "Renewables come from naturally replenished sources like sun and wind.",
+          "Solar and wind now dominate new power capacity worldwide.",
+          "Variability means storage and grids are the key challenges."
+        ],
+        "terms": [
+          {
+            "term": "biomass",
+            "plain": "Plant or animal material burned or processed for energy."
+          },
+          {
+            "term": "energy security",
+            "plain": "Reliable access to affordable energy without risky dependence."
+          },
+          {
+            "term": "capacity",
+            "plain": "The maximum power a plant can produce at once."
+          }
+        ],
+        "next": "Is biomass really carbon neutral, or does it depend on how it is grown?"
+      }
     },
     {
       "t": "Solar_power",
-      "why": "The cheapest electricity in history."
+      "why": "The cheapest electricity in history.",
+      "brief": {
+        "hook": "In good locations, a new solar farm now produces some of the cheapest electricity humans have ever been able to make.",
+        "body": [
+          "Solar power turns sunlight into electricity. Most of it comes from photovoltaic panels, which convert light directly into current. A smaller amount comes from concentrated solar power, where mirrors focus sunlight to heat a fluid and drive a turbine.",
+          "The big story is cost. Solar panel prices have fallen by roughly 90 percent since about 2010, and well over 99 percent since the 1970s. Large solar projects in sunny regions, including India and the Middle East, have won auctions at prices well below the cost of new coal or gas plants. Global solar capacity has grown from very little in 2000 to well over a terawatt today.",
+          "Solar is flexible in scale. The same technology works on a single village roof or across a desert covering many square kilometres. It has no fuel cost and few moving parts. For countries with lots of sunshine, like India, it reduces dependence on imported fuels and offers a path to expanding electricity without matching growth in emissions.",
+          "Its limits are real. Panels produce nothing at night and less on cloudy days or in winter. A typical panel converts only about 20 percent of the sunlight hitting it into electricity, yet that is enough. A counter-intuitive side effect: in places with lots of solar, midday power prices can drop very low or even negative because supply exceeds demand."
+        ],
+        "points": [
+          "Panel prices have fallen roughly 90 percent since about 2010.",
+          "Solar has no fuel cost and scales from rooftops to deserts.",
+          "It needs storage or other sources for nights and cloudy days."
+        ],
+        "terms": [
+          {
+            "term": "photovoltaic",
+            "plain": "Turning light directly into electricity."
+          },
+          {
+            "term": "concentrated solar power",
+            "plain": "Using mirrors to focus sunlight and heat a fluid for a turbine."
+          },
+          {
+            "term": "terawatt",
+            "plain": "A million megawatts, or a trillion watts."
+          }
+        ],
+        "next": "Why did solar get so much cheaper so quickly?"
+      }
     },
     {
       "t": "Photovoltaics",
-      "why": "How solar panels turn light into electricity."
+      "why": "How solar panels turn light into electricity.",
+      "brief": {
+        "hook": "A thin slice of purified sand, carefully treated, can turn sunlight into electricity with no moving parts and no fuel.",
+        "body": [
+          "Photovoltaics, or PV, is the direct conversion of light into electricity. A solar cell is usually made of silicon, the same element in sand. The silicon is treated with tiny amounts of other elements to create two layers, one with extra electrons and one with gaps where electrons are missing. The boundary between them is called a p-n junction.",
+          "When light strikes the cell, it knocks electrons loose. The junction pushes those electrons one way, creating a voltage. Connect a wire and current flows. Each cell gives only about half a volt, so dozens are wired together into a panel, and panels are grouped into arrays.",
+          "The photovoltaic effect was first observed by Edmond Becquerel in 1839. The first practical silicon solar cell came from Bell Labs in 1954, at about 6 percent efficiency. Early cells were very expensive and used mainly on satellites, starting with Vanguard 1 in 1958. Today most commercial panels convert around 20 to 23 percent of sunlight into electricity, and they are cheap enough for rooftops everywhere.",
+          "A curious detail: solar panels work slightly better when cold. Their efficiency falls as temperature rises, so a bright, cool spring day can produce more power than a hotter summer day with the same sunshine. In hot places like Rajasthan, keeping panels cool and free of dust really matters."
+        ],
+        "points": [
+          "Solar cells use a silicon junction to turn light into current.",
+          "The first practical silicon cell came from Bell Labs in 1954.",
+          "Panels lose efficiency when hot and dusty."
+        ],
+        "terms": [
+          {
+            "term": "p-n junction",
+            "plain": "The boundary between two treated silicon layers that pushes electrons one way."
+          },
+          {
+            "term": "solar cell",
+            "plain": "A single unit that turns light into electricity."
+          }
+        ],
+        "next": "What are perovskites, and could they make solar cells more efficient?"
+      }
     },
     {
       "t": "Swanson's_law",
-      "why": "Solar panels get 20% cheaper with each doubling of production."
+      "why": "Solar panels get 20% cheaper with each doubling of production.",
+      "brief": {
+        "hook": "Every time the world's total solar panel production has doubled, the price of panels has fallen by roughly a fifth.",
+        "body": [
+          "Swanson's law is the observation that the price of solar photovoltaic modules tends to drop by about 20 percent for every doubling of cumulative shipped volume. It is named after Richard Swanson, founder of the solar company SunPower, and the name was popularised by The Economist around 2012.",
+          "It is an example of a learning curve, sometimes called Wright's law after an engineer who noticed similar patterns in aircraft production in the 1930s. As factories make more of something, they find cheaper materials, better processes and economies of scale. For solar, wafers got thinner, factories grew huge, and cell efficiency improved.",
+          "The numbers are dramatic. Solar modules cost around 100 dollars per watt in the mid 1970s, in today's money. By the 2020s, prices had fallen to well under 0.5 dollars per watt. Because production kept doubling, prices kept falling, which in turn boosted demand. Much of the recent manufacturing scale has come from China.",
+          "The surprising lesson is that it is driven by volume, not by time. Prices fall because people keep buying and building, not because years pass. That means early subsidies in Germany and elsewhere, which looked expensive at the time, helped push solar down the curve and made it cheap for everyone. Similar curves now appear for batteries and wind."
+        ],
+        "points": [
+          "Solar module prices fall about 20 percent per doubling of production.",
+          "The drop comes from learning, scale and better processes.",
+          "Early subsidies helped push solar down the cost curve."
+        ],
+        "terms": [
+          {
+            "term": "learning curve",
+            "plain": "Costs falling predictably as total production experience grows."
+          },
+          {
+            "term": "economies of scale",
+            "plain": "Lower cost per unit when you make many units."
+          }
+        ],
+        "next": "Do batteries follow a similar learning curve, and how steep is it?"
+      }
     },
     {
       "t": "Wind_power",
-      "why": "Big turbines, cheap power."
+      "why": "Big turbines, cheap power.",
+      "brief": {
+        "hook": "The largest modern wind turbines stand taller than a 50 storey building, and each can power thousands of homes from moving air.",
+        "body": [
+          "Wind power uses turbines to turn the motion of air into electricity. The wind spins long blades connected to a rotor, which drives a generator, either directly or through a gearbox. Turbines are grouped into wind farms, on land or at sea.",
+          "The power in wind rises with the cube of wind speed, so doubling the wind speed gives about eight times the power. That is why turbines are built tall, where winds are stronger and steadier, and why good sites matter so much. Modern onshore turbines are often rated at several megawatts. The largest offshore turbines exceed 10 megawatts, with blades over 100 metres long.",
+          "Wind supplied a little under a tenth of the world's electricity in recent years and has become one of the cheapest sources in windy places. Denmark gets around half its electricity from wind. China has by far the most installed capacity, and India has large wind farms, especially in Tamil Nadu and Gujarat.",
+          "A physics surprise: no turbine can capture all the energy in the wind. If it did, the air behind it would stop dead and no more air could flow through. The theoretical maximum, called the Betz limit, is about 59 percent. Real turbines capture somewhat less. Wind is also variable, so it works best combined with other sources, storage and wide grids."
+        ],
+        "points": [
+          "Wind power rises with the cube of wind speed.",
+          "Turbines are built tall to reach stronger, steadier winds.",
+          "No turbine can capture more than about 59 percent of wind energy."
+        ],
+        "terms": [
+          {
+            "term": "Betz limit",
+            "plain": "The maximum share of wind energy a turbine can capture, about 59 percent."
+          },
+          {
+            "term": "offshore wind",
+            "plain": "Turbines built at sea, where winds are stronger and steadier."
+          },
+          {
+            "term": "megawatt",
+            "plain": "A million watts."
+          }
+        ],
+        "next": "Why are offshore wind farms more expensive but often more productive?"
+      }
     },
     {
       "t": "Hydroelectricity",
-      "why": "Power from falling water."
+      "why": "Power from falling water.",
+      "brief": {
+        "hook": "Water falling through a dam has quietly been the world's largest source of clean electricity for over a century.",
+        "body": [
+          "Hydroelectricity is power generated from moving water. Most plants use a dam to hold back a river, creating a reservoir. Water released from the reservoir rushes down through pipes and spins turbines connected to generators. Some smaller plants simply use the natural flow of a river.",
+          "The energy comes from gravity, and ultimately from the Sun, which evaporates water that later falls as rain on high ground. The higher the drop and the greater the flow, the more power. China's Three Gorges Dam on the Yangtze is the largest power station in the world by capacity, at about 22,500 megawatts.",
+          "Hydro supplies around 15 percent of the world's electricity, more than all other renewables combined until recently. It is highly flexible: operators can open or close gates in minutes, making it a useful partner for variable solar and wind. Countries such as Norway and Paraguay get nearly all their electricity from it. India has major hydro plants in the Himalayas and the north east.",
+          "The costs are not only financial. Big dams can flood towns, farms and forests, displace large numbers of people, block fish migration and trap sediment that once fed downstream land. Reservoirs in warm regions can also release methane from rotting vegetation. So hydro is low carbon in many places, but not automatically harmless."
+        ],
+        "points": [
+          "Falling water spins turbines connected to generators.",
+          "Hydro supplies around 15 percent of world electricity.",
+          "Big dams can displace people and harm river ecosystems."
+        ],
+        "terms": [
+          {
+            "term": "reservoir",
+            "plain": "An artificial lake held behind a dam."
+          },
+          {
+            "term": "run of the river",
+            "plain": "Hydro that uses a river's natural flow with little or no storage."
+          }
+        ],
+        "next": "How does pumped storage turn a hydro plant into a giant battery?"
+      }
     },
     {
       "t": "Nuclear_power",
-      "why": "Low-carbon, reliable, and controversial."
+      "why": "Low-carbon, reliable, and controversial.",
+      "brief": {
+        "hook": "A fuel pellet the size of a fingertip can release about as much energy as a tonne of coal, with almost no carbon emissions.",
+        "body": [
+          "Nuclear power generates electricity using heat from nuclear fission, the splitting of heavy atoms such as uranium. In a reactor, the heat boils water into steam, which spins a turbine and generator, much like a coal plant but without burning anything.",
+          "The first nuclear plant to supply a power grid opened at Obninsk in the Soviet Union in 1954. Today around 400 reactors in over 30 countries supply roughly 9 to 10 percent of the world's electricity. France gets around two thirds of its electricity from nuclear. India operates over 20 reactors, a small share of its total power.",
+          "Nuclear's strengths are that it emits very little carbon over its life cycle, runs around the clock regardless of weather, and uses very little land. Measured by deaths per unit of energy, including accidents, it ranks among the safest sources, far safer than coal.",
+          "Its problems are cost, time and public trust. Recent Western projects, like Hinkley Point C in the UK and Vogtle in the US, have run years late and far over budget. Long lived radioactive waste needs careful storage, though the volume is small. And accidents at Three Mile Island, Chernobyl and Fukushima shaped public fear more than the statistics suggest they should."
+        ],
+        "points": [
+          "Reactors use fission heat to make steam and spin turbines.",
+          "Nuclear supplies roughly 9 to 10 percent of world electricity.",
+          "Low carbon and safe per unit of energy, but costly to build."
+        ],
+        "terms": [
+          {
+            "term": "fission",
+            "plain": "Splitting a heavy atom's nucleus, releasing energy."
+          },
+          {
+            "term": "reactor",
+            "plain": "A machine that runs a controlled chain of fission reactions."
+          }
+        ],
+        "next": "Why have new nuclear plants in the West become so expensive to build?"
+      }
     },
     {
       "t": "Nuclear_fission",
-      "why": "Splitting atoms to release energy."
+      "why": "Splitting atoms to release energy.",
+      "brief": {
+        "hook": "Split one uranium atom and you get a tiny burst of energy plus extra neutrons, which can split more atoms in a chain reaction.",
+        "body": [
+          "Nuclear fission is the splitting of a heavy atomic nucleus into two smaller ones. It usually happens when a nucleus of an element like uranium 235 absorbs a neutron, a particle with no electric charge. The nucleus becomes unstable and splits, releasing energy and two or three new neutrons.",
+          "Those neutrons can strike other uranium nuclei and split them too. This is a chain reaction. In a reactor it is controlled with control rods that absorb neutrons, and a moderator, often water, that slows neutrons down so they are more likely to cause fission. In a bomb, the chain reaction is allowed to run away in a fraction of a second.",
+          "Fission was discovered in December 1938 by Otto Hahn and Fritz Strassmann in Berlin. Lise Meitner and her nephew Otto Frisch explained it shortly after, and Frisch coined the term fission. In 1942 Enrico Fermi's team in Chicago achieved the first self-sustaining chain reaction. Within a few years fission led to both atomic bombs and nuclear power.",
+          "The energy is enormous because a little mass disappears in each split and turns into energy, as Einstein's E = mc² predicts. Fully fissioning one kilogram of uranium 235 releases roughly as much energy as burning a few thousand tonnes of coal. Meitner was a key figure in the discovery, yet the 1944 Nobel Prize in Chemistry went to Hahn alone."
+        ],
+        "points": [
+          "Fission splits heavy nuclei, releasing energy and more neutrons.",
+          "A controlled chain reaction powers reactors; an uncontrolled one, bombs.",
+          "A tiny loss of mass becomes a huge amount of energy."
+        ],
+        "terms": [
+          {
+            "term": "neutron",
+            "plain": "A particle with no charge found in atomic nuclei."
+          },
+          {
+            "term": "chain reaction",
+            "plain": "Each split releases neutrons that cause further splits."
+          },
+          {
+            "term": "moderator",
+            "plain": "A material that slows neutrons so they cause more fission."
+          }
+        ],
+        "next": "How do control rods keep a reactor's chain reaction steady?"
+      }
     },
     {
       "t": "Nuclear_fusion",
-      "why": "The process that powers the Sun."
+      "why": "The process that powers the Sun.",
+      "brief": {
+        "hook": "The Sun shines by fusing hydrogen into helium; recreating that on Earth has been 'decades away' for about seventy years.",
+        "body": [
+          "Nuclear fusion is when two light atomic nuclei join to form a heavier one, releasing energy. In the Sun's core, intense heat and pressure fuse hydrogen into helium, converting about 4 million tonnes of mass into energy every second.",
+          "Fusion is hard because nuclei are positively charged and repel each other. To make them collide hard enough, the fuel must be heated to over 100 million degrees Celsius, hotter than the Sun's core, because we cannot match the Sun's crushing gravity. At those temperatures the fuel becomes plasma, a gas of charged particles. Two main approaches exist: holding plasma with strong magnetic fields, as in doughnut shaped tokamaks, or squeezing tiny fuel pellets with powerful lasers.",
+          "In December 2022, the US National Ignition Facility achieved a milestone: a laser driven fusion reaction released more energy than the laser energy delivered to the fuel. However, the lasers themselves drew far more energy from the grid, so it was not a net gain for the whole system. Hydrogen bombs, by contrast, achieved uncontrolled fusion back in the 1950s.",
+          "Why the effort? Fusion fuel, mainly forms of hydrogen called deuterium and tritium, is abundant or can be bred, produces no carbon dioxide, and leaves far less long lived waste than fission. A runaway accident is also not possible, since the reaction stops if conditions slip. Many private companies now chase fusion, but commercial power remains unproven."
+        ],
+        "points": [
+          "Fusion joins light nuclei, powering the Sun and stars.",
+          "It needs fuel hotter than 100 million degrees Celsius.",
+          "Experiments have shown fuel gain, but not yet practical power."
+        ],
+        "terms": [
+          {
+            "term": "plasma",
+            "plain": "A super hot gas where electrons are stripped from atoms."
+          },
+          {
+            "term": "tokamak",
+            "plain": "A doughnut shaped machine using magnets to hold fusion plasma."
+          },
+          {
+            "term": "deuterium and tritium",
+            "plain": "Heavier forms of hydrogen used as fusion fuel."
+          }
+        ],
+        "next": "What is ITER, and why is it taking so long to build?"
+      }
     },
     {
       "t": "ITER",
-      "why": "The giant international fusion experiment."
+      "why": "The giant international fusion experiment.",
+      "brief": {
+        "hook": "In southern France, dozens of countries are building a fusion machine so complex it has taken decades and well over its original budget.",
+        "body": [
+          "ITER is an international fusion research project under construction at Cadarache in southern France. Its members are the European Union, China, India, Japan, South Korea, Russia and the United States, together representing much of the world's population. The name originally stood for International Thermonuclear Experimental Reactor, and it also means 'the way' in Latin.",
+          "ITER is a tokamak, a doughnut shaped chamber where powerful superconducting magnets hold a plasma hotter than 100 million degrees Celsius. Its goal is to show that a fusion plasma can produce about ten times more fusion power than the heating power put into it, around 500 megawatts out from 50 megawatts in. It is designed as an experiment, not a power plant, and will not send electricity to the grid.",
+          "The idea dates to talks between Soviet and US leaders in 1985. The agreement was signed in 2006 and construction began around 2010. India contributes major components, including the giant cryostat, the huge steel chamber that encloses the reactor and its magnets. Members mostly contribute parts made in their own countries rather than cash, which spreads expertise but complicates coordination.",
+          "ITER has faced repeated delays and large cost increases. First plasma was once planned for 2016. In 2024 the organisation announced a new schedule pushing the start of research operations into the 2030s. Exact cost estimates vary widely, and are among the least certain numbers about the project."
+        ],
+        "points": [
+          "ITER is a giant international tokamak being built in France.",
+          "Its goal is ten times more fusion power than heating power.",
+          "It has faced long delays and rising costs."
+        ],
+        "terms": [
+          {
+            "term": "tokamak",
+            "plain": "A doughnut shaped machine using magnets to hold fusion plasma."
+          },
+          {
+            "term": "superconducting magnet",
+            "plain": "A magnet cooled so its wires carry current with no resistance."
+          },
+          {
+            "term": "cryostat",
+            "plain": "A large insulated vessel that keeps contents extremely cold."
+          }
+        ],
+        "next": "How do smaller private fusion startups hope to beat ITER to practical power?"
+      }
     },
     {
       "t": "Chernobyl_disaster",
-      "why": "The worst nuclear accident and its lessons."
+      "why": "The worst nuclear accident and its lessons.",
+      "brief": {
+        "hook": "On 26 April 1986, a botched safety test blew apart a reactor in Soviet Ukraine and spread radioactive fallout across Europe.",
+        "body": [
+          "The Chernobyl disaster happened at reactor number 4 of the Chernobyl Nuclear Power Plant, near the town of Pripyat in what was then the Soviet Union and is now Ukraine. It is the worst nuclear power accident in history and one of only two rated at level 7, the highest on the international scale.",
+          "During a test of how the plant would cope with a power cut, operators ran the reactor at low power in an unstable state, with many safety systems switched off. The reactor's RBMK design had serious flaws, including a tendency for power to surge as cooling water turned to steam. Power spiked, causing explosions that destroyed the reactor and set the graphite core burning for days.",
+          "Two workers died that night, and 28 firefighters and staff died of acute radiation sickness within months. Around 350,000 people were eventually relocated. A large exclusion zone still surrounds the site. Thousands of thyroid cancers occurred in people exposed as children, mostly treatable. Estimates of eventual total cancer deaths vary widely and remain disputed.",
+          "The Soviet government at first said little. Sweden raised the alarm after detecting radiation at its own nuclear plant. The secrecy damaged trust in the Soviet system. A surprising twist: with people gone, wildlife such as wolves, elk and boar has flourished in the exclusion zone, though radiation effects on animals are still studied."
+        ],
+        "points": [
+          "A flawed reactor design and unsafe test caused the 1986 explosion.",
+          "Hundreds of thousands were relocated; a large exclusion zone remains.",
+          "Soviet secrecy was exposed when Sweden detected the fallout."
+        ],
+        "terms": [
+          {
+            "term": "RBMK",
+            "plain": "A Soviet graphite reactor design with serious safety flaws."
+          },
+          {
+            "term": "acute radiation sickness",
+            "plain": "Illness from a very large radiation dose in a short time."
+          },
+          {
+            "term": "exclusion zone",
+            "plain": "A restricted area around the plant where living is banned."
+          }
+        ],
+        "next": "What design changes were made to other RBMK reactors after Chernobyl?"
+      }
     },
     {
       "t": "Fukushima_nuclear_accident",
-      "why": "A tsunami, a meltdown, and nuclear politics."
+      "why": "A tsunami, a meltdown, and nuclear politics.",
+      "brief": {
+        "hook": "In March 2011, a giant tsunami knocked out the backup power at a Japanese nuclear plant, and three reactors melted down.",
+        "body": [
+          "On 11 March 2011, a magnitude 9 earthquake struck off north eastern Japan. The reactors at the Fukushima Daiichi plant shut down automatically, as designed. But the plant still needed electricity to pump cooling water, because nuclear fuel keeps producing heat after shutdown.",
+          "Less than an hour later, a tsunami over 13 metres high overtopped the sea wall and flooded the backup diesel generators and electrical systems. Without cooling, the fuel in three reactors overheated and melted. Hydrogen gas built up and exploded in several reactor buildings, releasing radioactive material. It was rated level 7, the same as Chernobyl, though the release was smaller.",
+          "Over 150,000 people were evacuated. The tsunami itself killed close to 20,000 people along the coast. Radiation exposure caused very few direct deaths; one worker's later lung cancer death was officially linked to it. But the evacuation itself caused many deaths, especially among elderly people, through stress and disrupted care. The clean up, including removing melted fuel, is expected to take decades.",
+          "The political effects were large. Japan shut down all its reactors for safety reviews, and only some have restarted. Germany decided to phase out nuclear power, completing it in 2023. A lasting lesson is that the failure was not the earthquake but a predictable flood risk that had been underestimated."
+        ],
+        "points": [
+          "A tsunami flooded backup power, causing three reactor meltdowns.",
+          "The evacuation caused more deaths than radiation did.",
+          "Germany phased out nuclear power in response."
+        ],
+        "terms": [
+          {
+            "term": "meltdown",
+            "plain": "When reactor fuel overheats and melts because cooling has failed."
+          },
+          {
+            "term": "decay heat",
+            "plain": "Heat fuel keeps producing after a reactor shuts down."
+          }
+        ],
+        "next": "Was Germany's decision to close its nuclear plants good for its emissions?"
+      }
     },
     {
       "t": "India's_three-stage_nuclear_power_programme",
-      "why": "Homi Bhabha's plan to use India's thorium."
+      "why": "Homi Bhabha's plan to use India's thorium.",
+      "brief": {
+        "hook": "India has little uranium but some of the world's largest thorium reserves, so Homi Bhabha drew up a three step plan to unlock them.",
+        "body": [
+          "India's three-stage nuclear power programme was devised by physicist Homi J. Bhabha in the 1950s. The goal was long term energy independence using India's large thorium deposits, found mainly in the beach sands of Kerala and Odisha, while working around its limited uranium.",
+          "Thorium cannot sustain a chain reaction by itself. It must first be converted into uranium 233, which can. So the plan has three steps. Stage one uses pressurised heavy water reactors fuelled by natural uranium, which also produce plutonium. Stage two uses fast breeder reactors burning that plutonium, which can breed more fuel than they consume, and can also turn thorium into uranium 233. Stage three uses reactors running on thorium and uranium 233.",
+          "Stage one is well established, with many heavy water reactors operating. Stage two centres on the 500 megawatt Prototype Fast Breeder Reactor at Kalpakkam in Tamil Nadu. It has faced long delays but began loading fuel in 2024. Stage three remains largely in research.",
+          "A surprising aspect is the timescale. The plan was designed to unfold over many decades, and each stage depends on building up enough material from the one before. India's isolation from international nuclear trade after its 1974 test reinforced this self-reliant path, even after a 2008 deal opened access to imported uranium."
+        ],
+        "points": [
+          "The plan aims to use India's large thorium reserves.",
+          "Stages: heavy water reactors, fast breeders, then thorium reactors.",
+          "Stage two's prototype fast breeder has faced long delays."
+        ],
+        "terms": [
+          {
+            "term": "fast breeder reactor",
+            "plain": "A reactor that makes more fissile fuel than it uses."
+          },
+          {
+            "term": "heavy water",
+            "plain": "Water with a heavier form of hydrogen, used to slow neutrons."
+          },
+          {
+            "term": "fissile",
+            "plain": "Able to sustain a nuclear chain reaction."
+          }
+        ],
+        "next": "Why is thorium hard to use as a nuclear fuel on its own?"
+      }
     },
     {
       "t": "Homi_J._Bhabha",
-      "why": "Father of India's nuclear programme."
+      "why": "Father of India's nuclear programme.",
+      "brief": {
+        "hook": "A Cambridge trained physicist who loved painting and music built India's nuclear and scientific institutions almost from scratch.",
+        "body": [
+          "Homi Jehangir Bhabha (1909 to 1966) was an Indian physicist often called the father of India's nuclear programme. Born into a wealthy Parsi family in Bombay, he studied engineering and then theoretical physics at Cambridge, where he did respected work on cosmic rays and particle physics.",
+          "He was in India when the Second World War broke out and stayed, working at the Indian Institute of Science in Bangalore. In 1945 he founded the Tata Institute of Fundamental Research in Bombay with support from the Tata trusts. After independence, he worked closely with Prime Minister Jawaharlal Nehru. He became the first chairman of India's Atomic Energy Commission, set up in 1948, and founded the atomic energy research centre at Trombay, later renamed the Bhabha Atomic Research Centre in his honour.",
+          "Bhabha devised India's three-stage nuclear power programme to make use of the country's thorium reserves. He also presided over the first UN conference on the peaceful uses of atomic energy in Geneva in 1955. Asia's first research reactor, Apsara, started at Trombay in 1956 under his leadership.",
+          "He died in January 1966 when an Air India plane crashed into Mont Blanc in the Alps. He was 56. Beyond science, he was a gifted painter and a patron of modern Indian art, and he took personal interest in the architecture and gardens of the institutions he built."
+        ],
+        "points": [
+          "Bhabha founded TIFR and led India's Atomic Energy Commission.",
+          "He designed the three-stage plan to use India's thorium.",
+          "He died in a 1966 plane crash on Mont Blanc."
+        ],
+        "terms": [
+          {
+            "term": "cosmic rays",
+            "plain": "High energy particles from space striking Earth's atmosphere."
+          },
+          {
+            "term": "TIFR",
+            "plain": "Tata Institute of Fundamental Research, founded by Bhabha in 1945."
+          }
+        ],
+        "next": "How did Vikram Sarabhai carry on Bhabha's work after 1966?"
+      }
     },
     {
       "t": "Thorium-based_nuclear_power",
-      "why": "An alternative fuel India has long pursued."
+      "why": "An alternative fuel India has long pursued.",
+      "brief": {
+        "hook": "Thorium is about three times as abundant as uranium in Earth's crust, yet after decades of research it powers almost no reactors.",
+        "body": [
+          "Thorium is a mildly radioactive metal, roughly three times as common as uranium in the Earth's crust. Unlike uranium 235, it is not fissile, meaning it cannot sustain a chain reaction on its own. Instead it is fertile: when thorium 232 absorbs a neutron, it gradually turns into uranium 233, which is fissile and can be used as fuel.",
+          "So a thorium reactor needs a starter fuel, such as uranium 235 or plutonium, to supply neutrons. Once running, it can breed its own uranium 233 from thorium. Several designs have been tested, including a molten salt reactor experiment at Oak Ridge in the United States in the 1960s. It ran partly on uranium 233, with its fuel dissolved in hot liquid salt.",
+          "Supporters point to real advantages. Thorium is plentiful, especially in India, which has some of the largest reserves. Its fuel cycle produces less long lived plutonium waste. And separating weapons material from it is harder in some respects. India has long pursued thorium as the third stage of its nuclear programme, and China has built an experimental thorium molten salt reactor.",
+          "The reason it is not widespread is not physics but practicality. Uranium is cheap and the industry is built around it. Thorium fuel is harder to reprocess, uranium 233 comes with a highly radioactive contaminant that complicates handling, and new reactor types take decades to license and prove. Claims that thorium solves all of nuclear power's problems are overstated."
+        ],
+        "points": [
+          "Thorium must be converted to uranium 233 before it can fuel reactors.",
+          "India has some of the world's largest thorium reserves.",
+          "Practical hurdles, not physics, have kept thorium reactors rare."
+        ],
+        "terms": [
+          {
+            "term": "fertile",
+            "plain": "Able to be turned into nuclear fuel by absorbing a neutron."
+          },
+          {
+            "term": "fissile",
+            "plain": "Able to sustain a nuclear chain reaction."
+          },
+          {
+            "term": "molten salt reactor",
+            "plain": "A reactor where fuel is dissolved in hot liquid salt."
+          }
+        ],
+        "next": "What happened to the Oak Ridge molten salt reactor experiment?"
+      }
     },
     {
       "t": "Lithium-ion_battery",
-      "why": "The battery behind phones and electric cars."
+      "why": "The battery behind phones and electric cars.",
+      "brief": {
+        "hook": "The battery in your phone and in electric cars won its inventors a Nobel Prize, and its price has fallen by around 90 percent since 2010.",
+        "body": [
+          "A lithium-ion battery stores energy by moving lithium ions, which are lithium atoms carrying an electric charge, between two electrodes. When charging, ions move into the negative electrode, usually graphite. When discharging, they flow back to the positive electrode, a metal oxide, while electrons travel through the outside circuit to power your device.",
+          "Lithium is the lightest metal and gives a high voltage, so these batteries pack a lot of energy for their weight. Key steps came in the 1970s and 1980s. Stanley Whittingham built an early version, John Goodenough found a better cobalt oxide electrode, and Akira Yoshino made a safer, practical design. Sony sold the first commercial lithium-ion batteries in 1991. The three scientists shared the 2019 Nobel Prize in Chemistry.",
+          "Lithium-ion batteries made smartphones, laptops and modern electric cars possible. Battery pack prices fell from over 1,000 dollars per kilowatt hour around 2010 to roughly 100 to 150 in the 2020s. They are now also used in large grid batteries that store solar power for the evening.",
+          "They have downsides. Damaged or faulty cells can overheat in a process called thermal runaway and catch fire. Mining lithium, cobalt and nickel raises environmental and labour concerns. Newer chemistries such as lithium iron phosphate avoid cobalt entirely, and are now very common in cars and grid storage."
+        ],
+        "points": [
+          "Lithium ions shuttle between electrodes as the battery charges and discharges.",
+          "Prices have fallen by around 90 percent since 2010.",
+          "Faulty cells can overheat and catch fire."
+        ],
+        "terms": [
+          {
+            "term": "ion",
+            "plain": "An atom with an electric charge."
+          },
+          {
+            "term": "electrode",
+            "plain": "One of the two ends of a battery where reactions happen."
+          },
+          {
+            "term": "thermal runaway",
+            "plain": "A self-reinforcing overheating that can make a battery catch fire."
+          }
+        ],
+        "next": "Could sodium-ion batteries replace lithium for grid storage?"
+      }
     },
     {
       "t": "Energy_storage",
-      "why": "Storing energy so renewables can power the night."
+      "why": "Storing energy so renewables can power the night.",
+      "brief": {
+        "hook": "Solar power peaks at noon, but people want electricity at dinner time; storage is the bridge between those two moments.",
+        "body": [
+          "Energy storage means capturing energy at one time and releasing it later. On the grid, it smooths out the mismatch between when electricity is produced and when it is needed. That matters more as solar and wind, which depend on weather, supply a larger share of power.",
+          "There are many ways to store energy. Pumped hydro pumps water uphill and lets it flow down through turbines. Batteries, mostly lithium-ion, store it chemically. Other approaches include compressed air in underground caverns, flywheels that store energy as spinning motion, molten salt that holds heat, and hydrogen made from electricity.",
+          "Each suits a different job. Batteries respond in fractions of a second and are good for a few hours of storage, for example shifting midday solar into the evening. Pumped hydro can store large amounts for longer. Big grid batteries have spread rapidly. California now regularly uses battery storage to meet a large slice of its evening demand after sunset.",
+          "The hardest problem is long duration storage: covering days or weeks of low wind and sun, or shifting summer solar into winter. Batteries are too expensive for that today. A counter-intuitive point: often the cheapest form of storage is not a device at all, but flexible demand, such as charging cars or heating water when power is plentiful."
+        ],
+        "points": [
+          "Storage shifts energy from when it is made to when it is needed.",
+          "Batteries handle hours; pumped hydro handles larger, longer storage.",
+          "Seasonal storage for weeks or months remains unsolved and expensive."
+        ],
+        "terms": [
+          {
+            "term": "pumped hydro",
+            "plain": "Pumping water uphill to store energy, then releasing it through turbines."
+          },
+          {
+            "term": "flywheel",
+            "plain": "A heavy spinning wheel that stores energy as motion."
+          },
+          {
+            "term": "long duration storage",
+            "plain": "Storage that can supply power for days or longer."
+          }
+        ],
+        "next": "How does pumped storage hydroelectricity actually work?"
+      }
     },
     {
       "t": "Pumped-storage_hydroelectricity",
-      "why": "The world's largest form of grid storage."
+      "why": "The world's largest form of grid storage.",
+      "brief": {
+        "hook": "The world's biggest batteries are not made of chemicals at all; they are two lakes at different heights and a set of reversible pumps.",
+        "body": [
+          "Pumped-storage hydroelectricity stores energy by moving water between two reservoirs at different heights. When electricity is cheap or plentiful, pumps push water up to the upper reservoir. When power is needed, the water flows back down through turbines that generate electricity. Often the same machines act as both pumps and turbines.",
+          "It is a form of gravitational storage. Typical round trip efficiency is around 70 to 80 percent, meaning you get back most of the energy you put in. Plants can switch from standby to full output within minutes, which helps grids cope with sudden changes in demand or supply.",
+          "Measured by energy stored, pumped storage makes up the large majority of the world's grid storage, though batteries are catching up fast. Many plants were built from the 1960s to the 1980s to soak up cheap night time power from nuclear and coal plants. Dinorwig in Wales, built inside a mountain, can reach full output in well under a minute. India is building several new pumped storage projects to support its solar expansion.",
+          "The limits are geographical. You need two sites with a big height difference close together, plus water and space. A counter-intuitive fix being explored is closed loop systems, which use artificial reservoirs off rivers, avoiding many of the environmental impacts of damming a river."
+        ],
+        "points": [
+          "Water is pumped uphill to store energy and released to generate.",
+          "It recovers around 70 to 80 percent of stored energy.",
+          "Pumped hydro is most of the world's grid storage capacity."
+        ],
+        "terms": [
+          {
+            "term": "round trip efficiency",
+            "plain": "Share of stored energy you get back when you use it."
+          },
+          {
+            "term": "closed loop",
+            "plain": "Pumped storage using reservoirs not connected to a natural river."
+          }
+        ],
+        "next": "Could old mines be turned into pumped storage plants?"
+      }
     },
     {
       "t": "Electric_vehicle",
-      "why": "Cars without tailpipes."
+      "why": "Cars without tailpipes.",
+      "brief": {
+        "hook": "Electric cars were common in the early 1900s, lost out to petrol for a century, and are now taking over again.",
+        "body": [
+          "An electric vehicle, or EV, is powered by electric motors rather than an engine burning fuel. Most modern EVs store energy in a large lithium-ion battery charged from the grid. Hybrids combine a battery with a petrol engine, while fully electric cars have no tailpipe at all.",
+          "Electric motors are very efficient. A typical EV turns around 80 to 90 percent of the battery's energy into motion at the wheels, compared with roughly 20 to 30 percent of fuel energy for a petrol car. They also deliver strong pull from a standstill and need less maintenance, since they have far fewer moving parts.",
+          "In the early 1900s, electric cars were popular in American cities, but cheap petrol, Ford's mass production and better roads for long trips pushed them aside. The modern revival came with lithium-ion batteries. Tesla's Roadster in 2008 and Model S in 2012 helped change perceptions. Electric cars now make up a large share of new car sales in China and parts of Europe, and in Norway nearly all new cars sold are electric. In India, electric two and three wheelers have led adoption.",
+          "A frequent question is whether EVs are really cleaner if the electricity comes from coal. Life cycle studies generally find EVs still produce lower lifetime emissions in most countries, and the gap widens as grids get cleaner. Battery production adds emissions at the start, which are typically paid back after some years of driving."
+        ],
+        "points": [
+          "EVs use electric motors and batteries instead of burning fuel.",
+          "Motors convert most battery energy into motion, unlike engines.",
+          "EVs usually have lower lifetime emissions, even on mixed grids."
+        ],
+        "terms": [
+          {
+            "term": "hybrid",
+            "plain": "A vehicle combining a battery and electric motor with a fuel engine."
+          },
+          {
+            "term": "life cycle emissions",
+            "plain": "All emissions from making, using and disposing of a product."
+          }
+        ],
+        "next": "How much do EV emissions depend on how a country makes its electricity?"
+      }
     },
     {
       "t": "Hydrogen_economy",
-      "why": "Hydrogen as a fuel: hype versus reality."
+      "why": "Hydrogen as a fuel: hype versus reality.",
+      "brief": {
+        "hook": "Hydrogen burns leaving only water, which makes it sound like the perfect fuel, until you look at where it comes from and what it costs.",
+        "body": [
+          "The hydrogen economy is the idea of using hydrogen as a widespread energy carrier, much as we use oil or electricity today. The phrase dates from around the 1970s. Hydrogen can be burned or used in a fuel cell, a device that combines it with oxygen to make electricity, with water as the only by-product.",
+          "The catch is that pure hydrogen barely exists naturally on Earth, so it must be made. Today the world produces around 100 million tonnes a year, mostly from natural gas or coal, which releases a lot of carbon dioxide. This is often called grey hydrogen. Green hydrogen is made by splitting water with renewable electricity in a machine called an electrolyser, but it currently costs much more.",
+          "Hydrogen also loses a lot of energy along the way. Turning electricity into hydrogen and back into electricity typically returns only about 30 to 40 percent of the original energy. By weight hydrogen holds lots of energy, but as a gas it is bulky, so it must be compressed, chilled or converted for storage and transport.",
+          "For these reasons, many analysts now see hydrogen as best for jobs that are hard to electrify directly, such as making fertiliser and steel, refining, and possibly shipping fuels, rather than for cars or home heating, where batteries and heat pumps are more efficient. India launched a National Green Hydrogen Mission in 2023 aiming for large scale production by 2030."
+        ],
+        "points": [
+          "Most hydrogen today is made from fossil fuels.",
+          "Converting electricity to hydrogen and back wastes most of the energy.",
+          "It suits fertiliser and steel better than cars or home heating."
+        ],
+        "terms": [
+          {
+            "term": "fuel cell",
+            "plain": "A device that combines hydrogen and oxygen to make electricity."
+          },
+          {
+            "term": "electrolyser",
+            "plain": "A machine that splits water into hydrogen and oxygen using electricity."
+          },
+          {
+            "term": "green hydrogen",
+            "plain": "Hydrogen made using renewable electricity, with little carbon emitted."
+          }
+        ],
+        "next": "Why is making steel without coal so hard, and how could hydrogen help?"
+      }
     },
     {
       "t": "Heat_pump",
-      "why": "Moving heat instead of making it, 3-4 times more efficient."
+      "why": "Moving heat instead of making it, 3-4 times more efficient.",
+      "brief": {
+        "hook": "A heat pump can deliver three or four units of heat for every unit of electricity it uses, without breaking any law of physics.",
+        "body": [
+          "A heat pump moves heat from one place to another instead of creating it by burning fuel or running current through a heating element. Your fridge is a heat pump: it moves heat from inside the box out into your kitchen. An air conditioner moves heat from your room to the outdoors. A heating heat pump does the reverse, moving heat from outdoor air, ground or water into a building.",
+          "It works using a refrigerant, a fluid that boils at low temperatures. The fluid absorbs heat as it evaporates in the cold outside coil, is compressed so it gets hotter, then releases that heat indoors as it condenses. Then it expands, cools and repeats. Even cold winter air contains heat that can be extracted.",
+          "Because it moves heat rather than making it, a heat pump typically delivers around 3 to 4 kilowatt hours of heat for each kilowatt hour of electricity. This ratio is called the coefficient of performance. An electric bar heater or gas boiler cannot exceed about 1. That makes heat pumps a major tool for cutting emissions from heating buildings.",
+          "A common belief is that heat pumps fail in cold climates. In fact they are widespread in Norway, Sweden and Finland. Efficiency does drop as temperatures fall, but modern units keep working well below freezing. The basic idea was proposed by Lord Kelvin in 1852."
+        ],
+        "points": [
+          "Heat pumps move heat rather than generate it.",
+          "They deliver roughly 3 to 4 units of heat per unit of electricity.",
+          "They work well even in cold Nordic countries."
+        ],
+        "terms": [
+          {
+            "term": "refrigerant",
+            "plain": "A fluid that carries heat by evaporating and condensing."
+          },
+          {
+            "term": "coefficient of performance",
+            "plain": "Heat delivered divided by electricity used."
+          }
+        ],
+        "next": "How do ground source heat pumps differ from air source ones?"
+      }
     },
     {
       "t": "Levelized_cost_of_electricity",
-      "why": "Comparing the true cost of power sources."
+      "why": "Comparing the true cost of power sources.",
+      "brief": {
+        "hook": "How do you compare a solar farm with no fuel bill to a gas plant that is cheap to build but must buy fuel forever?",
+        "body": [
+          "The levelized cost of electricity, or LCOE, is a way to compare the cost of power from different sources. It adds up all the costs of a power plant over its lifetime, including building, financing, fuel, operation and maintenance, and divides by all the electricity it will produce. The result is a cost per unit, such as dollars per megawatt hour.",
+          "Future costs and future electricity are discounted, meaning money and power later count for less than now. This makes the discount rate, essentially the cost of borrowing, very important. Capital heavy projects such as nuclear plants, wind and solar farms are especially sensitive to interest rates, because most of their cost is paid up front.",
+          "LCOE helped show how dramatically solar and wind costs fell. Analyses such as Lazard's annual reports found that by the late 2010s, new utility scale solar and onshore wind were often the cheapest new sources of electricity in many parts of the world, even without subsidies.",
+          "The catch is that LCOE ignores timing and system costs. A megawatt hour at noon on a sunny day is worth less than one on a still winter evening. LCOE does not count the cost of backup, storage or extra transmission needed to fit variable sources into the grid. So it is a useful starting point, not a full answer to which source is cheapest."
+        ],
+        "points": [
+          "LCOE spreads lifetime costs over lifetime electricity output.",
+          "Interest rates strongly affect capital heavy projects like nuclear and solar.",
+          "It ignores when power is produced and grid integration costs."
+        ],
+        "terms": [
+          {
+            "term": "discount rate",
+            "plain": "How much less future money is worth than money today."
+          },
+          {
+            "term": "megawatt hour",
+            "plain": "A thousand kilowatt hours of electricity."
+          },
+          {
+            "term": "system costs",
+            "plain": "Extra grid, storage and backup costs of adding a power source."
+          }
+        ],
+        "next": "How should we measure the value of electricity that arrives at the right time?"
+      }
     },
     {
       "t": "Energy_density",
-      "why": "Why oil is hard to replace."
+      "why": "Why oil is hard to replace.",
+      "brief": {
+        "hook": "A kilogram of petrol holds dozens of times more energy than a kilogram of the best lithium-ion battery, which is why planes still burn fuel.",
+        "body": [
+          "Energy density is how much energy is stored in a given mass or volume of something. Per kilogram, it is called specific energy. Per litre, it is called volumetric energy density. It decides how heavy or bulky a fuel or battery must be to do a job.",
+          "Some comparisons: petrol and diesel hold about 45 megajoules per kilogram. Coal holds roughly half that. A good lithium-ion battery holds less than 1 megajoule per kilogram, so dozens of times less. Hydrogen holds about three times more than petrol by weight, but as a gas it is so light that it takes up huge volume unless compressed or liquefied. Uranium in a reactor releases about a million times more energy per kilogram than fossil fuels.",
+          "This explains a lot. Oil won for transport because it packs so much energy into a light, liquid tank. Electric planes struggle because batteries would be too heavy for long flights. Long haul shipping and aviation are among the hardest sectors to decarbonise.",
+          "There is a twist that helps electric cars. Electric motors are about three times more efficient than petrol engines, so a car needs far less stored energy to travel the same distance. That narrows the real world gap enough that battery cars now match petrol cars in range for most daily use, even though batteries are far less energy dense."
+        ],
+        "points": [
+          "Energy density is energy stored per kilogram or per litre.",
+          "Petrol holds dozens of times more energy per kilogram than batteries.",
+          "Efficient electric motors offset much of the battery gap for cars."
+        ],
+        "terms": [
+          {
+            "term": "specific energy",
+            "plain": "Energy stored per kilogram."
+          },
+          {
+            "term": "megajoule",
+            "plain": "A million joules of energy."
+          },
+          {
+            "term": "volumetric energy density",
+            "plain": "Energy stored per litre."
+          }
+        ],
+        "next": "What could replace jet fuel for long distance flights?"
+      }
     },
     {
       "t": "Energy_transition",
-      "why": "Shifting the world off fossil fuels."
+      "why": "Shifting the world off fossil fuels.",
+      "brief": {
+        "hook": "Every past energy transition took decades, and the old fuels never really went away; the new ones were piled on top.",
+        "body": [
+          "An energy transition is a long term shift in the main sources of energy a society uses. Historically, the world moved from wood and muscle power to coal in the 1800s, then increasingly to oil and gas in the 1900s. Today the term usually means the shift away from fossil fuels toward low carbon sources such as solar, wind, nuclear and hydro, along with electrifying transport and heating.",
+          "Past transitions were slow. Globally, coal only overtook traditional biomass such as wood around the start of the 20th century, even though coal had powered Britain's industry for over a century before that. Oil took decades more to rise. Energy systems involve huge long lived investments in power plants, pipelines, cars and buildings, so they change gradually.",
+          "The current transition is being driven by climate goals, falling technology costs and energy security. Solar and wind now make up most new power capacity each year, and electric car sales have risen fast. Yet fossil fuels still supply around 80 percent of the world's primary energy, and total use is still near record levels.",
+          "The counter-intuitive point, stressed by energy historians such as Vaclav Smil, is that previous transitions were additions rather than substitutions. The world burns more coal today than in 1900 and still burns a lot of wood. For climate goals, this transition must be different: new sources have to actually displace old ones, and quickly."
+        ],
+        "points": [
+          "Past energy transitions took many decades to unfold.",
+          "Old fuels were usually added to, not replaced.",
+          "Fossil fuels still supply around 80 percent of primary energy."
+        ],
+        "terms": [
+          {
+            "term": "electrification",
+            "plain": "Switching uses like cars and heating from fuel to electricity."
+          },
+          {
+            "term": "traditional biomass",
+            "plain": "Wood, dung and crop waste burned for cooking and heat."
+          }
+        ],
+        "next": "Which sectors are hardest to move off fossil fuels, and why?"
+      }
     },
     {
       "t": "Bhadla_Solar_Park",
-      "why": "One of the world's largest solar parks, in Rajasthan."
+      "why": "One of the world's largest solar parks, in Rajasthan.",
+      "brief": {
+        "hook": "In a hot, dusty corner of the Thar Desert, millions of solar panels now cover an area larger than many towns.",
+        "body": [
+          "Bhadla Solar Park is a large solar power complex in Jodhpur district, Rajasthan, in the Thar Desert. With a total capacity of around 2,245 megawatts spread over roughly 56 square kilometres, it has been ranked among the largest solar parks in the world.",
+          "It was developed in phases from the mid 2010s, with completion around 2020. It is a solar park, meaning the government provides land, roads and grid connections, while multiple private developers and public companies build and run separate solar plants inside it. This model reduces risk for developers and speeds up construction.",
+          "The site was chosen for its strong sunshine and cheap, sparsely populated land. Auctions for projects at Bhadla in 2017 produced record low prices for Indian solar power at the time, around 2.4 to 2.5 rupees per kilowatt hour, cheaper than new coal. That helped convince policymakers that solar could be a central part of India's energy future.",
+          "Conditions are harsh. Summer temperatures can exceed 45 degrees Celsius, and frequent dust storms coat the panels, cutting output. Water is scarce, so cleaning is a real challenge, and some operators use waterless robotic cleaners. Large solar parks also raise questions about land use, local grazing and wildlife such as the endangered great Indian bustard in parts of Rajasthan."
+        ],
+        "points": [
+          "Bhadla has around 2,245 megawatts of solar capacity.",
+          "Its 2017 auctions set record low Indian solar prices.",
+          "Heat, dust and water scarcity make operation difficult."
+        ],
+        "terms": [
+          {
+            "term": "solar park",
+            "plain": "A zone with shared land and grid where many solar plants are built."
+          },
+          {
+            "term": "auction",
+            "plain": "Competitive bidding where developers offer the lowest electricity price."
+          }
+        ],
+        "next": "How does India plan to store Rajasthan's midday solar power for the evening?"
+      }
     },
     {
       "t": "Energy_in_India",
-      "why": "How the world's third largest energy consumer is powered."
+      "why": "How the world's third largest energy consumer is powered.",
+      "brief": {
+        "hook": "India is the world's third largest energy consumer, yet the average Indian uses only a fraction of the energy of the average person worldwide.",
+        "body": [
+          "India is the third largest energy consumer in the world, after China and the United States, and the most populous country. Its energy mix is dominated by coal, which supplies over half of all primary energy and around 70 percent of electricity. Oil is the next largest source, mostly imported, followed by traditional biomass, gas and a fast growing share of renewables.",
+          "Energy use per person is still low, well below the world average, though rising fast as the economy grows. In April 2018 the government announced that every inhabited village had been connected to the grid, although reliable supply to every household took longer. Millions of homes have also switched from wood or dung to cooking gas.",
+          "India imports most of the crude oil it uses, roughly 85 percent, which makes it sensitive to global price shocks. This is one reason for its push into solar and wind. India has set a target of 500 gigawatts of non-fossil power capacity by 2030 and announced a net zero goal for 2070 at the COP26 summit in 2021. It has become one of the largest solar markets in the world.",
+          "The tension is that demand is growing so fast that coal use is still rising alongside renewables. India argues, like other developing countries, that it should not be held to the same timelines as rich countries that emitted most historical carbon dioxide."
+        ],
+        "points": [
+          "India is the third largest energy consumer worldwide.",
+          "Coal provides around 70 percent of its electricity.",
+          "Targets: 500 gigawatts non-fossil capacity by 2030, net zero by 2070."
+        ],
+        "terms": [
+          {
+            "term": "energy mix",
+            "plain": "The combination of sources a country uses for its energy."
+          },
+          {
+            "term": "gigawatt",
+            "plain": "A billion watts, or a thousand megawatts."
+          }
+        ],
+        "next": "How will India's growing demand for air conditioning affect its grid?"
+      }
     },
     {
       "t": "International_Solar_Alliance",
-      "why": "India-led coalition of sunny countries."
+      "why": "India-led coalition of sunny countries.",
+      "brief": {
+        "hook": "Launched in Paris in 2015, this India-led alliance brought together countries with lots of sunshine but often little money to tap it.",
+        "body": [
+          "The International Solar Alliance, or ISA, is an intergovernmental organisation to promote solar energy. It was launched by Indian Prime Minister Narendra Modi and French President Francois Hollande on 30 November 2015, at the COP21 climate summit in Paris. Its headquarters are in Gurugram, near Delhi, making it one of the first such treaty based bodies headquartered in India.",
+          "The original focus was on countries lying fully or partly between the Tropic of Cancer and the Tropic of Capricorn, which receive strong sunshine all year. Many are developing countries in Africa, Asia and Latin America that need more electricity but face high financing costs. In 2020 membership was opened to all members of the United Nations. Over 100 countries have now signed its framework agreement.",
+          "The ISA works on pooling demand to lower prices, helping countries prepare projects, training, and attracting finance. One of its stated ambitions has been to mobilise around 1 trillion dollars of solar investment by 2030. It has also promoted the idea of 'One Sun One World One Grid', linking solar power across regions so the Sun is always shining somewhere on the network.",
+          "A point worth noting: the ISA does not build solar plants itself. It is a coordinating body with a modest budget, so its real impact depends on how well it brings together governments, banks and developers. It is also a tool of Indian diplomacy, showcasing leadership on clean energy."
+        ],
+        "points": [
+          "Launched by India and France at COP21 in 2015.",
+          "Headquartered in Gurugram, India; open to all UN members since 2020.",
+          "It coordinates finance and projects rather than building plants."
+        ],
+        "terms": [
+          {
+            "term": "intergovernmental organisation",
+            "plain": "A body set up by treaty between countries."
+          },
+          {
+            "term": "framework agreement",
+            "plain": "The founding treaty countries sign to join."
+          }
+        ],
+        "next": "What would it take to link solar grids across continents?"
+      }
     },
     {
       "t": "Haber–Bosch_process",
-      "why": "Making fertiliser from air, which feeds half the world."
+      "why": "Making fertiliser from air, which feeds half the world.",
+      "brief": {
+        "hook": "A chemical trick for pulling nitrogen out of the air now helps feed roughly half the people on Earth.",
+        "body": [
+          "The Haber-Bosch process makes ammonia from nitrogen in the air and hydrogen. Ammonia is the starting point for most synthetic fertilisers. Plants need nitrogen to grow, and although air is about 78 percent nitrogen, its molecules are tightly bonded and most plants cannot use them directly.",
+          "German chemist Fritz Haber showed in 1909 that nitrogen and hydrogen could be combined using high pressure, high temperature and an iron based catalyst, a substance that speeds up a reaction without being used up. Carl Bosch at the company BASF then solved the huge engineering challenge of doing it at industrial scale. The first plant opened in 1913. Both men won Nobel Prizes in Chemistry, Haber in 1918 and Bosch in 1931.",
+          "Synthetic fertiliser allowed farm yields to soar in the 20th century. Researchers such as Vaclav Smil estimate that around half the world's population is fed thanks to nitrogen from this process, and that roughly half the nitrogen in a typical human body passed through a Haber-Bosch plant. It also uses a lot of energy, around 1 to 2 percent of the world's total, mostly from natural gas, which supplies the hydrogen.",
+          "The story has a dark side. The process also supplied nitrates for German explosives in the First World War. Haber himself led Germany's chemical weapons programme, overseeing the first large scale chlorine gas attack in 1915. Today, excess fertiliser runoff pollutes rivers and coasts."
+        ],
+        "points": [
+          "It turns nitrogen from the air into ammonia for fertiliser.",
+          "It helps feed roughly half the world's population.",
+          "It uses about 1 to 2 percent of global energy."
+        ],
+        "terms": [
+          {
+            "term": "ammonia",
+            "plain": "A compound of nitrogen and hydrogen, the base of most fertilisers."
+          },
+          {
+            "term": "catalyst",
+            "plain": "A substance that speeds up a reaction without being used up."
+          }
+        ],
+        "next": "Could green hydrogen make fertiliser production carbon free?"
+      }
     },
     {
       "t": "Kardashev_scale",
-      "why": "Measuring civilisations by their energy use."
+      "why": "Measuring civilisations by their energy use.",
+      "brief": {
+        "hook": "One astronomer proposed ranking civilisations across the universe by a single number: how much energy they can harness.",
+        "body": [
+          "The Kardashev scale is a way of classifying hypothetical advanced civilisations by their energy use. It was proposed in 1964 by Soviet astronomer Nikolai Kardashev, who was thinking about what kinds of alien civilisations might be detectable from Earth.",
+          "He described three types. A Type I civilisation can use all the energy available on its home planet, roughly equal to all the sunlight reaching it. A Type II civilisation can harness the entire energy output of its star, perhaps with a vast shell or swarm of collectors, an idea known as a Dyson sphere. A Type III civilisation controls energy on the scale of its whole galaxy. Each step is roughly ten billion times larger than the last.",
+          "Carl Sagan later suggested a formula to give fractional ratings. On his version, humanity sits at roughly 0.7, well short of Type I. Our total energy use is a tiny fraction of the sunlight that strikes Earth.",
+          "The scale is a thought experiment, not a forecast or a goal. Some critics point out that advanced civilisations might become more efficient rather than ever more energy hungry, or simply not want to rebuild their solar systems. Still, it has shaped real searches. Astronomers have looked for stars with unusual infrared glows that might signal waste heat from giant structures, so far without convincing evidence."
+        ],
+        "points": [
+          "Proposed by Nikolai Kardashev in 1964 to rank civilisations by energy use.",
+          "Types I, II, III: planet, star and galaxy scale energy.",
+          "Humanity rates roughly 0.7 on Sagan's version."
+        ],
+        "terms": [
+          {
+            "term": "Dyson sphere",
+            "plain": "A hypothetical swarm of structures capturing most of a star's energy."
+          },
+          {
+            "term": "Type I civilisation",
+            "plain": "One using energy equal to all sunlight reaching its planet."
+          }
+        ],
+        "next": "How would we actually detect a Dyson sphere around a distant star?"
+      }
     },
     {
       "t": "Jevons_paradox",
-      "why": "Why efficiency can increase total consumption."
+      "why": "Why efficiency can increase total consumption.",
+      "brief": {
+        "hook": "In 1865 an English economist warned that more efficient steam engines would make Britain burn more coal, not less, and he was right.",
+        "body": [
+          "The Jevons paradox is the observation that making the use of a resource more efficient can increase total consumption of that resource. It is named after William Stanley Jevons, who described it in his 1865 book The Coal Question.",
+          "Jevons noticed that James Watt's more efficient steam engine made coal power cheaper to use. Instead of saving coal, this made steam engines worthwhile in many more industries, so Britain's total coal use rose sharply. Efficiency lowered the effective cost of the service, and people responded by using much more of it.",
+          "Economists today talk about the rebound effect. When a car becomes more fuel efficient, driving gets cheaper, so people may drive more. Usually that rebound eats up only part of the savings. The Jevons paradox is the extreme case where the rebound exceeds 100 percent and total use actually rises. Lighting is a classic example: as lighting became vastly cheaper over centuries, people lit far more spaces for far longer.",
+          "This matters for climate policy. Efficiency alone may not cut total energy use or emissions if cheaper services drive up demand. That is why many economists argue efficiency works best alongside measures like carbon pricing. How strong the effect is in modern economies, and whether it applies to areas like computing and artificial intelligence, is still debated."
+        ],
+        "points": [
+          "Greater efficiency can raise total resource use.",
+          "Jevons saw this with coal and steam engines in 1865.",
+          "The size of the rebound effect varies and is debated."
+        ],
+        "terms": [
+          {
+            "term": "rebound effect",
+            "plain": "Extra use that follows when efficiency makes something cheaper."
+          }
+        ],
+        "next": "Do energy efficient LED lights actually cut total electricity use?"
+      }
     },
     {
       "t": "Smart_grid",
-      "why": "Grids that use data to balance supply and demand."
+      "why": "Grids that use data to balance supply and demand.",
+      "brief": {
+        "hook": "The old grid sent power one way and barely knew what customers were doing; a smart grid talks back.",
+        "body": [
+          "A smart grid is an electricity network that uses digital communication, sensors and automation to monitor and manage the flow of power. Traditional grids were designed for one way flow, from big power stations to passive consumers, with limited real time information about what was happening on local lines.",
+          "Smart grids add two way communication. Smart meters report electricity use every few minutes or hours instead of being read once a month. Sensors on power lines spot faults and can automatically reroute power around them. Operators can coordinate rooftop solar, home batteries and electric cars, which can both draw and supply power. India has launched a large programme to install smart prepaid meters for consumers.",
+          "The main benefit is flexibility. With variable solar and wind, it is valuable to shift demand to when power is plentiful. This is called demand response. For example, a utility might pay customers to delay running water heaters or charging cars during peak hours, or price power by time of day. That can reduce the need to build expensive power plants used only a few hours a year.",
+          "More connections also bring more risk. In December 2015 a cyberattack on Ukrainian power companies cut electricity to roughly 225,000 customers for several hours, one of the first confirmed cases of hackers causing a blackout. Privacy is a concern too, since detailed meter data can reveal when people are home and what they are doing."
+        ],
+        "points": [
+          "Smart grids add two way communication and automation to power networks.",
+          "They help shift demand to match variable solar and wind.",
+          "More connectivity raises cybersecurity and privacy risks."
+        ],
+        "terms": [
+          {
+            "term": "smart meter",
+            "plain": "A meter that automatically reports electricity use to the utility."
+          },
+          {
+            "term": "demand response",
+            "plain": "Shifting or reducing electricity use when the grid is stretched."
+          }
+        ],
+        "next": "Could millions of parked electric cars act as a giant battery for the grid?"
+      }
     }
   ]
 }

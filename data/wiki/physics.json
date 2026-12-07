@@ -1,15 +1,307 @@
 {
   "field": "physics",
   "topics": [
-    { "t": "Newton's_laws_of_motion", "why": "Three short rules that predicted planets, tides and cannonballs, and still fly every spacecraft." },
-    { "t": "Emmy_Noether", "why": "The mathematician whose theorem links every symmetry of nature to a conservation law, such as time symmetry to energy." },
-    { "t": "Entropy", "why": "Why heat flows one way, eggs do not unbreak, and time seems to have a direction." },
-    { "t": "Maxwell's_equations", "why": "Four equations that unified electricity, magnetism and light, and made radio possible." },
-    { "t": "Special_relativity", "why": "What happens when the speed of light is the same for everyone: slow clocks, short rulers and E = mc²." },
-    { "t": "General_relativity", "why": "Gravity as curved spacetime, from GPS corrections to black holes and gravitational waves." },
-    { "t": "Double-slit_experiment", "why": "The experiment Feynman said contains the only mystery of quantum mechanics." },
-    { "t": "Quantum_tunnelling", "why": "Particles passing through walls: the reason the Sun shines and flash memory works." },
-    { "t": "Standard_Model", "why": "The complete list of known particles and three of the four forces, and the gaps it still leaves." },
-    { "t": "Butterfly_effect", "why": "How tiny differences grow exponentially in chaotic systems, and why weather forecasts have a horizon." }
+    {
+      "t": "Newton's_laws_of_motion",
+      "why": "Three short rules that predicted planets, tides and cannonballs, and still fly every spacecraft.",
+      "brief": {
+        "hook": "Three short rules written in 1687 still steer spacecraft across the solar system, and the first one contradicts nearly everything you see each day.",
+        "body": [
+          "Isaac Newton set out his three laws in the Principia, published in 1687. First: an object keeps moving in a straight line at steady speed unless a force acts on it. Second: force equals mass times acceleration, so a heavier object needs more push to speed up by the same amount. Third: when one thing pushes on another, it gets pushed back equally hard.",
+          "Combined with his law of gravity, these rules explained the orbits of planets, the tides and the arc of a cannonball with the same mathematics. Edmond Halley used Newton's ideas to predict that a bright comet would return around 1758. It did, after Halley had died, and the comet now carries his name.",
+          "The third law explains rockets. A rocket pushes exhaust backwards and is pushed forwards in return. It needs no air to push against, which is why rockets work in space. Mission planners still rely mostly on Newton's laws, adding small corrections from relativity where great precision is needed.",
+          "The counter-intuitive part is the first law. Everyday experience says moving things stop by themselves, and for about two thousand years thinkers following Aristotle believed motion needed a constant push. Newton's insight was that friction and air resistance are the forces doing the stopping."
+        ],
+        "points": [
+          "Objects keep moving unless a force acts on them.",
+          "Force equals mass times acceleration.",
+          "Every push comes with an equal push back, which is how rockets fly."
+        ],
+        "terms": [
+          {
+            "term": "acceleration",
+            "plain": "How quickly speed or direction of motion changes."
+          },
+          {
+            "term": "Principia",
+            "plain": "Newton's 1687 book setting out his laws of motion and gravity."
+          }
+        ],
+        "next": "Where exactly do Newton's laws break down, and what replaced them?"
+      }
+    },
+    {
+      "t": "Emmy_Noether",
+      "why": "The mathematician whose theorem links every symmetry of nature to a conservation law, such as time symmetry to energy.",
+      "brief": {
+        "hook": "A mathematician who for years could not get a paid university post proved one of the deepest results in all of physics.",
+        "body": [
+          "Emmy Noether was born in Germany in 1882. Women were barely admitted to German universities then, and even after earning her doctorate she worked for years without pay. At Göttingen, the leading mathematicians David Hilbert and Felix Klein brought her in, and for a time her courses were advertised under Hilbert's name.",
+          "In 1918 she published what is now called Noether's theorem. It says that every continuous symmetry of a physical system comes with a quantity that is conserved, meaning it never changes. A symmetry here means the laws stay the same when you shift something.",
+          "Some examples make it concrete. If the laws of physics are the same today as tomorrow, energy is conserved. If they are the same here as one metre to the left, momentum is conserved. If they do not care which way you face, angular momentum, the amount of spin, is conserved. Modern particle physics is built around this link between symmetry and conservation.",
+          "Physicists know her for one theorem, but mathematicians know her mainly as a founder of modern abstract algebra. When the Nazis expelled Jewish academics in 1933, she moved to Bryn Mawr College in the United States. She died in 1935 after surgery. Einstein wrote a public tribute praising her genius."
+        ],
+        "points": [
+          "Each symmetry in the laws of nature implies a conserved quantity.",
+          "Time symmetry gives energy conservation; space symmetry gives momentum conservation.",
+          "She also helped found modern abstract algebra."
+        ],
+        "terms": [
+          {
+            "term": "symmetry",
+            "plain": "A change you can make that leaves the laws of physics the same."
+          },
+          {
+            "term": "conserved quantity",
+            "plain": "Something whose total amount never changes over time."
+          }
+        ],
+        "next": "If the universe is expanding, is energy still conserved on the largest scales?"
+      }
+    },
+    {
+      "t": "Entropy",
+      "why": "Why heat flows one way, eggs do not unbreak, and time seems to have a direction.",
+      "brief": {
+        "hook": "Your coffee cools, your room gets messy and you remember yesterday rather than tomorrow, and one idea, entropy, sits behind all three.",
+        "body": [
+          "Entropy measures how many different ways the tiny parts of a system can be arranged while it looks the same from the outside. The German physicist Rudolf Clausius coined the word in 1865. Ludwig Boltzmann later linked it to counting arrangements, and his formula is carved on his gravestone in Vienna.",
+          "The second law of thermodynamics says the entropy of an isolated system tends to increase. The reason is mostly counting. Shuffle a deck of cards and it almost never comes out in perfect order, because there are vastly more mixed orders than neat ones. Heat flows from hot to cold for the same reason: spreading energy out has far more possible arrangements.",
+          "This is why time seems to have a direction. The basic laws of motion work the same forwards and backwards, yet eggs break and never unbreak. The usual explanation is that the universe began in a state of very low entropy, and we live during the long climb upwards.",
+          "A surprise: living things lower their own entropy, building ordered cells from food. They pay for it by raising the entropy around them even more. Earth does this on a planetary scale, taking in sunlight and sending out a larger number of lower energy infrared photons."
+        ],
+        "points": [
+          "Entropy counts the hidden arrangements behind what we see.",
+          "Isolated systems drift toward more entropy, because those states vastly outnumber others.",
+          "Life creates order locally by exporting more disorder elsewhere."
+        ],
+        "terms": [
+          {
+            "term": "thermodynamics",
+            "plain": "The science of heat, energy and how they move."
+          },
+          {
+            "term": "isolated system",
+            "plain": "A system that exchanges no energy or matter with its surroundings."
+          },
+          {
+            "term": "photon",
+            "plain": "A single particle of light."
+          }
+        ],
+        "next": "Why did the universe start with such low entropy in the first place?"
+      }
+    },
+    {
+      "t": "Maxwell's_equations",
+      "why": "Four equations that unified electricity, magnetism and light, and made radio possible.",
+      "brief": {
+        "hook": "A Scottish physicist's equations predicted invisible waves moving at the speed of light, and revealed that light itself is one of them.",
+        "body": [
+          "In the 1860s James Clerk Maxwell gathered everything known about electricity and magnetism into one theory. Today it is written as four equations. They describe how electric charges create electric fields, why magnetic poles always come in pairs, how a changing magnetic field makes an electric current, and how currents and changing electric fields make magnetic fields.",
+          "That last part was Maxwell's own addition. With it, the equations showed that a changing electric field makes a magnetic field, which makes an electric field, and so on. The result is a wave that travels on its own through empty space. When Maxwell worked out its speed, it matched the measured speed of light. He concluded that light is an electromagnetic wave.",
+          "In the late 1880s Heinrich Hertz made such waves in his lab and detected them across a room. Within a few decades they carried radio, and later television, radar, wifi and mobile phones. One set of equations covers all of them, along with visible light and X-rays.",
+          "Maxwell did not write four tidy equations. His original version ran to around twenty. Oliver Heaviside and others later rewrote them in the compact form taught today. The equations also hinted at a puzzle about the speed of light that Einstein resolved with relativity."
+        ],
+        "points": [
+          "Four equations describe all electric and magnetic effects.",
+          "They predicted electromagnetic waves travelling at the speed of light.",
+          "Radio, wifi and visible light are all the same kind of wave."
+        ],
+        "terms": [
+          {
+            "term": "field",
+            "plain": "An invisible influence spread through space that pushes on charges."
+          },
+          {
+            "term": "electromagnetic wave",
+            "plain": "Linked electric and magnetic fields travelling together through space."
+          }
+        ],
+        "next": "How did the fixed speed of light in Maxwell's equations lead to special relativity?"
+      }
+    },
+    {
+      "t": "Special_relativity",
+      "why": "What happens when the speed of light is the same for everyone: slow clocks, short rulers and E = mc².",
+      "brief": {
+        "hook": "If everyone measures the same speed of light, no matter how fast they move, then time and distance have to bend instead.",
+        "body": [
+          "In 1905 Albert Einstein built a theory on two ideas. The laws of physics are the same for anyone moving at a steady speed. And light in a vacuum always travels at the same speed for every observer, about 300,000 kilometres per second.",
+          "The second idea sounds harmless but has strange consequences. A clock moving relative to you runs slow. A moving ruler is shorter along its direction of travel. Two events that are simultaneous for one observer may not be for another. Nothing with mass can be pushed up to the speed of light.",
+          "These effects are tiny at everyday speeds but real. Muons are short lived particles created high in the atmosphere by cosmic rays. Most should decay long before reaching the ground, yet many arrive, because from our point of view their internal clocks run slow. In 1971 physicists flew atomic clocks around the world on airliners and measured time shifts in line with relativity.",
+          "The theory also gave E = mc², which says mass and energy are two forms of the same thing. A small amount of mass corresponds to a huge amount of energy, which is why nuclear reactions release so much. The odd detail: the speed of light is now fixed by definition, and the metre is defined from it."
+        ],
+        "points": [
+          "Light's speed is the same for every observer.",
+          "Moving clocks run slow and moving objects shrink along their motion.",
+          "Mass and energy are interchangeable, as E = mc² says."
+        ],
+        "terms": [
+          {
+            "term": "observer",
+            "plain": "Anyone measuring events from their own point of view and motion."
+          },
+          {
+            "term": "muon",
+            "plain": "A heavier, short lived cousin of the electron."
+          }
+        ],
+        "next": "What changes when you add gravity and acceleration, as general relativity does?"
+      }
+    },
+    {
+      "t": "General_relativity",
+      "why": "Gravity as curved spacetime, from GPS corrections to black holes and gravitational waves.",
+      "brief": {
+        "hook": "Gravity is not a pull but a bend in space and time, and your phone's GPS would drift by kilometres a day if it ignored this.",
+        "body": [
+          "Einstein completed general relativity in 1915. Its core idea is that mass and energy curve spacetime, the combined fabric of space and time. Objects then move along the straightest possible paths through that curved fabric. What we feel as gravity is this curvature.",
+          "The theory passed early tests. It explained a small drift in Mercury's orbit that Newton's laws could not. In 1919 eclipse expeditions led by Arthur Eddington measured starlight bending around the Sun by about the predicted amount, making Einstein world famous.",
+          "It matters in daily life through GPS. Clocks run faster where gravity is weaker, so satellite clocks gain time compared with clocks on the ground. Their speed slows them slightly too, as special relativity predicts. The net effect is about 38 microseconds per day. Left uncorrected, position fixes would drift by roughly ten kilometres a day.",
+          "General relativity also predicted black holes and gravitational waves, ripples in spacetime itself. In September 2015 the LIGO detectors caught waves from two black holes merging over a billion light years away, a century after Einstein's theory. The counter-intuitive part is how local the effect is: clocks have been shown to tick at different rates when one is raised by less than a metre."
+        ],
+        "points": [
+          "Mass curves spacetime, and objects follow that curve.",
+          "Clocks run slower in stronger gravity, which GPS must correct for.",
+          "It predicted black holes and gravitational waves, both since observed."
+        ],
+        "terms": [
+          {
+            "term": "spacetime",
+            "plain": "Space and time treated as one combined four dimensional fabric."
+          },
+          {
+            "term": "gravitational wave",
+            "plain": "A ripple in spacetime that travels at the speed of light."
+          }
+        ],
+        "next": "Why has nobody managed to combine general relativity with quantum mechanics?"
+      }
+    },
+    {
+      "t": "Double-slit_experiment",
+      "why": "The experiment Feynman said contains the only mystery of quantum mechanics.",
+      "brief": {
+        "hook": "Fire single electrons at a wall with two slits, one at a time, and they still build up a pattern only a wave could make.",
+        "body": [
+          "Around 1801 Thomas Young shone light through two narrow slits onto a screen. Instead of two bright lines, he saw a row of bright and dark stripes. This is interference: where waves from the two slits meet in step they add up, and where they meet out of step they cancel. It was strong evidence that light is a wave.",
+          "In the 20th century physicists tried it with electrons, which arrive as single dots like particles. Sent through one at a time, each electron lands at one spot. But as thousands of dots accumulate, the same striped interference pattern appears. Each electron seems to pass through both slits as a wave and then land in one place as a particle.",
+          "Now add a detector to see which slit each electron uses. The stripes vanish and you get two plain bands. Gaining information about the path destroys the interference. The experiment has since been done with atoms and even large molecules, such as 60 atom carbon buckyballs.",
+          "Richard Feynman argued this experiment holds the central mystery of quantum mechanics. Quantum theory predicts the results perfectly. What it does not settle is what is really happening between the source and the screen, and physicists still disagree about how to interpret it."
+        ],
+        "points": [
+          "Single particles build up a wave interference pattern over time.",
+          "Measuring which slit a particle uses erases the pattern.",
+          "The maths works perfectly; its meaning is still debated."
+        ],
+        "terms": [
+          {
+            "term": "interference",
+            "plain": "Waves adding up or cancelling out where they overlap."
+          },
+          {
+            "term": "quantum mechanics",
+            "plain": "The physics of very small things like atoms and electrons."
+          }
+        ],
+        "next": "What are the main interpretations of quantum mechanics, and how do they explain this result?"
+      }
+    },
+    {
+      "t": "Quantum_tunnelling",
+      "why": "Particles passing through walls: the reason the Sun shines and flash memory works.",
+      "brief": {
+        "hook": "Particles can slip through barriers they do not have the energy to climb, and without that trick the Sun would not shine.",
+        "body": [
+          "In everyday physics, a ball rolling at a hill without enough energy rolls back. In quantum mechanics a particle is described by a wave that tells you where it is likely to be. That wave fades inside a barrier but does not drop to zero, so there is a small chance the particle turns up on the other side. This is tunnelling.",
+          "The chance falls very steeply as the barrier gets thicker or higher. So tunnelling matters only at tiny scales, such as barriers a few atoms wide.",
+          "It explains a lot. In 1928 George Gamow, and separately Ronald Gurney and Edward Condon, used it to explain how some radioactive nuclei throw out alpha particles. In the Sun's core, protons repel each other strongly, and the temperature alone is not enough to push them close enough to fuse. Tunnelling lets some of them get through, and that powers sunlight.",
+          "Technology uses it too. Flash memory stores data by forcing electrons through a thin insulating layer. The scanning tunnelling microscope, invented at IBM in 1981, images single atoms by measuring a tunnelling current. The twist is that tunnelling is also a problem: as transistors shrink, electrons leak through insulators that are supposed to block them."
+        ],
+        "points": [
+          "Quantum particles have a small chance of passing through barriers.",
+          "Tunnelling lets protons fuse in the Sun.",
+          "Flash memory relies on it; tiny transistors suffer from it."
+        ],
+        "terms": [
+          {
+            "term": "barrier",
+            "plain": "A region a particle would need extra energy to cross."
+          },
+          {
+            "term": "alpha particle",
+            "plain": "Two protons and two neutrons bound together, thrown out in radioactivity."
+          }
+        ],
+        "next": "How does a scanning tunnelling microscope turn a tiny current into pictures of atoms?"
+      }
+    },
+    {
+      "t": "Standard_Model",
+      "why": "The complete list of known particles and three of the four forces, and the gaps it still leaves.",
+      "brief": {
+        "hook": "Physics has a parts list for everything we have ever detected in a lab, and it famously leaves out gravity and most of the universe.",
+        "body": [
+          "The Standard Model is the theory of the smallest known building blocks of matter and three of the four basic forces. It took shape in the 1970s. Matter is made of twelve kinds of particle: six quarks, which make up protons and neutrons, and six leptons, including the electron. Forces are carried by other particles, such as the photon for electromagnetism and gluons for the strong force that binds quarks.",
+          "The theory has made many correct predictions. The W and Z particles, which carry the weak force behind some radioactive decay, were found at CERN in 1983. The top quark was found in 1995. The Higgs boson, linked to how particles get mass, was announced at CERN's Large Hadron Collider in 2012, decades after it was proposed.",
+          "Some predictions match experiment to better than one part in a billion. Yet the model has clear gaps. It does not include gravity. It does not explain dark matter or dark energy, which together seem to make up most of the universe. It did not originally allow neutrinos to have mass, but experiments show they do.",
+          "A surprise about mass: the Higgs gives electrons and quarks their mass, but most of your weight comes from elsewhere. Almost all of a proton's mass comes from the energy of the strong force binding its quarks together."
+        ],
+        "points": [
+          "Twelve matter particles plus force carriers explain three of four forces.",
+          "Its predictions, including the Higgs boson, have been confirmed.",
+          "It leaves out gravity, dark matter and dark energy."
+        ],
+        "terms": [
+          {
+            "term": "quark",
+            "plain": "A basic particle; three of them make a proton or neutron."
+          },
+          {
+            "term": "lepton",
+            "plain": "A family of basic particles that includes electrons and neutrinos."
+          },
+          {
+            "term": "neutrino",
+            "plain": "A nearly massless particle that barely interacts with anything."
+          }
+        ],
+        "next": "What might dark matter be, and why has no experiment caught it yet?"
+      }
+    },
+    {
+      "t": "Butterfly_effect",
+      "why": "How tiny differences grow exponentially in chaotic systems, and why weather forecasts have a horizon.",
+      "brief": {
+        "hook": "A weather scientist rounded one number on his computer, and the forecast it produced drifted into a completely different future.",
+        "body": [
+          "In the early 1960s Edward Lorenz, a meteorologist at MIT, was running a simple weather model on a computer. To repeat a run, he typed in a number from a printout that had been rounded to three decimal places instead of six. The new run started almost identically, then drifted until it bore no resemblance to the first.",
+          "He had found sensitive dependence on initial conditions. In some systems, tiny differences in the starting state grow exponentially, roughly doubling every so often, until they swamp everything. Such systems are called chaotic. Lorenz described it in a 1963 paper, and a 1972 talk titled with the image of a butterfly in Brazil and a tornado in Texas gave the idea its popular name.",
+          "This is why detailed weather forecasts have a horizon. We can never measure the whole atmosphere perfectly, so small errors always grow. Forecasts are useful for days, and most estimates put the limit for day by day detail at roughly two weeks. Modern forecasters run many slightly different simulations and report the spread as probabilities.",
+          "The counter-intuitive part is that chaotic systems follow exact rules with no randomness at all. They are deterministic yet unpredictable in practice. And climate, the long term average of weather, can still be forecast, because averages behave far more steadily than single days."
+        ],
+        "points": [
+          "In chaotic systems, tiny starting differences grow exponentially.",
+          "This sets a horizon of roughly two weeks on detailed weather forecasts.",
+          "Chaos is deterministic: exact rules, yet practically unpredictable."
+        ],
+        "terms": [
+          {
+            "term": "initial conditions",
+            "plain": "The exact starting state of a system."
+          },
+          {
+            "term": "chaotic",
+            "plain": "Following exact rules, yet so sensitive that prediction soon fails."
+          },
+          {
+            "term": "exponentially",
+            "plain": "Growing by repeated multiplying, so it speeds up fast."
+          }
+        ],
+        "next": "If weather is chaotic, why can climate models still predict long term warming?"
+      }
+    }
   ]
 }

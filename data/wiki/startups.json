@@ -1,15 +1,291 @@
 {
   "field": "startups",
   "topics": [
-    { "t": "Product–market_fit", "why": "The idea Marc Andreessen called the only thing that matters for a new startup." },
-    { "t": "Minimum_viable_product", "why": "The smallest thing you can ship to start learning from real users." },
-    { "t": "Lean_startup", "why": "Build, measure, learn: treating a startup as a series of experiments, and where the word pivot comes from." },
-    { "t": "Disruptive_innovation", "why": "Why great, well-run companies keep losing to scrappy newcomers with worse products." },
-    { "t": "Network_effect", "why": "Products that get more valuable with every user, and why they tend to win big." },
-    { "t": "Customer_lifetime_value", "why": "How much a customer is worth over their whole relationship with you, half of unit economics." },
-    { "t": "Burn_rate", "why": "How fast a startup spends its cash, and how runway is calculated from it." },
-    { "t": "Technology_readiness_level", "why": "NASA's 1 to 9 scale for how close a technology is to real use, used by deep-tech funders and grant agencies." },
-    { "t": "Traitorous_eight", "why": "Eight scientists who walked out in 1957 and, through their spin-offs, seeded Silicon Valley." },
-    { "t": "Dot-com_bubble", "why": "The boom and bust of 1995 to 2001: Pets.com, Webvan, and the lessons investors relearn every cycle." }
+    {
+      "t": "Product–market_fit",
+      "why": "The idea Marc Andreessen called the only thing that matters for a new startup.",
+      "brief": {
+        "hook": "Before product market fit a startup pushes its product uphill; after it, customers start pulling the product out of its hands.",
+        "body": [
+          "Product market fit means you have built something a real market wants badly enough to keep using, paying for and telling others about. The investor Andy Rachleff is usually credited with the idea. Marc Andreessen spread it in a 2007 blog post arguing it is the only thing that matters for a young startup.",
+          "Andreessen's argument was that the market matters most. A great team with a weak market usually fails. A mediocre product in a market hungry for it can still win, because customers pull it along. Before fit, nothing else, such as hiring or polishing, really counts.",
+          "How do you know you have it? Signs include usage that grows by word of mouth, customers buying faster than you can serve them, and people who complain loudly when the product breaks. One popular test, from the marketer Sean Ellis, asks users how they would feel if they could no longer use the product. If around 40 percent or more say very disappointed, that is a strong signal.",
+          "The counter-intuitive part is that fit is not permanent. Markets shift, competitors arrive and customer needs change. A company can have fit, scale up, and then lose it. Many founders also mistake early enthusiasm from friends or a few fans for the real thing."
+        ],
+        "points": [
+          "Fit means a real market strongly wants what you built.",
+          "Market demand often matters more than team or product polish.",
+          "Fit can be lost as markets change."
+        ],
+        "terms": [
+          {
+            "term": "word of mouth",
+            "plain": "Customers recommending a product to others without being paid to."
+          }
+        ],
+        "next": "How should a startup decide whether to change its product or change its target market?"
+      }
+    },
+    {
+      "t": "Minimum_viable_product",
+      "why": "The smallest thing you can ship to start learning from real users.",
+      "brief": {
+        "hook": "Zappos began by photographing shoes in local shops and buying a pair at full price whenever someone ordered online.",
+        "body": [
+          "A minimum viable product, or MVP, is the simplest version of a product that lets you test whether people actually want it. The term is often credited to Frank Robinson around 2001, and it was popularised by Steve Blank and Eric Ries. The goal is learning, not launching a finished product.",
+          "The classic story is Zappos. Its founder, Nick Swinmurn, wanted to test whether people would buy shoes online. Instead of building warehouses, he took photos of shoes in local stores and posted them on a website. When an order came in, he bought the shoes at the store and shipped them himself. Each sale proved demand without the cost of stock.",
+          "An MVP can be very rough. It might be a landing page with a sign up button, a demo video, or a service where humans secretly do the work a computer will do later. What matters is that real people make real choices, which tells you more than surveys or opinions.",
+          "The counter-intuitive part is the word minimum. Founders often keep adding features before launch, afraid of looking unfinished. But each extra week spent building without feedback is a week spent possibly building the wrong thing. On the other hand, a product too broken to use teaches you nothing either."
+        ],
+        "points": [
+          "An MVP is built to learn, not to impress.",
+          "It can be manual, fake or tiny, as long as real users respond.",
+          "Delay before feedback risks building the wrong thing."
+        ],
+        "terms": [
+          {
+            "term": "landing page",
+            "plain": "A single web page describing a product, often to gauge interest."
+          }
+        ],
+        "next": "What separates a useful MVP from one that is too broken to teach you anything?"
+      }
+    },
+    {
+      "t": "Lean_startup",
+      "why": "Build, measure, learn: treating a startup as a series of experiments, and where the word pivot comes from.",
+      "brief": {
+        "hook": "Treat your startup as a series of experiments, and the most important skill becomes knowing when to change direction.",
+        "body": [
+          "The lean startup is a method for building new companies under uncertainty. Eric Ries set it out in his 2011 book The Lean Startup, building on Steve Blank's work on customer development and on lean manufacturing ideas from Toyota.",
+          "Its core is a loop: build, measure, learn. Build the smallest thing that tests an assumption, often a minimum viable product. Measure how real customers respond. Learn whether the assumption held. Then go round again, as fast as possible. Ries called this validated learning, because progress is measured by what you have proven, not by how much you have built.",
+          "When an experiment shows a core assumption is wrong, the team faces a choice: persevere or pivot. A pivot is a structured change in strategy that keeps what has been learned. Ries did much to popularise the word in this sense. Well known examples include Instagram, which grew out of a check in app called Burbn, and Slack, which began as an internal tool at a games company.",
+          "The counter-intuitive warning is about numbers. Total sign ups and page views almost always go up, so they feel good but prove little. Ries called these vanity metrics, and urged teams to track figures that would actually change their decisions."
+        ],
+        "points": [
+          "Build, measure, learn, then repeat as quickly as possible.",
+          "A pivot changes strategy while keeping what was learned.",
+          "Ignore vanity metrics; track numbers that change decisions."
+        ],
+        "terms": [
+          {
+            "term": "validated learning",
+            "plain": "Evidence from real customer behaviour that an assumption is true."
+          },
+          {
+            "term": "pivot",
+            "plain": "A planned change in a startup's strategy based on evidence."
+          },
+          {
+            "term": "vanity metric",
+            "plain": "A flattering number that does not guide any decision."
+          }
+        ],
+        "next": "How can a team tell the difference between needing to persevere and needing to pivot?"
+      }
+    },
+    {
+      "t": "Disruptive_innovation",
+      "why": "Why great, well-run companies keep losing to scrappy newcomers with worse products.",
+      "brief": {
+        "hook": "Well run companies often lose not because they make mistakes, but because they listen carefully to their best customers.",
+        "body": [
+          "Disruptive innovation is a theory from the Harvard professor Clayton Christensen, set out in a 1995 article and his 1997 book The Innovator's Dilemma. It explains how small newcomers with simpler, cheaper and often worse products can topple strong market leaders.",
+          "The pattern goes like this. A leader keeps improving its product for its most demanding, most profitable customers. A newcomer offers something worse but cheaper or more convenient, aimed at people the leader ignores or who were not buying at all. The leader sees low margins and shrugs. Over time the newcomer improves until it is good enough for mainstream customers, and the leader is caught out.",
+          "Christensen's best known evidence came from computer hard drives. Each time drives shrank to a smaller size, the new ones first sold into new kinds of computers, and many leading makers of the older size failed to make the switch. Steel minimills, which began with cheap reinforcing bar, followed a similar path against large integrated steelmakers.",
+          "The counter-intuitive part is that the incumbents fail by doing what good management teaches. The word disruption is now used loosely for any big change. Christensen himself argued in 2015 that Uber, often called disruptive, did not fit his definition."
+        ],
+        "points": [
+          "Newcomers start at the low end or in markets leaders ignore.",
+          "Leaders fail by sensibly chasing their most profitable customers.",
+          "The term is widely misused for any big change."
+        ],
+        "terms": [
+          {
+            "term": "incumbent",
+            "plain": "An established company already leading a market."
+          },
+          {
+            "term": "margin",
+            "plain": "The share of each sale left over as profit."
+          }
+        ],
+        "next": "How can a large company protect itself from disruption without abandoning its current customers?"
+      }
+    },
+    {
+      "t": "Network_effect",
+      "why": "Products that get more valuable with every user, and why they tend to win big.",
+      "brief": {
+        "hook": "The first fax machine was useless; each one sold afterwards made every other fax machine a little more useful.",
+        "body": [
+          "A network effect is when a product becomes more valuable to each user as more people use it. A telephone is the textbook case: a phone with nobody to call is worthless, and each new subscriber gives every existing one someone else to reach.",
+          "There are two broad kinds. Direct network effects come from users connecting to each other, as on phones or messaging apps. Indirect ones, often called two sided, link different groups: more shoppers attract more sellers to a marketplace, which attracts more shoppers. App stores, ride hailing and payment cards all work this way.",
+          "This is why such markets often end up with one or two dominant winners. Once a network is large, a rival with a better product still struggles, because people go where everyone else already is. Robert Metcalfe, co-inventor of Ethernet, proposed that a network's value grows roughly with the square of its users, although economists debate the exact rate.",
+          "The counter-intuitive side is that network effects can run in reverse. When users start leaving, the network becomes less useful to those who remain, and the decline speeds up. Starting is hard too: a new network has little value until enough people join, a challenge often called the cold start problem."
+        ],
+        "points": [
+          "Each new user makes the product more valuable to others.",
+          "Markets with strong network effects tend toward one or two winners.",
+          "They can unwind fast when users begin to leave."
+        ],
+        "terms": [
+          {
+            "term": "two sided market",
+            "plain": "A platform serving two groups that each attract the other."
+          },
+          {
+            "term": "cold start problem",
+            "plain": "A network is useless until enough people have joined."
+          }
+        ],
+        "next": "How do new platforms get their first users before the network effect kicks in?"
+      }
+    },
+    {
+      "t": "Customer_lifetime_value",
+      "why": "How much a customer is worth over their whole relationship with you, half of unit economics.",
+      "brief": {
+        "hook": "A customer paying 20 dollars a month might be worth a few hundred dollars to you, or many times that, depending on one number: how long they stay.",
+        "body": [
+          "Customer lifetime value, often written CLV or LTV, estimates the total profit a business expects from one customer over the whole relationship. It looks forward, so it is always a prediction rather than a fact.",
+          "A simple version for a subscription business multiplies the monthly profit from a customer by how many months they are expected to stay. Suppose someone pays 20 dollars a month and the company keeps 16 dollars after direct costs. If about 4 percent of customers cancel each month, the average customer stays around 25 months. Their lifetime value is about 400 dollars.",
+          "LTV matters because of what it is compared with: the cost of acquiring a customer, called CAC. If you spend 500 dollars in advertising to win a customer worth 400, growth loses money. Investors in subscription software often look for LTV at least three times CAC, and for that cost to be earned back within a year or so.",
+          "The counter-intuitive part is how sensitive it is to churn, the rate at which customers leave. Halve churn from 4 to 2 percent a month and the average lifetime roughly doubles, and so does LTV. Young startups also have little history, so early LTV estimates are often too optimistic."
+        ],
+        "points": [
+          "LTV is the profit expected from a customer over the whole relationship.",
+          "It only means something compared with the cost to acquire them.",
+          "Small changes in churn swing LTV dramatically."
+        ],
+        "terms": [
+          {
+            "term": "CAC",
+            "plain": "Customer acquisition cost: what it costs to win one new customer."
+          },
+          {
+            "term": "churn",
+            "plain": "The share of customers who leave in a given period."
+          }
+        ],
+        "next": "What are the most effective ways for a subscription business to reduce churn?"
+      }
+    },
+    {
+      "t": "Burn_rate",
+      "why": "How fast a startup spends its cash, and how runway is calculated from it.",
+      "brief": {
+        "hook": "A startup with a million dollars in the bank and no profit is running against a clock, and burn rate tells you how fast it ticks.",
+        "body": [
+          "Burn rate is how quickly a company spends its cash, usually measured per month. It matters most for startups that are not yet profitable and live off money raised from investors.",
+          "There are two versions. Gross burn is total monthly spending: salaries, rent, servers and so on. Net burn subtracts any money coming in from customers. Net burn is what actually drains the bank account.",
+          "From net burn you get runway: cash in the bank divided by net burn. A startup with 1.2 million dollars and a net burn of 100,000 dollars a month has twelve months of runway. Raising new money can take several months, so founders are usually advised to start well before the money runs low. Many aim to raise enough for around 18 to 24 months.",
+          "The investor Paul Graham framed a sharper question in a 2015 essay: is the company default alive or default dead? In other words, at current growth and spending, will it reach profit before cash runs out? The counter-intuitive point is that a fast growing company can still run out of money, because spending on growth often comes well before the revenue it produces. High burn is not bad in itself; burn without a path to profit is."
+        ],
+        "points": [
+          "Net burn is monthly spending minus monthly income.",
+          "Runway is cash divided by net burn, measured in months.",
+          "Fast growth can still end in running out of cash."
+        ],
+        "terms": [
+          {
+            "term": "runway",
+            "plain": "How many months a company can operate before its cash runs out."
+          },
+          {
+            "term": "default alive",
+            "plain": "On track to reach profit before money runs out, without new funding."
+          }
+        ],
+        "next": "When does it make sense for a startup to deliberately increase its burn rate?"
+      }
+    },
+    {
+      "t": "Technology_readiness_level",
+      "why": "NASA's 1 to 9 scale for how close a technology is to real use, used by deep-tech funders and grant agencies.",
+      "brief": {
+        "hook": "NASA needed a common way to say how close an idea is to flying, so it drew a ladder from lab curiosity to proven in space.",
+        "body": [
+          "Technology readiness levels, or TRLs, are a scale from 1 to 9 for judging how mature a technology is. NASA developed it from the 1970s onward, and the nine level version became standard in the 1990s. The US Department of Defense, the European Space Agency and the European Union's research programmes later adopted versions of it.",
+          "At TRL 1, basic scientific principles have been observed. Around TRL 3 and 4, the idea has been shown to work in a lab, often with rough parts. At TRL 6, a prototype has been demonstrated in a realistic setting. TRL 9 means the actual system has proven itself in real operations, such as a successful mission.",
+          "The scale gives engineers, managers and funders a shared language. A grant agency might fund only early stages, while an investor or customer may want TRL 7 or above. The middle levels are where many promising technologies stall, a gap often called the valley of death, because research funding has ended and commercial funding has not yet begun.",
+          "The counter-intuitive point is how much TRL leaves out. It measures whether a technology works, not whether it can be manufactured cheaply or anyone will buy it. That is why related scales for manufacturing readiness have since been created. A high TRL in one setting also does not carry over automatically to another."
+        ],
+        "points": [
+          "TRL runs from 1, basic principles, to 9, proven in operation.",
+          "Middle levels form a valley of death where funding often dries up.",
+          "TRL ignores cost, manufacturing and market demand."
+        ],
+        "terms": [
+          {
+            "term": "prototype",
+            "plain": "An early working model built to test a design."
+          },
+          {
+            "term": "valley of death",
+            "plain": "The funding gap between lab success and commercial product."
+          }
+        ],
+        "next": "How do deep tech startups raise money to cross the valley of death?"
+      }
+    },
+    {
+      "t": "Traitorous_eight",
+      "why": "Eight scientists who walked out in 1957 and, through their spin-offs, seeded Silicon Valley.",
+      "brief": {
+        "hook": "Eight scientists who wanted to quit together could not find anyone to hire them as a group, so a banker suggested they start their own company.",
+        "body": [
+          "In 1956 William Shockley, a Nobel prize winning inventor of the transistor, opened a lab near Palo Alto to build semiconductor devices. He recruited talented young scientists, but his management style and choice of projects drove them to despair.",
+          "In 1957 eight of them decided to leave: Julius Blank, Victor Grinich, Jean Hoerni, Eugene Kleiner, Jay Last, Gordon Moore, Robert Noyce and Sheldon Roberts. They wrote to a New York investment firm hoping a company would hire them as a team. Arthur Rock, a young banker there, suggested they found their own company instead. After many potential backers declined, Fairchild Camera and Instrument agreed to fund them, with an option to buy the new company later, which it did.",
+          "Fairchild Semiconductor became hugely successful, and its alumni went on to start dozens of firms, nicknamed Fairchildren. Noyce and Moore founded Intel in 1968, with Arthur Rock arranging the money. Kleiner co-founded the venture capital firm Kleiner Perkins.",
+          "For startups, the story created a template still followed today: talented employees leave, an outside investor backs them in exchange for a share of ownership, and successful founders then fund the next wave. The counter-intuitive detail is that the founders of Silicon Valley's startup culture were not seeking to start a company at all. They mostly wanted a better boss."
+        ],
+        "points": [
+          "Eight scientists left Shockley's lab in 1957 to found Fairchild Semiconductor.",
+          "Arthur Rock helped arrange the deal, an early model for venture capital.",
+          "Fairchild's alumni founded Intel, Kleiner Perkins and many more."
+        ],
+        "terms": [
+          {
+            "term": "venture capital",
+            "plain": "Investment in young, risky companies in exchange for part ownership."
+          },
+          {
+            "term": "spin-off",
+            "plain": "A new company started by people leaving an existing one."
+          }
+        ],
+        "next": "Why did venture capital take root in California rather than on the East Coast?"
+      }
+    },
+    {
+      "t": "Dot-com_bubble",
+      "why": "The boom and bust of 1995 to 2001: Pets.com, Webvan, and the lessons investors relearn every cycle.",
+      "brief": {
+        "hook": "In March 2000 the Nasdaq index peaked after years of internet mania; over the next two and a half years it lost nearly 80 percent.",
+        "body": [
+          "The dot-com bubble was a surge in the prices of internet related stocks from the mid 1990s to 2000, followed by a crash. Netscape's hugely popular share sale in 1995 helped start it. Investors rushed to fund almost any company with a web address, often valuing them on visitor numbers rather than profit.",
+          "The Nasdaq index, packed with technology stocks, climbed to a peak in March 2000 and then fell by close to 80 percent by October 2002. Hundreds of companies went bust. Pets.com, famous for its sock puppet mascot, went public in early 2000 and closed later that same year. Webvan, an online grocery service, raised large sums, built costly warehouses and went bankrupt in 2001.",
+          "The lessons were painful. Growth bought with heavy spending, and no clear path to profit, could vanish once investors lost faith. Even survivors suffered: Amazon's share price fell by more than 90 percent from its peak before the company recovered.",
+          "The counter-intuitive part is that many dot-com ideas were not wrong, just early. Online groceries and pet supplies later became large businesses once more people had fast internet and logistics improved. Telecom firms had laid huge amounts of fibre optic cable that sat largely unused for years, which later helped make internet access cheaper."
+        ],
+        "points": [
+          "Internet stocks soared through the late 1990s and crashed from 2000.",
+          "Firms valued on hype rather than profit, like Pets.com, collapsed.",
+          "Many failed ideas later succeeded once timing and infrastructure caught up."
+        ],
+        "terms": [
+          {
+            "term": "Nasdaq",
+            "plain": "A US stock index heavy with technology companies."
+          },
+          {
+            "term": "bubble",
+            "plain": "Prices rising far above underlying value, then falling sharply."
+          }
+        ],
+        "next": "How do you tell a bubble from a real shift while you are living through it?"
+      }
+    }
   ]
 }

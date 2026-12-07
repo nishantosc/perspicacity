@@ -1,15 +1,303 @@
 {
   "field": "hardware",
   "topics": [
-    { "t": "History_of_the_transistor", "why": "From a 1925 patent nobody noticed to the Bell Labs breakthrough of 1947." },
-    { "t": "MOSFET", "why": "The most manufactured device in history, and the switch inside every chip." },
-    { "t": "Photolithography", "why": "How patterns of light are turned into billions of transistors." },
-    { "t": "Extreme_ultraviolet_lithography", "why": "Laser-blasted tin droplets and perfect mirrors: the most complex machines ever sold." },
-    { "t": "Dennard_scaling", "why": "Why chips got faster for free for 30 years, and why it stopped." },
-    { "t": "Instruction_pipelining", "why": "The assembly line inside every CPU, and the hazards that jam it." },
-    { "t": "Semiconductor_device_fabrication", "why": "Every step from bare wafer to packaged chip, in one article." },
-    { "t": "Traitorous_eight", "why": "Eight engineers who walked out on Shockley and accidentally founded Silicon Valley." },
-    { "t": "Chiplet", "why": "Why the biggest processors are now built from many small dies." },
-    { "t": "Pentium_FDIV_bug", "why": "Five missing table entries, one curious professor and a 475 million dollar recall." }
+    {
+      "t": "History_of_the_transistor",
+      "why": "From a 1925 patent nobody noticed to the Bell Labs breakthrough of 1947.",
+      "brief": {
+        "hook": "The device inside every phone began as a strip of gold foil pressed onto a lump of germanium, just before Christmas 1947.",
+        "body": [
+          "A transistor is a tiny switch or amplifier: a small signal controls a much bigger flow of current. Before it, electronics ran on vacuum tubes, glass bulbs that were hot, fragile and power hungry.",
+          "The idea is older than the device. In 1925 the physicist Julius Lilienfeld filed a patent describing what we would now call a field effect transistor. Nobody could build one with the materials of the time, and the patent was largely forgotten.",
+          "At Bell Labs, John Bardeen and Walter Brattain made the first working transistor in December 1947. It was a point contact device: two gold contacts pressed very close together on germanium. Their boss William Shockley soon designed the sturdier junction transistor. All three shared the 1956 Nobel Prize in Physics.",
+          "Transistors made radios pocket sized and computers practical, because they were small, cool and reliable. The surprise is that the first one looked nothing like a modern chip. It was a handmade lab gadget built around a plastic wedge pressed down by a spring, and the design that later won out was closer to Lilienfeld's forgotten patent than to Bell Labs' original."
+        ],
+        "points": [
+          "Transistors replaced hot, fragile vacuum tubes as switches and amplifiers.",
+          "Bardeen and Brattain built the first working one at Bell Labs in 1947.",
+          "Today's chips use field effect transistors, an idea patented in 1925."
+        ],
+        "terms": [
+          {
+            "term": "vacuum tube",
+            "plain": "A glass bulb that controls current; the switch before transistors."
+          },
+          {
+            "term": "germanium",
+            "plain": "A semiconductor element used in early transistors before silicon took over."
+          }
+        ],
+        "next": "Why did silicon replace germanium as the material of choice for chips?"
+      }
+    },
+    {
+      "t": "MOSFET",
+      "why": "The most manufactured device in history, and the switch inside every chip.",
+      "brief": {
+        "hook": "Humans have made more of this one switch than of any other object in history, by a margin that runs into the sextillions.",
+        "body": [
+          "MOSFET stands for metal oxide semiconductor field effect transistor. It is a switch with no moving parts. A voltage on one terminal, the gate, creates an electric field that opens or closes a channel for current between two other terminals.",
+          "Mohamed Atalla and Dawon Kahng demonstrated the first working MOSFET at Bell Labs in 1959. Its key trick is a very thin insulating layer of oxide between the gate and the silicon. Because the gate is insulated, almost no current flows into it. It controls the channel purely by its field.",
+          "That made MOSFETs easy to shrink and pack together. In 1963 Frank Wanlass at Fairchild paired two complementary types so that one is always off. This design, called CMOS, draws very little power when idle, and it became the basis of nearly every chip made today. A modern processor holds billions of MOSFETs.",
+          "Here is the twist. The name no longer quite fits. Modern MOSFETs often use special insulators instead of plain silicon oxide, and their channels are shaped into fins or stacked sheets rather than lying flat. The name stuck long after the materials changed."
+        ],
+        "points": [
+          "A gate voltage switches current on or off with no moving parts.",
+          "The insulated gate draws almost no current, so MOSFETs shrink and scale well.",
+          "CMOS pairs made low power chips, and nearly all chips use them."
+        ],
+        "terms": [
+          {
+            "term": "gate",
+            "plain": "The control terminal whose voltage turns the transistor on or off."
+          },
+          {
+            "term": "CMOS",
+            "plain": "Paired transistor design that uses power mainly when switching."
+          }
+        ],
+        "next": "What limits how small a MOSFET can get before it stops switching cleanly?"
+      }
+    },
+    {
+      "t": "Photolithography",
+      "why": "How patterns of light are turned into billions of transistors.",
+      "brief": {
+        "hook": "Every chip is printed with light, a bit like developing a photograph, except the smallest features are thousands of times thinner than a hair.",
+        "body": [
+          "Photolithography is the printing step of chipmaking. A silicon wafer is coated with photoresist, a material that changes when light hits it. Light shines through a mask holding the circuit pattern, and the exposed areas can then be washed away, leaving a stencil on the wafer.",
+          "Through the gaps in that stencil, machines etch away material or add new layers. Then the resist is stripped and the process repeats. A modern chip needs dozens of these layers, each lined up with the ones below to within a few nanometres.",
+          "The machines that do the printing are called scanners. They use lenses to shrink the mask pattern, typically by four times, onto the wafer. For years the workhorse light source has been a laser producing deep ultraviolet light at 193 nanometres. Better optics, smarter masks and printing the same layer in several passes let each generation draw finer lines.",
+          "The counter-intuitive part is that factories routinely print features much smaller than the wavelength of light they use. They do it with tricks: a layer of water between lens and wafer, masks deliberately distorted so the blurred image comes out right, and splitting one pattern across multiple exposures."
+        ],
+        "points": [
+          "Light through a patterned mask turns a coating into a stencil.",
+          "Chips are built up layer by layer, each aligned with nanometre precision.",
+          "Clever optics print features smaller than the light's wavelength."
+        ],
+        "terms": [
+          {
+            "term": "photoresist",
+            "plain": "A light sensitive coating that becomes a stencil after exposure."
+          },
+          {
+            "term": "mask",
+            "plain": "A plate carrying the circuit pattern that light shines through."
+          },
+          {
+            "term": "wavelength",
+            "plain": "The distance between peaks of a light wave; shorter draws finer."
+          }
+        ],
+        "next": "Why did the industry eventually have to move to much shorter, extreme ultraviolet light?"
+      }
+    },
+    {
+      "t": "Extreme_ultraviolet_lithography",
+      "why": "Laser-blasted tin droplets and perfect mirrors: the most complex machines ever sold.",
+      "brief": {
+        "hook": "To print today's best chips, a machine fires lasers at falling droplets of molten tin tens of thousands of times a second.",
+        "body": [
+          "Extreme ultraviolet lithography, or EUV, prints chip patterns with light of wavelength 13.5 nanometres, more than ten times shorter than the deep ultraviolet light used before. Shorter light can draw finer lines in fewer steps.",
+          "Making that light is hard. Inside the machine, tiny droplets of molten tin fall through a chamber. A powerful laser hits each droplet, first to flatten it and then to blast it into a hot plasma that glows in EUV. This happens tens of thousands of times every second.",
+          "Using the light is just as hard. EUV is absorbed by almost everything, including air and glass, so the whole path runs in a vacuum and lenses are replaced by curved mirrors. Each mirror is built from many alternating thin layers and polished to near atomic smoothness, yet still loses a sizeable share of the light at every bounce.",
+          "Decades of research went into the technology before chipmakers began using it for mass production around 2019. A single Dutch company, ASML, makes the production machines, with mirrors from the German firm Zeiss. Each machine costs well over 100 million dollars. The surprise is how much of the effort goes into simply getting enough light to the wafer at all."
+        ],
+        "points": [
+          "EUV uses 13.5 nanometre light to print the finest chip features.",
+          "Light comes from laser blasted tin droplets, guided by mirrors in vacuum.",
+          "One company, ASML, makes the production machines."
+        ],
+        "terms": [
+          {
+            "term": "plasma",
+            "plain": "Gas heated so much its atoms lose electrons and glow."
+          },
+          {
+            "term": "vacuum",
+            "plain": "A space with the air pumped out."
+          }
+        ],
+        "next": "Why can a single supplier hold such a firm grip on a whole industry's key tool?"
+      }
+    },
+    {
+      "t": "Dennard_scaling",
+      "why": "Why chips got faster for free for 30 years, and why it stopped.",
+      "brief": {
+        "hook": "For about thirty years, making transistors smaller made chips faster without making them hotter, and then the free lunch ended.",
+        "body": [
+          "In 1974 Robert Dennard of IBM and his colleagues published a recipe for shrinking transistors. If you scale down a transistor's size, and lower its voltage and current in step, it switches faster while the power used per unit of chip area stays about the same.",
+          "This was a gift. Each new generation packed in roughly twice as many transistors, ran them at higher clock speeds, and did not need a bigger cooler. Software got faster just by waiting for the next chip. Clock speeds climbed from a few megahertz in the 1970s to a few gigahertz by the early 2000s.",
+          "Around the mid 2000s the recipe broke. Voltages could not keep falling, because very small transistors leak current even when switched off, and lowering the voltage further made that worse. Without lower voltage, faster clocks meant more heat than chips could shed. Clock speeds stalled at a few gigahertz, and makers switched to putting several processor cores on each chip.",
+          "The counter-intuitive detail: Moore's law, the doubling of transistor counts, kept going after Dennard scaling stopped. People often treat them as one idea. They are not. We kept getting more transistors, just not the free speed and efficiency that used to come with them."
+        ],
+        "points": [
+          "Shrinking transistors once kept power per area constant.",
+          "Leakage stopped voltage falling around the mid 2000s, stalling clock speeds.",
+          "Moore's law continued; Dennard scaling did not."
+        ],
+        "terms": [
+          {
+            "term": "clock speed",
+            "plain": "How many basic steps per second a processor performs."
+          },
+          {
+            "term": "leakage",
+            "plain": "Current that trickles through a transistor even when it is off."
+          }
+        ],
+        "next": "How did the switch to multicore chips change the way programmers write software?"
+      }
+    },
+    {
+      "t": "Instruction_pipelining",
+      "why": "The assembly line inside every CPU, and the hazards that jam it.",
+      "brief": {
+        "hook": "A processor works like a laundry: while one load dries, the next is already washing, and that overlap is where much of its speed comes from.",
+        "body": [
+          "Running one instruction involves several steps. A classic textbook design uses five: fetch the instruction, decode it, execute it, access memory, and write back the result. Without pipelining, the processor finishes all five for one instruction before starting the next.",
+          "Pipelining overlaps them. While one instruction is being executed, the next is being decoded and the one after that fetched. With five stages, up to five instructions are in flight at once, so the chip can finish close to one instruction per clock tick instead of one every five.",
+          "The trouble comes from hazards. If an instruction needs a result that an earlier one has not produced yet, the pipeline must wait or pass the result along early. A branch, such as an if statement, is worse: the processor does not know which instruction comes next. Modern chips guess using branch prediction, and throw away work when they guess wrong.",
+          "The counter-intuitive part: pipelining does not make any single instruction faster. Each one may even take slightly longer. It only raises how many finish per second. Very deep pipelines can backfire. Some Pentium 4 chips had over 30 stages, so every wrong branch guess wasted a lot of work."
+        ],
+        "points": [
+          "Instructions are split into stages that run in overlapping fashion.",
+          "Hazards like data dependencies and branches can stall the pipeline.",
+          "Pipelining raises throughput, not the speed of any single instruction."
+        ],
+        "terms": [
+          {
+            "term": "hazard",
+            "plain": "A situation that stops the next instruction starting on time."
+          },
+          {
+            "term": "branch prediction",
+            "plain": "Guessing which way a decision will go before it is known."
+          }
+        ],
+        "next": "How do processors run instructions out of order to keep the pipeline full?"
+      }
+    },
+    {
+      "t": "Semiconductor_device_fabrication",
+      "why": "Every step from bare wafer to packaged chip, in one article.",
+      "brief": {
+        "hook": "A chip starts as sand, gets purified until almost every atom is silicon, then passes through hundreds of steps over weeks or months.",
+        "body": [
+          "Chip fabrication turns a bare silicon wafer into working circuits. The silicon is purified to better than 99.9999999 percent, grown into a single large crystal, and sliced into thin discs. The work happens in cleanrooms, because a speck of dust can ruin a circuit.",
+          "The process is a long loop of a few basic moves. Add a thin layer of material. Print a pattern on it with light, a step called photolithography. Etch away what is not needed. Change the electrical properties of exposed silicon by firing in impurity atoms, called doping. Polish the surface flat. Then repeat, many times over.",
+          "The first part of the process builds the transistors themselves. The second builds the wiring: often more than ten layers of tiny copper lines stacked above the transistors, linking billions of them together. A complex chip can need hundreds of separate steps and take weeks to months to make.",
+          "Finally the wafer is tested, cut into individual chips, and packaged with connections to the outside world. One surprising detail is how much the result depends on yield, the share of chips that work. A small change in defect rate can decide whether a factory makes or loses money."
+        ],
+        "points": [
+          "Chips are built by repeating deposit, pattern, etch and dope steps.",
+          "Transistors come first, then many layers of copper wiring above them.",
+          "Yield, the share of working chips, decides profitability."
+        ],
+        "terms": [
+          {
+            "term": "wafer",
+            "plain": "A thin disc of silicon on which many chips are built."
+          },
+          {
+            "term": "doping",
+            "plain": "Adding impurity atoms to change how silicon conducts."
+          },
+          {
+            "term": "yield",
+            "plain": "The fraction of chips on a wafer that work properly."
+          }
+        ],
+        "next": "Why are new chip factories so expensive, often costing many billions of dollars?"
+      }
+    },
+    {
+      "t": "Traitorous_eight",
+      "why": "Eight engineers who walked out on Shockley and accidentally founded Silicon Valley.",
+      "brief": {
+        "hook": "In 1957 eight young engineers quit their famous, difficult boss on the same day, and their new company became the seed of Silicon Valley.",
+        "body": [
+          "William Shockley, co-inventor of the transistor, set up Shockley Semiconductor Laboratory near Palo Alto in 1956. He hired brilliant young scientists, but he was a hard manager, and he steered work away from the silicon transistors his team wanted to build.",
+          "In 1957 eight of them left together: Julius Blank, Victor Grinich, Jean Hoerni, Eugene Kleiner, Jay Last, Gordon Moore, Robert Noyce and Sheldon Roberts. With backing from Fairchild Camera and Instrument, arranged with help from the financier Arthur Rock, they founded Fairchild Semiconductor. The group became known as the traitorous eight.",
+          "Fairchild changed chipmaking. Hoerni developed the planar process, which built transistors flat on a silicon surface protected by oxide. Noyce used it to make a practical integrated circuit, many components on one piece of silicon. Those ideas underpin nearly every chip made since.",
+          "The bigger legacy came from people leaving Fairchild in turn. Noyce and Moore founded Intel in 1968. Kleiner co-founded the venture capital firm Kleiner Perkins. Dozens of other firms, nicknamed Fairchildren, grew from former staff. The counter-intuitive lesson is that Shockley's lab failed, yet by driving its best people out it helped create a whole industry."
+        ],
+        "points": [
+          "Eight scientists left Shockley's lab in 1957 to found Fairchild Semiconductor.",
+          "Fairchild pioneered the planar process and practical integrated circuits.",
+          "Its spin-offs, including Intel, seeded much of Silicon Valley."
+        ],
+        "terms": [
+          {
+            "term": "planar process",
+            "plain": "Building transistors flat on silicon, protected by an oxide layer."
+          },
+          {
+            "term": "integrated circuit",
+            "plain": "Many electronic parts made together on one piece of silicon."
+          }
+        ],
+        "next": "Why did Silicon Valley's culture of leaving to start rivals take hold there and not elsewhere?"
+      }
+    },
+    {
+      "t": "Chiplet",
+      "why": "Why the biggest processors are now built from many small dies.",
+      "brief": {
+        "hook": "The biggest processors are no longer one slab of silicon but a team of smaller chips sharing a package, and the reason is mostly about defects.",
+        "body": [
+          "A chiplet is a small chip designed to work as part of a larger one. Instead of making one big die, the piece of silicon that holds a circuit, a company makes several smaller dies and connects them inside a single package with fast links.",
+          "The main reason is yield. Defects land on wafers more or less at random. A huge die is more likely to contain one, and a single bad spot can ruin the whole thing. Several small dies mean a defect wastes only a small piece. There is also a hard ceiling: scanners can only print a die up to a certain size in one exposure, roughly 800 square millimetres.",
+          "Chiplets also let designers mix and match. AMD's Ryzen and EPYC processors, from 2019 onward, put compute cores on chiplets made with the newest process and moved input and output circuits to a separate die made with an older, cheaper process. The same building blocks can be combined into small or large products.",
+          "The catch is that talking between dies costs more energy and time than talking within one. That is why packaging, once an afterthought, is now a major engineering field. Industry groups have even agreed standards so chiplets from different makers can connect."
+        ],
+        "points": [
+          "Several small dies in one package replace one large die.",
+          "Small dies waste less silicon when defects occur.",
+          "Links between dies cost energy, so packaging matters more than before."
+        ],
+        "terms": [
+          {
+            "term": "die",
+            "plain": "A single piece of silicon cut from a wafer, holding a circuit."
+          },
+          {
+            "term": "package",
+            "plain": "The protective housing that connects a chip to the board."
+          }
+        ],
+        "next": "How do engineers stack chips on top of each other, and what problems does that create?"
+      }
+    },
+    {
+      "t": "Pentium_FDIV_bug",
+      "why": "Five missing table entries, one curious professor and a 475 million dollar recall.",
+      "brief": {
+        "hook": "In 1994 a maths professor counting prime numbers caught the world's best known chip getting division wrong, and it cost Intel 475 million dollars.",
+        "body": [
+          "Thomas Nicely, a mathematics professor at Lynchburg College in Virginia, was running long calculations about pairs of prime numbers. In 1994 his results kept disagreeing with other computers. He traced the problem to the floating point divide instruction, FDIV, on Intel's new Pentium processor.",
+          "The chip divided numbers using a fast method that looked up partial results in a table. A handful of entries, five by most accounts, had been left empty when the table was loaded into the chip's design. Most divisions never touched them, so errors were rare. When they did, the answer could be wrong from about the fourth significant digit. Dividing 4,195,835 by 3,145,727 was a famous test.",
+          "Intel first argued that ordinary users would almost never hit the bug and offered replacements only to people who could show they needed them. The public reacted badly, jokes spread, and IBM paused shipments of Pentium computers. In December 1994 Intel agreed to replace chips for anyone who asked, and took a charge of 475 million dollars.",
+          "The lasting lesson was less about engineering than trust. A tiny flaw became a crisis because of how it was handled. Afterwards Intel invested heavily in formal verification, using mathematical proof to check chip designs."
+        ],
+        "points": [
+          "A few missing lookup table entries made some divisions slightly wrong.",
+          "A professor found it while computing properties of prime numbers.",
+          "Intel's slow response turned a rare bug into a 475 million dollar recall."
+        ],
+        "terms": [
+          {
+            "term": "floating point",
+            "plain": "A way computers store numbers with decimals, like scientific notation."
+          },
+          {
+            "term": "formal verification",
+            "plain": "Using mathematical proof to check a design is correct."
+          }
+        ],
+        "next": "How do chipmakers today fix bugs after chips have shipped, using microcode updates?"
+      }
+    }
   ]
 }

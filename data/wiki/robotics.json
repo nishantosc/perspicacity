@@ -1,15 +1,299 @@
 {
   "field": "robotics",
   "topics": [
-    { "t": "Shakey_the_robot", "why": "The first robot that reasoned about its own actions, and the source of A*." },
-    { "t": "PID_controller", "why": "The feedback loop that steadies drones, cruise control and robot joints." },
-    { "t": "Kalman_filter", "why": "The 1960 idea that turns noisy sensors into a confident estimate, from Apollo to your phone." },
-    { "t": "Simultaneous_localization_and_mapping", "why": "How a robot maps a new place while working out where it is inside it." },
-    { "t": "Rapidly_exploring_random_tree", "why": "The random-sampling planner that finds paths for arms and cars in huge spaces." },
-    { "t": "Zero_moment_point", "why": "The balance idea behind decades of walking humanoids." },
-    { "t": "Moravec's_paradox", "why": "Why walking and grasping are harder for robots than chess." },
-    { "t": "DARPA_Grand_Challenge", "why": "The desert races that kick-started the self-driving car industry." },
-    { "t": "Subsumption_architecture", "why": "Rodney Brooks's case for robots built from simple layered behaviours instead of big world models." },
-    { "t": "Mobile_Servicing_System", "why": "Canadarm2 and Dextre: the robot arms that helped build the International Space Station and still maintain it." }
+    {
+      "t": "Shakey_the_robot",
+      "why": "The first robot that reasoned about its own actions, and the source of A*.",
+      "brief": {
+        "hook": "A wobbly box on wheels in 1960s California was the first robot to reason about what to do, and its software now guides your sat nav.",
+        "body": [
+          "Shakey was built at the Stanford Research Institute (SRI) between 1966 and 1972, with funding from the US defence research agency ARPA. It had a TV camera, a range finder and bump sensors, and it talked by radio to a room sized computer. It got its name from the way it shook as it moved.",
+          "Earlier robots followed fixed instructions. Shakey could be given a goal in plain terms, such as pushing a block from one room to another. It then looked around, built a model of its surroundings, planned a series of steps and carried them out, replanning if something went wrong. A single task could take a long time.",
+          "The real legacy is the software. To plan routes, the team created the A* search algorithm in 1968, still a standard way to find shortest paths in maps and video games. They also built STRIPS, an early automated planner, and refined the Hough transform for finding lines in images.",
+          "The counter-intuitive point is that Shakey's slow, clumsy body mattered far less than its ideas. Physical robots moved on, but techniques invented to get one box across a few rooms spread into navigation, games and artificial intelligence. Shakey is now on display at the Computer History Museum in California."
+        ],
+        "points": [
+          "Shakey planned its own actions from goals instead of following fixed scripts.",
+          "Its team invented A* search, still used for route finding.",
+          "Its software ideas outlived the robot by decades."
+        ],
+        "terms": [
+          {
+            "term": "A* search",
+            "plain": "A method for finding the shortest path while exploring few options."
+          },
+          {
+            "term": "planner",
+            "plain": "Software that works out a sequence of actions to reach a goal."
+          }
+        ],
+        "next": "How does A* decide which paths to explore first?"
+      }
+    },
+    {
+      "t": "PID_controller",
+      "why": "The feedback loop that steadies drones, cruise control and robot joints.",
+      "brief": {
+        "hook": "A three part rule from the 1920s quietly holds your car's speed, your drone's height and the temperature of countless factory tanks.",
+        "body": [
+          "A PID controller keeps something at a target, called the setpoint, by measuring the error, the gap between where things are and where they should be. It then combines three responses to decide how hard to push.",
+          "P is proportional: push harder the bigger the error right now. I is integral: add up past error, so a small gap that lingers gets steadily more correction. D is derivative: watch how fast the error is changing and ease off before overshooting. Think of cruise control on a hill. P adds throttle as speed drops, I keeps adding until the lingering shortfall is gone, and D smooths the response.",
+          "In 1922 the engineer Nicolas Minorsky analysed automatic ship steering for the US Navy, partly by watching how skilled helmsmen behaved, and described this kind of control mathematically. Today PID is the most common feedback controller in industry, found in heating systems, chemical plants, robot joints and quadcopters.",
+          "The surprise is how often one part is dropped. Many real controllers use only P and I, because the D term reacts to every flicker of sensor noise and can make things jittery. Tuning the three settings well is still something of an art."
+        ],
+        "points": [
+          "P reacts to present error, I to past error, D to its trend.",
+          "PID is the most widely used feedback controller in industry.",
+          "Many systems skip the D term because it amplifies noise."
+        ],
+        "terms": [
+          {
+            "term": "setpoint",
+            "plain": "The target value the controller tries to hold."
+          },
+          {
+            "term": "feedback",
+            "plain": "Using measurements of the result to adjust the next action."
+          }
+        ],
+        "next": "What is integral windup, and how do engineers stop it causing overshoot?"
+      }
+    },
+    {
+      "t": "Kalman_filter",
+      "why": "The 1960 idea that turns noisy sensors into a confident estimate, from Apollo to your phone.",
+      "brief": {
+        "hook": "Two unreliable guesses, combined the right way, give you an answer better than either, and this idea helped get Apollo to the Moon.",
+        "body": [
+          "A Kalman filter estimates something you cannot measure perfectly, such as a vehicle's position and speed. It works in a loop. First it predicts the new state from a model of how things move. Then it takes a noisy measurement and blends the two, trusting whichever is more reliable at that moment.",
+          "The key is that it tracks uncertainty as well as the estimate. If the sensor is noisy, it leans on the prediction. If the prediction has drifted, it leans on the sensor. It needs only the latest estimate, not the full history, so it runs quickly on small computers.",
+          "Rudolf Kálmán published the method in 1960, and the paper first appeared in a mechanical engineering journal. At NASA's Ames Research Center, Stanley Schmidt's team adapted it for spacecraft navigation, and a version flew in the Apollo guidance computers. Today it blends GPS with motion sensors in phones and cars, and tracks aircraft and robots.",
+          "The counter-intuitive part is that adding a worse sensor can still help. If two estimates have independent errors, combining them properly always gives an answer at least as certain as the better one alone. A cheap accelerometer and a jumpy GPS together beat either one."
+        ],
+        "points": [
+          "It loops between predicting and correcting with new measurements.",
+          "It weighs each source by how uncertain it is.",
+          "Combining noisy sources gives a more confident estimate than either."
+        ],
+        "terms": [
+          {
+            "term": "state",
+            "plain": "The numbers that describe a system now, like position and speed."
+          },
+          {
+            "term": "noise",
+            "plain": "Random errors that make measurements jump around the true value."
+          },
+          {
+            "term": "accelerometer",
+            "plain": "A sensor that measures changes in speed and direction."
+          }
+        ],
+        "next": "How do robots handle situations too complicated for a basic Kalman filter, using particle filters?"
+      }
+    },
+    {
+      "t": "Simultaneous_localization_and_mapping",
+      "why": "How a robot maps a new place while working out where it is inside it.",
+      "brief": {
+        "hook": "To know where you are you need a map, and to draw a map you need to know where you are, and robots solve both at once.",
+        "body": [
+          "SLAM stands for simultaneous localization and mapping. A robot in an unfamiliar place has to build a map of its surroundings while working out its own position within that map. Each problem depends on the other, which is why it took years to treat them together.",
+          "The robot watches landmarks with sensors such as cameras or lidar, a laser range finder. As it moves, it estimates how far it has gone from its wheels or motion sensors. Those estimates slowly drift, like counting steps with your eyes closed. Seeing the same landmark again from a new spot lets it correct both its position and the map.",
+          "The most powerful moment is called loop closure. When the robot recognises a place it visited earlier, it realises its accumulated error and the whole map can snap back into shape. Methods range from Kalman filters to particle filters to large optimisations over every pose the robot has taken.",
+          "SLAM went from research labs into everyday devices. Some robot vacuums use it to clean room by room. Augmented reality headsets and phones use visual SLAM to pin virtual objects to real tables. The surprise is that a few cheap cameras and clever maths can now do what once needed expensive laser scanners."
+        ],
+        "points": [
+          "Mapping and locating depend on each other, so SLAM solves both together.",
+          "Recognising a revisited place corrects drift across the whole map.",
+          "SLAM now runs in robot vacuums and phone augmented reality."
+        ],
+        "terms": [
+          {
+            "term": "lidar",
+            "plain": "A sensor that measures distance by timing reflected laser pulses."
+          },
+          {
+            "term": "loop closure",
+            "plain": "Recognising a place seen before, to correct accumulated error."
+          },
+          {
+            "term": "pose",
+            "plain": "A robot's position and the direction it faces."
+          }
+        ],
+        "next": "How does a robot tell whether a place it sees is truly one it has visited before?"
+      }
+    },
+    {
+      "t": "Rapidly_exploring_random_tree",
+      "why": "The random-sampling planner that finds paths for arms and cars in huge spaces.",
+      "brief": {
+        "hook": "To find a path through a maze of obstacles, it can help to throw random darts and grow a tree toward each one.",
+        "body": [
+          "A rapidly exploring random tree, or RRT, is a path planning method introduced by Steven LaValle in 1998. It is built for spaces too big to search square by square, such as all the ways a robot arm with seven joints could be positioned.",
+          "It works like this. Start a tree at the robot's current position. Pick a random point anywhere in the space. Find the closest point already in the tree and extend a short step toward the random one, if that step does not hit an obstacle. Repeat thousands of times. Branches spread outwards until one reaches the goal.",
+          "Random sampling has a useful bias. Big unexplored regions are more likely to contain the next random point, so the tree naturally grows into open space rather than circling where it has been. Variants grow two trees from start and goal that meet in the middle, and RRT*, from 2011, keeps improving the path toward the shortest one.",
+          "The counter-intuitive part is that randomness makes the planner more practical, not less. A systematic search of a seven dimensional space would take far too long. The cost is that raw RRT paths are zigzagged and need smoothing afterwards, and the planner can only promise to find a path eventually if one exists."
+        ],
+        "points": [
+          "RRT grows a tree toward random points to explore huge spaces.",
+          "It naturally spreads into unexplored regions.",
+          "Paths come out jagged and are usually smoothed afterwards."
+        ],
+        "terms": [
+          {
+            "term": "path planning",
+            "plain": "Finding a collision free route from start to goal."
+          },
+          {
+            "term": "configuration space",
+            "plain": "The space of every possible position a robot could take."
+          }
+        ],
+        "next": "How does RRT* gradually turn a rough path into a near shortest one?"
+      }
+    },
+    {
+      "t": "Zero_moment_point",
+      "why": "The balance idea behind decades of walking humanoids.",
+      "brief": {
+        "hook": "For decades walking robots stayed upright with one rule: keep a single invisible point on the floor inside the area your feet cover.",
+        "body": [
+          "The zero moment point, or ZMP, is a spot on the ground where the combined effects of gravity and the robot's motion produce no tipping force. The idea came from the Serbian engineer Miomir Vukobratović in the late 1960s, during work on powered legs.",
+          "The rule is simple to state. Look at the area your feet cover on the floor, called the support polygon. If the ZMP stays inside it, the feet stay flat and the robot will not topple over an edge of its foot. If it drifts outside, the robot starts to tip.",
+          "Engineers plan a walking motion so the ZMP follows a safe path, moving from one foot to the other with each step. This approach powered a generation of humanoid robots, most famously Honda's ASIMO, unveiled in 2000. It made walking reliable on flat, known ground.",
+          "The counter-intuitive part is that humans do not walk this way. We let ourselves fall forward and catch the fall with the next step. ZMP robots instead stay balanced at every instant, which is why they often walked with bent knees and careful, flat footed steps. Many newer robots use more dynamic control that accepts brief moments of falling, allowing running and jumping."
+        ],
+        "points": [
+          "Keep the ZMP inside the feet's footprint and the robot will not tip.",
+          "It powered decades of humanoid robots, including Honda's ASIMO.",
+          "Humans walk by controlled falling, which ZMP methods avoid."
+        ],
+        "terms": [
+          {
+            "term": "support polygon",
+            "plain": "The floor area enclosed by whatever is touching the ground."
+          },
+          {
+            "term": "humanoid",
+            "plain": "A robot built roughly in the shape of a human."
+          }
+        ],
+        "next": "How do modern legged robots balance while running, when ZMP rules no longer hold?"
+      }
+    },
+    {
+      "t": "Moravec's_paradox",
+      "why": "Why walking and grasping are harder for robots than chess.",
+      "brief": {
+        "hook": "Computers beat the world chess champion in 1997, yet robots still struggle with tasks a toddler finds easy, like folding a towel.",
+        "body": [
+          "Moravec's paradox is the observation that tasks humans find hard, like chess or algebra, are often easy for computers, while tasks we find effortless, like seeing, walking and handling objects, are very hard. The roboticist Hans Moravec described it in the 1980s, alongside others such as Rodney Brooks and Marvin Minsky.",
+          "The usual explanation is evolution. Perception and movement have been refined over hundreds of millions of years, so our brains do them with huge, hidden skill. Abstract reasoning is a recent addition. It feels hard because we do it consciously and slowly, but it may actually need less computation.",
+          "The pattern is easy to see. IBM's Deep Blue beat Garry Kasparov at chess in 1997. Around the same time, robots could barely pick up unfamiliar objects reliably. Even now, a robot that can tidy any messy kitchen remains a research challenge, while software handles exams and code.",
+          "The counter-intuitive lesson is that our sense of what counts as difficult is a poor guide. We call things easy when they are simply hidden from us. That matters for predicting which jobs automation reaches first: some office tasks may be easier to automate than plumbing or cleaning."
+        ],
+        "points": [
+          "What is hard for people is often easy for computers, and vice versa.",
+          "Evolution made perception and movement deeply optimised and invisible to us.",
+          "Physical work may resist automation longer than abstract work."
+        ],
+        "terms": [
+          {
+            "term": "perception",
+            "plain": "Making sense of the world through senses like sight and touch."
+          }
+        ],
+        "next": "Will large learned models finally overcome Moravec's paradox for robot hands?"
+      }
+    },
+    {
+      "t": "DARPA_Grand_Challenge",
+      "why": "The desert races that kick-started the self-driving car industry.",
+      "brief": {
+        "hook": "In 2004 not one robot car finished a desert race; eighteen months later five did, and the self driving industry was born.",
+        "body": [
+          "The DARPA Grand Challenge was a prize race for driverless vehicles, run by the US military research agency DARPA. Congress had set a goal of making part of the military's ground vehicles unmanned, and a public competition was a way to draw in new ideas.",
+          "The first race, in March 2004, ran across the Mojave Desert for about 150 miles, with a one million dollar prize. Every vehicle failed. The furthest, from Carnegie Mellon University, managed only around seven miles before getting stuck.",
+          "In October 2005 DARPA tried again with a two million dollar prize. Five vehicles completed the course of about 130 miles. Stanford's car, Stanley, won in just under seven hours, led by Sebastian Thrun. Two Carnegie Mellon vehicles came next. In 2007 an Urban Challenge added traffic and road rules, and Carnegie Mellon's Boss won.",
+          "Many team members went on to lead self driving projects, including Google's, which later became Waymo. The surprising detail is what gave Stanley an edge. Much of it was machine learning that used camera images to spot drivable road further ahead than its lasers could see, letting it drive faster with confidence."
+        ],
+        "points": [
+          "No vehicle finished the 2004 race; five finished in 2005.",
+          "Stanford's Stanley won in 2005, led by Sebastian Thrun.",
+          "Team members went on to found the self driving car industry."
+        ],
+        "terms": [
+          {
+            "term": "DARPA",
+            "plain": "The US military agency that funds high risk research."
+          },
+          {
+            "term": "machine learning",
+            "plain": "Software that learns patterns from examples instead of fixed rules."
+          }
+        ],
+        "next": "Why did self driving cars take so much longer to reach the public than the 2005 win suggested?"
+      }
+    },
+    {
+      "t": "Subsumption_architecture",
+      "why": "Rodney Brooks's case for robots built from simple layered behaviours instead of big world models.",
+      "brief": {
+        "hook": "In the 1980s Rodney Brooks argued that robots did not need to understand the world before acting in it, and built insect-like machines to prove it.",
+        "body": [
+          "Most early robots, like Shakey, worked by sensing, building a detailed model of the world, planning and only then acting. This was slow and fragile. In 1986 Rodney Brooks at MIT proposed a different design he called subsumption architecture.",
+          "A subsumption robot is built from simple layers of behaviour, each linking sensors fairly directly to motors. The lowest layer might just avoid obstacles. The next makes the robot wander. A higher one explores toward interesting places. Higher layers can suppress or override the signals of lower ones when needed, but the lower layers keep working on their own.",
+          "There is no central map or master plan. Brooks argued the world itself could serve as the model, since the robot can simply look again. His six legged robot Genghis, from around 1989, walked over rough ground using many small interacting behaviours rather than a planned gait.",
+          "The ideas reached homes. Brooks co-founded iRobot, whose Roomba vacuum, launched in 2002, used simple reactive behaviours rather than detailed maps at first. The counter-intuitive lesson is that intelligent looking behaviour can emerge from simple rules. Critics noted it scales poorly to complex tasks, and most modern robots blend reactive layers with planning."
+        ],
+        "points": [
+          "Robots are built from simple layered behaviours, not one big world model.",
+          "Higher layers can override lower ones, which keep running regardless.",
+          "The idea influenced the Roomba and modern hybrid robot designs."
+        ],
+        "terms": [
+          {
+            "term": "reactive",
+            "plain": "Responding directly to sensor readings without long term planning."
+          },
+          {
+            "term": "world model",
+            "plain": "A robot's internal map or description of its surroundings."
+          }
+        ],
+        "next": "How do modern robots combine fast reflexes with slower, deliberate planning?"
+      }
+    },
+    {
+      "t": "Mobile_Servicing_System",
+      "why": "Canadarm2 and Dextre: the robot arms that helped build the International Space Station and still maintain it.",
+      "brief": {
+        "hook": "The International Space Station's main robot arm has no fixed shoulder: it walks end over end across the station like an inchworm.",
+        "body": [
+          "The Mobile Servicing System is Canada's main contribution to the International Space Station. It has three parts. Canadarm2 is a large robotic arm. Dextre is a smaller two armed robot for delicate jobs. The Mobile Base System is a platform that rides along rails on the station's main truss.",
+          "Canadarm2 was launched in 2001. It is about 17 metres long with seven joints, and both ends can act as a hand. It can grab special fixtures on the station's outside, let go with the other end and step along, so it can reach many parts of the station. It moved large modules into place during construction and helped astronauts on spacewalks.",
+          "Dextre arrived in 2008. Its arms handle tools and swap out boxes of equipment, jobs that once needed risky spacewalks. Much of its work is now controlled from the ground, which saves astronaut time.",
+          "One of the arm's routine jobs is catching visiting cargo ships. Some uncrewed supply craft do not dock by themselves. They fly close and hold position, then the arm grabs them and pulls them onto a port. The counter-intuitive part is that this precise catch happens while both craft are orbiting Earth at about 28,000 kilometres per hour."
+        ],
+        "points": [
+          "Canadarm2 moves end over end, with either end acting as a hand.",
+          "Dextre does fine maintenance that once needed spacewalks.",
+          "The arm catches some visiting cargo ships and berths them."
+        ],
+        "terms": [
+          {
+            "term": "truss",
+            "plain": "The long girder backbone that the station's parts attach to."
+          },
+          {
+            "term": "berthing",
+            "plain": "Attaching a spacecraft to a station using a robot arm."
+          }
+        ],
+        "next": "How do controllers on the ground operate a robot arm in space despite communication delays?"
+      }
+    }
   ]
 }

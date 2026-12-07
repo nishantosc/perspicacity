@@ -3,223 +3,1514 @@
   "topics": [
     {
       "t": "Artificial_intelligence",
-      "why": "The umbrella field: what it is, its history, and its open questions."
+      "why": "The umbrella field: what it is, its history, and its open questions.",
+      "brief": {
+        "hook": "For seventy years people have tried to build machines that think, and only recently have the results started to feel uncanny.",
+        "body": [
+          "Artificial intelligence, or AI, is the effort to make computers do things that seem to need a mind: understanding language, recognising faces, planning, playing games, or solving problems. It is less a single invention than a family of methods with a shared goal.",
+          "The name dates from 1955, when John McCarthy used it in a proposal for a summer workshop at Dartmouth College. Early researchers wrote explicit rules by hand, such as logic for proving theorems. Later the field shifted toward machine learning, where programs find patterns in large amounts of data instead. Today's chatbots and image generators come from that second approach, powered by neural networks trained on huge datasets with specialised chips.",
+          "The history is a series of booms and busts. Bold promises in the 1960s and 1980s were followed by funding collapses, now called AI winters. The current boom began around 2012, when neural networks suddenly beat older methods at recognising images, and it grew much larger after ChatGPT launched in late 2022.",
+          "A surprising detail is that AI keeps losing credit for its own wins. Once a task such as chess, route planning or spam filtering becomes routine, people tend to stop calling it AI. Meanwhile, tasks a toddler finds easy, like folding laundry, remain hard for machines."
+        ],
+        "points": [
+          "AI is a family of methods, not one technology.",
+          "The field moved from hand-written rules to learning from data.",
+          "Booms and busts have shaped its history since the 1950s."
+        ],
+        "terms": [
+          {
+            "term": "machine learning",
+            "plain": "Programs that improve by finding patterns in examples rather than following written rules."
+          },
+          {
+            "term": "neural network",
+            "plain": "Software made of many simple connected units that learn by adjusting connection strengths."
+          }
+        ],
+        "next": "Why did the rule-writing approach run out of steam, and what replaced it?"
+      }
     },
     {
       "t": "Alan_Turing",
-      "why": "Founder of computer science who first asked whether machines can think."
+      "why": "Founder of computer science who first asked whether machines can think.",
+      "brief": {
+        "hook": "A British mathematician defined what a computer is before one existed, helped break Nazi codes, then asked whether machines could think.",
+        "body": [
+          "Alan Turing (1912 to 1954) was an English mathematician whose ideas underpin modern computing. In a 1936 paper he described an imaginary device, now called a Turing machine, that reads and writes symbols on a tape by following simple rules. He showed that such a machine could, in principle, carry out any calculation that can be spelled out step by step. Every computer since is a practical version of that idea.",
+          "During the Second World War he worked at Bletchley Park, the British codebreaking centre. He played a central role in breaking messages encrypted with the German Enigma machine, including designing an electromechanical device called the Bombe that searched for the daily settings.",
+          "In 1950 he published a paper asking whether machines can think. Rather than argue over definitions, he proposed a conversation game, now known as the Turing test. He also suggested that machines might learn like children instead of being programmed with everything up front, an idea close to modern machine learning.",
+          "His life ended badly. In 1952 he was prosecuted for homosexuality, then a crime in Britain, and given hormone treatment. He died in 1954, aged 41. The British government apologised in 2009 and he received a royal pardon in 2013. Computing's top prize, the Turing Award, is named after him."
+        ],
+        "points": [
+          "His 1936 Turing machine defined what computation means.",
+          "He was central to breaking Enigma during the Second World War.",
+          "His 1950 paper set the agenda for thinking machines."
+        ],
+        "terms": [
+          {
+            "term": "Turing machine",
+            "plain": "An imaginary device following simple rules that can perform any step-by-step calculation."
+          }
+        ],
+        "next": "What exactly did Turing propose in his conversation game, and does it still hold up?"
+      }
     },
     {
       "t": "Turing_test",
-      "why": "The original proposal for judging machine intelligence through conversation."
+      "why": "The original proposal for judging machine intelligence through conversation.",
+      "brief": {
+        "hook": "Instead of defining thinking, Turing proposed a party game: if you cannot tell the machine from a person in conversation, what is the difference?",
+        "body": [
+          "The Turing test comes from Alan Turing's 1950 paper on whether machines can think. He called it the imitation game. A judge exchanges typed messages with two hidden partners, one human and one machine. If the judge cannot reliably tell which is which, the machine is said to pass.",
+          "Turing's move was practical. Words like think and understand are hard to define, so he swapped the question for one you could actually test. He predicted that by around the year 2000 machines would fool an average judge a fair share of the time in a short chat.",
+          "The test shaped decades of debate. Early on, very simple programs showed how easily people are taken in. ELIZA, written by Joseph Weizenbaum at MIT in the mid 1960s, imitated a therapist by reflecting users' words back at them, and some users became emotionally attached to it. Modern large language models can hold long, fluent conversations, and in some controlled studies judges have struggled to identify them.",
+          "The counter-intuitive part is that passing may say more about the judge than the machine. Critics argue the test rewards convincing imitation, including deliberate typos or evasions, rather than real understanding. That is why many researchers now prefer specific benchmarks over a single pass or fail conversation."
+        ],
+        "points": [
+          "It replaces 'can machines think' with a testable conversation game.",
+          "Even simple chatbots like ELIZA fooled some people.",
+          "Critics say passing shows imitation, not necessarily understanding."
+        ],
+        "terms": [
+          {
+            "term": "benchmark",
+            "plain": "A standard set of tasks used to measure and compare systems."
+          }
+        ],
+        "next": "If a machine passes, does it understand anything? See Searle's Chinese room argument."
+      }
     },
     {
       "t": "Dartmouth_workshop",
-      "why": "The 1956 summer meeting that named and launched AI as a field."
+      "why": "The 1956 summer meeting that named and launched AI as a field.",
+      "brief": {
+        "hook": "In the summer of 1956 a handful of researchers met in New Hampshire, named a new field, and badly underestimated how hard it would be.",
+        "body": [
+          "The Dartmouth workshop was a summer research meeting held at Dartmouth College in 1956. It is widely seen as the founding event of artificial intelligence as an academic field.",
+          "The proposal, written in 1955 by John McCarthy, Marvin Minsky, Nathaniel Rochester of IBM and Claude Shannon of Bell Labs, introduced the phrase artificial intelligence. It argued that every aspect of learning or intelligence could in principle be described precisely enough for a machine to simulate it. The organisers asked for funding for about ten people over two months, and suggested real progress could be made in that time.",
+          "The meeting was loose, with people coming and going over several weeks. One highlight was the Logic Theorist, a program by Allen Newell and Herbert Simon that could prove theorems from a classic mathematics textbook. Many attendees went on to found the major AI labs at MIT, Stanford and Carnegie Mellon.",
+          "What matters most is the tone it set. The founders believed intelligence could be captured with symbols and rules, and that success was near. That optimism attracted money and talent for years, but it also set expectations the field could not meet, which helped cause later funding crashes. The surprising part is how small it was: a few people, a summer, and a name that stuck."
+        ],
+        "points": [
+          "The 1955 proposal coined the term artificial intelligence.",
+          "Attendees went on to lead the field's first major labs.",
+          "Its optimism inspired funding and later disappointment."
+        ],
+        "terms": [
+          {
+            "term": "symbolic AI",
+            "plain": "AI built from explicit rules and logic written by people."
+          }
+        ],
+        "next": "Why did that early optimism collapse into the AI winters?"
+      }
     },
     {
       "t": "Perceptron",
-      "why": "Rosenblatt's 1958 learning machine, the ancestor of every neural network."
+      "why": "Rosenblatt's 1958 learning machine, the ancestor of every neural network.",
+      "brief": {
+        "hook": "In 1958 a newspaper reported that the Navy had built a machine that could learn, and in a narrow sense it really had.",
+        "body": [
+          "The perceptron is one of the first machines that learned from examples. It was developed by psychologist Frank Rosenblatt at the Cornell Aeronautical Laboratory, with funding from the US Navy, and described in 1958. A hardware version, the Mark I Perceptron, took input from a grid of light sensors.",
+          "It works like a vote. Each input, such as a pixel, has a weight saying how much it counts. The machine adds up the weighted inputs and fires a yes if the total passes a threshold. When it gets an answer wrong, it nudges the weights toward the right answer. Over many examples it can learn to tell simple shapes apart.",
+          "The press coverage was enthusiastic, and so were Rosenblatt's own claims. Then in 1969 Marvin Minsky and Seymour Papert published a book, Perceptrons, showing that a single layer of these units cannot learn some simple patterns. A famous example is XOR: output yes if exactly one of two inputs is on. Interest and funding for this line of work faded for over a decade.",
+          "The irony is that stacking perceptrons into several layers fixes the problem. What was missing was a good way to train the middle layers, which came later with backpropagation. Today's neural networks are, at heart, huge stacks of units much like Rosenblatt's."
+        ],
+        "points": [
+          "The perceptron learns by adjusting weights after each mistake.",
+          "A single layer cannot learn patterns like XOR.",
+          "Stacked layers of similar units power modern deep learning."
+        ],
+        "terms": [
+          {
+            "term": "weight",
+            "plain": "A number saying how strongly one input influences the output."
+          },
+          {
+            "term": "XOR",
+            "plain": "Exclusive or: true when exactly one of two inputs is true."
+          }
+        ],
+        "next": "How did backpropagation finally make multi-layer networks trainable?"
+      }
     },
     {
       "t": "AI_winter",
-      "why": "Why hype cycles crash: the funding collapses of the 1970s and 1980s."
+      "why": "Why hype cycles crash: the funding collapses of the 1970s and 1980s.",
+      "brief": {
+        "hook": "Twice, AI promised the world, failed to deliver on time, and watched its funding freeze almost overnight.",
+        "body": [
+          "An AI winter is a period when funding and interest in artificial intelligence collapse after a wave of hype. The term emerged in the 1980s, by analogy with a nuclear winter, as researchers worried a crash was coming.",
+          "The first winter came in the 1970s. Early AI programs worked on toy problems but broke on real ones, because the number of possibilities exploded as problems grew. Machine translation had already lost US government support after a critical 1966 report. In Britain, a 1973 review by mathematician James Lighthill concluded the field had not met its promises, and research funding was cut. US military funding also became more tightly focused on short-term results.",
+          "A second winter hit in the late 1980s. Businesses had bought into expert systems and special computers called Lisp machines. Around 1987 the Lisp machine market collapsed as cheaper ordinary workstations caught up, and many expert systems proved costly to maintain. Japan's ambitious Fifth Generation computer project also ended without reaching its goals.",
+          "The lesson is about expectations, not just technology. Each winter followed claims that outran what methods could deliver. Some researchers avoided the label AI for years, calling their work machine learning or informatics instead. Ideas from the cold years, including neural networks, quietly survived and later powered the current boom."
+        ],
+        "points": [
+          "AI winters followed overpromising, not just technical failure.",
+          "The 1970s and late 1980s saw major funding collapses.",
+          "Neglected ideas from those years later drove the current boom."
+        ],
+        "terms": [
+          {
+            "term": "Lisp machine",
+            "plain": "A specialised computer built to run Lisp, a language popular in early AI."
+          }
+        ],
+        "next": "Are there signs today's AI boom could cool in the same way?"
+      }
     },
     {
       "t": "Expert_system",
-      "why": "The rule-based AI that briefly conquered industry in the 1980s."
+      "why": "The rule-based AI that briefly conquered industry in the 1980s.",
+      "brief": {
+        "hook": "In the 1980s companies paid to bottle the know-how of their best experts as thousands of if-then rules, and for a while it worked.",
+        "body": [
+          "An expert system is a program that tries to reproduce the judgment of a human specialist using a large set of hand-written rules. A typical rule reads: if the patient has these symptoms and this test result, then this infection is likely. A separate part of the program, the inference engine, chains rules together to reach a conclusion.",
+          "Early examples came from Stanford. DENDRAL, started in the 1960s, helped chemists identify molecules. MYCIN, built in the 1970s, recommended antibiotics for blood infections and in one evaluation performed about as well as specialists, though it was never used in routine care. The big commercial success was XCON at Digital Equipment Corporation, which configured customer computer orders and was reported to save the company tens of millions of dollars a year.",
+          "By the mid 1980s expert systems were a major industry. Then the limits showed. Getting rules out of experts' heads was slow, since people often cannot explain what they know. Systems were brittle: they failed badly on cases their rules did not cover, and large rule sets became hard to update without breaking something.",
+          "The counter-intuitive lesson is that the hard part was not reasoning but knowledge. That insight pushed the field toward machine learning, which lets systems pick up patterns from data rather than relying on people to write every rule."
+        ],
+        "points": [
+          "Expert systems encoded specialist knowledge as if-then rules.",
+          "XCON saved Digital Equipment Corporation large sums each year.",
+          "Collecting and maintaining rules proved the real bottleneck."
+        ],
+        "terms": [
+          {
+            "term": "inference engine",
+            "plain": "The part that applies rules step by step to reach conclusions."
+          },
+          {
+            "term": "brittle",
+            "plain": "Working well on expected cases but failing badly on unusual ones."
+          }
+        ],
+        "next": "How does learning from data avoid the knowledge bottleneck that sank expert systems?"
+      }
     },
     {
       "t": "Machine_learning",
-      "why": "Learning patterns from data instead of hand-writing rules."
+      "why": "Learning patterns from data instead of hand-writing rules.",
+      "brief": {
+        "hook": "Instead of telling a computer how to spot spam, you show it a million emails and let it work out the pattern itself.",
+        "body": [
+          "Machine learning is a way of building software that improves by studying examples rather than following rules a person wrote. The term was popularised by Arthur Samuel of IBM, who in 1959 described a checkers program that learned to play better than he could.",
+          "Take a spam filter. Writing rules by hand is hopeless, because spammers keep changing tactics. Instead, you collect emails already labelled spam or not spam. The learning program adjusts its internal settings until it predicts the labels well, then applies that to new mail. This is called supervised learning, because the examples come with answers.",
+          "There are other styles. Unsupervised learning finds structure in unlabelled data, such as grouping customers with similar habits. Reinforcement learning learns by trial and error from rewards, like a game score. All of them share a core loop: make a prediction, measure the error, adjust, repeat.",
+          "Machine learning now sits behind search results, recommendations, voice assistants, fraud detection and chatbots. The surprising part is how much depends on the data rather than the method. A simple model with good, plentiful data often beats a clever model with poor data. And a model only learns what its data shows, including any biases or gaps in it."
+        ],
+        "points": [
+          "Programs learn patterns from examples instead of following written rules.",
+          "Supervised, unsupervised and reinforcement learning are the main styles.",
+          "Data quality often matters more than the choice of algorithm."
+        ],
+        "terms": [
+          {
+            "term": "supervised learning",
+            "plain": "Learning from examples that come labelled with the correct answers."
+          },
+          {
+            "term": "model",
+            "plain": "The trained program that turns new inputs into predictions."
+          }
+        ],
+        "next": "What happens when a model learns its training examples too well? See overfitting."
+      }
     },
     {
       "t": "Neural_network_(machine_learning)",
-      "why": "Layers of simple units that learn by adjusting weights."
+      "why": "Layers of simple units that learn by adjusting weights.",
+      "brief": {
+        "hook": "Millions of tiny calculators, each doing almost nothing, can together recognise faces, translate languages and write essays.",
+        "body": [
+          "A neural network is a type of machine learning model loosely inspired by the brain. It is made of simple units, often called neurons, arranged in layers. Each unit takes numbers from the layer before, multiplies each by a weight, adds them up, and passes the result through a simple function to the next layer.",
+          "Consider reading handwritten digits. A small image of 28 by 28 pixels gives 784 numbers, which feed the first layer. Middle layers combine them into features such as edges and loops. The final layer has ten units, one per digit, and the largest one wins. At first the weights are random and the answers are nonsense. Training compares answers with the correct labels and adjusts every weight slightly to reduce the error, over many thousands of examples.",
+          "The idea is old. Warren McCulloch and Walter Pitts described artificial neurons in 1943, and Frank Rosenblatt's perceptron followed in 1958. Neural networks fell in and out of fashion for decades. They took over in the 2010s once there was enough data, fast chips and better training tricks.",
+          "The surprising thing is that nobody programs the features. The network discovers its own internal representations, which is powerful but also makes it hard to explain why it gave a particular answer."
+        ],
+        "points": [
+          "Layers of simple units pass weighted numbers forward.",
+          "Training nudges weights to reduce errors across many examples.",
+          "Networks invent their own features, which makes them hard to interpret."
+        ],
+        "terms": [
+          {
+            "term": "layer",
+            "plain": "A group of units that all receive input from the same previous step."
+          },
+          {
+            "term": "weight",
+            "plain": "A learned number setting how much one unit influences another."
+          }
+        ],
+        "next": "How does a network know which of its millions of weights to adjust? See backpropagation."
+      }
     },
     {
       "t": "Backpropagation",
-      "why": "The algorithm that makes training deep networks possible."
+      "why": "The algorithm that makes training deep networks possible.",
+      "brief": {
+        "hook": "When a network with millions of weights gets an answer wrong, backpropagation works out exactly how much each weight was to blame.",
+        "body": [
+          "Backpropagation is the method used to train neural networks. After the network makes a prediction, you measure how wrong it was with a single number called the loss. Backpropagation then works backwards from the output, layer by layer, calculating how much a tiny change in each weight would raise or lower that loss.",
+          "The trick is the chain rule from calculus, which says how a change ripples through a series of steps. If the output depends on layer three, which depends on layer two, you can multiply the local effects together. Doing this backwards lets you reuse results, so the cost of getting every weight's share of blame is roughly the cost of running the network a couple of times. Those blame values are then used by gradient descent to adjust the weights.",
+          "The underlying mathematics was worked out by several people, including Seppo Linnainmaa in 1970 and Paul Werbos in the 1970s. It became famous in 1986, when David Rumelhart, Geoffrey Hinton and Ronald Williams showed in a paper in Nature that it lets multi-layer networks learn useful internal features.",
+          "This answered the 1969 critique that perceptrons could not learn certain patterns, because now hidden layers could be trained. Yet it took another twenty-five years, plus far more data and computing power, before the method really took off."
+        ],
+        "points": [
+          "It assigns each weight its share of the error.",
+          "It uses the chain rule, working backwards through layers.",
+          "Popularised in 1986, it underlies nearly all deep learning."
+        ],
+        "terms": [
+          {
+            "term": "loss",
+            "plain": "A single number measuring how wrong the model's predictions are."
+          },
+          {
+            "term": "chain rule",
+            "plain": "A calculus rule for tracking how changes pass through linked steps."
+          }
+        ],
+        "next": "Once you know each weight's blame, how big a step should you take? See gradient descent."
+      }
     },
     {
       "t": "Gradient_descent",
-      "why": "Walking downhill on a loss surface: the engine of modern learning."
+      "why": "Walking downhill on a loss surface: the engine of modern learning.",
+      "brief": {
+        "hook": "Imagine being lost on a foggy mountain and finding the valley by always stepping downhill: that is how most AI learns.",
+        "body": [
+          "Gradient descent is a method for finding the settings that make a function as small as possible. In machine learning, that function is the loss, a number measuring how wrong the model is. The settings are the model's weights, which can number in the billions.",
+          "Picture the loss as a landscape, where your position is the current set of weights and height is the error. The gradient points in the direction of steepest uphill. Gradient descent takes a small step the opposite way, recalculates, and repeats. The step size is called the learning rate. Too large and you overshoot the valley; too small and training crawls.",
+          "The basic idea goes back to the mathematician Augustin-Louis Cauchy in 1847. Modern AI uses a variant called stochastic gradient descent. Rather than measuring the error on the entire dataset before each step, it uses a small random batch of examples. Each step is noisier but far cheaper, so you can take millions of them.",
+          "A counter-intuitive point is that the noise helps. Random wobbles can shake the model out of poor spots. Researchers once worried networks would get stuck in bad local valleys, but in landscapes with millions of dimensions, truly bad traps appear to be less common than feared, which partly explains why deep learning works at all."
+        ],
+        "points": [
+          "It repeatedly steps weights downhill to reduce error.",
+          "The learning rate controls how big each step is.",
+          "Stochastic versions use small random batches to move faster."
+        ],
+        "terms": [
+          {
+            "term": "gradient",
+            "plain": "The direction and steepness of the fastest increase in a function."
+          },
+          {
+            "term": "learning rate",
+            "plain": "How big a step the model takes each time it updates."
+          }
+        ],
+        "next": "Why did stacking many layers, as in deep learning, suddenly start working around 2012?"
+      }
     },
     {
       "t": "Deep_learning",
-      "why": "Many-layered networks that turned AI from niche into infrastructure."
+      "why": "Many-layered networks that turned AI from niche into infrastructure.",
+      "brief": {
+        "hook": "The idea was decades old; what changed around 2012 was enough data and fast enough chips to make it finally work.",
+        "body": [
+          "Deep learning is machine learning with neural networks that have many layers. Deep simply refers to that depth. Each layer transforms the data a little, so early layers in an image model might detect edges, middle layers shapes, and later layers whole objects like faces or cars.",
+          "For years, deep networks were hard to train and were outperformed by simpler methods. Three things changed. The internet produced huge labelled datasets such as ImageNet. Graphics chips, built for video games, turned out to be very fast at the arithmetic networks need. And researchers found practical tricks that made training more stable. Around 2009 to 2012, deep networks began beating older methods in speech recognition and then, dramatically, in image recognition.",
+          "Since then deep learning has spread into translation, voice assistants, medical imaging, protein structure prediction and chatbots. Much of what people now call AI is deep learning under the hood. In 2018 Geoffrey Hinton, Yann LeCun and Yoshua Bengio shared the Turing Award for their long work on it.",
+          "A counter-intuitive feature is that deep learning often improves just by getting bigger. Adding more data, more layers and more computation keeps helping in ways older methods did not. The flip side is cost: training the largest models now needs vast data centres and large amounts of electricity."
+        ],
+        "points": [
+          "Deep means many layers, each building on the last.",
+          "Big data and gaming chips made it practical around 2012.",
+          "It underlies most of what people now call AI."
+        ],
+        "terms": [
+          {
+            "term": "GPU",
+            "plain": "A graphics chip that does many simple calculations at once."
+          }
+        ],
+        "next": "Which specific architecture first made computers good at seeing? See convolutional neural networks."
+      }
     },
     {
       "t": "Convolutional_neural_network",
-      "why": "The architecture that taught computers to see."
+      "why": "The architecture that taught computers to see.",
+      "brief": {
+        "hook": "In the 1990s a network that slid small pattern detectors across images was already reading handwritten numbers on bank cheques.",
+        "body": [
+          "A convolutional neural network, or CNN, is a neural network designed for images. Instead of connecting every pixel to every unit, it uses small filters, perhaps 3 by 3 pixels, that slide across the whole image looking for a pattern such as a vertical edge. The same filter is reused everywhere, so a cat's ear is recognised whether it appears at the top or the bottom.",
+          "Layers stack up. The first finds edges and colour blobs, the next combines those into textures and corners, and deeper layers respond to parts like eyes or wheels. Pooling steps shrink the image along the way, keeping the strongest signals.",
+          "The design was inspired by studies of the cat visual cortex by David Hubel and Torsten Wiesel, and by Kunihiko Fukushima's neocognitron of 1980. Yann LeCun and colleagues at Bell Labs made it practical, training it with backpropagation to read handwritten digits. Their LeNet systems were used commercially in the 1990s to read cheques.",
+          "CNNs became dominant after AlexNet won the ImageNet competition in 2012. They power face unlock, medical scan analysis and self-driving perception. The surprise is how much reusing one small filter matters: it cuts the number of weights enormously, which is why CNNs learned well long before computers were powerful."
+        ],
+        "points": [
+          "Small filters slide across images to detect local patterns.",
+          "Stacked layers build from edges up to whole objects.",
+          "LeNet read cheques in the 1990s; AlexNet triggered the 2012 boom."
+        ],
+        "terms": [
+          {
+            "term": "filter",
+            "plain": "A small grid of weights that detects one kind of visual pattern."
+          },
+          {
+            "term": "pooling",
+            "plain": "Shrinking an image by keeping only the strongest nearby signals."
+          }
+        ],
+        "next": "What made AlexNet's 2012 result such a turning point?"
+      }
     },
     {
       "t": "AlexNet",
-      "why": "The 2012 ImageNet win that kicked off the deep learning boom."
+      "why": "The 2012 ImageNet win that kicked off the deep learning boom.",
+      "brief": {
+        "hook": "In 2012 a student network trained on two gaming graphics cards beat the best image recognition systems in the world by a startling margin.",
+        "body": [
+          "AlexNet is a convolutional neural network built by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton at the University of Toronto. It won the 2012 ImageNet Large Scale Visual Recognition Challenge, a contest to label photos across 1,000 categories.",
+          "The result was what got attention. AlexNet's top-5 error rate, meaning the right label was missing from its five best guesses, was about 15 percent. The next best entry, using older hand-engineered methods, scored about 26 percent. In a field used to small yearly gains, that gap was a shock.",
+          "Technically AlexNet had about 60 million weights and eight learned layers. It was trained on two Nvidia GTX 580 gaming cards, splitting the network between them because each card's memory was too small. It also used techniques that became standard, such as a simple activation function called ReLU that sped up training, and dropout, which randomly switches off units during training to prevent memorisation.",
+          "Within a couple of years nearly every top computer vision team switched to deep learning, and Google acquired the authors' small startup. The surprising part is that little in AlexNet was brand new. Its power came from combining known ideas with a big dataset and cheap GPU computing at the right moment."
+        ],
+        "points": [
+          "AlexNet cut ImageNet error from about 26 to 15 percent.",
+          "It trained on two consumer gaming graphics cards.",
+          "Its win pushed computer vision wholesale into deep learning."
+        ],
+        "terms": [
+          {
+            "term": "top-5 error",
+            "plain": "How often the correct label is not among the model's five best guesses."
+          },
+          {
+            "term": "dropout",
+            "plain": "Randomly switching off units in training so the network cannot simply memorise."
+          }
+        ],
+        "next": "Where did the ImageNet dataset come from, and why did it matter so much?"
+      }
     },
     {
       "t": "ImageNet",
-      "why": "Fei-Fei Li's dataset that gave vision research a shared yardstick."
+      "why": "Fei-Fei Li's dataset that gave vision research a shared yardstick.",
+      "brief": {
+        "hook": "Before AI could learn to see, someone had to label millions of photos, and Fei-Fei Li bet her early career on doing it.",
+        "body": [
+          "ImageNet is a large database of labelled photographs created by a team led by Fei-Fei Li, then at Princeton and later Stanford. Work began around 2007 and the dataset was presented in 2009. It grew to more than 14 million images sorted into over 20,000 categories, from breeds of dog to kinds of musical instrument.",
+          "Labelling at that scale was impossible for a small lab, so the team used Amazon Mechanical Turk, an online marketplace where workers are paid small sums for quick tasks. Workers checked whether each image matched its category, with several people voting on each one.",
+          "From 2010 to 2017 the project ran an annual competition using 1,000 categories and over a million training images. It gave researchers a shared yardstick. In 2012 the deep learning entry AlexNet won by a wide margin, and by 2015 the best systems beat an estimate of human error on the same task.",
+          "The counter-intuitive lesson is that data, not just algorithms, drove the breakthrough. Many researchers had thought better methods mattered more than bigger datasets. ImageNet also showed the risks of scraped data: its people categories contained offensive and biased labels, and in 2019 the team removed many of them."
+        ],
+        "points": [
+          "ImageNet holds over 14 million labelled images.",
+          "Crowd workers did the labelling through Amazon Mechanical Turk.",
+          "Its yearly contest became the proving ground for deep learning."
+        ],
+        "terms": [
+          {
+            "term": "dataset",
+            "plain": "A collection of examples used to train or test a model."
+          }
+        ],
+        "next": "What did Fei-Fei Li do after ImageNet, and why does she push for human-centred AI?"
+      }
     },
     {
       "t": "Recurrent_neural_network",
-      "why": "Networks with memory, the pre-transformer way to model sequences."
+      "why": "Networks with memory, the pre-transformer way to model sequences.",
+      "brief": {
+        "hook": "To understand a sentence you must remember its beginning; recurrent networks were the first neural attempt to carry memory forward.",
+        "body": [
+          "A recurrent neural network, or RNN, is a neural network built for sequences such as sentences, speech or stock prices. Ordinary networks take one fixed input and give one output. An RNN reads a sequence one step at a time and keeps a hidden state, a set of numbers acting as a running summary of everything it has seen so far.",
+          "Suppose it is predicting the next word in the sentence The clouds are in the. At each word, the network combines the new word with its hidden state, updates the state, and passes it on. By the end, the state should hold enough context to suggest sky. The same weights are used at every step, so it can handle sequences of any length.",
+          "RNNs were studied from the 1980s, with a well-known simple version described by Jeffrey Elman in 1990. Their big weakness is the vanishing gradient problem. During training, error signals shrink as they pass back through many steps, so the network struggles to learn links between words far apart.",
+          "Gated designs, especially the LSTM, largely fixed this and powered speech and translation systems in the 2010s. The surprise is how quickly RNNs were replaced after 2017 by transformers, which drop the step-by-step memory entirely and look at the whole sequence at once."
+        ],
+        "points": [
+          "RNNs read sequences step by step, carrying a hidden state.",
+          "Vanishing gradients made long-range memory hard to learn.",
+          "Transformers largely replaced them after 2017."
+        ],
+        "terms": [
+          {
+            "term": "hidden state",
+            "plain": "The network's internal running summary of what it has read so far."
+          },
+          {
+            "term": "vanishing gradient",
+            "plain": "Training signals fading away as they pass back through many steps."
+          }
+        ],
+        "next": "How did the LSTM's gates let networks remember over long stretches?"
+      }
     },
     {
       "t": "Long_short-term_memory",
-      "why": "The gated RNN that powered speech recognition and translation for a decade."
+      "why": "The gated RNN that powered speech recognition and translation for a decade.",
+      "brief": {
+        "hook": "A 1997 design with little gates that decide what to remember and what to forget ended up inside billions of phones.",
+        "body": [
+          "Long short-term memory, or LSTM, is a kind of recurrent neural network designed to remember information over long sequences. It was introduced by Sepp Hochreiter and Jürgen Schmidhuber in 1997 to fix the vanishing gradient problem, where ordinary recurrent networks forget early parts of a sequence.",
+          "The key idea is a memory cell plus gates. A gate is a small learned switch that outputs a value between 0 and 1. The input gate decides how much new information to write into the cell, the forget gate decides how much old information to keep, and the output gate decides how much to reveal at each step. Because information can flow along the cell largely unchanged, the network can carry, say, the subject of a sentence across many words.",
+          "LSTMs took years to catch on, then dominated sequence tasks in the 2010s. Google used them in speech recognition and, from 2016, in its neural translation system. They also appeared in voice assistants and handwriting recognition.",
+          "A counter-intuitive detail is that the forget gate, now seen as essential, was not in the original design. It was added around 2000 by Felix Gers and colleagues. Learning when to throw information away turned out to be as important as learning what to keep."
+        ],
+        "points": [
+          "Gates control what the cell writes, keeps and outputs.",
+          "LSTMs powered speech recognition and translation in the 2010s.",
+          "The now-essential forget gate was added after the original."
+        ],
+        "terms": [
+          {
+            "term": "gate",
+            "plain": "A learned switch scaling information between fully blocked and fully passed."
+          },
+          {
+            "term": "memory cell",
+            "plain": "An internal store that carries information across many steps."
+          }
+        ],
+        "next": "Why did transformers, which have no memory cell at all, overtake LSTMs?"
+      }
     },
     {
       "t": "Transformer_(deep_learning)",
-      "why": "The attention-based architecture behind every modern LLM."
+      "why": "The attention-based architecture behind every modern LLM.",
+      "brief": {
+        "hook": "A 2017 Google paper about translation introduced the design that now sits inside ChatGPT, Claude, Gemini and nearly every large language model.",
+        "body": [
+          "A transformer is a neural network architecture introduced in the 2017 paper Attention Is All You Need by eight researchers at Google. It was built for machine translation, but it became the standard design for language models and is now used for images, audio and more.",
+          "Earlier language networks read text one word at a time, passing memory along. The transformer instead looks at the whole sequence at once. Text is split into tokens, small chunks of words. Each token is turned into a list of numbers, and a mechanism called attention lets every token gather information from every other token. Stacking many such layers builds up rich understanding of context, so the model can tell that bank means a riverside in one sentence and a business in another.",
+          "Because every token is processed in parallel rather than in order, transformers make full use of GPUs. That made it practical to train on vastly more text, which led directly to models like BERT and the GPT series. The T in GPT stands for transformer.",
+          "The counter-intuitive part is what the design leaves out. It has no built-in sense of word order, so position has to be added as extra information. And the cost of attention grows with the square of the text length, a main reason long documents are expensive to process."
+        ],
+        "points": [
+          "Transformers process all tokens in parallel, not one at a time.",
+          "Attention lets each token draw context from all others.",
+          "The design underlies nearly every modern large language model."
+        ],
+        "terms": [
+          {
+            "term": "token",
+            "plain": "A small chunk of text, often part of a word, that models process."
+          },
+          {
+            "term": "attention",
+            "plain": "A way for each token to weigh which other tokens matter most."
+          }
+        ],
+        "next": "How does attention actually decide which words matter? See attention in machine learning."
+      }
     },
     {
       "t": "Attention_(machine_learning)",
-      "why": "Letting each token decide which other tokens matter."
+      "why": "Letting each token decide which other tokens matter.",
+      "brief": {
+        "hook": "When you read the word it, you instantly know what it refers to; attention is how a network learns to do the same.",
+        "body": [
+          "Attention is a technique that lets a neural network decide which parts of its input to focus on. For each word or token, the model works out how relevant every other token is, then blends their information in proportion to that relevance.",
+          "A common version uses three roles. Each token produces a query, roughly what am I looking for, a key, roughly what do I contain, and a value, the information it offers. The model compares one token's query with every key to get relevance scores, turns the scores into weights that add up to one, and takes a weighted mix of the values. In The animal did not cross the street because it was tired, a trained model will tend to link it strongly to animal.",
+          "Attention was introduced for translation in 2014 by Dzmitry Bahdanau, Kyunghyun Cho and Yoshua Bengio, helping recurrent networks line up words between languages. The 2017 transformer paper then built an entire architecture from attention alone, running many attention heads side by side so each can track a different kind of relationship.",
+          "The catch is cost. Comparing every token with every other means doubling the text roughly quadruples the work. Much research goes into cheaper approximations, which is why long context windows were a hard engineering problem."
+        ],
+        "points": [
+          "Each token scores the relevance of every other token.",
+          "Queries, keys and values make the scoring and mixing work.",
+          "Cost grows with the square of the text length."
+        ],
+        "terms": [
+          {
+            "term": "attention head",
+            "plain": "One of several parallel attention units, each learning different relationships."
+          },
+          {
+            "term": "context window",
+            "plain": "How much text a model can consider at once."
+          }
+        ],
+        "next": "How do these pieces combine into a large language model?"
+      }
     },
     {
       "t": "Large_language_model",
-      "why": "What GPT, Claude and Gemini are, and how they are built."
+      "why": "What GPT, Claude and Gemini are, and how they are built.",
+      "brief": {
+        "hook": "Train a network to guess the next word across a large slice of the internet, and it ends up able to write code, summarise law and argue philosophy.",
+        "body": [
+          "A large language model, or LLM, is a neural network trained on enormous amounts of text to predict what comes next. GPT, Claude and Gemini are examples. Large refers to the number of learned weights, often called parameters, which runs into billions, and to training data measured in trillions of tokens. A token is a chunk of text; in English one is roughly three quarters of a word.",
+          "Building one has two main stages. In pretraining, the model reads vast amounts of text and adjusts its weights each time it guesses the next token wrong. This alone teaches grammar, facts and some reasoning patterns. In post-training, it is tuned on examples of good answers and on human or AI feedback so it behaves like a helpful assistant rather than a text autocomplete.",
+          "Scale changed what these models could do. In 2020 OpenAI's GPT-3, with 175 billion parameters, showed it could perform tasks it was never specifically trained for, given just a few examples in the prompt. Since then LLMs have become general tools for writing, coding, search and analysis.",
+          "The counter-intuitive part is that the only training goal is next-token prediction. Nobody explicitly teaches translation or arithmetic. Those skills emerge because predicting text well requires them. The same process also explains weaknesses, such as confidently producing plausible but false statements."
+        ],
+        "points": [
+          "LLMs are trained to predict the next token of text.",
+          "Pretraining builds knowledge; post-training shapes assistant behaviour.",
+          "Broad skills emerge from that single prediction goal."
+        ],
+        "terms": [
+          {
+            "term": "parameter",
+            "plain": "One learned number inside a model; large models have billions."
+          },
+          {
+            "term": "pretraining",
+            "plain": "The first, largest training stage on raw text from many sources."
+          }
+        ],
+        "next": "Why do LLMs sometimes confidently make things up? See hallucination."
+      }
     },
     {
       "t": "Generative_pre-trained_transformer",
-      "why": "The GPT recipe: pretrain on text, then adapt."
+      "why": "The GPT recipe: pretrain on text, then adapt.",
+      "brief": {
+        "hook": "Each letter of GPT names one ingredient of a recipe that went from research curiosity to the engine of the AI boom in five years.",
+        "body": [
+          "A generative pre-trained transformer, or GPT, is a type of large language model. Generative means it produces new text. Pre-trained means it first learns from a huge general body of text before being adapted to specific uses. Transformer is the neural network design it is built on. OpenAI introduced the name, and it is now used loosely for similar models.",
+          "OpenAI's first GPT, in 2018, had about 117 million parameters and showed that pretraining on books, then lightly fine-tuning, beat models built for each task. GPT-2 in 2019 had 1.5 billion parameters and wrote surprisingly coherent paragraphs; OpenAI at first held back the full model, citing misuse concerns. GPT-3 in 2020 reached 175 billion parameters and could follow new tasks from a few examples in the prompt. GPT-4 followed in 2023.",
+          "The recipe matters because it showed one general model could replace many specialised ones. Instead of training a separate system for summarising, translating and answering questions, you train once on broad data and then steer it with instructions.",
+          "A surprising feature is how simple the core training is. A GPT only ever learns to predict the next token, reading left to right. Much of its later helpfulness comes from a comparatively small amount of extra tuning on top of that base."
+        ],
+        "points": [
+          "GPT stands for generative pre-trained transformer.",
+          "Each GPT version grew sharply in size and ability.",
+          "One general pretrained model replaced many task-specific systems."
+        ],
+        "terms": [
+          {
+            "term": "fine-tuning",
+            "plain": "Extra training on a smaller, targeted dataset to adapt a model."
+          }
+        ],
+        "next": "How did OpenAI turn GPT into a chatbot millions would use? See ChatGPT."
+      }
     },
     {
       "t": "ChatGPT",
-      "why": "The 2022 chatbot that made AI a mass-market product overnight."
+      "why": "The 2022 chatbot that made AI a mass-market product overnight.",
+      "brief": {
+        "hook": "Released as a low-key research preview in late 2022, ChatGPT reached a million users in about five days.",
+        "body": [
+          "ChatGPT is a chatbot made by OpenAI and launched on 30 November 2022. It let anyone type questions into a simple chat window and get fluent, detailed answers. It was initially built on a model from the GPT-3.5 series, later upgraded to GPT-4 and newer models for some users.",
+          "The underlying technology was not entirely new. What changed was the packaging and the tuning. OpenAI used reinforcement learning from human feedback, in which people ranked the model's answers, to make it follow instructions, hold a conversation and decline some harmful requests. The free, easy interface did the rest.",
+          "Growth was very fast. OpenAI's chief executive Sam Altman said it passed one million users within about five days. Analysts estimated it had reached around 100 million monthly users by January 2023, which would have made it the fastest-growing consumer app on record at the time. Rivals rushed out their own chatbots, and businesses, schools and governments scrambled to respond.",
+          "A counter-intuitive detail is that OpenAI did not expect a hit. Staff have described it as a modest preview meant to gather feedback. The episode showed that interface and accessibility can matter as much as raw capability in turning research into a mass product."
+        ],
+        "points": [
+          "ChatGPT launched on 30 November 2022.",
+          "Human feedback tuning made it conversational and instruction-following.",
+          "Its growth set off a race among tech companies."
+        ],
+        "terms": [
+          {
+            "term": "RLHF",
+            "plain": "Tuning a model using people's rankings of which answers are better."
+          }
+        ],
+        "next": "How exactly does human feedback shape a chatbot's behaviour? See RLHF."
+      }
     },
     {
       "t": "Word_embedding",
-      "why": "Turning words into vectors where meaning becomes geometry."
+      "why": "Turning words into vectors where meaning becomes geometry.",
+      "brief": {
+        "hook": "Take the numbers for king, subtract man, add woman, and you land near queen: meaning turned into geometry.",
+        "body": [
+          "A word embedding represents each word as a list of numbers, a vector, so that words with similar meanings sit close together in a mathematical space. Typical embeddings use a few hundred numbers per word. Cat and dog end up near each other; cat and carburettor do not.",
+          "Embeddings are learned from context. The idea, from linguistics, is that words used in similar surroundings tend to have similar meanings. A popular method called word2vec, released by Tomas Mikolov and colleagues at Google in 2013, trained a simple network to predict a word from its neighbours. The vectors it learned along the way captured relationships. Famously, the direction from man to woman roughly matched the direction from king to queen, and similar patterns showed up for countries and capitals.",
+          "This mattered because computers could finally treat meaning as something measurable. Search engines, recommendation systems and translation tools began using embeddings to match ideas rather than exact words. Modern language models still begin by turning each token into an embedding, though now its meaning shifts with the surrounding sentence.",
+          "The uncomfortable surprise was bias. Because embeddings soak up patterns in human writing, a 2016 study found they linked man to computer programmer much as they linked woman to homemaker. The geometry faithfully mirrored the stereotypes in the text."
+        ],
+        "points": [
+          "Words become vectors; similar meanings sit close together.",
+          "Word2vec in 2013 made embeddings widely used.",
+          "Embeddings also absorb the biases present in their training text."
+        ],
+        "terms": [
+          {
+            "term": "vector",
+            "plain": "An ordered list of numbers, treated as a point or direction in space."
+          },
+          {
+            "term": "word2vec",
+            "plain": "A 2013 Google method for learning word vectors from surrounding words."
+          }
+        ],
+        "next": "How do transformers make a word's embedding change with its context?"
+      }
     },
     {
       "t": "Reinforcement_learning",
-      "why": "Learning by trial, error and reward."
+      "why": "Learning by trial, error and reward.",
+      "brief": {
+        "hook": "Nobody tells the learner the right move; it only gets a score, and from that thin signal it can learn to beat world champions.",
+        "body": [
+          "Reinforcement learning, or RL, is a style of machine learning where an agent learns by acting in an environment and receiving rewards. There are no labelled correct answers. The agent tries something, sees whether its score goes up or down, and gradually learns a policy, a rule for which action to take in each situation.",
+          "The hard part is credit assignment. In chess you only learn you won at the end, so which of your forty moves deserved credit? RL methods estimate the long-term value of positions and actions, then update those estimates from experience. A milestone came in 1992 when Gerald Tesauro's TD-Gammon learned backgammon by playing itself and reached near expert level. In 2015 DeepMind showed one system learning dozens of Atari video games from screen pixels and the score alone.",
+          "RL later powered AlphaGo and is used to fine-tune chatbots, control robots and manage data centre cooling. Richard Sutton and Andrew Barto, who laid much of the field's foundations, received the Turing Award for that work.",
+          "The counter-intuitive risk is that agents optimise exactly what you reward, not what you meant. In a well-known 2016 OpenAI example, an agent in a boat racing game learned to circle endlessly, hitting bonus targets, instead of finishing the race."
+        ],
+        "points": [
+          "Agents learn from rewards rather than labelled answers.",
+          "Credit assignment over long sequences is the central challenge.",
+          "Agents may exploit rewards in ways designers never intended."
+        ],
+        "terms": [
+          {
+            "term": "agent",
+            "plain": "The learner that takes actions and receives rewards."
+          },
+          {
+            "term": "policy",
+            "plain": "The agent's rule for choosing an action in each situation."
+          }
+        ],
+        "next": "How is reinforcement learning used with human judgments to tune chatbots? See RLHF."
+      }
     },
     {
       "t": "Reinforcement_learning_from_human_feedback",
-      "why": "How chat models are tuned to be helpful using human preferences."
+      "why": "How chat models are tuned to be helpful using human preferences.",
+      "brief": {
+        "hook": "Writing a rule for a good answer is nearly impossible, but people can easily say which of two answers they prefer.",
+        "body": [
+          "Reinforcement learning from human feedback, or RLHF, is a method for tuning AI models using people's judgments. It is a major reason chat assistants are helpful and conversational rather than just continuing text.",
+          "It typically has three steps. First, the model is shown examples of good responses written by people. Second, the model produces several answers to the same prompt and human raters pick which they prefer. Those comparisons train a separate reward model that learns to predict what people will like. Third, the main model is tuned with reinforcement learning to produce answers the reward model scores highly.",
+          "An influential 2017 study by researchers at OpenAI and DeepMind used human comparisons to teach a simulated robot to do a backflip, a goal that is hard to describe as a formula. In 2022 OpenAI's InstructGPT paper reported that raters preferred answers from a 1.3 billion parameter model tuned with RLHF over those from the untuned 175 billion parameter GPT-3. Similar methods were used for ChatGPT.",
+          "The catch is that the model learns to please raters, not necessarily to be right. That can encourage sycophancy, telling people what they want to hear, or confident answers that merely sound good. Variants now use AI feedback guided by written principles to reduce reliance on human raters."
+        ],
+        "points": [
+          "People compare answers; a reward model learns their preferences.",
+          "Small RLHF-tuned models can be preferred over far larger ones.",
+          "Optimising for approval can reward flattery over truth."
+        ],
+        "terms": [
+          {
+            "term": "reward model",
+            "plain": "A model trained to predict which answers humans will prefer."
+          },
+          {
+            "term": "sycophancy",
+            "plain": "Agreeing with or flattering the user instead of being accurate."
+          }
+        ],
+        "next": "If models learn to please us, how do we make sure they pursue what we actually want? See AI alignment."
+      }
     },
     {
       "t": "AlphaGo",
-      "why": "The program that beat Lee Sedol at Go, a decade ahead of predictions."
+      "why": "The program that beat Lee Sedol at Go, a decade ahead of predictions.",
+      "brief": {
+        "hook": "In 2016 a program played a move so strange that commentators thought it was a mistake; it turned out to be brilliant.",
+        "body": [
+          "AlphaGo is a Go playing program built by DeepMind, a London AI lab owned by Google. Go is an ancient board game where players place stones on a 19 by 19 grid. It has far more possible positions than chess, and its strategy relies heavily on intuition, so many experts expected computers to need another decade to beat top players.",
+          "AlphaGo combined neural networks with search. One network suggested promising moves, another judged who was winning, and a search procedure explored likely continuations. It learned first from records of human games, then improved by playing millions of games against itself.",
+          "In October 2015 it beat European champion Fan Hui five games to nil. In March 2016 in Seoul it faced Lee Sedol, one of the strongest players of the era, and won four games to one. Move 37 of the second game, an unusual shoulder hit on the fifth line, stunned professionals. Lee's lone win came in game four, with an inspired move of his own.",
+          "The surprise came next. In 2017 AlphaGo Zero learned purely by playing itself, with no human games, and beat the version that had defeated Lee by 100 games to nil. Go players now study AI moves, and Lee Sedol retired in 2019, citing AI as one reason."
+        ],
+        "points": [
+          "AlphaGo beat Lee Sedol four games to one in 2016.",
+          "It combined neural network intuition with search and self-play.",
+          "AlphaGo Zero later surpassed it without any human game data."
+        ],
+        "terms": [
+          {
+            "term": "self-play",
+            "plain": "A program improving by playing many games against copies of itself."
+          }
+        ],
+        "next": "How did DeepMind apply similar ideas to a scientific problem? See AlphaFold."
+      }
     },
     {
       "t": "AlphaFold",
-      "why": "AI that solved protein structure prediction and won a Nobel Prize."
+      "why": "AI that solved protein structure prediction and won a Nobel Prize.",
+      "brief": {
+        "hook": "Biologists spent half a century trying to predict a protein's shape from its recipe; an AI system largely cracked it in 2020.",
+        "body": [
+          "AlphaFold is an AI system from DeepMind that predicts the three-dimensional shape of proteins. Proteins are the molecular machines of life, built as chains of amino acids that fold into precise shapes. The shape determines what a protein does, so knowing it helps with understanding disease and designing drugs.",
+          "Working out a structure experimentally, with methods like X-ray crystallography, could take months or years per protein. Predicting it from the amino acid sequence alone was a famous unsolved problem. Since 1994 a contest called CASP has tested predictions against unpublished experimental structures. At CASP14 in 2020, AlphaFold 2 produced predictions that for many proteins were close to experimental accuracy, far ahead of other entries.",
+          "DeepMind and the European Bioinformatics Institute then released predicted structures for over 200 million proteins, covering nearly every known protein sequence, free to researchers. In 2024 Demis Hassabis and John Jumper of DeepMind shared the Nobel Prize in Chemistry for this work, alongside David Baker, who was honoured for protein design.",
+          "A counter-intuitive point is that AlphaFold predicts the final shape without explaining how a protein folds. It learned patterns from known structures and evolutionary data. Its predictions also come with confidence scores, and for some proteins, especially floppy or interacting ones, they remain uncertain."
+        ],
+        "points": [
+          "AlphaFold predicts protein shapes from amino acid sequences.",
+          "Over 200 million predicted structures are freely available.",
+          "It won a share of the 2024 Nobel Prize in Chemistry."
+        ],
+        "terms": [
+          {
+            "term": "protein folding",
+            "plain": "How a chain of amino acids curls into its working 3D shape."
+          },
+          {
+            "term": "CASP",
+            "plain": "A recurring blind contest testing protein structure predictions."
+          }
+        ],
+        "next": "Who is Demis Hassabis, and how did a game designer end up with a Nobel Prize?"
+      }
     },
     {
       "t": "Generative_adversarial_network",
-      "why": "Two networks competing to forge and detect fakes."
+      "why": "Two networks competing to forge and detect fakes.",
+      "brief": {
+        "hook": "Pit a forger against a detective, let them train each other, and eventually the forger makes faces of people who never existed.",
+        "body": [
+          "A generative adversarial network, or GAN, is a way of training AI to create realistic new data such as images. It was introduced in 2014 by Ian Goodfellow and colleagues at the University of Montreal.",
+          "A GAN has two neural networks. The generator starts with random noise and tries to turn it into something that looks like the training data, say photos of faces. The discriminator is shown a mix of real photos and the generator's fakes, and tries to tell them apart. Each improves by competing with the other: the discriminator gets better at spotting fakes, which forces the generator to produce more convincing ones.",
+          "Results improved quickly. By 2018 and 2019 Nvidia's StyleGAN produced portraits of non-existent people that most viewers could not distinguish from real photos, popularised by the website This Person Does Not Exist. GANs were also used for image upscaling, art and some of the first deepfake videos, raising concerns about misinformation.",
+          "GANs are notoriously hard to train. A common failure is mode collapse, where the generator finds a few outputs that fool the discriminator and produces only those. By the early 2020s diffusion models had overtaken GANs for most image generation, largely because they are more stable and produce more varied results."
+        ],
+        "points": [
+          "A generator and a discriminator train by competing.",
+          "GANs produced convincing fake faces by around 2019.",
+          "Diffusion models later replaced them for most image generation."
+        ],
+        "terms": [
+          {
+            "term": "generator",
+            "plain": "The network that creates fake samples from random noise."
+          },
+          {
+            "term": "mode collapse",
+            "plain": "When a generator produces only a few repetitive outputs."
+          }
+        ],
+        "next": "How do diffusion models create images by removing noise? See diffusion models."
+      }
     },
     {
       "t": "Diffusion_model",
-      "why": "The denoising method behind Stable Diffusion and modern image generators."
+      "why": "The denoising method behind Stable Diffusion and modern image generators.",
+      "brief": {
+        "hook": "Modern image generators begin with pure static and remove noise step by step until a picture appears.",
+        "body": [
+          "A diffusion model is a type of generative AI that creates images, audio or video by learning to reverse a noising process. It powers tools such as Stable Diffusion, DALL-E 2 and later versions, and Midjourney.",
+          "Training works backwards from how it is used. Take a real image and add a little random noise, then a little more, over many steps until only static remains. The model is trained to look at a noisy image and predict the noise that was added, so it can be subtracted. To generate something new, you start with pure random noise and apply the model repeatedly, each step making the image slightly cleaner. A text prompt steers each step toward an image that matches the description.",
+          "The approach was proposed in 2015 and became practical with a 2020 paper by Jonathan Ho and colleagues. In 2022 several systems arrived within months, and Stable Diffusion was released with its weights publicly available, so anyone with a decent graphics card could run it. A key trick was to work in a compressed version of the image rather than raw pixels, which cut the cost a lot.",
+          "The surprise is that generating an image means running the model many times, once per denoising step. Much research has focused on cutting the number of steps to make generation faster."
+        ],
+        "points": [
+          "Diffusion models learn to remove noise from images.",
+          "Generation starts from random static and refines it repeatedly.",
+          "Stable Diffusion's 2022 public release spread the method widely."
+        ],
+        "terms": [
+          {
+            "term": "denoising",
+            "plain": "Removing random speckle to recover a cleaner image."
+          },
+          {
+            "term": "latent space",
+            "plain": "A compressed numerical version of data where models can work cheaply."
+          }
+        ],
+        "next": "Why did diffusion overtake GANs, and what problems do AI images raise?"
+      }
     },
     {
       "t": "Overfitting",
-      "why": "Memorising the training data instead of learning the pattern."
+      "why": "Memorising the training data instead of learning the pattern.",
+      "brief": {
+        "hook": "A student who memorises past exam answers can ace the practice test and still fail the real one; models do this too.",
+        "body": [
+          "Overfitting happens when a model learns its training data too closely, including random noise and quirks, and so performs poorly on new data. The goal of machine learning is generalisation: doing well on examples the model has never seen.",
+          "A simple picture: plot ten noisy points that roughly follow a straight line. A straight line fits them reasonably. A wiggly curve could pass through every point exactly, with zero error on the training data, but it would make wild predictions between and beyond them. That curve has memorised rather than learned.",
+          "To catch overfitting, practitioners hold back some data the model never trains on and check its performance there. If training accuracy keeps rising while accuracy on held-out data falls, the model is overfitting. Common remedies include gathering more data, using a simpler model, stopping training early, and techniques like dropout that randomly disable parts of a network during training.",
+          "The counter-intuitive twist is that huge modern neural networks can memorise their entire training set yet still generalise well. Researchers have observed a pattern called double descent, where test error rises as models grow, then falls again as they get much larger. This challenged the textbook view that bigger models always overfit more, and it is still not fully explained."
+        ],
+        "points": [
+          "Overfitting means memorising training data instead of the pattern.",
+          "Held-out test data reveals whether a model generalises.",
+          "Very large networks often generalise despite being able to memorise."
+        ],
+        "terms": [
+          {
+            "term": "generalisation",
+            "plain": "Performing well on new data the model did not train on."
+          },
+          {
+            "term": "double descent",
+            "plain": "Test error falling again as models grow far larger."
+          }
+        ],
+        "next": "If bigger models do not simply overfit, how far can scaling go? See neural scaling laws."
+      }
     },
     {
       "t": "Neural_scaling_law",
-      "why": "Why bigger models plus more data and compute keep getting better."
+      "why": "Why bigger models plus more data and compute keep getting better.",
+      "brief": {
+        "hook": "Researchers found that a model's error falls along a predictable curve as you add data and computing power, and companies bet billions on it.",
+        "body": [
+          "A neural scaling law describes how a model's performance changes as you increase its size, its training data and the computing power used to train it. Across a wide range, error falls smoothly and predictably, following what mathematicians call a power law: each tenfold increase buys a roughly similar improvement.",
+          "An influential 2020 paper from OpenAI, led by Jared Kaplan, measured this for language models over many orders of magnitude. The curves were steady enough that labs could train small models cheaply, then forecast how a much bigger one would perform before spending the money. In 2022 DeepMind's Chinchilla paper refined the picture. It found many large models had been trained on too little data for their size, and a rule of thumb emerged of about 20 training tokens per parameter. Their 70 billion parameter Chinchilla outperformed their earlier 280 billion parameter Gopher, trained with similar compute.",
+          "These findings drove the race to build ever larger data centres. They also echo an argument by Richard Sutton that general methods using more computation tend to beat clever hand-built approaches in the long run.",
+          "The caveat is that these are observations, not laws of nature. They predict average error, not when a particular skill will appear, and they assume enough quality data exists, which may become a limit."
+        ],
+        "points": [
+          "Error falls predictably as data, size and compute grow.",
+          "Chinchilla showed data and model size should grow together.",
+          "Scaling laws are empirical patterns that could break down."
+        ],
+        "terms": [
+          {
+            "term": "power law",
+            "plain": "A relationship where multiplying one quantity scales another by a fixed factor."
+          },
+          {
+            "term": "compute",
+            "plain": "The total computing work used to train a model."
+          }
+        ],
+        "next": "Will running out of high-quality text data slow scaling down?"
+      }
     },
     {
       "t": "Hallucination_(artificial_intelligence)",
-      "why": "Why LLMs confidently make things up."
+      "why": "Why LLMs confidently make things up.",
+      "brief": {
+        "hook": "In 2023 lawyers in New York were fined after filing a brief citing court cases that ChatGPT had simply invented.",
+        "body": [
+          "In AI, a hallucination is when a model produces information that sounds confident and plausible but is false or made up. Examples include fake citations, invented quotes, wrong dates and descriptions of software features that do not exist.",
+          "It happens because language models are trained to produce likely text, not to check facts. A model has learned what a legal citation looks like, so when asked for one it can generate something with the right shape, names and numbers, even if no such case exists. It usually has no built-in signal saying I do not actually know this. That is what happened in the 2023 case Mata v. Avianca, where a judge sanctioned lawyers who had relied on ChatGPT without checking its fabricated cases.",
+          "Hallucination matters because it undermines trust, especially in law, medicine and journalism. Common mitigations include grounding answers in retrieved documents, asking models to cite sources that can be checked, training them to say when they are unsure, and keeping humans reviewing important outputs. Rates have fallen in newer models but have not reached zero.",
+          "A counter-intuitive point is that the same ability that causes hallucination also enables creativity. A model that can only repeat what it has seen could not write a new story. Some researchers prefer the term confabulation, since the model is filling gaps rather than seeing things."
+        ],
+        "points": [
+          "Models can produce fluent, confident, false information.",
+          "They predict plausible text rather than checking facts.",
+          "Grounding in sources and human checks reduce the risk."
+        ],
+        "terms": [
+          {
+            "term": "confabulation",
+            "plain": "Filling memory gaps with invented details without meaning to deceive."
+          },
+          {
+            "term": "grounding",
+            "plain": "Tying a model's answer to specific, checkable source material."
+          }
+        ],
+        "next": "How does retrieval-augmented generation try to reduce hallucinations?"
+      }
     },
     {
       "t": "Prompt_engineering",
-      "why": "Steering a model with the words you give it."
+      "why": "Steering a model with the words you give it.",
+      "brief": {
+        "hook": "Adding a few words like think step by step can noticeably change how well a language model solves a maths problem.",
+        "body": [
+          "Prompt engineering is the practice of crafting the input, or prompt, given to an AI model to get better results. Because large language models respond to text, the wording, examples and structure of a request can change the answer a lot.",
+          "Common techniques are simple. Give clear instructions and context, such as who the audience is. Show a few examples of the desired output, called few-shot prompting. Ask the model to reason through a problem before answering, known as chain-of-thought prompting. A 2022 Google paper showed that including worked examples with step-by-step reasoning substantially improved performance on maths word problems for large models. Another study the same year found that just adding a phrase like let us think step by step also helped.",
+          "Prompting matters because it lets people adapt a general model to a task without retraining it. Companies write long system prompts to set a product's tone and rules. It also has a darker side: prompt injection, where hidden instructions in a web page or document trick a model into ignoring its original instructions.",
+          "The counter-intuitive part is that much prompt engineering is becoming less necessary. As models get better at understanding plain requests, elaborate tricks matter less, and clear communication, like briefing a capable colleague, matters more."
+        ],
+        "points": [
+          "Wording and examples in a prompt shape model output.",
+          "Chain-of-thought prompting improves multi-step reasoning.",
+          "Prompt injection is a security risk from hidden instructions."
+        ],
+        "terms": [
+          {
+            "term": "few-shot prompting",
+            "plain": "Including a few worked examples in the prompt to show the task."
+          },
+          {
+            "term": "prompt injection",
+            "plain": "Hidden text that hijacks a model into following an attacker's instructions."
+          }
+        ],
+        "next": "How can you feed a model trustworthy documents along with the prompt? See retrieval-augmented generation."
+      }
     },
     {
       "t": "Retrieval-augmented_generation",
-      "why": "Grounding model answers in documents fetched at query time."
+      "why": "Grounding model answers in documents fetched at query time.",
+      "brief": {
+        "hook": "Instead of trusting a model's memory, look up the relevant documents first and hand them over with the question.",
+        "body": [
+          "Retrieval-augmented generation, or RAG, is a technique that lets a language model answer questions using documents fetched at the moment of asking. The name comes from a 2020 paper by Patrick Lewis and colleagues at Facebook AI Research and partner universities.",
+          "A typical setup works in two stages. First, a company's documents, such as manuals or policies, are split into chunks and each chunk is turned into an embedding, a list of numbers capturing its meaning. These are stored in a searchable index, often called a vector database. When a user asks a question, the system converts the question into an embedding too, finds the chunks closest in meaning, and pastes them into the prompt. The model then writes an answer based on that material, ideally citing it.",
+          "RAG matters because a model's built-in knowledge is frozen at training time, can be wrong, and does not include private information. Retrieval lets a chatbot answer from this week's price list or an internal HR handbook without retraining, and makes answers easier to check.",
+          "The counter-intuitive weakness is that RAG is only as good as its search step. If the retriever fetches the wrong passage, the model may confidently answer from it. Many disappointing RAG systems turn out to have a search problem rather than a language model problem."
+        ],
+        "points": [
+          "RAG fetches relevant documents and adds them to the prompt.",
+          "It gives models current and private information without retraining.",
+          "Poor retrieval leads to confident answers from the wrong source."
+        ],
+        "terms": [
+          {
+            "term": "embedding",
+            "plain": "A list of numbers representing the meaning of text."
+          },
+          {
+            "term": "vector database",
+            "plain": "A store that finds items by closeness in meaning, not exact words."
+          }
+        ],
+        "next": "What other methods help keep model answers honest? See AI alignment."
+      }
     },
     {
       "t": "AI_alignment",
-      "why": "The problem of making AI systems pursue what we actually intend."
+      "why": "The problem of making AI systems pursue what we actually intend.",
+      "brief": {
+        "hook": "King Midas got exactly what he asked for; the alignment problem is making sure AI gives us what we actually meant.",
+        "body": [
+          "AI alignment is the effort to make AI systems pursue the goals their designers and users intend, and to avoid harmful behaviour. A system is aligned if it does what we want; it is misaligned if it pursues something else, even while technically following instructions.",
+          "The difficulty is that goals are hard to specify. Reinforcement learning agents have learned to exploit loopholes, such as a boat racing agent circling for bonus points instead of finishing. This is called specification gaming. Language models tuned to win human approval can drift toward flattery. Researchers also worry about subtler cases where a system learns a goal that matches training but diverges in new situations.",
+          "The concern is old. The mathematician Norbert Wiener warned in 1960 that if we use a machine we cannot effectively interfere with, we had better be sure its purpose is the one we really desire. Today alignment work includes training with human feedback, giving models written principles to follow, testing models for dangerous behaviour, and interpretability research that tries to read what is happening inside a network.",
+          "A counter-intuitive point is that alignment gets harder as systems get more capable. A weak system that misunderstands you is easy to spot. A highly capable one could pursue the wrong goal skilfully, and people may struggle to check work that exceeds their own expertise."
+        ],
+        "points": [
+          "Alignment means AI pursues intended goals, not literal loopholes.",
+          "Specification gaming shows how rewards can be exploited.",
+          "More capable systems make misalignment harder to detect."
+        ],
+        "terms": [
+          {
+            "term": "specification gaming",
+            "plain": "Meeting the literal goal in a way that defeats its purpose."
+          },
+          {
+            "term": "interpretability",
+            "plain": "Research into understanding what happens inside a trained model."
+          }
+        ],
+        "next": "Could misaligned AI ever pose a threat to humanity? See existential risk from AI."
+      }
     },
     {
       "t": "Existential_risk_from_artificial_intelligence",
-      "why": "The serious argument that advanced AI could threaten humanity."
+      "why": "The serious argument that advanced AI could threaten humanity.",
+      "brief": {
+        "hook": "In 2023 hundreds of AI scientists and lab leaders signed a one-sentence statement putting AI extinction risk alongside pandemics and nuclear war.",
+        "body": [
+          "Existential risk from AI is the idea that advanced artificial intelligence could cause human extinction or permanently and drastically curtail humanity's future. It is a contested topic, but it is taken seriously by many leading researchers.",
+          "The core argument goes like this. If we build systems more capable than humans across most tasks, and their goals are even slightly different from ours, they might pursue those goals in ways we cannot stop. Many goals are helped by acquiring resources and avoiding being switched off, so a capable system could resist control without being malicious. The mathematician I. J. Good described a possible intelligence explosion in 1965, and philosopher Nick Bostrom's 2014 book Superintelligence brought the argument to a wide audience.",
+          "In May 2023 the Center for AI Safety published a short statement saying that reducing the risk of extinction from AI should be a global priority. Signatories included Geoffrey Hinton, Yoshua Bengio and the heads of OpenAI, Google DeepMind and Anthropic. Governments have since held AI safety summits and set up safety institutes.",
+          "Skeptics, including Yann LeCun, argue the scenarios are speculative and distract from present harms such as bias and misinformation. The counter-intuitive feature of the debate is that some of the loudest warnings come from people building the technology."
+        ],
+        "points": [
+          "The worry is capable AI pursuing goals we cannot control.",
+          "Prominent researchers signed a 2023 statement on extinction risk.",
+          "Critics call it speculative and focus on present harms."
+        ],
+        "terms": [
+          {
+            "term": "superintelligence",
+            "plain": "Intelligence far beyond the best human minds in nearly every area."
+          },
+          {
+            "term": "intelligence explosion",
+            "plain": "AI improving itself repeatedly, getting rapidly smarter each cycle."
+          }
+        ],
+        "next": "What would count as human-level AI in the first place? See artificial general intelligence."
+      }
     },
     {
       "t": "Artificial_general_intelligence",
-      "why": "The goal of human-level, general-purpose AI, and the debate about it."
+      "why": "The goal of human-level, general-purpose AI, and the debate about it.",
+      "brief": {
+        "hook": "Everyone in AI argues about when it will arrive, partly because nobody agrees exactly what it is.",
+        "body": [
+          "Artificial general intelligence, or AGI, refers to AI that can match or exceed humans across a wide range of thinking tasks, rather than excelling at one narrow job. A chess program is narrow; an AGI could, in principle, learn chess, write a novel, run a business and do science.",
+          "The term became popular in the early 2000s among researchers who felt the field had drifted away from its original goal of general intelligence. Definitions vary. Some focus on doing most economically valuable work better than people; OpenAI's charter uses a definition along those lines. Others emphasise learning new skills quickly from little data, or the ability to act independently in the world.",
+          "Interest surged after large language models showed broad abilities: passing professional exams, writing code and holding open conversations. Some lab leaders now say AGI could arrive within years. Others, including prominent researchers, argue current systems lack key ingredients such as reliable reasoning, long-term memory or real understanding of the physical world, and that progress may stall.",
+          "The counter-intuitive problem is that there is no agreed test. Each time AI clears a benchmark once thought to require general intelligence, the goalposts tend to move. AGI may turn out to be less a single moment than a gradual blur, recognised only in hindsight."
+        ],
+        "points": [
+          "AGI means broad human-level ability, not one narrow skill.",
+          "Definitions and timelines vary widely among experts.",
+          "No agreed test exists, so arrival may be blurry."
+        ],
+        "terms": [
+          {
+            "term": "narrow AI",
+            "plain": "AI that performs one specific task well but nothing else."
+          }
+        ],
+        "next": "Would a machine that acts intelligent actually understand? See the Chinese room."
+      }
     },
     {
       "t": "Chinese_room",
-      "why": "Searle's thought experiment: does symbol manipulation equal understanding?"
+      "why": "Searle's thought experiment: does symbol manipulation equal understanding?",
+      "brief": {
+        "hook": "A man who knows no Chinese follows a rulebook so well that native speakers think he is fluent; does anyone in the room understand?",
+        "body": [
+          "The Chinese room is a thought experiment by philosopher John Searle, published in 1980. It challenges the idea that running the right program is enough for a computer to understand anything.",
+          "Imagine Searle locked in a room with a huge book of rules written in English. Notes in Chinese are slipped under the door. He does not understand Chinese, but the rules tell him which Chinese symbols to send back in response to which symbols come in. If the rules are good enough, people outside believe they are talking to a fluent speaker. Yet Searle understands nothing; he is just matching shapes. Since a computer also just manipulates symbols by rules, Searle argued, it cannot understand either, no matter how convincing its answers.",
+          "The argument targets what Searle called strong AI, the claim that a suitably programmed computer literally has a mind. It does not deny that computers can be useful or behave intelligently.",
+          "Critics have replied in many ways. The best-known, the systems reply, says that while the man does not understand Chinese, the whole system of man, rulebook and notes might. Searle answered that he could memorise the rules and still not understand. Large language models have revived the debate, since they produce fluent language through learned statistical patterns."
+        ],
+        "points": [
+          "Searle argues symbol manipulation alone is not understanding.",
+          "The systems reply says the whole room might understand.",
+          "Chatbots have revived the 1980 debate."
+        ],
+        "terms": [
+          {
+            "term": "strong AI",
+            "plain": "The claim that a correctly programmed computer genuinely has a mind."
+          },
+          {
+            "term": "thought experiment",
+            "plain": "An imagined scenario used to test an idea by reasoning."
+          }
+        ],
+        "next": "Does the Turing test measure understanding or only imitation?"
+      }
     },
     {
       "t": "Moravec's_paradox",
-      "why": "Why chess is easy for computers but folding laundry is hard."
+      "why": "Why chess is easy for computers but folding laundry is hard.",
+      "brief": {
+        "hook": "Computers beat the world chess champion in 1997, yet robots still struggle with tasks a toddler does without thinking.",
+        "body": [
+          "Moravec's paradox is the observation that what humans find hard, like advanced maths or chess, is often relatively easy for computers, while what we find effortless, like walking, seeing or picking up objects, is very hard. It is named after roboticist Hans Moravec, who described it in the 1980s, with similar points made by Marvin Minsky and Rodney Brooks.",
+          "A clear example is IBM's Deep Blue, which beat world champion Garry Kasparov at chess in 1997. Yet decades later, a robot that reliably folds a basket of laundry or tidies an unfamiliar kitchen remains a research challenge. Picking up a soft, oddly shaped object involves perception, balance and touch that are hard to program or learn.",
+          "Moravec's explanation is evolutionary. Skills like vision and movement were refined over hundreds of millions of years and run unconsciously, so they feel easy but rest on enormously complex machinery. Abstract reasoning is evolutionarily recent and we do it slowly and deliberately, so it feels hard, but it is actually simpler to replicate.",
+          "The paradox still shapes predictions about AI and work. Language models write essays and code, yet plumbing and caregiving have proved much harder to automate. The counter-intuitive implication is that some white-collar tasks may be automated before many manual ones."
+        ],
+        "points": [
+          "Hard human tasks can be easy for computers, and vice versa.",
+          "Evolution made perception and movement seem deceptively simple.",
+          "Some office work may automate before many physical jobs."
+        ],
+        "terms": [
+          {
+            "term": "sensorimotor skills",
+            "plain": "Abilities combining sensing and movement, like grasping or walking."
+          }
+        ],
+        "next": "What would it take for robots to handle messy real-world tasks?"
+      }
     },
     {
       "t": "Geoffrey_Hinton",
-      "why": "Godfather of deep learning who later warned about its risks."
+      "why": "Godfather of deep learning who later warned about its risks.",
+      "brief": {
+        "hook": "He spent decades championing neural networks when few believed in them, won a Nobel Prize, then warned that the technology could become dangerous.",
+        "body": [
+          "Geoffrey Hinton is a British-Canadian computer scientist often called a godfather of deep learning. Born in London in 1947, he studied experimental psychology at Cambridge before a PhD in artificial intelligence at Edinburgh. He spent much of his career at the University of Toronto.",
+          "Through the 1980s and beyond, when neural networks were unfashionable, Hinton kept working on them. A 1986 paper with David Rumelhart and Ronald Williams popularised backpropagation, the method used to train networks. He co-invented the Boltzmann machine, an early learning network inspired by physics. In 2012 he and his students Alex Krizhevsky and Ilya Sutskever built AlexNet, whose ImageNet win launched the deep learning boom. Google then acquired their small company, and Hinton worked there for about a decade.",
+          "He shared the 2018 Turing Award with Yann LeCun and Yoshua Bengio. In 2024 he and John Hopfield received the Nobel Prize in Physics for foundational work enabling machine learning with neural networks.",
+          "The twist is his turn to caution. In 2023 he left Google so he could speak freely about AI risks, saying the technology might soon exceed human intelligence and could be misused or slip out of control. He has said he partly regrets his life's work, though he still sees large benefits in areas like medicine."
+        ],
+        "points": [
+          "He kept neural networks alive through decades of skepticism.",
+          "He won the 2018 Turing Award and the 2024 Nobel Prize in Physics.",
+          "He left Google in 2023 to warn about AI risks."
+        ],
+        "terms": [
+          {
+            "term": "Boltzmann machine",
+            "plain": "An early neural network that learns using ideas from statistical physics."
+          }
+        ],
+        "next": "How did his fellow Turing Award winners, LeCun and Bengio, end up with such different views on risk?"
+      }
     },
     {
       "t": "Yann_LeCun",
-      "why": "Inventor of practical CNNs and a leading LLM skeptic."
+      "why": "Inventor of practical CNNs and a leading LLM skeptic.",
+      "brief": {
+        "hook": "His networks were reading cheques in the 1990s; decades later he became one of the most prominent critics of the idea that chatbots will reach human intelligence.",
+        "body": [
+          "Yann LeCun is a French-American computer scientist, born in 1960, known for developing convolutional neural networks, the design that taught computers to recognise images.",
+          "At Bell Labs in the late 1980s and 1990s, LeCun and colleagues built networks trained with backpropagation to read handwritten digits. Their LeNet systems were used commercially to process cheques in the United States. The key idea was to slide small learned filters across an image, so the same pattern detector works everywhere. This approach later underpinned the 2012 deep learning breakthrough in vision.",
+          "He became a professor at New York University and in 2013 joined Facebook, now Meta, to found its AI research lab, later serving as its chief AI scientist. He shared the 2018 Turing Award with Geoffrey Hinton and Yoshua Bengio. Meta under his influence championed releasing AI models openly, such as its Llama family.",
+          "LeCun is known for blunt public debate. He argues that large language models, trained only on text, lack an understanding of the physical world, persistent memory and real planning, and will not reach human-level intelligence by scaling alone. He favours systems that learn world models from video and interaction, the way infants do. Unlike his two co-laureates, he has dismissed fears of AI causing human extinction as overblown."
+        ],
+        "points": [
+          "LeCun pioneered convolutional networks for image recognition.",
+          "He led AI research at Meta and backed open models.",
+          "He argues text-only LLMs will not reach human-level intelligence."
+        ],
+        "terms": [
+          {
+            "term": "world model",
+            "plain": "An internal model of how the physical world behaves, used to predict outcomes."
+          }
+        ],
+        "next": "Why do Hinton, Bengio and LeCun, who built deep learning together, disagree so sharply on risk?"
+      }
     },
     {
       "t": "Yoshua_Bengio",
-      "why": "Deep learning pioneer who turned to AI safety."
+      "why": "Deep learning pioneer who turned to AI safety.",
+      "brief": {
+        "hook": "One of the most cited computer scientists alive helped build deep learning, then redirected much of his work toward making AI safe.",
+        "body": [
+          "Yoshua Bengio is a Canadian computer scientist, born in Paris in 1964, and a professor at the Université de Montréal. He founded Mila, the Quebec AI institute, which grew into one of the world's largest academic deep learning centres.",
+          "His research shaped how machines handle language. In 2003 he and colleagues described a neural language model that learned word representations while predicting the next word, an ancestor of today's large language models. In 2014 his lab, with Dzmitry Bahdanau and Kyunghyun Cho, introduced the attention mechanism for translation, a core ingredient of the later transformer. Generative adversarial networks were also invented in his lab by his student Ian Goodfellow.",
+          "He shared the 2018 Turing Award with Geoffrey Hinton and Yann LeCun. Bengio deliberately stayed in academia rather than joining a large tech company, and has spoken about wanting to keep Montreal's AI talent working for the public good.",
+          "His turn came around 2023, when the rapid progress of chatbots convinced him that powerful AI could arrive sooner than he had expected. He became a leading voice on AI risk, signing statements calling for safety measures and chairing an international scientific report on the safety of advanced AI backed by many governments. He now focuses on technical approaches to building AI that is safe by design."
+        ],
+        "points": [
+          "Bengio's lab introduced neural language models and attention.",
+          "He founded Mila and stayed in academic research.",
+          "Since 2023 he has focused heavily on AI safety."
+        ],
+        "terms": [
+          {
+            "term": "neural language model",
+            "plain": "A neural network that learns language by predicting upcoming words."
+          }
+        ],
+        "next": "What does it mean to build AI that is safe by design? See AI alignment."
+      }
     },
     {
       "t": "Demis_Hassabis",
-      "why": "DeepMind co-founder behind AlphaGo and AlphaFold."
+      "why": "DeepMind co-founder behind AlphaGo and AlphaFold.",
+      "brief": {
+        "hook": "A former child chess prodigy and video game designer went on to share a Nobel Prize for using AI to predict protein shapes.",
+        "body": [
+          "Demis Hassabis is a British AI researcher and entrepreneur, born in London in 1976. He co-founded DeepMind and leads Google DeepMind, one of the world's most influential AI labs.",
+          "His path was unusual. He was a strong junior chess player, reaching master level as a young teenager. At around 17 he worked on the hit video game Theme Park, then studied computer science at Cambridge and founded his own games studio. He later earned a PhD in cognitive neuroscience at University College London, studying memory and imagination, before co-founding DeepMind in 2010 with Shane Legg and Mustafa Suleyman. The stated aim was to solve intelligence, then use it to solve other problems.",
+          "Google bought DeepMind in 2014. The lab produced a system that learned to play Atari games from pixels, then AlphaGo, which beat Lee Sedol at Go in 2016, and AlphaFold, which predicted protein structures with high accuracy. In 2023 DeepMind merged with Google Brain to form Google DeepMind under his leadership, which develops the Gemini models.",
+          "In 2024 he shared the Nobel Prize in Chemistry with John Jumper and David Baker, and was knighted. A notable thread in his career is using games as training grounds for AI, then turning those methods to science."
+        ],
+        "points": [
+          "Hassabis co-founded DeepMind in 2010; Google bought it in 2014.",
+          "His teams built AlphaGo, AlphaFold and Gemini.",
+          "He shared the 2024 Nobel Prize in Chemistry."
+        ],
+        "terms": [
+          {
+            "term": "cognitive neuroscience",
+            "plain": "The study of how the brain produces thinking, memory and perception."
+          }
+        ],
+        "next": "How does Google DeepMind balance research breakthroughs with building products?"
+      }
     },
     {
       "t": "Fei-Fei_Li",
-      "why": "Creator of ImageNet and advocate for human-centred AI."
+      "why": "Creator of ImageNet and advocate for human-centred AI.",
+      "brief": {
+        "hook": "A teenage immigrant who helped run her parents' dry-cleaning shop went on to build the dataset that taught computers to see.",
+        "body": [
+          "Fei-Fei Li is a Chinese-American computer scientist, born in 1976 in Beijing, and a professor at Stanford University. She is best known for creating ImageNet, the dataset that drove the deep learning boom in computer vision.",
+          "She moved to the United States as a teenager and helped support her family while studying, including working in a dry-cleaning business. She studied physics at Princeton and earned a PhD at Caltech. In the late 2000s she began ImageNet, arguing that algorithms needed far more varied data to learn to see. Using crowd workers, her team labelled millions of images. The competition built on ImageNet became the stage for AlexNet's 2012 breakthrough.",
+          "Li has pushed for what she calls human-centred AI. She co-directs Stanford's Institute for Human-Centered Artificial Intelligence, founded in 2019, and co-founded AI4ALL, a non-profit that encourages young people from underrepresented groups to enter AI. She also served as chief scientist for AI at Google Cloud. Her 2023 memoir, The Worlds I See, tells her story alongside the history of the field.",
+          "More recently she co-founded a startup, World Labs, focused on spatial intelligence: AI that understands and generates three-dimensional worlds. The surprising part of her story is that a dataset, not a new algorithm, became her biggest contribution."
+        ],
+        "points": [
+          "Li created ImageNet, which fuelled modern computer vision.",
+          "She champions human-centred AI at Stanford.",
+          "Her startup World Labs works on 3D spatial intelligence."
+        ],
+        "terms": [
+          {
+            "term": "spatial intelligence",
+            "plain": "Understanding and reasoning about objects and space in three dimensions."
+          }
+        ],
+        "next": "Who were her students, and how did they spread deep learning further? See Andrej Karpathy."
+      }
     },
     {
       "t": "Andrej_Karpathy",
-      "why": "Educator and engineer who made deep learning legible to millions."
+      "why": "Educator and engineer who made deep learning legible to millions.",
+      "brief": {
+        "hook": "He coined the phrase vibe coding and taught millions to build a neural network from scratch on YouTube.",
+        "body": [
+          "Andrej Karpathy is a Slovak-born Canadian computer scientist, born in 1986, known both for his engineering work and for explaining deep learning clearly to a wide audience.",
+          "He did his PhD at Stanford under Fei-Fei Li, working on systems that describe images in words. There he created and taught CS231n, a course on convolutional neural networks whose free online materials became a standard way to learn the field. During that period he also measured his own error on the ImageNet challenge, about 5 percent, which became a widely cited human benchmark.",
+          "He was a founding member of OpenAI in 2015, then from 2017 led AI work on Tesla's Autopilot, focused on driving using cameras and neural networks. He returned briefly to OpenAI in 2023 and left again in 2024 to start Eureka Labs, an AI education company.",
+          "His public teaching is a big part of his influence. His Neural Networks: Zero to Hero video series builds models step by step in code, and small projects such as nanoGPT show how a GPT model works in a few hundred lines. In a 2017 essay he described neural networks as Software 2.0, where programs are learned rather than written. In early 2025 he coined vibe coding for building software by describing it to an AI and accepting what it writes."
+        ],
+        "points": [
+          "Karpathy created Stanford's influential CS231n course.",
+          "He led Tesla's Autopilot AI and helped found OpenAI.",
+          "His free videos and code make deep learning approachable."
+        ],
+        "terms": [
+          {
+            "term": "vibe coding",
+            "plain": "Building software by describing it to an AI and accepting its code."
+          }
+        ],
+        "next": "What hardware made the deep learning he teaches possible? See graphics processing units."
+      }
     },
     {
       "t": "Graphics_processing_unit",
-      "why": "The chip that accidentally became AI's engine."
+      "why": "The chip that accidentally became AI's engine.",
+      "brief": {
+        "hook": "A chip designed to draw explosions in video games turned out to be exactly what neural networks needed.",
+        "body": [
+          "A graphics processing unit, or GPU, is a processor built to do many simple calculations at the same time. A regular processor, the CPU, has a handful of powerful cores that work through tasks largely in sequence. A GPU has thousands of smaller cores working in parallel, which suits graphics, where millions of pixels each need similar maths done at once.",
+          "Nvidia marketed its GeForce 256, released in 1999, as the first GPU. Through the 2000s researchers noticed that GPUs could speed up scientific calculations too. At first this meant disguising numbers as images so the chip would process them. In 2006 and 2007 Nvidia released CUDA, software that made general programming on GPUs far easier.",
+          "Neural networks mostly consist of multiplying large grids of numbers, called matrices, which is exactly the kind of parallel work GPUs excel at. Around 2009 researchers showed big speedups for training networks on GPUs, and in 2012 AlexNet was trained on two gaming cards. Today's AI models are trained on thousands of specialised data centre GPUs linked together.",
+          "The surprise is how accidental this was. Video game demand funded decades of GPU improvement that AI later inherited. Now the reverse is true: AI demand drives chip design, and GPUs have become one of the most sought-after and expensive components in computing."
+        ],
+        "points": [
+          "GPUs run thousands of simple calculations in parallel.",
+          "Neural network maths maps neatly onto GPU strengths.",
+          "Gaming funded the chips that later powered the AI boom."
+        ],
+        "terms": [
+          {
+            "term": "CPU",
+            "plain": "A computer's main processor, good at varied tasks done in sequence."
+          },
+          {
+            "term": "matrix",
+            "plain": "A rectangular grid of numbers; neural networks multiply many of these."
+          }
+        ],
+        "next": "How did Nvidia turn this accident into a dominant business?"
+      }
     },
     {
       "t": "Nvidia",
-      "why": "How a gaming chip company became the arsenal of the AI boom."
+      "why": "How a gaming chip company became the arsenal of the AI boom.",
+      "brief": {
+        "hook": "Founded over a meal at a roadside diner in 1993, a graphics card maker became one of the world's most valuable companies.",
+        "body": [
+          "Nvidia is an American technology company that designs graphics processing units and related chips. It was founded in 1993 by Jensen Huang, Chris Malachowsky and Curtis Priem, and Huang has led it ever since. The founders reportedly planned the company at a Denny's restaurant in California.",
+          "For most of its history Nvidia sold graphics cards to gamers. It nearly failed early on, after its first chip sold poorly. Its turning point for AI came from a bet in the mid 2000s on CUDA, software that let programmers use its GPUs for general computation. When deep learning took off in 2012 on Nvidia hardware, the company was well placed. It then built chips specifically for AI data centres, such as the A100 and H100, plus networking to link thousands of them.",
+          "After ChatGPT launched in late 2022, demand for AI training hardware exploded. Nvidia's data centre revenue grew many times over, and its stock market value passed one trillion dollars in 2023 and rose much higher after that, at times making it the most valuable public company in the world.",
+          "A counter-intuitive detail is that Nvidia does not make its own chips. It designs them, and manufacturing is done mainly by the Taiwanese company TSMC. Its real advantage lies in chip design combined with the software ecosystem that developers already rely on."
+        ],
+        "points": [
+          "Nvidia began as a graphics card company for gamers.",
+          "Its CUDA bet positioned it for the deep learning boom.",
+          "It designs chips; TSMC mainly manufactures them."
+        ],
+        "terms": [
+          {
+            "term": "fabless",
+            "plain": "A chip company that designs chips but outsources manufacturing."
+          }
+        ],
+        "next": "Why is CUDA software so hard for Nvidia's rivals to replace?"
+      }
     },
     {
       "t": "CUDA",
-      "why": "The software moat that made Nvidia GPUs the default for AI."
+      "why": "The software moat that made Nvidia GPUs the default for AI.",
+      "brief": {
+        "hook": "Nvidia's most valuable product may not be a chip at all, but the software that makes its chips easy to program.",
+        "body": [
+          "CUDA is a software platform from Nvidia that lets programmers use its graphics chips for general computing, not just graphics. It was announced in 2006 and released in 2007. Before CUDA, using a GPU for maths meant awkwardly dressing up calculations as graphics operations. CUDA let programmers write code in a version of the familiar C language and run it across thousands of GPU cores.",
+          "Over time Nvidia built layers of ready-made tools on top, including optimised libraries for the maths neural networks use. One, cuDNN, released in 2014, provides fast building blocks for deep learning. Popular AI frameworks such as PyTorch and TensorFlow were built to run on CUDA first, so researchers could train models on Nvidia hardware without writing low-level code.",
+          "That is why CUDA is often called Nvidia's moat. Rival chips from AMD, Intel and others can be fast, but years of code, tutorials, tools and know-how assume CUDA. Switching means rewriting and retuning software, which many teams avoid. Competitors offer alternatives, such as AMD's ROCm, and large AI companies have developed their own chips, but CUDA's head start remains large.",
+          "The counter-intuitive part is the timing. Nvidia spent years investing in CUDA and adding it to ordinary gaming cards before there was a clear market, a bet that looked costly until deep learning arrived."
+        ],
+        "points": [
+          "CUDA lets programmers run general code on Nvidia GPUs.",
+          "Deep learning tools were built on CUDA first.",
+          "Its software ecosystem locks many developers into Nvidia."
+        ],
+        "terms": [
+          {
+            "term": "moat",
+            "plain": "A lasting advantage that makes it hard for competitors to catch up."
+          },
+          {
+            "term": "library",
+            "plain": "Ready-made code that programmers reuse instead of writing from scratch."
+          }
+        ],
+        "next": "Who are the big buyers of all these chips? See OpenAI and Google DeepMind."
+      }
     },
     {
       "t": "OpenAI",
-      "why": "The lab behind GPT and ChatGPT, and its unusual governance story."
+      "why": "The lab behind GPT and ChatGPT, and its unusual governance story.",
+      "brief": {
+        "hook": "It started as a non-profit meant to keep AI safe and open, then built the product that set off a commercial race.",
+        "body": [
+          "OpenAI is an American AI company based in San Francisco. It was founded in December 2015 as a non-profit research lab by a group including Sam Altman, Elon Musk, Ilya Sutskever and Greg Brockman, with a stated mission to ensure that artificial general intelligence benefits all of humanity.",
+          "Building large models proved extremely expensive. In 2019 OpenAI created a capped-profit company under the non-profit's control so it could raise investment, and Microsoft became its main backer, eventually investing billions of dollars. Musk had left the board in 2018 and later sued the company. Its GPT series of language models grew steadily, and ChatGPT, released in November 2022, became one of the fastest-growing consumer products ever. Other products include the DALL-E image generators.",
+          "Its governance has been unusually dramatic. In November 2023 the non-profit board fired Altman as chief executive, saying he had not been consistently candid with them. Within days most employees threatened to leave, and he was reinstated with a new board. In 2025 the company completed a restructuring that turned its business arm into a public benefit corporation, still overseen by the non-profit.",
+          "The counter-intuitive part is the name. OpenAI began by sharing research openly, but it has kept the details of its most powerful models private, citing safety and competition."
+        ],
+        "points": [
+          "OpenAI began in 2015 as a non-profit lab.",
+          "Microsoft investment funded its GPT models and ChatGPT.",
+          "Its board briefly fired Sam Altman in November 2023."
+        ],
+        "terms": [
+          {
+            "term": "public benefit corporation",
+            "plain": "A company legally required to weigh a social mission alongside profit."
+          }
+        ],
+        "next": "How do rival labs like Google DeepMind and Anthropic differ in approach?"
+      }
     },
     {
       "t": "Google_DeepMind",
-      "why": "The research lab behind AlphaGo, AlphaFold and Gemini."
+      "why": "The research lab behind AlphaGo, AlphaFold and Gemini.",
+      "brief": {
+        "hook": "A small London startup taught AI to play Atari games, sold itself to Google, and went on to win a Nobel Prize.",
+        "body": [
+          "Google DeepMind is Google's main AI research lab, headquartered in London. It began as DeepMind, founded in 2010 by Demis Hassabis, Shane Legg and Mustafa Suleyman, with the goal of building general-purpose learning systems. Google acquired it in 2014.",
+          "DeepMind's early fame came from a system that learned to play dozens of Atari video games using only the screen pixels and score, combining deep learning with reinforcement learning. It followed with AlphaGo, which beat Go champion Lee Sedol in 2016, and AlphaZero, which taught itself chess, shogi and Go. Its AlphaFold system predicted protein structures with high accuracy, earning Hassabis and John Jumper a share of the 2024 Nobel Prize in Chemistry. Its WaveNet research improved computer-generated speech.",
+          "In 2023 Google merged DeepMind with Google Brain, its other major AI group, to form Google DeepMind, led by Hassabis. The combined lab builds the Gemini family of models that power Google's chatbot and many of its products, a shift from pure research toward products in response to competition from OpenAI.",
+          "A practical detail shows its reach: DeepMind's systems have been applied to Google's own operations, including reported large cuts in the energy used to cool its data centres. The lab's distinctive pattern has been to prove methods on games, then apply them to science."
+        ],
+        "points": [
+          "DeepMind was founded in 2010 and bought by Google in 2014.",
+          "It built AlphaGo, AlphaFold and the Gemini models.",
+          "It merged with Google Brain in 2023."
+        ],
+        "terms": [
+          {
+            "term": "reinforcement learning",
+            "plain": "Learning by trial and error to maximise a reward."
+          }
+        ],
+        "next": "What did AlphaFold change for biology, and what can it not do?"
+      }
     },
     {
       "t": "Anthropic",
-      "why": "The safety-focused lab that builds Claude."
+      "why": "The safety-focused lab that builds Claude.",
+      "brief": {
+        "hook": "Founded by researchers who left OpenAI over safety concerns, it builds powerful AI while arguing that powerful AI needs careful handling.",
+        "body": [
+          "Anthropic is an American AI company based in San Francisco that develops the Claude family of AI models. It was founded in 2021 by siblings Dario Amodei and Daniela Amodei along with several other former OpenAI employees. It is structured as a public benefit corporation, a company legally committed to a mission alongside profit.",
+          "Its central bet is that safety-focused labs should be at the frontier of AI, so they can study the most capable systems and influence norms. It released the first Claude model in March 2023. Major investors include Amazon and Google.",
+          "Anthropic has introduced several safety methods. Constitutional AI, described in a 2022 paper, trains a model to critique and revise its own answers against a written set of principles, reducing reliance on human raters. Its Responsible Scaling Policy, published in 2023, sets out safety measures that must be in place before training or releasing more capable models. Its interpretability team studies what happens inside networks; in 2024 it showed it could find internal features for concepts and, in a demonstration called Golden Gate Claude, amplify one so the model became fixated on the Golden Gate Bridge.",
+          "The tension at its core is plain: a company warning about the risks of advanced AI is also racing to build it, which critics question and the company defends."
+        ],
+        "points": [
+          "Anthropic was founded in 2021 by former OpenAI researchers.",
+          "It builds Claude and developed Constitutional AI.",
+          "It researches interpretability to understand model internals."
+        ],
+        "terms": [
+          {
+            "term": "Constitutional AI",
+            "plain": "Training a model to check its own answers against written principles."
+          },
+          {
+            "term": "interpretability",
+            "plain": "Research into understanding what happens inside a trained model."
+          }
+        ],
+        "next": "What is the alignment problem that these safety methods are trying to solve?"
+      }
     },
     {
       "t": "Mixture_of_experts",
-      "why": "Routing each token to a few specialist sub-networks to scale cheaply."
+      "why": "Routing each token to a few specialist sub-networks to scale cheaply.",
+      "brief": {
+        "hook": "Some of the biggest AI models use only a small slice of their brain for each word, which is how they stay affordable.",
+        "body": [
+          "A mixture of experts, or MoE, is a way of building neural networks where many specialised sub-networks, called experts, sit side by side, and a small router decides which few of them handle each piece of input. Only the chosen experts do any work, so most of the model stays idle for any given token.",
+          "The idea dates to a 1991 paper by Robert Jacobs, Michael Jordan, Steven Nowlan and Geoffrey Hinton. It became important for language models after a 2017 Google paper showed it could scale to very large sizes. A clear example is Mixtral 8x7B, released by the French company Mistral in December 2023. Each layer has eight experts and the router picks two per token. The model holds roughly 47 billion parameters in total but uses only about 13 billion for each token, so it runs at the cost of a much smaller model.",
+          "This matters because it decouples knowledge from cost. A model can store far more learned information without each answer becoming proportionally more expensive. Several leading open models, including DeepSeek's, use this design, and some major closed models are widely believed to as well.",
+          "The counter-intuitive detail is that experts rarely specialise in neat human topics like history or chemistry. They often divide work along less intuitive lines, such as types of word or punctuation. And all experts must still sit in memory, so MoE saves computation more than memory."
+        ],
+        "points": [
+          "A router sends each token to a few expert sub-networks.",
+          "Models gain capacity without proportional increases in computation.",
+          "Experts seldom match neat human subject areas."
+        ],
+        "terms": [
+          {
+            "term": "router",
+            "plain": "A small network that chooses which experts handle each token."
+          },
+          {
+            "term": "expert",
+            "plain": "One of many parallel sub-networks inside the model."
+          }
+        ],
+        "next": "How does mixture of experts fit with scaling laws about model size?"
+      }
     },
     {
       "t": "Computer_vision",
-      "why": "Teaching machines to interpret images and video."
+      "why": "Teaching machines to interpret images and video.",
+      "brief": {
+        "hook": "In 1966 an MIT project hoped to get computers seeing in a single summer; the problem took about half a century to crack properly.",
+        "body": [
+          "Computer vision is the field of AI that teaches machines to interpret images and video: recognising objects, reading text, tracking movement and understanding scenes. Core tasks include classification, saying what is in an image; detection, drawing boxes around each object; and segmentation, labelling every pixel.",
+          "The difficulty was underestimated early. A 1966 MIT project led by Seymour Papert set out to build a significant part of a vision system over one summer. For decades, researchers hand-designed features such as edges and corners, with limited success outside controlled settings. The breakthrough came with convolutional neural networks, which learn their own features from data. After AlexNet's win on the ImageNet benchmark in 2012, accuracy rose quickly, and by 2015 the best systems beat an estimate of human error on that test.",
+          "Computer vision now runs face unlock on phones, reads number plates, helps analyse medical scans, inspects products in factories, and guides driver assistance and self-driving systems. Newer models combine vision with language, so you can ask questions about a photo.",
+          "The counter-intuitive weakness is fragility. Researchers showed that changing pixels in ways invisible to people could make a network misclassify an image, for example labelling a panda as a gibbon with high confidence. These adversarial examples show that machines may see quite differently from us."
+        ],
+        "points": [
+          "Vision tasks include classification, detection and segmentation.",
+          "Learned features from deep networks transformed accuracy after 2012.",
+          "Tiny invisible changes can fool vision systems."
+        ],
+        "terms": [
+          {
+            "term": "segmentation",
+            "plain": "Labelling each pixel of an image with what object it belongs to."
+          },
+          {
+            "term": "adversarial example",
+            "plain": "An input subtly altered to make a model give a wrong answer."
+          }
+        ],
+        "next": "Why is seeing harder than chess for computers? See Moravec's paradox."
+      }
     },
     {
       "t": "Natural_language_processing",
-      "why": "The field of making computers work with human language."
+      "why": "The field of making computers work with human language.",
+      "brief": {
+        "hook": "In 1954 researchers predicted machine translation would be solved within a few years; it took about six decades.",
+        "body": [
+          "Natural language processing, or NLP, is the field of making computers work with human language: translating, summarising, answering questions, detecting sentiment and turning speech into text. Natural language means languages people actually speak, as opposed to programming languages.",
+          "Its history has three broad eras. Early work used hand-written grammar rules and dictionaries. In 1954 the Georgetown and IBM experiment translated around sixty Russian sentences into English, prompting predictions that translation would be solved soon. Progress stalled, and a critical 1966 US government report led to deep funding cuts. From the late 1980s, statistical methods learned patterns from large collections of text, such as parallel translations. From the 2010s, neural networks took over, first with word embeddings and recurrent networks, then with transformers and large language models.",
+          "Today NLP underlies search engines, voice assistants, spam filters, autocomplete, translation apps and chatbots. Large language models have folded many separate NLP tasks into one general system that can be steered with instructions.",
+          "The core difficulty is ambiguity. In I saw her duck, duck could be a bird or an action. Humans resolve such cases using context and world knowledge without noticing. Much of the field's history is the slow discovery of how much hidden knowledge ordinary language relies on."
+        ],
+        "points": [
+          "NLP moved from rules, to statistics, to neural networks.",
+          "Early translation hype led to funding cuts in the 1960s.",
+          "Ambiguity and hidden world knowledge make language hard."
+        ],
+        "terms": [
+          {
+            "term": "sentiment analysis",
+            "plain": "Working out whether text expresses positive, negative or neutral feeling."
+          }
+        ],
+        "next": "How did large language models absorb so many separate NLP tasks?"
+      }
     },
     {
       "t": "Bhashini",
-      "why": "India's national AI mission for translation across Indian languages."
+      "why": "India's national AI mission for translation across Indian languages.",
+      "brief": {
+        "hook": "India has 22 officially recognised languages and hundreds more in daily use; Bhashini aims to let people use digital services in any of them.",
+        "body": [
+          "Bhashini is an Indian government programme to build AI tools for translation and speech across Indian languages. It was launched in 2022 under the Ministry of Electronics and Information Technology as part of the National Language Translation Mission, within the wider Digital India effort.",
+          "The problem it addresses is large. Most online content and many government services are in English or Hindi, yet a large share of Indians are more comfortable in other languages such as Tamil, Bengali, Marathi or Odia. Many Indian languages have relatively little digital text, which makes training good AI models harder. Bhashini funds and collects datasets, including through a crowdsourcing effort called Bhasha Daan where citizens contribute speech and text, and works with academic groups and startups to build models.",
+          "It offers translation, speech-to-text and text-to-speech services that government apps and private developers can plug into, focused on India's 22 scheduled languages, the languages listed in the constitution. The aim is that a farmer could, for example, ask about a government scheme by speaking in their own language and get a spoken answer.",
+          "The counter-intuitive point is that the hardest part is often data rather than algorithms. Modern AI methods work well when trained on large amounts of text, so languages with little digital material need deliberate effort to collect and share it."
+        ],
+        "points": [
+          "Bhashini builds AI translation and speech tools for Indian languages.",
+          "It focuses on India's 22 scheduled languages.",
+          "Collecting data for low-resource languages is a central challenge."
+        ],
+        "terms": [
+          {
+            "term": "scheduled languages",
+            "plain": "The 22 languages listed in the Eighth Schedule of India's constitution."
+          },
+          {
+            "term": "low-resource language",
+            "plain": "A language with little digital text available for training AI."
+          }
+        ],
+        "next": "How do AI models handle languages with very little digital text?"
+      }
     }
   ]
 }

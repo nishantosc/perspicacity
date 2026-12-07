@@ -3,223 +3,1698 @@
   "topics": [
     {
       "t": "Computer_architecture",
-      "why": "How a computer is organised, from instruction set to memory."
+      "why": "How a computer is organised, from instruction set to memory.",
+      "brief": {
+        "hook": "Every computer, from a smartwatch to a supercomputer, answers the same design question: how should a processor, memory and storage talk to each other?",
+        "body": [
+          "Computer architecture is the plan for how a computer is organised. It decides what instructions the processor understands, how memory is arranged, and how data moves between the parts. Think of it as the floor plan of a building rather than the bricks.",
+          "Architects work in layers. At the top is the instruction set, the list of basic commands software can use, such as 'add these two numbers' or 'load this value from memory'. Below that is the microarchitecture, the actual circuits that carry those commands out. Intel and AMD both build chips for the same x86 instruction set, yet their internal designs differ a lot. The same program runs on both because the top layer matches.",
+          "Most of the craft is about trade-offs. Fast memory is expensive and small; cheap memory is slow and large. More cores help some programs and do nothing for others. Every phone or laptop chip is a bundle of choices about speed, power use, heat and cost.",
+          "A counter-intuitive point: the biggest gains in recent decades have often come not from making the processor faster, but from waiting less. A modern processor can do hundreds of simple operations in the time it takes to fetch one value from main memory, so much of a chip is devoted to guessing what data it will need next."
+        ],
+        "points": [
+          "Architecture is the organising plan, not the physical parts.",
+          "The instruction set separates what software sees from how hardware works.",
+          "Much modern design effort goes into hiding slow memory."
+        ],
+        "terms": [
+          {
+            "term": "instruction set",
+            "plain": "The fixed list of basic commands a processor understands."
+          },
+          {
+            "term": "microarchitecture",
+            "plain": "The specific circuit design that carries out those commands."
+          }
+        ],
+        "next": "Why does fetching data from memory take so much longer than doing arithmetic on it?"
+      }
     },
     {
       "t": "Von_Neumann_architecture",
-      "why": "Stored programs: the design nearly every computer still follows."
+      "why": "Stored programs: the design nearly every computer still follows.",
+      "brief": {
+        "hook": "In 1945 a short draft report described a computer that keeps its program in the same memory as its data, and almost every computer since has followed it.",
+        "body": [
+          "The von Neumann architecture is a way of building a computer with four main parts: a processing unit that does arithmetic, a control unit that steps through instructions, a memory, and input and output. Its key idea is that the program itself is stored in memory, as numbers, alongside the data it works on.",
+          "Before this, machines like ENIAC were programmed by rewiring cables and setting switches, which could take days. With a stored program, changing what the computer does means loading different numbers into memory. The idea was written up by John von Neumann in 1945 in the 'First Draft of a Report on the EDVAC', drawing on work by the ENIAC team, especially J. Presper Eckert and John Mauchly. Who deserves credit is still argued about.",
+          "Storing programs as data made software possible as we know it. Compilers, operating systems and app downloads all depend on a program being something you can read, copy and modify like any other data.",
+          "The design has a famous weak spot, called the von Neumann bottleneck. Instructions and data share one path to memory, so the processor often sits idle waiting. Much of modern chip design, including caches, exists to soften this limit. Some chips use a 'Harvard' design with separate paths for instructions and data, but usually only deep inside the processor."
+        ],
+        "points": [
+          "Programs live in memory as data, so they can be loaded and changed.",
+          "This replaced rewiring machines by hand for every new task.",
+          "A shared path to memory creates the von Neumann bottleneck."
+        ],
+        "terms": [
+          {
+            "term": "stored program",
+            "plain": "Keeping a computer's instructions in its memory, like ordinary data."
+          },
+          {
+            "term": "bottleneck",
+            "plain": "A narrow point that limits how fast everything else can go."
+          }
+        ],
+        "next": "How do caches try to get around the von Neumann bottleneck?"
+      }
     },
     {
       "t": "Turing_machine",
-      "why": "The abstract model that defines what computation is."
+      "why": "The abstract model that defines what computation is.",
+      "brief": {
+        "hook": "Alan Turing imagined a machine with just a tape, a pencil-like head and a short rulebook, and showed it could compute anything computable.",
+        "body": [
+          "A Turing machine is an imaginary device, not a real one. It has an endless tape divided into squares, a head that reads and writes one symbol at a time, and a small table of rules. Each rule says: if you are in this state and see this symbol, write a symbol, move left or right, and switch to a new state.",
+          "Alan Turing described it in a 1936 paper, when he was in his early twenties, to answer a question in mathematical logic: is there a mechanical method that can decide whether any statement is provable? To answer it he first had to pin down what 'mechanical method' means. His machine was that definition.",
+          "The big result is that this simple model is as powerful as any computer ever built. A laptop is far faster and more convenient, but it cannot solve any problem a Turing machine cannot, given enough time and tape. The widely accepted claim that Turing machines capture everything that can be computed is called the Church-Turing thesis.",
+          "Turing also described a universal machine: one Turing machine that can read a description of any other and imitate it. That is the idea behind a general-purpose computer running many programs. Surprisingly, very simple rule systems, including some cellular automata and even card games like Magic: The Gathering, have been shown to be just as powerful."
+        ],
+        "points": [
+          "A tape, a head and a rule table define computation itself.",
+          "Any real computer can do no more than a Turing machine.",
+          "A universal machine can simulate any other: the seed of software."
+        ],
+        "terms": [
+          {
+            "term": "state",
+            "plain": "Which step of its rulebook the machine is currently following."
+          },
+          {
+            "term": "Church-Turing thesis",
+            "plain": "The idea that Turing machines can compute anything that is computable at all."
+          }
+        ],
+        "next": "If Turing machines can compute so much, what can they never compute?"
+      }
     },
     {
       "t": "Halting_problem",
-      "why": "A proof that some questions no program can answer."
+      "why": "A proof that some questions no program can answer.",
+      "brief": {
+        "hook": "There is a simple yes or no question about programs that no program, however clever, can ever answer correctly for every case.",
+        "body": [
+          "The halting problem asks: given any program and its input, will the program eventually stop, or run forever? It sounds like something a good enough tool could check. Alan Turing proved in 1936 that no general method can answer it for all programs.",
+          "The proof is a clever trap. Suppose someone builds a checker that always correctly predicts whether a program halts. Now write a contrary program that asks the checker about itself, then does the opposite: if the checker says 'you will halt', it loops forever, and if the checker says 'you will loop', it stops. Whatever the checker predicts is wrong. So the perfect checker cannot exist.",
+          "This matters in practice. It means no tool can perfectly find every bug, every infinite loop or every piece of malware. A related result, Rice's theorem, says almost any interesting question about what a program does is undecidable in general. Real tools still work well by being approximate: they may say 'not sure' or raise false alarms.",
+          "A striking example is the busy beaver problem: among tiny Turing machines with a few states, which one runs longest before halting? For five states, the answer of 47,176,870 steps was only confirmed in 2024 by an online collaboration. For six states the answer is believed to be unknowable in practice, partly because it touches unsolved maths problems."
+        ],
+        "points": [
+          "No program can decide, for every program, whether it will stop.",
+          "The proof feeds a supposed checker a program that contradicts it.",
+          "Bug finders must be approximate because of this limit."
+        ],
+        "terms": [
+          {
+            "term": "undecidable",
+            "plain": "No method can always give the correct yes or no answer."
+          },
+          {
+            "term": "halt",
+            "plain": "Finish running and stop, rather than looping forever."
+          }
+        ],
+        "next": "How do real code-checking tools stay useful despite this limit?"
+      }
     },
     {
       "t": "Boolean_algebra",
-      "why": "The logic of true and false that circuits implement."
+      "why": "The logic of true and false that circuits implement.",
+      "brief": {
+        "hook": "A self-taught English mathematician turned logic into algebra in the 1840s, and nearly a century later it became the language of every computer chip.",
+        "body": [
+          "Boolean algebra is maths with only two values: true and false, often written 1 and 0. Instead of adding and multiplying, you combine values with three basic operations. AND is true only if both inputs are true. OR is true if at least one is. NOT flips a value.",
+          "George Boole published these ideas in 1847 and expanded them in 1854 in 'The Laws of Thought'. He wanted to treat reasoning like arithmetic. A statement such as 'it is raining AND I have no umbrella' can be written as a formula and simplified with rules, much like school algebra.",
+          "Boole died in 1864 and never saw his work used in machines. In 1937 Claude Shannon, then a master's student at MIT, showed that electrical switches wired in series behave like AND, and switches wired in parallel behave like OR. That meant any logical formula could be built as a circuit, and circuits could be simplified using Boole's rules. Every processor today is, at heart, a huge Boolean formula made of transistors.",
+          "Some rules look strange next to ordinary arithmetic. In Boolean algebra, 1 OR 1 equals 1, not 2. Another rule, De Morgan's law, says 'NOT (A AND B)' is the same as '(NOT A) OR (NOT B)'. Chip designers use tricks like this to rebuild circuits from fewer or cheaper parts."
+        ],
+        "points": [
+          "Logic becomes algebra with just two values, true and false.",
+          "Shannon linked Boole's rules to electrical switching circuits in 1937.",
+          "Every digital circuit is a physical Boolean formula."
+        ],
+        "terms": [
+          {
+            "term": "AND, OR, NOT",
+            "plain": "The three basic ways to combine or flip true and false values."
+          },
+          {
+            "term": "De Morgan's law",
+            "plain": "A rule for swapping AND and OR when you negate an expression."
+          }
+        ],
+        "next": "How are AND, OR and NOT actually built out of transistors?"
+      }
     },
     {
       "t": "Logic_gate",
-      "why": "AND, OR, NOT: the physical building blocks of computing."
+      "why": "AND, OR, NOT: the physical building blocks of computing.",
+      "brief": {
+        "hook": "Billions of tiny circuits that each answer a yes or no question are all that stand between your keystrokes and a working computer.",
+        "body": [
+          "A logic gate is a small circuit that takes one or more inputs, each either on or off, and produces an output by a fixed rule. An AND gate outputs on only if all inputs are on. An OR gate outputs on if any input is on. A NOT gate, also called an inverter, flips its input.",
+          "Gates are built from transistors acting as switches. In the common CMOS style used in nearly all chips, a two-input NAND gate (NOT AND) takes just four transistors. Combine gates and you get useful parts. A handful of gates makes an adder that sums two binary digits. Chain adders together and you can add large numbers. Add gates that remember a value and you get memory.",
+          "Gates are the bridge between abstract logic and physical hardware. Designers write descriptions of what a chip should do, and software tools turn that into millions or billions of gates, then into a layout of transistors on silicon.",
+          "A surprising fact is that you only need one kind of gate. NAND on its own, or NOR on its own, can be combined to build every other gate and therefore any digital circuit. The Apollo Guidance Computer that flew to the Moon was built almost entirely from chips containing a single type of NOR gate, which simplified manufacturing and testing."
+        ],
+        "points": [
+          "Gates turn on/off inputs into an output using a fixed rule.",
+          "Combining gates builds adders, memory and eventually whole processors.",
+          "NAND or NOR alone is enough to build any digital circuit."
+        ],
+        "terms": [
+          {
+            "term": "binary",
+            "plain": "Counting with only two digits, 0 and 1."
+          },
+          {
+            "term": "CMOS",
+            "plain": "The standard way of building chips from paired transistors that saves power."
+          },
+          {
+            "term": "NAND",
+            "plain": "A gate that outputs off only when all inputs are on."
+          }
+        ],
+        "next": "How does a circuit made of gates remember a value once the input changes?"
+      }
     },
     {
       "t": "Transistor",
-      "why": "The switch behind all modern electronics."
+      "why": "The switch behind all modern electronics.",
+      "brief": {
+        "hook": "Humans have made more transistors than any other manufactured object, and almost all of them are hidden inside chips too small to see.",
+        "body": [
+          "A transistor is a tiny electronic switch, or amplifier, controlled by electricity. A small voltage on one terminal decides whether current can flow between two others. In computers it is used as an on/off switch, and on and off become the 1s and 0s of digital logic.",
+          "The first transistor was demonstrated at Bell Labs in December 1947 by John Bardeen and Walter Brattain, with William Shockley soon designing an improved version. The three shared the 1956 Nobel Prize in Physics. It replaced the vacuum tube, a glass bulb that was large, hot, power hungry and prone to burning out.",
+          "The version that took over is the MOSFET, developed at Bell Labs in 1959 by Mohamed Atalla and Dawon Kahng. It is flat and can be printed onto silicon in enormous numbers, which is what made modern chips possible. A current phone processor holds billions of them, each only tens of nanometres across.",
+          "Transistors work because of semiconductors, materials like silicon whose ability to carry current can be precisely tuned by adding tiny amounts of other elements. The total number of transistors ever made is estimated in the sextillions, almost all produced in the last few decades."
+        ],
+        "points": [
+          "A transistor is an electrically controlled switch.",
+          "It replaced bulky, unreliable vacuum tubes from the 1950s onward.",
+          "The flat MOSFET design lets billions fit on one chip."
+        ],
+        "terms": [
+          {
+            "term": "semiconductor",
+            "plain": "A material whose electrical conductivity can be precisely controlled, like silicon."
+          },
+          {
+            "term": "MOSFET",
+            "plain": "The flat transistor type used in nearly every modern chip."
+          },
+          {
+            "term": "vacuum tube",
+            "plain": "An older glass-bulb switch that transistors replaced."
+          }
+        ],
+        "next": "How do you place billions of transistors onto a chip the size of a fingernail?"
+      }
     },
     {
       "t": "Integrated_circuit",
-      "why": "Putting many transistors on one chip changed everything."
+      "why": "Putting many transistors on one chip changed everything.",
+      "brief": {
+        "hook": "In the late 1950s two engineers had the same idea: stop wiring parts together by hand and build the whole circuit in one piece of material.",
+        "body": [
+          "An integrated circuit, or chip, is a complete electronic circuit made on a single small piece of semiconductor, usually silicon. Transistors, resistors and the wires between them are all formed together in the same block, rather than soldered as separate parts.",
+          "Jack Kilby built the first working example at Texas Instruments in 1958, using germanium. Months later Robert Noyce at Fairchild Semiconductor designed a silicon version using a flat 'planar' process that could be mass produced. Noyce's approach became the industry standard, and he later co-founded Intel. Kilby received the Nobel Prize in Physics in 2000; Noyce had died in 1990.",
+          "Before chips, electronics were limited by the 'tyranny of numbers': each extra part meant more hand wiring and more joints that could fail. Integrated circuits removed that problem. Early chips held a few transistors. The Intel 4004 of 1971 held about 2,300. Large chips today hold tens of billions, all made at once in the same process.",
+          "A counter-intuitive feature is that adding transistors to a chip barely changes the cost of making it. The price depends mostly on the area of silicon and the manufacturing steps. So as transistors shrank, each one became almost free, which is why electronics got cheaper while getting more powerful."
+        ],
+        "points": [
+          "A whole circuit is made at once on one piece of silicon.",
+          "Kilby and Noyce invented it independently in 1958 and 1959.",
+          "Cost depends on chip area, so shrinking transistors made them cheap."
+        ],
+        "terms": [
+          {
+            "term": "chip",
+            "plain": "Everyday name for an integrated circuit."
+          },
+          {
+            "term": "planar process",
+            "plain": "Building circuits in flat layers on silicon so they can be mass produced."
+          }
+        ],
+        "next": "Why did the number of transistors per chip keep doubling for so long?"
+      }
     },
     {
       "t": "Moore's_law",
-      "why": "The doubling of transistors that drove 50 years of progress."
+      "why": "The doubling of transistors that drove 50 years of progress.",
+      "brief": {
+        "hook": "A 1965 magazine prediction about chip parts became a target the whole industry chased for half a century.",
+        "body": [
+          "Moore's law is the observation that the number of transistors on a chip doubles roughly every two years. It is not a law of physics. It is a trend that held for a very long time, partly because companies planned around it.",
+          "Gordon Moore, then at Fairchild Semiconductor and later a co-founder of Intel, wrote a short article in 1965 noting that the number of components on a chip had been doubling every year. In 1975 he revised the pace to about every two years. The name 'Moore's law' was popularised by the engineer Carver Mead.",
+          "The effect of steady doubling is enormous. Twenty-five doublings, about fifty years, multiplies by over thirty million. That is roughly the distance from the 2,300 transistors of the 1971 Intel 4004 to the tens of billions on large chips today. It explains why a cheap phone now outperforms a 1990s supercomputer.",
+          "The surprising part is how it was kept going. The industry wrote shared roadmaps listing what each generation must achieve, and suppliers built tools to match, so the prediction partly fulfilled itself. Around the mid-2000s a related trend broke: chips could no longer get faster just by raising clock speed without overheating, which is why processors gained more cores instead. Transistor counts kept rising, but more slowly and at much higher cost."
+        ],
+        "points": [
+          "Transistor counts doubled about every two years for decades.",
+          "It is an industry trend and target, not a natural law.",
+          "Clock speeds stalled in the 2000s, so chips added cores instead."
+        ],
+        "terms": [
+          {
+            "term": "clock speed",
+            "plain": "How many basic steps per second a processor takes."
+          },
+          {
+            "term": "core",
+            "plain": "One independent processing unit inside a chip."
+          }
+        ],
+        "next": "If clock speeds stopped rising, why can't we just keep adding more cores?"
+      }
     },
     {
       "t": "Central_processing_unit",
-      "why": "The part that fetches, decodes and executes instructions."
+      "why": "The part that fetches, decodes and executes instructions.",
+      "brief": {
+        "hook": "The chip at the heart of your computer does one simple loop, billions of times a second: fetch an instruction, work out what it means, do it.",
+        "body": [
+          "The central processing unit, or CPU, is the part of a computer that runs programs. It reads instructions from memory and carries them out, one tiny step at a time: add two numbers, compare two values, jump to a different instruction, copy data.",
+          "Its basic routine is called the fetch, decode, execute cycle. It fetches the next instruction from memory, decodes it to see what operation is needed, then executes it using parts such as the arithmetic logic unit. A clock ticks to keep everything in step. The first single-chip CPU, the Intel 4004 of 1971, ran at under one megahertz. Modern CPUs run at several gigahertz, billions of ticks per second, and finish several instructions per tick.",
+          "The CPU is general purpose. It is not the fastest at any single job, but it can run any program. Specialised chips like graphics processors are faster at narrow tasks, yet they still rely on a CPU to coordinate.",
+          "Modern CPUs quietly break the simple picture. They guess which way a program will branch, run instructions ahead of time, and do them out of order, then tidy up so the result looks sequential. In 2018 researchers revealed the Spectre and Meltdown attacks, which showed that this guessing could leak secret data, and fixing them cost some speed."
+        ],
+        "points": [
+          "A CPU repeats fetch, decode, execute billions of times per second.",
+          "It is general purpose and coordinates more specialised chips.",
+          "Modern CPUs guess ahead and run instructions out of order."
+        ],
+        "terms": [
+          {
+            "term": "gigahertz",
+            "plain": "A billion clock ticks per second."
+          },
+          {
+            "term": "arithmetic logic unit",
+            "plain": "The part of a CPU that does maths and comparisons."
+          }
+        ],
+        "next": "How do CPUs overlap many instructions at once through pipelining?"
+      }
     },
     {
       "t": "Instruction_set_architecture",
-      "why": "The contract between hardware and software."
+      "why": "The contract between hardware and software.",
+      "brief": {
+        "hook": "Software written for an Intel chip in the 1980s can often still run today, because of a promise called the instruction set architecture.",
+        "body": [
+          "An instruction set architecture, or ISA, is the agreed list of instructions a processor understands and exactly what each does. It also defines things like how many registers there are and how memory addresses work. It is a contract: software is written to the ISA, and any chip that honours it can run that software.",
+          "This lets hardware and software change separately. IBM made the idea famous in 1964 with its System/360, a family of computers at different prices and speeds that all ran the same programs. Today the x86 ISA, which began with Intel's 8086 in 1978, is used by both Intel and AMD, while ARM dominates phones and RISC-V is an open alternative.",
+          "The ISA matters because switching is costly. Programs are compiled into the instructions of one ISA, so moving to another means recompiling or translating everything. When Apple moved its Macs from Intel to its own ARM chips in 2020, it shipped a translator, Rosetta 2, so old apps would still work.",
+          "A surprise is that the ISA is often a front. Modern x86 chips translate their complex instructions into simpler internal steps called micro-operations before running them. So what software sees and what the hardware actually does can be quite different."
+        ],
+        "points": [
+          "The ISA is the contract between software and processor hardware.",
+          "It lets different chips run the same programs.",
+          "Changing ISA means recompiling or translating existing software."
+        ],
+        "terms": [
+          {
+            "term": "register",
+            "plain": "A tiny, very fast storage slot inside the processor."
+          },
+          {
+            "term": "x86",
+            "plain": "The instruction set used by most Intel and AMD PC chips."
+          },
+          {
+            "term": "micro-operation",
+            "plain": "A simpler internal step a chip breaks bigger instructions into."
+          }
+        ],
+        "next": "Why did simpler instruction sets like RISC win in phones?"
+      }
     },
     {
       "t": "Reduced_instruction_set_computer",
-      "why": "The simpler-instruction philosophy behind ARM and RISC-V."
+      "why": "The simpler-instruction philosophy behind ARM and RISC-V.",
+      "brief": {
+        "hook": "In the early 1980s a few researchers argued that processors would run faster if they understood fewer, simpler instructions, and they turned out to be right.",
+        "body": [
+          "RISC stands for reduced instruction set computer. It is a design philosophy: give the processor a small set of simple, uniform instructions that each do one basic thing quickly, and let the compiler combine them for complex tasks. The opposite style, later called CISC, offered many elaborate instructions that each did a lot.",
+          "The idea grew from three projects: John Cocke's IBM 801 in the late 1970s, David Patterson's RISC project at Berkeley, and John Hennessy's MIPS project at Stanford. Studies showed that compilers rarely used the fancy instructions anyway. Simple instructions of the same length are easier to overlap in a pipeline, so the chip can finish roughly one instruction every clock tick. Typical RISC rules also say that only special load and store instructions touch memory; everything else works on fast registers.",
+          "RISC won in many places. ARM chips in nearly all phones follow it, as does the open RISC-V standard. Hennessy and Patterson shared the 2017 Turing Award for their work on RISC, and their textbooks trained generations of chip designers.",
+          "The twist is that the old rival adopted the idea quietly. Modern x86 chips from Intel and AMD still accept complex instructions, but inside they break them into simple RISC-like steps. So the debate ended less with a winner and more with a blend."
+        ],
+        "points": [
+          "Fewer, simpler instructions make processors easier to speed up.",
+          "Compilers, not hardware, handle combining steps into complex work.",
+          "Modern x86 chips are RISC-like on the inside."
+        ],
+        "terms": [
+          {
+            "term": "CISC",
+            "plain": "Complex instruction set computer: many powerful, varied instructions."
+          },
+          {
+            "term": "load and store",
+            "plain": "Instructions that move data between memory and registers."
+          }
+        ],
+        "next": "How did a small British company's RISC design end up in billions of phones?"
+      }
     },
     {
       "t": "ARM_architecture_family",
-      "why": "The chip design in nearly every phone on earth."
+      "why": "The chip design in nearly every phone on earth.",
+      "brief": {
+        "hook": "A processor designed in the 1980s for a British home computer now sits inside almost every smartphone, and the company behind it does not make chips.",
+        "body": [
+          "ARM is a family of RISC processor designs and instruction sets. ARM chips are known for doing useful work with very little power, which is why they dominate phones, tablets, smartwatches and many embedded devices such as car systems and routers.",
+          "The first ARM chip was designed at Acorn Computers in Cambridge, England, by a small team led by Sophie Wilson and Steve Furber, and worked in 1985. In 1990 the design team was spun out as Advanced RISC Machines, a joint venture with Apple and the chip maker VLSI Technology. Apple's Newton handheld was an early customer.",
+          "ARM's business model is unusual. It does not manufacture chips. It licenses its designs and instruction set to other companies, such as Apple, Qualcomm, Samsung and MediaTek, who build their own chips and pay royalties. This let ARM spread to hundreds of billions of devices. Apple moved its Mac computers from Intel to its own ARM-based chips starting in 2020, and ARM designs are now common in data centres too.",
+          "The low power was partly a happy accident. According to its designers, when the first ARM chip was tested, it kept running even though its power supply was not connected, drawing enough current through its input signals alone. That efficiency later became exactly what battery-powered devices needed."
+        ],
+        "points": [
+          "ARM designs dominate phones because they use little power.",
+          "ARM licenses designs; other companies build the actual chips.",
+          "It began at Acorn Computers in Cambridge in the 1980s."
+        ],
+        "terms": [
+          {
+            "term": "license",
+            "plain": "Paid permission to use someone else's design."
+          },
+          {
+            "term": "royalty",
+            "plain": "A small fee paid for every unit sold using the design."
+          },
+          {
+            "term": "embedded device",
+            "plain": "A gadget with a hidden computer inside, like a router or car."
+          }
+        ],
+        "next": "What would an instruction set look like if nobody owned it at all?"
+      }
     },
     {
       "t": "RISC-V",
-      "why": "An open instruction set anyone can build on, including India's Shakti chips."
+      "why": "An open instruction set anyone can build on, including India's Shakti chips.",
+      "brief": {
+        "hook": "Anyone can build a processor on RISC-V without asking permission or paying a fee, and that openness is changing who gets to design chips.",
+        "body": [
+          "RISC-V (pronounced 'risk five') is an instruction set architecture, the list of commands a processor understands, that is open and free to use. Most instruction sets, like x86 and ARM, are owned by companies that control who can use them. RISC-V is published openly, so any company, university or country can design chips for it.",
+          "It began in 2010 at the University of California, Berkeley, as a clean, simple instruction set for teaching and research, led by Krste Asanović with David Patterson and students. It is modular: a small base set of instructions, plus optional extensions for things like floating-point maths or vector processing. A tiny sensor chip can use just the base; a server chip can add many extensions. The standard is managed by a non-profit, RISC-V International, which moved its base to Switzerland in 2020.",
+          "Openness lowers the barrier to entry and reduces dependence on foreign licences. In India, IIT Madras developed the Shakti family of RISC-V processors, and the government has backed RISC-V as part of its chip design plans. Many companies use RISC-V cores quietly inside larger chips, for example as controllers in storage drives.",
+          "A common misunderstanding is that RISC-V chips are free. Only the instruction set is free. Designing, verifying and manufacturing a good processor still costs a great deal, and individual designs can be proprietary."
+        ],
+        "points": [
+          "RISC-V is an open instruction set anyone can use without fees.",
+          "It is modular: a small core plus optional extensions.",
+          "Open specification does not mean the chips themselves are free."
+        ],
+        "terms": [
+          {
+            "term": "instruction set",
+            "plain": "The list of basic commands a processor understands."
+          },
+          {
+            "term": "proprietary",
+            "plain": "Owned by a company and not freely shared."
+          },
+          {
+            "term": "extension",
+            "plain": "An optional add-on group of instructions for specific jobs."
+          }
+        ],
+        "next": "How does a processor overlap the steps of many instructions to run faster?"
+      }
     },
     {
       "t": "Instruction_pipelining",
-      "why": "Overlapping instruction steps to go faster."
+      "why": "Overlapping instruction steps to go faster.",
+      "brief": {
+        "hook": "A processor works like a laundry with a washer, dryer and folding table all busy at once, instead of finishing one load before starting the next.",
+        "body": [
+          "Pipelining is a way of making a processor faster by overlapping the steps of different instructions. Running one instruction involves several stages, such as fetching it from memory, decoding it, executing it and writing the result. Without pipelining, the processor finishes all stages of one instruction before starting the next.",
+          "With pipelining, each stage works on a different instruction at the same time. While instruction three is executing, instruction four is being decoded and instruction five is being fetched. A classic five-stage design can approach one finished instruction per clock tick, even though each instruction still takes five ticks from start to end. It is the same trick as a factory assembly line.",
+          "Pipelines run into trouble called hazards. If one instruction needs a result that the previous one has not produced yet, the pipeline must wait or use a shortcut. The worst problem is a branch, an 'if' in the program: the processor does not know which instruction comes next until the condition is worked out. Modern chips use branch prediction to guess, and are right most of the time.",
+          "Longer pipelines are not always better. Intel's Pentium 4 used a very deep pipeline of 20 or more stages to reach high clock speeds, but each wrong guess threw away a lot of work, and it ran hot. Later designs went back to shorter pipelines."
+        ],
+        "points": [
+          "Pipelining overlaps the stages of many instructions, like an assembly line.",
+          "Hazards and branches force the pipeline to stall or guess.",
+          "Deeper pipelines raise clock speed but punish wrong guesses."
+        ],
+        "terms": [
+          {
+            "term": "hazard",
+            "plain": "A situation where the next instruction cannot safely proceed yet."
+          },
+          {
+            "term": "branch prediction",
+            "plain": "The processor guessing which way an 'if' will go."
+          }
+        ],
+        "next": "Why does the processor spend so much effort avoiding trips to main memory?"
+      }
     },
     {
       "t": "CPU_cache",
-      "why": "Small fast memory that hides how slow RAM is."
+      "why": "Small fast memory that hides how slow RAM is.",
+      "brief": {
+        "hook": "Your processor keeps a tiny, very fast notebook of recently used data, because going to main memory is like walking to a library across town.",
+        "body": [
+          "A CPU cache is a small amount of very fast memory built onto the processor chip. It holds copies of data and instructions from main memory that the processor has used recently or is likely to need soon. Most chips have several levels: a tiny, fastest L1 cache per core, a larger L2, and often a shared L3.",
+          "The gap it bridges is huge. Reading from L1 cache takes around a nanosecond. Reading from main memory can take around a hundred nanoseconds, during which a modern core could have done hundreds of operations. If the data is in the cache, it is a 'hit'. If not, a 'miss', and the processor waits.",
+          "Caches work because programs are predictable. They tend to reuse the same data soon (temporal locality) and to use data stored next to what they just used (spatial locality). So the cache fetches memory in small blocks called cache lines, often 64 bytes. Hit rates of over 90 percent are common, which makes memory seem much faster than it really is.",
+          "This has a practical surprise for programmers. Two programs doing the same arithmetic can differ in speed several times over just because of the order they read data. Walking through a grid row by row, matching how it is stored, is often much faster than going column by column."
+        ],
+        "points": [
+          "Caches keep recently used data close to the processor.",
+          "They work because programs reuse nearby and recent data.",
+          "Data access order can change program speed several times over."
+        ],
+        "terms": [
+          {
+            "term": "cache hit / miss",
+            "plain": "Whether the needed data was already in the cache or not."
+          },
+          {
+            "term": "locality",
+            "plain": "Programs' habit of reusing recent and nearby data."
+          },
+          {
+            "term": "nanosecond",
+            "plain": "One billionth of a second."
+          }
+        ],
+        "next": "How does the cache fit into the wider ladder of memory, from registers to disks?"
+      }
     },
     {
       "t": "Memory_hierarchy",
-      "why": "Registers to disk: the speed versus size trade-off."
+      "why": "Registers to disk: the speed versus size trade-off.",
+      "brief": {
+        "hook": "If reading a processor register took one second, fetching from a hard disk would take months, which is why computers stack many kinds of memory.",
+        "body": [
+          "The memory hierarchy is the layered set of storage in a computer, arranged from fastest and smallest to slowest and largest. At the top are registers inside the processor, then several levels of cache, then main memory (RAM), then solid-state drives or hard disks, and finally archives such as tape.",
+          "The speed gaps are enormous. Rough typical figures: an L1 cache read takes about one nanosecond, a RAM read about 100 nanoseconds, a solid-state drive read about 100 microseconds, and a spinning hard disk seek about 10 milliseconds. Scale one nanosecond up to one second, and RAM takes under two minutes, an SSD over a day, and a hard disk around four months.",
+          "No single technology is fast, large, cheap and permanent all at once. Fast memory costs more per byte and uses more power, while cheap storage is slow. The hierarchy gives the illusion of memory that is both large and fast, by keeping the data in current use near the top and moving it automatically between levels.",
+          "A counter-intuitive detail is that the oldest technology is still at the bottom. Magnetic tape, much like the reels in old films, is still widely used for long-term archives by large cloud providers and research centres, because it is cheap, holds a lot, and uses no power when sitting on a shelf."
+        ],
+        "points": [
+          "Storage is layered from fast and small to slow and large.",
+          "Speed gaps between layers span about a million times or more.",
+          "Moving data between layers creates the illusion of fast, big memory."
+        ],
+        "terms": [
+          {
+            "term": "RAM",
+            "plain": "Main working memory; fast but forgets everything when power is off."
+          },
+          {
+            "term": "SSD",
+            "plain": "Solid-state drive: storage using flash chips, no moving parts."
+          }
+        ],
+        "next": "Why does main memory forget everything when the power goes off?"
+      }
     },
     {
       "t": "Dynamic_random-access_memory",
-      "why": "The main memory in every computer, stored as leaking charge."
+      "why": "The main memory in every computer, stored as leaking charge.",
+      "brief": {
+        "hook": "The main memory in your computer stores each bit as a tiny charge that leaks away, so it must be refreshed thousands of times a minute.",
+        "body": [
+          "Dynamic random-access memory, or DRAM, is the type of memory used as main memory in computers and phones. 'Random access' means any location can be read in about the same time. 'Dynamic' means the data fades unless it is constantly refreshed.",
+          "Each bit is stored in a cell made of one transistor and one tiny capacitor, a component that holds electric charge. A charged capacitor means 1, an empty one means 0. This simple cell was invented by Robert Dennard at IBM in the late 1960s, and Intel's 1103 chip of 1970 was the first commercially successful DRAM. Because the charge leaks, the memory chip re-reads and rewrites every cell, typically at least every 64 milliseconds.",
+          "DRAM matters because its one-transistor cell is tiny, so a chip can pack billions of bits cheaply. The faster alternative, SRAM, used in caches, needs about six transistors per bit. DRAM loses everything when power is off, which is why you must save work to storage.",
+          "Packing cells so tightly has a strange side effect. In 2014 researchers showed 'Rowhammer': reading one row of memory very rapidly can disturb the charge in neighbouring rows and flip their bits. Attackers later used this to break security protections, purely by reading memory in a particular pattern."
+        ],
+        "points": [
+          "DRAM stores each bit as charge in a tiny capacitor.",
+          "The charge leaks, so cells must be refreshed constantly.",
+          "Dense cells make DRAM cheap but open odd attacks like Rowhammer."
+        ],
+        "terms": [
+          {
+            "term": "capacitor",
+            "plain": "A tiny component that stores electric charge, like a small bucket."
+          },
+          {
+            "term": "refresh",
+            "plain": "Re-reading and rewriting memory cells before their charge fades."
+          },
+          {
+            "term": "SRAM",
+            "plain": "Faster, bulkier memory that does not need refreshing; used in caches."
+          }
+        ],
+        "next": "How does flash memory keep data with the power off?"
+      }
     },
     {
       "t": "Flash_memory",
-      "why": "How SSDs and phones store data without power."
+      "why": "How SSDs and phones store data without power.",
+      "brief": {
+        "hook": "Every photo on your phone is stored as electrons trapped behind an insulating wall, and they stay there for years without any power.",
+        "body": [
+          "Flash memory is a type of storage that keeps data when the power is off. It is used in phones, USB sticks, memory cards and solid-state drives (SSDs). It has no moving parts, unlike a spinning hard disk.",
+          "Each cell is a transistor with an extra 'floating gate' or similar trap, surrounded by insulation. Applying a high voltage pushes electrons into the trap, and they stay there. The trapped charge changes how the transistor behaves, which can be read as a stored value. Modern cells store several bits each by using several charge levels, and chips stack cells in a hundred or more layers to increase capacity.",
+          "Flash was invented by Fujio Masuoka at Toshiba in the early 1980s. The name reportedly came from a colleague, because erasing a whole block at once reminded him of a camera flash. Cheap flash made SSDs common from the 2010s, making computers boot and load much faster than with hard disks.",
+          "Flash has an odd weakness: it wears out. Each erase slightly damages the insulation, so a cell survives only a limited number of writes. You also cannot overwrite a single spot; you must erase a whole block first. Drives hide this with a controller that spreads writes evenly, called wear levelling, so most users never notice."
+        ],
+        "points": [
+          "Flash stores bits as trapped electrons, so it needs no power.",
+          "Cells wear out after many erase and write cycles.",
+          "Controllers spread writes evenly to hide the wear."
+        ],
+        "terms": [
+          {
+            "term": "floating gate",
+            "plain": "An insulated layer in a transistor that traps electrons."
+          },
+          {
+            "term": "wear levelling",
+            "plain": "Spreading writes across all cells so none wear out early."
+          }
+        ],
+        "next": "What software decides which program gets to use the processor, memory and storage?"
+      }
     },
     {
       "t": "Operating_system",
-      "why": "The software that manages hardware and runs everything else."
+      "why": "The software that manages hardware and runs everything else.",
+      "brief": {
+        "hook": "Every app on your phone believes it has the machine to itself; the operating system is the referee making that illusion work.",
+        "body": [
+          "An operating system, or OS, is the software that manages a computer's hardware and provides services for other programs. Windows, macOS, Linux, Android and iOS are all operating systems. Without one, every app would have to know how to talk directly to the disk, screen, keyboard and network card.",
+          "The OS does a few big jobs. It shares the processor among many programs by switching between them many times a second. It gives each program its own private memory. It turns raw disk blocks into files and folders. It controls devices through small programs called drivers. And it enforces security, so one app cannot read another's data without permission.",
+          "When you save a document, the app does not write to the disk itself. It asks the OS through a system call, a formal request. The OS checks permissions, finds space, talks to the drive and reports back. This layering is why the same app can run on very different hardware.",
+          "Early computers had no operating system at all. In the 1950s, human operators loaded each job by hand, often from punched cards, and the machine sat idle in between. The first operating systems were written largely to automate the operator's work, which is where the name comes from."
+        ],
+        "points": [
+          "The OS shares hardware safely among many programs.",
+          "Apps request services from the OS through system calls.",
+          "It replaced human operators who loaded jobs by hand."
+        ],
+        "terms": [
+          {
+            "term": "driver",
+            "plain": "Software that lets the OS control a specific device."
+          },
+          {
+            "term": "system call",
+            "plain": "A program's formal request asking the OS to do something."
+          }
+        ],
+        "next": "Which 1970s operating system shaped the ideas behind most of today's systems?"
+      }
     },
     {
       "t": "Unix",
-      "why": "The 1970s OS whose ideas still shape every system."
+      "why": "The 1970s OS whose ideas still shape every system.",
+      "brief": {
+        "hook": "Two researchers at Bell Labs built an operating system on a spare minicomputer in 1969, and its ideas now run inside Macs, iPhones and Android phones.",
+        "body": [
+          "Unix is an operating system first developed at Bell Labs in 1969 by Ken Thompson and Dennis Ritchie, with colleagues. It started on a small, little-used PDP-7 computer after Bell Labs withdrew from a larger joint project called Multics.",
+          "Unix introduced ideas that are now standard. Everything, including devices, is treated as a file. Programs are small tools that each do one job well. Pipes, suggested by Doug McIlroy, let you connect tools so the output of one becomes the input of the next, for example listing files and then counting them in one line. In 1973 Unix was largely rewritten in the new C language, which made it much easier to move to different computers.",
+          "Because AT&T, Bell Labs' owner, was restricted from selling computer products at the time, Unix was licensed cheaply to universities. Students learned on it, and the University of California, Berkeley, produced its own version, BSD. Its descendants and look-alikes are everywhere: macOS and iOS trace back to BSD, and Linux was written to behave like Unix.",
+          "A quirk from Unix shapes almost every computer today. Unix measures time as the number of seconds since midnight UTC on 1 January 1970. That 'Unix epoch' is still the reference point for clocks in most systems, and it is the source of the Year 2038 problem."
+        ],
+        "points": [
+          "Unix was built at Bell Labs from 1969 by Thompson and Ritchie.",
+          "Small tools joined by pipes became a lasting design philosophy.",
+          "macOS, iOS, Android and Linux all inherit its ideas."
+        ],
+        "terms": [
+          {
+            "term": "pipe",
+            "plain": "A link that feeds one program's output into another."
+          },
+          {
+            "term": "Unix epoch",
+            "plain": "Midnight UTC, 1 January 1970: the starting point for Unix time."
+          }
+        ],
+        "next": "How did a Finnish student's hobby project become the most widely used Unix-like system?"
+      }
     },
     {
       "t": "Linux",
-      "why": "The free kernel running most servers, phones and supercomputers."
+      "why": "The free kernel running most servers, phones and supercomputers.",
+      "brief": {
+        "hook": "A university student's 1991 hobby project now runs most of the world's servers, every Android phone and all of the top 500 supercomputers.",
+        "body": [
+          "Linux is an operating system kernel, the core part that manages hardware, first released by Linus Torvalds in 1991 while he was a student in Helsinki. It is free and open source: anyone can read, change and share the code, under the GNU General Public License, which requires that modified versions shared with others also stay open.",
+          "Torvalds announced it on an online newsgroup as a small personal project. Volunteers began sending improvements, and the project grew through that open collaboration. Today thousands of developers from many companies contribute to each release, coordinated by Torvalds and a network of trusted maintainers.",
+          "Linux is everywhere, though often hidden. Android is built on the Linux kernel. Most web servers and cloud computers run Linux. Since November 2017, every system on the TOP500 list of the fastest supercomputers has run Linux. It also powers many routers, smart TVs and cars.",
+          "Strictly speaking, Linux is only the kernel. To get a full system you need tools such as a shell, compilers and libraries, many of which came from the GNU project started by Richard Stallman in 1983. That is why some people insist on saying 'GNU/Linux'. Complete packages, called distributions, such as Ubuntu, Debian and Fedora, bundle the kernel with these tools."
+        ],
+        "points": [
+          "Linux is a free, open-source kernel started by Linus Torvalds in 1991.",
+          "It runs Android, most servers and all top supercomputers.",
+          "Distributions combine the kernel with GNU and other tools."
+        ],
+        "terms": [
+          {
+            "term": "kernel",
+            "plain": "The core of an operating system that controls the hardware."
+          },
+          {
+            "term": "open source",
+            "plain": "Software whose code anyone can read, change and share."
+          },
+          {
+            "term": "distribution",
+            "plain": "A complete operating system package built around the Linux kernel."
+          }
+        ],
+        "next": "Who is Linus Torvalds, and why did he also create Git?"
+      }
     },
     {
       "t": "Linus_Torvalds",
-      "why": "Creator of Linux and Git."
+      "why": "Creator of Linux and Git.",
+      "brief": {
+        "hook": "A Finnish student wrote an operating system kernel for fun in 1991, then, fourteen years later, wrote the tool most programmers now use to track code.",
+        "body": [
+          "Linus Torvalds, born in Helsinki in 1969, is the software engineer who created the Linux kernel and the Git version control system. He grew up in Finland's Swedish-speaking minority and studied computer science at the University of Helsinki.",
+          "In 1991, wanting a Unix-like system for his new PC, he began writing his own kernel and shared it online. He had planned to call it 'Freax', but the administrator who hosted the files named the folder 'linux', and the name stuck. He released it under an open licence, and volunteers around the world began contributing. He moved to the United States in 1997 and has led Linux development ever since, deciding which changes go into each release.",
+          "In 2005 the Linux project lost free access to BitKeeper, the commercial tool it used to manage code changes. Torvalds wrote a replacement, Git, getting a working first version within a few weeks. He handed day-to-day maintenance to Junio Hamano that same year. Git went on to become the standard tool for software development, and underpins sites like GitHub.",
+          "Torvalds describes himself as an engineer, not a visionary, and says Linux succeeded through steady, practical work. He was long known for blunt and sometimes harsh emails to contributors. In 2018 he publicly apologised, took a short break, and Linux adopted a code of conduct."
+        ],
+        "points": [
+          "He created Linux in 1991 and still leads its development.",
+          "He wrote Git in 2005 when the project lost its old tool.",
+          "His leadership style changed after a 2018 public apology."
+        ],
+        "terms": [
+          {
+            "term": "version control",
+            "plain": "Software that records every change to code and who made it."
+          },
+          {
+            "term": "kernel",
+            "plain": "The core of an operating system that controls the hardware."
+          }
+        ],
+        "next": "What exactly does a kernel do that the rest of the operating system does not?"
+      }
     },
     {
       "t": "Kernel_(operating_system)",
-      "why": "The core of an OS that controls hardware access."
+      "why": "The core of an OS that controls hardware access.",
+      "brief": {
+        "hook": "In July 2024 one faulty update to software running in the kernel crashed millions of Windows computers worldwide, grounding flights and disrupting hospitals.",
+        "body": [
+          "The kernel is the core of an operating system. It is the one program with full control over the hardware: the processor, memory, disks and devices. Every other program, from your browser to the desktop itself, has to ask the kernel for anything involving hardware.",
+          "Processors support this with privilege levels. The kernel runs in a protected 'kernel mode' where it can do anything. Normal apps run in 'user mode', where they cannot touch hardware or other programs' memory directly. When an app wants to read a file, it makes a system call; the processor switches into kernel mode, the kernel does the work and checks permissions, then hands control back.",
+          "Designers disagree about how much belongs in the kernel. A monolithic kernel, like Linux, puts drivers and file systems inside it for speed. A microkernel keeps the kernel tiny and runs other services as separate programs, so a crash in one does less damage. In 1992 Andrew Tanenbaum and Linus Torvalds argued about exactly this in a well-known online debate.",
+          "The stakes are high because a kernel bug can bring down the whole machine. In July 2024 a bad update to CrowdStrike's security software, which runs as a kernel-level driver, crashed about 8.5 million Windows computers by Microsoft's estimate, showing why kernel code is treated so carefully."
+        ],
+        "points": [
+          "The kernel has full control of hardware; apps must ask it.",
+          "Processors enforce a split between kernel mode and user mode.",
+          "Kernel bugs can crash the entire machine, not just one app."
+        ],
+        "terms": [
+          {
+            "term": "system call",
+            "plain": "A program's formal request asking the kernel to do something."
+          },
+          {
+            "term": "monolithic kernel",
+            "plain": "A kernel that includes drivers and services inside itself."
+          },
+          {
+            "term": "microkernel",
+            "plain": "A minimal kernel that runs most services as separate programs."
+          }
+        ],
+        "next": "How does the kernel keep track of all the programs it is running?"
+      }
     },
     {
       "t": "Process_(computing)",
-      "why": "A running program with its own memory and state."
+      "why": "A running program with its own memory and state.",
+      "brief": {
+        "hook": "Open three browser windows and your computer may be juggling dozens of separate processes, each believing it has the machine to itself.",
+        "body": [
+          "A process is a program that is currently running. The program is the recipe stored on disk; the process is the cooking in progress. The same program can run as several processes at once, each with its own data.",
+          "The operating system gives each process its own private memory space, a set of open files, and a record of where it is in its instructions. It also assigns a process ID, a number used to track it. Because memory is kept separate, one process normally cannot read or damage another's data. If a process crashes, the others usually keep running. Modern web browsers use this deliberately, running each tab or site in its own process so one bad page cannot take down the rest.",
+          "The OS switches rapidly between processes, saving one's state and loading another's, so many seem to run at once even on a single processor core. You can see them in Task Manager on Windows or Activity Monitor on a Mac.",
+          "In Unix-like systems, new processes are created in an unusual way. A process calls 'fork' to make a nearly exact copy of itself, and the copy then usually loads a different program. Every process descends from an ancestor, all the way back to the first one started at boot, which has process ID 1."
+        ],
+        "points": [
+          "A process is a running program with its own memory and state.",
+          "Isolation means one crashing process rarely brings down others.",
+          "In Unix, new processes are copies of existing ones via fork."
+        ],
+        "terms": [
+          {
+            "term": "process ID",
+            "plain": "A number the operating system uses to identify a running process."
+          },
+          {
+            "term": "fork",
+            "plain": "A Unix call that makes a copy of the current process."
+          }
+        ],
+        "next": "How can one process do several things at once using threads?"
+      }
     },
     {
       "t": "Thread_(computing)",
-      "why": "Multiple flows of execution inside one process."
+      "why": "Multiple flows of execution inside one process.",
+      "brief": {
+        "hook": "Two threads adding one to the same counter a million times each can end with a total well short of two million, and that is not a typo.",
+        "body": [
+          "A thread is a single sequence of instructions running inside a process. A process can have many threads, all sharing the same memory and files. A word processor might use one thread to respond to your typing and another to check spelling in the background.",
+          "Threads let a program use several processor cores at once, or keep working while one part waits for the network or disk. Because they share memory, threads are cheaper to create and switch between than whole processes, and they can pass data to each other easily.",
+          "Sharing memory is also the danger. Adding one to a counter is really three steps: read the value, add one, write it back. If two threads read the same value at nearly the same time, both write back the same result and one addition is lost. This is called a race condition, because the outcome depends on which thread wins a race. Programmers prevent it with locks, which let only one thread into a sensitive section at a time.",
+          "Race conditions are notoriously hard to find, because they may appear once in a million runs and vanish when you add debugging code. In the 1980s, race conditions in the software of the Therac-25 radiation therapy machine contributed to massive radiation overdoses, and at least three patients died."
+        ],
+        "points": [
+          "Threads are parallel paths of execution sharing one process's memory.",
+          "Shared memory makes threads fast but prone to race conditions.",
+          "Locks prevent races but can create their own problems."
+        ],
+        "terms": [
+          {
+            "term": "race condition",
+            "plain": "A bug where the result depends on unpredictable timing between threads."
+          },
+          {
+            "term": "lock",
+            "plain": "A guard that lets only one thread use something at a time."
+          }
+        ],
+        "next": "What happens when two threads each hold a lock the other one needs?"
+      }
     },
     {
       "t": "Virtual_memory",
-      "why": "Giving each program the illusion of its own huge memory."
+      "why": "Giving each program the illusion of its own huge memory.",
+      "brief": {
+        "hook": "Two programs on your computer can both use memory address 1000 and never collide, because neither one is seeing real memory addresses at all.",
+        "body": [
+          "Virtual memory is a technique that gives each program its own private, seemingly large address space, separate from the actual physical memory chips. The program uses virtual addresses; hardware and the operating system translate them into real ones behind the scenes.",
+          "Memory is split into fixed-size chunks called pages, commonly 4 kilobytes. The OS keeps a page table for each process, mapping its virtual pages to physical locations. A piece of hardware in the processor, the memory management unit, does this lookup on every memory access, helped by a small cache of recent translations. If a page is not in RAM, a 'page fault' occurs, and the OS loads it from disk.",
+          "This brings several benefits. Programs are isolated, so one cannot read another's memory. Programs can use more memory than physically exists, with rarely used pages stored on disk. And shared code, such as common libraries, can sit in memory once while appearing inside many programs. The idea was first built into the Atlas computer at the University of Manchester in the early 1960s.",
+          "There is a catch called thrashing. If programs together need far more memory than the RAM available, the computer spends most of its time swapping pages to and from disk instead of doing useful work. The machine suddenly slows to a crawl, which is a familiar experience with too many browser tabs open."
+        ],
+        "points": [
+          "Each program sees its own private address space.",
+          "Pages are mapped to real memory or disk by hardware and OS.",
+          "Too little RAM causes thrashing, a dramatic slowdown."
+        ],
+        "terms": [
+          {
+            "term": "page",
+            "plain": "A fixed-size block of memory, often 4 kilobytes."
+          },
+          {
+            "term": "page fault",
+            "plain": "An alert that a needed page is not currently in RAM."
+          },
+          {
+            "term": "thrashing",
+            "plain": "Constant swapping between RAM and disk that stalls the computer."
+          }
+        ],
+        "next": "How does the operating system decide which program runs next?"
+      }
     },
     {
       "t": "Scheduling_(computing)",
-      "why": "How the OS decides what runs next."
+      "why": "How the OS decides what runs next.",
+      "brief": {
+        "hook": "In 1997 NASA's Pathfinder lander kept rebooting on Mars because of a scheduling mix-up, and engineers fixed it by sending new settings across space.",
+        "body": [
+          "Scheduling is how an operating system decides which task gets to use the processor, and for how long. A computer may have hundreds of threads wanting to run but only a few cores, so the scheduler keeps switching between them, often every few milliseconds, fast enough that everything seems to run at once.",
+          "Schedulers balance competing goals. Interactive tasks like typing need quick responses. Background jobs like video encoding want long stretches of uninterrupted time. Everything should get a fair share, and nothing should starve. Simple strategies include round robin, giving each task a turn of fixed length, and priorities, letting important tasks go first. Linux has used several schedulers over time, each aiming at fairness between tasks.",
+          "Good scheduling is why your music keeps playing smoothly while a big file downloads. Real-time systems, such as those in cars or aircraft, need stricter guarantees: certain tasks must finish before a deadline every time.",
+          "Priorities can backfire. On Mars Pathfinder, a low-priority task held a shared resource that a high-priority task needed, while medium-priority tasks kept running and blocked the low one from finishing. The high-priority task missed its deadline, and a watchdog timer reset the system. This is called priority inversion. Engineers diagnosed it on Earth and enabled a fix, priority inheritance, remotely."
+        ],
+        "points": [
+          "The scheduler shares limited cores among many waiting tasks.",
+          "It balances responsiveness, throughput and fairness.",
+          "Priority inversion caused repeated resets on Mars Pathfinder in 1997."
+        ],
+        "terms": [
+          {
+            "term": "round robin",
+            "plain": "Giving each task an equal turn in rotation."
+          },
+          {
+            "term": "priority inversion",
+            "plain": "A low-priority task indirectly blocking a high-priority one."
+          },
+          {
+            "term": "real-time system",
+            "plain": "A system where tasks must finish by strict deadlines."
+          }
+        ],
+        "next": "What happens when tasks end up waiting on each other forever?"
+      }
     },
     {
       "t": "Deadlock_(computer_science)",
-      "why": "When processes wait on each other forever."
+      "why": "When processes wait on each other forever.",
+      "brief": {
+        "hook": "Two cars meet on a one-lane bridge, each waiting for the other to back up; computers get stuck the same way, sometimes forever.",
+        "body": [
+          "A deadlock is a situation where two or more processes or threads are each waiting for something held by another, so none of them can ever continue. Imagine thread A holds the lock on a bank account and wants the lock on a second account, while thread B holds the second and wants the first. Both wait forever.",
+          "In 1971 Edward Coffman and colleagues described four conditions that must all hold for a deadlock. Resources can be held by only one user at a time. A holder can wait for more while keeping what it has. Resources cannot be forcibly taken away. And there is a circular chain of waiting. Break any one of these and deadlock cannot happen. A common fix is to make every thread grab locks in the same fixed order, which prevents the circle.",
+          "Deadlocks matter because they freeze systems silently. Nothing crashes; the program just stops responding. They often appear only under heavy load or rare timing, so they can slip through testing. Edsger Dijkstra's 'dining philosophers' puzzle, about thinkers sharing forks around a table, is the classic teaching example.",
+          "Surprisingly, many systems do not try to prevent deadlock at all. Databases often let deadlocks happen, then detect the cycle and cancel one of the transactions so the others can proceed. Some general-purpose operating systems simply ignore the risk, judging prevention too costly for something rare."
+        ],
+        "points": [
+          "Deadlock is a circle of tasks each waiting on another.",
+          "Breaking any of four Coffman conditions prevents it.",
+          "Many systems detect and recover rather than prevent it."
+        ],
+        "terms": [
+          {
+            "term": "lock",
+            "plain": "A guard that lets only one task use something at a time."
+          },
+          {
+            "term": "transaction",
+            "plain": "A group of database changes treated as one all-or-nothing unit."
+          }
+        ],
+        "next": "How does a file system keep data safe if the power cuts out mid-write?"
+      }
     },
     {
       "t": "File_system",
-      "why": "How bytes on disk become files and folders."
+      "why": "How bytes on disk become files and folders.",
+      "brief": {
+        "hook": "When you delete a file, your computer usually does not erase it; it just forgets where it was.",
+        "body": [
+          "A file system is the method an operating system uses to organise data on a storage device. A disk on its own is just a long list of numbered blocks. The file system turns those blocks into named files inside folders, and keeps track of details like size, owner, permissions and dates.",
+          "To do this it keeps bookkeeping data, called metadata, alongside your files. It records which blocks belong to which file, which blocks are free, and how folders are nested. Different systems use different designs: FAT, created in the 1970s and still used on many memory cards; NTFS on Windows; ext4 on Linux; APFS on Apple devices.",
+          "File systems must survive crashes. If power fails halfway through saving, the bookkeeping could become inconsistent and files could be lost. Many modern file systems use journaling: they first write a note of what they are about to change, then make the change. After a crash they replay or discard the notes, leaving things consistent. Limits differ too: the older FAT32 format cannot hold a single file larger than 4 gigabytes, which still trips people up when copying large videos.",
+          "Deleting a file usually just removes its entry and marks its blocks as free. The data stays on the disk until overwritten. That is how recovery tools and forensic investigators can often bring 'deleted' files back."
+        ],
+        "points": [
+          "File systems turn raw disk blocks into named files and folders.",
+          "Journaling helps them stay consistent after crashes.",
+          "Deleted data often remains until it is overwritten."
+        ],
+        "terms": [
+          {
+            "term": "metadata",
+            "plain": "Data about data, such as a file's name, size and location."
+          },
+          {
+            "term": "journaling",
+            "plain": "Logging intended changes first so a crash can be cleanly recovered."
+          }
+        ],
+        "next": "How does human-readable code become instructions the processor can actually run?"
+      }
     },
     {
       "t": "Compiler",
-      "why": "Translating human-readable code into machine instructions."
+      "why": "Translating human-readable code into machine instructions.",
+      "brief": {
+        "hook": "The program that turns your code into machine instructions was itself written in code, which raises an unsettling question about what it might secretly add.",
+        "body": [
+          "A compiler is a program that translates source code written by humans, in a language such as C or Rust, into machine code, the numeric instructions a processor runs. It translates the whole program ahead of time, unlike an interpreter, which runs code line by line.",
+          "Compilers work in stages. First they break the text into words and symbols. Then they parse these into a tree that captures the program's structure, and check for errors like using an undefined variable. Next they optimise, for example removing calculations whose results are never used. Finally they generate machine code for a specific processor. Good optimisation can make code run several times faster than a naive translation.",
+          "Compilers made modern programming possible. In the early 1950s, many experts doubted a machine could write efficient code. Grace Hopper built early compiler-like tools, and in 1957 a team at IBM led by John Backus released FORTRAN, whose compiler produced code nearly as fast as hand-written machine code. That convinced the industry.",
+          "A strange twist is that compilers are usually written in the language they compile, which is called bootstrapping. In 1984 Ken Thompson showed that a compiler could be secretly modified to insert a backdoor into programs it compiled, including future copies of itself, leaving no trace in any source code. You ultimately have to trust the tools you build with."
+        ],
+        "points": [
+          "Compilers translate human-readable code into machine instructions in advance.",
+          "They parse, check, optimise and then generate code.",
+          "A tampered compiler can hide backdoors invisible in source code."
+        ],
+        "terms": [
+          {
+            "term": "source code",
+            "plain": "The human-readable text of a program."
+          },
+          {
+            "term": "machine code",
+            "plain": "Numeric instructions a processor executes directly."
+          },
+          {
+            "term": "bootstrapping",
+            "plain": "Writing a compiler in the language it compiles."
+          }
+        ],
+        "next": "Why is the C language, from 1972, still used for operating systems today?"
+      }
     },
     {
       "t": "C_(programming_language)",
-      "why": "The language systems are still written in."
+      "why": "The language systems are still written in.",
+      "brief": {
+        "hook": "A language designed in the early 1970s still sits underneath most operating systems, databases and programming languages you use every day.",
+        "body": [
+          "C is a programming language created by Dennis Ritchie at Bell Labs around 1972. It grew out of an earlier language called B, written by Ken Thompson. C was designed to write the Unix operating system, and in 1973 most of Unix was rewritten in it.",
+          "C sits close to the hardware. It lets programmers work directly with memory addresses through 'pointers' and gives fine control over how data is laid out. Yet it is portable: the same C code can be compiled for many different processors. That combination meant Unix could move to new computers by recompiling instead of rewriting. The 1978 book 'The C Programming Language' by Brian Kernighan and Ritchie spread it widely.",
+          "C is still everywhere. The Linux kernel, the core of Windows, the standard Python interpreter and the SQLite database are written mostly in C. Its syntax, with curly braces and semicolons, shaped C++, Java, JavaScript and C#. Almost every other language can call code written in C.",
+          "The same freedom is C's biggest risk. C does not check whether you read or write past the end of an array, and it leaves freeing memory to the programmer. Mistakes lead to crashes and security holes. Both Microsoft and Google's Chrome team have reported that about 70 percent of their serious security bugs are memory safety problems of this kind, which is driving interest in safer languages like Rust."
+        ],
+        "points": [
+          "C was created around 1972 to write Unix.",
+          "It is close to hardware yet portable across processors.",
+          "Its lack of memory checks causes many security bugs."
+        ],
+        "terms": [
+          {
+            "term": "pointer",
+            "plain": "A variable holding a memory address rather than a value."
+          },
+          {
+            "term": "portable",
+            "plain": "Able to run on different hardware with little change."
+          },
+          {
+            "term": "memory safety",
+            "plain": "Guarantees that code cannot access memory it should not."
+          }
+        ],
+        "next": "Who was Dennis Ritchie, and why is he less famous than his influence suggests?"
+      }
     },
     {
       "t": "Dennis_Ritchie",
-      "why": "Co-creator of C and Unix."
+      "why": "Co-creator of C and Unix.",
+      "brief": {
+        "hook": "Dennis Ritchie died in October 2011, about a week after Steve Jobs, and received a small share of the attention, despite shaping nearly every device Jobs sold.",
+        "body": [
+          "Dennis Ritchie (1941 to 2011) was an American computer scientist at Bell Labs who created the C programming language and, with Ken Thompson, the Unix operating system. He studied physics and applied mathematics at Harvard before joining Bell Labs in the 1960s.",
+          "In 1969 Ritchie and Thompson began building Unix. Around 1972 Ritchie developed C, extending Thompson's earlier language B, and in 1973 they rewrote most of Unix in it. This was unusual: operating systems were normally written in the low-level language of a particular machine. Writing Unix in C meant it could be moved to new computers far more easily. With Brian Kernighan, Ritchie wrote 'The C Programming Language' in 1978, a short book that taught generations of programmers and popularised the 'hello, world' first program.",
+          "His work is the foundation of a great deal of modern computing. macOS, iOS, Android and Linux all descend from or imitate Unix, and C or its descendants are used to write most operating systems. Ritchie and Thompson shared the Turing Award in 1983 and the US National Medal of Technology later in the 1990s.",
+          "Ritchie was famously modest and avoided the spotlight, often crediting colleagues. He was found dead at his home in New Jersey in October 2011, and the news spread slowly, partly because he had kept such a low public profile."
+        ],
+        "points": [
+          "Ritchie created C and co-created Unix at Bell Labs.",
+          "Writing Unix in C made operating systems portable.",
+          "He shared the 1983 Turing Award with Ken Thompson."
+        ],
+        "terms": [
+          {
+            "term": "Bell Labs",
+            "plain": "AT&T's research lab, birthplace of the transistor, Unix and C."
+          },
+          {
+            "term": "low-level language",
+            "plain": "Code close to a specific machine's own instructions."
+          }
+        ],
+        "next": "How did Ken Thompson, Ritchie's partner, go on to shape text encoding and Go?"
+      }
     },
     {
       "t": "Garbage_collection_(computer_science)",
-      "why": "Automatic memory management and its costs."
+      "why": "Automatic memory management and its costs.",
+      "brief": {
+        "hook": "Many programming languages quietly clean up memory you have stopped using, but that janitor sometimes makes the whole program pause while it works.",
+        "body": [
+          "Garbage collection is automatic memory management. When a program creates objects, they take up memory. In languages like C, the programmer must free that memory by hand. In languages like Java, Python, JavaScript and Go, a garbage collector finds objects that are no longer reachable and frees them automatically.",
+          "The idea was invented by John McCarthy around 1959 for the Lisp language. A classic method is 'mark and sweep'. The collector starts from the variables a program is currently using, follows every reference, and marks each object it can reach. Anything left unmarked is garbage and is swept away. Many modern collectors are 'generational', based on the observation that most objects die young, so they check new objects often and old ones rarely.",
+          "Garbage collection removes whole classes of bugs, such as freeing memory twice or using memory after it was freed, which are common causes of crashes and security holes. The cost is overhead: extra memory, extra processor work, and sometimes pauses while the collector runs. For games or trading systems, even short pauses can matter.",
+          "Another approach, reference counting, tracks how many references point to each object and frees it when the count hits zero. It has a known blind spot: two objects pointing at each other never reach zero, even when nothing else uses them. Rust takes a third route, checking ownership rules at compile time so no collector is needed."
+        ],
+        "points": [
+          "Garbage collectors automatically free memory a program can no longer reach.",
+          "They prevent many memory bugs but add overhead and pauses.",
+          "Rust avoids a collector by checking ownership at compile time."
+        ],
+        "terms": [
+          {
+            "term": "reference",
+            "plain": "A pointer from one piece of data to another."
+          },
+          {
+            "term": "mark and sweep",
+            "plain": "Mark everything reachable, then delete whatever was not marked."
+          }
+        ],
+        "next": "Why does 0.1 plus 0.2 not equal 0.3 on a computer?"
+      }
     },
     {
       "t": "Floating-point_arithmetic",
-      "why": "How computers approximate real numbers, and where it goes wrong."
+      "why": "How computers approximate real numbers, and where it goes wrong.",
+      "brief": {
+        "hook": "Ask almost any computer to add 0.1 and 0.2 and it will tell you the answer is 0.30000000000000004.",
+        "body": [
+          "Floating-point arithmetic is how computers represent and calculate with real numbers, including fractions and very large or very small values. It works like scientific notation: a number is stored as a set of significant digits plus an exponent saying where the decimal point goes, as in 6.02 times ten to the 23. This lets one format cover both the size of atoms and the distance between galaxies.",
+          "The catch is that computers store numbers in binary, with a fixed number of digits. Just as one third cannot be written exactly in decimal, 0.1 cannot be written exactly in binary. So computers store the nearest value they can, and small rounding errors creep in. That is why 0.1 plus 0.2 comes out very slightly above 0.3.",
+          "Usually these errors are tiny and harmless, but they add up and can surprise. Subtracting two nearly equal numbers can wipe out most of the meaningful digits. Adding the same numbers in a different order can give a slightly different total. For money, programs often use whole numbers of cents or special decimal types instead of floating point.",
+          "Number formats can fail badly. In 1996 the first Ariane 5 rocket veered off course and was destroyed about 40 seconds after launch. Its software tried to convert a large 64-bit floating-point value into a 16-bit integer, which overflowed, and the guidance system shut down."
+        ],
+        "points": [
+          "Floating point works like scientific notation in binary.",
+          "Many decimals, like 0.1, cannot be stored exactly.",
+          "Small rounding errors can grow or cause failures."
+        ],
+        "terms": [
+          {
+            "term": "exponent",
+            "plain": "The part saying how far to shift the decimal point."
+          },
+          {
+            "term": "integer",
+            "plain": "A whole number with no fractional part."
+          },
+          {
+            "term": "overflow",
+            "plain": "A value too large to fit in the space set aside for it."
+          }
+        ],
+        "next": "Who decided exactly how computers should store these numbers?"
+      }
     },
     {
       "t": "IEEE_754",
-      "why": "The standard that defines floating-point numbers."
+      "why": "The standard that defines floating-point numbers.",
+      "brief": {
+        "hook": "Before 1985, the same calculation could give different answers on different computers; one standard fixed that, and it includes a number that does not equal itself.",
+        "body": [
+          "IEEE 754 is the technical standard that defines how floating-point numbers are stored and calculated in almost every computer. It was first published in 1985 by the IEEE, a large engineering organisation, and revised in 2008 and 2019.",
+          "Before the standard, computer makers each used their own formats and rounding rules. Programs could produce different results on different machines, and moving scientific software was risky. The mathematician William Kahan of Berkeley led the effort to design a careful common format, and received the Turing Award in 1989 partly for this work. Intel's 8087 maths chip of 1980 implemented an early draft.",
+          "The common 64-bit 'double' format splits each number into three parts: 1 bit for the sign, 11 bits for the exponent, and 52 bits for the digits. That gives roughly 15 to 17 significant decimal digits of accuracy. The standard also fixes exactly how to round results, so the same operations give the same answers everywhere.",
+          "It includes some odd values on purpose. There are positive and negative infinity, for results like dividing by zero. There is also NaN, 'not a number', for results like zero divided by zero. By the rules, NaN is not equal to anything, including itself, which programmers use as a test for it. There is even a negative zero, which equals ordinary zero but can behave differently in some calculations."
+        ],
+        "points": [
+          "IEEE 754, from 1985, standardised floating point across computers.",
+          "A 64-bit double gives about 15 to 17 decimal digits.",
+          "It defines infinity, negative zero and NaN, which does not equal itself."
+        ],
+        "terms": [
+          {
+            "term": "NaN",
+            "plain": "'Not a number': a marker for undefined results like zero divided by zero."
+          },
+          {
+            "term": "double",
+            "plain": "The common 64-bit floating-point number format."
+          }
+        ],
+        "next": "How do computers represent text, not just numbers, in every language?"
+      }
     },
     {
       "t": "Unicode",
-      "why": "One encoding for every writing system, including Devanagari."
+      "why": "One encoding for every writing system, including Devanagari.",
+      "brief": {
+        "hook": "One standard gives a unique number to every letter in Hindi, Tamil, Chinese, Arabic and English, plus thousands of emoji, so text can travel anywhere.",
+        "body": [
+          "Unicode is a standard that assigns a unique number, called a code point, to each character in nearly every writing system. The letter A is U+0041. The Devanagari letter क (ka) is U+0915. The aim is that any text, in any language, can be stored and shared without being garbled.",
+          "Before Unicode, there were hundreds of competing encodings. A file written with one Indian language encoding might show up as nonsense on a computer expecting another. Unicode 1.0 was published in 1991 by the Unicode Consortium, and it has grown steadily since. It now covers about 150,000 characters, including historic scripts like Brahmi, mathematical symbols and emoji, with room for over a million.",
+          "Unicode separates two ideas. It decides which number each character gets. How those numbers are turned into bytes in a file is handled by encodings such as UTF-8 and UTF-16. Unicode also defines rules for sorting, line breaking and mixing right-to-left scripts like Arabic with left-to-right ones.",
+          "A single visible letter is often more than one code point. In Hindi, the word नमस्ते looks like three or four letter shapes on screen but is six code points, because vowel signs and the halant (virama) that joins consonants are stored separately. Software that cuts text at a fixed number of characters can therefore chop a syllable in half."
+        ],
+        "points": [
+          "Unicode gives every character a unique number, its code point.",
+          "It covers about 150,000 characters across many scripts and emoji.",
+          "One visible letter can be several code points combined."
+        ],
+        "terms": [
+          {
+            "term": "code point",
+            "plain": "The unique number Unicode assigns to a character."
+          },
+          {
+            "term": "encoding",
+            "plain": "A rule for turning character numbers into bytes in a file."
+          },
+          {
+            "term": "virama",
+            "plain": "A Devanagari mark that joins consonants or removes their vowel."
+          }
+        ],
+        "next": "How does UTF-8 store all these code points while staying compatible with old English text?"
+      }
     },
     {
       "t": "UTF-8",
-      "why": "The clever variable-length encoding that won the web."
+      "why": "The clever variable-length encoding that won the web.",
+      "brief": {
+        "hook": "In 1992 two engineers sketched a text encoding on a placemat in a New Jersey diner, and it now carries almost every web page on Earth.",
+        "body": [
+          "UTF-8 is a way of turning Unicode characters into bytes so they can be stored in files and sent over networks. It is a variable-length encoding: each character takes between one and four bytes, depending on its code point.",
+          "Ken Thompson and Rob Pike designed it in September 1992, reportedly working out the scheme on a diner placemat. Ordinary English letters, digits and punctuation take one byte each, exactly as in ASCII, the older standard for English text. Accented Latin letters, Greek and Arabic take two bytes. Most other scripts, including Devanagari and Chinese, take three. Emoji and rare characters take four.",
+          "This design won because it was backward compatible. Any existing ASCII file was already valid UTF-8, and old software that only understood ASCII often kept working. The bit patterns are also self-synchronising: by looking at any byte, a program can tell whether it starts a character or continues one, so a damaged byte does not corrupt the rest of the text. Today well over 90 percent of websites use UTF-8.",
+          "A side effect is that text length depends on what you measure. The Hindi word नमस्ते is six Unicode code points but 18 bytes in UTF-8, since each Devanagari code point uses three bytes. Systems that limit messages by bytes rather than characters let English speakers say more than Hindi speakers."
+        ],
+        "points": [
+          "UTF-8 encodes each character in one to four bytes.",
+          "It is fully compatible with plain English ASCII text.",
+          "Devanagari characters take three bytes each in UTF-8."
+        ],
+        "terms": [
+          {
+            "term": "byte",
+            "plain": "A group of 8 bits, the basic unit of computer storage."
+          },
+          {
+            "term": "ASCII",
+            "plain": "An old 128-character standard for English letters, digits and symbols."
+          }
+        ],
+        "next": "What went wrong when programmers saved space by storing years as two digits?"
+      }
     },
     {
       "t": "Year_2000_problem",
-      "why": "The two-digit date bug and the global effort to fix it."
+      "why": "The two-digit date bug and the global effort to fix it.",
+      "brief": {
+        "hook": "To save scarce memory, early programmers stored years as two digits, and by the late 1990s the world faced a deadline when '99' would roll over to '00'.",
+        "body": [
+          "The Year 2000 problem, or Y2K, was a class of software bugs caused by storing years with only two digits. A program reading '00' might treat it as 1900 instead of 2000. Then calculations of age, interest, expiry dates or time between events could go badly wrong.",
+          "The shortcut made sense in the 1960s and 1970s, when memory and storage were very expensive and nobody expected the code to survive for decades. But it did. Banks, airlines, power grids and governments still ran old systems, often written in COBOL, that used two-digit years. Some bugs had already appeared earlier, in software that handled future dates, such as long-term loans.",
+          "Through the late 1990s, organisations worldwide searched millions of lines of code, fixed or replaced systems, and tested them. Estimates of the total global cost run into the hundreds of billions of dollars. Indian software firms did much of this remediation work for foreign clients, which helped the industry grow.",
+          "When 1 January 2000 arrived, very few serious failures happened. Some people concluded the danger had been exaggerated. Many engineers see it the other way: things went smoothly because of the massive effort. There was even a second trap: 2000 was a leap year, an exception to the rule that century years are not, and some software got that wrong."
+        ],
+        "points": [
+          "Two-digit years made '00' look like 1900 instead of 2000.",
+          "A huge, costly global effort fixed most systems in time.",
+          "Its quiet success led some to wrongly call it hype."
+        ],
+        "terms": [
+          {
+            "term": "COBOL",
+            "plain": "An old business programming language still used in banks and governments."
+          },
+          {
+            "term": "remediation",
+            "plain": "Finding and fixing a known problem across many systems."
+          }
+        ],
+        "next": "Is there another date bug coming, and when?"
+      }
     },
     {
       "t": "Year_2038_problem",
-      "why": "The next time-overflow bug coming for 32-bit systems."
+      "why": "The next time-overflow bug coming for 32-bit systems.",
+      "brief": {
+        "hook": "At 03:14:07 UTC on 19 January 2038, many older computer clocks will run out of numbers and could jump back to 1901.",
+        "body": [
+          "The Year 2038 problem is a time bug in systems that count time the Unix way: as the number of seconds since midnight UTC on 1 January 1970. Many systems stored that count as a signed 32-bit integer, a whole number that can hold values up to about 2.1 billion.",
+          "That limit is reached at 03:14:07 UTC on 19 January 2038. One second later, the number overflows: it wraps around to the most negative value it can hold. Software would then read the date as 13 December 1901. Timers, certificates, logs, schedules and anything comparing dates could misbehave.",
+          "Most modern desktop and server systems already use 64-bit time values, which will not overflow for billions of years. The Linux kernel added support for 64-bit time on 32-bit machines around 2020. The bigger worry is embedded devices: industrial controllers, routers, cars, medical equipment and older file formats or databases with 32-bit time fields baked in. Many of these are hard to update and may still be running in 2038.",
+          "Like Y2K, it can arrive early. Any software that calculates dates more than about 13 years ahead, such as long loans, insurance policies or certificate expiry dates, can already hit values past 2038. So the problem is already a concern for some systems, years before the date itself."
+        ],
+        "points": [
+          "Signed 32-bit Unix time overflows on 19 January 2038.",
+          "Modern 64-bit systems are mostly safe already.",
+          "Old embedded devices and file formats are the main risk."
+        ],
+        "terms": [
+          {
+            "term": "signed 32-bit integer",
+            "plain": "A whole number stored in 32 bits that can be positive or negative."
+          },
+          {
+            "term": "Unix time",
+            "plain": "Seconds counted since midnight UTC on 1 January 1970."
+          }
+        ],
+        "next": "How do programmers track and undo changes across millions of lines of code?"
+      }
     },
     {
       "t": "Git",
-      "why": "The distributed version control system almost everyone uses."
+      "why": "The distributed version control system almost everyone uses.",
+      "brief": {
+        "hook": "The tool that tracks changes to almost all software today was written in a few weeks in 2005 because a free licence was withdrawn.",
+        "body": [
+          "Git is a version control system: software that records every change to a set of files, who made it and why, so you can review history, undo mistakes and combine work from many people. It is used for nearly all professional and open-source software.",
+          "Linus Torvalds created Git in April 2005, after the Linux project lost free use of BitKeeper, the commercial tool it relied on. He wanted something fast, distributed and hard to corrupt. Junio Hamano took over maintaining it a few months later and still leads it. The name is British slang for an unpleasant person; Torvalds joked that he names all his projects after himself.",
+          "Git is distributed. Every developer has a complete copy of the project's history on their own machine, not just the latest files, so they can work offline and nothing depends on a single server. Changes are saved as 'commits'. Work can split into 'branches' for experiments and later be 'merged' back. Sites like GitHub, founded in 2008 and bought by Microsoft in 2018, host Git projects and made collaboration easy.",
+          "Under the hood, Git labels everything by a cryptographic hash, a fingerprint computed from the content. Each commit's fingerprint includes its parent's, forming a chain. Change one byte anywhere in history and every later fingerprint changes, so tampering or corruption is easy to detect."
+        ],
+        "points": [
+          "Git records every change, its author and its reason.",
+          "Every copy holds the full history, so no central server is required.",
+          "Content fingerprints make history hard to alter silently."
+        ],
+        "terms": [
+          {
+            "term": "commit",
+            "plain": "A saved snapshot of changes with a message describing them."
+          },
+          {
+            "term": "branch",
+            "plain": "A separate line of work that can later be merged back."
+          },
+          {
+            "term": "hash",
+            "plain": "A short fingerprint computed from data; any change alters it."
+          }
+        ],
+        "next": "Why does adding more processors stop helping after a point?"
+      }
     },
     {
       "t": "Amdahl's_law",
-      "why": "Why adding more processors has diminishing returns."
+      "why": "Why adding more processors has diminishing returns.",
+      "brief": {
+        "hook": "If even 5 percent of a job must be done step by step, no number of processors can make it more than 20 times faster.",
+        "body": [
+          "Amdahl's law is a simple formula for the maximum speedup you can get by running part of a task in parallel. It was presented by the computer architect Gene Amdahl in 1967. The core idea: the part that cannot be split up limits everything.",
+          "Suppose a task takes 100 minutes, and 95 minutes of it can be shared among many processors while 5 minutes must run on one. With infinite processors the parallel part shrinks to almost nothing, but the serial 5 minutes remain. So the best possible time is 5 minutes, a 20 times speedup, no matter how much hardware you add. With 10 processors you get under 7 times; with 100, about 17 times.",
+          "This matters for every chip with many cores and every data centre. Doubling cores rarely doubles speed. Engineers often get more benefit from shrinking the serial part, by redesigning the algorithm, than from buying more processors. The same logic applies to teams: adding people to a project helps only with tasks that can be divided.",
+          "There is an optimistic counterpoint, Gustafson's law, from 1988. It notes that with more processors people usually tackle bigger problems, not the same problem faster. In bigger problems the parallel part often grows while the serial part stays small, so large machines remain very useful. Both views are correct; they answer different questions."
+        ],
+        "points": [
+          "The serial part of a task caps its parallel speedup.",
+          "With 5 percent serial work, the limit is 20 times faster.",
+          "Gustafson's law notes bigger problems scale better with more processors."
+        ],
+        "terms": [
+          {
+            "term": "parallel",
+            "plain": "Done at the same time on several processors."
+          },
+          {
+            "term": "serial",
+            "plain": "Done one step after another, unable to be split up."
+          },
+          {
+            "term": "speedup",
+            "plain": "How many times faster a task runs after an improvement."
+          }
+        ],
+        "next": "How did graphics chips, built with thousands of cores, become the engines of AI?"
+      }
     },
     {
       "t": "Graphics_processing_unit",
-      "why": "Massively parallel processors, first for games, now for AI."
+      "why": "Massively parallel processors, first for games, now for AI.",
+      "brief": {
+        "hook": "Chips built to draw video game explosions turned out to be ideal for training artificial intelligence, and that accident reshaped the tech industry.",
+        "body": [
+          "A graphics processing unit, or GPU, is a processor designed to do huge numbers of simple calculations at the same time. A CPU has a handful of powerful cores built for varied, step-by-step work. A GPU has thousands of smaller cores that all apply the same operation to different pieces of data.",
+          "GPUs started as graphics accelerators. Drawing a 3D scene means computing the colour of millions of pixels, many times a second, and each pixel can be computed independently. Nvidia marketed its 1999 GeForce 256 as the first GPU. Over time GPUs became programmable, and in 2007 Nvidia released CUDA, which let programmers use them for general calculations, not just graphics.",
+          "The big shift came in 2012, when a neural network called AlexNet, trained on two consumer Nvidia gaming cards, won a major image recognition contest by a wide margin. Training neural networks is mostly multiplying large grids of numbers, called matrices, exactly the kind of parallel maths GPUs are good at. Since then GPUs have become the main hardware for AI, and demand for them has made Nvidia one of the most valuable companies in the world.",
+          "The surprise is how little was redesigned at first. The same matrix maths that rotates and lights a 3D game character also powers language models. Newer GPUs add special units for AI, but the basic idea of many simple cores is unchanged."
+        ],
+        "points": [
+          "GPUs run thousands of simple calculations at once.",
+          "CUDA in 2007 opened GPUs to general computing.",
+          "AlexNet in 2012 showed GPUs could power modern AI."
+        ],
+        "terms": [
+          {
+            "term": "matrix",
+            "plain": "A grid of numbers; multiplying them is central to graphics and AI."
+          },
+          {
+            "term": "CUDA",
+            "plain": "Nvidia's platform for running general programs on its GPUs."
+          },
+          {
+            "term": "neural network",
+            "plain": "A program loosely inspired by brains that learns patterns from data."
+          }
+        ],
+        "next": "How are chips like GPUs actually manufactured?"
+      }
     },
     {
       "t": "Semiconductor_device_fabrication",
-      "why": "How chips are actually made, layer by layer."
+      "why": "How chips are actually made, layer by layer.",
+      "brief": {
+        "hook": "Making a modern chip takes hundreds of steps over roughly three months, in rooms far cleaner than a hospital operating theatre.",
+        "body": [
+          "Semiconductor fabrication is the process of making chips. It starts with a wafer, a thin polished disc of extremely pure silicon, usually 300 millimetres across. Hundreds of identical chips are built on each wafer at once, then cut apart and packaged.",
+          "Chips are built up layer by layer. In photolithography, the wafer is coated with a light-sensitive material, and light is shone through a patterned mask to print the circuit design. Chemicals or plasma then etch away exposed areas. Other steps add thin films of material, implant atoms to change silicon's electrical properties, and lay down many levels of tiny copper wiring. This cycle repeats dozens of times, adding up to hundreds of individual steps.",
+          "A single speck of dust can ruin a chip, so factories, called fabs, use cleanrooms with filtered air and workers in full-body suits. A leading-edge fab costs tens of billions of dollars, so only a few companies, such as TSMC, Samsung and Intel, can make the most advanced chips. The share of working chips on a wafer, called yield, decides whether a factory makes money.",
+          "Chip generations are named with numbers like '3 nanometre', but these names no longer match any physical measurement on the chip. They became marketing labels for each new generation, roughly signalling improved density. Two companies' '3 nm' chips can differ noticeably."
+        ],
+        "points": [
+          "Chips are built in many layers on pure silicon wafers.",
+          "Lithography prints patterns; etching and deposition build them up.",
+          "Node names like '3 nm' are labels, not real measurements."
+        ],
+        "terms": [
+          {
+            "term": "wafer",
+            "plain": "A thin disc of pure silicon on which chips are built."
+          },
+          {
+            "term": "photolithography",
+            "plain": "Printing circuit patterns onto a wafer using light."
+          },
+          {
+            "term": "yield",
+            "plain": "The fraction of chips on a wafer that work properly."
+          }
+        ],
+        "next": "What machine prints the very smallest features on today's chips?"
+      }
     },
     {
       "t": "EUV_lithography",
-      "why": "The machine that prints the smallest transistors."
+      "why": "The machine that prints the smallest transistors.",
+      "brief": {
+        "hook": "To print the smallest chip features, a machine fires a laser at tiny droplets of molten tin tens of thousands of times a second.",
+        "body": [
+          "EUV lithography is the most advanced method for printing circuit patterns onto silicon wafers. EUV stands for extreme ultraviolet: light with a wavelength of 13.5 nanometres, more than ten times shorter than the deep ultraviolet light used before. Shorter wavelengths can print finer details, much like a finer pen draws thinner lines.",
+          "Making this light is hard. Inside the machine, droplets of molten tin fall through a chamber, and a powerful laser hits each one, first to flatten it and then to blast it into a plasma far hotter than the surface of the Sun. The plasma gives off EUV light. This happens tens of thousands of times every second.",
+          "EUV light is absorbed by almost everything, including air and glass. So the whole light path is in a vacuum, and ordinary lenses cannot be used. Instead the light is steered by a series of mirrors, made by Zeiss, that are among the smoothest surfaces ever produced. Each bounce still loses a large share of the light.",
+          "Research began in the 1980s and 1990s, and many experts doubted it would ever work at factory scale. It finally entered high-volume chip production around 2019. Each machine is roughly the size of a bus, costs well over 100 million dollars, and is shipped in many containers. A single Dutch company, ASML, makes all of them."
+        ],
+        "points": [
+          "EUV uses 13.5 nanometre light to print very fine patterns.",
+          "The light comes from laser-blasted tin droplets in a vacuum.",
+          "It took decades to develop and only ASML makes the machines."
+        ],
+        "terms": [
+          {
+            "term": "lithography",
+            "plain": "Printing patterns onto a surface; in chips, using light."
+          },
+          {
+            "term": "wavelength",
+            "plain": "The distance between light waves; shorter means finer detail."
+          },
+          {
+            "term": "plasma",
+            "plain": "Gas so hot its atoms lose electrons and glow."
+          }
+        ],
+        "next": "How did one Dutch company end up as the only maker of these machines?"
+      }
     },
     {
       "t": "ASML",
-      "why": "The only company that makes EUV lithography machines."
+      "why": "The only company that makes EUV lithography machines.",
+      "brief": {
+        "hook": "A company from a small Dutch town is the only supplier of machines that every leading chip maker depends on.",
+        "body": [
+          "ASML is a Dutch company, based in Veldhoven in the Netherlands, that makes lithography machines: the equipment that prints circuit patterns onto silicon wafers. It is the only company in the world that makes EUV lithography machines, which are required for the most advanced chips.",
+          "ASML began in 1984 as a joint venture between the electronics giant Philips and the chip equipment maker ASM International, starting out in modest premises next to a Philips building. It grew by focusing on lithography and by relying on a network of specialist partners rather than making everything itself. Its EUV light source comes from Cymer, a US company it bought in 2013, and its precision mirrors from Germany's Zeiss.",
+          "EUV took decades and many billions of dollars of research. Its biggest customers, such as TSMC, Samsung and Intel, invested in ASML to help fund development. The bet paid off: no rival has a competing EUV machine, giving ASML a unique position in the global chip supply chain.",
+          "That position has made it part of geopolitics. Under pressure from the United States, the Dutch government has not allowed ASML to sell EUV machines to China, and has added limits on some older machines too. So a single company's export licences now affect which countries can build the most advanced chips."
+        ],
+        "points": [
+          "ASML is the only maker of EUV lithography machines.",
+          "It depends on partners like Zeiss and its own Cymer unit.",
+          "Export rules on its machines shape global chip competition."
+        ],
+        "terms": [
+          {
+            "term": "joint venture",
+            "plain": "A new company jointly set up and owned by two firms."
+          },
+          {
+            "term": "export controls",
+            "plain": "Government rules limiting which products can be sold abroad."
+          }
+        ],
+        "next": "Who buys these machines and actually makes the world's advanced chips?"
+      }
     },
     {
       "t": "TSMC",
-      "why": "The foundry that makes most of the world's advanced chips."
+      "why": "The foundry that makes most of the world's advanced chips.",
+      "brief": {
+        "hook": "Apple, Nvidia and AMD design their own chips, but most of the advanced ones are actually made by a single company in Taiwan.",
+        "body": [
+          "TSMC, the Taiwan Semiconductor Manufacturing Company, is the world's largest contract chip maker. It does not sell chips under its own name. It manufactures chips designed by other companies, a model called a pure-play foundry.",
+          "It was founded in 1987 in Hsinchu, Taiwan, by Morris Chang, an engineer who had spent decades at Texas Instruments, with backing from the Taiwanese government. At the time, chip companies designed and built their own chips. Chang bet that many firms would rather design chips and leave the costly factories to a specialist. He was right. The foundry model made it possible for 'fabless' companies like Nvidia, Qualcomm and AMD, and later Apple's chip team, to thrive without owning factories.",
+          "Because it serves many customers, TSMC can spend huge sums on each new manufacturing generation and learn faster than rivals. For years it has led in producing the most advanced chips, and it makes the large majority of the world's leading-edge processors. It is building factories abroad, including in Arizona and Japan.",
+          "This concentration worries governments. A large share of the world's most advanced chip production sits on one island, near potential conflict with China. Some observers call this Taiwan's 'silicon shield', arguing the world's dependence on TSMC gives other countries a strong interest in Taiwan's stability. It has also driven the US, Europe, Japan and India to fund chip factories at home."
+        ],
+        "points": [
+          "TSMC manufactures chips that other companies design.",
+          "Its foundry model allowed fabless chip firms to flourish.",
+          "Concentration in Taiwan is a major geopolitical concern."
+        ],
+        "terms": [
+          {
+            "term": "foundry",
+            "plain": "A factory that makes chips designed by other companies."
+          },
+          {
+            "term": "fabless",
+            "plain": "A chip company that designs chips but owns no factories."
+          }
+        ],
+        "next": "What is India doing to build its own chip industry?"
+      }
     },
     {
       "t": "Electronics_and_semiconductor_manufacturing_industry_in_India",
-      "why": "India's push to build chip fabs and design houses."
+      "why": "India's push to build chip fabs and design houses.",
+      "brief": {
+        "hook": "Many of the world's chips are partly designed by engineers in Bengaluru and Hyderabad, yet India has long had almost no factories to make them.",
+        "body": [
+          "India's chip story has two sides. On design, it is strong: many global chip companies, including Intel, Qualcomm, Nvidia and Texas Instruments, run large design centres in India, and Indian engineers work on processors used worldwide. On manufacturing, India has historically had very little, importing nearly all its chips.",
+          "There have been earlier attempts. The government's Semi-Conductor Laboratory in Mohali has made chips for decades, but using older technology. Several plans for modern factories stalled because the cost, the need for steady power and ultra-pure water, and the complex supply chain were hard to meet.",
+          "In December 2021 the government launched the India Semiconductor Mission with incentives of about 76,000 crore rupees, roughly ten billion dollars, to attract factories. Approved projects include a Micron plant in Sanand, Gujarat, for assembling and testing memory chips, and a fab in Dholera, Gujarat, by Tata Electronics with Taiwan's PSMC. These are expected to make mature chips used in cars, appliances and power electronics, not the most advanced processors.",
+          "A detail often missed is that not every 'chip plant' makes chips from bare silicon. Many approved projects are assembly, testing and packaging units, which put finished chips into protective packages. They are cheaper and faster to build, and they give India a foothold in the supply chain while full fabs take years to come online."
+        ],
+        "points": [
+          "India is strong in chip design but has had little manufacturing.",
+          "A 2021 mission offers large subsidies to attract factories.",
+          "Early projects focus on mature chips and on packaging."
+        ],
+        "terms": [
+          {
+            "term": "fab",
+            "plain": "A factory that makes chips from silicon wafers."
+          },
+          {
+            "term": "packaging",
+            "plain": "Sealing a chip in a protective case with connections to a circuit board."
+          },
+          {
+            "term": "mature node",
+            "plain": "An older, cheaper chip-making technology, still widely used."
+          }
+        ],
+        "next": "How do the design centres in India fit into a global chip supply chain?"
+      }
     },
     {
       "t": "Quantum_computing",
-      "why": "Computing with qubits and why it is not just faster computing."
+      "why": "Computing with qubits and why it is not just faster computing.",
+      "brief": {
+        "hook": "A quantum computer is not just a faster computer; for most everyday tasks it would be no better, but for a few problems it could be vastly better.",
+        "body": [
+          "Quantum computing uses the rules of quantum physics to process information. Ordinary computers use bits, each either 0 or 1. Quantum computers use qubits, which can be in a superposition, a blend of 0 and 1 described by probabilities, and can be entangled, meaning their states are linked so they must be described together.",
+          "The power does not come from 'trying every answer at once'. That is a common myth. When you measure qubits you get just one result. The trick is to design algorithms where the wrong answers cancel each other out and the right ones reinforce, a process called interference. Only some problems have this kind of structure.",
+          "The most famous example is Shor's algorithm, published by Peter Shor in 1994. It could factor large numbers far faster than any known ordinary method, which would break much of today's internet encryption. That is why new 'post-quantum' encryption standards are being adopted now. Quantum computers may also help simulate molecules and materials, the use Richard Feynman suggested in 1981.",
+          "The big obstacle is noise. Qubits are extremely fragile; heat, vibration or stray signals destroy their state in tiny fractions of a second. Quantum error correction combines many physical qubits into one reliable 'logical' qubit, but this may take hundreds or thousands of physical qubits each. Useful, large-scale machines are still being worked on."
+        ],
+        "points": [
+          "Qubits use superposition and entanglement, not simple 0s and 1s.",
+          "Speedups come from interference and exist only for some problems.",
+          "Noise is the main barrier; error correction needs many qubits."
+        ],
+        "terms": [
+          {
+            "term": "qubit",
+            "plain": "A quantum bit that can be in a blend of 0 and 1."
+          },
+          {
+            "term": "superposition",
+            "plain": "Being in a combination of states until measured."
+          },
+          {
+            "term": "entanglement",
+            "plain": "A link between qubits so their states cannot be described separately."
+          }
+        ],
+        "next": "Which person first defined information mathematically, making bits a measurable thing?"
+      }
     },
     {
       "t": "Claude_Shannon",
-      "why": "Father of information theory who linked logic to circuits."
+      "why": "Father of information theory who linked logic to circuits.",
+      "brief": {
+        "hook": "In his 1937 master's thesis Claude Shannon showed that switching circuits could do logic, and eleven years later he invented the mathematics of information itself.",
+        "body": [
+          "Claude Shannon (1916 to 2001) was an American mathematician and engineer, often called the father of information theory. He worked mainly at Bell Labs and later at MIT.",
+          "His first big contribution came as an MIT student. In his 1937 master's thesis, he showed that circuits of electrical relays could be described using Boolean algebra, the logic of true and false. That meant circuit design could be done with mathematics, and any logical rule could be built from switches. It is often described as one of the most important master's theses ever written, because digital circuit design grew from it.",
+          "In 1948 he published 'A Mathematical Theory of Communication'. It defined information in precise terms, measured in bits, a word he credited to his colleague John Tukey. He showed that every communication channel, such as a phone line, has a maximum rate at which information can be sent reliably, and that clever coding can get close to that limit even with noise. This underpins everything from mobile networks to data compression and storage.",
+          "Shannon was also famously playful. He juggled, rode a unicycle through Bell Labs' halls, and built machines for fun, including Theseus, a mechanical mouse from 1950 that could learn its way through a maze. He also wrote an early paper on programming a computer to play chess."
+        ],
+        "points": [
+          "His 1937 thesis linked Boolean logic to switching circuits.",
+          "His 1948 paper founded information theory and defined the bit.",
+          "Every channel has a maximum reliable rate, its capacity."
+        ],
+        "terms": [
+          {
+            "term": "information theory",
+            "plain": "The maths of measuring, compressing and sending information."
+          },
+          {
+            "term": "bit",
+            "plain": "The basic unit of information: one yes or no choice."
+          },
+          {
+            "term": "channel capacity",
+            "plain": "The highest rate a channel can carry data reliably."
+          }
+        ],
+        "next": "Who designed the stored-program computer that put Shannon's logic to work?"
+      }
     },
     {
       "t": "John_von_Neumann",
-      "why": "Polymath behind the stored-program computer."
+      "why": "Polymath behind the stored-program computer.",
+      "brief": {
+        "hook": "John von Neumann helped found game theory, shaped quantum mechanics, worked on the atomic bomb and described the computer design most machines still use.",
+        "body": [
+          "John von Neumann (1903 to 1957) was a Hungarian-born American mathematician. He made major contributions to an unusual number of fields, from pure mathematics to physics, economics and computing, and was known for very fast thinking and a strong memory.",
+          "In computing, his best-known work is a 1945 report on the planned EDVAC computer. It described a machine that stores its program in memory alongside its data, with separate units for arithmetic, control, memory and input and output. This became known as the von Neumann architecture. The report drew on ideas from the ENIAC team, including J. Presper Eckert and John Mauchly, and the credit has been disputed ever since, partly because only von Neumann's name appeared on the draft.",
+          "Elsewhere, he gave quantum mechanics a rigorous mathematical footing, co-wrote 'Theory of Games and Economic Behavior' with Oskar Morgenstern in 1944, and worked on the Manhattan Project. With Stanislaw Ulam, he helped develop the Monte Carlo method, which estimates answers using random sampling and is now used widely in science and finance.",
+          "He also had a hand in everyday programming. He described merge sort in 1945, a method of sorting by splitting a list in halves, sorting each, and merging them; it is still widely taught and used. Late in life he studied self-replicating machines, an early form of what became cellular automata."
+        ],
+        "points": [
+          "His 1945 EDVAC report described the stored-program computer.",
+          "He co-founded game theory and formalised quantum mechanics.",
+          "He invented merge sort and helped develop Monte Carlo methods."
+        ],
+        "terms": [
+          {
+            "term": "Monte Carlo method",
+            "plain": "Estimating answers by running many random trials."
+          },
+          {
+            "term": "merge sort",
+            "plain": "Sorting by splitting a list, sorting halves, then merging them."
+          },
+          {
+            "term": "cellular automaton",
+            "plain": "A grid of cells that change by simple rules based on neighbours."
+          }
+        ],
+        "next": "What was ENIAC, the machine von Neumann's report built upon?"
+      }
     },
     {
       "t": "ENIAC",
-      "why": "One of the first general-purpose electronic computers."
+      "why": "One of the first general-purpose electronic computers.",
+      "brief": {
+        "hook": "ENIAC filled a large room, weighed about 30 tonnes, and was programmed by six women who rewired it by hand, yet they were overlooked for decades.",
+        "body": [
+          "ENIAC, the Electronic Numerical Integrator and Computer, was one of the first general-purpose electronic digital computers. It was built at the University of Pennsylvania's Moore School of Electrical Engineering, led by John Mauchly and J. Presper Eckert, and publicly unveiled in February 1946.",
+          "It was funded by the US Army to calculate artillery firing tables, tedious work previously done by teams of human 'computers'. ENIAC used about 18,000 vacuum tubes, weighed around 30 tonnes and could perform about 5,000 additions per second, far faster than any earlier machine. It was later used for other work, including early calculations related to the hydrogen bomb and weather prediction.",
+          "ENIAC had no stored program. To change its task, operators set thousands of switches and moved cables between panels, a job that could take days. Lessons from this led its designers and John von Neumann to the stored-program design, where instructions live in memory instead.",
+          "Its first programmers were six women: Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas and Ruth Lichterman. With no manuals, they learned the machine from its wiring diagrams and invented programming techniques along the way. They were largely left out of the history for decades, until researchers and later documentaries brought their work back to light."
+        ],
+        "points": [
+          "ENIAC, unveiled in 1946, was an early general-purpose electronic computer.",
+          "It was programmed by rewiring cables and setting switches.",
+          "Six women programmers were overlooked for decades."
+        ],
+        "terms": [
+          {
+            "term": "vacuum tube",
+            "plain": "A glass-bulb electronic switch, used before transistors."
+          },
+          {
+            "term": "firing table",
+            "plain": "A chart telling gunners how to aim for distance and conditions."
+          }
+        ],
+        "next": "Who pushed for programs written in words rather than in numbers and wires?"
+      }
     },
     {
       "t": "Grace_Hopper",
-      "why": "Pioneer of compilers and high-level languages."
+      "why": "Pioneer of compilers and high-level languages.",
+      "brief": {
+        "hook": "Grace Hopper was told computers could only do arithmetic, so she built tools that let them understand programs written in something closer to English.",
+        "body": [
+          "Grace Hopper (1906 to 1992) was an American computer scientist and US Navy officer. She earned a PhD in mathematics from Yale in 1934, taught at Vassar College, and joined the Navy Reserve during the Second World War, where she was assigned to program the Harvard Mark I computer.",
+          "Her biggest contribution was the idea that programs could be written in words and translated automatically into machine code. In 1952 she developed the A-0 system, one of the first compiler-like tools. She then led work on FLOW-MATIC, a language using English-like commands for business data processing. It strongly influenced COBOL, a business language created in 1959 that still runs in many banks and government systems.",
+          "She is linked to the word 'bug'. In 1947 operators of the Harvard Mark II found a moth stuck in a relay and taped it into the logbook as the 'first actual case of bug being found'. The word bug for a technical fault was already used, by Thomas Edison among others, but Hopper often told the story and helped make it famous.",
+          "She was also a vivid teacher. To explain a nanosecond, she handed out pieces of wire about 30 centimetres long, the distance light travels in a billionth of a second. She retired from the Navy in 1986, aged 79, as a rear admiral, and was awarded the Presidential Medal of Freedom after her death."
+        ],
+        "points": [
+          "Hopper built early compiler tools and pushed English-like programming.",
+          "Her FLOW-MATIC language shaped COBOL, still widely used.",
+          "She popularised, but did not originate, the word 'bug'."
+        ],
+        "terms": [
+          {
+            "term": "compiler",
+            "plain": "A program that translates human-readable code into machine instructions."
+          },
+          {
+            "term": "COBOL",
+            "plain": "A business programming language from 1959 still used today."
+          },
+          {
+            "term": "relay",
+            "plain": "An electrically operated mechanical switch."
+          }
+        ],
+        "next": "How did bugs grow from a moth in a relay to failures costing millions?"
+      }
     },
     {
       "t": "Ken_Thompson",
-      "why": "Co-creator of Unix, Go and UTF-8."
+      "why": "Co-creator of Unix, Go and UTF-8.",
+      "brief": {
+        "hook": "Ken Thompson co-created Unix, invented the B language, co-designed UTF-8 and helped build Go, a career that spans most of modern computing.",
+        "body": [
+          "Ken Thompson, born in 1943, is an American computer scientist who spent most of his career at Bell Labs and later worked at Google. His work has shaped operating systems, programming languages and how text is stored.",
+          "In 1969, partly to run a space travel game he had written, Thompson began building a new operating system on an unused PDP-7 computer. Working with Dennis Ritchie, this became Unix. He also created the B language, which Ritchie developed into C. Thompson brought regular expressions, a compact way to describe text patterns, into practical use in his text editors, and they are now in nearly every programming language.",
+          "In 1992 he and Rob Pike designed UTF-8, the text encoding now used by most of the web. At Google, he co-designed the Go programming language with Pike and Robert Griesemer; it was announced in 2009 and is widely used for cloud software. He also built Belle, a chess machine that won the World Computer Chess Championship in 1980.",
+          "When he and Ritchie received the Turing Award in 1983, Thompson's lecture, 'Reflections on Trusting Trust', described how a compiler could be secretly altered to insert a backdoor into programs, including new copies of itself, without leaving any trace in the source code. It remains a classic warning that you must trust the people behind your tools."
+        ],
+        "points": [
+          "Thompson co-created Unix and created the B language.",
+          "He co-designed UTF-8 and the Go programming language.",
+          "His Turing lecture showed compilers could hide undetectable backdoors."
+        ],
+        "terms": [
+          {
+            "term": "regular expression",
+            "plain": "A short pattern for matching text, like all email addresses."
+          },
+          {
+            "term": "backdoor",
+            "plain": "A hidden way to bypass a system's security."
+          }
+        ],
+        "next": "What are the most expensive software bugs ever recorded?"
+      }
     },
     {
       "t": "Software_bug",
-      "why": "From a literal moth to the costliest software failures."
+      "why": "From a literal moth to the costliest software failures.",
+      "brief": {
+        "hook": "A missing unit conversion destroyed a Mars spacecraft, and leftover code cost a trading firm about 440 million dollars in under an hour.",
+        "body": [
+          "A software bug is a mistake in a program that makes it behave in an unintended way: crashing, giving wrong answers, or opening security holes. Bugs come from misunderstood requirements, typing slips, wrong assumptions about data or timing, and the sheer complexity of large systems.",
+          "The word predates computers. Engineers including Thomas Edison used 'bug' for technical faults in the 1800s. In 1947 operators of the Harvard Mark II computer found a real moth stuck in a relay and taped it into their logbook, a story Grace Hopper made famous.",
+          "Some bugs have been very costly. In 1999 NASA lost the Mars Climate Orbiter because one team's software produced results in imperial units while another expected metric. In 1996 the first Ariane 5 rocket was destroyed shortly after launch when a number too large for its storage overflowed. In 2012 Knight Capital, a US trading firm, lost about 440 million dollars in roughly 45 minutes after old code was accidentally reactivated during a software update.",
+          "Bugs are not a sign of careless programmers alone. Large systems have millions of lines of code, and the number of possible situations is far too large to test them all. As the halting problem shows, no tool can find every bug automatically. That is why software teams rely on layers of defence: code review, automated tests, careful rollouts, and the ability to undo changes quickly."
+        ],
+        "points": [
+          "Bugs are mistakes that make programs behave unexpectedly.",
+          "The term predates computers; the 1947 moth made it famous.",
+          "Testing cannot catch everything, so teams use layered defences."
+        ],
+        "terms": [
+          {
+            "term": "code review",
+            "plain": "Other programmers checking code before it is accepted."
+          },
+          {
+            "term": "rollout",
+            "plain": "Releasing a change gradually to more and more users."
+          }
+        ],
+        "next": "How do teams test software so that rare bugs are caught before release?"
+      }
     }
   ]
 }

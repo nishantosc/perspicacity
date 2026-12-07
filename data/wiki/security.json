@@ -3,227 +3,1631 @@
   "topics": [
     {
       "t": "Computer_security",
-      "why": "The field of protecting systems, networks and data."
+      "why": "The field of protecting systems, networks and data.",
+      "brief": {
+        "hook": "Every app, bank account and hospital record you depend on is guarded by a field that has to be right every time, while attackers only need one success.",
+        "body": [
+          "Computer security is the practice of protecting computers, networks and data from people who should not touch them. Practitioners often sum up the goals with three words: confidentiality (only the right people can read it), integrity (nobody can quietly change it) and availability (it works when you need it).",
+          "The work spans many layers. Cryptography scrambles data so outsiders cannot read it. Access controls decide who can log in and what they can do. Patching fixes known flaws in software. Monitoring watches for unusual behaviour. Training helps people spot tricks such as fake login pages. A single weak layer, like one unpatched server, can undo the rest.",
+          "The stakes have grown as more of life moved online. Ransomware gangs now shut down hospitals and pipelines, and a single breach can expose the records of hundreds of millions of people. Governments treat cyber attacks as a matter of national security, and companies spend heavily on defence teams.",
+          "A counter-intuitive truth runs through the field: most successful attacks are not clever. They exploit reused passwords, old unpatched software or a busy employee clicking a link. That is why simple habits like updates and two-factor logins prevent a large share of real-world incidents, often more than expensive tools do."
+        ],
+        "points": [
+          "Security aims for confidentiality, integrity and availability.",
+          "Defence works in layers; one weak layer can undo the rest.",
+          "Most breaches exploit basic mistakes, not clever tricks."
+        ],
+        "terms": [
+          {
+            "term": "patch",
+            "plain": "A software update that fixes a known flaw."
+          },
+          {
+            "term": "breach",
+            "plain": "An incident where protected data is accessed or stolen."
+          }
+        ],
+        "next": "If attackers need only one success, how do defenders decide what to protect first?"
+      }
     },
     {
       "t": "Cryptography",
-      "why": "The mathematics of secrets, from Caesar to TLS."
+      "why": "The mathematics of secrets, from Caesar to TLS.",
+      "brief": {
+        "hook": "Every time you see a padlock in your browser, maths you never see is turning your words into gibberish that only the right person can undo.",
+        "body": [
+          "Cryptography is the study of keeping messages secret and trustworthy, even when they travel through places an enemy can watch. It turns readable text (plaintext) into scrambled text (ciphertext) using a secret value called a key. Only someone with the right key can turn it back.",
+          "For most of history it was an art of clever tricks. Julius Caesar shifted letters of the alphabet. In the Second World War, machines like Enigma used rotating wheels. These systems were eventually broken, often because of patterns that careful analysts could exploit. In the 1970s the field became a branch of mathematics, with public-key methods that let strangers communicate securely without meeting first.",
+          "Today cryptography is everywhere. It protects online payments, phone calls, messaging apps, software updates and the passwords stored by websites. It does more than hide things: it also proves who sent a message and that nobody changed it along the way.",
+          "A key idea, stated by Auguste Kerckhoffs in the 1880s, surprises many people: a good system should stay secure even if the enemy knows exactly how it works. All the secrecy should live in the key. That is why the best modern ciphers are published openly and attacked by researchers for years before anyone trusts them."
+        ],
+        "points": [
+          "Cryptography protects secrecy, and also proves identity and integrity.",
+          "It moved from clever tricks to rigorous mathematics in the 1970s.",
+          "Good designs are public; only the key must stay secret."
+        ],
+        "terms": [
+          {
+            "term": "plaintext",
+            "plain": "The original readable message before encryption."
+          },
+          {
+            "term": "ciphertext",
+            "plain": "The scrambled message produced by encryption."
+          },
+          {
+            "term": "key",
+            "plain": "The secret value that locks and unlocks a message."
+          }
+        ],
+        "next": "How can two people who have never met agree on a secret key in public?"
+      }
     },
     {
       "t": "Caesar_cipher",
-      "why": "The simplest cipher, and why simple substitution fails."
+      "why": "The simplest cipher, and why simple substitution fails.",
+      "brief": {
+        "hook": "Julius Caesar reportedly hid his messages by shifting every letter three places, a trick a curious child can now break in minutes.",
+        "body": [
+          "The Caesar cipher is one of the oldest known ways of hiding a message. Each letter is replaced by the letter a fixed number of places further along the alphabet. With a shift of three, A becomes D, B becomes E, and so on, wrapping around so that X becomes A. The Roman historian Suetonius wrote that Caesar used a shift of three.",
+          "To read the message, you simply shift back. The weakness is obvious once you see it: in the English alphabet there are only 25 useful shifts. An attacker can try all of them in a minute and see which one produces sensible words. That approach, trying every possible key, is called a brute-force attack.",
+          "Even if you scramble the alphabet randomly instead of shifting it, the cipher still falls. Every letter is always replaced by the same symbol, so the patterns of the language survive. In English, E is the most common letter, so the most common symbol probably stands for E. Arab scholars, notably al-Kindi in the 9th century, described this method, called frequency analysis.",
+          "The Caesar cipher still has a quiet life today. ROT13, a shift of 13, has been used online to hide spoilers and puzzle answers. Its real value is as a teaching tool: it shows why a cipher needs far more possible keys and must hide the patterns of language."
+        ],
+        "points": [
+          "Each letter shifts a fixed distance along the alphabet.",
+          "Only 25 shifts exist, so trying them all breaks it.",
+          "Frequency analysis breaks any simple letter swap."
+        ],
+        "terms": [
+          {
+            "term": "brute force",
+            "plain": "Trying every possible key until one works."
+          },
+          {
+            "term": "frequency analysis",
+            "plain": "Guessing letters from how often each symbol appears."
+          }
+        ],
+        "next": "What did later cipher makers do to hide letter frequencies?"
+      }
     },
     {
       "t": "Enigma_machine",
-      "why": "The German cipher machine whose breaking shortened WWII."
+      "why": "The German cipher machine whose breaking shortened WWII.",
+      "brief": {
+        "hook": "Germany's Enigma machine offered so many possible settings that its users thought it unbreakable, yet Allied codebreakers read its messages for much of the war.",
+        "body": [
+          "Enigma was an electro-mechanical cipher machine used by German forces in the Second World War. It looked like a typewriter. When an operator pressed a key, an electric current passed through a set of rotating wheels, called rotors, and lit up a different letter. After each key press the rotors stepped forward, so the same letter was encrypted differently each time.",
+          "A plugboard on the front swapped pairs of letters for extra mixing, and the daily settings created an enormous number of possible configurations. Operators on both ends needed the same settings, which were distributed in printed key lists.",
+          "Polish mathematicians, led by Marian Rejewski, first broke early versions in the 1930s and shared their work with Britain and France in 1939. At Bletchley Park, Alan Turing, Gordon Welchman and others built machines called bombes that tested settings quickly. The intelligence produced, codenamed Ultra, helped the Allies in the Battle of the Atlantic and elsewhere. Many historians believe it shortened the war, though by how much is debated.",
+          "Enigma had a built-in flaw: a letter could never be encrypted as itself. That sounds harmless, but it let codebreakers rule out many guesses. Human habits helped too. Operators often sent predictable phrases, such as weather reports, which gave the codebreakers a foothold."
+        ],
+        "points": [
+          "Rotors stepped with every key press, changing the cipher constantly.",
+          "Polish mathematicians broke it first; Bletchley Park scaled up the work.",
+          "A design quirk and predictable messages let codebreakers in."
+        ],
+        "terms": [
+          {
+            "term": "rotor",
+            "plain": "A wired wheel that scrambles letters and turns after each press."
+          },
+          {
+            "term": "bombe",
+            "plain": "An electro-mechanical machine that searched for Enigma settings."
+          }
+        ],
+        "next": "Why did the Allies work so hard to hide that Enigma had been broken?"
+      }
     },
     {
       "t": "Bletchley_Park",
-      "why": "Where Turing and thousands of others broke Axis codes."
+      "why": "Where Turing and thousands of others broke Axis codes.",
+      "brief": {
+        "hook": "A country house north of London became the secret home of thousands of people breaking enemy codes, and most kept quiet about it for decades.",
+        "body": [
+          "Bletchley Park, in Buckinghamshire, England, was the main site of British codebreaking during the Second World War. The Government Code and Cypher School moved there in 1939. It grew from a small team into a workforce of several thousand people by the end of the war, a large share of them women.",
+          "The staff attacked German, Italian and Japanese communications. Alan Turing helped design the bombe, a machine for finding the daily Enigma settings. Later, to crack a more complex German teleprinter cipher called Lorenz, engineer Tommy Flowers built Colossus, one of the first programmable electronic computers. The intelligence was sorted, translated and passed on under the codename Ultra.",
+          "The work fed into major campaigns, including the fight against U-boats in the Atlantic and the planning around D-Day. Bletchley also shaped what came after: its methods led to modern signals intelligence, and its organisation became GCHQ, Britain's intelligence and security agency.",
+          "The secrecy is the surprising part. Staff signed the Official Secrets Act and many told no one, not even spouses, what they had done. Colossus machines were dismantled after the war. The story only became public in the 1970s, so for decades the history of early computing was written without it."
+        ],
+        "points": [
+          "Britain's wartime codebreaking centre, staffed by thousands.",
+          "Its work produced the bombe and the Colossus computer.",
+          "Its story stayed secret until the 1970s."
+        ],
+        "terms": [
+          {
+            "term": "Ultra",
+            "plain": "The codename for intelligence from broken high-level enemy ciphers."
+          },
+          {
+            "term": "signals intelligence",
+            "plain": "Intelligence gathered by intercepting communications."
+          }
+        ],
+        "next": "How did Colossus fit into the history of the first computers?"
+      }
     },
     {
       "t": "One-time_pad",
-      "why": "The only provably unbreakable cipher, and why nobody uses it."
+      "why": "The only provably unbreakable cipher, and why nobody uses it.",
+      "brief": {
+        "hook": "There is a cipher that is mathematically proven to be unbreakable, and yet almost nobody uses it for everyday communication.",
+        "body": [
+          "A one-time pad encrypts a message by combining it with a random key that is exactly as long as the message. For text, each letter is shifted by the matching random value in the key. The receiver, holding an identical copy of the key, reverses the shifts.",
+          "If the key is truly random, as long as the message, kept secret and never reused, the ciphertext reveals nothing at all. Claude Shannon proved this in the 1940s. The scrambled text \"XQKF\" could equally be ATTACK shortened, RETREAT or anything else of that length; every message is equally likely. No amount of computing power helps.",
+          "The catch is the key. Every message needs fresh random key material, and both sides must share it in advance through some secure route. Diplomats and spies have used pads, sometimes printed on tiny sheets, and the Moscow to Washington hotline reportedly used one-time tape. For the internet, shipping a secret key for every message is impractical.",
+          "The famous failure is the Venona project. Soviet agencies reused some pad pages during the Second World War, likely due to production pressures. American and British analysts exploited the reuse to read parts of thousands of messages, exposing spies. Perfect security broke the moment one rule was bent."
+        ],
+        "points": [
+          "Random, secret, never-reused keys make it provably unbreakable.",
+          "Keys must be as long as the messages and shared beforehand.",
+          "Reusing pages let analysts read Soviet messages in Venona."
+        ],
+        "terms": [
+          {
+            "term": "key reuse",
+            "plain": "Using the same secret key more than once, which leaks information."
+          }
+        ],
+        "next": "If perfect secrecy is impractical, what makes modern ciphers good enough?"
+      }
     },
     {
       "t": "Public-key_cryptography",
-      "why": "Two keys, one public: the idea that made e-commerce possible."
+      "why": "Two keys, one public: the idea that made e-commerce possible.",
+      "brief": {
+        "hook": "What if you could publish a lock for anyone to use, while keeping the only key that opens it in your pocket?",
+        "body": [
+          "Older ciphers use one secret key for both locking and unlocking. That creates a problem: how do you get the key to someone safely in the first place? Public-key cryptography solves it by giving each person a pair of keys. The public key can be shared with anyone. The private key is kept secret. What one key locks, only the other can unlock.",
+          "So if Asha wants to send Ben a secret, she encrypts it with Ben's public key, and only Ben's private key can read it. The trick relies on mathematical problems that are easy in one direction and very hard to reverse, like multiplying two large prime numbers versus finding them again from the product.",
+          "Whitfield Diffie and Martin Hellman published the idea in 1976, and Rivest, Shamir and Adleman created the RSA system in 1977. It made online shopping, secure websites and software updates possible, because strangers can now set up secure links without meeting.",
+          "The surprising twist: British intelligence got there first. At GCHQ, James Ellis, Clifford Cocks and Malcolm Williamson developed equivalent ideas in the early 1970s, but the work was classified until 1997. In practice, public-key methods are slow, so they are mostly used to exchange a short secret key, which then encrypts the real data quickly."
+        ],
+        "points": [
+          "Each person has a shareable public key and a secret private key.",
+          "It relies on maths that is easy forwards, hard backwards.",
+          "GCHQ found it first, but kept it secret until 1997."
+        ],
+        "terms": [
+          {
+            "term": "public key",
+            "plain": "A key you share openly so others can encrypt to you."
+          },
+          {
+            "term": "private key",
+            "plain": "The matching key you keep secret to decrypt or sign."
+          }
+        ],
+        "next": "How does a website prove that its public key really belongs to it?"
+      }
     },
     {
       "t": "Diffie–Hellman_key_exchange",
-      "why": "How two strangers agree on a secret over a public channel."
+      "why": "How two strangers agree on a secret over a public channel.",
+      "brief": {
+        "hook": "Two strangers can shout numbers across a crowded room and still end up sharing a secret that nobody listening can work out.",
+        "body": [
+          "Diffie-Hellman key exchange is a method for two parties to agree on a shared secret key over a channel that anyone can watch. Published by Whitfield Diffie and Martin Hellman in 1976, it was one of the first public demonstrations of public-key ideas.",
+          "A common analogy uses paint. Both sides start with the same public colour. Each secretly picks a private colour, mixes it in, and sends the mixture across. Each then adds their own private colour to what they received. Both end up with the same final mix, but an eavesdropper who saw only the two mixtures cannot easily separate the colours. In the real version, the mixing is a kind of modular arithmetic that is easy to do and very hard to undo.",
+          "Versions of this exchange run inside TLS, the protocol behind secure websites, and inside messaging apps and VPNs. Using a fresh exchange for each session gives forward secrecy: if a server's long-term key is stolen later, past conversations still cannot be decrypted.",
+          "A surprising weakness: the basic exchange does not tell you who you are talking to. An attacker in the middle could run one exchange with each side and relay messages. So real systems combine Diffie-Hellman with digital signatures or certificates that prove identity."
+        ],
+        "points": [
+          "Two parties build a shared secret over a public channel.",
+          "Fresh exchanges per session protect past traffic if keys leak.",
+          "On its own it does not prove who is on the other end."
+        ],
+        "terms": [
+          {
+            "term": "forward secrecy",
+            "plain": "Past sessions stay safe even if long-term keys are later stolen."
+          },
+          {
+            "term": "man-in-the-middle",
+            "plain": "An attacker secretly relaying and possibly changing messages between two parties."
+          }
+        ],
+        "next": "How do certificates stop a man-in-the-middle from hijacking the exchange?"
+      }
     },
     {
       "t": "RSA_cryptosystem",
-      "why": "The first practical public-key system, built on factoring."
+      "why": "The first practical public-key system, built on factoring.",
+      "brief": {
+        "hook": "Multiplying two huge prime numbers takes a computer a fraction of a second, but undoing that multiplication could take longer than the age of the universe.",
+        "body": [
+          "RSA is a public-key system named after Ron Rivest, Adi Shamir and Leonard Adleman, who published it in 1977. It was the first practical way to do both public-key encryption and digital signatures, and it became one of the most widely used algorithms in history.",
+          "Here is the core idea. Pick two very large prime numbers and multiply them. The product becomes part of your public key. The original primes help build your private key. Anyone can encrypt a message using the public key, but decrypting it in a reasonable time requires knowing the primes. Finding them from the product, a task called factoring, is believed to be extremely hard for numbers hundreds of digits long.",
+          "For decades RSA secured web traffic, email and software updates. Today keys of 2048 bits, numbers over 600 decimal digits long, are a common minimum. Many systems have shifted to elliptic-curve methods, which give similar strength with much smaller keys.",
+          "Two surprising facts. First, Clifford Cocks at British intelligence had devised an equivalent scheme in 1973, kept secret for over two decades. Second, RSA's security rests on an assumption, not a proof: nobody has shown factoring is truly hard. A large quantum computer running Shor's algorithm could factor efficiently, which is why replacements are being deployed."
+        ],
+        "points": [
+          "Security rests on the difficulty of factoring huge numbers.",
+          "It supports both encryption and digital signatures.",
+          "A large quantum computer could break it."
+        ],
+        "terms": [
+          {
+            "term": "prime number",
+            "plain": "A whole number divisible only by 1 and itself."
+          },
+          {
+            "term": "factoring",
+            "plain": "Finding which numbers multiply together to give a number."
+          }
+        ],
+        "next": "Why do elliptic-curve keys need to be so much smaller than RSA keys?"
+      }
     },
     {
       "t": "Elliptic-curve_cryptography",
-      "why": "Smaller keys with the same strength, now everywhere."
+      "why": "Smaller keys with the same strength, now everywhere.",
+      "brief": {
+        "hook": "A curve you could sketch on paper now protects most secure web connections, using keys a fraction of the size of older systems.",
+        "body": [
+          "Elliptic-curve cryptography, or ECC, is a family of public-key methods based on the maths of special curves. Neal Koblitz and Victor Miller independently proposed it in 1985. It does the same jobs as RSA, such as agreeing on keys and signing messages, but far more efficiently.",
+          "Picture points on a curve with a rule for \"adding\" two points to get a third. Adding a starting point to itself many times is fast. But given only the start and the end point, working out how many times it was added is believed to be extremely hard. That one-way problem is what keeps the private key secret.",
+          "The payoff is size. A 256-bit elliptic-curve key is generally considered about as strong as a 3072-bit RSA key. Smaller keys mean faster connections and less battery drain, which matters for phones and small devices. ECC now protects much of the web through TLS, secures messaging apps, and signs Bitcoin transactions.",
+          "There is a cautionary tale. A random number generator called Dual_EC_DRBG, standardised by the US agency NIST in 2006, used elliptic curves. Researchers suspected it could contain a backdoor, and documents leaked in 2013 strengthened those concerns. NIST withdrew it, and the episode made the community insist on curves whose parameters are openly justified."
+        ],
+        "points": [
+          "ECC does RSA's jobs with much smaller keys.",
+          "It is widely used in TLS, messaging and Bitcoin.",
+          "The Dual_EC_DRBG affair made openly justified parameters essential."
+        ],
+        "terms": [
+          {
+            "term": "elliptic curve",
+            "plain": "A curve defined by a simple equation, with special point-adding rules."
+          },
+          {
+            "term": "backdoor",
+            "plain": "A hidden way to bypass security, known only to some."
+          }
+        ],
+        "next": "Why would a quantum computer break elliptic curves too?"
+      }
     },
     {
       "t": "Advanced_Encryption_Standard",
-      "why": "The symmetric cipher that protects most of the world's data."
+      "why": "The symmetric cipher that protects most of the world's data.",
+      "brief": {
+        "hook": "Your phone, laptop and bank probably use the same cipher, chosen in an open international contest that a pair of Belgian researchers won.",
+        "body": [
+          "The Advanced Encryption Standard, or AES, is a symmetric cipher, meaning the same secret key both encrypts and decrypts. It works on fixed blocks of 128 bits and supports keys of 128, 192 or 256 bits. It replaced the older DES standard, whose 56-bit key had become small enough to crack by brute force.",
+          "AES came from an open competition run by the US National Institute of Standards and Technology from 1997. Fifteen designs were submitted and analysed publicly by cryptographers worldwide. The winner, Rijndael, was created by Belgian researchers Joan Daemen and Vincent Rijmen, and was published as AES in 2001.",
+          "Inside, AES scrambles each block through repeated rounds: substituting bytes, shuffling them, mixing columns and blending in parts of the key. After 10 to 14 rounds the output looks random. Modern processors have built-in instructions for AES, so it runs very fast, which helps explain why it now protects Wi-Fi, disk encryption, messaging and most secure web traffic.",
+          "Surprisingly, after more than two decades of attack, no practical way to break full AES has been found. Real-world failures usually come from how it is used: weak keys, reused settings or leaks through timing. The cipher itself is rarely the weak point."
+        ],
+        "points": [
+          "AES uses one shared key to encrypt and decrypt.",
+          "It won an open, public competition in 2001.",
+          "Attacks target how AES is used, not the cipher itself."
+        ],
+        "terms": [
+          {
+            "term": "symmetric cipher",
+            "plain": "Encryption where the same key locks and unlocks data."
+          },
+          {
+            "term": "block cipher",
+            "plain": "A cipher that encrypts data in fixed-size chunks."
+          }
+        ],
+        "next": "If AES is so strong, why do systems still need public-key cryptography?"
+      }
     },
     {
       "t": "Cryptographic_hash_function",
-      "why": "One-way fingerprints for data, the backbone of integrity checks."
+      "why": "One-way fingerprints for data, the backbone of integrity checks.",
+      "brief": {
+        "hook": "Feed in a single word or an entire film, and a hash function returns a short fingerprint that changes completely if even one letter is altered.",
+        "body": [
+          "A cryptographic hash function takes any amount of data and produces a short, fixed-length output called a hash or digest. The same input always gives the same hash. A good one has three key properties: you cannot work backwards from the hash to the input, you cannot find two inputs with the same hash, and a tiny change to the input scrambles the output completely.",
+          "This makes hashes ideal fingerprints. When you download software, the publisher can list its hash; if your copy produces the same hash, it has not been tampered with. Websites store hashes of passwords rather than the passwords themselves. Digital signatures sign the hash of a document rather than the whole thing. Git uses hashes to identify every version of code, and Bitcoin chains blocks together with them.",
+          "Hash functions do wear out. MD5, popular in the 1990s, was shown to be broken in 2004 when researchers produced different inputs with matching hashes. SHA-1 fell in 2017, when Google and CWI Amsterdam published two different PDF files with the same SHA-1 hash.",
+          "A counter-intuitive point: hashes have no key and hide nothing on their own. Hashing a short, guessable value like a phone number offers little protection, because an attacker can simply hash every possibility and compare."
+        ],
+        "points": [
+          "A hash is a fixed-size fingerprint of any data.",
+          "It cannot be reversed and resists finding matching inputs.",
+          "MD5 and SHA-1 were broken; SHA-2 and SHA-3 replace them."
+        ],
+        "terms": [
+          {
+            "term": "digest",
+            "plain": "Another name for the output of a hash function."
+          },
+          {
+            "term": "collision",
+            "plain": "Two different inputs that produce the same hash."
+          }
+        ],
+        "next": "Why does storing password hashes need extra steps like salting?"
+      }
     },
     {
       "t": "SHA-2",
-      "why": "The hash family securing certificates, Git-style integrity and Bitcoin."
+      "why": "The hash family securing certificates, Git-style integrity and Bitcoin.",
+      "brief": {
+        "hook": "A family of hash functions designed by the US National Security Agency now quietly checks the integrity of websites, software downloads and every Bitcoin block.",
+        "body": [
+          "SHA-2 stands for Secure Hash Algorithm 2. It is a family of hash functions published by the US standards body NIST in 2001, designed by the NSA. The best known members are SHA-256 and SHA-512, named after the length in bits of the fingerprint they produce.",
+          "Like any cryptographic hash, SHA-2 turns data of any size into a fixed-size digest. Inside, it chops the input into blocks and runs each through many rounds of bit shuffling, adding and mixing, carrying the result forward. SHA-256 performs 64 rounds per block. The output looks random, and changing one bit of input flips about half the output bits.",
+          "SHA-2 is everywhere. Web certificates are signed using it. Software makers publish SHA-256 checksums for downloads. Bitcoin miners compute enormous numbers of SHA-256 hashes, applied twice, to compete to add each block. Git has added support for SHA-256 as a replacement for the weaker SHA-1.",
+          "Some people worried that an NSA-designed function might hide a weakness. Yet after over two decades of public analysis, no practical attack on full SHA-2 is known. NIST still ran a public contest anyway, selecting SHA-3 in 2012, which uses a completely different internal design as a backup in case SHA-2 is ever broken."
+        ],
+        "points": [
+          "SHA-256 and SHA-512 are the best known SHA-2 members.",
+          "It secures certificates, downloads and Bitcoin mining.",
+          "No practical break is known; SHA-3 exists as a backup."
+        ],
+        "terms": [
+          {
+            "term": "checksum",
+            "plain": "A short value used to check that data is unchanged."
+          },
+          {
+            "term": "NIST",
+            "plain": "The US agency that publishes technology standards."
+          }
+        ],
+        "next": "Why does Bitcoin mining require so many SHA-256 calculations?"
+      }
     },
     {
       "t": "Digital_signature",
-      "why": "Proving who wrote a message and that it was not changed."
+      "why": "Proving who wrote a message and that it was not changed.",
+      "brief": {
+        "hook": "A digital signature can prove who wrote a message and that not a single character has changed, something no ink signature can do.",
+        "body": [
+          "A digital signature is a mathematical stamp attached to a message or file. It uses a pair of keys. The signer uses a private key, kept secret, to create the signature. Anyone can use the matching public key to check it. If the check passes, two things are proven: the holder of the private key signed it, and the content has not been altered since.",
+          "In practice, the software first computes a hash, a short fingerprint, of the document. It then signs that hash with the private key. The verifier recomputes the hash and uses the public key to confirm it matches. Change one comma and the hashes no longer agree, so the signature fails.",
+          "Signatures are everywhere, mostly invisible. Your phone checks them before installing app updates, so a fake update cannot slip through. Websites prove their identity with signed certificates. Many countries give legal weight to certain electronic signatures, including India under its IT Act of 2000.",
+          "The weak point is the private key. If it is stolen, an attacker can sign anything convincingly. That is what made the Stuxnet malware more convincing: it carried valid signatures made with certificates stolen from real hardware companies. So protecting signing keys, often in special tamper-resistant hardware, matters as much as the maths."
+        ],
+        "points": [
+          "Signed with a private key, checked with a public key.",
+          "Proves both the author and that content is unchanged.",
+          "Stolen signing keys let attackers sign anything."
+        ],
+        "terms": [
+          {
+            "term": "hash",
+            "plain": "A short fixed-length fingerprint computed from data."
+          },
+          {
+            "term": "certificate",
+            "plain": "A signed document linking a public key to an identity."
+          }
+        ],
+        "next": "Who decides which certificates your browser should trust?"
+      }
     },
     {
       "t": "Public_key_infrastructure",
-      "why": "How certificates and authorities let you trust a website."
+      "why": "How certificates and authorities let you trust a website.",
+      "brief": {
+        "hook": "When your browser trusts your bank's website, it is really trusting a chain of organisations most people have never heard of.",
+        "body": [
+          "Public key infrastructure, or PKI, is the system that links public keys to real identities. Encryption alone is not enough: you also need to know that the key you are using really belongs to your bank, not an impostor. PKI answers that with certificates, which are digital documents saying \"this key belongs to this website\", signed by a trusted organisation called a certificate authority (CA).",
+          "Your browser and operating system ship with a list of trusted root CAs. A root usually signs intermediate CAs, which sign website certificates. When you visit a site, your browser follows this chain back to a root it already trusts. If any link fails, you see a warning page.",
+          "The whole system is only as strong as its weakest CA. In 2011 a Dutch authority called DigiNotar was hacked and fraudulent certificates were issued, including one for Google domains used to spy on users in Iran. Browsers removed their trust and the company went bankrupt. Since then, Certificate Transparency logs publicly record certificates so mis-issued ones can be spotted.",
+          "A quiet change made the web far safer: Let's Encrypt, a nonprofit CA launched in 2015, gives out free certificates automatically. It helped push encrypted HTTPS from a minority of web pages to the large majority within a few years."
+        ],
+        "points": [
+          "Certificates link a public key to a real identity.",
+          "Browsers trust a chain leading back to built-in root CAs.",
+          "Free automated certificates helped make HTTPS the norm."
+        ],
+        "terms": [
+          {
+            "term": "certificate authority",
+            "plain": "An organisation trusted to vouch for who owns a key."
+          },
+          {
+            "term": "root certificate",
+            "plain": "A top-level certificate your device trusts by default."
+          }
+        ],
+        "next": "What happens during the TLS handshake when your browser checks a certificate?"
+      }
     },
     {
       "t": "Transport_Layer_Security",
-      "why": "The protocol behind the padlock in your browser."
+      "why": "The protocol behind the padlock in your browser.",
+      "brief": {
+        "hook": "The small padlock beside a web address stands for a quick conversation between your browser and the server that happens in a fraction of a second.",
+        "body": [
+          "Transport Layer Security, or TLS, is the protocol that encrypts traffic between your device and a website, app or email server. It grew out of SSL, created by Netscape in the mid-1990s, and the names are still often used interchangeably. When a web address starts with https, TLS is running underneath.",
+          "A TLS connection begins with a handshake. The server presents a certificate proving its identity, signed by a trusted authority. The two sides then use public-key maths, usually a Diffie-Hellman exchange, to agree on fresh secret keys. After that, all data flows encrypted with a fast symmetric cipher such as AES, and each message carries a check that reveals tampering.",
+          "TLS gives three things: privacy, so eavesdroppers on public Wi-Fi cannot read your data; integrity, so nobody can quietly alter it; and authentication, so you know you are talking to the real site. Its latest version, TLS 1.3, finished in 2018, removed many old weak options and made the handshake faster.",
+          "One counter-intuitive point: the padlock says the connection is private, not that the site is honest. A phishing site can have a perfectly valid certificate for its own lookalike domain. TLS proves you reached that address, not that the address belongs to who you think."
+        ],
+        "points": [
+          "TLS encrypts and authenticates data between you and a server.",
+          "A handshake checks a certificate and agrees on fresh keys.",
+          "A padlock does not mean a site is trustworthy."
+        ],
+        "terms": [
+          {
+            "term": "handshake",
+            "plain": "The opening exchange where both sides set up a secure connection."
+          },
+          {
+            "term": "HTTPS",
+            "plain": "Ordinary web traffic sent inside a TLS connection."
+          }
+        ],
+        "next": "If TLS protects data in transit, what protects messages on the company's servers?"
+      }
     },
     {
       "t": "End-to-end_encryption",
-      "why": "Only the sender and receiver can read the message."
+      "why": "Only the sender and receiver can read the message.",
+      "brief": {
+        "hook": "With end-to-end encryption, even the company carrying your messages cannot read them, which is exactly why some governments object to it.",
+        "body": [
+          "End-to-end encryption means a message is encrypted on the sender's device and only decrypted on the recipient's device. Everything in between, including the service provider's servers, sees only scrambled data. This differs from ordinary encryption in transit, where the provider decrypts messages on its servers and could read or store them.",
+          "It works by giving each device its own key pair. When you message a friend, your app uses their public key to set up a shared secret that only your two devices know. The server just passes along ciphertext. Apps such as Signal and WhatsApp use this by default for chats, and Apple's iMessage uses its own design.",
+          "This protects people from hackers who break into servers, from rogue employees and from bulk data collection. After the 2013 Snowden revelations about surveillance, major apps adopted it widely, and it now protects billions of users.",
+          "The surprising part is what it does not protect. Metadata, such as who messaged whom and when, may still be visible to the provider. And the ends themselves are weak points: spyware on a phone can read messages after decryption. That is also the centre of a long political debate, since police argue end-to-end encryption hides criminals, while cryptographers say any special access would weaken security for everyone."
+        ],
+        "points": [
+          "Only the sender's and recipient's devices hold the keys.",
+          "The provider sees ciphertext, though often still metadata.",
+          "Compromised phones and policy debates remain the weak spots."
+        ],
+        "terms": [
+          {
+            "term": "metadata",
+            "plain": "Data about a message, like sender, time and size, not its content."
+          }
+        ],
+        "next": "How does the Signal Protocol keep keys changing with every message?"
+      }
     },
     {
       "t": "Signal_Protocol",
-      "why": "The end-to-end encryption design used by Signal and WhatsApp."
+      "why": "The end-to-end encryption design used by Signal and WhatsApp.",
+      "brief": {
+        "hook": "The design that protects chats for billions of WhatsApp users came from a small nonprofit and changes its encryption keys with almost every message.",
+        "body": [
+          "The Signal Protocol is a set of rules for end-to-end encrypted messaging, developed by Open Whisper Systems, led by Moxie Marlinspike, with Trevor Perrin as a key designer. It is used by the Signal app, and WhatsApp adopted it for all users by 2016. Google Messages and others have used it too.",
+          "Its starting step lets two phones agree on a secret even when one is offline, using keys uploaded to the server in advance. Its core is the Double Ratchet. One ratchet mixes in a new Diffie-Hellman exchange as the conversation goes back and forth. Another derives a fresh key for every message from the last one, like a ratchet that only turns forward.",
+          "This gives two valuable properties. Forward secrecy means stealing today's keys does not unlock older messages. Post-compromise security means that if a key is stolen, the conversation heals itself once new exchanges happen, locking the attacker out again.",
+          "A notable detail: the protocol is published and has been studied by academic cryptographers, who found its core design sound. In 2023 Signal added a post-quantum step to its key agreement, aiming to protect today's messages from future quantum computers that might record now and decrypt later."
+        ],
+        "points": [
+          "Used by Signal, WhatsApp and other messaging apps.",
+          "The Double Ratchet creates new keys as messages flow.",
+          "Stolen keys reveal little and the session heals itself."
+        ],
+        "terms": [
+          {
+            "term": "Double Ratchet",
+            "plain": "The method that keeps generating new message keys during a chat."
+          },
+          {
+            "term": "post-compromise security",
+            "plain": "Regaining safety automatically after a key has been stolen."
+          }
+        ],
+        "next": "What does \"harvest now, decrypt later\" mean for today's encrypted messages?"
+      }
     },
     {
       "t": "Zero-knowledge_proof",
-      "why": "Proving you know something without revealing it."
+      "why": "Proving you know something without revealing it.",
+      "brief": {
+        "hook": "Imagine convincing someone you know a password without ever saying it, or revealing a single character of it.",
+        "body": [
+          "A zero-knowledge proof lets one party, the prover, convince another, the verifier, that a statement is true without revealing anything beyond that fact. Shafi Goldwasser, Silvio Micali and Charles Rackoff introduced the idea in a 1985 paper.",
+          "A classic illustration is a ring-shaped cave with a locked door in the middle. Peggy claims she knows the password to the door. Victor waits outside while she walks down one side. He then shouts which side she must come out of. If she knows the password, she can always obey. If she is bluffing, she has a 50 percent chance of guessing right. After 20 rounds, the odds of a bluffer succeeding drop below one in a million, yet Victor never learns the password.",
+          "Real systems replace the cave with mathematics. Zero-knowledge proofs are used in some cryptocurrencies, such as Zcash, to prove a transaction is valid without revealing amounts or parties. They are also used to make blockchains more efficient and are proposed for digital ID, such as proving you are over 18 without sharing your birth date.",
+          "The surprising part is that the proof convinces the verifier but nobody else. A recording of Victor's session proves nothing to a third person, because the two could have agreed the sequence in advance. The conviction comes from Victor's own unpredictable choices."
+        ],
+        "points": [
+          "Prove something is true without revealing why it is true.",
+          "Repeated random challenges make bluffing vanishingly unlikely.",
+          "Used in private cryptocurrencies and proposed for digital ID."
+        ],
+        "terms": [
+          {
+            "term": "prover",
+            "plain": "The party trying to show a claim is true."
+          },
+          {
+            "term": "verifier",
+            "plain": "The party checking the claim."
+          }
+        ],
+        "next": "Could zero-knowledge proofs let you prove your age online without sharing your ID?"
+      }
     },
     {
       "t": "Post-quantum_cryptography",
-      "why": "Preparing encryption for the day quantum computers arrive."
+      "why": "Preparing encryption for the day quantum computers arrive.",
+      "brief": {
+        "hook": "Encrypted data being copied today might be unlocked in fifteen years, so the world is already replacing the maths that protects it.",
+        "body": [
+          "Post-quantum cryptography means encryption and signature methods designed to stay secure even against large quantum computers. It runs on ordinary computers; it just relies on different mathematical problems. This matters because the public-key methods in wide use today, RSA and elliptic curves, would fall to a powerful enough quantum computer running Shor's algorithm.",
+          "Such a machine does not exist yet, and nobody knows when it will. But there is a real present-day risk called \"harvest now, decrypt later\": an adversary can record encrypted traffic today and store it until decryption becomes possible. Secrets that must last for decades, like medical or diplomatic records, are exposed already.",
+          "In 2016 the US standards body NIST launched an open competition. In 2024 it published its first final standards, including ML-KEM, based on a design called Kyber, for agreeing on keys, and ML-DSA and SLH-DSA for signatures. Many rely on lattices, grids of points in many dimensions where finding the shortest path is very hard. Browsers, Signal and Apple's iMessage have begun adding these methods, usually alongside the old ones.",
+          "A cautionary twist: SIKE, one of the candidates that reached a late round of the competition, was broken in 2022 by researchers using an ordinary laptop in about an hour. New maths needs years of scrutiny before it can be trusted."
+        ],
+        "points": [
+          "New public-key methods built to resist quantum computers.",
+          "Recorded traffic can be decrypted later, so migration starts now.",
+          "NIST published its first standards in 2024."
+        ],
+        "terms": [
+          {
+            "term": "lattice",
+            "plain": "A regular grid of points, used to build hard maths problems."
+          },
+          {
+            "term": "harvest now, decrypt later",
+            "plain": "Storing encrypted data today hoping to decrypt it in future."
+          }
+        ],
+        "next": "Why do experts combine old and new algorithms instead of switching outright?"
+      }
     },
     {
       "t": "Shor's_algorithm",
-      "why": "The quantum algorithm that would break RSA and ECC."
+      "why": "The quantum algorithm that would break RSA and ECC.",
+      "brief": {
+        "hook": "In 1994 a mathematician showed that a big enough quantum computer could crack the codes protecting much of the internet, and nobody has been able to refute it.",
+        "body": [
+          "Shor's algorithm is a method for a quantum computer to find the prime factors of a large number, and to solve related problems, dramatically faster than any known ordinary method. Peter Shor, then at Bell Labs, published it in 1994. RSA relies on factoring being hard, and elliptic-curve cryptography relies on a closely related problem, so both would be broken.",
+          "The intuition: factoring can be turned into finding the period of a repeating pattern, how often a sequence of numbers starts over. Ordinary computers have to grind through that pattern step by step. A quantum computer can set up many possibilities at once in superposition and use a quantum Fourier transform to make the correct period stand out when measured.",
+          "Running it needs a large, reliable quantum computer. Today's machines are small and error-prone. Estimates for breaking 2048-bit RSA have fallen over the years, with recent research suggesting under a million noisy qubits might suffice, but that is still far beyond any existing machine.",
+          "The surprising consequence is that a theoretical paper started a global engineering project decades before the hardware exists. Governments and standards bodies are already migrating to post-quantum cryptography. Symmetric ciphers like AES are much less affected; doubling key lengths is generally considered enough."
+        ],
+        "points": [
+          "A quantum method for factoring large numbers quickly.",
+          "It would break RSA and elliptic-curve cryptography.",
+          "No existing quantum computer is anywhere near large enough."
+        ],
+        "terms": [
+          {
+            "term": "qubit",
+            "plain": "A quantum bit, which can hold a blend of 0 and 1."
+          },
+          {
+            "term": "superposition",
+            "plain": "A quantum state combining several possibilities at once."
+          }
+        ],
+        "next": "Why are symmetric ciphers like AES much less threatened by quantum computers?"
+      }
     },
     {
       "t": "Password_cracking",
-      "why": "How stolen password hashes get reversed, and how to resist it."
+      "why": "How stolen password hashes get reversed, and how to resist it.",
+      "brief": {
+        "hook": "When a website is breached, attackers rarely get passwords directly; they get scrambled versions and then race to guess what produced them.",
+        "body": [
+          "Well-run websites do not store your password. They store a hash, a one-way fingerprint of it. When you log in, they hash what you typed and compare. Password cracking is the process of recovering passwords from stolen hashes by guessing candidates, hashing each one and checking for a match.",
+          "Attackers start with the most likely guesses. Huge lists of real passwords leaked from past breaches, such as the RockYou leak of 2009 with over 30 million plaintext passwords, reveal how people actually choose: names, dates, keyboard patterns and small tweaks like \"Password1!\". Modern graphics cards can test billions of guesses per second against fast hashes such as unsalted MD5.",
+          "Defenders fight back in several ways. Salting adds a unique random value to each password before hashing, so every guess must be redone per user. Deliberately slow hash functions designed for passwords, such as bcrypt, scrypt and Argon2, make each guess costly. Long, unique passphrases and password managers help users, and multi-factor authentication limits the damage when a password does leak.",
+          "A counter-intuitive lesson is that complexity rules often backfire. Forcing symbols and frequent changes leads people to predictable patterns. Current guidance from bodies like NIST favours length and checking against known breached passwords over forced complexity."
+        ],
+        "points": [
+          "Crackers guess, hash and compare against stolen hashes.",
+          "Leaked password lists show how predictable people are.",
+          "Salting and slow hashes make each guess expensive."
+        ],
+        "terms": [
+          {
+            "term": "hash",
+            "plain": "A one-way fingerprint of data that cannot be directly reversed."
+          },
+          {
+            "term": "password manager",
+            "plain": "An app that creates and stores unique passwords for you."
+          }
+        ],
+        "next": "How exactly does adding a salt defeat precomputed tables of hashes?"
+      }
     },
     {
       "t": "Salt_(cryptography)",
-      "why": "The simple trick that defeats precomputed password attacks."
+      "why": "The simple trick that defeats precomputed password attacks.",
+      "brief": {
+        "hook": "Adding a few random characters to each password before scrambling it turns a single giant attack into millions of separate ones.",
+        "body": [
+          "In cryptography, a salt is a random value added to a password before it is hashed. Each user gets a different salt, which is stored next to their hash. It does not need to be secret. Its job is to make every stored hash unique, even when two people choose the same password.",
+          "Without salts, an attacker can precompute the hashes of millions of common passwords once and look up any stolen hash instantly. These precomputed lists, and a more compact form called rainbow tables, made unsalted databases easy to crack. Without salts, everyone who used \"123456\" also shows an identical hash, revealing them all at once.",
+          "With a unique salt per user, a precomputed table is useless, because the attacker would need a separate table for every possible salt. They must instead attack each account individually. Salting does not make a weak password strong, but it removes the economies of scale. It is usually combined with deliberately slow hashing methods like bcrypt or Argon2, which already build salts in.",
+          "The idea is old: Unix systems salted passwords back in the 1970s. Yet large breaches kept exposing unsalted hashes for decades. LinkedIn's 2012 breach, for example, involved unsalted SHA-1 hashes, and most of them were cracked quickly once the data spread."
+        ],
+        "points": [
+          "A salt is a random value mixed into each password.",
+          "It makes precomputed tables and shared hashes useless.",
+          "It slows mass cracking but cannot save weak passwords."
+        ],
+        "terms": [
+          {
+            "term": "rainbow table",
+            "plain": "A precomputed lookup list for reversing common password hashes."
+          }
+        ],
+        "next": "What makes hash functions like Argon2 deliberately slow, and why is that good?"
+      }
     },
     {
       "t": "Multi-factor_authentication",
-      "why": "Why a second factor stops most account takeovers."
+      "why": "Why a second factor stops most account takeovers.",
+      "brief": {
+        "hook": "A stolen password alone is often not enough to break into an account protected by a second factor, which is why attackers now target that factor instead.",
+        "body": [
+          "Multi-factor authentication, or MFA, means proving your identity with more than one kind of evidence. The usual categories are something you know (a password or PIN), something you have (a phone or security key) and something you are (a fingerprint or face). Two-factor authentication, or 2FA, is the most common version.",
+          "Typical second factors include a code sent by text message, a code from an authenticator app that changes every 30 seconds, a push notification asking you to approve a login, or a physical security key you plug in or tap. The idea is that stealing one factor, such as a password from a breach, does not let an attacker in.",
+          "It works well in practice. Studies by Microsoft and Google have found that even basic MFA blocks the large majority of automated account takeover attempts. That is why banks, email providers and workplaces increasingly require it.",
+          "Not all factors are equal. Text message codes can be intercepted through SIM swapping, where criminals talk a phone carrier into moving your number. Attackers also send floods of push prompts until a tired user taps approve, and fake login pages can relay codes in real time. Hardware keys and passkeys resist these tricks because they check the real website's address before responding."
+        ],
+        "points": [
+          "MFA combines knowledge, possession and biometric factors.",
+          "Even basic MFA blocks most automated account takeovers.",
+          "Hardware keys and passkeys resist phishing better than SMS."
+        ],
+        "terms": [
+          {
+            "term": "SIM swapping",
+            "plain": "Tricking a phone carrier into moving your number to an attacker."
+          },
+          {
+            "term": "passkey",
+            "plain": "A login credential stored on your device, replacing passwords."
+          }
+        ],
+        "next": "Why can passkeys refuse to work on a fake website?"
+      }
     },
     {
       "t": "Phishing",
-      "why": "The most common way attackers get in: tricking people."
+      "why": "The most common way attackers get in: tricking people.",
+      "brief": {
+        "hook": "The most common way into a company is not a clever hack but a convincing email asking someone to click, log in or pay.",
+        "body": [
+          "Phishing is a trick where attackers pretend to be someone trustworthy, like a bank, delivery firm, colleague or IT department, to get people to reveal passwords, install malware or send money. The name, from the 1990s, plays on \"fishing\": cast out bait and wait for a bite.",
+          "A typical phishing email creates urgency: your account is locked, a parcel is held, an invoice is overdue. It links to a fake login page that copies the real one. Variants include spear phishing, aimed at a specific person using personal details, and smishing, sent by text message. Business email compromise uses a hijacked or spoofed executive's account to request urgent payments, and has cost organisations billions according to FBI reports.",
+          "Phishing matters because it bypasses technical defences by targeting people. Many major breaches began this way, including the 2016 theft of emails from US political figures, which started when a campaign chairman's account was phished. Defences include email filtering, training, reporting buttons, and above all phishing-resistant login methods like security keys.",
+          "The counter-intuitive part is that blaming users rarely helps. Even trained experts fall for well-timed lures. Security teams increasingly design systems assuming someone will click, so that one click cannot cause a disaster."
+        ],
+        "points": [
+          "Phishing impersonates trusted senders to steal credentials or money.",
+          "Urgency and familiar branding are its main tools.",
+          "Good defences assume someone will eventually click."
+        ],
+        "terms": [
+          {
+            "term": "spear phishing",
+            "plain": "A phishing message tailored to a specific person or organisation."
+          },
+          {
+            "term": "smishing",
+            "plain": "Phishing done through text messages."
+          }
+        ],
+        "next": "What makes a login method truly phishing-resistant?"
+      }
     },
     {
       "t": "Social_engineering_(security)",
-      "why": "Hacking humans instead of machines."
+      "why": "Hacking humans instead of machines.",
+      "brief": {
+        "hook": "Why break through a locked door when you can simply ask someone to hold it open for you?",
+        "body": [
+          "Social engineering is the manipulation of people into giving up information or access. Instead of attacking software, it exploits ordinary human instincts: helpfulness, trust in authority, fear of trouble and curiosity. Phishing is the best known form, but it is only one.",
+          "Common techniques include pretexting, where the attacker invents a believable story, such as posing as IT support needing your password to fix a problem. Tailgating means following an employee through a secure door. Baiting leaves infected USB sticks where curious people will find them. Vishing uses phone calls, increasingly with AI-generated voices that imitate a real boss.",
+          "The results can be dramatic. In the 2020 Twitter hack, attackers phoned employees, posed as internal IT staff and gained access to internal tools, then hijacked high-profile accounts to run a Bitcoin scam. In 2023, attackers reportedly talked their way past an IT help desk at MGM Resorts, leading to major disruption.",
+          "The surprising lesson is that the defence is mostly about process, not personality. Clear rules, such as never sharing passwords on the phone and verifying any payment request through a second channel, protect people who are trying to be helpful. Security teams test this with authorised social engineering exercises."
+        ],
+        "points": [
+          "Social engineering exploits trust and helpfulness, not software flaws.",
+          "Phone calls and help desks are common targets.",
+          "Clear verification rules beat relying on suspicion alone."
+        ],
+        "terms": [
+          {
+            "term": "pretexting",
+            "plain": "Inventing a believable story to trick someone into helping."
+          },
+          {
+            "term": "tailgating",
+            "plain": "Following an authorised person through a secured door."
+          }
+        ],
+        "next": "How did Kevin Mitnick use social engineering in the 1980s and 1990s?"
+      }
     },
     {
       "t": "SQL_injection",
-      "why": "The classic web bug of mixing data with code."
+      "why": "The classic web bug of mixing data with code.",
+      "brief": {
+        "hook": "A single stray quote mark typed into a login box once let attackers dump entire databases, and the bug is still found decades later.",
+        "body": [
+          "SQL injection is a flaw in software that talks to a database. SQL is the language used to ask databases questions, such as \"find the user with this name\". The bug happens when a program builds that question by pasting in text a user typed, without separating data from commands.",
+          "Conceptually, a malicious user types something that is not just a name but contains database syntax. The program glues it in, and the database treats part of the input as an instruction rather than as data. This can let an attacker read, change or delete records they should never see.",
+          "The flaw was publicly described in the late 1990s and has caused many huge breaches. A well-known example is the 2015 attack on the UK firm TalkTalk, where SQL injection was used to steal customer data, leading to a large fine. It long sat at or near the top of security risk lists for web applications.",
+          "The surprising part is how simple the fix is. Developers use parameterised queries, where the command and the user's data are sent separately, so input can never become an instruction. Most modern frameworks do this by default. The bug survives mainly in old code and hand-written queries. A famous xkcd comic about a boy named \"Robert'); DROP TABLE Students;--\" made it part of programmer folklore."
+        ],
+        "points": [
+          "It happens when user input is mixed into database commands.",
+          "Attackers can read, change or delete records.",
+          "Parameterised queries keep data and commands separate."
+        ],
+        "terms": [
+          {
+            "term": "SQL",
+            "plain": "The standard language for querying and changing databases."
+          },
+          {
+            "term": "parameterised query",
+            "plain": "A query where user data is passed separately from the command."
+          }
+        ],
+        "next": "How is cross-site scripting a similar mistake of mixing data and code?"
+      }
     },
     {
       "t": "Cross-site_scripting",
-      "why": "Injecting scripts into pages other users will load."
+      "why": "Injecting scripts into pages other users will load.",
+      "brief": {
+        "hook": "A comment posted on a website can, if the site is careless, run as a program inside every visitor's browser.",
+        "body": [
+          "Cross-site scripting, or XSS, is a web flaw where an attacker gets their own JavaScript code to run on a trusted website in other people's browsers. It happens when a site takes text from a user, such as a comment or search term, and displays it on a page without treating it safely as plain text.",
+          "Because the browser believes the code came from the trusted site, it gives that code the site's privileges. Injected script might steal session cookies to hijack logins, change what the page shows, or perform actions as the victim. In stored XSS, the code is saved on the server and hits everyone who views it. In reflected XSS, it rides in a crafted link the victim is tricked into clicking.",
+          "A famous example is the Samy worm of 2005 on MySpace. Its author found a way to add script to his profile. Anyone viewing it automatically added him as a friend and copied the code to their own profile. Within about a day it had spread to over a million accounts, and the author was later prosecuted.",
+          "Defences focus on treating data as data. Sites escape special characters before showing user input, use frameworks that do this automatically, and add a Content Security Policy that tells browsers which scripts are allowed to run."
+        ],
+        "points": [
+          "XSS runs an attacker's script inside a trusted site.",
+          "The script acts with the victim's session and privileges.",
+          "Escaping output and Content Security Policy are key defences."
+        ],
+        "terms": [
+          {
+            "term": "JavaScript",
+            "plain": "The programming language that runs inside web pages."
+          },
+          {
+            "term": "session cookie",
+            "plain": "A small token that keeps you logged in to a website."
+          },
+          {
+            "term": "escaping",
+            "plain": "Converting special characters so they display as text, not code."
+          }
+        ],
+        "next": "Why does the browser trust code just because it came from the same website?"
+      }
     },
     {
       "t": "Buffer_overflow",
-      "why": "Writing past the end of memory: the root of decades of exploits."
+      "why": "Writing past the end of memory: the root of decades of exploits.",
+      "brief": {
+        "hook": "Write too much data into a space that is too small, and the extra can overwrite the instructions telling the computer what to do next.",
+        "body": [
+          "A buffer is a fixed-size area of memory set aside to hold data, like a box for a name. A buffer overflow happens when a program writes more data than the box can hold, spilling into neighbouring memory. Languages like C and C++ do not automatically check those boundaries, so a missing check can corrupt whatever lies next door.",
+          "Sometimes that neighbouring memory holds important control information, such as the address the program should return to after finishing a task. If an attacker can control the overflowing data, they may be able to redirect the program to run code of their choosing. That turns a simple bug into full control of a machine.",
+          "Overflows have a long history. The Morris worm in 1988 used one in a network service, and an influential 1996 article, \"Smashing the Stack for Fun and Profit\", popularised the technique among security researchers. For decades they were among the most common serious flaws.",
+          "Defences have grown in layers. Operating systems now randomise memory locations, mark data areas as non-executable and place guard values that detect tampering. Even so, attackers chain tricks to bypass them. The most promising fix is avoiding the problem altogether: memory-safe languages like Rust, Go and Java check boundaries automatically, which is why governments now encourage their use."
+        ],
+        "points": [
+          "Overflows spill data past the end of a memory buffer.",
+          "They can let attackers redirect what a program runs.",
+          "Memory-safe languages prevent the whole class of bug."
+        ],
+        "terms": [
+          {
+            "term": "buffer",
+            "plain": "A fixed-size block of memory holding temporary data."
+          },
+          {
+            "term": "memory-safe language",
+            "plain": "A programming language that prevents out-of-bounds memory access."
+          }
+        ],
+        "next": "How did a buffer overflow help the Morris worm spread in 1988?"
+      }
     },
     {
       "t": "Zero-day_vulnerability",
-      "why": "A flaw attackers know about before the vendor does."
+      "why": "A flaw attackers know about before the vendor does.",
+      "brief": {
+        "hook": "A zero-day is a flaw the software maker has had zero days to fix, and some sell for millions of dollars.",
+        "body": [
+          "A zero-day vulnerability is a security flaw unknown to the vendor, or known but not yet fixed, at the time attackers can use it. The name means defenders have had \"zero days\" to respond. Code that takes advantage of such a flaw is called a zero-day exploit.",
+          "Zero-days are valuable precisely because no patch exists. Criminals use them to break in quietly. Governments and intelligence agencies use them for espionage and sabotage; Stuxnet, discovered in 2010, used several Windows zero-days at once. A commercial market exists too: brokers have publicly advertised payouts in the millions of dollars for the most valuable flaws, such as ones that take over a phone with no user action.",
+          "Once a zero-day is discovered, usually by researchers, vendors or a victim noticing odd behaviour, the race begins. The vendor builds a patch, and users must install it. Attackers often reverse-engineer patches to target people who have not updated, which is why prompt updates matter so much.",
+          "A counter-intuitive point: most real-world attacks do not use zero-days at all. They use old, known flaws that were patched months or years ago but never installed. Agencies like CISA keep lists of known exploited vulnerabilities precisely because those are the bigger everyday risk."
+        ],
+        "points": [
+          "A zero-day is a flaw with no available fix yet.",
+          "They are prized by spies, criminals and brokers alike.",
+          "Most attacks still exploit old, already patched flaws."
+        ],
+        "terms": [
+          {
+            "term": "exploit",
+            "plain": "Code or a technique that takes advantage of a flaw."
+          },
+          {
+            "term": "vendor",
+            "plain": "The company or project that makes the software."
+          }
+        ],
+        "next": "Should governments keep zero-days for spying or report them to be fixed?"
+      }
     },
     {
       "t": "Common_Vulnerabilities_and_Exposures",
-      "why": "The shared catalogue of known security flaws."
+      "why": "The shared catalogue of known security flaws.",
+      "brief": {
+        "hook": "Every known security flaw gets a catalogue number, so a fix in Mumbai and an alert in Ohio can be sure they are talking about the same bug.",
+        "body": [
+          "Common Vulnerabilities and Exposures, or CVE, is a public list that gives each publicly known security flaw a unique ID, such as CVE-2014-0160 for Heartbleed. The format is the year plus a number. The MITRE Corporation launched it in 1999, and it is funded by the US government through the Cybersecurity and Infrastructure Security Agency.",
+          "Before CVE, different vendors and tools used their own names for the same flaw, causing confusion. Now, when a researcher finds a bug, an authorised organisation called a CVE Numbering Authority assigns an ID. Hundreds of companies and groups hold this role. Records are often paired with a severity score from 0 to 10 using a system called CVSS.",
+          "CVE IDs are the backbone of patching. Security scanners check software against them, advisories cite them, and companies track which ones affect their systems. The number of new CVEs published each year has grown rapidly and is now in the tens of thousands.",
+          "The system is more fragile than it looks. In April 2025 MITRE's contract nearly lapsed due to US funding issues before being extended at the last minute, prompting calls for a more independent structure. And a CVE says a flaw exists, not that it matters to you: many high-scoring bugs are hard to exploit in practice."
+        ],
+        "points": [
+          "CVE gives every public flaw a shared unique ID.",
+          "Patching tools, scanners and advisories all rely on it.",
+          "Tens of thousands of new CVEs appear each year."
+        ],
+        "terms": [
+          {
+            "term": "CVSS",
+            "plain": "A scoring system rating vulnerability severity from 0 to 10."
+          },
+          {
+            "term": "advisory",
+            "plain": "A public notice describing a flaw and how to fix it."
+          }
+        ],
+        "next": "How should a team decide which of thousands of CVEs to patch first?"
+      }
     },
     {
       "t": "Malware",
-      "why": "Viruses, worms, trojans and the economy behind them."
+      "why": "Viruses, worms, trojans and the economy behind them.",
+      "brief": {
+        "hook": "Malicious software has gone from teenage pranks spread on floppy disks to a criminal industry with help desks, affiliates and profit sharing.",
+        "body": [
+          "Malware, short for malicious software, is any program designed to harm, spy on or take control of a computer without the owner's consent. It is an umbrella term covering many types that differ mostly in how they spread and what they do.",
+          "A virus attaches itself to other files and spreads when they are shared. A worm spreads on its own across networks by exploiting flaws. A trojan pretends to be something useful, like a free game, while doing harm in the background. Spyware watches what you do, ransomware locks your files for payment, and bots quietly join your machine to a network the attacker controls.",
+          "Early malware was often experimental or a prank. The Brain virus of 1986, written by two brothers in Pakistan, spread on floppy disks. Today most malware is made for money or espionage. Criminal groups sell malware as a service, rent out access to infected networks and split ransoms with affiliates.",
+          "The surprising shift is that many modern attacks barely use traditional malware at all. Attackers increasingly log in with stolen credentials and use the victim's own legitimate admin tools, which makes them harder for antivirus software to spot. That is why defenders now watch for unusual behaviour, not just known bad files."
+        ],
+        "points": [
+          "Malware covers viruses, worms, trojans, spyware and ransomware.",
+          "Most malware today is built for profit or espionage.",
+          "Defenders watch behaviour, not just known bad files."
+        ],
+        "terms": [
+          {
+            "term": "worm",
+            "plain": "Malware that spreads across networks without human help."
+          },
+          {
+            "term": "trojan",
+            "plain": "Malware disguised as a harmless or useful program."
+          }
+        ],
+        "next": "How did ransomware become the most profitable kind of malware?"
+      }
     },
     {
       "t": "Ransomware",
-      "why": "Encrypting victims' data for ransom, now a global industry."
+      "why": "Encrypting victims' data for ransom, now a global industry.",
+      "brief": {
+        "hook": "Imagine arriving at work to find every file locked and a note demanding payment in cryptocurrency, while patients wait or pipelines sit idle.",
+        "body": [
+          "Ransomware is malware that blocks access to a victim's data, usually by encrypting it, and demands payment for the key to unlock it. Payment is typically demanded in cryptocurrency, which is harder to trace than bank transfers.",
+          "Attackers usually get in through phishing emails, stolen passwords or unpatched systems exposed to the internet. They often spend days moving quietly through the network, deleting backups and gaining administrator rights before triggering encryption everywhere at once. Since around 2019, many gangs also steal data first and threaten to publish it, a tactic called double extortion, so even victims with good backups face pressure to pay.",
+          "It has become an organised industry. In ransomware as a service, developers rent their tools to affiliates who carry out attacks and share the proceeds. Blockchain analysis firms estimate payments in the high hundreds of millions to over a billion US dollars in some recent years. Major incidents include the 2021 attack on Colonial Pipeline, which halted fuel deliveries along the US East Coast, and attacks on hospitals that forced them to divert patients.",
+          "A counter-intuitive detail: some gangs run professional customer service, offering chat support and discounts for quick payment, because their business depends on victims trusting that paying will actually work. Defence rests on offline backups, prompt patching, MFA and limiting how far an intruder can move."
+        ],
+        "points": [
+          "Ransomware encrypts data and demands payment for the key.",
+          "Double extortion adds the threat of leaking stolen data.",
+          "Offline backups and patching are the core defences."
+        ],
+        "terms": [
+          {
+            "term": "double extortion",
+            "plain": "Encrypting data and also threatening to leak a stolen copy."
+          },
+          {
+            "term": "affiliate",
+            "plain": "A criminal who rents ransomware tools and shares the profits."
+          }
+        ],
+        "next": "Should paying ransoms be banned, and what would happen to victims if it were?"
+      }
     },
     {
       "t": "WannaCry_ransomware_attack",
-      "why": "The 2017 worm that crippled hospitals using a leaked NSA exploit."
+      "why": "The 2017 worm that crippled hospitals using a leaked NSA exploit.",
+      "brief": {
+        "hook": "In May 2017, a piece of ransomware spread by itself across the world in a day, cancelling hospital appointments in England and halting factories elsewhere.",
+        "body": [
+          "WannaCry was a ransomware worm that struck on 12 May 2017. Unlike most ransomware, it did not need anyone to click a link. It spread automatically from computer to computer across networks, encrypting files and demanding a few hundred dollars in Bitcoin per machine.",
+          "It used an exploit called EternalBlue, which targeted a flaw in Microsoft Windows file sharing. EternalBlue had been developed by the US National Security Agency and was leaked publicly in April 2017 by a group calling itself the Shadow Brokers. Microsoft had released a patch in March, but many organisations had not installed it, and older systems like Windows XP were no longer supported.",
+          "Estimates suggest around 200,000 to 300,000 computers in about 150 countries were hit. Britain's National Health Service was badly affected, with thousands of appointments and operations cancelled. Carmakers, railways and telecom firms also reported disruption. The US and UK governments later publicly attributed the attack to North Korea.",
+          "The surprising twist is how it was slowed. Researcher Marcus Hutchins noticed the malware checked whether a certain odd web domain existed. He registered it for a few dollars, and that acted as a kill switch, stopping new infections from encrypting files. The episode also renewed debate about agencies stockpiling software flaws."
+        ],
+        "points": [
+          "WannaCry spread on its own, without anyone clicking anything.",
+          "It used a leaked NSA exploit against unpatched Windows.",
+          "A registered domain name acted as an accidental kill switch."
+        ],
+        "terms": [
+          {
+            "term": "EternalBlue",
+            "plain": "A leaked NSA exploit targeting a Windows file-sharing flaw."
+          },
+          {
+            "term": "kill switch",
+            "plain": "A condition that makes malware stop running."
+          }
+        ],
+        "next": "Why do so many organisations still delay installing security patches?"
+      }
     },
     {
       "t": "Morris_worm",
-      "why": "The 1988 worm that first showed how fragile the internet was."
+      "why": "The 1988 worm that first showed how fragile the internet was.",
+      "brief": {
+        "hook": "In 1988 a graduate student's experiment got out of hand and slowed a large share of the young internet to a crawl within a day.",
+        "body": [
+          "The Morris worm was one of the first computer worms to spread across the internet. Robert Tappan Morris, a Cornell University graduate student, released it on 2 November 1988. Morris later said his aim was to gauge the size of the internet, not to cause damage.",
+          "The worm spread by exploiting weaknesses in common Unix software. It used a debugging feature in the sendmail email program, a buffer overflow in a service called finger, and weak passwords. Crucially, it had a design flaw: to avoid being stopped by fake \"already infected\" replies, it reinfected machines a fraction of the time regardless. Computers ended up running many copies at once and slowed until they became unusable.",
+          "The internet then connected roughly 60,000 computers, mainly at universities and research labs. Estimates of how many were infected vary, and the commonly cited figure of about 6,000 was a rough guess. Cleanup took days and cost a great deal of time across many institutions.",
+          "The consequences shaped the field. Morris became the first person convicted under the US Computer Fraud and Abuse Act of 1986, receiving probation, community service and a fine. The incident led to the creation of the CERT Coordination Center at Carnegie Mellon to coordinate responses. Morris later became a professor at MIT and co-founded the startup Viaweb with Paul Graham."
+        ],
+        "points": [
+          "One of the first worms to spread across the internet.",
+          "It exploited sendmail, finger and weak passwords.",
+          "It led to the first CFAA conviction and the CERT centre."
+        ],
+        "terms": [
+          {
+            "term": "Unix",
+            "plain": "An operating system widely used on university and research computers."
+          },
+          {
+            "term": "CERT",
+            "plain": "A team that coordinates responses to computer security incidents."
+          }
+        ],
+        "next": "How did the Morris worm change the way the internet handles security incidents?"
+      }
     },
     {
       "t": "Stuxnet",
-      "why": "The cyberweapon that physically sabotaged Iran's centrifuges."
+      "why": "The cyberweapon that physically sabotaged Iran's centrifuges.",
+      "brief": {
+        "hook": "A piece of code crossed from the digital world into the physical one, quietly making uranium centrifuges spin themselves into damage.",
+        "body": [
+          "Stuxnet is a highly sophisticated computer worm discovered in 2010. It targeted industrial control systems, specifically Siemens equipment used to run centrifuges at Iran's Natanz uranium enrichment facility. It is widely attributed to a joint US and Israeli operation, though neither government has officially confirmed it.",
+          "The facility was not connected to the internet, so the worm is thought to have spread through infected USB drives and local networks. It used several previously unknown Windows flaws and carried digital signatures made with certificates stolen from legitimate companies, helping it look trustworthy. It stayed dormant on ordinary computers and activated only when it found the precise target configuration.",
+          "Once inside, it altered the speed of the centrifuges, alternately speeding them up and slowing them down to cause physical stress. At the same time it fed operators recorded normal-looking readings, so the control room saw nothing wrong. Reports suggest it damaged around a thousand centrifuges, though the exact impact on Iran's programme is debated.",
+          "Stuxnet changed how the world thinks about cyber conflict. It showed code could cause physical destruction, and it is often called the first true cyberweapon. Ironically, it was discovered because it spread beyond its target, reaching computers in many countries, which let security researchers capture and analyse it."
+        ],
+        "points": [
+          "Stuxnet sabotaged Iranian centrifuges by altering their speed.",
+          "It hid its work by replaying normal sensor readings.",
+          "It showed malware could cause real physical damage."
+        ],
+        "terms": [
+          {
+            "term": "industrial control system",
+            "plain": "Computers that run physical machinery in plants and utilities."
+          },
+          {
+            "term": "centrifuge",
+            "plain": "A fast-spinning machine used to enrich uranium."
+          }
+        ],
+        "next": "What other attacks have targeted power grids and industrial systems since Stuxnet?"
+      }
     },
     {
       "t": "Heartbleed",
-      "why": "A tiny OpenSSL bug that leaked secrets from much of the web."
+      "why": "A tiny OpenSSL bug that leaked secrets from much of the web.",
+      "brief": {
+        "hook": "A missing check in a few lines of code let anyone ask many secure websites for small chunks of their memory, which could include passwords and private keys.",
+        "body": [
+          "Heartbleed was a serious bug in OpenSSL, the free software library that provided encryption for a large share of the world's websites. It was publicly disclosed in April 2014, though the flaw had been present since a release in early 2012. It is tracked as CVE-2014-0160.",
+          "TLS has a \"heartbeat\" feature to keep connections alive: one side sends a short message and says how long it is, and the other echoes it back. OpenSSL did not check that the stated length matched the actual message. So a request could claim to be far longer than it was, and the server would reply with its message plus whatever else happened to sit in nearby memory, up to about 64 kilobytes each time.",
+          "That leftover memory could hold users' passwords, session cookies or even the server's private key. Researchers estimated that a significant share of secure web servers, often put at around 17 percent, were vulnerable. Companies rushed to patch, replace certificates and urge password changes.",
+          "The surprising lesson was about funding, not code. OpenSSL, which underpinned so much of the internet, was maintained by a small group of mostly volunteer developers with very little money. Heartbleed prompted the Linux Foundation to create the Core Infrastructure Initiative to support critical open-source projects. It also became one of the first bugs with its own logo and website."
+        ],
+        "points": [
+          "A missing length check leaked chunks of server memory.",
+          "Passwords and private keys could be exposed.",
+          "It exposed the underfunding of critical open-source software."
+        ],
+        "terms": [
+          {
+            "term": "OpenSSL",
+            "plain": "A widely used free library that implements TLS encryption."
+          },
+          {
+            "term": "heartbeat",
+            "plain": "A small keep-alive message checking a connection is still open."
+          }
+        ],
+        "next": "Who pays to maintain the open-source code the whole internet depends on?"
+      }
     },
     {
       "t": "Log4Shell",
-      "why": "A logging library flaw that put millions of servers at risk in 2021."
+      "why": "A logging library flaw that put millions of servers at risk in 2021.",
+      "brief": {
+        "hook": "In December 2021, a feature in a common logging library meant a single line of text could make countless servers fetch and run an attacker's code.",
+        "body": [
+          "Log4Shell is the name for a critical flaw in Log4j, a free Java library used by many applications to keep logs, the running records of what software is doing. It was disclosed on 9 December 2021 and tracked as CVE-2021-44228. It scored the maximum 10.0 on the standard severity scale.",
+          "Log4j had a feature that interpreted special patterns inside logged text, including one that could look up information from a remote server. Applications log all sorts of outside input, such as usernames, chat messages or web headers. So if an attacker got a crafted string logged, the library could be tricked into contacting a server the attacker controlled and loading code from it. That is called remote code execution: running your code on someone else's machine.",
+          "Because Log4j was buried inside so many products, from enterprise software to games, it was hard to even know where it was running. Attackers began scanning for it within hours. The US cybersecurity agency CISA's director called it one of the most serious flaws she had seen. Organisations spent weeks hunting through their software.",
+          "The flaw was first publicly noticed being exploited in Minecraft servers, where typing a message in chat could trigger it. It also showed why companies now push for a software bill of materials, a list of every component inside a product."
+        ],
+        "points": [
+          "A logging library could be tricked into running remote code.",
+          "It hid inside countless products, so finding it was hard.",
+          "It boosted demand for lists of software components."
+        ],
+        "terms": [
+          {
+            "term": "remote code execution",
+            "plain": "An attacker running their own code on someone else's computer."
+          },
+          {
+            "term": "software bill of materials",
+            "plain": "A list of every component and library inside a product."
+          }
+        ],
+        "next": "How can a company know every library hidden inside the software it runs?"
+      }
     },
     {
       "t": "Spectre_(security_vulnerability)",
-      "why": "When CPU speed tricks became a way to read secrets."
+      "why": "When CPU speed tricks became a way to read secrets.",
+      "brief": {
+        "hook": "To run faster, modern processors guess what comes next, and in 2018 researchers showed those guesses could leak secrets from memory.",
+        "body": [
+          "Spectre is a class of hardware vulnerabilities in modern processors, publicly disclosed in January 2018 alongside a related flaw called Meltdown. It was found independently by Google's Project Zero and several academic researchers. Nearly all modern processors from Intel, AMD and ARM designs were affected to some degree.",
+          "To avoid waiting, processors use speculative execution: they guess which way the program will go and run ahead. If the guess is wrong, they discard the results. But the work leaves traces in the cache, a small fast memory. By carefully measuring how long memory accesses take, a program can infer what data was touched during the discarded work. This lets one program potentially learn secrets belonging to another, or a web page learn data from the browser.",
+          "There was no single patch, because the flaw comes from how processors are designed. Fixes came as a mix of operating system changes, browser changes like less precise timers, compiler tricks and microcode updates, some with performance costs. New processor designs added hardware defences.",
+          "The counter-intuitive lesson is that the bug was not a mistake in the usual sense. Speculation was a deliberate, decades-old speed technique that worked as intended. The security problem lay in a side effect nobody had treated as important. Variants are still being found years later."
+        ],
+        "points": [
+          "Processors guess ahead, and those guesses leave traces.",
+          "Timing measurements can reveal data from discarded work.",
+          "Fixes span software, firmware and new chip designs."
+        ],
+        "terms": [
+          {
+            "term": "speculative execution",
+            "plain": "A processor running instructions early before knowing they are needed."
+          },
+          {
+            "term": "cache",
+            "plain": "Small, fast memory holding recently used data."
+          },
+          {
+            "term": "side channel",
+            "plain": "Leaking secrets through effects like timing rather than direct access."
+          }
+        ],
+        "next": "Can a chip be both as fast as possible and fully secure?"
+      }
     },
     {
       "t": "XZ_Utils_backdoor",
-      "why": "A years-long social-engineering attack on open source, caught by luck."
+      "why": "A years-long social-engineering attack on open source, caught by luck.",
+      "brief": {
+        "hook": "Over about two years, someone earned the trust of an overworked open-source maintainer and slipped a hidden backdoor into software used across Linux.",
+        "body": [
+          "XZ Utils is a small open-source compression tool included in many Linux systems. In March 2024, a backdoor was discovered in two new versions, tracked as CVE-2024-3094. It was designed to let whoever held a specific private key take control of affected servers through SSH, the standard tool for remote logins.",
+          "The attack was mainly social engineering. From around 2021, a contributor using the name \"Jia Tan\" made helpful contributions to the project. Other accounts, possibly sock puppets, pressured the sole long-time maintainer, who had spoken about burnout, to share responsibility. Jia Tan gradually became a co-maintainer and then hid malicious code inside test files and the release build process, where reviewers rarely look.",
+          "It was caught before it reached most stable Linux releases. Andres Freund, a Microsoft engineer working on the PostgreSQL database, noticed that SSH logins on a test system were using more processor time and running about half a second slower than expected. Investigating that small oddity revealed the backdoor.",
+          "Who was behind it remains unknown. Its patience and skill led many analysts to suspect a well-resourced, possibly state-backed group, but there is no confirmed attribution. The episode highlighted a deep vulnerability: critical infrastructure often depends on unpaid volunteers who can be worn down and manipulated."
+        ],
+        "points": [
+          "An attacker spent years gaining maintainer trust.",
+          "Malicious code hid in test files and build scripts.",
+          "A half-second slowdown led to its discovery."
+        ],
+        "terms": [
+          {
+            "term": "SSH",
+            "plain": "A secure tool for logging into and controlling remote computers."
+          },
+          {
+            "term": "maintainer",
+            "plain": "A person responsible for reviewing and releasing a software project."
+          },
+          {
+            "term": "sock puppet",
+            "plain": "A fake online identity used to deceive others."
+          }
+        ],
+        "next": "How can open-source projects protect overstretched maintainers from manipulation?"
+      }
     },
     {
       "t": "SolarWinds",
-      "why": "The supply-chain hack that compromised US government networks."
+      "why": "The supply-chain hack that compromised US government networks.",
+      "brief": {
+        "hook": "Attackers hid inside a routine software update, and thousands of organisations installed it themselves, including US government agencies.",
+        "body": [
+          "SolarWinds is a Texas-based company that makes IT management software. Its Orion product is used by many large organisations to monitor their networks. In December 2020, it emerged that attackers had compromised SolarWinds' own build system and inserted a backdoor, later called Sunburst, into Orion updates released during 2020.",
+          "This is called a supply-chain attack: instead of breaking into each target, attackers compromise a trusted supplier whose products reach many targets at once. About 18,000 customers downloaded the tainted update, according to SolarWinds. The attackers then chose a much smaller number of high-value victims for deeper intrusion, including several US government departments such as Treasury and Commerce, and technology firms.",
+          "The intrusion was discovered by the security firm FireEye, which found that its own tools had been stolen. The US government formally attributed the campaign to Russia's foreign intelligence service, the SVR, in April 2021. The update was digitally signed by SolarWinds, so it looked fully legitimate to customers.",
+          "The surprising part is how much care went into stealth. The backdoor waited about two weeks after installation before activating, and its traffic was disguised to look like normal Orion communications. The case pushed governments to demand stronger security in software development, including the US executive order on cybersecurity in May 2021."
+        ],
+        "points": [
+          "Attackers backdoored a trusted software update at the source.",
+          "Thousands installed it; a smaller set were targeted deeply.",
+          "The US attributed it to Russia's SVR intelligence service."
+        ],
+        "terms": [
+          {
+            "term": "supply-chain attack",
+            "plain": "Attacking a trusted supplier to reach its many customers."
+          },
+          {
+            "term": "build system",
+            "plain": "The automated process that turns source code into software releases."
+          }
+        ],
+        "next": "How can you trust a software update when the vendor itself was compromised?"
+      }
     },
     {
       "t": "2024_CrowdStrike-related_IT_outages",
-      "why": "One faulty update that grounded flights and froze hospitals worldwide."
+      "why": "One faulty update that grounded flights and froze hospitals worldwide.",
+      "brief": {
+        "hook": "On 19 July 2024, a routine security update crashed millions of Windows computers at once, grounding flights and disrupting hospitals, banks and broadcasters.",
+        "body": [
+          "CrowdStrike is a cybersecurity company whose Falcon software protects business computers from attacks. To do its job, Falcon runs partly in the kernel, the most privileged core of the operating system. On 19 July 2024, CrowdStrike pushed a faulty configuration update for Falcon to Windows machines. It caused them to crash and show the \"blue screen of death\", then crash again on restart.",
+          "Microsoft estimated that about 8.5 million Windows devices were affected, under one percent of all Windows machines. But they were concentrated in businesses that run critical services. Airlines cancelled thousands of flights, some hospitals postponed procedures, emergency call systems and payment systems faltered, and broadcasters went off air.",
+          "This was not a cyberattack. It was an error in a content update that slipped past CrowdStrike's testing. CrowdStrike withdrew the faulty update within about 80 minutes, but machines already stuck in crash loops often needed someone to fix them by hand, which took days for many organisations. It is often described as one of the largest IT outages in history.",
+          "The counter-intuitive lesson is that security software itself can be a single point of failure. Tools need deep system access to stop attackers, so a mistake in them is unusually damaging. The incident pushed vendors toward staged rollouts and renewed debate about how much code should run in the kernel."
+        ],
+        "points": [
+          "A faulty security update crashed about 8.5 million Windows devices.",
+          "It was an error, not an attack.",
+          "Deep system access makes security tools a single point of failure."
+        ],
+        "terms": [
+          {
+            "term": "kernel",
+            "plain": "The core of an operating system with full control of the machine."
+          },
+          {
+            "term": "staged rollout",
+            "plain": "Releasing an update to small groups first to catch problems early."
+          }
+        ],
+        "next": "Should security software be allowed to run in the kernel at all?"
+      }
     },
     {
       "t": "Denial-of-service_attack",
-      "why": "Knocking services offline by flooding them."
+      "why": "Knocking services offline by flooding them.",
+      "brief": {
+        "hook": "You do not need to break into a website to take it down; you just need to bury it under more requests than it can answer.",
+        "body": [
+          "A denial-of-service (DoS) attack tries to make a service unavailable to legitimate users by overwhelming it or exploiting a weakness that makes it crash. When the flood comes from many machines at once, often thousands of hijacked computers, it is called a distributed denial-of-service, or DDoS, attack.",
+          "There are a few broad approaches. Volume attacks try to saturate the victim's internet connection with sheer traffic. Protocol attacks exhaust the resources servers use to manage connections. Application attacks send requests that are expensive to answer, like complicated searches. Amplification attacks trick third-party servers into sending large replies to a forged return address, multiplying the traffic.",
+          "Attacks have grown enormously. In 2016 the Mirai botnet knocked the DNS provider Dyn offline, disrupting major sites across the US. Cloud providers including Google and Cloudflare have since reported absorbing attacks of millions of requests per second. DDoS attacks are used for extortion, activism, gaming rivalries and as part of conflicts between states.",
+          "Defence mostly relies on scale. Large networks absorb and filter traffic across many data centres, separating real users from attack traffic. The surprising part is that DDoS tools are cheap: \"booter\" services sell attacks for small fees, which police in several countries have repeatedly seized and shut down."
+        ],
+        "points": [
+          "DoS attacks make services unavailable rather than stealing data.",
+          "DDoS uses many hijacked machines at once.",
+          "Large filtering networks are the main defence."
+        ],
+        "terms": [
+          {
+            "term": "DDoS",
+            "plain": "A denial-of-service attack launched from many machines at once."
+          },
+          {
+            "term": "amplification",
+            "plain": "Using third-party servers to multiply attack traffic."
+          }
+        ],
+        "next": "Why are insecure home gadgets such useful weapons for DDoS attacks?"
+      }
     },
     {
       "t": "Mirai_(malware)",
-      "why": "The IoT botnet that took down much of the internet in 2016."
+      "why": "The IoT botnet that took down much of the internet in 2016.",
+      "brief": {
+        "hook": "In 2016, an army of hijacked webcams and home routers helped knock major websites offline across the United States.",
+        "body": [
+          "Mirai is malware that turns internet-connected devices, such as cameras, video recorders and routers, into a botnet: a network of machines controlled remotely by an attacker. It emerged in 2016 and was used for some of the largest denial-of-service attacks seen up to that time.",
+          "Its method was simple. Mirai scanned the internet for devices with remote login turned on and tried a short list of factory default usernames and passwords, like \"admin\" and \"admin\". Many devices were never changed from these defaults, and some could not be changed at all. Once inside, Mirai joined the device to the botnet and looked for more victims.",
+          "In September 2016 it hit security journalist Brian Krebs's website. In October it attacked Dyn, a company that provides DNS, the internet's address book. Because Dyn served many big companies, sites such as Twitter, Netflix, Reddit and GitHub became unreachable for many users, particularly on the US East Coast.",
+          "The surprising twist was who made it. Mirai was created by three young Americans, reportedly first to gain an edge in the business of protecting and attacking Minecraft servers. They later pleaded guilty and, as part of their sentence, helped the FBI on other cases. The author had published the source code, spawning many copycat botnets."
+        ],
+        "points": [
+          "Mirai hijacked devices using factory default passwords.",
+          "Its 2016 attack on Dyn disrupted major US websites.",
+          "Its leaked code spawned many copycat botnets."
+        ],
+        "terms": [
+          {
+            "term": "IoT",
+            "plain": "Internet of Things: everyday devices connected to the internet."
+          },
+          {
+            "term": "DNS",
+            "plain": "The system that turns website names into numeric addresses."
+          }
+        ],
+        "next": "Should it be illegal to sell devices with default passwords?"
+      }
     },
     {
       "t": "Botnet",
-      "why": "Armies of hijacked machines for rent."
+      "why": "Armies of hijacked machines for rent.",
+      "brief": {
+        "hook": "Your old router or forgotten laptop could be quietly working for criminals, as one soldier in an army of thousands controlled from afar.",
+        "body": [
+          "A botnet is a network of computers or devices infected with malware and controlled by an attacker, often called the bot herder. Each infected machine is a bot. Owners usually have no idea their device is involved, since the malware tries to stay quiet and use few resources.",
+          "Bots receive instructions from command and control servers, or in more resilient designs from each other in a peer-to-peer network. Botnets are rented out for many tasks: sending spam, launching denial-of-service floods, stealing banking credentials, mining cryptocurrency, faking ad clicks and providing a launching pad for ransomware.",
+          "Some have been enormous. The Conficker worm, from 2008, infected millions of Windows machines. Emotet, active from 2014, grew into one of the most dangerous malware delivery services until an international police operation disrupted it in January 2021. Many botnets now target poorly secured smart devices rather than PCs, as Mirai did.",
+          "Taking botnets down is a mix of technical and legal work. Investigators seize control servers, sometimes with court orders, and redirect bots to safe servers. A notable twist: in some takedowns, authorities have even sent commands that uninstall the malware from victims' machines, raising debate about police changing software on private computers."
+        ],
+        "points": [
+          "A botnet is many hijacked devices under remote control.",
+          "Botnets are rented for spam, DDoS and fraud.",
+          "Takedowns combine seizing servers with legal action."
+        ],
+        "terms": [
+          {
+            "term": "command and control",
+            "plain": "Servers that send instructions to infected machines."
+          },
+          {
+            "term": "bot herder",
+            "plain": "The person who controls a botnet."
+          }
+        ],
+        "next": "How do police legally take over a botnet spread across many countries?"
+      }
     },
     {
       "t": "Firewall_(computing)",
-      "why": "The gatekeeper between trusted and untrusted networks."
+      "why": "The gatekeeper between trusted and untrusted networks.",
+      "brief": {
+        "hook": "A firewall is the bouncer at your network's door, checking every connection against a list of who is allowed in and out.",
+        "body": [
+          "A firewall is a system that monitors and controls network traffic according to security rules. It sits between a trusted network, like a company's internal network, and an untrusted one, like the internet. It can be dedicated hardware, software on a server, or a feature built into your laptop or home router.",
+          "Early firewalls in the late 1980s were packet filters. They looked at each chunk of data and checked basic details such as where it came from, where it was going and which port, a numbered door used by a particular service. Later stateful firewalls remembered ongoing conversations, so replies to your own requests were let in while unsolicited traffic was blocked. Modern \"next-generation\" firewalls inspect the content of traffic and recognise specific applications.",
+          "Firewalls remain a basic layer of defence. Your home router blocks unrequested incoming connections by default, which quietly protects many household devices. Companies use firewalls to separate sensitive systems, such as payment servers, from the rest of the network.",
+          "The counter-intuitive point is that the classic firewall model is fading. It assumes everything inside is safe, but laptops roam, staff work from home and services live in the cloud. Once an attacker is inside, a perimeter firewall offers little protection, which is why zero trust designs check every request instead."
+        ],
+        "points": [
+          "Firewalls allow or block traffic based on rules.",
+          "They evolved from simple filters to application-aware inspection.",
+          "Perimeter defence alone fails once an attacker is inside."
+        ],
+        "terms": [
+          {
+            "term": "packet",
+            "plain": "A small chunk of data sent across a network."
+          },
+          {
+            "term": "port",
+            "plain": "A numbered endpoint that identifies a particular network service."
+          }
+        ],
+        "next": "What does zero trust replace the idea of a trusted inside with?"
+      }
     },
     {
       "t": "Zero_trust_architecture",
-      "why": "Never trust, always verify: the modern network security model."
+      "why": "Never trust, always verify: the modern network security model.",
+      "brief": {
+        "hook": "Zero trust starts from an uncomfortable assumption: the attacker may already be inside your network, so nothing gets trusted just for being there.",
+        "body": [
+          "Zero trust is a security model in which no user, device or network location is trusted automatically. Every request to access a resource must be verified, every time. The phrase was popularised by Forrester analyst John Kindervag around 2010, and the US standards body NIST described the approach in a 2020 publication.",
+          "The older model was like a castle and moat: a firewall guarded the edge, and anyone inside was largely trusted. Zero trust instead checks identity, device health and context for each access. Is this the right person, confirmed with strong login? Is their laptop up to date? Is this request normal for them? Access is granted only to what is needed, a principle called least privilege, and networks are divided into small segments so a breach cannot spread easily.",
+          "Google's internal BeyondCorp project, started after a sophisticated 2009 attack known as Operation Aurora, became an influential example. Staff access internal tools from any network, with checks based on user and device rather than location. A 2021 US executive order directed federal agencies to move toward zero trust.",
+          "The surprising truth is that zero trust is not a product, despite how it is often marketed. It is a long programme of identity management, device tracking and rethinking access, and most organisations adopt it gradually."
+        ],
+        "points": [
+          "No user or device is trusted just for being inside.",
+          "Each request is checked for identity, device and context.",
+          "It is a gradual strategy, not a single product."
+        ],
+        "terms": [
+          {
+            "term": "least privilege",
+            "plain": "Giving each person only the access they actually need."
+          },
+          {
+            "term": "segmentation",
+            "plain": "Splitting a network into isolated sections to limit damage."
+          }
+        ],
+        "next": "How do strong identity checks like passkeys fit into zero trust?"
+      }
     },
     {
       "t": "Tor_(network)",
-      "why": "Onion routing for anonymous communication."
+      "why": "Onion routing for anonymous communication.",
+      "brief": {
+        "hook": "A network created with US Navy research funding now helps dissidents, journalists and ordinary people browse without revealing who or where they are.",
+        "body": [
+          "Tor, originally short for The Onion Router, is free software and a volunteer-run network for anonymous communication. Its core idea, onion routing, was developed at the US Naval Research Laboratory in the 1990s. The Tor network launched in the early 2000s, and the nonprofit Tor Project now maintains it.",
+          "When you use Tor, your traffic is wrapped in several layers of encryption, like the layers of an onion. It is passed through three volunteer-run relays. Each relay peels off one layer and learns only the previous and next hop. The entry relay knows who you are but not your destination; the exit relay sees the destination but not who you are. No single relay knows both.",
+          "Tor is used by journalists protecting sources, activists in censored countries, people escaping abusive partners and ordinary privacy seekers. It also hosts \"onion services\", websites reachable only within Tor, which include legitimate sites run by news organisations and Facebook, as well as illegal marketplaces.",
+          "The counter-intuitive point is why a government agency would fund anonymity for everyone. Anonymity only works in a crowd: if only government agents used Tor, using it would identify them. Tor is not magic, though. Mistakes by users, malware or watching both ends of a connection can still reveal identities."
+        ],
+        "points": [
+          "Traffic passes through three relays in layered encryption.",
+          "No single relay knows both sender and destination.",
+          "Anonymity depends on many different people using it."
+        ],
+        "terms": [
+          {
+            "term": "relay",
+            "plain": "A volunteer computer that forwards Tor traffic."
+          },
+          {
+            "term": "onion service",
+            "plain": "A website reachable only through the Tor network."
+          }
+        ],
+        "next": "How do countries try to block Tor, and how does Tor get around it?"
+      }
     },
     {
       "t": "Edward_Snowden",
-      "why": "The 2013 leaks that revealed mass surveillance and drove encryption everywhere."
+      "why": "The 2013 leaks that revealed mass surveillance and drove encryption everywhere.",
+      "brief": {
+        "hook": "In 2013 a 29-year-old contractor handed journalists a trove of secret documents, and the internet started encrypting itself in response.",
+        "body": [
+          "Edward Snowden is an American former intelligence contractor. While working for the consulting firm Booz Allen Hamilton at a US National Security Agency facility in Hawaii, he copied a large number of classified documents. In June 2013 he gave them to journalists including Glenn Greenwald, Laura Poitras and Barton Gellman, and the Guardian and Washington Post began publishing stories.",
+          "The documents described surveillance programmes on a scale few outsiders had imagined. They showed the NSA was collecting the phone call records, or metadata, of millions of Americans in bulk. A programme called PRISM obtained data from major tech companies under court orders. Other documents described tapping links between data centres and cooperation with allies such as Britain's GCHQ.",
+          "The fallout was large. In 2015 the US Congress passed the USA Freedom Act, ending the NSA's bulk collection of domestic phone records. Tech companies encrypted traffic between their data centres, and encrypted web connections and end-to-end encrypted messaging spread rapidly in the following years.",
+          "Snowden remains deeply divisive. Supporters see a whistleblower who exposed unlawful surveillance; critics argue he harmed national security, and he faces US charges under the Espionage Act. He flew to Hong Kong and then Moscow, where he became stranded after the US cancelled his passport. He has lived in Russia since and was granted Russian citizenship in 2022."
+        ],
+        "points": [
+          "Leaked NSA documents revealed mass surveillance in 2013.",
+          "They triggered legal reform and a large shift to encryption.",
+          "He remains charged in the US and lives in Russia."
+        ],
+        "terms": [
+          {
+            "term": "metadata",
+            "plain": "Records of who contacted whom and when, without the content."
+          },
+          {
+            "term": "whistleblower",
+            "plain": "Someone who exposes wrongdoing inside an organisation."
+          }
+        ],
+        "next": "How much has encryption actually limited government surveillance since 2013?"
+      }
     },
     {
       "t": "Kevin_Mitnick",
-      "why": "The famous hacker who mostly used social engineering."
+      "why": "The famous hacker who mostly used social engineering.",
+      "brief": {
+        "hook": "Once among the most wanted hackers in America, Kevin Mitnick got into many systems by simply picking up the phone and sounding convincing.",
+        "body": [
+          "Kevin Mitnick (1963 to 2023) was an American hacker whose exploits in the 1980s and 1990s made him one of the most famous computer criminals of his time. He broke into the networks of telephone and technology companies, copying software and source code, largely out of curiosity and for the challenge rather than for money.",
+          "His most effective tool was social engineering. He would call employees, pose as a colleague, a technician or someone from another office, and use insider jargon to sound legitimate. People handed over passwords, phone numbers or access codes because they wanted to be helpful. Technical skill mattered, but persuasion often opened the door.",
+          "After a conviction in the late 1980s, he later went on the run while under supervision. He was arrested in North Carolina in February 1995 after a widely covered pursuit in which security researcher Tsutomu Shimomura helped trace him. He spent about five years in prison, much of it before trial, and was released in 2000.",
+          "His later life is the surprising part. He became a security consultant and author, writing \"The Art of Deception\" about social engineering and the memoir \"Ghost in the Wires\". Companies paid him to test their defences using the same tricks. His story helped convince the industry that people, not just software, are part of the attack surface."
+        ],
+        "points": [
+          "A famous 1980s and 1990s hacker of phone and tech firms.",
+          "He relied heavily on persuading people over the phone.",
+          "He later became a security consultant and author."
+        ],
+        "terms": [
+          {
+            "term": "social engineering",
+            "plain": "Manipulating people into revealing information or granting access."
+          },
+          {
+            "term": "attack surface",
+            "plain": "All the points where an attacker could try to get in."
+          }
+        ],
+        "next": "How do companies train staff to resist a caller who sounds like a colleague?"
+      }
     },
     {
       "t": "Bug_bounty_program",
-      "why": "Paying hackers to find flaws before criminals do."
+      "why": "Paying hackers to find flaws before criminals do.",
+      "brief": {
+        "hook": "Some companies pay strangers tens of thousands of dollars to break into their own products, and consider it a bargain.",
+        "body": [
+          "A bug bounty program is an offer from an organisation to reward people who find and responsibly report security flaws in its software or services. Instead of selling a flaw or exploiting it, a researcher reports it privately, the company fixes it, and the researcher gets paid and often credited.",
+          "Netscape is usually credited with an early program in 1995 for its web browser. The idea spread widely after Google launched a program in 2010 and Facebook in 2011. Platforms such as HackerOne and Bugcrowd now run programs for thousands of organisations. In 2016 the US Department of Defense ran \"Hack the Pentagon\", the first federal bug bounty, which turned up more than a hundred valid vulnerabilities.",
+          "Bounties work because they bring many different eyes to a product at relatively low cost, and companies pay only for results. Large firms pay out millions of dollars each year; Google has reported paying over ten million dollars a year in recent years. Clear rules about scope and legal \"safe harbour\" protect researchers who follow them.",
+          "There are limits. Bounties can attract floods of low-quality reports, and the payouts rarely match what criminal buyers or exploit brokers offer for the most serious flaws. A quirky precursor: computer scientist Donald Knuth has long mailed small reward cheques, famously $2.56, to people who find errors in his books."
+        ],
+        "points": [
+          "Organisations pay researchers who report flaws responsibly.",
+          "Many testers find bugs cheaply; companies pay only for results.",
+          "Payouts often trail what criminal markets offer."
+        ],
+        "terms": [
+          {
+            "term": "responsible disclosure",
+            "plain": "Reporting a flaw privately so it can be fixed before going public."
+          },
+          {
+            "term": "safe harbour",
+            "plain": "A promise not to sue researchers who follow the rules."
+          }
+        ],
+        "next": "Why might a researcher sell a flaw to a broker instead of reporting it?"
+      }
     },
     {
       "t": "Penetration_test",
-      "why": "Authorised attacks to find weaknesses first."
+      "why": "Authorised attacks to find weaknesses first.",
+      "brief": {
+        "hook": "Companies hire professionals to break into their own networks and buildings, because finding the holes first is far cheaper than learning about them from criminals.",
+        "body": [
+          "A penetration test, or pen test, is an authorised simulated attack on a computer system, network, application or even a building, carried out to find weaknesses before real attackers do. The key word is authorised: the organisation agrees in writing to the test, its scope and its rules.",
+          "Testers follow roughly the same stages a real attacker would, but stop short of causing harm. They gather information, look for weaknesses, try to exploit them to show real impact, and then write a report ranking the problems and recommending fixes. In a black-box test the testers start with no inside knowledge; in a white-box test they get full details such as source code. Red team exercises go further, testing whether defenders notice an extended attack.",
+          "The practice has deep roots. In the 1970s, US government \"tiger teams\" probed systems, and a well-known US Air Force review of the Multics operating system in 1974 found serious weaknesses. Today many regulations and payment card rules require regular pen tests.",
+          "A real case shows why paperwork matters. In 2019 two testers hired to assess security at Iowa court buildings were arrested inside a county courthouse at night. The state had authorised the test but the county disputed it. Charges were eventually dropped, and the case became a lesson in agreeing scope clearly."
+        ],
+        "points": [
+          "A pen test is an authorised, controlled simulated attack.",
+          "Testers report weaknesses and suggest fixes.",
+          "Clear written scope protects both testers and clients."
+        ],
+        "terms": [
+          {
+            "term": "scope",
+            "plain": "The agreed list of systems and methods a test may cover."
+          },
+          {
+            "term": "red team",
+            "plain": "A group that mimics a real attacker to test defences."
+          }
+        ],
+        "next": "How is a pen test different from a bug bounty program?"
+      }
     },
     {
       "t": "Information_Technology_Act,_2000",
-      "why": "India's core law on cybercrime and electronic records."
+      "why": "India's core law on cybercrime and electronic records.",
+      "brief": {
+        "hook": "India's main cyber law began as a way to make e-commerce legal and grew into the rulebook for hacking, online speech and website blocking.",
+        "body": [
+          "The Information Technology Act, 2000 is India's primary law on electronic commerce and cybercrime. It came into force in October 2000 and drew on a United Nations model law on electronic commerce. Its first goal was practical: giving legal recognition to electronic records and digital signatures so contracts and filings could happen online.",
+          "It also created offences such as hacking into computers, tampering with source code and publishing obscene material online, and set up authorities to license certifying bodies for digital signatures. A major amendment in 2008, passed after the Mumbai attacks that year, added offences including cyber terrorism and identity theft, gave the government powers to intercept and block content, and made CERT-In the national incident response agency.",
+          "The Act shapes everyday Indian internet life. Section 69A lets the government order websites, apps and posts to be blocked, which was used to ban many Chinese apps in 2020. Rules issued under the Act, such as the 2021 IT Rules, set duties for social media platforms.",
+          "The most famous episode involves Section 66A, added in 2008, which criminalised sending \"offensive\" messages. After arrests over social media posts, the Supreme Court struck it down in 2015 in Shreya Singhal v. Union of India as unconstitutionally vague. Surprisingly, reports later found police still filing cases under the defunct section years afterwards."
+        ],
+        "points": [
+          "It legalised electronic records and digital signatures in India.",
+          "The 2008 amendment added cybercrimes and blocking powers.",
+          "The Supreme Court struck down Section 66A in 2015."
+        ],
+        "terms": [
+          {
+            "term": "intermediary",
+            "plain": "A platform hosting others' content, like social media or ISPs."
+          },
+          {
+            "term": "Section 69A",
+            "plain": "The IT Act clause allowing government orders to block online content."
+          }
+        ],
+        "next": "How does India's newer data protection law fit alongside the IT Act?"
+      }
     },
     {
       "t": "Indian_Computer_Emergency_Response_Team",
-      "why": "CERT-In, India's national cyber incident agency."
+      "why": "CERT-In, India's national cyber incident agency.",
+      "brief": {
+        "hook": "When Indian systems are hacked, a government agency in New Delhi is supposed to hear about it within six hours.",
+        "body": [
+          "The Indian Computer Emergency Response Team, or CERT-In, is India's national agency for responding to cybersecurity incidents. It was set up in 2004 and works under the Ministry of Electronics and Information Technology. The 2008 amendment to the IT Act made it the official national agency for this role, with legal powers to issue directions.",
+          "CERT-In collects reports of attacks, analyses threats, issues warnings and advisories about vulnerabilities, and coordinates responses across government and industry. It runs drills with critical sectors, publishes alerts about flaws in widely used software, and helps organisations recover from incidents such as ransomware attacks. A separate body, the NCIIPC, focuses on protecting critical infrastructure like power and banking.",
+          "Its most debated step came in April 2022. New directions required organisations to report many kinds of cyber incidents within six hours of noticing them, one of the shortest deadlines in the world. They also required VPN providers, data centres and cloud companies to keep certain customer records for five years.",
+          "The surprising consequence: several major VPN companies said keeping such logs conflicted with their privacy promises and removed their physical servers from India, while still serving Indian users from abroad. Supporters argued fast reporting helps spot attacks that spread across many organisations; critics said six hours was too short to understand what happened."
+        ],
+        "points": [
+          "CERT-In is India's national cyber incident response agency.",
+          "It issues alerts, coordinates responses and gives directions.",
+          "Its 2022 six-hour reporting rule proved controversial."
+        ],
+        "terms": [
+          {
+            "term": "CERT",
+            "plain": "A team that handles and coordinates responses to cyber incidents."
+          },
+          {
+            "term": "VPN",
+            "plain": "A service that routes your traffic through an encrypted tunnel."
+          }
+        ],
+        "next": "Is a six-hour reporting deadline helpful or harmful during an attack?"
+      }
     },
     {
       "t": "Aadhaar",
-      "why": "The world's largest biometric ID system, and its privacy debates."
+      "why": "The world's largest biometric ID system, and its privacy debates.",
+      "brief": {
+        "hook": "More than a billion people in India have a 12-digit number linked to their fingerprints and irises, making Aadhaar the world's largest biometric ID system.",
+        "body": [
+          "Aadhaar is a 12-digit identity number issued by the Unique Identification Authority of India (UIDAI), set up in 2009 with Nandan Nilekani as its first chairman. To enrol, residents give basic details along with biometrics: fingerprints, iris scans and a photo. Well over a billion people have enrolled. Aadhaar proves identity and residence, not citizenship.",
+          "When someone needs to prove who they are, for example to collect subsidised food, open a bank account or get a mobile connection, they can authenticate by fingerprint, iris or a one-time code sent to their registered phone. Supporters say this cuts out fake and duplicate beneficiaries and made it easier for people without other documents to access services and bank accounts.",
+          "It has also sparked major privacy debates. Critics worried about one database linking so much of daily life, about exclusion when fingerprints fail to match, such as for manual labourers, and about data leaks; in 2018 a newspaper reported that access to Aadhaar details was being sold cheaply. The legal challenges led to the Supreme Court's 2017 ruling that privacy is a fundamental right. In 2018 the court upheld Aadhaar but limited its use by private companies.",
+          "A counter-intuitive point: the number itself is not meant to be a secret password. It is an identifier, like a name. Security is meant to come from authentication, which is why UIDAI introduced masked and virtual ID options."
+        ],
+        "points": [
+          "A 12-digit ID linked to fingerprints, irises and a photo.",
+          "Used to deliver welfare, banking and phone services.",
+          "Court challenges led to privacy being recognised as fundamental."
+        ],
+        "terms": [
+          {
+            "term": "biometrics",
+            "plain": "Body features like fingerprints or irises used to identify people."
+          },
+          {
+            "term": "authentication",
+            "plain": "Checking that a person really is who they claim to be."
+          }
+        ],
+        "next": "How should a country balance welfare efficiency with privacy in digital ID?"
+      }
     },
     {
       "t": "Pegasus_(spyware)",
-      "why": "Zero-click spyware sold to governments, including cases in India."
+      "why": "Zero-click spyware sold to governments, including cases in India.",
+      "brief": {
+        "hook": "Pegasus could take over a phone without its owner clicking anything, quietly reading messages, switching on microphones and tracking location.",
+        "body": [
+          "Pegasus is spyware developed by NSO Group, an Israeli company that says it sells only to government agencies for fighting crime and terrorism. Once installed on a phone, it can read messages, including ones from encrypted apps after they are decrypted on the device, access photos and emails, track location and activate the microphone and camera.",
+          "Its most worrying feature is zero-click infection. Rather than tricking the user into clicking a link, some versions exploited previously unknown flaws in apps such as WhatsApp or Apple's iMessage, so receiving a specially crafted message or missed call was enough. In 2021 researchers at the University of Toronto's Citizen Lab found one such attack against iPhones, and Apple rushed out a fix. Defences include prompt updates and Apple's Lockdown Mode, which switches off risky features.",
+          "Investigations found Pegasus on the phones of journalists, activists, lawyers and politicians in many countries. In 2019 WhatsApp said Indian users were among those targeted, and in 2021 a media investigation called the Pegasus Project reported Indian numbers on a leaked list of possible targets. India's Supreme Court appointed a technical committee, which in 2022 reported finding malware on some phones but no conclusive evidence it was Pegasus, and said the government had not cooperated.",
+          "The case shows how government-grade hacking became a commercial product. In 2021 the US placed NSO on a trade blacklist, and WhatsApp's lawsuit led a US court to find NSO liable in 2024."
+        ],
+        "points": [
+          "Commercial spyware sold by NSO Group to governments.",
+          "Zero-click exploits needed no action from the victim.",
+          "Found on journalists' and activists' phones worldwide, including India."
+        ],
+        "terms": [
+          {
+            "term": "spyware",
+            "plain": "Malware that secretly monitors a person's device and activity."
+          },
+          {
+            "term": "zero-click",
+            "plain": "An attack that needs no action from the victim at all."
+          }
+        ],
+        "next": "Should selling hacking tools to governments be regulated like selling weapons?"
+      }
     }
   ]
 }

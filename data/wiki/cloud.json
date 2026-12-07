@@ -3,223 +3,1582 @@
   "topics": [
     {
       "t": "Cloud_computing",
-      "why": "Renting computing over the internet instead of owning it."
+      "why": "Renting computing over the internet instead of owning it.",
+      "brief": {
+        "hook": "Most apps you use do not run on computers their makers own; they run on rented machines in someone else's building.",
+        "body": [
+          "Cloud computing means renting computing power, storage and software over the internet instead of buying and running your own machines. You pay for what you use, often by the second or by the gigabyte, much like paying a utility bill for electricity.",
+          "The big providers own huge data centers full of servers. Customers ask for resources through a website or a program, and within minutes they have a virtual machine, a database or storage space ready. Amazon Web Services opened this market to the public in 2006 with rented storage (S3) and rented servers (EC2). Microsoft and Google followed with their own clouds.",
+          "This changed how companies start and grow. A startup no longer needs to buy racks of hardware before it has customers. If its app suddenly becomes popular, it can add servers in minutes rather than waiting weeks for deliveries. People often describe three layers: renting raw machines (infrastructure as a service), renting a ready platform to run code (platform as a service), and renting finished software like email (software as a service).",
+          "The surprising part is that the cloud is very physical. It is buildings, power lines, cooling systems and cables. When one large provider has an outage in a single region, thousands of unrelated websites and apps can fail at the same time, because they quietly depend on the same rented machines."
+        ],
+        "points": [
+          "The cloud is renting computers over the internet, paid by use.",
+          "AWS launched the modern public cloud in 2006.",
+          "Many services share the same providers, so outages spread widely."
+        ],
+        "terms": [
+          {
+            "term": "virtual machine",
+            "plain": "A software imitation of a computer, running on a real one."
+          },
+          {
+            "term": "software as a service",
+            "plain": "Finished software you use online, like webmail, instead of installing it."
+          }
+        ],
+        "next": "Is it cheaper to rent from the cloud or own your servers, and when does that flip?"
+      }
     },
     {
       "t": "Internet",
-      "why": "The network of networks, how it works and who runs it."
+      "why": "The network of networks, how it works and who runs it.",
+      "brief": {
+        "hook": "The internet has no owner and no central control room, yet billions of devices find each other through it every second.",
+        "body": [
+          "The internet is a network of networks. Your home router connects to your internet provider, which connects to other providers, universities, companies and cloud firms. Together these tens of thousands of independent networks agree to pass each other's traffic using shared rules called protocols.",
+          "Data travels in small chunks called packets. Each packet carries an address, and routers along the way read it and send the packet one step closer to its destination. A web page might be split into hundreds of packets that take different paths and get reassembled at your device. The core rules, known as TCP/IP, were designed in the 1970s and switched on across ARPANET, the internet's ancestor, on 1 January 1983.",
+          "No government or company runs the whole thing. Different groups look after different pieces: the IETF writes technical standards, ICANN coordinates domain names and address blocks, and private companies own most of the cables and routers. That loose arrangement let the internet grow from a research project into the backbone of banking, news, work and friendship.",
+          "A counter-intuitive detail: the internet was designed so the network itself stays simple and mostly just forwards packets. The clever work happens at the edges, in your phone and in servers. That is why new apps can appear without anyone asking the network's permission."
+        ],
+        "points": [
+          "A network of networks that agree on shared protocols.",
+          "Data moves as small addressed packets, reassembled at the end.",
+          "No single owner; standards and coordination are shared."
+        ],
+        "terms": [
+          {
+            "term": "protocol",
+            "plain": "An agreed set of rules for how computers talk to each other."
+          },
+          {
+            "term": "router",
+            "plain": "A device that forwards packets toward their destination."
+          }
+        ],
+        "next": "What actually happens, step by step, when you type a web address and press enter?"
+      }
     },
     {
       "t": "ARPANET",
-      "why": "The 1969 research network that became the internet."
+      "why": "The 1969 research network that became the internet.",
+      "brief": {
+        "hook": "In October 1969, the first message sent across a new long-distance computer network crashed after two letters: L and O.",
+        "body": [
+          "ARPANET was a computer network funded by ARPA, a research agency of the US Department of Defense. Its goal was practical: let researchers at different universities share expensive computers and data instead of each site buying its own.",
+          "On 29 October 1969, a student at UCLA tried to log in to a computer at the Stanford Research Institute. The system crashed after the letters L and O were sent, so the first message was 'LO'. By the end of 1969 four sites were connected. Small dedicated computers called IMPs handled the traffic, using packet switching: chopping data into small blocks that travel independently.",
+          "ARPANET became a testing ground for ideas we still use. Email appeared on it in the early 1970s, and the @ sign in addresses dates from then. On 1 January 1983 the network switched to TCP/IP, the protocols that still run the internet, and that date is often called the internet's birthday. ARPANET itself was shut down in 1990.",
+          "A popular story says ARPANET was built to survive a nuclear war. That worry did inspire some early packet switching research, but the people who built ARPANET have said its real purpose was sharing computing resources between research sites."
+        ],
+        "points": [
+          "A US defense-funded research network that began in 1969.",
+          "Its first message, 'LO', was cut short by a crash.",
+          "It switched to TCP/IP in 1983, becoming the internet's core."
+        ],
+        "terms": [
+          {
+            "term": "IMP",
+            "plain": "Interface Message Processor, the small computer that routed ARPANET traffic."
+          },
+          {
+            "term": "packet switching",
+            "plain": "Sending data as small independent chunks instead of one continuous line."
+          }
+        ],
+        "next": "How did ARPANET grow from four sites into a network of networks?"
+      }
     },
     {
       "t": "Internet_protocol_suite",
-      "why": "TCP/IP, the layered protocols every connection uses."
+      "why": "TCP/IP, the layered protocols every connection uses.",
+      "brief": {
+        "hook": "Every message you send is wrapped in layers, like a letter inside envelopes inside a mailbag, and each layer has one job.",
+        "body": [
+          "The internet protocol suite, usually called TCP/IP, is the family of rules every internet connection follows. It is named after its two most important members: the Transmission Control Protocol (TCP) and the Internet Protocol (IP). Vint Cerf and Bob Kahn published the core design in 1974.",
+          "The suite is organised in layers. At the bottom, the link layer moves bits across one physical connection, like Wi-Fi or a cable. Above it, IP gives every device an address and moves packets between networks. Next, TCP or UDP handles the conversation between two programs. At the top sits the application layer: HTTP for web pages, SMTP for email, DNS for names. When you load a page, your request is wrapped by each layer in turn, then unwrapped in reverse at the server.",
+          "Layering is why the internet can change without breaking. Wi-Fi, 4G and fibre all arrived long after TCP/IP, yet they slot in at the bottom without the web needing to change. New apps can be built at the top without anyone touching the routers in between.",
+          "Surprisingly, TCP/IP beat a rival that had official backing. In the 1980s, many governments supported the OSI model, a more formal seven-layer design. TCP/IP won largely because it already worked and was freely available. The OSI model survives mainly as a teaching diagram."
+        ],
+        "points": [
+          "TCP/IP is the layered rulebook behind every internet connection.",
+          "Each layer does one job and hides details from the others.",
+          "It beat the officially backed OSI design by already working."
+        ],
+        "terms": [
+          {
+            "term": "layer",
+            "plain": "One level of the system, doing one job for the level above."
+          },
+          {
+            "term": "packet",
+            "plain": "A small chunk of data with an address attached."
+          }
+        ],
+        "next": "Why does the internet need both TCP and UDP?"
+      }
     },
     {
       "t": "Transmission_Control_Protocol",
-      "why": "Reliable, ordered delivery over an unreliable network."
+      "why": "Reliable, ordered delivery over an unreliable network.",
+      "brief": {
+        "hook": "The internet loses and scrambles packets all the time, yet your downloaded file arrives perfect, thanks to a protocol that keeps count.",
+        "body": [
+          "The Transmission Control Protocol, or TCP, sits on top of IP and turns an unreliable network into a reliable pipe. IP only promises to try delivering each packet. Packets can be lost, duplicated or arrive out of order. TCP fixes all of that so programs can simply read a clean stream of data.",
+          "It works by numbering every byte it sends. Before data flows, the two computers do a three-step greeting called the handshake. Then the receiver regularly sends acknowledgements saying how much it has received. If the sender hears nothing back for a piece of data, it sends it again. Pieces that arrive out of order are held and put back in sequence.",
+          "TCP also slows itself down when the network is busy, which is called congestion control. In 1986 the early internet suffered a 'congestion collapse', where throughput between some sites fell by a factor of about a thousand. Fixes led by Van Jacobson in the late 1980s made every TCP sender back off when packets go missing. That politeness, built into every computer, is a big reason the internet can be shared by billions.",
+          "The counter-intuitive part: TCP treats lost packets as a sign of congestion. On a noisy wireless link, packets get lost for other reasons, and TCP may slow down even when the network has plenty of room."
+        ],
+        "points": [
+          "TCP makes delivery reliable and ordered over an unreliable network.",
+          "It numbers data, waits for acknowledgements and resends losses.",
+          "Congestion control makes senders slow down when networks get busy."
+        ],
+        "terms": [
+          {
+            "term": "handshake",
+            "plain": "A short exchange that sets up a connection before data flows."
+          },
+          {
+            "term": "congestion control",
+            "plain": "Rules that make senders slow down when the network is overloaded."
+          }
+        ],
+        "next": "Why do video calls and games often avoid TCP?"
+      }
     },
     {
       "t": "User_Datagram_Protocol",
-      "why": "Fast, fire-and-forget packets for video and games."
+      "why": "Fast, fire-and-forget packets for video and games.",
+      "brief": {
+        "hook": "Sometimes the best way to send data is to throw it and not check whether it landed.",
+        "body": [
+          "The User Datagram Protocol, or UDP, is TCP's minimalist sibling. It was defined in 1980 and adds very little on top of IP: a port number, so data reaches the right program, and a simple checksum to catch damage. There is no handshake, no resending and no guarantee of order.",
+          "That sounds worse, but it is exactly what some apps want. In a video call, a packet that arrives half a second late is useless; the moment has passed. Waiting for TCP to resend it would freeze the picture. With UDP, the app just skips the lost piece and keeps going. Online games, live streams and voice calls work the same way. DNS, the system that looks up website names, also mostly uses UDP because a typical query fits in one small packet.",
+          "UDP matters because it lets developers build their own rules on top. QUIC, the protocol under HTTP/3, runs on UDP and adds its own reliability and encryption. Building on UDP let its designers improve things without waiting for every operating system to change its TCP code.",
+          "A surprising detail: UDP's simplicity helps attackers. With no handshake, a sender can fake the return address. Attackers send small requests that seem to come from a victim, and servers send much larger replies to that victim, flooding it."
+        ],
+        "points": [
+          "UDP sends packets with no handshake, resending or ordering.",
+          "It suits apps where late data is worthless, like calls and games.",
+          "QUIC and HTTP/3 build new protocols on top of UDP."
+        ],
+        "terms": [
+          {
+            "term": "port",
+            "plain": "A number that directs data to the right program on a computer."
+          },
+          {
+            "term": "checksum",
+            "plain": "A small calculated value used to detect damaged data."
+          }
+        ],
+        "next": "How does QUIC add reliability back on top of UDP?"
+      }
     },
     {
       "t": "Internet_Protocol",
-      "why": "Addressing and routing every packet."
+      "why": "Addressing and routing every packet.",
+      "brief": {
+        "hook": "Every packet on the internet carries two addresses, and a chain of routers passes it along one hop at a time.",
+        "body": [
+          "The Internet Protocol, or IP, is the layer that gives every device an address and moves packets between networks. It is the common language that lets a phone on mobile data reach a server on a fibre network in another country.",
+          "Each packet has a header with a source address and a destination address. The most common version, IPv4, uses 32-bit addresses written like 192.0.2.1, which allows about 4.3 billion addresses. Routers read the destination, check a table of known routes and forward the packet to the next router. A packet crossing the world might pass through 15 or 20 routers, a journey you can watch with a tool called traceroute.",
+          "IP is deliberately simple. It does not promise delivery, order or speed; it just does its best. Each packet also carries a 'time to live' counter that drops by one at each router, so a packet caught in a loop eventually dies instead of circling forever. Reliability is left to TCP or to the application.",
+          "The surprising part is how IPv4 ran out. Four billion addresses seemed endless in 1981. By 2011 the central pool had been handed out. Much of the internet now gets by using NAT, a trick where many devices share one public address, which is why home devices often have addresses starting with 192.168."
+        ],
+        "points": [
+          "IP gives each device an address and forwards packets between networks.",
+          "It is best effort, with no promise of delivery or order.",
+          "IPv4's 4.3 billion addresses ran out, prompting NAT and IPv6."
+        ],
+        "terms": [
+          {
+            "term": "header",
+            "plain": "The label at the front of a packet holding addresses and settings."
+          },
+          {
+            "term": "NAT",
+            "plain": "Network address translation: many devices sharing one public address."
+          }
+        ],
+        "next": "How does a router decide which way to send each packet?"
+      }
     },
     {
       "t": "IPv6",
-      "why": "The fix for running out of internet addresses."
+      "why": "The fix for running out of internet addresses.",
+      "brief": {
+        "hook": "IPv6 has so many addresses that running out stops being a real concern, yet switching the world over has taken decades.",
+        "body": [
+          "IPv6 is the newer version of the Internet Protocol, the system that gives devices addresses. It was designed in the 1990s because the older IPv4, with about 4.3 billion addresses, was clearly going to run out as the internet grew.",
+          "IPv6 addresses are 128 bits long instead of 32. That gives roughly 340 trillion trillion trillion addresses. They are written in hexadecimal, like 2001:db8::1, where a double colon stands for a run of zeros. With so much room, every device can have its own public address again, without workarounds that hide many devices behind one shared address.",
+          "Adoption has been slow because IPv6 cannot talk directly to IPv4. Networks have to run both side by side for years, which costs money and effort with little visible benefit to customers. World IPv6 Launch Day in June 2012 pushed major websites and providers to switch it on permanently. Since then usage has grown steadily, though unevenly. Mobile networks have often led, and some countries, India among them, adopted it much faster than others.",
+          "A curious detail: there was a version 5 of sorts. The number had already been taken by an experimental streaming protocol in the 1970s and 1980s, so the next version of IP skipped straight to 6."
+        ],
+        "points": [
+          "IPv6 replaces IPv4's 32-bit addresses with 128-bit ones.",
+          "It cannot talk directly to IPv4, so both must run together.",
+          "Adoption is growing but uneven, led by mobile networks."
+        ],
+        "terms": [
+          {
+            "term": "hexadecimal",
+            "plain": "A counting system using 0 to 9 and A to F."
+          },
+          {
+            "term": "bit",
+            "plain": "A single 0 or 1, the smallest unit of computer data."
+          }
+        ],
+        "next": "Why do some networks still resist turning IPv6 on?"
+      }
     },
     {
       "t": "Domain_Name_System",
-      "why": "The internet's phone book."
+      "why": "The internet's phone book.",
+      "brief": {
+        "hook": "Computers find each other by numbers, but you type names, and a worldwide lookup system translates between them in milliseconds.",
+        "body": [
+          "The Domain Name System, or DNS, turns names like wikipedia.org into the numeric IP addresses computers use. Without it, you would need to memorise strings of numbers for every website. Paul Mockapetris designed it in 1983, replacing a single shared list of names that had to be copied around between computers.",
+          "DNS is a tree. At the top are the root servers. Below them are top-level domains like .com, .org and .in. Below those are individual domains. When you visit a site, your device asks a resolver, often run by your internet provider. The resolver asks a root server where to find .org, asks the .org servers where to find wikipedia.org, then asks Wikipedia's own name servers for the address. Answers are cached, so most lookups never go all the way up.",
+          "DNS matters because almost every action online starts with a lookup. When DNS breaks, sites seem to vanish even though their servers are fine. So many outages trace back to DNS that 'it's always DNS' has become a running joke among engineers.",
+          "Surprising detail: there are only 13 named root server addresses, labelled A to M. But each is copied to many machines around the world, so well over a thousand root server instances answer queries."
+        ],
+        "points": [
+          "DNS translates human names into numeric IP addresses.",
+          "Lookups move down a tree from root to domain, with caching.",
+          "When DNS fails, working sites look as if they vanished."
+        ],
+        "terms": [
+          {
+            "term": "resolver",
+            "plain": "The server that does the lookup legwork on your device's behalf."
+          },
+          {
+            "term": "cache",
+            "plain": "A stored copy of a recent answer, reused to save time."
+          }
+        ],
+        "next": "How could someone fake a DNS answer, and what protects against it?"
+      }
     },
     {
       "t": "Border_Gateway_Protocol",
-      "why": "How networks announce routes, and how one mistake breaks the internet."
+      "why": "How networks announce routes, and how one mistake breaks the internet.",
+      "brief": {
+        "hook": "The internet's routes are held together by networks telling each other what they can reach, and mostly taking each other's word for it.",
+        "body": [
+          "The Border Gateway Protocol, or BGP, is how the tens of thousands of networks that make up the internet tell each other which addresses they can reach. Each network, called an autonomous system, announces its routes to its neighbours, who pass them on. Together these announcements form a constantly updating map of the internet.",
+          "BGP was first sketched in 1989 by two engineers, reportedly on three napkins over lunch at a conference, which is why it is sometimes called the three-napkin protocol. Version 4, defined in the 1990s, still runs the internet today. Routers choose paths using policies and business deals, not just the shortest distance.",
+          "Because networks largely believe what their neighbours announce, a mistake can spread fast. In 2008, Pakistan Telecom tried to block YouTube inside Pakistan and accidentally announced YouTube's addresses to the world, pulling much of YouTube's global traffic toward Pakistan for around two hours. In 2021, Facebook withdrew its own routes during maintenance and vanished from the internet for about six hours.",
+          "The counter-intuitive part is how little of this was built with security in mind. A newer system called RPKI lets networks prove which addresses they own, and its use has grown, but many routes are still not fully checked."
+        ],
+        "points": [
+          "BGP is how networks announce which addresses they can reach.",
+          "It runs largely on trust between neighbouring networks.",
+          "One bad announcement can reroute or erase big services."
+        ],
+        "terms": [
+          {
+            "term": "autonomous system",
+            "plain": "A network run by one operator with its own routing policy."
+          },
+          {
+            "term": "RPKI",
+            "plain": "A system for proving which network owns which addresses."
+          }
+        ],
+        "next": "What exactly went wrong inside Facebook during its 2021 outage?"
+      }
     },
     {
       "t": "HTTP",
-      "why": "The request-response protocol of the web."
+      "why": "The request-response protocol of the web.",
+      "brief": {
+        "hook": "Every web page you have ever seen arrived because your browser asked a server a short question written in plain text.",
+        "body": [
+          "HTTP, the Hypertext Transfer Protocol, is the set of rules browsers and servers use to talk. Tim Berners-Lee created it at CERN around 1990, alongside HTML and the first web browser. It follows a simple pattern: the client sends a request and the server sends back a response.",
+          "A request names a method, such as GET to fetch something or POST to send data, plus a path like /index.html and some headers with extra details. The server replies with a status code and the content. Status codes are three-digit numbers: 200 means OK, 404 means not found, 500 means the server itself broke. Loading one modern page can involve dozens or even hundreds of these requests for images, scripts and fonts.",
+          "HTTP is stateless: each request stands alone, and the server does not remember you between them. Cookies were added in the mid-1990s so sites could recognise returning visitors, which made logins and shopping carts possible, and also tracking. HTTPS wraps HTTP in encryption, and today most web traffic uses it.",
+          "A surprising detail: status code 418, 'I'm a teapot', comes from a 1998 April Fools' joke standard about controlling coffee pots over the internet. Some real web software still recognises it for fun."
+        ],
+        "points": [
+          "HTTP is the request and response language of the web.",
+          "Status codes like 200 and 404 report what happened.",
+          "It is stateless; cookies were added to remember users."
+        ],
+        "terms": [
+          {
+            "term": "stateless",
+            "plain": "Each request is handled alone, with no memory of earlier ones."
+          },
+          {
+            "term": "HTTPS",
+            "plain": "HTTP sent through an encrypted connection so others cannot read it."
+          }
+        ],
+        "next": "How did HTTP/2 and HTTP/3 change the original design?"
+      }
     },
     {
       "t": "HTTP/3",
-      "why": "HTTP over QUIC: faster connections on lossy networks."
+      "why": "HTTP over QUIC: faster connections on lossy networks.",
+      "brief": {
+        "hook": "The newest version of the web's core protocol quietly dropped TCP, the transport the web had relied on since the beginning.",
+        "body": [
+          "HTTP/3 is the third major version of HTTP. Its big change is underneath: instead of running on TCP, it runs on QUIC, a newer transport protocol built on UDP. QUIC began as a Google experiment in the early 2010s, and the IETF published HTTP/3 as a standard in 2022.",
+          "The problem it tackles is called head-of-line blocking. HTTP/2 sends many files over one TCP connection. TCP insists on delivering bytes in order, so if one packet is lost, everything behind it waits, even data for unrelated files. QUIC keeps separate streams independent, so a lost packet for one image does not stall the rest of the page.",
+          "QUIC also sets up connections faster by combining the connection setup with the encryption setup, often saving a full round trip. It can survive a network change too: when your phone moves from Wi-Fi to mobile data, a QUIC connection can carry on rather than starting over. These gains matter most on slow or lossy networks, such as busy mobile connections.",
+          "The counter-intuitive reason for building on UDP: TCP lives inside operating systems and countless network boxes that expect it to behave a certain way, so changing it takes years. By building on UDP and running inside the app, QUIC's designers could ship improvements as quickly as a browser update."
+        ],
+        "points": [
+          "HTTP/3 runs on QUIC over UDP instead of TCP.",
+          "A lost packet no longer stalls unrelated parts of a page.",
+          "The biggest gains come on slow, lossy mobile networks."
+        ],
+        "terms": [
+          {
+            "term": "QUIC",
+            "plain": "A newer encrypted transport protocol that runs on top of UDP."
+          },
+          {
+            "term": "head-of-line blocking",
+            "plain": "When one delayed item holds up everything queued behind it."
+          },
+          {
+            "term": "round trip",
+            "plain": "The time for a message to reach a server and the reply to return."
+          }
+        ],
+        "next": "Why is upgrading TCP itself so hard?"
+      }
     },
     {
       "t": "World_Wide_Web",
-      "why": "Tim Berners-Lee's hypertext system built on the internet."
+      "why": "Tim Berners-Lee's hypertext system built on the internet.",
+      "brief": {
+        "hook": "The internet and the web are not the same thing; the web is one application, invented about twenty years after the internet's first link.",
+        "body": [
+          "The World Wide Web is a system of linked pages and files that you reach through a browser. It runs on top of the internet, which is the underlying network. Email, video calls and online games also use the internet without being part of the web.",
+          "Tim Berners-Lee proposed the web at CERN, the European physics laboratory, in March 1989. By the end of 1990 he had built the three key pieces: HTML for writing pages, HTTP for fetching them, and URLs for naming them. He also wrote the first browser and the first web server. The first website explained the project itself.",
+          "Growth came fast once it was easy to use. In April 1993, CERN put the web software in the public domain, so anyone could use it free. The Mosaic browser, released that same year, showed images alongside text and made the web friendly for non-experts. Within a few years, businesses, newspapers and ordinary people were building sites.",
+          "A surprising detail: hyperlinks were not a new idea. Thinkers had imagined linked documents for decades. Berners-Lee's key move was letting a link point to any document on any computer, and accepting that some links would break. Earlier systems tried to keep every link perfect, which made them much harder to grow."
+        ],
+        "points": [
+          "The web is one application running on top of the internet.",
+          "Built at CERN from 1989 with HTML, HTTP and URLs.",
+          "Released free in 1993, it spread quickly with easy browsers."
+        ],
+        "terms": [
+          {
+            "term": "HTML",
+            "plain": "The markup language used to write web pages."
+          },
+          {
+            "term": "URL",
+            "plain": "A web address naming where a page or file lives."
+          }
+        ],
+        "next": "How did people find anything on the web before search engines?"
+      }
     },
     {
       "t": "Tim_Berners-Lee",
-      "why": "Inventor of the web who gave it away for free."
+      "why": "Inventor of the web who gave it away for free.",
+      "brief": {
+        "hook": "The man who invented the web chose not to patent it, and later became one of its sharpest critics.",
+        "body": [
+          "Tim Berners-Lee is a British computer scientist who invented the World Wide Web. Born in London in 1955, he studied physics at Oxford. His parents both worked on the Ferranti Mark 1, one of the first commercially sold computers.",
+          "In the late 1980s he was working at CERN, the European physics lab, where thousands of scientists struggled to share information across incompatible computers. In 1989 he proposed a system of linked documents. By late 1990 he had written the first web browser, web server and web page on a NeXT computer. That machine, the first web server, carried a handwritten note telling people not to switch it off.",
+          "His most important decision may have been what he did not do. He did not patent the web or charge for it. In 1993 CERN released the web software into the public domain, so anyone could build on it free. In 1994 he founded the World Wide Web Consortium, or W3C, which develops web standards. He was knighted in 2004 and received the Turing Award, often called computing's top prize, for 2016.",
+          "In later years he has criticised how the web turned out, especially the concentration of power and personal data in a few large companies. He has backed Solid, a project that lets people keep their data in personal stores and choose which apps may use it."
+        ],
+        "points": [
+          "He invented the web at CERN between 1989 and 1990.",
+          "He chose not to patent it, so anyone could build on it.",
+          "He now campaigns for people to control their own data."
+        ],
+        "terms": [
+          {
+            "term": "W3C",
+            "plain": "The group that develops technical standards for the web."
+          }
+        ],
+        "next": "What would the web look like today if it had been patented?"
+      }
     },
     {
       "t": "Vint_Cerf",
-      "why": "Co-designer of TCP/IP."
+      "why": "Co-designer of TCP/IP.",
+      "brief": {
+        "hook": "Half of the pair who designed the rules every internet connection still follows, he later started planning an internet for spacecraft.",
+        "body": [
+          "Vint Cerf is an American computer scientist, born in 1943, who co-designed TCP/IP with Bob Kahn. TCP/IP is the set of protocols, or agreed rules, that lets different networks join into one internet. That work is why both men are often called fathers of the internet.",
+          "In the early 1970s, ARPANET was one network, but others were appearing: radio networks, satellite networks, networks in other countries. Each worked differently. Cerf and Kahn asked how they could all connect without being rebuilt. Their 1974 paper proposed gateways between networks and a common packet format, with the end computers responsible for reliability. After years of refinement, ARPANET switched to TCP/IP on 1 January 1983.",
+          "Cerf worked at DARPA, the US defense research agency, in the late 1970s, and later helped build MCI Mail, one of the first commercial email services. He joined Google in 2005 with the title of Chief Internet Evangelist. He and Kahn shared the 2004 Turing Award, often called computing's top prize, and the US Presidential Medal of Freedom in 2005.",
+          "A less expected chapter: Cerf has worked with NASA's Jet Propulsion Laboratory on an interplanetary internet. Signals to Mars can take many minutes each way, so normal internet rules break down. The answer, called delay-tolerant networking, stores data at each hop until the next link is available."
+        ],
+        "points": [
+          "Co-designed TCP/IP with Bob Kahn in the 1970s.",
+          "Their key idea was linking unlike networks through gateways.",
+          "He later worked on networking for deep space missions."
+        ],
+        "terms": [
+          {
+            "term": "gateway",
+            "plain": "A machine that passes traffic between two different networks."
+          },
+          {
+            "term": "delay-tolerant networking",
+            "plain": "Networking that stores data until the next link becomes available."
+          }
+        ],
+        "next": "What did Bob Kahn contribute that is often overlooked?"
+      }
     },
     {
       "t": "Packet_switching",
-      "why": "Breaking data into packets, the key idea behind the internet."
+      "why": "Breaking data into packets, the key idea behind the internet.",
+      "brief": {
+        "hook": "A phone call used to reserve a whole wire for you even during silence; the internet's founding idea was to stop doing that.",
+        "body": [
+          "Packet switching means breaking data into small chunks, called packets, and sending each one separately across a shared network. Each packet carries an address. At the far end, the pieces are put back together in order.",
+          "The older approach was circuit switching, used by the telephone network. A call set up a dedicated path between two phones for its whole length. That path sat idle during pauses, and nobody else could use it. Computer traffic comes in bursts, with long gaps, so reserving a line for it wasted most of the capacity. With packets, many conversations share the same links, filling each other's gaps.",
+          "The idea was developed independently twice in the 1960s. Paul Baran at the RAND Corporation in the US studied networks that could keep working if parts were destroyed. Donald Davies at Britain's National Physical Laboratory reached similar ideas and coined the word 'packet'. ARPANET used packet switching from 1969, and so does today's internet.",
+          "The counter-intuitive part is that no single packet is guaranteed anything. Packets can be delayed, lost or arrive out of order. Yet by accepting that messiness and fixing it at the ends, the network became cheaper, more flexible and more robust than a system that tried to promise perfection at every step."
+        ],
+        "points": [
+          "Data is split into addressed packets that share network links.",
+          "It replaced reserving a whole circuit for each conversation.",
+          "Baran and Davies developed the idea independently in the 1960s."
+        ],
+        "terms": [
+          {
+            "term": "circuit switching",
+            "plain": "Reserving a dedicated path between two ends for a whole conversation."
+          }
+        ],
+        "next": "Why did telephone companies doubt packet switching would work?"
+      }
     },
     {
       "t": "Submarine_communications_cable",
-      "why": "Most international traffic runs through cables on the seabed."
+      "why": "Most international traffic runs through cables on the seabed.",
+      "brief": {
+        "hook": "Your video call to another continent almost certainly travels along a cable on the ocean floor, not through a satellite.",
+        "body": [
+          "Submarine communications cables are cables laid on the seabed to carry data between countries and continents. Hundreds of them, stretching well over a million kilometres in total, carry the great majority of international internet traffic. Satellites carry only a small share, because cables offer far more capacity and shorter delays.",
+          "The story starts with the telegraph. The first transatlantic telegraph cable was completed in 1858 and failed within weeks. A durable link followed in 1866. Modern cables carry data as pulses of light in optical fibres. In deep water a cable can be roughly as thick as a garden hose, since there is little to protect it from. Near the shore it gets heavy armour and is often buried. Repeaters along the way boost the light signal every so often.",
+          "These cables matter for speed, money and politics. Many newer cables are funded partly or wholly by large tech companies that need to move data between their data centers. Governments worry about where cables land and who could tap or cut them.",
+          "A surprising detail: the most common cause of damage is not sabotage or sharks. It is fishing gear and ships' anchors, usually in shallow water. Specialised repair ships haul the broken ends to the surface, splice them and lower the cable back down."
+        ],
+        "points": [
+          "Seabed cables carry most international internet traffic.",
+          "Modern cables use light in glass fibres, boosted by repeaters.",
+          "Most damage comes from fishing gear and anchors."
+        ],
+        "terms": [
+          {
+            "term": "repeater",
+            "plain": "A device along the cable that strengthens the fading signal."
+          }
+        ],
+        "next": "What happens to a country's internet when its main cable is cut?"
+      }
     },
     {
       "t": "Optical_fiber",
-      "why": "Light in glass carries almost all long-distance data."
+      "why": "Light in glass carries almost all long-distance data.",
+      "brief": {
+        "hook": "A strand of glass about as thin as a hair can carry enough data for millions of video calls at once.",
+        "body": [
+          "An optical fibre is a thin strand of very pure glass that carries light over long distances. It has a core surrounded by a layer of glass with slightly different properties. Light hitting the boundary at a shallow angle bounces back inside, an effect called total internal reflection, so it stays trapped in the core as the fibre bends.",
+          "Early glass lost too much light to be useful. In 1966, Charles Kao and George Hockham argued that the losses came from impurities, not glass itself, and that purer glass could carry signals for kilometres. In 1970, researchers at Corning made fibre that met that target. Kao later shared the 2009 Nobel Prize in Physics for this work.",
+          "Today almost all long-distance data travels this way, from undersea cables to the lines between cities. Data is sent as rapid flashes of light. Engineers send many colours of light down the same fibre at once, each carrying its own stream, which multiplies capacity. Special amplifiers boost the light directly, without converting it to electricity first.",
+          "A counter-intuitive detail: light in fibre travels only about two thirds as fast as light in a vacuum. That is why some financial traders paid for microwave radio links between exchanges, which shave tiny fractions of a second off the trip."
+        ],
+        "points": [
+          "Fibres trap light by reflecting it inside a glass core.",
+          "Charles Kao showed purer glass could carry signals far.",
+          "Many colours of light share one fibre to multiply capacity."
+        ],
+        "terms": [
+          {
+            "term": "total internal reflection",
+            "plain": "Light bouncing back fully at a boundary instead of escaping."
+          }
+        ],
+        "next": "Why do traders care about the speed of light between cities?"
+      }
     },
     {
       "t": "Content_delivery_network",
-      "why": "Caching content near users to make the web fast."
+      "why": "Caching content near users to make the web fast.",
+      "brief": {
+        "hook": "When a video starts instantly, it probably came from a server in your own city, not from the company's headquarters.",
+        "body": [
+          "A content delivery network, or CDN, is a set of servers spread around the world that keep copies of websites, images and videos close to the people who want them. Instead of every request travelling to one central server, it goes to the nearest copy.",
+          "Distance matters because even light takes time. A request from Mumbai to a server in California and back has to cross the planet twice, which adds a noticeable fraction of a second. A web page may need dozens of files, so those delays pile up. With a CDN, the user in Mumbai fetches most files from a server in or near Mumbai. The CDN keeps a cache, meaning stored copies, and only goes back to the original server when something is new or has changed.",
+          "Akamai, one of the first big CDNs, was founded in 1998 by MIT researchers Tom Leighton and Danny Lewin. Today CDNs deliver a large share of all internet traffic. Streaming services often go further: Netflix places its own servers inside internet providers' networks so popular shows never cross the wider internet at all.",
+          "A surprising side effect: because CDNs absorb so much traffic, they also protect sites from attacks that try to overwhelm them. Spreading load across thousands of servers makes a flood much harder to land."
+        ],
+        "points": [
+          "CDNs keep copies of content on servers near users.",
+          "Shorter distance means faster pages and less strain on origin servers.",
+          "Spread-out capacity also helps absorb flooding attacks."
+        ],
+        "terms": [
+          {
+            "term": "cache",
+            "plain": "A stored copy kept nearby so it can be served quickly."
+          },
+          {
+            "term": "origin server",
+            "plain": "The original server where a site's content actually lives."
+          }
+        ],
+        "next": "How does a CDN know when its cached copy is out of date?"
+      }
     },
     {
       "t": "Cloudflare",
-      "why": "A huge slice of the web sits behind this one company."
+      "why": "A huge slice of the web sits behind this one company.",
+      "brief": {
+        "hook": "When one company sits in front of a large slice of the world's websites, its bad day becomes everyone's bad day.",
+        "body": [
+          "Cloudflare is an American company that sits between websites and their visitors. When you visit a site that uses it, your request reaches a Cloudflare server first. Cloudflare can then serve a cached copy, block suspicious traffic or pass the request on to the site's own server. It was founded in 2009 by Matthew Prince, Michelle Zatlyn and Lee Holloway, and launched publicly in 2010.",
+          "Its main selling points are speed and protection. With servers in hundreds of cities, it acts as a content delivery network, keeping copies of pages close to users. It also absorbs denial of service attacks, where attackers try to swamp a site with junk traffic. Because it offered a free plan, millions of small sites signed up. By common estimates, around a fifth of all websites use it. In 2018 it also launched 1.1.1.1, a free public service for looking up website names.",
+          "That reach creates a single point of failure. In July 2019, one badly written filtering rule overloaded its servers, and many sites behind it went down for about half an hour. The company has also faced hard choices about which customers to drop, since refusing service can effectively remove a site from the web.",
+          "A curious detail: in its San Francisco office, a wall of lava lamps is filmed by a camera, and the unpredictable blobs feed randomness into its encryption systems."
+        ],
+        "points": [
+          "Cloudflare sits between visitors and websites, speeding and shielding them.",
+          "A free plan helped it spread across a large share of sites.",
+          "Its outages can take down many unrelated sites at once."
+        ],
+        "terms": [
+          {
+            "term": "denial of service attack",
+            "plain": "Flooding a site with junk traffic so real users cannot get in."
+          }
+        ],
+        "next": "Should infrastructure companies decide which websites deserve protection?"
+      }
     },
     {
       "t": "Data_center",
-      "why": "The warehouses of servers where the cloud physically lives."
+      "why": "The warehouses of servers where the cloud physically lives.",
+      "brief": {
+        "hook": "The cloud lives in windowless warehouses that hum with servers and can draw as much power as a small town.",
+        "body": [
+          "A data center is a building full of computers, storage and networking equipment, built to run around the clock. It provides steady power, cooling, security and fast connections. Everything you do online, from search to streaming, ends up running in one.",
+          "Inside, servers sit in tall racks arranged in long rows. The main enemies are heat and power cuts. Servers turn almost all their electricity into heat, so huge cooling systems move air or water through the halls. Backup batteries and diesel generators keep things running if the grid fails. The largest sites, often called hyperscale data centers, are run by cloud companies and can use tens or even hundreds of megawatts. Northern Virginia hosts one of the biggest clusters in the world.",
+          "Data centers matter because they are where the internet's costs show up in the physical world. By common estimates they use roughly one to two percent of global electricity, and demand has jumped with AI, which needs dense racks of power-hungry chips. Many also use large amounts of water for cooling, which can strain local supplies.",
+          "A surprising experiment: in 2018 Microsoft sank a sealed data center pod off Scotland's Orkney Islands. When it was raised two years later, its servers had failed far less often than comparable ones on land."
+        ],
+        "points": [
+          "Data centers are buildings that house servers, power and cooling.",
+          "Heat removal and reliable power are their central challenges.",
+          "They use a growing share of electricity, pushed up by AI."
+        ],
+        "terms": [
+          {
+            "term": "rack",
+            "plain": "A tall metal frame holding stacked servers and equipment."
+          },
+          {
+            "term": "megawatt",
+            "plain": "A million watts; enough to power many hundreds of homes."
+          }
+        ],
+        "next": "Where should new data centers be built, and who gets a say?"
+      }
     },
     {
       "t": "Amazon_Web_Services",
-      "why": "The business that invented the modern public cloud."
+      "why": "The business that invented the modern public cloud.",
+      "brief": {
+        "hook": "An online bookshop ended up building the business that runs a huge share of the internet's servers.",
+        "body": [
+          "Amazon Web Services, or AWS, is Amazon's cloud computing business. It rents out servers, storage, databases and hundreds of other services over the internet, charging by use. It opened to the public in 2006 with S3, a service for storing files, and EC2, a service for renting virtual servers by the hour.",
+          "The idea grew out of Amazon's own struggles. Teams inside the company kept rebuilding the same basic infrastructure for each project. Amazon reorganised that work into shared services with clean interfaces, then realised outside developers had the same need. A startup could now get servers with a credit card in minutes, instead of buying hardware and waiting weeks.",
+          "AWS changed the economics of building software. Companies like Netflix moved their systems onto it, and a generation of startups never owned a server at all. It has long been the largest public cloud provider, its yearly revenue passed 100 billion dollars in 2024, and it often earns a large share of Amazon's total profit. Outages in its oldest region, in Northern Virginia, have repeatedly knocked many popular apps offline at once.",
+          "A popular myth says AWS began by renting out spare servers left idle after the holiday shopping rush. Amazon executives have said that is not true; AWS was built as a separate system from the start."
+        ],
+        "points": [
+          "AWS launched the modern public cloud in 2006 with S3 and EC2.",
+          "It grew from Amazon turning internal infrastructure into shared services.",
+          "It has long been the largest cloud provider."
+        ],
+        "terms": [
+          {
+            "term": "region",
+            "plain": "A cluster of a cloud provider's data centers in one geographic area."
+          }
+        ],
+        "next": "Why do so many outages seem to start in one AWS region?"
+      }
     },
     {
       "t": "Microsoft_Azure",
-      "why": "Microsoft's cloud, the main rival to AWS."
+      "why": "Microsoft's cloud, the main rival to AWS.",
+      "brief": {
+        "hook": "Microsoft's cloud, built by a Windows company, now runs more Linux machines than Windows ones.",
+        "body": [
+          "Microsoft Azure is Microsoft's cloud computing platform. Like its rivals, it rents out virtual machines, storage, databases and AI services from data centers around the world. It was announced in 2008 under the name Windows Azure, became available in 2010, and was renamed Microsoft Azure in 2014.",
+          "Azure's advantage was Microsoft's existing customers. Large companies already ran Windows servers, Office and Microsoft's systems for managing staff logins. Azure offered a familiar path into the cloud, with tools that connected to what they already had. That helped it grow into what is widely ranked as the second largest public cloud, behind Amazon Web Services.",
+          "The shift to cloud reshaped Microsoft itself. Satya Nadella, who had led the company's cloud and server business, became chief executive in 2014 and made the cloud the company's centre of gravity. From 2019, Microsoft invested heavily in OpenAI, and Azure supplied much of the computing used to train and run its models, including ChatGPT. That deal turned Azure into a major platform for AI work.",
+          "The surprising detail is about Linux, the free operating system Microsoft once treated as a threat. Microsoft has said that more than half of the virtual machines running on Azure use Linux, a sign of how far the company moved from its Windows-first past."
+        ],
+        "points": [
+          "Azure is Microsoft's cloud, launched in 2010.",
+          "Its pull came from companies already using Microsoft software.",
+          "Its OpenAI partnership made it a major AI computing platform."
+        ],
+        "terms": [
+          {
+            "term": "virtual machine",
+            "plain": "A software imitation of a computer, running on a real one."
+          },
+          {
+            "term": "Linux",
+            "plain": "A free, open source operating system widely used on servers."
+          }
+        ],
+        "next": "How did Microsoft's attitude to open source change so much?"
+      }
     },
     {
       "t": "Google_Cloud_Platform",
-      "why": "Google's public cloud built on its internal infrastructure."
+      "why": "Google's public cloud built on its internal infrastructure.",
+      "brief": {
+        "hook": "Google spent years publishing how its private infrastructure worked, and rivals built products from those ideas before Google sold its own.",
+        "body": [
+          "Google Cloud Platform is Google's public cloud. It rents out computing, storage, databases, data analysis tools and AI hardware, all running on the same kind of infrastructure that powers Google Search and YouTube. Its first major piece, App Engine, appeared in 2008 as a way to run web apps without managing servers.",
+          "Google had built unusual internal systems to handle its own scale. In the 2000s it published papers on its file system, on MapReduce for processing huge datasets, and on Bigtable for storing vast tables of data. Those papers inspired open source projects like Hadoop. Later, Google turned versions of its internal tools into products: BigQuery for analysing huge datasets with SQL, and Spanner, a database spread across continents. In 2014 it released Kubernetes, based on lessons from its internal system for running containers, which became an industry standard.",
+          "Google Cloud has generally ranked third among the big public clouds, behind AWS and Azure. Its strengths include data analysis, AI and its own custom AI chips, called TPUs.",
+          "A surprising detail: Spanner relies on atomic clocks and GPS receivers in Google's data centers. Knowing the time very precisely lets it keep data consistent across the world, something many engineers had considered impractical at that scale."
+        ],
+        "points": [
+          "Google's cloud rents out versions of its internal infrastructure.",
+          "Its research papers shaped open source big data tools.",
+          "It is strongest in data analysis, AI and custom chips."
+        ],
+        "terms": [
+          {
+            "term": "TPU",
+            "plain": "Tensor processing unit, Google's own chip designed for AI calculations."
+          },
+          {
+            "term": "atomic clock",
+            "plain": "An extremely precise clock based on the vibrations of atoms."
+          }
+        ],
+        "next": "Why did Google give away Kubernetes instead of keeping it?"
+      }
     },
     {
       "t": "Virtualization",
-      "why": "Running many virtual machines on one physical server."
+      "why": "Running many virtual machines on one physical server.",
+      "brief": {
+        "hook": "One physical server can pretend to be twenty separate computers, each convinced it has the machine to itself.",
+        "body": [
+          "Virtualization is the use of software to create virtual machines: imitation computers that run on a real one. Each virtual machine has its own operating system and programs, and behaves as if it had its own processor, memory and disks. A layer of software called a hypervisor divides the real hardware between them.",
+          "Before virtualization was common in data centers, companies often ran one application per physical server to keep them from interfering with each other. Many of those servers sat mostly idle. Virtualization let them combine many lightly used servers onto one machine. That cut hardware, power and space costs, and made it possible to move a running system from one physical machine to another.",
+          "This is the foundation of cloud computing. When you rent a server from a cloud provider, you usually get a virtual machine on hardware shared with other customers. The provider can create one in seconds and pack many customers onto each physical machine.",
+          "The counter-intuitive part is the age of the idea. IBM was running virtual machines on its mainframes in the late 1960s. Ordinary PC processors were hard to virtualize, until VMware found clever software tricks in the late 1990s. Intel and AMD then added hardware support in the mid-2000s, and virtualization spread everywhere."
+        ],
+        "points": [
+          "Virtualization runs many imitation computers on one real machine.",
+          "It cut waste by filling up underused servers.",
+          "IBM did it in the 1960s; it now underpins the cloud."
+        ],
+        "terms": [
+          {
+            "term": "hypervisor",
+            "plain": "Software that creates and runs virtual machines on real hardware."
+          },
+          {
+            "term": "mainframe",
+            "plain": "A large, powerful central computer used by big organisations."
+          }
+        ],
+        "next": "How do virtual machines and containers differ?"
+      }
     },
     {
       "t": "Hypervisor",
-      "why": "The software layer that runs virtual machines."
+      "why": "The software layer that runs virtual machines.",
+      "brief": {
+        "hook": "Underneath every rented cloud server is a thin layer of software quietly deciding which customer gets the processor next.",
+        "body": [
+          "A hypervisor is the software that creates and runs virtual machines. It sits between the physical hardware and the virtual machines, handing out slices of processor time, memory and storage to each one, and keeping them separated. The name comes from 'supervisor', an old term for an operating system's core: the hypervisor supervises the supervisors.",
+          "There are two broad kinds. A type 1 hypervisor runs directly on the hardware, with no ordinary operating system underneath. Examples include VMware ESXi, Microsoft Hyper-V, Xen and KVM, which is built into Linux. Cloud providers use this kind. A type 2 hypervisor runs as an app on a normal operating system, like VirtualBox on a laptop. It is easier to install but adds overhead.",
+          "Hypervisors make the cloud possible because they let strangers safely share one machine. Amazon's cloud originally used Xen, then from 2017 moved to its own Nitro system, which offloads much of the work to dedicated hardware cards. That frees more of each server's power for customers.",
+          "The surprising weakness is the hardware itself. In 2018, the Spectre and Meltdown flaws showed that processor shortcuts could leak data between programs that were supposed to be isolated. Cloud providers had to rush out fixes, because a hypervisor's walls are only as strong as the chip beneath them."
+        ],
+        "points": [
+          "A hypervisor shares real hardware among isolated virtual machines.",
+          "Type 1 runs on bare hardware; type 2 runs as an app.",
+          "Chip flaws can undermine the isolation it promises."
+        ],
+        "terms": [
+          {
+            "term": "isolation",
+            "plain": "Keeping programs separate so one cannot see or disturb another."
+          },
+          {
+            "term": "overhead",
+            "plain": "Extra work or slowdown caused by the system itself."
+          }
+        ],
+        "next": "Could one cloud customer ever read another's data on the same machine?"
+      }
     },
     {
       "t": "OS-level_virtualization",
-      "why": "Containers: lightweight isolation sharing one kernel."
+      "why": "Containers: lightweight isolation sharing one kernel.",
+      "brief": {
+        "hook": "A container is not really a thing at all; it is a set of kernel tricks that make a program believe it is alone.",
+        "body": [
+          "OS-level virtualization is a way of running many isolated programs on one operating system, sharing a single kernel, the core of the system that manages hardware. These isolated spaces are usually called containers. Unlike virtual machines, they do not each need a full operating system of their own.",
+          "On Linux, containers are built from features that each hide or limit something. Namespaces give a program its own view of files, processes and network, so it cannot see its neighbours. Control groups, or cgroups, cap how much processor and memory it can use. Combine them with a packaged set of files and you have a container. Because nothing has to boot, a container can start in well under a second, and a server can run many more containers than virtual machines.",
+          "The idea has a long history. Unix added a simple version, chroot, in 1979, which changed what a program saw as its root folder. FreeBSD jails in 2000 and Solaris Zones in the mid-2000s went further. Linux gained the needed pieces in the 2000s, and Docker made them easy to use from 2013.",
+          "The trade-off is security. Since all containers share one kernel, a flaw in that kernel can let a program escape. That is why many cloud providers run containers inside lightweight virtual machines for extra protection."
+        ],
+        "points": [
+          "Containers isolate programs while sharing one operating system kernel.",
+          "They start fast and pack densely compared with virtual machines.",
+          "Shared kernels mean weaker isolation than full virtual machines."
+        ],
+        "terms": [
+          {
+            "term": "kernel",
+            "plain": "The core of an operating system that controls the hardware."
+          },
+          {
+            "term": "namespace",
+            "plain": "A kernel feature giving a program its own private view of resources."
+          }
+        ],
+        "next": "When should you choose a virtual machine over a container?"
+      }
     },
     {
       "t": "Docker_(software)",
-      "why": "The tool that made containers mainstream."
+      "why": "The tool that made containers mainstream.",
+      "brief": {
+        "hook": "Docker made 'it works on my machine' far less of an excuse by letting developers ship the whole environment with their code.",
+        "body": [
+          "Docker is a tool for packaging software into containers: isolated bundles that hold a program together with everything it needs to run, such as libraries and settings. A container runs the same way on a laptop, a test server or a cloud machine, because it carries its environment with it.",
+          "Solomon Hykes and his team at a company called dotCloud released Docker as open source in 2013. Containers already existed in Linux, but they were fiddly to set up. Docker made them simple. You write a short text file, called a Dockerfile, listing steps like 'start from this base system, copy in my code, install these packages'. Docker builds that into an image, a frozen template. You can share images through online registries such as Docker Hub and start containers from them with one command.",
+          "This changed how software is built and shipped. Developers stopped writing long setup instructions. Teams could split apps into many small services, each in its own container. Docker's success also led to Kubernetes and other tools for running thousands of containers across many machines. dotCloud renamed itself Docker, Inc.",
+          "A surprising twist: Kubernetes later removed its built-in support for the Docker engine. Yet Docker-built images kept working, because the image format had become an open standard that other tools could run."
+        ],
+        "points": [
+          "Docker packages software with its environment into portable containers.",
+          "A Dockerfile describes how to build a reusable image.",
+          "Its image format became an open, shared industry standard."
+        ],
+        "terms": [
+          {
+            "term": "image",
+            "plain": "A frozen template from which identical containers can be started."
+          },
+          {
+            "term": "library",
+            "plain": "Prewritten code that a program relies on to work."
+          }
+        ],
+        "next": "How does Kubernetes decide where each container should run?"
+      }
     },
     {
       "t": "Kubernetes",
-      "why": "Google-born system for orchestrating containers at scale."
+      "why": "Google-born system for orchestrating containers at scale.",
+      "brief": {
+        "hook": "Kubernetes lets you tell a cluster of machines what you want running, then keeps fixing reality until it matches.",
+        "body": [
+          "Kubernetes is open source software for running containers across many machines. Containers are packaged programs that carry their own settings and libraries. Running a few by hand is easy. Running thousands, across hundreds of servers, while some servers crash and traffic rises and falls, is not. Kubernetes automates that work, which is called orchestration.",
+          "Its central idea is desired state. You write a description, for example 'run five copies of this web service and expose them on this address'. Kubernetes stores that and runs control loops that constantly compare what you asked for with what is actually happening. If a server dies and takes two copies with it, Kubernetes notices only three are running and starts two more elsewhere. It also handles rolling out new versions gradually and spreading traffic among copies.",
+          "Google announced Kubernetes in 2014, building on more than a decade of experience with Borg, its internal system for running its own services. In 2015 it handed the project to a new foundation, the Cloud Native Computing Foundation, so no single company controlled it. Every major cloud now offers it as a managed service, and it became the standard way to run containers at scale.",
+          "A small detail: people often write it as K8s. The 8 stands for the eight letters between the K and the s. The name itself comes from the Greek word for helmsman."
+        ],
+        "points": [
+          "Kubernetes runs and manages containers across many machines.",
+          "You declare what you want; control loops make it so.",
+          "Born from Google's Borg, now an open industry standard."
+        ],
+        "terms": [
+          {
+            "term": "orchestration",
+            "plain": "Automatically starting, placing and managing many programs across many machines."
+          },
+          {
+            "term": "control loop",
+            "plain": "A process that keeps checking reality and correcting it toward a goal."
+          }
+        ],
+        "next": "Is Kubernetes worth its complexity for a small team?"
+      }
     },
     {
       "t": "Serverless_computing",
-      "why": "Run code without managing servers, pay per call."
+      "why": "Run code without managing servers, pay per call.",
+      "brief": {
+        "hook": "Serverless computing still runs on servers; the trick is that you never see them, and you pay only while your code runs.",
+        "body": [
+          "Serverless computing is a cloud model where you upload small pieces of code and the provider runs them when needed. You do not rent a server, choose its size or keep it patched. The provider starts your code when something triggers it, runs it, and bills you for the time used, often measured in milliseconds.",
+          "A typical example: a photo app wants a thumbnail every time someone uploads a picture. With serverless, a short function is set to run whenever a new file lands in storage. Upload a thousand photos and a thousand copies of the function run in parallel. Upload none and you pay nothing. AWS Lambda, launched in 2014, made this popular, and other clouds followed with similar services.",
+          "Serverless matters because it removes a lot of routine work and waste. Many traditional servers sit idle much of the time but still cost money every hour. For spiky or occasional workloads, paying per call can be much cheaper and simpler.",
+          "The catch is the cold start. If your function has not run recently, the provider may need to set up a fresh environment before running it, adding a noticeable delay to that first request. For steady, heavy traffic, renting ordinary servers can also turn out cheaper than paying per call."
+        ],
+        "points": [
+          "You upload code; the provider runs it on demand.",
+          "Billing is per use, so idle time costs nothing.",
+          "Cold starts and high steady load are its main drawbacks."
+        ],
+        "terms": [
+          {
+            "term": "function",
+            "plain": "A small, self-contained piece of code that does one job."
+          },
+          {
+            "term": "cold start",
+            "plain": "The extra delay when code must be set up before running."
+          }
+        ],
+        "next": "When does serverless become more expensive than renting servers?"
+      }
     },
     {
       "t": "Microservices",
-      "why": "Splitting an app into small independently deployed services."
+      "why": "Splitting an app into small independently deployed services.",
+      "brief": {
+        "hook": "Big tech companies split their apps into hundreds of small services, and some teams later found that was a mistake for them.",
+        "body": [
+          "Microservices is a way of building software as many small, separate services instead of one big program. Each service does one job, such as handling payments, search or user accounts. Each runs on its own and talks to the others over the network, usually through APIs, which are defined ways for programs to make requests.",
+          "The alternative is a monolith: one large codebase deployed as a single unit. Monoliths are simpler at first, but as a company grows, hundreds of engineers end up editing the same program. A small change can require testing and releasing everything. With microservices, a small team can own one service, update it several times a day and choose its own tools. Companies like Amazon and Netflix became well known for this style during the 2000s and 2010s.",
+          "The costs are real, though. Calls that used to happen inside one program now cross a network, which is slower and can fail. Tracing a bug may mean following a request through dozens of services. You need good monitoring, automated deployment and careful design of the boundaries between services.",
+          "A surprising example: in 2023, an Amazon Prime Video team wrote that it moved one monitoring system from separate distributed services back into a single application, and cut that system's infrastructure costs by more than 90 percent."
+        ],
+        "points": [
+          "Microservices split an app into small, independent services.",
+          "Teams can ship separately, but networks add failure and delay.",
+          "Splitting too finely can cost more than it saves."
+        ],
+        "terms": [
+          {
+            "term": "API",
+            "plain": "A defined way for one program to request things from another."
+          },
+          {
+            "term": "monolith",
+            "plain": "An application built and deployed as one single large unit."
+          }
+        ],
+        "next": "How do you decide where to draw the line between services?"
+      }
     },
     {
       "t": "Load_balancing_(computing)",
-      "why": "Spreading traffic across many servers."
+      "why": "Spreading traffic across many servers.",
+      "brief": {
+        "hook": "When millions rush to buy concert tickets, a quiet traffic cop decides which of many servers handles each person's click.",
+        "body": [
+          "Load balancing means spreading incoming work across several computers so that none is overwhelmed. A load balancer sits in front of a group of servers. Every request arrives at the load balancer first, which picks a server to handle it.",
+          "There are several ways to choose. Round robin simply takes turns: server one, two, three, then back to one. Least connections sends work to whichever server is currently handling the fewest requests. Hashing uses something about the user, such as their address, so the same person keeps reaching the same server. Load balancers also run health checks, regularly asking each server if it is alive. If one stops answering, traffic quietly moves to the others, and users never notice.",
+          "This is what lets a website grow by adding machines rather than buying one giant machine. It also allows updates without downtime: take one server out of the pool, upgrade it, put it back, then move to the next. Load balancing happens at many levels, from DNS sending users to different regions down to spreading work across processor cores.",
+          "A counter-intuitive result: picking two servers at random and sending the request to the less busy one works almost as well as checking every server. This 'power of two choices' is widely used because it is cheap and surprisingly effective."
+        ],
+        "points": [
+          "A load balancer spreads requests across many servers.",
+          "Health checks route traffic away from failing machines.",
+          "Choosing the better of two random servers works very well."
+        ],
+        "terms": [
+          {
+            "term": "health check",
+            "plain": "A regular test asking whether a server is alive and working."
+          },
+          {
+            "term": "round robin",
+            "plain": "Handing out work to each server in turn, repeating the cycle."
+          }
+        ],
+        "next": "How do huge sites balance load across whole continents?"
+      }
     },
     {
       "t": "Scalability",
-      "why": "Handling more load by adding resources."
+      "why": "Handling more load by adding resources.",
+      "brief": {
+        "hook": "A system that works for a hundred users can collapse at a million, and making it survive that jump is the art of scaling.",
+        "body": [
+          "Scalability is a system's ability to handle more work by adding resources. A scalable website can go from a thousand visitors to a million by adding computers, without being redesigned from scratch and without slowing to a crawl.",
+          "There are two basic approaches. Scaling up, or vertical scaling, means buying a bigger machine with more processors and memory. It is simple but hits a ceiling, and the biggest machines get very expensive. Scaling out, or horizontal scaling, means adding more ordinary machines and splitting the work between them. That is how large web services grow, but it only works if the software is designed for it. Shared parts, such as a single database everyone writes to, often become the bottleneck: the one narrow point that limits everything.",
+          "Common techniques include caching popular results, keeping servers stateless so any one can handle any request, and sharding, which means splitting data so different machines store different parts. Cloud computing made scaling out easier, since new machines can be rented in minutes.",
+          "A sobering limit is Amdahl's law. If even a small part of a job must happen one step at a time, it caps the speed-up. If 5 percent of the work cannot be split up, no number of extra machines can make the whole job more than 20 times faster."
+        ],
+        "points": [
+          "Scalability means handling more load by adding resources.",
+          "Scaling out with many machines needs software designed for it.",
+          "Amdahl's law caps gains when some work cannot be split."
+        ],
+        "terms": [
+          {
+            "term": "bottleneck",
+            "plain": "The single slowest point that limits the whole system."
+          },
+          {
+            "term": "sharding",
+            "plain": "Splitting data so different machines each store a separate part."
+          }
+        ],
+        "next": "Why is the database usually the hardest part to scale?"
+      }
     },
     {
       "t": "Distributed_computing",
-      "why": "Many computers cooperating as one system."
+      "why": "Many computers cooperating as one system.",
+      "brief": {
+        "hook": "When work is spread across many computers, the hardest problems are not maths but missing messages and clocks that disagree.",
+        "body": [
+          "Distributed computing is the study of many computers working together over a network as if they were one system. Each machine has its own memory and clock, and they coordinate only by sending messages. Search engines, cloud storage, online banking and multiplayer games all rely on it.",
+          "Spreading work out brings big benefits. Many machines can handle far more than one, and if one fails, others can carry on. In 1999 a project called SETI@home asked volunteers to lend their home computers' spare time to analyse radio telescope data, and millions of people signed up. Today's cloud data centers do the same on a vast scale, with thousands of servers cooperating on a single task.",
+          "The difficulty is that networks are unreliable. Messages can be delayed, lost or arrive in a different order. A machine that stops responding might be crashed, slow or just cut off, and the others cannot tell which. In the 1990s, engineers at Sun Microsystems listed common false assumptions, now called the fallacies of distributed computing, starting with 'the network is reliable'.",
+          "A counter-intuitive detail: distributed systems have no single true clock. Leslie Lamport showed in 1978 that you can still order events sensibly using logical clocks, which track which events could have caused which, instead of the time on the wall."
+        ],
+        "points": [
+          "Many networked computers cooperate as one system via messages.",
+          "It brings scale and resilience, but networks are unreliable.",
+          "No shared clock exists, so ordering events is itself hard."
+        ],
+        "terms": [
+          {
+            "term": "node",
+            "plain": "One computer taking part in a distributed system."
+          },
+          {
+            "term": "logical clock",
+            "plain": "A counter that orders events by cause, not by wall time."
+          }
+        ],
+        "next": "How do distributed machines agree on anything when messages can vanish?"
+      }
     },
     {
       "t": "CAP_theorem",
-      "why": "You cannot have consistency, availability and partition tolerance at once."
+      "why": "You cannot have consistency, availability and partition tolerance at once.",
+      "brief": {
+        "hook": "When the network splits, a distributed database must choose: give a possibly stale answer, or refuse to answer at all.",
+        "body": [
+          "The CAP theorem is a result about distributed data systems, meaning databases stored on several machines. It concerns three properties. Consistency: every read sees the latest write. Availability: every request gets a response. Partition tolerance: the system keeps running even when the network breaks into pieces that cannot talk to each other.",
+          "Eric Brewer proposed the idea in 2000, and Seth Gilbert and Nancy Lynch proved a formal version in 2002. The intuition is simple. Imagine a database copied in Mumbai and London, and the link between them breaks. A user in London updates a record. Someone in Mumbai then asks for it. Mumbai can answer with the old value, staying available but not consistent. Or it can refuse until the link returns, staying consistent but not available. It cannot do both.",
+          "This shaped how databases are designed and sold. Banking systems often lean toward consistency. Shopping carts and social feeds often lean toward availability, accepting that copies may briefly disagree.",
+          "The common summary, 'pick two of three', is misleading. In real networks, partitions happen whether you like it or not, so you cannot simply opt out of partition tolerance. The real choice is between consistency and availability during a partition. When the network is healthy, a system can offer both."
+        ],
+        "points": [
+          "During a network split, choose consistency or availability.",
+          "Proposed by Brewer in 2000, formally proved in 2002.",
+          "'Pick two of three' oversimplifies; partitions are not optional."
+        ],
+        "terms": [
+          {
+            "term": "partition",
+            "plain": "A network break that splits machines into groups that cannot communicate."
+          },
+          {
+            "term": "replica",
+            "plain": "A copy of the same data kept on another machine."
+          }
+        ],
+        "next": "What trade-offs remain even when the network is working fine?"
+      }
     },
     {
       "t": "Consensus_(computer_science)",
-      "why": "How distributed machines agree despite failures."
+      "why": "How distributed machines agree despite failures.",
+      "brief": {
+        "hook": "Getting five computers to agree on one number sounds trivial, until any of them can crash and any message can be delayed.",
+        "body": [
+          "Consensus is the problem of getting a group of computers to agree on a single value, such as who the leader is or which update happened first, even when some of them fail. Once agreed, the decision must never change. It is the foundation for keeping copies of important data in sync.",
+          "A common approach uses majorities. If five servers each hold a copy, a decision counts once at least three accept it. Any two majorities of five must share at least one server, so two conflicting decisions can never both win. That setup keeps working with up to two servers down. Algorithms like Paxos and Raft build on this idea, and they sit underneath systems that store critical settings, such as which server holds which data.",
+          "There are deep limits. In 1985, Fischer, Lynch and Paterson proved that in a system with no timing guarantees, no step-by-step method can always reach agreement if even one machine might crash. Real systems get around this with timeouts, which are usually good enough in practice.",
+          "A harder version allows machines to lie, not just crash. This is called the Byzantine generals problem, named in a 1982 paper. To tolerate a given number of dishonest machines, you need more than three times that many in total. Blockchains are one attempt at this harder kind of agreement."
+        ],
+        "points": [
+          "Consensus gets machines to agree despite some failing.",
+          "Majority voting ensures two conflicting decisions cannot both win.",
+          "Without timing guarantees, perfect agreement is provably impossible."
+        ],
+        "terms": [
+          {
+            "term": "quorum",
+            "plain": "The minimum number of members, often a majority, needed to decide."
+          },
+          {
+            "term": "Byzantine failure",
+            "plain": "A machine that misbehaves or lies rather than simply stopping."
+          }
+        ],
+        "next": "How does Raft choose a new leader when the old one dies?"
+      }
     },
     {
       "t": "Paxos_(computer_science)",
-      "why": "The classic algorithm for distributed consensus."
+      "why": "The classic algorithm for distributed consensus.",
+      "brief": {
+        "hook": "One of computing's most important algorithms was first written up as the tale of an imaginary Greek island's parliament, and reviewers were baffled.",
+        "body": [
+          "Paxos is a family of algorithms that let a group of computers agree on a value even when some crash or messages are lost. It was invented by Leslie Lamport and is the classic solution to the consensus problem in distributed computing.",
+          "Paxos works in rounds. A computer that wants to propose a value first asks a majority of the group to promise to ignore older proposals. If enough promise, it asks them to accept its value, but it must reuse any value they have already accepted. Because any two majorities overlap, once a value is chosen, later rounds will always carry the same value forward. Computers can fail and recover, and the decision stays safe.",
+          "Lamport submitted his paper in 1990, describing the algorithm through a fictional parliament on the Greek island of Paxos, whose part-time legislators kept wandering in and out. Many readers found it hard to follow, and it was not published until 1998. In 2001 he wrote a plainer explanation. Google later built its Chubby lock service, which other systems use to coordinate, on Paxos. Lamport received the Turing Award in 2013 for his work on distributed systems.",
+          "The surprising part is how hard Paxos proved to build. Engineers at Google wrote that turning the published algorithm into a working system required solving many problems the papers did not cover."
+        ],
+        "points": [
+          "Paxos lets a majority of machines agree on one value safely.",
+          "Overlapping majorities ensure a chosen value is never undone.",
+          "Correct in theory, it proved notoriously hard to implement."
+        ],
+        "terms": [
+          {
+            "term": "consensus",
+            "plain": "Agreement among machines on one value, even when some fail."
+          },
+          {
+            "term": "proposer",
+            "plain": "The machine that suggests a value for the group to accept."
+          }
+        ],
+        "next": "Why did the creators of Raft think Paxos needed replacing?"
+      }
     },
     {
       "t": "Raft_(algorithm)",
-      "why": "An understandable consensus algorithm used in etcd and more."
+      "why": "An understandable consensus algorithm used in etcd and more.",
+      "brief": {
+        "hook": "Raft was designed with an unusual main goal for an algorithm: that ordinary engineers could actually understand it.",
+        "body": [
+          "Raft is a consensus algorithm: a method for keeping a group of servers in agreement about a shared log of commands, even if some servers fail. Diego Ongaro and John Ousterhout at Stanford published it in 2014, aiming to solve the same problem as Paxos in a way that was easier to understand and build.",
+          "Raft splits the problem into clear parts. First, the servers elect a leader. Each server waits a random short time; if it hears nothing from a leader, it becomes a candidate and asks for votes. Whoever wins a majority leads for that term. Second, the leader takes every new command, adds it to its log and copies it to the others. Once a majority has stored an entry, it is committed and will not be lost. If the leader crashes, a new election starts, and only servers with up-to-date logs can win.",
+          "Raft spread quickly. It underpins etcd, the store that keeps Kubernetes' cluster state, and is used in many other databases and coordination tools. Its clarity meant teams could build correct versions without years of specialist effort.",
+          "A notable detail: the authors tested understandability directly. In a study, students learned both Paxos and Raft and took quizzes, and most scored better on Raft."
+        ],
+        "points": [
+          "Raft keeps servers in agreement through an elected leader.",
+          "Entries are safe once a majority has stored them.",
+          "It was explicitly designed to be easy to understand."
+        ],
+        "terms": [
+          {
+            "term": "log",
+            "plain": "An ordered list of commands every server applies in the same order."
+          },
+          {
+            "term": "term",
+            "plain": "A numbered period of time with at most one leader."
+          }
+        ],
+        "next": "What happens in Raft if the network splits the cluster in two?"
+      }
     },
     {
       "t": "MapReduce",
-      "why": "Google's model for processing huge datasets on clusters."
+      "why": "Google's model for processing huge datasets on clusters.",
+      "brief": {
+        "hook": "Google found a way to let ordinary programmers process the whole web on thousands of machines by writing just two small functions.",
+        "body": [
+          "MapReduce is a way of processing huge amounts of data across a cluster of many computers. Jeffrey Dean and Sanjay Ghemawat of Google described it in a 2004 paper. The programmer writes two functions, map and reduce, and the system handles the rest: splitting the data, spreading work across machines and recovering from failures.",
+          "The classic example is counting words across billions of web pages. The map step runs on many machines at once. Each reads a chunk of pages and outputs pairs like ('cloud', 1) for every word it sees. The system then shuffles these pairs so that all the counts for the same word end up together. The reduce step adds them up, giving a total for each word. The same pattern handled jobs like building search indexes and analysing logs.",
+          "Its real power was hiding the hard parts. With thousands of cheap machines, some fail during almost every large job. MapReduce simply reran failed pieces elsewhere. It also launched backup copies of slow tasks near the end, so one sluggish machine could not hold up everything. The paper inspired Hadoop, an open source version that brought the approach to companies everywhere.",
+          "A counter-intuitive detail: the core idea was old. Map and reduce come from functional programming languages dating back decades. Google's contribution was making them work reliably at enormous scale."
+        ],
+        "points": [
+          "MapReduce splits big data jobs into map and reduce steps.",
+          "The system handles distribution and machine failures automatically.",
+          "It inspired Hadoop and the wider big data movement."
+        ],
+        "terms": [
+          {
+            "term": "cluster",
+            "plain": "A group of networked computers working together as one system."
+          },
+          {
+            "term": "shuffle",
+            "plain": "Regrouping intermediate results so matching keys end up together."
+          }
+        ],
+        "next": "Why did newer tools like Spark replace MapReduce for many jobs?"
+      }
     },
     {
       "t": "Apache_Hadoop",
-      "why": "The open-source big data system inspired by Google's papers."
+      "why": "The open-source big data system inspired by Google's papers.",
+      "brief": {
+        "hook": "The software that brought big data to ordinary companies is named after a toddler's stuffed yellow elephant.",
+        "body": [
+          "Apache Hadoop is open source software for storing and processing very large datasets across clusters of ordinary computers. It has two core parts: HDFS, a file system that spreads files across many machines, and an implementation of MapReduce for processing that data in parallel.",
+          "It began when Doug Cutting and Mike Cafarella were building an open source web search engine called Nutch. Google had published papers describing its file system and MapReduce, and the pair built open versions of both. In 2006 that work became Hadoop, and Yahoo, which had hired Cutting, invested heavily in running it at huge scale. Cutting named it after his young son's toy elephant, which is why the logo is a yellow elephant.",
+          "Hadoop made it affordable for banks, retailers and phone companies to keep and analyse data that had been too big or too messy for traditional databases. HDFS stores each block of a file on several machines, usually three, so losing a disk loses nothing. Companies such as Cloudera and Hortonworks grew up selling support for it, and the phrase 'big data' became a boardroom buzzword.",
+          "The twist is how quickly it faded from the centre. Faster engines like Spark, and cheap cloud storage services, took over much of its role. Many organisations moved away from running their own Hadoop clusters."
+        ],
+        "points": [
+          "Hadoop is open source storage and processing for huge datasets.",
+          "It was built from ideas in Google's published papers.",
+          "Cloud storage and faster engines later took over much of its role."
+        ],
+        "terms": [
+          {
+            "term": "HDFS",
+            "plain": "Hadoop's file system, spreading files across many machines with copies."
+          },
+          {
+            "term": "open source",
+            "plain": "Software whose code anyone may read, use and change."
+          }
+        ],
+        "next": "What did Spark do differently to run so much faster?"
+      }
     },
     {
       "t": "Relational_database",
-      "why": "Tables, keys and SQL: the most important data model."
+      "why": "Tables, keys and SQL: the most important data model.",
+      "brief": {
+        "hook": "Most of the world's important records, from bank balances to flight bookings, live in tables based on a 1970 IBM paper.",
+        "body": [
+          "A relational database stores data in tables, each made of rows and columns, like a set of linked spreadsheets. A customers table might hold names and emails. An orders table holds what was bought and when. Each row has a unique identifier, called a primary key, and tables connect by referring to each other's keys.",
+          "The idea comes from Edgar F. Codd, a mathematician at IBM, who published it in 1970. Before then, programs had to know exactly how data was physically arranged and follow chains of pointers to find it. Codd proposed separating what the data means from how it is stored. You ask for the data you want, such as 'all orders over 1,000 rupees from customers in Delhi', and the database works out how to fetch it. Combining tables this way is called a join.",
+          "Relational databases became the backbone of business computing. They enforce rules that keep data consistent, such as refusing an order for a customer who does not exist. Systems like Oracle, PostgreSQL, MySQL and SQL Server still run a huge share of the world's software. Codd received the Turing Award in 1981.",
+          "A surprising piece of history: IBM was slow to sell a product based on its own invention, partly to protect its existing database business. A small company, which later became Oracle, released one of the first commercial relational databases in 1979."
+        ],
+        "points": [
+          "Data lives in linked tables of rows and columns.",
+          "You describe what you want; the database decides how to fetch it.",
+          "Codd's 1970 idea still runs most business software."
+        ],
+        "terms": [
+          {
+            "term": "primary key",
+            "plain": "A value that uniquely identifies each row in a table."
+          },
+          {
+            "term": "join",
+            "plain": "Combining rows from two tables that share a matching key."
+          }
+        ],
+        "next": "How does a database decide the fastest way to answer a query?"
+      }
     },
     {
       "t": "SQL",
-      "why": "The language for querying relational data."
+      "why": "The language for querying relational data.",
+      "brief": {
+        "hook": "SQL is over fifty years old, and it is still one of the most widely used programming languages in the world.",
+        "body": [
+          "SQL, short for Structured Query Language, is the standard language for asking questions of relational databases and changing the data inside them. A query like SELECT name FROM customers WHERE city = 'Pune' asks for the names of all customers in Pune. Other commands insert, update and delete rows, or create new tables.",
+          "Donald Chamberlin and Raymond Boyce designed it at IBM in the early 1970s, building on Edgar Codd's relational model. It was first called SEQUEL, but the name had to change because of a trademark conflict, which is why people still say 'sequel' or spell out S-Q-L. It became an official standard in 1986, and nearly every relational database speaks a version of it, each with its own extras.",
+          "SQL's key strength is that it is declarative. You describe the result you want, not the steps to get it. The database's query planner works out the fastest route, for example whether to use an index, a kind of lookup table that avoids scanning every row. The same query can get faster as the database improves, without being rewritten.",
+          "A counter-intuitive twist: around 2010, many predicted that new NoSQL databases would replace SQL. Instead, many of those systems later added SQL-like query languages, because analysts and engineers already knew SQL and wanted to keep using it."
+        ],
+        "points": [
+          "SQL is the standard language for relational databases.",
+          "It is declarative: say what you want, not how.",
+          "Even many NoSQL systems later adopted SQL-like languages."
+        ],
+        "terms": [
+          {
+            "term": "query",
+            "plain": "A request asking a database for specific data."
+          },
+          {
+            "term": "index",
+            "plain": "A lookup structure that helps find rows without scanning everything."
+          }
+        ],
+        "next": "What is a SQL injection attack, and why is it still common?"
+      }
     },
     {
       "t": "NoSQL",
-      "why": "Databases that trade structure for scale and flexibility."
+      "why": "Databases that trade structure for scale and flexibility.",
+      "brief": {
+        "hook": "When web giants outgrew traditional databases, they built new kinds that gave up some rules in exchange for enormous scale.",
+        "body": [
+          "NoSQL is a loose label for databases that do not use the classic relational model of tables joined by keys and queried with SQL. Instead they store data in other shapes, chosen to suit particular jobs. The name is often read as 'not only SQL'.",
+          "There are several main families. Key-value stores work like a giant dictionary: give a key, get back a value. Redis and Amazon's DynamoDB are examples. Document databases such as MongoDB store records as flexible documents, so two records need not have the same fields. Wide-column stores like Cassandra, first built at Facebook, spread huge tables across many machines. Graph databases store connections, such as who follows whom, and are good at following chains of links.",
+          "The movement grew in the late 2000s, after Google and Amazon published papers on their internal systems, Bigtable and Dynamo. Web companies had data too large for one machine and traffic that never stopped. Many NoSQL systems spread data across many servers easily and keep working when some fail, often by relaxing strict guarantees: copies may briefly disagree.",
+          "The twist is how much the two worlds have since converged. Many NoSQL databases added transactions and SQL-like query languages, while relational databases added support for flexible documents. The sharp line between them has blurred."
+        ],
+        "points": [
+          "NoSQL covers non-relational databases: key-value, document, column, graph.",
+          "They often trade strict guarantees for scale and flexibility.",
+          "NoSQL and SQL systems have borrowed heavily from each other."
+        ],
+        "terms": [
+          {
+            "term": "key-value store",
+            "plain": "A database that looks up a value by a unique key."
+          },
+          {
+            "term": "schema",
+            "plain": "A fixed definition of what fields each record must have."
+          }
+        ],
+        "next": "When is a plain relational database still the better choice?"
+      }
     },
     {
       "t": "ACID",
-      "why": "Guarantees that make database transactions safe."
+      "why": "Guarantees that make database transactions safe.",
+      "brief": {
+        "hook": "When you move money between accounts and the power fails halfway, ACID is why the money does not simply vanish.",
+        "body": [
+          "ACID is a set of four guarantees that databases give for transactions, meaning groups of changes that should be treated as one unit. The term was coined in 1983 by Theo Härder and Andreas Reuter, building on earlier work by Jim Gray.",
+          "Take a bank transfer of 500 rupees from Asha to Ravi. Atomicity means all or nothing: either both the withdrawal and the deposit happen, or neither does. Consistency means the transaction cannot break the database's rules, such as a balance going below zero if that is forbidden. Isolation means transactions running at the same time do not see each other's half-finished work. Durability means once the database says 'done', the change survives a crash. Databases usually achieve this by writing each change to a log on disk before applying it, so they can replay or undo it after a failure.",
+          "ACID is why people trust databases with money, orders and medical records. Without it, every application would need its own fragile code to clean up after crashes and conflicts.",
+          "The counter-intuitive part is isolation. Full isolation, where transactions behave as if they ran one at a time, is slow. So many popular databases use weaker isolation settings by default, which can allow subtle errors when two transactions overlap. Many developers never realise this."
+        ],
+        "points": [
+          "ACID stands for atomicity, consistency, isolation and durability.",
+          "Transactions either fully happen or do not happen at all.",
+          "Many databases default to weaker isolation for speed."
+        ],
+        "terms": [
+          {
+            "term": "transaction",
+            "plain": "A group of database changes treated as one all-or-nothing unit."
+          },
+          {
+            "term": "isolation level",
+            "plain": "How strictly simultaneous transactions are kept from seeing each other."
+          }
+        ],
+        "next": "What kinds of bugs can weaker isolation levels cause?"
+      }
     },
     {
       "t": "Eventual_consistency",
-      "why": "Replicas that agree eventually, not instantly."
+      "why": "Replicas that agree eventually, not instantly.",
+      "brief": {
+        "hook": "Some of the world's biggest systems accept that their copies of your data will disagree for a moment, and that is a deliberate choice.",
+        "body": [
+          "Eventual consistency is a promise made by some distributed databases: if no new changes are made, all copies of a piece of data will sooner or later hold the same value. It does not promise that every copy is up to date at every moment.",
+          "Picture a database copied across three data centers. You update your profile photo, and the change lands in one of them first. For a short time, a friend whose request reaches another data center may still see the old photo. Behind the scenes the copies exchange updates until they match. Usually this takes a fraction of a second. The Domain Name System works similarly: change a website's address, and it can take a while for the change to reach everyone.",
+          "The benefit is speed and availability. Each copy can accept reads and writes without waiting to coordinate with the others, so the system keeps working even if the network between data centers breaks. Amazon described this approach in its 2007 Dynamo paper, which used it for shopping carts, where staying available mattered more than perfect agreement.",
+          "The catch is conflict. If two copies accept different changes at once, the system must merge them. The Dynamo paper noted that in rare cases an item deleted from a cart could reappear, a trade-off Amazon accepted to keep carts always open for business."
+        ],
+        "points": [
+          "Copies may briefly differ but converge once updates stop.",
+          "It trades instant agreement for speed and availability.",
+          "Conflicting updates must be merged, sometimes imperfectly."
+        ],
+        "terms": [
+          {
+            "term": "replica",
+            "plain": "A copy of the same data kept on another machine."
+          },
+          {
+            "term": "conflict resolution",
+            "plain": "Rules for merging two different updates to the same data."
+          }
+        ],
+        "next": "How can data structures be designed so conflicts merge automatically?"
+      }
     },
     {
       "t": "Cache_(computing)",
-      "why": "Keeping copies close to where they are needed."
+      "why": "Keeping copies close to where they are needed.",
+      "brief": {
+        "hook": "Your computer spends much of its effort guessing what you will need next and keeping a copy close at hand.",
+        "body": [
+          "A cache is a small, fast store that keeps copies of data likely to be needed again, so it does not have to be fetched from somewhere slower. When the data is found in the cache, that is a hit. When it is not, that is a miss, and the slower source has to be asked.",
+          "Caches appear at every level. Inside a processor, small caches hold recently used data because reaching main memory takes roughly a hundred times longer than reading the fastest cache. Your browser caches images and scripts so a site loads faster the second time. Content delivery networks cache whole websites in cities around the world. Big web services put popular database results in memory caches so the database is not asked the same question millions of times.",
+          "Caches work because of a simple pattern: things used recently, or stored next to recently used things, are likely to be used again soon. Since caches are small, they need rules for what to throw out. A common one is 'least recently used': when space runs out, drop whatever has gone longest untouched.",
+          "The hard part is staleness. When the original data changes, every cached copy must be updated or thrown away, a job called cache invalidation. Engineers joke that it is one of the two hardest problems in computer science, and many confusing bugs trace back to an out-of-date cache."
+        ],
+        "points": [
+          "A cache keeps nearby copies of data to avoid slow fetches.",
+          "Caches exist from processor chips to global content networks.",
+          "Keeping cached copies up to date is notoriously tricky."
+        ],
+        "terms": [
+          {
+            "term": "cache hit",
+            "plain": "When the needed data is already in the cache."
+          },
+          {
+            "term": "cache invalidation",
+            "plain": "Removing or updating cached copies when the original data changes."
+          }
+        ],
+        "next": "How does a processor decide what to keep in its tiny caches?"
+      }
     },
     {
       "t": "REST",
-      "why": "REST, the dominant style for web APIs."
+      "why": "REST, the dominant style for web APIs.",
+      "brief": {
+        "hook": "Most apps on your phone talk to their servers using a style described in one student's 2000 PhD thesis.",
+        "body": [
+          "REST, short for representational state transfer, is a style for designing how programs talk to each other over the web. Roy Fielding described it in his 2000 doctoral dissertation at the University of California, Irvine. Fielding had also helped write the HTTP standards, and REST explained the principles that made the web itself work well.",
+          "In a REST-style API, which is a defined interface for programs, everything is a resource with its own web address. A shop might have /products/42 for one product and /orders for orders. You act on resources with standard HTTP methods: GET to read, POST to create, PUT to replace, DELETE to remove. Each request carries everything the server needs, so the server does not have to remember earlier requests. Data usually comes back as JSON, a simple text format.",
+          "REST became the dominant way to build web APIs because it reuses what the web already has. Any tool that can send HTTP requests can use it. Responses can be cached like web pages. It is easy to explore and test.",
+          "A surprising detail: many APIs called RESTful skip parts of Fielding's definition, such as including links in responses that tell the client what it can do next. Fielding himself has publicly objected to the label being used so loosely."
+        ],
+        "points": [
+          "REST treats everything as resources with web addresses.",
+          "Standard HTTP methods like GET and DELETE act on them.",
+          "Many 'REST' APIs only follow part of the original idea."
+        ],
+        "terms": [
+          {
+            "term": "API",
+            "plain": "A defined way for one program to request things from another."
+          },
+          {
+            "term": "JSON",
+            "plain": "A simple text format for structured data, readable by people and programs."
+          }
+        ],
+        "next": "How do newer API styles like GraphQL differ from REST?"
+      }
     },
     {
       "t": "DevOps",
-      "why": "Merging development and operations to ship faster and safer."
+      "why": "Merging development and operations to ship faster and safer.",
+      "brief": {
+        "hook": "Companies once released software a few times a year; some now release changes many times a day with fewer failures.",
+        "body": [
+          "DevOps is a set of practices and a culture that brings together software development, which writes new features, and IT operations, which keeps systems running. Traditionally these were separate teams with opposite goals: developers wanted change, operations wanted stability. Code was thrown over the wall, and when things broke, each blamed the other.",
+          "The term took off around 2009. That year, engineers from Flickr gave a well-known conference talk about deploying more than ten times a day, and Patrick Debois organised the first DevOpsDays event in Ghent, Belgium. The movement pushed shared responsibility, heavy automation and fast feedback.",
+          "In practice, DevOps means things like continuous integration, where every code change is automatically built and tested, and continuous delivery, where tested changes can be released at the press of a button. It means infrastructure defined in code, detailed monitoring, and reviews after incidents that focus on fixing the system rather than blaming individuals. Small, frequent releases are easier to check and easier to undo than giant ones.",
+          "The counter-intuitive finding comes from years of industry surveys led by the DORA research group. Teams that release most often also tend to have fewer failed changes and recover faster. Speed and stability, long assumed to be a trade-off, usually rise together."
+        ],
+        "points": [
+          "DevOps unites developers and operations around shared responsibility.",
+          "Automation lets teams release small changes often and safely.",
+          "Research finds speed and stability usually improve together."
+        ],
+        "terms": [
+          {
+            "term": "continuous integration",
+            "plain": "Automatically building and testing every code change as it is made."
+          },
+          {
+            "term": "deployment",
+            "plain": "Releasing a new version of software into live use."
+          }
+        ],
+        "next": "What does a blameless review after an outage actually look like?"
+      }
     },
     {
       "t": "Site_reliability_engineering",
-      "why": "Google's discipline for running reliable services."
+      "why": "Google's discipline for running reliable services.",
+      "brief": {
+        "hook": "Google decided that aiming for perfect reliability is a mistake, and built a discipline around deciding how much failure is acceptable.",
+        "body": [
+          "Site reliability engineering, or SRE, is an approach to running large online services that treats operations as a software problem. Ben Treynor Sloss started it at Google in 2003 by asking software engineers to run production systems. Instead of doing repetitive work by hand, they write code to automate it.",
+          "The core tool is the error budget. A team agrees on a reliability target, called a service level objective. If the target is 99.9 percent availability, the service may be down about 43 minutes in a 30-day month. Those 43 minutes are the budget. While budget remains, developers can ship new features quickly. If outages use it up, releases slow down and effort shifts to stability. This turns arguments between speed and safety into a shared number.",
+          "SRE also limits toil, meaning manual, repetitive work that grows as the service grows. Google aims to keep it to at most half of an engineer's time, leaving the rest for engineering that removes it. Google published a book on the practice in 2016, and many companies adopted the job title.",
+          "The counter-intuitive part is that 100 percent is the wrong target. Users connect through phones and networks that fail far more often than a good service does. Chasing the last fraction of a percent costs a lot and slows everything else down, while users barely notice the difference."
+        ],
+        "points": [
+          "SRE runs operations using software engineering and automation.",
+          "Error budgets turn reliability targets into a shared number.",
+          "Perfect reliability is too costly and rarely noticed by users."
+        ],
+        "terms": [
+          {
+            "term": "service level objective",
+            "plain": "An agreed target for how reliable or fast a service should be."
+          },
+          {
+            "term": "toil",
+            "plain": "Repetitive manual operations work that automation could remove."
+          }
+        ],
+        "next": "How should a team choose the right reliability target?"
+      }
     },
     {
       "t": "Infrastructure_as_code",
-      "why": "Managing servers with version-controlled code."
+      "why": "Managing servers with version-controlled code.",
+      "brief": {
+        "hook": "Instead of clicking through settings screens, engineers now describe whole data centers in text files they can review and undo.",
+        "body": [
+          "Infrastructure as code means managing servers, networks and other computing resources through files written in code, instead of setting them up by hand. Those files are stored in version control, the same system programmers use to track every change to their software.",
+          "Here is how it works. An engineer writes a file saying, in effect, 'I want three web servers of this size, a database, and a load balancer connecting them.' A tool such as Terraform or AWS CloudFormation reads the file, compares it with what actually exists, and creates, changes or removes resources until they match. Many of these tools are declarative: you describe the end state, and the tool works out the steps. Earlier tools like Puppet and Chef applied the same idea to configuring software on each machine.",
+          "This makes infrastructure repeatable and reviewable. A test environment can be an exact copy of the live one. A colleague can review a change before it goes out, just like code. If something breaks, you can see exactly what changed and roll it back. It also fights drift, where servers slowly become different from each other through untracked manual tweaks.",
+          "The flip side is that automation amplifies mistakes too. In 2017, a mistyped input to a routine maintenance command took down a large part of Amazon's S3 storage service in one region for hours."
+        ],
+        "points": [
+          "Infrastructure is defined in version-controlled code files.",
+          "Tools compare the files with reality and make them match.",
+          "Changes become reviewable, repeatable and easy to roll back."
+        ],
+        "terms": [
+          {
+            "term": "version control",
+            "plain": "A system that records every change to files, with history."
+          },
+          {
+            "term": "declarative",
+            "plain": "Describing the desired end result rather than the steps to reach it."
+          },
+          {
+            "term": "drift",
+            "plain": "Systems slowly diverging from their intended setup through manual changes."
+          }
+        ],
+        "next": "How do teams test infrastructure changes before they go live?"
+      }
     },
     {
       "t": "Edge_computing",
-      "why": "Processing data near where it is created."
+      "why": "Processing data near where it is created.",
+      "brief": {
+        "hook": "A self-driving car cannot wait for a distant data center to decide whether to brake, so the computing has to happen nearby.",
+        "body": [
+          "Edge computing means processing data close to where it is created, rather than sending everything to a distant cloud data center. The edge can be the device itself, a box in a factory, a server at a mobile phone tower or a small data center in your city.",
+          "Distance costs time. Light in optical fibre covers roughly 200 kilometres per millisecond, so every 100 kilometres between you and a server adds about a millisecond to the round trip, before any network delays are counted. For a video call or web page that is fine. For a robot arm, a car's safety system or an augmented reality headset, every millisecond counts. Edge computing puts the processing within a short hop of the action.",
+          "Bandwidth and privacy matter too. A security camera that streams video all day uses a lot of network capacity. One that analyses footage on the spot can send only short clips when it detects something. Data from medical devices or factories can be processed locally without leaving the building. Some cloud and CDN companies also let developers run small programs on servers in hundreds of cities, so code runs near each user.",
+          "A counter-intuitive point: edge computing does not replace the cloud. Most edge systems still send summaries to central data centers for storage, training and analysis. The work is split by what needs to be fast and what can wait."
+        ],
+        "points": [
+          "Edge computing processes data near where it is produced.",
+          "It cuts delay, saves bandwidth and can keep data local.",
+          "It complements central clouds rather than replacing them."
+        ],
+        "terms": [
+          {
+            "term": "latency",
+            "plain": "The delay between sending a request and getting a response."
+          },
+          {
+            "term": "bandwidth",
+            "plain": "How much data a connection can carry per second."
+          }
+        ],
+        "next": "Which tasks truly need millisecond responses, and which only seem to?"
+      }
     },
     {
       "t": "Unified_Payments_Interface",
-      "why": "India's real-time payments system, a landmark of public digital infrastructure."
+      "why": "India's real-time payments system, a landmark of public digital infrastructure.",
+      "brief": {
+        "hook": "In India, a vegetable seller with a printed QR code can accept instant bank payments from almost any phone app, usually at no charge.",
+        "body": [
+          "The Unified Payments Interface, or UPI, is India's system for instant bank-to-bank payments from a mobile phone. It was built by the National Payments Corporation of India, a body set up by banks under the Reserve Bank of India, and launched in 2016. Payments arrive in seconds, at any hour, every day of the year.",
+          "Instead of sharing bank account numbers, users get a simple address, such as name@bank, or scan a QR code. A payment app sends the request through UPI, which talks to both banks and moves the money directly between accounts. The payer confirms with a PIN. Crucially, UPI is interoperable: a customer using one app can pay a shop that uses a different app and a different bank. Apps like PhonePe, Google Pay, Paytm and the government's BHIM all run on the same shared rails.",
+          "Growth was rapid. The withdrawal of large banknotes in November 2016 pushed many people toward digital payments, and the pandemic pushed them further. By 2023, UPI was handling more than 10 billion transactions a month, many of them small payments at street stalls and corner shops. India has since linked UPI with payment systems in several other countries, including Singapore's in 2023.",
+          "A puzzle in its design: for most everyday payments, merchants are not charged a fee. That made UPI hugely popular, but it leaves open who pays for running the system in the long run."
+        ],
+        "points": [
+          "UPI enables instant phone payments between any Indian bank accounts.",
+          "Any app can pay any other, using simple addresses or QR codes.",
+          "Usage passed 10 billion transactions a month by 2023."
+        ],
+        "terms": [
+          {
+            "term": "interoperable",
+            "plain": "Able to work across different apps, banks or systems."
+          },
+          {
+            "term": "NPCI",
+            "plain": "The bank-owned body that runs India's retail payment systems, including UPI."
+          }
+        ],
+        "next": "Who pays for UPI if most payments carry no fee?"
+      }
     },
     {
       "t": "India_Stack",
-      "why": "Aadhaar, UPI and DigiLocker as open digital public infrastructure."
+      "why": "Aadhaar, UPI and DigiLocker as open digital public infrastructure.",
+      "brief": {
+        "hook": "India built shared digital plumbing for identity, payments and documents, and then let private companies build products on top of it.",
+        "body": [
+          "India Stack is the informal name for a set of public digital systems in India that anyone, including private companies, can build on. It is often described as digital public infrastructure: shared foundations, like roads, that many services use. Its main layers cover identity, payments and data sharing.",
+          "The base is Aadhaar, a 12-digit identity number linked to each person's fingerprints, iris scans and basic details. The first numbers were issued in 2010, and well over a billion people have since enrolled. On top of it, eKYC lets a bank or phone company confirm a customer's identity electronically in moments, instead of collecting photocopies. UPI, launched in 2016, handles instant payments. DigiLocker stores official documents such as driving licences and school certificates in digital form. A newer consent layer lets people approve sharing their financial data between institutions.",
+          "Together these made it far cheaper to open bank accounts, sign up for phone connections and send government benefits directly to people. India has promoted the approach to other countries as a model, especially during its G20 presidency in 2023.",
+          "It has also raised serious concerns about privacy, surveillance and exclusion when fingerprint checks fail. In 2017 India's Supreme Court ruled privacy a fundamental right. In 2018 it upheld Aadhaar for government welfare but limited its compulsory use by private companies."
+        ],
+        "points": [
+          "India Stack is shared public infrastructure for identity, payments and data.",
+          "Aadhaar, UPI and DigiLocker are its best-known parts.",
+          "It cut costs sharply but raised privacy and exclusion concerns."
+        ],
+        "terms": [
+          {
+            "term": "eKYC",
+            "plain": "Electronic 'know your customer': verifying identity digitally instead of with paper."
+          },
+          {
+            "term": "digital public infrastructure",
+            "plain": "Shared digital systems that anyone can build services on, like public roads."
+          }
+        ],
+        "next": "Could other countries copy India Stack, and what would they need first?"
+      }
     },
     {
       "t": "2021_Facebook_outage",
-      "why": "A BGP mistake that took Facebook, WhatsApp and Instagram offline for hours."
+      "why": "A BGP mistake that took Facebook, WhatsApp and Instagram offline for hours.",
+      "brief": {
+        "hook": "On 4 October 2021, Facebook, Instagram and WhatsApp disappeared from the internet for about six hours, because Facebook's own network told the world it no longer existed.",
+        "body": [
+          "The 2021 Facebook outage was one of the largest internet outages caused by a single company. For about six hours, Facebook, Instagram, WhatsApp and Messenger were unreachable worldwide. These services had billions of users, and in many countries WhatsApp was the main way people messaged family, ran small businesses and coordinated work.",
+          "According to Facebook's own explanation, it began during routine maintenance. An engineer ran a command meant to check the capacity of the company's backbone, the private network linking its data centers. The command instead cut all those connections. A tool designed to catch such mistakes had a bug and let it through.",
+          "Then a safety feature made things worse. Facebook's DNS servers, which tell the world where its websites live, were built to stop announcing themselves through BGP if they lost contact with the data centers. They did exactly that. Within minutes, routers everywhere dropped the routes to Facebook, and its names stopped resolving. Engineers found that many internal tools relied on the same network, so they could not fix it remotely and had to work on site, which took extra time because of tight physical security.",
+          "The outage showed how much of daily life sits on one company's systems. It also showed the internet doing what it was told: nothing was hacked, the network simply believed Facebook's withdrawal."
+        ],
+        "points": [
+          "A maintenance command cut Facebook's internal backbone network.",
+          "Its DNS servers then withdrew their routes, vanishing from the internet.",
+          "Recovery was slow because internal tools depended on the same network."
+        ],
+        "terms": [
+          {
+            "term": "backbone",
+            "plain": "A company's main private network linking its data centers."
+          },
+          {
+            "term": "BGP",
+            "plain": "The protocol networks use to announce which addresses they can reach."
+          }
+        ],
+        "next": "How can companies avoid tools that depend on the systems they fix?"
+      }
     },
     {
       "t": "Net_neutrality",
-      "why": "Should internet providers treat all traffic equally?"
+      "why": "Should internet providers treat all traffic equally?",
+      "brief": {
+        "hook": "Should your internet provider be allowed to make some websites faster, slower or free to use, depending on who pays?",
+        "body": [
+          "Net neutrality is the principle that internet service providers should treat all data on their networks equally. They should not block lawful websites, deliberately slow some services, or let companies pay to have their traffic delivered faster. The law professor Tim Wu popularised the term in 2003.",
+          "Supporters argue that the internet's openness is what let small startups compete with giants. If a provider could charge for a fast lane, an established video service could pay and a new rival could not. Providers could also favour their own services. Opponents argue that providers should be free to manage their networks and offer different packages, and that heavy rules discourage investment in new infrastructure.",
+          "Rules vary by country and have changed over time. In the United States, they have flipped several times as governments and court rulings changed. India took a firm stance. In 2016 its telecom regulator, TRAI, banned charging different prices for different content, which ended Facebook's Free Basics plan in India. In 2018 the government adopted strong net neutrality rules.",
+          "The surprising part of India's decision is that Free Basics offered a limited set of websites to people at no cost. Critics argued that letting one company choose which parts of the internet were free would shape what millions of new users thought the internet was."
+        ],
+        "points": [
+          "Providers should treat all lawful internet traffic equally.",
+          "The fight is over blocking, throttling and paid fast lanes.",
+          "India banned zero-rating plans like Free Basics in 2016."
+        ],
+        "terms": [
+          {
+            "term": "throttling",
+            "plain": "Deliberately slowing certain internet traffic."
+          },
+          {
+            "term": "zero-rating",
+            "plain": "Offering certain apps or sites without counting them against data charges."
+          }
+        ],
+        "next": "Is free access to part of the internet better than no access at all?"
+      }
     }
   ]
 }
