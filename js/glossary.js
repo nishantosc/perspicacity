@@ -123,7 +123,7 @@ function entry(t, redraw) {
     let delArmed = false;
     const del = h('button', { class: 'btn small ghost gl-del', onclick: () => {
       if (!delArmed) { delArmed = true; del.textContent = 'Tap again to delete'; setTimeout(() => { delArmed = false; del.replaceChildren(icon('trash'), 'Delete'); }, 3000); return; }
-      removeTerm(t.word); toast(`Removed “${t.word}”`); redraw();
+      { const before = JSON.stringify(store.get().glossary?.[termKey(t.word)] || null), card = store.get().cards[cardId(termKey(t.word))]; removeTerm(t.word); redraw(); toast(`Removed “${t.word}”`, { undo: () => { store.update(s => { const k = termKey(t.word); s.glossary[k] = JSON.parse(before); if (card) s.cards[cardId(k)] = card; }); redraw(); } }); }
     } }, icon('trash'), 'Delete');
     const defineBtn = !t.def && geminiKey() ? h('button', { class: 'btn small', onclick: async e => {
       const b = e.currentTarget; b.disabled = true; b.textContent = 'Thinking…';

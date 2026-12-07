@@ -45,10 +45,19 @@ function load() {
   } catch { /* fall through */ }
   return DEFAULT();
 }
-function save() {
+// Listeners hear about every change at once; the write to localStorage is batched (at most every 300 ms), so a burst
+// of taps or swipes doesn't rewrite the whole record each time. Leaving or hiding the page writes straight away.
+let saveT = 0;
+function write() {
+  clearTimeout(saveT); saveT = 0;
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { window.dispatchEvent(new Event('storagefull')); }
+}
+function save() {
+  if (!saveT) saveT = setTimeout(write, 300);
   listeners.forEach(fn => fn(state));
 }
+addEventListener('pagehide', () => { if (saveT) write(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && saveT) write(); });
 
 export const store = {
   get: () => state,
@@ -102,6 +111,11 @@ export const store = {
     save();
   },
   reset() { state = DEFAULT(); save(); },
+  // Write now (before a reload, an export or handing the record to another module).
+  flush() { if (saveT) write(); },
+  // A full copy, and putting one back: used by Undo.
+  snapshot: () => JSON.stringify(state),
+  restore(json) { state = JSON.parse(json); save(); },
   defaults: DEFAULT,
 };
 

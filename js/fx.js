@@ -297,7 +297,9 @@ function palette() {
   let id = 'sky'; try { id = localStorage.getItem('pp.look') || 'sky'; } catch { }
   return PALETTES[id] || PALETTES.sky;
 }
-const play = name => { if (S().sound === false) return; try { palette()[name](); } catch { } };
+// Each cue has a matching tap on the phone (when haptics are on): a light tick, a double for right, a heavier one for wrong.
+const HAPTIC = { right: [10, 40, 14], wrong: [24], done: [12, 50, 18], level: [14, 40, 14, 40, 26], badge: [10, 30, 10, 30, 20] };
+const play = name => { if (HAPTIC[name]) buzz(HAPTIC[name]); if (S().sound === false) return; try { palette()[name](); } catch { } };
 export const sfx = {
   tap: () => play('tap'),
   right: () => play('right'),

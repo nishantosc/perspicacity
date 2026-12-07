@@ -26,7 +26,8 @@ const index = {
   feed: existsSync(join(data, 'feed.json')) && inGit('data/feed.json'),
 };
 mkdirSync(data, { recursive: true });
-// One bundle with every content file: one request instead of ~150 (GitHub Pages gzips it).
+// One file per content section in data/parts/: one request per section instead of ~150 files, and a page only
+// downloads the sections it uses (Bits on a first visit no longer waits for papers and tracks). GitHub Pages gzips them.
 const read = (dir, f) => JSON.parse(readFileSync(join(data, dir, f), 'utf8'));
 const bundle = {
   tracks: index.tracks.map(f => read('tracks', f)),
@@ -41,7 +42,15 @@ const bundle = {
   wiki: index.wiki.map(f => { const w = read('wiki', f); return { ...w, file: f, topics: (w.topics || []).map(({ brief, ...t }) => (brief ? { ...t, hasBrief: true } : t)) }; }),
   timeline: index.timeline ? JSON.parse(readFileSync(join(data, 'timeline.json'), 'utf8')) : [],
 };
-writeFileSync(join(data, 'bundle.json'), JSON.stringify(bundle));
-index.bundle = true;
+mkdirSync(join(data, 'parts'), { recursive: true });
+index.parts = {};
+for (const [k, v] of Object.entries(bundle)) {
+  const text = JSON.stringify(v);
+  writeFileSync(join(data, 'parts', k + '.json'), text);
+  // A short content hash in the URL: a section that didn't change keeps its cached copy.
+  let hsh = 0; for (let i = 0; i < text.length; i++) hsh = (hsh * 31 + text.charCodeAt(i)) | 0;
+  index.parts[k] = (hsh >>> 0).toString(36);
+}
+index.bundle = false;
 writeFileSync(join(data, 'index.json'), JSON.stringify(index, null, 2) + '\n');
 console.log(`index.json: ${index.tracks.length} tracks, ${index.papers.length} papers, ${index.investigations.length} investigations, ${index.library.length} library files, timeline ${index.timeline}, feed ${index.feed}`);

@@ -17,6 +17,7 @@ import { startSky, xpPop, levelUp, badgeToast, confetti, sfx } from './fx.js';
 import { checkBadges, noteTimeOfDay } from './game.js';
 import { initSelection } from './selection.js';
 import { initNotify } from './notify.js';
+import { initFeel, skeleton, prefetch } from './feel.js';
 
 const routes = [
   [/^\/?$/, (...a) => import('./views/today.js').then(m => m.todayView(...a)), 'today'],
@@ -71,6 +72,9 @@ async function render() {
   const match = routes.map(([re, view, tab]) => [path.match(re), view, tab]).find(([m]) => m);
   const root = h('div', { class: 'view' });
   document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.tab === (match?.[2] || '')));
+  // A slow page shows its shape straight away instead of leaving the old page up.
+  const skelT = setTimeout(() => { if (id === renderId && main.firstElementChild && !main.querySelector('.skel-view')) main.replaceChildren(skeleton()); }, 140);
+  prefetch(path);
   try {
     if (!match) root.append(h('p', {}, 'Page not found. ', h('a', { href: '#/' }, 'Go to today')));
     else cleanup = await match[1](root, ...match[0].slice(1));
@@ -78,6 +82,7 @@ async function render() {
     console.error(e);
     root.append(h('div', { class: 'card' }, h('p', { class: 'bad' }, 'Something went wrong loading this page.'), h('p', { class: 'muted small mono' }, String(e.message || e)), h('button', { class: 'btn', onclick: () => location.reload() }, 'Reload')));
   }
+  clearTimeout(skelT);
   if (id !== renderId) { if (typeof cleanup === 'function') cleanup(); return; }
   // Smooth page changes: a short fade and 6px slide (View Transitions where supported), instant with Reduce motion.
   const show = () => {
@@ -89,7 +94,7 @@ async function render() {
     updateBadge();
   };
   const still = store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (still || id === 1 || !main.querySelector(".view")) show();
+  if (still || id === 1 || !main.querySelector(".view") || main.querySelector('.skel-view')) { if (!still && id !== 1) root.classList.add('view-in'); show(); }
   else if (document.startViewTransition && document.visibilityState === 'visible') {
     // If the browser never runs the transition (a tab that isn't being painted), show the page anyway.
     let shown = false; const once = () => { if (shown) return; shown = true; show(); };
@@ -170,6 +175,7 @@ initReadBar();
 initSync();
 initSelection();
 try { initNotify(); } catch (e) { console.warn(e); }
+try { initFeel(); } catch (e) { console.warn(e); }
 let warnedFull = false;
 addEventListener('storagefull', () => { if (warnedFull) return; warnedFull = true; toast('Your browser storage is full, so progress may not save. Export a backup in Settings.'); });
 

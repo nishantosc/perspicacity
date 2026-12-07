@@ -6,6 +6,7 @@ import { notifySettings } from '../notify.js';
 import { calendarSettings } from '../calendar.js';
 import { reelsSettings } from './reels.js';
 import { store } from '../store.js';
+const rerender = () => document.getElementById('main')?.dispatchEvent(new Event('rerender'));
 import * as C from '../content.js';
 import { deckStats } from '../srs.js';
 import { voices, canSpeak, speakOnce, listenBar, rankedVoices, voiceScore } from '../listen.js';
@@ -328,8 +329,8 @@ export function settingsView(root) {
       code),
     sec('Danger zone',
       h('div', { class: 'row' },
-        h('button', { class: 'btn', onclick: () => { if (confirm('Reset all settings to their defaults? Your progress stays.')) { store.update(st => { const keep = { voice: st.settings.voice }; st.settings = { ...store.defaults().settings, ...keep }; }); applyTheme(); location.reload(); } } }, icon('restore'), 'Reset settings'),
-        h('button', { class: 'btn', onclick: () => { if (confirm('Erase all progress on this device? This cannot be undone.')) { store.reset(); toast('Progress erased'); location.hash = '#/'; } } }, icon('trash'), 'Erase all progress'))),
+        h('button', { class: 'btn', onclick: () => { const before = store.snapshot(); store.update(st => { const keep = { voice: st.settings.voice }; st.settings = { ...store.defaults().settings, ...keep }; }); applyTheme(); rerender(); toast('Settings reset to defaults. Your progress stays.', { undo: () => { store.restore(before); applyTheme(); rerender(); toast('Settings restored'); } }); } }, icon('restore'), 'Reset settings'),
+        h('button', { class: 'btn', onclick: () => { if (!confirm('Erase all progress on this device?')) return; const before = store.snapshot(); store.reset(); applyTheme(); location.hash = '#/'; toast('Progress erased', { undo: () => { store.restore(before); applyTheme(); document.getElementById('main')?.dispatchEvent(new Event('rerender')); toast('Progress restored'); } }); } }, icon('trash'), 'Erase all progress'))),
     h('p', { class: 'muted small center' }, 'Perspicacity · ', h('a', { href: 'https://github.com/nishantosc/perspicacity', target: '_blank', rel: 'noopener' }, 'source')));
 }
 function listenSettings() {

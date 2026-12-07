@@ -98,7 +98,7 @@ export function videoBlock(item, { onWatched, playlist, index = 0, onWatchedAt, 
             if (e.data === YT.PlayerState.PLAYING) timer = setInterval(() => {
               const t = player.getCurrentTime?.() || 0;
               store.get().video[resumeKey] = t;
-              try { localStorage.setItem('perspicacity.v1', JSON.stringify(store.get())); } catch { }
+              store.flush?.(); try { localStorage.setItem('perspicacity.v1', JSON.stringify(store.get())); } catch { }
             }, 5000);
             if (e.data === YT.PlayerState.ENDED) { store.update(s => { s.video[resumeKey] = item.start || 0; }); onWatched?.(); }
           },

@@ -76,7 +76,7 @@ async function ask(prompt, { kind, grounded } = {}) {
 const parse = text => { try { return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)); } catch { return null; } };
 
 // ---------- what is already there (for duplicates) ----------
-const bundle = readJSON(join(data, 'bundle.json'), {});
+const bundle = Object.fromEntries(['sparks', 'stories', 'papers', 'investigations'].map(k => [k, readJSON(join(data, 'parts', k + '.json'), [])]));
 const index = readJSON(join(outDir, 'index.json'), { files: [], done: [] });
 const seen = new Set();
 (bundle.sparks || []).forEach(f => (f.sparks || []).forEach(s => seen.add(norm(s.fact))));

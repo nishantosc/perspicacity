@@ -677,7 +677,7 @@ function shell(b, kind, ic, onDone, ...body) {
   const save = h('button', { class: 'btn ghost bit-act' + (saved ? ' on' : ''), 'aria-label': 'Save', onclick: e => {
     const on = !(store.get().savedBits || {})[b.id];
     store.update(x => { x.savedBits ||= {}; if (on) x.savedBits[b.id] = todayKey(); else delete x.savedBits[b.id]; });
-    save.classList.toggle('on', on); art.classList.toggle('is-saved', on); sfx.tap(); buzz(6); toast(on ? 'Saved' : 'Removed from saved');
+    save.classList.toggle('on', on); art.classList.toggle('is-saved', on); sfx.tap(); buzz(6); if (on) toast('Saved'); else toast('Removed from saved', { undo: () => save.click() });
   } }, icon('bookmark'));
   const say = readAloudButton(() => contentText(art.querySelector('.bit-body')), 'Read aloud'); say.classList.add('bit-act');
   const ask = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this bit', onclick: e => { const bit = e.currentTarget.closest('.bit'); toggleInline(bit, () => bit.querySelector('.bit-body')?.innerText || '', { inside: true }); } }, icon('sparkles'));

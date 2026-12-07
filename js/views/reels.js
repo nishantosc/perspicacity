@@ -889,7 +889,7 @@ export async function reelsView(root) {
     store.update(x => { x.savedBits ||= {}; if (on) x.savedBits[b.id] = todayKey(); else delete x.savedBits[b.id]; });
     sfx.tap(); buzz(on ? 12 : 6); drawRail();
     if (on && !reduced()) saveB.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
-    toast(on ? 'Saved' : 'Removed from saved');
+    if (on) toast('Saved'); else { const was = b; toast('Removed from saved', { undo: () => { store.update(x => { (x.savedBits ||= {})[was.id] = todayKey(); }); drawRail(); } }); }
   }
   let listening = false;
   function stopListen() { if (listening) { stopSpeaking(); listening = false; listenB.classList.remove('on'); } }

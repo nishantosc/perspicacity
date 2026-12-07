@@ -56,11 +56,16 @@ export function shuffle(a, seed) {
   return a;
 }
 
-export function toast(msg) {
-  const t = h('div', { class: 'toast', role: 'status' }, msg);
+// A short message at the bottom. With { undo }, it shows an Undo button and stays a little longer.
+export function toast(msg, opts = {}) {
+  document.querySelectorAll('.toast.has-undo').forEach(x => x.remove());
+  const t = h('div', { class: 'toast' + (opts.undo ? ' has-undo' : ''), role: 'status' }, msg);
+  let timer = 0;
+  const hide = () => { clearTimeout(timer); t.classList.remove('show'); setTimeout(() => t.remove(), 200); };
+  if (opts.undo) t.append(h('button', { class: 'toast-undo', onclick: () => { hide(); try { opts.undo(); } catch { } } }, 'Undo'));
   document.body.append(t);
   requestAnimationFrame(() => t.classList.add('show'));
-  setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2200);
+  timer = setTimeout(hide, opts.undo ? 6000 : 2200);
 }
 
 export const FIELDS = {

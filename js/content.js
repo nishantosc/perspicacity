@@ -9,13 +9,16 @@ async function getJSON(path) {
 const safe = p => getJSON(p).catch(e => { console.warn('skipped', p, e.message); return null; });
 const ok = arr => arr.filter(Boolean);
 
-let indexP = null, bundleP = null;
+let indexP = null;
 export const index = () => (indexP ||= getJSON('data/index.json'));
-// Prefer the single bundle; fall back to individual files if it's missing.
-const bundle = () => (bundleP ||= index().then(ix => ix.bundle ? getJSON('data/bundle.json').catch(() => null) : null));
+// Each content section is one file in data/parts/ (loaded only when a page asks for it); falls back to the individual files.
+const sectionP = {};
+const section = key => (sectionP[key] ||= index().then(ix => ix.parts?.[key] ? getJSON(`data/parts/${key}.json?h=${ix.parts[key]}`).catch(() => null) : null));
+// Start downloading sections a page will need, before it asks for them.
+export function warm(...keys) { keys.forEach(k => section(k)); }
 async function part(key, dir) {
-  const b = await bundle();
-  if (b && b[key]) return b[key];
+  const b = await section(key);
+  if (b) return b;
   const ix = await index();
   return ok(await Promise.all((ix[key] || []).map(f => safe(`data/${dir}/${f}`))));
 }
@@ -46,7 +49,7 @@ export async function wikiBrief(w) {
   const f = await (briefFiles[file] ||= safe(`data/wiki/${file}`));
   return f?.topics?.find(x => x.t === w.t)?.brief || null;
 }
-export async function timeline() { const b = await bundle(); if (b) return b.timeline || []; const ix = await index(); return ix.timeline ? (await safe('data/timeline.json')) || [] : []; }
+export async function timeline() { const b = await section('timeline'); if (b) return b; const ix = await index(); return ix.timeline ? (await safe('data/timeline.json')) || [] : []; }
 // Nightly bits written by the content factory: one small file per night, newest first, loaded lazily.
 export async function generated() {
   const ix = await safe('data/generated/index.json');
