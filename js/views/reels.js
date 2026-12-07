@@ -1001,10 +1001,13 @@ export async function reelsView(root) {
   }
   // ----- Categories (same as Bits) -----
   const catBtns = {};
+  // Centre a chip by scrolling only the chip strip. scrollIntoView would also scroll the reels frame sideways
+  // when the chip is at the end of the strip (AI-made), leaving the screen shifted with a gap on the right.
+  const centreCat = (k, smooth) => { const b = catBtns[k]; if (!b) return; cats.scrollTo({ left: b.offsetLeft - (cats.clientWidth - b.offsetWidth) / 2, behavior: smooth && !reduced() ? 'smooth' : 'auto' }); };
   function drawCats() {
     cats.replaceChildren(...CATS.map(([k, ic, label]) => (catBtns[k] = h('button', { class: 'rl-cat' + (k === cat ? ' on' : ''), role: 'tab', 'aria-selected': String(k === cat), onclick: () => setCat(k) }, icon(ic), h('span', {}, label), h('b', { class: 'rl-cat-n', hidden: true })))));
     countCats();
-    requestAnimationFrame(() => catBtns[cat]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' }));
+    requestAnimationFrame(() => centreCat(cat, false));
   }
   function countCats() {
     if (!all.length) return;
@@ -1012,10 +1015,10 @@ export async function reelsView(root) {
     for (const [k, n] of [['review', due], ['saved', saved]]) { const el = catBtns[k]?.querySelector('.rl-cat-n'); if (el) { el.hidden = !n; el.textContent = n > 99 ? '99+' : String(n); } }
   }
   function setCat(k) {
-    if (k === cat) { catBtns[k]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); return; }
+    if (k === cat) { centreCat(k, true); return; }
     cat = k; localStorage.setItem('pp.reels.cat', k); sfx.tap(); buzz(6);
     for (const [x, b] of Object.entries(catBtns)) { b.classList.toggle('on', x === k); b.setAttribute('aria-selected', String(x === k)); }
-    catBtns[k]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' });
+    centreCat(k, true);
     start(false);
     const c = CATS.find(x => x[0] === k);
     showSplash(c[1], c[2], k === 'review' ? 'Cards due again, on a spaced schedule' : k === 'saved' ? 'Everything you kept' : k === 'for' ? 'A mix picked for you' : null, gen?.total);
