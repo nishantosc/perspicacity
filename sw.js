@@ -1,5 +1,5 @@
 // Offline support and speed: serve from cache instantly, refresh from the network in the background.
-const VERSION = 'v72';
+const VERSION = 'v73';
 const SHELL = ['./', 'index.html', 'css/app.css', 'css/layout.css', 'css/recap.css', 'css/lightbox.css', 'css/selection.css', 'css/desk.css', 'css/crossword.css', 'css/reels.css', 'js/views/reels.js', 'css/boss.css', 'css/ai.css', 'css/scam.css', 'css/logicrush.css', 'css/incident.css', 'css/connections.css', 'css/timelinedrop.css', 'js/views/incident.js', 'js/views/connections.js', 'js/views/timelinedrop.js', 'data/connections.json', 'js/views/scam.js', 'js/views/logicrush.js', 'data/scams.json', 'js/views/boss.js', 'data/bosses.json', 'js/selection.js', 'js/notify.js', 'js/lightbox.js', 'js/app.js', 'js/util.js', 'js/store.js', 'js/srs.js', 'js/content.js', 'js/plan.js',
   'js/components.js', 'js/listen.js', 'js/readbar.js', 'js/readaloud.js', 'js/sync.js', 'js/fx.js', 'js/looks.js', 'js/game.js', 'js/music.js', 'js/splash.js', 'js/player.js',
   'js/views/today.js', 'icon.svg', 'manifest.webmanifest', 'data/index.json', 'data/bundle.json', 'data/quotes.json'];

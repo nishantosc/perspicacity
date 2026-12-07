@@ -30,14 +30,14 @@ body.reels-on .combo-pop{top:auto;bottom:calc(env(safe-area-inset-bottom) + 330p
 
 /* ---------- A card ---------- */
 .reels .rl-card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;overflow:hidden;
-  padding:calc(env(safe-area-inset-top) + 66px) 78px calc(env(safe-area-inset-bottom) + 22px) 18px;
+  padding:calc(env(safe-area-inset-top) + 118px) 78px calc(env(safe-area-inset-bottom) + 22px) 18px;
   background:radial-gradient(120% 70% at 88% -5%,color-mix(in srgb,var(--hue) var(--rl-glow),transparent),transparent 62%),
     linear-gradient(168deg,color-mix(in srgb,var(--hue) var(--rl-mix),var(--bg)) 0%,color-mix(in srgb,var(--hue) var(--rl-mix2),var(--bg)) 58%,var(--bg) 100%);
   color:var(--rl-ink);will-change:transform;backface-visibility:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;contain:layout paint}
 .reels .rl-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--rl-pattern,none);opacity:var(--rl-pattern-o,1)}
 .reels .rl-card>:not(.rl-bg):not(.rl-full):not(.rl-scrub):not(.rl-long):not(.rl-flash):not(.rl-vbody){position:relative;z-index:1}
 .reels .rl-body{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.reels .rl-scroll{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.reels .rl-scroll{overflow-y:auto;scrollbar-width:none;overscroll-behavior-y:auto}
 .reels .rl-scroll::-webkit-scrollbar{display:none}
 .reels .rl-card.just-done .rl-ring{animation:rl-pop .5s cubic-bezier(.2,1.4,.4,1)}
 
@@ -153,12 +153,12 @@ body.reels-on .combo-pop{top:auto;bottom:calc(env(safe-area-inset-bottom) + 330p
 .reels .rl-live .rl-play{opacity:0}
 .reels .rl-live:not(.rl-playing) .rl-play{opacity:0;animation:rl-wait 1.2s ease-in-out .8s infinite}
 @keyframes rl-wait{50%{opacity:.6}}
-.reels .rl-long{position:absolute;left:18px;top:calc(env(safe-area-inset-top) + 66px);z-index:2;display:inline-flex;gap:.4rem;align-items:center;padding:.35rem .8rem;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:17px;font-weight:650}
+.reels .rl-long{position:absolute;left:18px;top:calc(env(safe-area-inset-top) + 118px);z-index:2;display:inline-flex;gap:.4rem;align-items:center;padding:.35rem .8rem;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font-size:17px;font-weight:650}
 .reels .rl-scrub{position:absolute;left:0;right:0;bottom:0;z-index:3;height:18px;cursor:pointer;touch-action:none}
 .reels .rl-scrub::before{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:color-mix(in srgb,var(--rl-ink) 18%,transparent)}
 .reels .rl-scrub i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left}
 .reels .rl-scrub:hover::before,.reels .rl-scrub:hover i{height:6px}
-.reels .rl-sound-chip{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 66px);transform:translateX(-50%);z-index:6;display:inline-flex;gap:.45rem;align-items:center;min-height:44px;padding:.45rem 1.1rem;border-radius:999px;border:0;background:rgba(0,0,0,.66);color:#fff;font-size:17px;font-weight:650;cursor:pointer;animation:rl-up .3s ease-out}
+.reels .rl-sound-chip{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 118px);transform:translateX(-50%);z-index:6;display:inline-flex;gap:.45rem;align-items:center;min-height:44px;padding:.45rem 1.1rem;border-radius:999px;border:0;background:rgba(0,0,0,.66);color:#fff;font-size:17px;font-weight:650;cursor:pointer;animation:rl-up .3s ease-out}
 .reels .rl-sound-chip[hidden]{display:none}
 .reels .rl-flash{position:absolute;left:50%;top:44%;z-index:4;display:grid;place-items:center;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:40px;pointer-events:none;animation:rl-flash .7s ease-out forwards}
 @keyframes rl-flash{0%{opacity:0;transform:scale(.7)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
@@ -212,7 +212,7 @@ body.reels-on .combo-pop{top:auto;bottom:calc(env(safe-area-inset-bottom) + 330p
 .reels .rl-rb:disabled{opacity:.35;cursor:default}
 .reels .rl-rail.rl-off .rl-rb:not(:last-child){opacity:.3}
 .reels .rl-nav{display:none}
-.reels .rl-undo{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 66px);transform:translateX(-50%);z-index:7;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--rl-edge);background:var(--rl-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:17px;font-weight:700;color:var(--text);cursor:pointer;animation:rl-up .25s ease-out}
+.reels .rl-undo{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 118px);transform:translateX(-50%);z-index:7;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.4rem 1rem;border-radius:999px;border:1px solid var(--rl-edge);background:var(--rl-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:17px;font-weight:700;color:var(--text);cursor:pointer;animation:rl-up .25s ease-out}
 .reels .rl-undo[hidden]{display:none}
 .reels .rl-burst{position:absolute;z-index:30;pointer-events:none;font-size:96px;color:#fff;filter:drop-shadow(0 8px 24px rgba(0,0,0,.45));transform:translate(-50%,-50%);animation:rl-burst .8s cubic-bezier(.2,1.3,.4,1) forwards}
 .reels .rl-burst .ti{color:var(--accent);-webkit-text-stroke:2px #fff}
@@ -220,7 +220,7 @@ body.reels-on .combo-pop{top:auto;bottom:calc(env(safe-area-inset-bottom) + 330p
 @keyframes rl-pop{40%{transform:scale(1.5)}}
 
 /* Long press: a clean view with nothing but the card */
-.reels.rl-clean .rl-cap,.reels.rl-clean .rl-rail,.reels.rl-clean .rl-top,.reels.rl-clean .rl-nav,.reels.rl-clean .rl-kind,.reels.rl-clean .rl-strip,.reels.rl-clean .rl-long,.reels.rl-clean .rl-sound-chip,.reels.rl-clean .rl-card::after{opacity:0!important;pointer-events:none;transition:opacity .2s}
+.reels.rl-clean .rl-cap,.reels.rl-clean .rl-rail,.reels.rl-clean .rl-top,.reels.rl-clean .rl-cats,.reels.rl-clean .rl-hud,.reels.rl-clean .rl-nav,.reels.rl-clean .rl-kind,.reels.rl-clean .rl-strip,.reels.rl-clean .rl-long,.reels.rl-clean .rl-sound-chip,.reels.rl-clean .rl-card::after{opacity:0!important;pointer-events:none;transition:opacity .2s}
 
 /* Topics sheet */
 .reels .rl-sheet{position:absolute;inset:0;z-index:40;display:grid;align-items:end;justify-items:center;background:rgba(5,8,12,.55);animation:rl-fade .15s;touch-action:auto}
@@ -246,11 +246,12 @@ html[data-contrast] .reels .rl-card.has-full::after{background:linear-gradient(1
 @media (min-width:768px){
   .reels .rl-frame{inset:16px auto 16px 50%;width:var(--rl-colw);transform:translateX(-50%)}
   .reels .rl-stage{border-radius:var(--rl-r);box-shadow:0 40px 120px -40px rgba(0,0,0,.85),0 0 0 1px var(--rl-edge)}
-  .reels .rl-card{padding:66px 20px 22px 20px}
+  .reels .rl-card{padding:118px 20px 22px 20px}
   .reels .rl-strip{top:0;left:14px;right:14px;border-radius:3px;overflow:hidden}
   .reels .rl-top{top:12px}
-  .reels .rl-long{top:66px}
-  .reels .rl-sound-chip,.reels .rl-undo{top:66px}
+  .reels .rl-long{top:118px}
+  .reels .rl-sound-chip,.reels .rl-undo{top:118px}
+  .reels .rl-cats{top:64px;left:12px;right:12px}
   .reels .rl-rail{right:auto;left:calc(100% + 14px);bottom:12px}
   .reels .rl-nav{position:absolute;left:calc(100% + 82px);top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:1rem;align-items:center;width:64px}
   .reels .rl-navi{display:flex;flex-direction:column;align-items:center;gap:.35rem}
@@ -288,3 +289,41 @@ html[data-contrast] .reels .rl-card.has-full::after{background:linear-gradient(1
 .reduce-motion .reels *,.reduce-motion .reels *::before,.reduce-motion .reels *::after{animation:none!important}
 @media (prefers-reduced-motion:reduce){.reels *,.reels *::before,.reels *::after{animation:none!important}.reels .rl-flip{transition:none}}
 .reduce-motion .reels .rl-flip{transition:none!important}
+
+/* ---------- Categories (same as Bits), autoplay, Play streak, switch splash ---------- */
+.reels .rl-cats{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);z-index:6;display:flex;gap:.4rem;padding:0 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 22px),transparent);transition:opacity .2s}
+.reels .rl-cats::-webkit-scrollbar{display:none}
+.reels .rl-cat{flex:none;display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.3rem .8rem;border-radius:999px;border:1px solid var(--rl-edge);background:var(--rl-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--text);font-size:15px;font-weight:650;cursor:pointer;scroll-snap-align:center;white-space:nowrap;transition:background .2s,color .2s,transform .12s}
+.reels .rl-cat .ti{font-size:17px;opacity:.85}
+.reels .rl-cat:active{transform:scale(.95)}
+.reels .rl-cat.on{background:var(--text);color:var(--bg);border-color:transparent}
+.reels .rl-cat.on .ti{opacity:1}
+.reels .rl-cat-n{min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--on-accent,var(--bg));font-size:12px;line-height:20px;text-align:center}
+.reels .rl-cat:focus-visible,.reels .rl-auto:focus-visible,.reels .rl-topics-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reels .rl-auto.on{background:var(--accent);color:var(--on-accent,var(--bg));border-color:transparent}
+.reels.rl-autoplay .rl-strip{height:4px}
+.reels .rl-hud{position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 118px);z-index:6;display:inline-flex;align-items:center;gap:.3rem;min-height:38px;padding:.25rem .75rem;border-radius:999px;border:1px solid var(--rl-edge);background:var(--rl-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:800;font-variant-numeric:tabular-nums;color:var(--text);pointer-events:none}
+.reels .rl-hud .ti{color:var(--muted);transition:color .2s,transform .2s}
+.reels .rl-hud.hot .ti{color:#fb923c;transform:scale(1.2)}
+.reels .rl-hud.hot{border-color:color-mix(in srgb,#fb923c 60%,transparent)}
+.reels .rl-splash{position:absolute;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none}
+.reels .rl-splash-box{display:flex;flex-direction:column;align-items:center;gap:.35rem;max-width:80%;padding:1.2rem 1.5rem;border-radius:24px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--rl-edge);text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.reels .rl-splash-box .ti{font-size:40px;color:var(--accent)}
+.reels .rl-splash-box strong{font-size:26px;letter-spacing:-.01em}
+.reels .rl-splash-box span{font-size:15px;line-height:1.45;color:var(--muted)}
+.reels .rl-splash-box small{font-size:13px;font-weight:700;color:var(--accent)}
+.reels .rl-splash.in .rl-splash-box{animation:rl-splash-in .28s cubic-bezier(.2,1.2,.4,1)}
+.reels .rl-splash.out{opacity:0;transition:opacity .25s}
+@keyframes rl-splash-in{from{opacity:0;transform:scale(.9)}}
+/* Deep: more text on each card, a book face, a calmer page. */
+.reels[data-mood=deep] .rl-text{-webkit-line-clamp:7;line-clamp:7;font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;font-size:max(18px,1.05em);line-height:1.6}
+.reels[data-mood=deep] .rl-title{font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:0}
+.reels[data-mood=deep] .rl-card{--rl-glow:24%;--rl-mix:18%}
+.reels[data-mood=deep] .rl-cap{max-height:76%}
+/* Quick: tighter cards, bold and fast. */
+.reels[data-mood=quick] .rl-text{-webkit-line-clamp:2;line-clamp:2}
+.reels[data-mood=quick] .rl-card{--rl-glow:54%}
+/* Play: brighter, with the streak counter. */
+.reels[data-mood=play] .rl-card{--rl-glow:52%;--rl-mix:34%}
+@media (prefers-reduced-motion:reduce){.reels .rl-splash.in .rl-splash-box{animation:none}}
+.reduce-motion .reels .rl-splash.in .rl-splash-box{animation:none}
