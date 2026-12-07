@@ -430,8 +430,14 @@ const pageText = () => (document.querySelector('main, #app, .view') || document.
 export function initGemini() {
   if (document.querySelector('.gem-fab')) return;
   if (geminiKey() && !ttsModels().length) listModels().catch(() => { }); // learn which speech models the key can use
-  const fab = h('button', { class: 'gem-fab btn primary', 'aria-label': 'Ask Gemini', onclick: () => openGeminiSheet(() => selectionText() || pageText()) }, '✦ Ask Gemini');
+  // A small round button; it opens into a labelled pill only when text is selected ("Explain selection").
+  const lbl = h('span', { class: 'gem-fab-label' }, 'Ask Gemini');
+  const fab = h('button', { class: 'gem-fab btn primary', 'aria-label': 'Ask Gemini', title: 'Ask Gemini about this page', onclick: () => openGeminiSheet(() => selectionText() || pageText()) }, icon('sparkles'), lbl);
   document.body.append(fab);
-  document.addEventListener('selectionchange', () => { fab.textContent = selectionText().length > 2 ? '✦ Explain selection' : '✦ Ask Gemini'; });
+  document.addEventListener('selectionchange', () => {
+    const sel = selectionText().length > 2;
+    fab.classList.toggle('has-sel', sel); lbl.textContent = sel ? 'Explain selection' : 'Ask Gemini';
+    fab.setAttribute('aria-label', sel ? 'Explain selection with Gemini' : 'Ask Gemini');
+  });
   document.getElementById('gem-top')?.addEventListener('click', () => openGeminiSheet(() => selectionText() || pageText()));
 }

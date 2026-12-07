@@ -87,7 +87,22 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const speed = h('button', { class: 'btn small', 'aria-label': 'Reading speed' }, `${rate()}×`);
   const pos = h('span', { class: 'muted small' });
   const help = h('a', { class: 'btn small ghost', href: '#/voice', 'aria-label': 'Voice help and test', title: 'No sound? Run the voice test' }, icon('tool'));
-  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, voiceChip({ cls: 'btn small' }), help, pos);
+  // On phones the bar keeps only play, back, next and the voice button (which opens speed, sleep and voices);
+  // stop, speed, help and position hide (CSS), and the mini-player has the rest.
+  btnStop.classList.add('lb-wide'); speed.classList.add('lb-wide'); help.classList.add('lb-wide'); pos.classList.add('lb-wide');
+  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, voiceChip({ cls: 'btn small lb-voice' }), help, pos);
+  // When it sticks to the top of the screen, it gets a soft fade below so text slides under it.
+  let stuckRaf = 0;
+  const onStuck = () => {
+    if (stuckRaf) return;
+    stuckRaf = requestAnimationFrame(() => {
+      stuckRaf = 0;
+      if (!bar.isConnected) { removeEventListener('scroll', onStuck); return; }
+      const top = parseFloat(getComputedStyle(bar).top) || 0, r = bar.getBoundingClientRect();
+      bar.classList.toggle('stuck', r.top <= top + 0.5 && window.scrollY > 40);
+    });
+  };
+  addEventListener('scroll', onStuck, { passive: true });
 
   const collect = () => {
     const root = getRoot();

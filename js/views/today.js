@@ -15,7 +15,12 @@ export async function todayView(root) {
   const hour = new Date().getHours();
   const greet = hour < 5 ? 'Up late' : hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
-  root.append(h('section', { class: 'hero' },
+  // Two columns on laptops: the mission on the left; greeting, streak and this week's extras on the right.
+  // On phones both columns flow into one (CSS), greeting first.
+  root.classList.add('today-view');
+  const main = h('div', { class: 'today-main' }), aside = h('aside', { class: 'today-aside', 'aria-label': 'Your day' });
+  root.append(main, aside);
+  aside.append(h('section', { class: 'hero' },
     h('div', {}, h('p', { class: 'muted small' }, new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })), h('h1', {}, greet)),
     h('div', { class: 'row' },
       h('span', { class: 'chip', title: 'Days in a row' }, icon('flame'), `${streak}-day streak`),
@@ -25,23 +30,23 @@ export async function todayView(root) {
   try { // Recap cards: daily, 3-day and weekly, one at a time, dismissible
     const R = await import('../recap.js');
     const [rc] = R.pendingRecaps();
-    if (rc) root.append(R.recapCard(rc, { onDismiss: () => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })) }));
+    if (rc) main.append(R.recapCard(rc, { onDismiss: () => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })) }));
   } catch (e) { console.warn(e); }
   const { day, index, total, doneCount, doneToday, limitReached } = await P.nextDay();
-  if (day && limitReached) root.append(h('section', { class: 'card mission center' },
+  if (day && limitReached) main.append(h('section', { class: 'card mission center' },
     h('h2', {}, icon('confetti'), " Today's mission is done"),
     h('p', { class: 'muted' }, `You finished ${doneToday} mission${doneToday > 1 ? 's' : ''} today. Tomorrow: ${day.title}.`),
     h('div', { class: 'row center' },
       h('button', { class: 'btn', onclick: () => { P.allowMoreToday(); root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })); } }, icon('player-track-next'), 'Keep going anyway'),
       h('a', { class: 'btn', href: '#/recall' }, icon('cards'), 'Review cards')),
     h('p', { class: 'muted small' }, 'Change how many missions you get per day in Settings.')));
-  else if (day) root.append(await missionCard(day, index, total, doneCount, root));
-  else if (!total) root.append(h('section', { class: 'card mission' }, h('h2', {}, 'Welcome'), h('p', { class: 'muted' }, 'Your daily missions will appear here as soon as the first track is published.')));
-  else root.append(await rotationCard());
+  else if (day) main.append(await missionCard(day, index, total, doneCount, root));
+  else if (!total) main.append(h('section', { class: 'card mission' }, h('h2', {}, 'Welcome'), h('p', { class: 'muted' }, 'Your daily missions will appear here as soon as the first track is published.')));
+  else main.append(await rotationCard());
 
-  import('./fun.js').then(m => m.briefCard()).then(c => root.append(c)).catch(() => { });
-  root.append(await balanceCard());
-  root.append(h('div', { class: 'row center' }, h('button', { class: 'btn surprise-btn', onclick: async () => (await import('./random.js')).surprise() }, icon('dice-5'), 'Surprise me: open something random')));
+  import('./fun.js').then(m => m.briefCard()).then(c => main.insertBefore(c, main.querySelector('.today-balance') || null)).catch(() => { });
+  const bal = await balanceCard(); bal.classList.add('today-balance'); main.append(bal);
+  main.append(h('div', { class: 'row center' }, h('button', { class: 'btn surprise-btn', onclick: async () => (await import('./random.js')).surprise() }, icon('dice-5'), 'Surprise me: open something random')));
   if (s.settings.showSide !== false) {
     const side = h('div', { class: 'grid2' });
     const sp = G.sparkOfDay(await C.sparks());
@@ -50,7 +55,7 @@ export async function todayView(root) {
     side.append(h('a', { class: 'card tile', href: '#/play' }, h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('target-arrow'), 'Weekly quests')), h('h3', {}, `${done} of ${qs.length} complete`), h('div', { class: 'bar thin' }, h('div', { style: { width: `${Math.round(100 * done / qs.length)}%` } })), h('p', { class: 'muted small' }, qs.find(q => !q.complete)?.title || 'All done. Claim your rewards!')));
     if ((s.settings.papersPerWeek ?? 1) >= 0) side.append(await paperCard());
     side.append(await invCard(), recallCard());
-    root.append(h('h2', { class: 'section-title' }, 'Also this week'), side);
+    aside.append(h('h2', { class: 'section-title' }, 'Also this week'), side);
   }
 }
 

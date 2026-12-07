@@ -327,9 +327,19 @@ export function confetti(n = 90, x = innerWidth / 2, y = innerHeight / 3) {
 }
 
 // ---------- XP float + level up ----------
+// The XP float rises from the button you just pressed (an answer, Got it) when there is one, else mid-screen.
+let xpOrigin = null, xpOriginAt = 0;
+export function xpFrom(el) { xpOrigin = el; xpOriginAt = performance.now(); }
 export function xpPop(amount) {
   if (amount <= 0) return;
   const el = h('div', { class: 'xp-pop' }, `+${amount} XP`);
+  if (xpOrigin?.isConnected && performance.now() - xpOriginAt < 1500) {
+    const r = xpOrigin.getBoundingClientRect();
+    if (r.width && r.bottom > 0 && r.top < innerHeight) {
+      el.classList.add('xp-at');
+      el.style.left = `${Math.min(innerWidth - 50, Math.max(50, r.right - 60))}px`; el.style.top = `${r.top + r.height / 2 - 16}px`;
+    }
+  }
   document.body.append(el);
   setTimeout(() => el.remove(), 1300);
 }
