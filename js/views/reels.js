@@ -908,7 +908,7 @@ export async function reelsView(root) {
   function speak(c) {
     const text = contentText(c.el); if (!text.trim()) return false;
     listening = true; listenB.classList.add('on'); readDone = null;
-    readText(text, { onEnd: () => { if (slots.cur !== c) return; listening = false; listenB.classList.remove('on'); readDone = c; } });
+    readText(text, { label: c.title || undefined, album: 'Reels', onEnd: why => { if (slots.cur !== c) return; listening = false; listenB.classList.remove('on'); if (why === 'done') readDone = c; } });
     return true;
   }
   // Read aloud, like sound on a reel: when it is on, every card is read to you as it opens (videos play their own sound).

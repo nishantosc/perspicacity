@@ -8,6 +8,7 @@ import { sfx, buzz, confetti } from '../fx.js';
 import { speakOnce } from '../listen.js';
 import { toggleInline } from '../ai.js';
 import { readAloudButton, contentText } from '../readaloud.js';
+import { playQueue } from '../queue.js';
 import { openLightbox, collectFeedImages } from '../lightbox.js';
 
 const reduceMotion = () => store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -308,9 +309,18 @@ export async function bitsView(root, modeArg) {
     topicBtn.classList.toggle('on', topics.size > 0);
     topicBtn.replaceChildren(icon('filter'), h('span', { class: 'tb-label' }, !names.length ? 'Topics' : names.length === 1 ? names[0] : `${names.length} topics`));
   };
+  // Listen to the feed: every bit on screen, read back to back like a playlist (works with the screen locked on studio voices).
+  const listenFeed = () => {
+    const items = [...feed.querySelectorAll(':scope > .bit')].map(el => {
+      const text = contentText(el.querySelector('.bit-body') || el), first = (text.match(/^[^.!?]{3,90}[.!?]?/) || [''])[0].replace(/[.!?]$/, '');
+      return { id: el.dataset.id || '', el, title: first, label: first, text };
+    });
+    playQueue(items, { album: `Bits · ${M[mode]?.[2] || 'For you'}`, key: 'bits:' + mode });
+  };
+  const listenBtn = h('button', { class: 'btn small ghost bits-listen-btn', 'aria-label': 'Listen to this feed', title: 'Listen to this feed, one bit after another', onclick: listenFeed }, icon('headphones'));
   const menuBtn = h('button', { class: 'btn small ghost bits-menu-btn', 'aria-label': 'More options', title: 'More options', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => openMenu() }, icon('dots'));
   const head = h('div', { class: 'bits-head' },
-    h('div', { class: 'bits-bar' }, h('div', { class: 'bits-title' }, h('h1', {}, 'Bits'), goal), h('div', { class: 'bits-tools' }, topicBtn, menuBtn)),
+    h('div', { class: 'bits-bar' }, h('div', { class: 'bits-title' }, h('h1', {}, 'Bits'), goal), h('div', { class: 'bits-tools' }, listenBtn, topicBtn, menuBtn)),
     chips, moodSeg, subs, stats);
   // The ⋯ menu: reading comfort, layout, Browse, Wildcard, Random video and Desk mode in one place.
   function openMenu() {
@@ -326,6 +336,7 @@ export async function bitsView(root, modeArg) {
         h('button', { class: 'btn small ghost', 'aria-label': 'High contrast', title: 'High contrast', onclick: () => { localStorage.setItem('pp.contrast', localStorage.getItem('pp.contrast') === '1' ? '0' : '1'); applyRead(); } }, icon('contrast'))),
       lay,
       item('layout-grid', 'Browse every section', openBrowse, '/'),
+      item('headphones', 'Listen to this feed', listenFeed),
       item('dice-5', 'Wildcard', async () => { const { surprise } = await import('./random.js'); surprise(); }),
       item('player-play', 'Random video', () => randomVideos(all), 'V'),
       item('player-play', 'Open in Reels', () => { location.hash = '#/reels'; }),
@@ -699,6 +710,7 @@ function shell(b, kind, ic, onDone, ...body) {
   const say = readAloudButton(() => contentText(art.querySelector('.bit-body')), 'Read aloud'); say.classList.add('bit-act');
   const ask = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this bit', onclick: e => { const bit = e.currentTarget.closest('.bit'); toggleInline(bit, () => bit.querySelector('.bit-body')?.innerText || '', { inside: true }); } }, icon('sparkles'));
   const art = h('article', { class: `bit bit-${b.type}` + (s?.done && !due ? ' is-done' : '') + (saved ? ' is-saved' : ''), style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } });
+  art.dataset.id = b.id;
   const footer = h('div', { class: 'bit-foot row' });
   // After Got it, one tap keeps a bit out of review (for things you don't need to see again). Undo is always one tap away.
   const reviewToggle = () => {

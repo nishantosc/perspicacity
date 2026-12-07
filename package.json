@@ -1,0 +1,13 @@
+{
+  "name": "perspicacity",
+  "private": true,
+  "type": "module",
+  "description": "Development tools only. The site itself is static files with no build step.",
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "test:quick": "node tests/smoke.mjs --quick"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

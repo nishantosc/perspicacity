@@ -5,22 +5,59 @@ import { geminiKey, ttsModels, listModels } from './ai.js';
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 export const GEMINI_VOICES = [['Kore', 'Kore (firm, clear)'], ['Aoede', 'Aoede (breezy)'], ['Puck', 'Puck (upbeat)'], ['Charon', 'Charon (informative)'], ['Fenrir', 'Fenrir (excitable)'], ['Leda', 'Leda (youthful)'], ['Zephyr', 'Zephyr (bright)']];
 
-let ac = null, gain = null, token = 0, sources = [], speedNow = 1;
+// Speech plays through one ordinary <audio> element, not Web Audio: phones keep an audio element playing
+// with the screen locked or the app in the background, and show it on the lock screen with controls.
+let audio = null, token = 0, speedNow = 1, release = null, paused = false, unpause = null;
 const memo = new Map();
+const CACHE = 'pp-voice-v1', CACHE_MAX = 400;
 
 export const geminiVoiceReady = () => !!geminiKey() && ttsModels().length > 0;
 const version = n => parseFloat((n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]);
 const ttsOrder = () => ttsModels().filter(n => !/preview-tts-old/.test(n)).sort((a, b) => version(b) - version(a) || a.localeCompare(b));
 
-function context() {
-  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); gain = ac.createGain(); gain.connect(ac.destination); }
-  return ac;
+function player() {
+  if (!audio) {
+    audio = new Audio();
+    audio.preload = 'auto'; audio.setAttribute('playsinline', ''); audio.preservesPitch = true;
+  }
+  return audio;
+}
+export const geminiAudio = () => audio;
+
+// Raw 16-bit speech from Gemini, wrapped as a .wav file the audio element can play.
+function wav(bytes, rate) {
+  const head = new DataView(new ArrayBuffer(44)), w = (o, s) => [...s].forEach((c, i) => head.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); head.setUint32(4, 36 + bytes.length, true); w(8, 'WAVE'); w(12, 'fmt ');
+  head.setUint32(16, 16, true); head.setUint16(20, 1, true); head.setUint16(22, 1, true);
+  head.setUint32(24, rate, true); head.setUint32(28, rate * 2, true); head.setUint16(32, 2, true); head.setUint16(34, 16, true);
+  w(36, 'data'); head.setUint32(40, bytes.length, true);
+  return new Blob([head, bytes], { type: 'audio/wav' });
+}
+// Speech you have heard is kept on the device (Cache Storage), so it replays instantly and offline.
+const hash = s => { let a = 0x811c9dc5, b = 0x45d9f3b; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822507); } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + s.length.toString(36); };
+const cacheUrl = key => new URL('__voice/' + hash(key) + '.wav', location.href).href;
+async function fromCache(key) { try { const c = await caches.open(CACHE); const r = await c.match(cacheUrl(key)); return r ? await r.blob() : null; } catch { return null; } }
+async function toCache(key, blob) {
+  try {
+    const c = await caches.open(CACHE);
+    await c.put(cacheUrl(key), new Response(blob, { headers: { 'Content-Type': 'audio/wav' } }));
+    const ks = await c.keys(); for (const k of ks.slice(0, Math.max(0, ks.length - CACHE_MAX))) await c.delete(k);
+  } catch { }
 }
 
 // Asks Google for speech. Tries each text-to-speech model your key can use, newest first.
-async function synthesize(text, voiceName) {
+function synthesize(text, voiceName) {
   const key = voiceName + '|' + text;
-  if (memo.has(key)) return memo.get(key);
+  if (!memo.has(key)) {
+    const p = make(text, voiceName, key);
+    memo.set(key, p); p.catch(() => memo.delete(key));
+    if (memo.size > 60) memo.delete(memo.keys().next().value);
+  }
+  return memo.get(key);
+}
+async function make(text, voiceName, key) {
+  const saved = await fromCache(key);
+  if (saved) return saved;
   if (!ttsModels().length) { try { await listModels(); } catch { } }
   let lastErr = new Error('Your key lists no Gemini speech model.');
   for (const model of ttsOrder()) {
@@ -35,38 +72,45 @@ async function synthesize(text, voiceName) {
       const j = await r.json();
       const part = (j.candidates?.[0]?.content?.parts || []).find(p => p.inlineData);
       if (!part) { lastErr = new Error(`${model}: no audio returned`); continue; }
-      const bin = atob(part.inlineData.data), n = bin.length >> 1, pcm = new Float32Array(n);
-      for (let i = 0; i < n; i++) { let v = (bin.charCodeAt(2 * i + 1) << 8) | bin.charCodeAt(2 * i); if (v >= 32768) v -= 65536; pcm[i] = v / 32768; }
+      const bin = atob(part.inlineData.data), bytes = new Uint8Array(bin.length & ~1);
+      for (let i = 0; i < bytes.length; i++) bytes[i] = bin.charCodeAt(i);
       const rate = +((part.inlineData.mimeType || '').match(/rate=(\d+)/)?.[1] || 24000);
-      const out = { pcm, rate }; memo.set(key, out); return out;
+      const blob = wav(bytes, rate); toCache(key, blob); return blob;
     } catch (e) { lastErr = e; }
   }
   throw lastErr;
 }
+// Fetch speech ahead of time (the next paragraph, the next item in a queue) so there is no gap, even offline later.
+export function geminiPrefetch(parts, voice = 'Kore') { if (geminiVoiceReady()) parts.forEach(p => synthesize(p, voice).catch(() => { })); }
 
-export const geminiPause = () => ac?.suspend();
-export const geminiResume = () => ac?.resume();
-export function setGeminiSpeed(r) { speedNow = r; sources.forEach(x => { try { x.playbackRate.value = r; } catch { } }); }
-export function geminiStop() { token++; sources.forEach(s => { try { s.stop(); } catch { } }); sources = []; }
+export function geminiPause() { paused = true; audio?.pause(); }
+export function geminiResume() { paused = false; if (unpause) { const u = unpause; unpause = null; u(); } else if (audio?.src && !audio.ended) audio.play().catch(() => { }); }
+export function setGeminiSpeed(r) { speedNow = r; if (audio) { audio.defaultPlaybackRate = r; audio.playbackRate = r; } }
+export function geminiStop() { token++; paused = false; if (audio) audio.pause(); const r = release || unpause; release = unpause = null; r?.(); }
 
 // Reads `parts` one after another, fetching the next while the current one plays.
 export async function geminiSpeak(parts, { voice = 'Kore', speed = 1, onEnd, onError } = {}) {
   geminiStop(); speedNow = speed;
-  const my = token;
-  const c = context(); try { await c.resume(); } catch { }
+  const my = token, a = player();
   try {
     let next = synthesize(parts[0], voice);
     for (let i = 0; i < parts.length; i++) {
-      const { pcm, rate } = await next;
+      const blob = await next;
       if (my !== token) return;
-      if (i + 1 < parts.length) next = synthesize(parts[i + 1], voice);
-      const buf = c.createBuffer(1, pcm.length, rate); buf.copyToChannel(pcm, 0);
-      await new Promise(res => {
-        const src = c.createBufferSource(); src.buffer = buf; src.playbackRate.value = speedNow; src.connect(gain);
-        src.onended = res; sources.push(src); src.start();
-      });
+      if (paused) { await new Promise(res => { unpause = res; }); if (my !== token) return; }
+      if (i + 1 < parts.length) { next = synthesize(parts[i + 1], voice); if (i + 2 < parts.length) synthesize(parts[i + 2], voice).catch(() => { }); }
+      const url = URL.createObjectURL(blob);
+      try {
+        await new Promise((res, rej) => {
+          release = res;
+          a.onended = res; a.onerror = () => rej(new Error('the audio could not play'));
+          a.src = url; a.defaultPlaybackRate = speedNow; a.playbackRate = speedNow;
+          a.play().catch(rej);
+        });
+      } finally { URL.revokeObjectURL(url); }
       if (my !== token) return;
     }
+    release = null;
     onEnd?.();
   } catch (e) { if (my === token) onError?.(e); }
 }

@@ -27,3 +27,7 @@ Open the site and add it to your home screen. Your progress stays on your device
 python -m http.server 8790
 ```
 Then open http://localhost:8790.
+
+## Tests
+
+`npm install` once, then `npm test` opens every page at 360, 768 and 1280 px and in every look, and fails on page errors, console errors, pages that never load, or sideways scrolling. It runs on every push (`.github/workflows/test.yml`). Locally you can use an installed browser instead of downloading one: `PW_CHANNEL=msedge npm test` (or `chrome`). `npm run test:quick` checks the main tabs at phone width only.

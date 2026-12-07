@@ -3,7 +3,8 @@ import { h, icon, toast } from './util.js';
 import { store } from './store.js';
 import { voiceChip } from './voicepick.js';
 import { keepAwake } from './keepawake.js';
-import { geminiSpeak, geminiStop, geminiVoiceReady, geminiPause, geminiResume, setGeminiSpeed } from './gemini-voice.js';
+import { geminiSpeak, geminiStop, geminiVoiceReady, geminiPause, geminiResume, setGeminiSpeed, geminiPrefetch } from './gemini-voice.js';
+import { nowPlaying, playState, clearNowPlaying } from './nowplaying.js';
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
 export const canSpeak = () => !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -40,8 +41,14 @@ function pickVoice() {
 export const engine = () => (['auto', 'gemini'].includes(store.get().settings.voiceEngine) && geminiVoiceReady()) ? 'gemini' : 'device';
 // The reader currently speaking via readText (drives the floating mini-player).
 let reader = null;
-const emit = () => { keepAwake('reader', !!reader && !reader.paused); window.dispatchEvent(new Event('readstate')); };
-export const readerState = () => reader ? { active: true, paused: reader.paused, label: reader.label, rate: store.get().settings.rate || 1 } : { active: false };
+const emit = () => {
+  keepAwake('reader', !!reader && !reader.paused);
+  if (reader) nowPlaying('reader', { title: reader.title || reader.label, album: reader.album, playing: !reader.paused,
+    actions: { play: () => resumeReading(), pause: () => pauseReading(), stop: () => stopReading(), next: reader.next || null, prev: reader.prev || null } });
+  else clearNowPlaying('reader');
+  window.dispatchEvent(new Event('readstate'));
+};
+export const readerState = () => reader ? { active: true, paused: reader.paused, label: reader.label, rate: store.get().settings.rate || 1, next: reader.next, prev: reader.prev } : { active: false };
 export const pauseReading = () => reader?.pause();
 export const resumeReading = () => reader?.resume();
 export const stopReading = () => reader?.stop();
@@ -50,6 +57,22 @@ export function stopAll() { synth?.cancel(); geminiStop(); if (reader) { reader 
 
 let current = null; // the active player, so only one reads at a time
 export function stopSpeaking() { if (current) current.stop(); else stopAll(); }
+
+// Sleep timer: stop whatever is reading after a set time (also counted while the screen is locked).
+let sleepT = 0, sleepAt = 0;
+export const sleepLeft = () => sleepAt ? Math.max(0, Math.ceil((sleepAt - Date.now()) / 60000)) : 0;
+export function setSleep(min) {
+  clearTimeout(sleepT); sleepAt = min ? Date.now() + min * 60000 : 0;
+  if (min) sleepT = setTimeout(() => { sleepAt = 0; if (reader) reader.stop(); stopSpeaking(); toast('Sleep timer: reading stopped'); window.dispatchEvent(new Event('sleepchange')); }, min * 60000);
+  window.dispatchEvent(new Event('sleepchange'));
+}
+
+// Studio voice: fetch the start of a text ahead of time so the next item starts without a pause.
+const packText = (clean, max) => clean.split(/(?<=[.!?]) +/).reduce((acc, x) => { if (acc.length && (acc[acc.length - 1] + ' ' + x).length < max) acc[acc.length - 1] += ' ' + x; else acc.push(x); return acc; }, []);
+export function prefetchSpeech(text, n = 2) {
+  if (engine() !== 'gemini') return;
+  const clean = speakable(text || ''); if (clean) geminiPrefetch(packText(clean, 700).slice(0, n), store.get().settings.geminiVoice || 'Kore');
+}
 
 // A player bar for a container. Reads h1–h3, p and li elements that are visible,
 // skipping quizzes, buttons and anything marked data-nolisten.
@@ -75,6 +98,9 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const awakeId = Symbol('bar');
   const refresh = () => {
     keepAwake(awakeId, playing, () => bar.isConnected);
+    if (playing) nowPlaying(awakeId, { title: speakable(blocks[i]?.textContent || label).slice(0, 90), album: label, playing: true,
+      actions: { play: () => { if (!playing) btnPlay.click(); }, pause: () => { if (playing) btnPlay.click(); }, stop: () => player.stop(), next: () => btnNext.click(), prev: () => btnBack.click() } });
+    else if (i > 0) playState(awakeId, false); else clearNowPlaying(awakeId);
     btnPlay.replaceChildren(icon(playing ? 'player-pause' : 'player-play'), playing ? 'Pause' : (i > 0 ? 'Resume' : label));
     btnPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
     pos.textContent = blocks.length ? `${Math.min(i + 1, blocks.length)} / ${blocks.length}${engine() === 'gemini' ? ' · Gemini voice' : ''}` : '';
@@ -127,6 +153,7 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
     const nextBlock = () => { if (playing && my === token) setTimeout(() => { if (playing && my === token) speakFrom(i + 1); }, /^H/.test(el.tagName) ? 450 : 220); };
     const pref = store.get().settings.voiceEngine;
     if ((pref === 'auto' || pref === 'gemini') && geminiVoiceReady()) {
+      const nb = blocks[i + 1]; if (nb) geminiPrefetch(chunks(speakable(nb.textContent)).slice(0, 2), store.get().settings.geminiVoice || 'Kore');
       geminiSpeak(parts, { voice: store.get().settings.geminiVoice || 'Kore', speed: rate(), onEnd: nextBlock,
         onError: e => { if (my !== token || !playing) return; toast('Gemini voice failed (' + (e.message || e) + '). Using your device voice for now.'); speakDevice(i, my, false); } });
       refresh();
@@ -180,17 +207,18 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
 
 // ---- Read any piece of text aloud (learning aid): Gemini voice first, device voice as the fallback ----
 let readToken = 0;
-export function readText(text, { onStart, onEnd } = {}) {
+export function readText(text, { onStart, onEnd, label: title, album, next, prev } = {}) {
   stopSpeaking();
   const my = ++readToken;
   const clean = speakable(text || '');
-  const finish = () => { if (my !== readToken) return; reader = null; emit(); onEnd?.(); };
+  const finish = () => { if (my !== readToken) return; reader = null; emit(); onEnd?.('done'); };
   if (!clean) { finish(); return () => { }; }
   const sentences = clean.split(/(?<=[.!?]) +/);
   const pack = max => sentences.reduce((acc, x) => { if (acc.length && (acc[acc.length - 1] + ' ' + x).length < max) acc[acc.length - 1] += ' ' + x; else acc.push(x); return acc; }, []);
   const settings = store.get().settings;
-  const label = clean.length > 46 ? clean.slice(0, 46) + '…' : clean;
-  const hardStop = () => { readToken++; stopAll(); onEnd?.(); };
+  const label = title || (clean.length > 46 ? clean.slice(0, 46) + '…' : clean);
+  const extra = { title: title || clean.slice(0, 90), album, next, prev };
+  const hardStop = () => { readToken++; stopAll(); onEnd?.('stop'); };
   const device = forceDefault => {
     if (!canSpeak()) { toast('This browser cannot read aloud.'); finish(); return; }
     const parts = pack(200), v = forceDefault ? null : pickVoice();
@@ -211,7 +239,7 @@ export function readText(text, { onStart, onEnd } = {}) {
         });
       }, 80);
     };
-    reader = { label, paused: false,
+    reader = { label, ...extra, paused: false,
       pause() { synth.pause(); this.paused = true; emit(); },
       resume() { synth.resume(); this.paused = false; emit(); },
       stop: hardStop,
@@ -224,7 +252,7 @@ export function readText(text, { onStart, onEnd } = {}) {
     }, 3000);
   };
   if (['auto', 'gemini'].includes(settings.voiceEngine) && geminiVoiceReady()) {
-    reader = { label, paused: false,
+    reader = { label, ...extra, paused: false,
       pause() { geminiPause(); this.paused = true; emit(); },
       resume() { geminiResume(); this.paused = false; emit(); },
       stop: hardStop,

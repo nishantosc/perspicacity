@@ -143,3 +143,16 @@
 .vp-awake{flex-basis:100%;display:grid;grid-template-columns:auto 1fr;gap:0 .6rem;align-items:center;cursor:pointer;min-height:44px}
 .vp-awake input{width:1.2rem;height:1.2rem;accent-color:var(--accent);grid-row:span 2}
 .vp-awake .muted{font-size:.78rem}
+
+/* ========== Listening queue and mini-player extras ========== */
+.bit.q-speaking{box-shadow:0 0 0 2px var(--accent),0 18px 50px -20px color-mix(in srgb,var(--accent) 60%,transparent)!important}
+.rbar [hidden]{display:none!important}
+.rbar-sleep{position:relative;gap:.2rem}
+.rbar-sleep.on{color:var(--accent-text,var(--accent));background:var(--accent-soft,color-mix(in srgb,var(--accent) 16%,transparent))}
+.rbar-sleep-n{font-size:.72rem;font-variant-numeric:tabular-nums}
+@media (max-width:440px){
+  .rbar{gap:.2rem;padding-left:.55rem}
+  .rbar>.ti{display:none}
+  .rbar .btn{min-width:34px;padding:0 .4rem}
+  .rbar:has(.rbar-skip:not([hidden])) .rbar-label{display:none}
+}
