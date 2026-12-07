@@ -403,10 +403,16 @@ export async function bitsView(root, modeArg) {
       if (!horiz) return;
       card.style.transition = 'none'; card.style.transform = `translateX(${dx}px) rotate(${dx / 40}deg)`;
       card.dataset.swipe = dx > 60 ? 'got' : dx < -60 ? 'later' : '';
+      // The stamps show through as you drag, so the gesture explains itself.
+      if (!card.querySelector(':scope > .swipe-tags')) { const due = isDue(stateOf(card.dataset.id)); card.append(h('div', { class: 'swipe-tags', 'aria-hidden': 'true' }, h('span', { class: 'sw-got' }, icon('check'), due ? 'Remembered' : 'Got it'), h('span', { class: 'sw-later' }, icon('clock'), 'Later'))); }
+      card.classList.add('swiping');
+      card.style.setProperty('--got', Math.max(0, Math.min(1, dx / 90)).toFixed(2)); card.style.setProperty('--later', Math.max(0, Math.min(1, -dx / 90)).toFixed(2));
     }, { passive: true });
     feed.addEventListener('touchend', () => {
       if (!card || !horiz) { card = null; return; }
       const c = card; card = null;
+      const clear = () => { c.classList.remove('swiping'); c.style.removeProperty('--got'); c.style.removeProperty('--later'); };
+      setTimeout(clear, 260);
       const canFinish = !!c.querySelector('.bit-foot .bit-done, .bit-foot .btn.primary');
       c.style.transition = 'transform .25s ease, opacity .25s';
       if (dx > 90 && canFinish) { c.style.transform = 'translateX(110%) rotate(8deg)'; c.style.opacity = '0'; setTimeout(() => { c.querySelector('.bit-foot .bit-done, .bit-foot .btn.primary')?.click(); c.style.transform = ''; c.style.opacity = ''; delete c.dataset.swipe; nextCard(c); }, 230); }
@@ -414,7 +420,15 @@ export async function bitsView(root, modeArg) {
       else { c.style.transform = ''; delete c.dataset.swipe; }
     });
     const nextCard = c => { let n = c.nextElementSibling; while (n && !n.classList.contains('bit')) n = n.nextElementSibling; n?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-    if (!localStorage.getItem('pp.swipeTip') && matchMedia('(pointer: coarse)').matches) { localStorage.setItem('pp.swipeTip', '1'); setTimeout(() => toast('Tip: swipe a card right for Got it, left for later'), 2500); }
+    // First visit on a phone: the top card leans right, shows its Got it stamp, and settles back. No words needed.
+    if (!localStorage.getItem('pp.swipeTip') && matchMedia('(pointer: coarse)').matches && !reduceMotion()) {
+      localStorage.setItem('pp.swipeTip', '1');
+      setTimeout(() => {
+        const c = feed.querySelector(':scope > .bit:not(.bit-pin)'); if (!c || isStack() || innerWidth > 900) return;
+        if (!c.querySelector(':scope > .swipe-tags')) c.append(h('div', { class: 'swipe-tags', 'aria-hidden': 'true' }, h('span', { class: 'sw-got' }, icon('check'), 'Got it'), h('span', { class: 'sw-later' }, icon('clock'), 'Later')));
+        c.classList.add('swiping', 'swipe-peek'); setTimeout(() => c.classList.remove('swiping', 'swipe-peek'), 1700);
+      }, 1800);
+    }
   }
   // Phones: a long press on a card opens its action sheet (unless the press selected text).
   {

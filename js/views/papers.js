@@ -6,6 +6,7 @@ import { recallQuiz, quizComplete, videoBlock, journalBox } from '../components.
 import { ensureCards } from '../srs.js';
 import { listenBar } from '../listen.js';
 import { sfx, confetti } from '../fx.js';
+import { readingProgress, pullQuote } from '../polish.js';
 
 export async function papersView(root) {
   const list = await C.papers();
@@ -30,7 +31,11 @@ export async function paperView(root, id) {
     h('p', { class: 'lead', html: md(p.hook) }), listenBar(() => root, { label: 'Listen to this paper' }));
 
   const sec = (title, iconName, ...kids) => h('section', { class: 'card prose' }, h('h2', {}, icon(iconName), ' ', title), ...kids);
-  root.append(sec('The story', 'book', ...paras(p.story)));
+  // The story reads like an article: full width, a big first letter, and a pull quote where the story quotes someone.
+  const storyParas = paras(p.story);
+  const story = sec('The story', 'book', ...storyParas); story.classList.add('story-sec');
+  root.append(story); pullQuote(storyParas);
+  const offProgress = readingProgress(root);
   root.append(sec('The big idea', 'bulb', ...paras(p.idea)));
 
   let cleanup = null;
@@ -65,5 +70,5 @@ export async function paperView(root, id) {
   }, icon('check'), 'Mark as read');
   const done = h('div', { class: 'row' }, store.isDone(key) ? h('p', { class: 'good' }, icon('circle-check'), ' Read') : finish);
   root.append(sec('Check yourself', 'brain', recallQuiz(key, p.recall), (store.get().settings.showJournal !== false ? journalBox(key, 'What would the world look like without this paper?') : null), done));
-  return () => cleanup?.();
+  return () => { cleanup?.(); offProgress(); };
 }

@@ -7,23 +7,29 @@ import { ensureCards } from '../srs.js';
 import { listenBar } from '../listen.js';
 import { sfx, confetti } from '../fx.js';
 
+// A case file: a folder tab with the case number, a typed date, and a stamp that reads OPEN or SOLVED.
+function caseTile(x, tab, ic) {
+  const solved = store.isDone('inv:' + x.id);
+  return h('a', { class: 'card tile case-file' + (solved ? ' done' : ''), href: `#/case/${x.id}` },
+    h('span', { class: 'case-tab' }, ic ? icon(ic) : null, tab),
+    h('span', { class: 'case-stamp' + (solved ? ' solved' : ''), 'aria-label': solved ? 'Solved' : 'Open' }, solved ? 'Solved' : 'Open'),
+    h('div', { class: 'row' }, fieldChip(x.field), h('span', { class: 'case-date' }, x.date)),
+    h('h3', {}, x.title), h('p', { class: 'small', html: md(x.hook) }));
+}
+
 export async function casesView(root) {
   const list = await C.investigations();
   const solved = list.filter(x => store.isDone('inv:' + x.id)).length;
   root.append(h('h1', {}, 'Investigations'),
     h('p', { class: 'muted' }, `Real disasters, told as detective cases. Read the clues, name the root cause, then see what really happened. ${solved} of ${list.length} solved.`));
   const grid = h('div', { class: 'grid2' });
-  list.forEach(x => grid.append(h('a', { class: 'card tile' + (store.isDone('inv:' + x.id) ? ' done' : ''), href: `#/case/${x.id}` },
-    h('div', { class: 'row' }, h('span', { class: 'chip' }, `Case ${x.n}`), fieldChip(x.field), store.isDone('inv:' + x.id) ? h('span', { class: 'good small' }, icon('circle-check'), ' solved') : null),
-    h('h3', {}, x.title), h('p', { class: 'muted small' }, x.date), h('p', { class: 'small', html: md(x.hook) }))));
+  list.forEach(x => grid.append(caseTile(x, `Case ${x.n}`)));
   root.append(grid);
   const ai = await C.generatedCases();
   if (ai.length) {
     root.append(h('h2', { class: 'section-title' }, icon('wand'), ' New from the nightly factory'), h('p', { class: 'muted small' }, 'Written by AI each night, fact-checked by a second pass, and every source link checked. Report anything that looks wrong.'));
     const g2 = h('div', { class: 'grid2' });
-    ai.forEach(x => g2.append(h('a', { class: 'card tile' + (store.isDone('inv:' + x.id) ? ' done' : ''), href: `#/case/${x.id}` },
-      h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('wand'), 'AI-written'), fieldChip(x.field), store.isDone('inv:' + x.id) ? h('span', { class: 'good small' }, icon('circle-check'), ' solved') : null),
-      h('h3', {}, x.title), h('p', { class: 'muted small' }, x.date), h('p', { class: 'small', html: md(x.hook) }))));
+    ai.forEach(x => g2.append(caseTile(x, 'AI-written', 'wand')));
     root.append(g2);
   }
 }

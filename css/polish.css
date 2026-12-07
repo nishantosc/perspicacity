@@ -1,0 +1,146 @@
+/* Polish pass: reading type, card identities, Learn doors, case files, reading progress, pull quotes,
+   visible swipes, the title hand-off, Reels dashes and hints, the XP ring and streak flame,
+   kinder empty states, one checkbox style, and looks on the welcome screen. Loaded after design.css. */
+
+/* ========== 6. A reading face for long text in the reading looks ========== */
+:root{--read-serif:Charter,"Bitstream Charter","Iowan Old Style","Source Serif 4",Georgia,"Times New Roman",serif}
+:root:is([data-look=paper],[data-look=dune],[data-look=obsidian]) :is(.prose p,.prose li,.lead,.pull-quote){font-family:var(--read-serif);font-size:1.08em;line-height:1.7;letter-spacing:.003em}
+:root:is([data-look=paper],[data-look=dune],[data-look=obsidian]) .prose p{max-width:65ch}
+
+/* ========== 7. Each kind of Bit has its own colour and badge ==========
+   The field still tints the card; the kind adds a ribbon along the top and a filled badge. */
+.bit{--kind:var(--hue)}
+.bit-spark{--kind:#f59e0b}.bit-card{--kind:#8b5cf6}.bit-otd,.bit-moment{--kind:#0ea5e9}
+.bit-wiki{--kind:#10b981}.bit-paper{--kind:#6366f1}.bit-case{--kind:#e11d48}.bit-toy{--kind:#f97316}
+.bit-story{--kind:#ec4899}.bit-video{--kind:#ef4444}.bit-text,.bit-article{--kind:#14b8a6}
+.bits-feed>.bit:not(.bit-pin)::after{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--kind);opacity:.85;pointer-events:none}
+.bit:not(.bit-pin) .bit-kind{color:color-mix(in srgb,var(--kind) 70%,var(--text));background:color-mix(in srgb,var(--kind) 13%,transparent);padding:.22rem .6rem .22rem .5rem;border-radius:999px;font-size:.74rem}
+.bit:not(.bit-pin) .bit-kind .ti{color:var(--kind)}
+:root[data-look=mono] .bit{--kind:var(--text)!important}
+
+/* ========== 8. Learn: six doors that look like six different places ========== */
+.door{position:relative;overflow:hidden;isolation:isolate;--door:var(--accent);border-color:color-mix(in srgb,var(--door) 28%,var(--border))!important;background:linear-gradient(150deg,color-mix(in srgb,var(--door) 14%,var(--surface)) 0%,var(--surface) 62%)!important}
+.door-art{position:absolute;right:-18px;bottom:-26px;z-index:-1;font-size:8.5rem;line-height:1;color:var(--door);opacity:.1;transform:rotate(-12deg);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+@media (hover:hover){.door:hover .door-art{transform:rotate(-4deg) scale(1.06);opacity:.16}}
+.door .door-ico{position:relative;background:color-mix(in srgb,var(--door) 16%,transparent);color:var(--door)}
+.door-ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg);pointer-events:none}
+.door-ring circle{fill:none;stroke-width:2.6}
+.door-ring-bg{stroke:color-mix(in srgb,var(--door) 16%,transparent)}
+.door-ring-fg{stroke:var(--door);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.door .door-ico:has(.door-ring){border-radius:50%}
+.door-meta{color:color-mix(in srgb,var(--door) 75%,var(--text));font-weight:650}
+:root[data-look=mono] .door{--door:var(--text)!important}
+
+/* ========== 9. Investigations as case files ========== */
+.case-file{position:relative;overflow:visible!important;contain:layout!important;margin-top:14px;border-top-left-radius:4px!important;background:linear-gradient(170deg,color-mix(in srgb,#c9a36a 9%,var(--surface)),var(--surface))!important}
+.case-tab{position:absolute;left:-1px;top:-15px;display:inline-flex;align-items:center;gap:.3rem;height:16px;padding:0 .8rem;border:1px solid var(--border);border-bottom:0;border-radius:8px 8px 0 0;background:color-mix(in srgb,#c9a36a 14%,var(--surface));font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.case-date{font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+.case-stamp{position:absolute;right:12px;top:10px;padding:.08rem .5rem;border:2px solid color-mix(in srgb,var(--bad) 70%,transparent);border-radius:5px;font-family:var(--mono);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--bad) 80%,var(--text));transform:rotate(6deg);opacity:.75;pointer-events:none}
+.case-stamp.solved{border-color:color-mix(in srgb,var(--good) 75%,transparent);color:color-mix(in srgb,var(--good) 85%,var(--text));transform:rotate(-7deg);opacity:.9}
+.case-file h3{padding-right:4.5rem}
+
+/* ========== 10. Reading progress on papers ========== */
+.read-progress{position:fixed;left:0;right:0;top:0;z-index:40;height:3px;pointer-events:none;opacity:0;transition:opacity .25s}
+.read-progress.on{opacity:1}
+.read-progress>i{position:absolute;inset:0;background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));transform-origin:0 50%;transform:scaleX(0)}
+.rp-left{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 86px);padding:.18rem .6rem;border-radius:999px;font-size:.72rem;font-weight:650;font-variant-numeric:tabular-nums;color:var(--muted);background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);box-shadow:0 6px 18px -10px rgba(0,0,0,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (min-width:1100px){.rp-left{bottom:18px;right:18px}}
+
+/* ========== 11. A big first letter and pull quotes ========== */
+.story-sec>p:first-of-type::first-letter{float:left;font-family:var(--serif);font-weight:700;font-size:3.6em;line-height:.82;margin:.08em .1em 0 0;color:var(--accent-text,var(--accent))}
+.pull-quote{margin:1.2rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid var(--accent);font-family:var(--serif);font-size:1.28rem;line-height:1.4;font-style:italic;color:var(--text)}
+.pull-quote::before{content:"“";display:block;height:.55em;font-size:2.6rem;line-height:1;color:var(--accent);opacity:.6}
+
+/* ========== 12. Swipes on phones show their stamps ========== */
+.bit.swiping>.swipe-tags{display:block;position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:3}
+.bit.swipe-peek{animation:swipe-peek 1.5s cubic-bezier(.4,0,.2,1)}
+.bit.swipe-peek{--got:1}
+@keyframes swipe-peek{0%,100%{transform:none}30%,55%{transform:translateX(64px) rotate(2deg)}}
+.reduce-motion .bit.swipe-peek{animation:none}
+
+/* ========== 13. The title hand-off between a card and its page ========== */
+::view-transition-group(vt-title){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+::view-transition-old(vt-title),::view-transition-new(vt-title){height:100%;object-fit:none;object-position:left top}
+
+/* ========== 14. Reels: today's goal as dashes, what's up next, and a swipe hint ========== */
+.reels .rl-dashes{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 3px);z-index:7;display:flex;gap:3px;pointer-events:none}
+.reels .rl-dashes i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--text) 22%,transparent);transition:background .3s}
+.reels .rl-dashes i.on{background:var(--accent)}
+.reels .rl-dashes i.pop{animation:dash-pop .5s cubic-bezier(.2,1.4,.4,1)}
+.reels .rl-dashes.full i{background:var(--good)}
+@keyframes dash-pop{40%{transform:scaleY(2.4);filter:brightness(1.4)}}
+@media (min-width:900px){.reels .rl-dashes{top:4px}}
+.reels .rl-upnext{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:6;display:inline-flex;align-items:center;gap:.3rem;max-width:min(70%,320px);padding:.22rem .7rem;border-radius:999px;font-size:.74rem;font-weight:650;color:var(--text);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid color-mix(in srgb,var(--hue,var(--accent)) 45%,transparent);box-shadow:0 0 18px -6px color-mix(in srgb,var(--hue,var(--accent)) 70%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.reels .rl-upnext span{overflow:hidden;text-overflow:ellipsis}
+.reels .rl-upnext .ti{color:var(--hue,var(--accent));flex:none}
+.reels .rl-upnext.on{opacity:.92;transform:translate(-50%,0)}
+.reels.rl-chrome-off .rl-upnext,.reels .rl-frame:has(.rl-sound-chip:not([hidden])) .rl-upnext{opacity:0}
+.reels .rl-hint{position:absolute;left:50%;top:38%;z-index:7;display:flex;flex-direction:column;align-items:center;gap:.4rem;transform:translateX(-50%);padding:.9rem 1.2rem;border-radius:20px;color:#fff;background:rgba(10,14,22,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;pointer-events:none;transition:opacity .3s}
+.reels .rl-hint .ti{font-size:2rem;animation:hint-up 1.3s cubic-bezier(.4,0,.2,1) infinite}
+.reels .rl-hint.out{opacity:0}
+@keyframes hint-up{0%{transform:translateY(16px);opacity:0}25%{opacity:1}70%{transform:translateY(-16px);opacity:1}100%{transform:translateY(-22px);opacity:0}}
+
+/* ========== 15. The XP ring round the logo and the streak flame ========== */
+.brand-mark{position:relative;display:inline-grid;place-items:center;width:34px;height:34px;flex:none}
+.brand-mark img{width:22px;height:22px;border-radius:6px}
+.xp-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.xp-ring circle{fill:none;stroke-width:2.6}
+.xp-ring-bg{stroke:color-mix(in srgb,var(--text) 12%,transparent)}
+.xp-ring-fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1)}
+.brand-lvl{position:absolute;right:-4px;bottom:-3px;min-width:15px;height:15px;padding:0 3px;border-radius:8px;display:grid;place-items:center;font-size:.6rem;font-weight:800;line-height:1;color:var(--on-accent,#fff);background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.brand-mark.bump{animation:mark-bump .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes mark-bump{30%{transform:scale(1.18)}}
+.brand-flame{display:inline-flex;align-items:center;gap:.1rem;margin-left:-.1rem;margin-right:auto;font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;color:color-mix(in srgb,#f97316 calc(60% + var(--heat,0) * 40%),var(--text))}
+.brand-flame .ti{font-size:calc(1rem + var(--heat,0) * .35rem);color:#f97316;filter:drop-shadow(0 0 calc(var(--heat,0) * 6px) #f97316)}
+.brand-flame.bump .ti{animation:flame-bump .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes flame-bump{30%{transform:scale(1.5) rotate(-8deg)}60%{transform:scale(.95)}}
+.topbar .brand+.brand-flame[hidden]+*{margin-left:auto}
+/* Narrow phones: the ring, the flame and the icons need the room, so the name steps aside. */
+@media (max-width:440px){.topbar .brand-name{display:none}}
+/* Today's hero: the same two ideas, larger. */
+.hero-pulse{display:flex;flex-wrap:wrap;gap:.6rem}
+.hp-item{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem .45rem .5rem;border-radius:16px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 75%,transparent)}
+.hp-txt{display:flex;flex-direction:column;line-height:1.15}
+.hp-txt b{font-size:1rem}
+.hp-txt small{font-size:.74rem;color:var(--muted)}
+.hp-flame{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,#f97316 calc(18% + var(--heat) * 30%),transparent),transparent 70%)}
+.hp-flame .ti{font-size:calc(1.5rem + var(--heat) * .7rem);color:#f97316;filter:drop-shadow(0 0 calc(4px + var(--heat) * 8px) color-mix(in srgb,#f97316 70%,transparent));animation:flame-flicker 2.6s ease-in-out infinite}
+.hp-streak.cold .hp-flame .ti{color:var(--muted);filter:none;animation:none;opacity:.7}
+@keyframes flame-flicker{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.06,1.1) rotate(-2deg)}60%{transform:scale(.97,1.02) rotate(2deg)}}
+.hp-ring-wrap{position:relative;display:grid;place-items:center;width:44px;height:44px}
+.hp-ring-wrap b{position:absolute;font-size:1.05rem}
+.hp-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hp-ring circle{fill:none;stroke-width:4}
+.hp-ring-bg{stroke:color-mix(in srgb,var(--text) 10%,transparent)}
+.hp-ring-fg{stroke:var(--accent);stroke-linecap:round;animation:ring-fill 1.1s .2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ring-fill{to{stroke-dashoffset:var(--to)}}
+.reduce-motion :is(.hp-flame .ti,.brand-flame.bump .ti,.brand-mark.bump){animation:none}
+.reduce-motion .hp-ring-fg{animation:none;stroke-dashoffset:var(--to)}
+
+/* ========== 16. Kinder empty states on You ========== */
+.stat small{line-height:1.25}
+.stat .stat-sub{font-size:.7rem;opacity:.8}
+.bp-empty .bar>div{width:var(--ghost)!important;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--text) 10%,transparent) 0 6px,transparent 6px 12px)!important;animation:none!important}
+.bp-empty .bp-val,.bp-empty .bp-n{opacity:.5}
+.bp-unlock{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.6rem;padding:.55rem;border-radius:12px;border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--border));color:var(--accent-text,var(--accent));font-weight:650;font-size:.88rem;text-decoration:none}
+.boss-ghosts{display:flex;gap:.5rem;margin:.2rem 0 .5rem}
+.boss-ghost{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--hue,var(--accent)) 45%,var(--border));color:color-mix(in srgb,var(--hue,var(--accent)) 50%,var(--muted));font-size:1.3rem;opacity:.55}
+
+/* ========== 17. One checkbox: a round tick in the accent colour that pops when checked ========== */
+:is(.tick,.vp-awake,.explain-pt) input[type=checkbox]{appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;flex:none;width:22px!important;height:22px!important;margin:0;border-radius:50%;border:2px solid color-mix(in srgb,var(--text) 35%,transparent);background:transparent;cursor:pointer;transition:background .18s,border-color .18s}
+:is(.tick,.vp-awake,.explain-pt) input[type=checkbox]::after{content:"";width:6px;height:11px;margin-top:-2px;border:solid var(--on-accent,#fff);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+:is(.tick,.vp-awake,.explain-pt) input[type=checkbox]:checked{background:var(--good);border-color:var(--good);animation:tick-pop .35s cubic-bezier(.2,1.4,.4,1)}
+:is(.tick,.vp-awake,.explain-pt) input[type=checkbox]:checked::after{transform:rotate(45deg) scale(1)}
+:is(.tick,.vp-awake,.explain-pt) input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes tick-pop{40%{transform:scale(1.22)}}
+.splash-music input[type=checkbox]:checked,.vp-awake input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.reduce-motion :is(.tick,.vp-awake,.explain-pt) input:checked{animation:none}
+
+/* ========== 18. The welcome screen shows off the looks ========== */
+.splash-looks-t{margin:-.2rem 0 -.4rem;animation:rise .7s .85s both}
+.splash-looks{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;animation:rise .7s .9s both}
+.splash-look{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.3rem;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--muted);font:inherit;font-size:.72rem;font-weight:650;cursor:pointer;min-width:58px}
+.splash-look .look-sw{width:52px;height:36px!important;border-radius:10px!important}
+.splash-look .look-sw::after{right:5px;bottom:5px;width:16px;height:6px}
+.splash-look.on{border-color:var(--accent);color:var(--text);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.splash-look.on .look-sw{box-shadow:0 0 0 2px var(--accent)}

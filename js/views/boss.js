@@ -349,7 +349,9 @@ export function trophyBadges() {
     const won = ts.filter(t => B()[t.id]?.won);
     if (!won.length) {
       const ready = ts.filter(t => bossStatus(t.id, t).unlocked).length;
-      body.replaceChildren(h('p', { class: 'muted small' }, ready ? `${ready} boss${ready > 1 ? 'es are' : ' is'} ready for you. ` : 'No trophies yet. Finish most of a track to face its boss. ', h('a', { href: '#/boss' }, 'See the bosses')));
+      // Empty shelf: greyed trophy shapes waiting to be won, so the goal is visible.
+      body.replaceChildren(h('div', { class: 'boss-ghosts', 'aria-hidden': 'true' }, ts.slice(0, 5).map(t => h('span', { class: 'boss-ghost', style: { '--hue': hueOf(t) } }, icon('trophy')))),
+        h('p', { class: 'muted small' }, ready ? `${ready} boss${ready > 1 ? 'es are' : ' is'} ready for you. ` : 'No trophies yet. Finish most of a track to face its boss. ', h('a', { href: '#/boss' }, 'See the bosses')));
       return;
     }
     body.replaceChildren(...won.map(t => {

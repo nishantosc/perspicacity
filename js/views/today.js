@@ -8,6 +8,21 @@ import { listenBar } from '../listen.js';
 import { sfx, confetti } from '../fx.js';
 import * as G from '../game.js';
 
+// Streak and level as things you can see grow: a flame that gets bigger and warmer with the streak,
+// and a ring that fills with XP towards the next level.
+function heroPulse(lv, streak) {
+  const R = 22, L = 2 * Math.PI * R, f = lv.into / lv.need;
+  const ring = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  ring.setAttribute('viewBox', '0 0 52 52'); ring.setAttribute('class', 'hp-ring'); ring.setAttribute('aria-hidden', 'true');
+  ring.innerHTML = `<circle cx="26" cy="26" r="${R}" class="hp-ring-bg"/><circle cx="26" cy="26" r="${R}" class="hp-ring-fg" stroke-dasharray="${L}" stroke-dashoffset="${L}" style="--to:${L * (1 - f)}"/>`;
+  return h('div', { class: 'hero-pulse' },
+    h('div', { class: 'hp-item hp-streak' + (streak ? '' : ' cold'), title: 'Days in a row', style: { '--heat': String(Math.min(1, streak / 30)) } },
+      h('span', { class: 'hp-flame' }, icon('flame')), h('span', { class: 'hp-txt' }, h('b', {}, String(streak)), h('small', {}, 'day streak'))),
+    h('div', { class: 'hp-item hp-level', title: `${lv.into} / ${lv.need} XP to the next level` },
+      h('span', { class: 'hp-ring-wrap' }, ring, h('b', {}, String(lv.lvl))),
+      h('span', { class: 'hp-txt' }, h('b', {}, `Level ${lv.lvl}`), h('small', {}, `${lv.need - lv.into} XP to level ${lv.lvl + 1}`))));
+}
+
 export async function todayView(root) {
   const s = store.get();
   const lv = store.level();
@@ -22,10 +37,7 @@ export async function todayView(root) {
   root.append(main, aside);
   aside.append(h('section', { class: 'hero' },
     h('div', {}, h('p', { class: 'muted small' }, new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })), h('h1', {}, greet)),
-    h('div', { class: 'row' },
-      h('span', { class: 'chip', title: 'Days in a row' }, icon('flame'), `${streak}-day streak`),
-      h('span', { class: 'chip', title: 'Level' }, icon('star'), `Level ${lv.lvl}`)),
-    h('div', { class: 'bar', title: `${lv.into} / ${lv.need} XP to next level` }, h('div', { style: { width: `${Math.round(100 * lv.into / lv.need)}%` } }))));
+    heroPulse(lv, streak)));
 
   try { // Recap cards: daily, 3-day and weekly, one at a time, dismissible
     const R = await import('../recap.js');

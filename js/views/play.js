@@ -404,14 +404,17 @@ export async function learnView(root) {
   const [papers, cases, tracks, toys] = await Promise.all([C.papers(), C.investigations(), C.tracks(), C.playground()]);
   const pd = papers.filter(p => store.isDone('paper:' + p.id)).length, cd = cases.filter(x => store.isDone('inv:' + x.id)).length;
   root.append(h('h1', {}, 'Learn'), h('p', { class: 'muted' }, 'Everything in one place. Pick a door.'));
+  // Each door has its own colour, a large faded icon as art, and a progress ring where there is something to finish.
   const doors = [
-    ['#/papers', 'file-text', 'Landmark papers', `${pd} of ${papers.length} read`, 'The ideas that built computing, each with a story and often a demo.'],
-    ['#/cases', 'search', 'Investigations', `${cd} of ${cases.length} solved`, 'Real disasters as detective cases. Find the root cause.'],
-    ['#/tracks', 'route', 'Tracks', `${tracks.length} fields`, 'Day-by-day video journeys through each field.'],
-    ['#/play', 'hand-click', 'Playground', `${toys.length} toys`, 'Interactive toys and arcade games.'],
-    ['#/library', 'books', 'Library', 'Books, podcasts, blogs', 'Hand-picked, story-driven and worth your time.'],
-    ['#/timeline', 'timeline', 'Timeline', 'From 1936 to now', 'The history of computing, plus an ordering game.'],
+    ['#/papers', 'file-text', 'Landmark papers', `${pd} of ${papers.length} read`, 'The ideas that built computing, each with a story and often a demo.', '#6366f1', pd / (papers.length || 1)],
+    ['#/cases', 'search', 'Investigations', `${cd} of ${cases.length} solved`, 'Real disasters as detective cases. Find the root cause.', '#e11d48', cd / (cases.length || 1)],
+    ['#/tracks', 'route', 'Tracks', `${tracks.length} fields`, 'Day-by-day video journeys through each field.', '#0d9488'],
+    ['#/play', 'hand-click', 'Playground', `${toys.length} toys`, 'Interactive toys and arcade games.', '#d97706'],
+    ['#/library', 'books', 'Library', 'Books, podcasts, blogs', 'Hand-picked, story-driven and worth your time.', '#7c3aed'],
+    ['#/timeline', 'timeline', 'Timeline', 'From 1936 to now', 'The history of computing, plus an ordering game.', '#0284c7'],
   ];
-  root.append(h('div', { class: 'grid2' }, doors.map(([href, ic, t, meta, d]) => h('a', { class: 'card tile door', href },
-    h('div', { class: 'door-ico' }, icon(ic)), h('h3', {}, t), h('p', { class: 'small accent' }, meta), h('p', { class: 'muted small' }, d)))));
+  const ring = f => { const r = 17, L = 2 * Math.PI * r; const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 40 40'); svg.setAttribute('class', 'door-ring'); svg.innerHTML = `<circle cx="20" cy="20" r="${r}" class="door-ring-bg"/><circle cx="20" cy="20" r="${r}" class="door-ring-fg" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - Math.min(1, f))}"/>`; return svg; };
+  root.append(h('div', { class: 'grid2 doors' }, doors.map(([href, ic, t, meta, d, hue, f]) => h('a', { class: 'card tile door', href, style: { '--door': hue } },
+    h('span', { class: 'door-art', 'aria-hidden': 'true' }, icon(ic)),
+    h('div', { class: 'door-head' }, h('div', { class: 'door-ico' }, icon(ic), f != null ? ring(f) : null)), h('h3', {}, t), h('p', { class: 'small door-meta' }, meta), h('p', { class: 'muted small' }, d)))));
 }

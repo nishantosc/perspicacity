@@ -49,14 +49,17 @@ export function profileCard() {
   const rows = Object.entries(SKILLS).map(([k, s]) => {
     const { now, before, n } = p[k], diff = now != null && before != null ? now - before : null;
     return h('div', { class: 'bp-row' }, h('span', { class: 'bp-name' }, icon(s.icon), s.name),
-      h('div', { class: 'bar' }, h('div', { style: { width: `${now ?? 0}%` } })),
+      h('div', { class: 'bar' }, h('div', { style: { width: `${now ?? 0}%`, '--ghost': `${[62, 48, 74, 40, 56][Object.keys(SKILLS).indexOf(k) % 5]}%` } })),
       h('span', { class: 'bp-val' }, now == null ? '–' : String(now), diff ? h('em', { class: diff > 0 ? 'good' : 'muted' }, ` ${diff > 0 ? '+' : ''}${diff}`) : null),
       h('span', { class: 'muted tiny bp-n' }, n ? `${n} game${n > 1 ? 's' : ''}` : 'not yet'));
   });
-  return h('section', { class: 'card brain-profile' },
+  // Before any games, faint sample bars show what will appear, with a nudge to play one.
+  const empty = Object.values(p).every(x => !x.n);
+  return h('section', { class: 'card brain-profile' + (empty ? ' bp-empty' : '') },
     h('div', { class: 'row between' }, h('h2', {}, icon('chart-radar'), ' Brain profile'), h('a', { class: 'btn small', href: '#/brain' }, icon('puzzle'), 'Brain gym')),
     h('p', { class: 'muted small' }, 'Your recent average in each skill (last five games, out of 100), with the change from the five before. It shows how you are doing at these games, not an IQ score.'),
-    ...rows);
+    ...rows,
+    empty ? h('a', { class: 'bp-unlock', href: '#/brain' }, icon('lock-open'), 'Play one game to fill these in') : null);
 }
 
 // ---------- Games list ----------

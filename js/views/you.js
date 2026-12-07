@@ -24,7 +24,7 @@ export async function youView(root) {
   root.append(h('h1', {}, 'Your map'), h('p', { class: 'muted' }, `${rankTitle(lv.lvl)} · ${skyLabel().toLowerCase()} sky`),
     h('div', { class: 'stats3' },
       h('div', { class: 'stat' }, h('span', {}, String(lv.lvl)), h('small', {}, 'level')),
-      h('div', { class: 'stat' }, h('span', {}, String(store.streak())), h('small', {}, `streak (best ${store.bestStreak()})${store.freezes() ? ` · ${store.freezes()} freeze${store.freezes() > 1 ? 's' : ''}` : ''}`)),
+      h('div', { class: 'stat', title: `Best: ${store.bestStreak()} days${store.freezes() ? ` · ${store.freezes()} streak freeze${store.freezes() > 1 ? 's' : ''}` : ''}` }, h('span', {}, String(store.streak())), h('small', {}, 'streak'), h('small', { class: 'stat-sub' }, `best ${store.bestStreak()}${store.freezes() ? ` · ${store.freezes()}❄` : ''}`)),
       h('div', { class: 'stat' }, h('span', {}, String(lv.xp)), h('small', {}, 'XP'))));
 
   root.append((await import('./brain.js')).profileCard());

@@ -7,7 +7,7 @@ import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import * as B from './bits.js';
 import { openLightbox } from '../lightbox.js';
-import { readText, stopSpeaking } from '../listen.js';
+import { readText, stopSpeaking, prefetchSpeech } from '../listen.js';
 import { contentText } from '../readaloud.js';
 import { voiceChip, openVoicePicker } from '../voicepick.js';
 import { openGeminiSheet } from '../ai.js';
@@ -128,6 +128,12 @@ export async function reelsView(root) {
   const undoPill = h('button', { class: 'rl-undo', hidden: true, onclick: () => undoFinish() }, icon('arrow-back-up'), 'Undo');
   const soundChip = h('button', { class: 'rl-sound-chip', hidden: true, onclick: () => toggleSound() }, icon('volume'), 'Tap for sound');
   const live = h('div', { class: 'rl-sr', 'aria-live': 'polite' });
+  // Today's goal as a row of dashes along the top edge, filling as cards are finished.
+  const dashes = h('div', { class: 'rl-dashes', 'aria-hidden': 'true' });
+  // After a few seconds on a card, a small pill names what comes next.
+  const upNext = h('div', { class: 'rl-upnext', 'aria-hidden': 'true' });
+  // First visit: a swipe hint in the middle of the card, clear of the caption and its buttons.
+  const swipeHint = h('div', { class: 'rl-hint', hidden: true, 'aria-hidden': 'true' }, icon('hand-finger'), h('span', {}, 'Swipe up'));
   const rb = (ic, label, fn, key) => h('button', { class: 'rl-rb', 'aria-label': label + (key ? ` (${key})` : ''), title: label + (key ? ` (${key})` : ''), onclick: fn }, icon(ic), h('span', {}, label));
   const gotB = rb('circle-check', 'Got it', () => gotIt(), 'G');
   gotB.classList.add('rl-got');
@@ -141,7 +147,7 @@ export async function reelsView(root) {
   const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, saveB, listenB, askB, shareB, moreB);
   const navB = (ic, label, keys, fn) => h('div', { class: 'rl-navi' }, h('button', { class: 'rl-nb', 'aria-label': label, title: label, onclick: fn }, icon(ic)), h('span', { class: 'rl-keys' }, ...keys.map(k => h('kbd', {}, k))));
   const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['A', 'autoplay'], ['S', 'save'], ['M', 'video sound'], ['V', 'read aloud'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
-  const frame = h('div', { class: 'rl-frame' }, stage, strip, top, cats, hud, splash, undoPill, soundChip, rail, nav);
+  const frame = h('div', { class: 'rl-frame' }, stage, strip, dashes, top, cats, hud, splash, undoPill, soundChip, upNext, swipeHint, rail, nav);
   const backdrop = h('div', { class: 'rl-backdrop', 'aria-hidden': 'true' });
   const holder = h('div', { class: 'rl-holder', hidden: true }); // Bits cards opened in the reader live here
   const wrap = h('div', { class: 'reels', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Reels. Swipe up or press the down arrow for the next card.' }, backdrop, frame, live, holder);
@@ -243,6 +249,16 @@ export async function reelsView(root) {
     if (!seq.slice(pos, pos + 3).some(stops)) ctl(pos + 3); // built in memory, images decoding
     for (let k = pos + 1; k <= pos + 5 && k < seq.length + 3; k++) { const e = ensure(k); if (e?.t === 'bit' && e.b.type === 'wiki') B.wikiSummary(e.b.w.t); }
     prune();
+    voiceAhead();
+  }
+  // Studio voices take a moment to make. While read aloud is on, fetch the next cards' speech in the
+  // background so each one starts the moment it opens (the device voice needs no warm-up).
+  function voiceAhead() {
+    if (voiceMode() !== 'on') return;
+    [[pos + 1, 2], [pos + 2, 1]].forEach(([k, n]) => {
+      const c = built.get(seq[k]);
+      if (voiceFits(c)) prefetchSpeech(contentText(c.el), n);
+    });
   }
 
   function build(e, i) {
@@ -635,7 +651,7 @@ export async function reelsView(root) {
   const jump = () => { stage.scrollTop = pos * H(); lastH = H(); };
   function setPos(i) {
     if (i === pos || i < 0 || !cells[i]) return;
-    stopListen(); clearTimeout(seenT); clearTimeout(gotT);
+    stopListen(); clearTimeout(seenT); clearTimeout(gotT); clearTimeout(upT); upNext.classList.remove('on');
     if (slots.cur) slots.cur.el.style.transform = '';
     pos = i; layout();
     if (entered && entered !== slots.cur) { entered.leave?.(); entered = null; }
@@ -686,6 +702,7 @@ export async function reelsView(root) {
     paintBackdrop(c); drawRail(); paintRing(c); fitMore(c);
     live.textContent = c.el.getAttribute('aria-label') || '';
     readDone = null; autoSpeak(c);
+    drawUpNext(); if (pos > 0) hideHint();
     maybeRemind();
   }
   // "Read" only shows when the caption text is longer than the lines it has.
@@ -924,7 +941,7 @@ export async function reelsView(root) {
   function toggleVoice() {
     const next = voiceMode() === 'on' ? 'muted' : 'on';
     setRS('readAloud', next); drawVoice(); sfx.tap(); buzz(8);
-    if (next === 'on') { toast('Reading every card aloud. Tap the speaker to mute.'); if (voiceFits(slots.cur) && !listening) speak(slots.cur); }
+    if (next === 'on') { toast('Reading every card aloud. Tap the speaker to mute.'); if (voiceFits(slots.cur) && !listening) speak(slots.cur); voiceAhead(); }
     else { stopListen(); toast('Read aloud muted'); }
   }
   function autoSpeak(c) { if (voiceMode() === 'on' && voiceFits(c) && !listening) speak(c); }
@@ -1109,7 +1126,27 @@ export async function reelsView(root) {
   // Only a real size change re-aligns the feed (phones fire resize while their toolbars move; that must never stop a scroll).
   const onResize = () => { if (Math.abs(H() - lastH) > 1) { lastH = H(); stage.scrollTop = pos * lastH; } };
   addEventListener('resize', onResize);
-  const offStore = store.onChange(() => { if (alive) { drawRail(); countCats(); } });
+  const offStore = store.onChange(() => { if (alive) { drawRail(); countCats(); drawDashes(); } });
+
+  function drawDashes() {
+    const g = Math.max(1, Math.min(30, B.goalOf())), n = (store.get().bitsDone || {})[todayKey()] || 0;
+    if (dashes.childElementCount !== g) dashes.replaceChildren(...Array.from({ length: g }, () => h('i')));
+    [...dashes.children].forEach((d, i) => { const on = i < n; if (on && !d.classList.contains('on') && dashes.dataset.n && i >= +dashes.dataset.n) d.classList.add('pop'); d.classList.toggle('on', on); });
+    dashes.dataset.n = String(n); dashes.classList.toggle('full', n >= g);
+  }
+  let upT = 0;
+  function drawUpNext() {
+    clearTimeout(upT); upNext.classList.remove('on');
+    const n = slots.next; if (!n || n.e.t === 'load') return;
+    const label = n.title || n.label; if (!label) return;
+    upT = setTimeout(() => {
+      if (!alive || slots.next !== n) return;
+      upNext.replaceChildren(icon('chevron-up'), h('span', {}, 'Up next · ' + label));
+      if (n.b) upNext.style.setProperty('--hue', n.el.style.getPropertyValue('--hue') || 'var(--accent)');
+      upNext.classList.add('on');
+    }, 4500);
+  }
+  function hideHint() { if (!swipeHint.hidden) { swipeHint.classList.add('out'); setTimeout(() => { swipeHint.hidden = true; }, 300); } }
 
   // ----- Exit -----
   function exit() {
@@ -1119,7 +1156,7 @@ export async function reelsView(root) {
   }
 
   // ----- Boot -----
-  drawMood(); drawCats(); drawAuto(); drawVoice();
+  drawMood(); drawCats(); drawAuto(); drawVoice(); drawDashes();
   if (resumed && resumed.gen && resumed.seq?.length) {
     layout(); jump(); enterNow(); prepareAhead();
   } else {
@@ -1130,7 +1167,11 @@ export async function reelsView(root) {
       all = pool.slice(); all.forEach(b => byId.set(b.id, b));
       start(false); countCats();
     } catch (err) { console.error(err); toast('Reels could not load. Check your connection.'); }
-    if (!localStorage.getItem('pp.reelsTip')) { localStorage.setItem('pp.reelsTip', '1'); setTimeout(() => alive && toast(matchMedia('(pointer: coarse)').matches ? 'Swipe up for the next card. Double-tap to save.' : '↓ or Space for the next card, S to save, Esc to leave'), 900); }
+    if (!localStorage.getItem('pp.reelsTip')) {
+      localStorage.setItem('pp.reelsTip', '1');
+      if (matchMedia('(pointer: coarse)').matches) { setTimeout(() => { if (alive && pos === 0) { swipeHint.hidden = false; setTimeout(hideHint, 5000); } }, 900); setTimeout(() => alive && toast('Double-tap a card to save it'), 7000); }
+      else setTimeout(() => alive && toast('↓ or Space for the next card, S to save, Esc to leave'), 900);
+    }
   }
   // Today's Wikipedia picks and On this day arrive from the network; they join the queue when ready.
   B.extras().then(xs => {
@@ -1147,7 +1188,7 @@ export async function reelsView(root) {
     alive = false;
     saveSession();
     resume = { all, gen, seq, pos, from, t: Date.now(), out: outbound, cat };
-    cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(aheadT); clearTimeout(aimT); clearTimeout(splashT); clearTimeout(gotT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT);
+    cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(aheadT); clearTimeout(aimT); clearTimeout(splashT); clearTimeout(gotT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT); clearTimeout(upT);
     removeEventListener('message', onMessage); removeEventListener('keydown', onKey, true);
     removeEventListener('pointermove', onMove); removeEventListener('pointerup', onFrameUp); removeEventListener('pointercancel', onFrameUp); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
     removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); offStore();
