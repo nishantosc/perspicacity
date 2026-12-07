@@ -9,10 +9,12 @@ import * as B from './bits.js';
 import { openLightbox } from '../lightbox.js';
 import { readText, stopSpeaking } from '../listen.js';
 import { contentText } from '../readaloud.js';
+import { voiceChip, openVoicePicker } from '../voicepick.js';
 import { openGeminiSheet } from '../ai.js';
 
 // ---------- Settings (settings.reels) ----------
-const RDEF = { sound: 'muted', swipeSound: false, reminder: 0, checkpoints: true, autoScroll: false };
+// readAloud: 'off' (no voice, button hidden) | 'on' (every card is read aloud as it opens) | 'muted' (button shown, silent)
+const RDEF = { sound: 'muted', swipeSound: false, reminder: 0, checkpoints: true, autoScroll: false, readAloud: 'muted' };
 const RS = () => ({ ...RDEF, ...(store.get().settings.reels || {}) });
 const setRS = (k, v) => store.update(s => { s.settings.reels = { ...(s.settings.reels || {}), [k]: v }; });
 const reduced = () => !!store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -117,7 +119,9 @@ export async function reelsView(root) {
   const closeBtn = h('button', { class: 'rl-x', 'aria-label': 'Close Reels (Esc)', title: 'Close (Esc)', onclick: () => exit() }, icon('x'));
   const autoB = h('button', { class: 'rl-x rl-auto', 'aria-pressed': 'false', 'aria-label': 'Autoplay (A)', title: 'Autoplay: moves to the next card by itself (A)', onclick: () => toggleAuto() }, icon('player-track-next'));
   const topicsB = h('button', { class: 'rl-x rl-topics-b', 'aria-label': 'Topics', title: 'Topics', 'aria-haspopup': 'dialog', onclick: () => openTopics() }, icon('filter'));
-  const top = h('div', { class: 'rl-top' }, closeBtn, moodBtn, h('span', { class: 'rl-grow' }), autoB, topicsB);
+  const voiceB = h('button', { class: 'rl-x rl-voice', 'aria-pressed': 'false', 'aria-label': 'Read every card aloud (V)', title: 'Read every card aloud (V)', onclick: () => toggleVoice() }, icon('volume-off'));
+  const voiceP = voiceChip({ cls: 'rl-x rl-voicepick', compact: true });
+  const top = h('div', { class: 'rl-top' }, closeBtn, moodBtn, h('span', { class: 'rl-grow' }), voiceP, voiceB, autoB, topicsB);
   const cats = h('div', { class: 'rl-cats', role: 'tablist', 'aria-label': 'What to show' });
   const hud = h('div', { class: 'rl-hud', hidden: true, 'aria-live': 'polite', title: 'Answers in a row' }, icon('flame'), h('b', {}, '0'));
   const splash = h('div', { class: 'rl-splash', hidden: true, 'aria-hidden': 'true' });
@@ -129,13 +133,14 @@ export async function reelsView(root) {
   gotB.classList.add('rl-got');
   const saveB = rb('bookmark', 'Save', () => toggleSave(), 'S');
   const listenB = rb('volume', 'Listen', () => toggleListen(), 'L');
+  listenB.addEventListener('contextmenu', e => { e.preventDefault(); openVoicePicker(); });
   const askB = rb('sparkles', 'Ask', () => ask());
   const shareB = rb('share', 'Share', () => share());
   const moreB = rb('dots', 'More', () => openMore());
   moreB.setAttribute('aria-haspopup', 'dialog');
   const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, saveB, listenB, askB, shareB, moreB);
   const navB = (ic, label, keys, fn) => h('div', { class: 'rl-navi' }, h('button', { class: 'rl-nb', 'aria-label': label, title: label, onclick: fn }, icon(ic)), h('span', { class: 'rl-keys' }, ...keys.map(k => h('kbd', {}, k))));
-  const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['A', 'autoplay'], ['S', 'save'], ['M', 'mute'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
+  const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['A', 'autoplay'], ['S', 'save'], ['M', 'video sound'], ['V', 'read aloud'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
   const frame = h('div', { class: 'rl-frame' }, stage, strip, top, cats, hud, splash, undoPill, soundChip, rail, nav);
   const backdrop = h('div', { class: 'rl-backdrop', 'aria-hidden': 'true' });
   const holder = h('div', { class: 'rl-holder', hidden: true }); // Bits cards opened in the reader live here
@@ -680,6 +685,7 @@ export async function reelsView(root) {
     else if (c.e.t !== 'load') seenT = setTimeout(() => { if (slots.cur === c) sess.cards++; }, 1500);
     paintBackdrop(c); drawRail(); paintRing(c); fitMore(c);
     live.textContent = c.el.getAttribute('aria-label') || '';
+    readDone = null; autoSpeak(c);
     maybeRemind();
   }
   // "Read" only shows when the caption text is longer than the lines it has.
@@ -866,7 +872,8 @@ export async function reelsView(root) {
     else if (k === 'l' || k === 'L') { stop(); toggleListen(); }
     else if (k === 'Enter' && !onBtn) { stop(); openCurrent(); }
     else if (k === 'Escape') { stop(); exit(); }
-    else if (k === 'r' || k === 'R' || k === 'v' || k === 'V') e.stopPropagation(); // keep the app's global shortcuts out of Reels
+    else if (k === 'v' || k === 'V') { stop(); toggleVoice(); }
+    else if (k === 'r' || k === 'R') e.stopPropagation(); // keep the app's global shortcuts out of Reels
   };
   addEventListener('keydown', onKey, true);
 
@@ -891,15 +898,36 @@ export async function reelsView(root) {
     if (on && !reduced()) saveB.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' });
     if (on) toast('Saved'); else { const was = b; toast('Removed from saved', { undo: () => { store.update(x => { (x.savedBits ||= {})[was.id] = todayKey(); }); drawRail(); } }); }
   }
-  let listening = false;
+  let listening = false, readDone = null;
   function stopListen() { if (listening) { stopSpeaking(); listening = false; listenB.classList.remove('on'); } }
   function toggleListen() {
     const c = slots.cur; if (!c?.b) return;
     if (listening) { stopListen(); return; }
-    const text = contentText(c.el); if (!text.trim()) return;
-    listening = true; listenB.classList.add('on');
-    readText(text, { onEnd: () => { listening = false; listenB.classList.remove('on'); } });
+    speak(c);
   }
+  function speak(c) {
+    const text = contentText(c.el); if (!text.trim()) return false;
+    listening = true; listenB.classList.add('on'); readDone = null;
+    readText(text, { onEnd: () => { if (slots.cur !== c) return; listening = false; listenB.classList.remove('on'); readDone = c; } });
+    return true;
+  }
+  // Read aloud, like sound on a reel: when it is on, every card is read to you as it opens (videos play their own sound).
+  // The speaker button in the top bar (or V) mutes and unmutes it; Settings can also hide it.
+  const voiceMode = () => RS().readAloud;
+  const voiceFits = c => !!c?.b && c.b.type !== 'video' && !['load', 'empty', 'game', 'tdrop', 'daily', 'calm', 'check'].includes(c.e.t);
+  function drawVoice() {
+    const m = voiceMode();
+    voiceB.hidden = m === 'off'; voiceP.hidden = m === 'off';
+    voiceB.classList.toggle('on', m === 'on'); voiceB.setAttribute('aria-pressed', String(m === 'on'));
+    voiceB.replaceChildren(icon(m === 'on' ? 'volume' : 'volume-off'));
+  }
+  function toggleVoice() {
+    const next = voiceMode() === 'on' ? 'muted' : 'on';
+    setRS('readAloud', next); drawVoice(); sfx.tap(); buzz(8);
+    if (next === 'on') { toast('Reading every card aloud. Tap the speaker to mute.'); if (voiceFits(slots.cur) && !listening) speak(slots.cur); }
+    else { stopListen(); toast('Read aloud muted'); }
+  }
+  function autoSpeak(c) { if (voiceMode() === 'on' && voiceFits(c) && !listening) speak(c); }
   function ask() { const c = slots.cur; if (!c?.b) return; openGeminiSheet(() => contentText(c.el), 'Ask Gemini'); }
   async function share() {
     const c = slots.cur; if (!c?.b) return;
@@ -1037,7 +1065,11 @@ export async function reelsView(root) {
     if (!stopped) { c.elapsed += dt; if (c.e.t !== 'load') sess.secs += dt; }
     let p = c.progress ? c.progress() : 0;
     if (autoOn && !stopped && !P && seq[pos]?.t !== 'load' && seq[pos]?.t !== 'empty' && c.e.t !== 'game' && c.e.t !== 'tdrop' && c.e.t !== 'daily') {
-      const need = autoSecs(c), q = c.progress && c.b?.type === 'video' ? Math.max(c.progress(), c.elapsed / need) : c.elapsed / need;
+      const need = autoSecs(c);
+      let q = c.progress && c.b?.type === 'video' ? Math.max(c.progress(), c.elapsed / need) : c.elapsed / need;
+      // While a card is being read aloud, autoplay waits for the voice, then moves on a moment after it ends.
+      if (listening) q = Math.min(q, 0.97);
+      else if (readDone === c) { c.elapsed = Math.max(c.elapsed, need - 1.2); readDone = null; q = c.elapsed / need; }
       p = Math.min(1, q);
       if (q >= 1 && aim == null && cells[pos + 1]) { c.elapsed = 0; go(1); }
     }
@@ -1084,7 +1116,7 @@ export async function reelsView(root) {
   }
 
   // ----- Boot -----
-  drawMood(); drawCats(); drawAuto();
+  drawMood(); drawCats(); drawAuto(); drawVoice();
   if (resumed && resumed.gen && resumed.seq?.length) {
     layout(); jump(); enterNow(); prepareAhead();
   } else {
@@ -1134,6 +1166,8 @@ export function reelsSettings() {
   return h('section', { class: 'card stack settings reels-settings' }, h('h2', {}, 'Reels'),
     row('Start the app in', 'What opens when you launch Perspicacity', sel('Start the app in', s.startIn || 'today', [['today', 'Today'], ['bits', 'Bits'], ['reels', 'Reels']], v => store.update(x => { x.settings.startIn = v; }))),
     row('Video sound', 'Videos play muted until you tap for sound', sel('Video sound', r.sound, [['muted', 'Start muted'], ['remember', 'Remember my choice']], v => setRS('sound', v))),
+    row('Read aloud', 'Reads each card to you as it opens, like sound on a reel. The speaker in the Reels top bar (or V) mutes it.', sel('Read aloud', r.readAloud, [['on', 'Read every card aloud'], ['muted', 'Muted (tap the speaker to hear)'], ['off', 'Off (hide the speaker)']], v => setRS('readAloud', v))),
+    row('Reading voice', 'Studio (Gemini) or device voice, used by every read-aloud button', voiceChip({ cls: 'btn small' })),
     row('Swipe sound', 'A soft tick for each card (needs Sounds on)', cb('Swipe sound', r.swipeSound, v => setRS('swipeSound', v))),
     row('Session reminder', 'A calm “that’s a good session” card after a while', sel('Session reminder', r.reminder, [[0, 'Off'], [10, '10 min'], [20, '20 min'], [30, '30 min']], v => setRS('reminder', +v))),
     row('Checkpoint cards', 'Every 10 cards, a look at what you learned today', cb('Checkpoint cards', r.checkpoints, v => setRS('checkpoints', v))));

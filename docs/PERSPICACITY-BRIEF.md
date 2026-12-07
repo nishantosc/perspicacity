@@ -55,7 +55,9 @@ Curious teenage founder of a deep-tech startup, very strong memory, fast typist.
 
 **Ask Gemini (the tutor):** on every card: explain simpler, deep dive (a full article), latest developments, quiz me, why it matters, go deeper, go sideways. Choose reply length, continue any answer in a full chat with memory, copy or listen. It automatically tries other models if one is busy. The key stays on the owner's device only.
 
-**Read aloud:** a natural Gemini voice (device voice as fallback) that reads **only the content**, with a mini-player for pause, speed and stop on any page.
+**Read aloud:** a natural Gemini voice (device voice as fallback) that reads **only the content**, with a mini-player for pause, speed and stop on any page. Every read-aloud control (Listen bars, card speakers, the mini-player, Reels, Gemini answers) has a voice chip that opens one **voice picker**: studio voices (Gemini's natural voices, with a Connect prompt if there is no key) and the best voices on the device, with a preview on tap and reading speed. Press and hold (or right-click) any speaker button for the same picker. One choice applies everywhere.
+
+**Reels read aloud:** like sound on a reel. The speaker in the Reels top bar (or V) turns on reading every card aloud as it opens, and mutes it again; autoplay waits for the voice to finish. Settings → Reels → Read aloud: on, muted, or off (hides the speaker).
 
 **Learn, Play, You:** tracks, papers, cases, library, timeline, toys and arcade, recall deck, progress map and settings.
 

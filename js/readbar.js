@@ -1,5 +1,6 @@
 // Floating mini-player: appears whenever something is being read aloud, on any page.
 import { h, icon } from './util.js';
+import { voiceChip } from './voicepick.js';
 import { readerState, pauseReading, resumeReading, stopReading, setReadRate } from './listen.js';
 
 const RATES = [0.8, 1, 1.15, 1.3, 1.5, 1.75];
@@ -10,7 +11,7 @@ export function initReadBar() {
   const toggle = h('button', { class: 'btn small primary', 'aria-label': 'Pause' }, icon('player-pause'));
   const speed = h('button', { class: 'btn small', 'aria-label': 'Reading speed' }, '1×');
   const stop = h('button', { class: 'btn small', 'aria-label': 'Stop reading' }, icon('player-stop'));
-  const bar = h('div', { class: 'rbar', role: 'region', 'aria-label': 'Reading controls' }, icon('volume'), label, toggle, speed, stop);
+  const bar = h('div', { class: 'rbar', role: 'region', 'aria-label': 'Reading controls' }, icon('volume'), label, toggle, speed, voiceChip({ cls: 'btn small', compact: true }), stop);
   const draw = () => {
     const s = readerState();
     bar.classList.toggle('on', s.active);

@@ -2,6 +2,7 @@
 // Flow: paste key -> app lists the models your key can use -> picks the most reliable -> keeps trying others if busy.
 import { h, md, toast, icon } from './util.js';
 import { readAloudButton } from './readaloud.js';
+import { voiceChip } from './voicepick.js';
 
 const KEY = 'pp.gemini.key', MODEL = 'pp.gemini.model', MODELS = 'pp.gemini.models', CACHE = 'pp.gemini.cache', LENGTH = 'pp.gemini.length';
 const API = 'https://generativelanguage.googleapis.com/v1beta';
@@ -308,7 +309,7 @@ export function geminiPanel(src, opts = {}) {
   let last = null; // { prompt, answer } so the full chat can continue from here
   const fullBtn = h('button', { class: 'btn small', onclick: () => openGeminiChat(src, last) }, 'Continue in chat');
   const copyBtn = h('button', { class: 'btn small ghost', onclick: () => { navigator.clipboard?.writeText(last?.answer || '').then(() => toast('Copied')); } }, 'Copy');
-  const actions = h('div', { class: 'row gem-actions-row', hidden: true }, readAloudButton(() => last?.answer || '', 'Read this answer aloud'), fullBtn, copyBtn);
+  const actions = h('div', { class: 'row gem-actions-row', hidden: true }, readAloudButton(() => last?.answer || '', 'Read this answer aloud'), voiceChip({ cls: 'btn ghost small', compact: true }), fullBtn, copyBtn);
   // Answers open in the answer reader; the panel keeps a one-line way back to the last one.
   const run = async (prompt, label = 'Your question') => {
     actions.hidden = true;

@@ -1,6 +1,7 @@
 // Listen mode: reads a page's text aloud with the device's built-in voices (Web Speech API).
 import { h, icon, toast } from './util.js';
 import { store } from './store.js';
+import { voiceChip } from './voicepick.js';
 import { geminiSpeak, geminiStop, geminiVoiceReady, geminiPause, geminiResume, setGeminiSpeed } from './gemini-voice.js';
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
@@ -62,7 +63,7 @@ export function listenBar(getRoot, { label = 'Listen', onStart } = {}) {
   const speed = h('button', { class: 'btn small', 'aria-label': 'Reading speed' }, `${rate()}×`);
   const pos = h('span', { class: 'muted small' });
   const help = h('a', { class: 'btn small ghost', href: '#/voice', 'aria-label': 'Voice help and test', title: 'No sound? Run the voice test' }, icon('tool'));
-  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, help, pos);
+  const bar = h('div', { class: 'listen-bar', role: 'region', 'aria-label': 'Read aloud' }, btnPlay, btnBack, btnNext, btnStop, speed, voiceChip({ cls: 'btn small' }), help, pos);
 
   const collect = () => {
     const root = getRoot();
