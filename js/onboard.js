@@ -48,17 +48,39 @@ export async function openTrackSheet(onDone) {
 
 // ---------- First-run welcome ----------
 const HOW = [
-  ['sun', 'Today', 'One short mission a day: a video or two from the best explainers, then a quick check.'],
-  ['bolt', 'Bits & Reels', 'Bite-size facts, flashcards and true stories. Swipe through them like a feed.'],
+  ['sun', 'Today', 'One short mission a day from your track: a video or two from the best explainers, then a quick check.'],
+  ['bolt', 'Bits & Reels', 'Bite-size facts, flashcards, pictures and true stories. Scroll Bits, or swipe Reels like a feed.'],
   ['compass', 'Learn', 'Landmark papers told as stories, and real tech disasters to solve as a detective.'],
-  ['device-gamepad-2', 'Play', 'Hands-on labs, a daily puzzle and quick games that train what you learned.'],
+  ['device-gamepad-2', 'Play', 'Hands-on labs, a daily puzzle and quick brain games that train what you learned.'],
 ];
+const TOOLS = [
+  ['sparkles', 'A tutor on every page', 'Ask Gemini about anything you are reading or watching, even a video. Bring a free Gemini key; it stays on this device.'],
+  ['volume', 'Read to you', 'Any card or page read aloud, in your device voice or a natural studio voice.'],
+  ['repeat', 'Remembers for you', 'Finished cards come back just before you would forget them, so it sticks.'],
+  ['layout-columns', 'Room to think on a laptop', 'Tabs for several pages, and readers, videos and chat side by side.'],
+  ['flame', 'Gentle streaks', 'XP, levels and stars on your map. Miss a day and your plan simply waits.'],
+  ['wifi-off', 'Works offline', 'Install it from your browser and use it like an app, even without a connection.'],
+];
+// Looks that suit this person right now: the time of day, the system's light or dark setting, and the first track's field.
+const FIELD_LOOK = { security: 'terminal', systems: 'blueprint', hardware: 'blueprint', cloud: 'ocean', space: 'nebula', physics: 'nebula', ai: 'neon', robotics: 'neon', biotech: 'forest', health: 'forest', energy: 'ember', history: 'dune', philosophy: 'paper', ideas: 'paper', design: 'studio', math: 'mono', finance: 'obsidian', money: 'obsidian', econ: 'dune', mind: 'aurora', startups: 'ember' };
+async function recommendLooks(trackId) {
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches, hr = new Date().getHours(), night = hr >= 19 || hr < 6;
+  const out = [['sky', 'It changes with the time of day']];
+  if (dark || night) out.push(['obsidian', night ? 'Easy on the eyes tonight' : 'Matches your dark system theme']);
+  else out.push(['paper', 'Best for long reading in daylight']);
+  try {
+    const t = trackId ? await C.track(trackId) : null, f = t && FIELD_LOOK[t.field];
+    if (f && !out.some(x => x[0] === f)) out.push([f, `Fits your ${(FIELDS[t.field]?.name || 'track').toLowerCase()} track`]);
+  } catch { }
+  if (out.length < 3) out.push(dark || night ? ['nebula', 'Calm and dark'] : ['studio', 'Bright and clean']);
+  return out.slice(0, 3);
+}
 
 export function showWelcome() {
   return new Promise(resolve => {
     const s = store.get().settings;
     let step = 0, track = P.pickedTrack(), name = s.name || '';
-    const steps = 4;
+    const steps = 5;
     const dots = h('div', { class: 'ob-dots', 'aria-hidden': 'true' });
     const body = h('div', { class: 'ob-body' });
     const backBtn = h('button', { class: 'btn ghost ob-back', onclick: () => go(step - 1) }, icon('arrow-left'), 'Back');
@@ -79,6 +101,31 @@ export function showWelcome() {
       document.getElementById('main')?.dispatchEvent(new CustomEvent('rerender')); // Today now shows the picked track
     };
 
+    // What is inside, counted from the real content.
+    const inside = () => {
+      const row = h('div', { class: 'ob-stats', 'aria-label': 'What is inside' });
+      Promise.all([C.tracks(), C.papers(), C.investigations(), C.sparks()].map(p => p.catch(() => []))).then(([t, p, x, sp]) => {
+        const stat = (n, label, ic) => n ? h('div', { class: 'ob-stat' }, icon(ic), h('b', {}, String(n)), h('span', {}, label)) : null;
+        row.replaceChildren(...[stat(t.length, 'tracks', 'route'), stat(p.length, 'landmark papers', 'file-text'), stat(x.length, 'investigations', 'fingerprint'), stat(sp.length, 'quick facts', 'bolt'), h('div', { class: 'ob-stat' }, icon('calendar-plus'), h('b', {}, 'Daily'), h('span', {}, 'new reads'))].filter(Boolean));
+      });
+      return row;
+    };
+    // One real spark to try: a fact, then a question about it.
+    const tryOne = () => {
+      const box = h('div', { class: 'ob-try' }, h('p', { class: 'muted small' }, 'Loading a sample…'));
+      C.sparks().then(list => {
+        const pool = list.filter(x => x.q && x.options?.length >= 3 && (x.fact || '').length < 190);
+        const sp = pool[Math.floor(Math.random() * pool.length)]; if (!sp) { box.remove(); return; }
+        const why = h('p', { class: 'ob-try-why small', hidden: true }, sp.why || '');
+        const opts = h('div', { class: 'ob-try-opts' }, sp.options.map((o, i) => h('button', { class: 'btn small', onclick: () => {
+          [...opts.children].forEach((b, j) => { b.disabled = true; b.classList.toggle('right', j === sp.answer); b.classList.toggle('wrong', j === i && i !== sp.answer); });
+          i === sp.answer ? sfx.right?.() : sfx.wrong?.(); why.hidden = !sp.why;
+        } }, o)));
+        box.replaceChildren(h('p', { class: 'ob-try-k' }, icon('bolt'), 'Try one: a spark from Bits'), h('p', { class: 'ob-try-fact' }, sp.fact), h('p', { class: 'ob-try-q' }, sp.q), opts, why);
+      }).catch(() => box.remove());
+      return box;
+    };
+
     const screens = [
       // 1. What this is
       () => {
@@ -91,6 +138,7 @@ export function showWelcome() {
           h('p', { class: 'ob-lead' }, 'A few minutes a day to really understand how technology, science and the world work.'),
           h('ul', { class: 'ob-points' },
             h('li', {}, icon('player-play'), 'Learn from the best videos, stories and papers, picked for you'),
+            h('li', {}, icon('target-arrow'), 'Follow a track, day by day, from AI and security to space and money'),
             h('li', {}, icon('repeat'), 'It brings things back right before you would forget them'),
             h('li', {}, icon('lock'), 'Free and no account needed. Your progress is saved on this device'))),
           nm];
@@ -98,36 +146,46 @@ export function showWelcome() {
       // 2. How it works
       () => [h('h2', { class: 'ob-h' }, 'How it works'), h('p', { class: 'muted ob-sub' }, 'Four doors, one habit. Start with Today; wander anywhere else when you are curious.'),
         h('div', { class: 'ob-how' }, HOW.map(([ic, t, d], i) => h('div', { class: 'ob-how-item', style: { '--i': i } }, h('span', { class: 'ob-how-ico' }, icon(ic)), h('div', {}, h('b', {}, t), h('p', {}, d))))),
-        h('p', { class: 'ob-note' }, icon('flame'), 'Keep a streak, earn XP, light up stars on your map. Miss a day? Your plan simply waits.')],
-      // 3. Pick a track
+        inside()],
+      // 3. Tools, and one sample to try
+      () => [h('h2', { class: 'ob-h' }, 'Built to help it stick'), h('p', { class: 'muted ob-sub' }, 'Small tools that make a few minutes count.'),
+        h('div', { class: 'ob-tools' }, TOOLS.map(([ic, t, d], i) => h('div', { class: 'ob-tool', style: { '--i': i } }, icon(ic), h('div', {}, h('b', {}, t), h('p', {}, d))))),
+        tryOne()],
+      // 4. Pick a track
       () => {
         const holder = h('div', { class: 'ob-tracks' }, h('p', { class: 'muted' }, 'Loading tracks…'));
         trackPicker({ selected: track, onPick: id => { track = id; paint(); } }).then(g => holder.replaceChildren(g));
         return [h('h2', { class: 'ob-h' }, 'What do you want to learn first?'), h('p', { class: 'muted ob-sub' }, 'Each track is a day-by-day path of short videos and checks. You can switch any time.'), holder];
       },
-      // 4. Make it yours
+      // 5. Make it yours: the best looks for this person first, then all the others. A tap tries it on.
       () => {
-        const PICKS = ['sky', 'obsidian', 'paper', 'neon', 'forest', 'studio'];
-        const looks = h('div', { class: 'ob-looks', role: 'radiogroup', 'aria-label': 'Look' });
+        const best = h('div', { class: 'ob-looks ob-best', role: 'radiogroup', 'aria-label': 'Recommended looks' });
+        const rest = h('div', { class: 'ob-looks', role: 'radiogroup', 'aria-label': 'All looks' });
+        const note = h('p', { class: 'ob-look-note muted small', 'aria-live': 'polite' });
+        let recs = [];
+        const btn = (l, why) => h('button', { class: 'splash-look' + (l.id === getLook() ? ' on' : '') + (why ? ' rec' : ''), role: 'radio', 'aria-checked': String(l.id === getLook()), title: l.note,
+          onclick: () => { setLook(l.id); sfx.tap?.(); drawLooks(); } }, h('span', { class: 'look-sw', 'data-sw': l.id, 'aria-hidden': 'true' }), h('span', {}, l.name), why ? h('small', {}, why) : null);
         const drawLooks = () => {
-          const cur = getLook();
-          looks.replaceChildren(...PICKS.map(id => LOOKS.find(l => l.id === id)).filter(Boolean).map(l => h('button', { class: 'splash-look' + (l.id === cur ? ' on' : ''), role: 'radio', 'aria-checked': String(l.id === cur), title: l.note,
-            onclick: () => { setLook(l.id); drawLooks(); } }, h('span', { class: 'look-sw', 'data-sw': l.id, 'aria-hidden': 'true' }), h('span', {}, l.name))));
+          const ids = recs.map(r => r[0]);
+          best.replaceChildren(...recs.map(([id, why]) => LOOKS.find(l => l.id === id)).filter(Boolean).map((l, i) => btn(l, recs[i][1])));
+          rest.replaceChildren(...LOOKS.filter(l => !ids.includes(l.id)).map(l => btn(l)));
+          const cur = LOOKS.find(l => l.id === getLook()); note.textContent = cur ? `${cur.name}: ${cur.note}.` : '';
         };
+        recommendLooks(track).then(r => { recs = r; drawLooks(); });
         drawLooks();
         const t = track ? null : h('p', { class: 'ob-warn small' }, icon('info-circle'), 'No track picked yet. Today will ask you to choose one.');
         const music = h('label', { class: 'tick ob-music' }, h('input', { type: 'checkbox', checked: store.get().settings.music !== false, onchange: e => store.update(st => { st.settings.music = e.target.checked; }) }), 'Play calm music while I learn');
-        return [h('h2', { class: 'ob-h' }, 'Make it yours'), h('p', { class: 'muted ob-sub' }, 'Pick a look. Each one has its own background, type and music, and there are 14 in all under the palette button at the top.'),
-          looks, music, t];
+        return [h('h2', { class: 'ob-h' }, 'Make it yours'), h('p', { class: 'muted ob-sub' }, 'Each look has its own background, type and music. Tap one to try it on; change it any time with the palette button at the top.'),
+          h('p', { class: 'ob-look-h' }, icon('star'), 'Best for you'), best, h('p', { class: 'ob-look-h' }, icon('palette'), 'All looks'), rest, note, music, t];
       },
     ];
 
     function paint() {
       dots.replaceChildren(...Array.from({ length: steps }, (_, i) => h('i', { class: i === step ? 'on' : i < step ? 'done' : '' })));
       backBtn.style.visibility = step ? 'visible' : 'hidden';
-      const last = step === steps - 1;
-      nextBtn.replaceChildren(...(last ? [icon('sparkles'), 'Start learning'] : step === 2 && !track ? ['Pick a track', icon('arrow-right')] : ['Next', icon('arrow-right')]));
-      nextBtn.disabled = step === 2 && !track;
+      const last = step === steps - 1, pick = step === 3;
+      nextBtn.replaceChildren(...(last ? [icon('sparkles'), 'Start learning'] : pick && !track ? ['Pick a track', icon('arrow-right')] : ['Next', icon('arrow-right')]));
+      nextBtn.disabled = pick && !track;
       skip.hidden = last;
     }
     function go(n) {

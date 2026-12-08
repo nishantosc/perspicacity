@@ -16,6 +16,7 @@ import { period } from './fx.js';
 import { startSky, xpPop, levelUp, badgeToast, confetti, sfx } from './fx.js';
 import { initAnswerFx } from './answerfx.js';
 import { initTitleHandoff, titleHandoffIn, initHeaderProgress } from './polish.js';
+import { initTabs } from './tabs.js';
 import { checkBadges, noteTimeOfDay } from './game.js';
 import { initSelection } from './selection.js';
 import { initNotify } from './notify.js';
@@ -181,6 +182,7 @@ try { initNotify(); } catch (e) { console.warn(e); }
 try { initFeel(); } catch (e) { console.warn(e); }
 try { initAnswerFx(); } catch (e) { console.warn(e); }
 try { initTitleHandoff(); initHeaderProgress(); } catch (e) { console.warn(e); }
+try { initTabs(); } catch (e) { console.warn(e); }
 let warnedFull = false;
 addEventListener('storagefull', () => { if (warnedFull) return; warnedFull = true; toast('Your browser storage is full, so progress may not save. Export a backup in Settings.'); });
 

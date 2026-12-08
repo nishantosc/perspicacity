@@ -205,3 +205,167 @@
 /* The morning brief opens in the reader on tap. */
 .brief-open{cursor:pointer}
 @media (hover:hover){.brief-open:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}}
+
+/* ========== Reels: picture cards ==========
+   The whole picture, never cropped, on a blurred copy of itself, with a short caption panel under it.
+   A tap on the picture hides the caption; the top bar turns dark glass so it never washes out. */
+.reels .rl-card.has-full::before{display:none}
+.reels .rl-full{position:absolute;inset:0;z-index:0;background:#0b0b0e;overflow:hidden}
+.reels .rl-full-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(32px) brightness(.48) saturate(1.3)}
+.reels .rl-full .rl-full-img{position:absolute;left:12px;right:12px;width:calc(100% - 24px);top:calc(env(safe-area-inset-top) + 58px);height:calc(100% - 58px - var(--caph,46%));object-fit:contain;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55));transition:top .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1)}
+.reels .rl-card.has-full::after{background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 13%,transparent 50%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.86) 78%,rgba(0,0,0,.94))}
+.reels .rl-t-image .rl-body{flex:0 0 auto}
+.reels .rl-t-image .rl-cap{max-height:44%;gap:.35rem;transition:opacity .25s,transform .3s}
+.reels .rl-t-image .rl-title{font-size:clamp(20px,5.4cqw,25px);line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;text-wrap:pretty}
+.reels .rl-t-image .rl-text{-webkit-line-clamp:2;line-clamp:2;font-size:16px}
+.reels .rl-t-image .rl-img-acts{gap:.2rem 1rem}
+.reels .rl-t-image .rl-img-acts .rl-link{min-height:36px;font-size:15px;background:none;border:0;cursor:pointer;font:inherit;font-weight:650;color:#fff;padding:0}
+.reels .rl-card>.rl-peek{position:absolute!important;z-index:2;top:calc(env(safe-area-inset-top) + 62px);right:12px;width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,10,14,.45);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer}
+.reels .rl-card>.rl-peek .ti{font-size:18px}
+.reels .rl-t-image.cap-off .rl-full-img{top:calc(env(safe-area-inset-top) + 58px);height:calc(100% - 58px - 20px)}
+.reels .rl-t-image.cap-off .rl-cap{opacity:0;transform:translateY(24px);pointer-events:none}
+.reels .rl-t-image.cap-off::after{opacity:.35}
+@media (min-width:768px){.reels .rl-full .rl-full-img{top:60px;height:calc(100% - 60px - var(--caph,46%))}.reels .rl-card>.rl-peek{top:64px}.reels .rl-t-image.cap-off .rl-full-img{top:60px;height:calc(100% - 80px)}}
+/* The top bar over a photo or a video: dark glass, white icons and tabs. */
+.reels.rl-dark .rl-top .rl-x:not(.on){background:rgba(10,10,14,.46);color:#fff;border-color:rgba(255,255,255,.14)}
+.reels.rl-dark .rl-top .rl-cat{color:rgba(255,255,255,.74);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.reels.rl-dark .rl-top .rl-cat.on{color:#fff}
+.reels.rl-dark .rl-top .rl-cat.on::after{background:#fff}
+
+/* ========== Reels top bar: tabs that scroll on a laptop, and the dock ========== */
+.reels .rl-catbox{position:relative;flex:1;min-width:0;display:flex;align-items:center}
+.reels .rl-catarrow{position:absolute;top:50%;z-index:2;transform:translateY(-50%);display:none;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
+.reels .rl-catarrow .ti{font-size:15px}
+.reels .rl-catarrow.l{left:-4px}
+.reels .rl-catarrow.r{right:-4px}
+@media (hover:hover) and (pointer:fine){
+  .reels .rl-catbox.can-l .rl-catarrow.l,.reels .rl-catbox.can-r .rl-catarrow.r{display:grid}
+  .reels .rl-top .rl-cats{cursor:grab;scroll-snap-type:none}
+  .reels .rl-top .rl-cats.dragging{cursor:grabbing}
+}
+.reels .rl-dock{position:absolute;left:8px;top:calc(env(safe-area-inset-top) + 54px);z-index:8;display:grid;grid-template-columns:repeat(4,1fr);gap:.2rem;min-width:270px;padding:.45rem;border-radius:18px;background:color-mix(in srgb,var(--surface) 95%,transparent);border:1px solid var(--rl-edge);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:pop-in .16s ease-out;transform-origin:top left}
+@media (min-width:768px){.reels .rl-dock{top:56px}}
+.reels .rl-dock[hidden]{display:none}
+.reels .rl-dock-i{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.55rem .25rem;border-radius:12px;color:var(--text);text-decoration:none;font-size:.75rem;font-weight:650}
+.reels .rl-dock-i .ti{font-size:22px}
+.reels .rl-dock-i:hover,.reels .rl-dock-i:focus-visible{background:color-mix(in srgb,var(--text) 8%,transparent)}
+.reels .rl-dock-i.on{color:var(--accent-text,var(--accent));background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.reels .rl-top .rl-dock-b.on{background:color-mix(in srgb,var(--accent) 85%,transparent);color:var(--on-accent,var(--bg))}
+
+/* ========== Reels on a desktop: blurred reel, the watcher, and the chat as a third pane ========== */
+.reels .rl-watchb{display:none}
+@media (min-width:1100px) and (min-height:560px){
+  .reels .rl-watchb{display:inline-flex}
+  .reels .rl-stage{transition:filter .35s ease}
+  .reels.rl-side-on .rl-stage{filter:blur(10px) saturate(.75) brightness(.92)}
+  .reels.rl-side-on .rl-frame:hover .rl-stage,.reels.rl-side-on .rl-frame:focus-within .rl-stage{filter:none}
+  body.reels-on{--rl-chatw:clamp(360px,34vw,540px)}
+  .reels .rl-side{transition:left .45s cubic-bezier(.2,.8,.2,1),right .45s cubic-bezier(.2,.8,.2,1),max-width .45s}
+  .reels .rl-frame{transition:left .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .reels.rl-chat-on .rl-frame{left:28px;transform:translateX(calc(-100% - 160px));opacity:0;pointer-events:none}
+  .reels.rl-chat-on .rl-side{left:76px;right:calc(var(--rl-chatw) + 40px);max-width:none}
+  .reels.rl-chat-on .rl-side-keys{display:none}
+  .reels.rl-chat-on .rl-side-head{justify-content:flex-end}
+  .reels.rl-chat-on .rl-side-kicker{margin-right:auto}
+  .reels .rl-chat{position:fixed;z-index:9;top:16px;bottom:16px;right:28px;width:var(--rl-chatw);display:flex;flex-direction:column;border-radius:var(--rl-r,24px);background:color-mix(in srgb,var(--surface) 95%,transparent);border:1px solid var(--rl-edge);box-shadow:0 40px 120px -40px rgba(0,0,0,.85);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);overflow:hidden;animation:pane-in .45s cubic-bezier(.2,.8,.2,1)}
+  .reels .rl-chat[hidden],.reels .rl-edge[hidden]{display:none}
+  .reels .rl-edge{position:fixed;z-index:9;left:14px;top:16px;bottom:16px;width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:0;border-radius:16px;border:1px solid var(--rl-edge);background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px);color:var(--text);cursor:pointer;animation:pane-in .4s cubic-bezier(.2,.8,.2,1)}
+  .reels .rl-edge span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:650;font-size:.85rem;letter-spacing:.04em}
+  .reels .rl-edge .ti{font-size:20px}
+  .reels .rl-edge:hover{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+  .rl-side-chat{color:var(--accent-text,var(--accent))}
+}
+@media (max-width:1099px),(max-height:559px){.reels .rl-chat,.reels .rl-edge{display:none!important}}
+@keyframes pane-in{from{opacity:0;transform:translateX(48px)}}
+.reduce-motion .reels .rl-chat,.reduce-motion .reels .rl-edge,.reduce-motion .page-pane{animation:none}
+/* The watcher */
+.rl-watch{max-width:980px;margin:0 auto;display:grid;gap:1rem}
+.rl-watch-v{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 20px 60px -24px rgba(0,0,0,.7)}
+.rl-watch-frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rl-watch-kind{display:flex;align-items:center;gap:.35rem;margin:0;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text,var(--accent))}
+.rl-watch-title{margin:.25rem 0 .15rem;font-size:1.45rem;line-height:1.25}
+.rl-watch-meta>p{margin:.2rem 0}
+.rl-watch-why{line-height:1.65;margin-top:.5rem!important}
+.rl-watch-acts{gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.rl-side-body>.rl-watch~.gem-inline{max-width:980px}
+.gem-out.gem-out-inline{max-height:none;white-space:normal;overflow:visible}
+.gem-out-inline .gem-q{margin:.4rem 0 .2rem;font-weight:700}
+.gem-out-inline .air-prose{font-size:1rem;line-height:1.65}
+
+/* ========== The Gemini chat pane (full screen, beside a reel, beside a paper or case) ========== */
+.gpane{display:flex;flex-direction:column;height:100%;min-height:0;width:100%;color:var(--text)}
+.gp-head{display:flex;align-items:center;gap:.6rem;padding:.65rem .7rem .55rem 1.1rem;border-bottom:1px solid var(--border)}
+.gp-title{display:flex;align-items:center;gap:.45rem;font-size:1rem;flex:none}
+.gp-title .gem-spark{color:var(--accent-text,var(--accent))}
+.gp-status{display:inline-flex;align-items:center;gap:.3rem;min-width:0;margin-right:auto;font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-status.ok .ti{color:var(--good,#16a34a)}
+.gp-set{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding:.4rem 1.1rem;border-bottom:1px solid var(--border);font-size:.8rem}
+.gp-set .gem-length .btn{min-height:30px;padding:.1rem .55rem;font-size:.78rem}
+.gp-set .btn.ghost{min-height:30px}
+.gp-auto{gap:.3rem}
+.gp-auto.on{color:var(--accent-text,var(--accent));background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.gpane .gp-log{flex:1;min-height:0;max-width:none;padding:1rem 1.1rem}
+.gp-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.1rem 1.1rem .6rem}
+.gp-chips[hidden]{display:none}
+.gp-chips .btn{min-height:32px;font-size:.82rem;border-radius:999px}
+.gpane .gp-input{max-width:none;align-items:flex-end;padding:.65rem .8rem calc(.65rem + env(safe-area-inset-bottom))}
+.gp-send{min-width:46px;justify-content:center}
+.gp-mic{min-width:44px;justify-content:center}
+.gp-mic.on{color:#fff;background:#dc2626;border-color:#dc2626;animation:mic-pulse 1.2s infinite}
+@keyframes mic-pulse{50%{box-shadow:0 0 0 7px rgba(220,38,38,.22)}}
+textarea.listening,input.listening{border-color:#dc2626!important}
+.gp-acts{display:flex;gap:.25rem;margin-top:.35rem}
+.gchat>.gpane{max-width:920px;margin:0 auto}
+.gem-chat .gp-mic{min-height:36px;min-width:36px;padding:0 .5rem}
+/* The pane on the right of a paper or an investigation */
+:root{--pane-w:clamp(360px,32vw,520px)}
+.page-pane{position:fixed;z-index:60;top:76px;right:16px;bottom:16px;width:var(--pane-w);display:flex;border-radius:20px;background:color-mix(in srgb,var(--surface) 97%,transparent);border:1px solid var(--border);box-shadow:0 30px 80px -30px rgba(0,0,0,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;animation:pane-in .4s cubic-bezier(.2,.8,.2,1)}
+.page-pane.out{opacity:0;transform:translateX(40px);transition:opacity .2s,transform .2s}
+body.pane-on .tabbar,body.pane-on .gem-fab{opacity:0!important;pointer-events:none!important;transform:translateY(24px)!important;transition:opacity .2s,transform .2s}
+@media (min-width:1100px){html:not(#x) body.pane-on #main{margin-left:auto!important;margin-right:calc(var(--pane-w) + 32px)!important;max-width:min(760px,calc(100% - var(--pane-w) - 48px))!important;transition:margin .35s cubic-bezier(.2,.8,.2,1),max-width .35s}}
+
+/* ========== Word of the day, in parts ========== */
+.wd{display:grid;gap:.9rem;margin-top:.15rem}
+.wd-say{margin:0;display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;font-size:1.05rem}
+.wd-pron{font-family:var(--mono);letter-spacing:.02em}
+.wd-pos{color:var(--muted)}
+.wd-h{display:flex;align-items:center;gap:.4rem;margin:0 0 .3rem;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-text,var(--accent))}
+.wd-def{margin:0;font-size:1.08em;font-weight:600;line-height:1.55}
+.wd-ex{margin:.25rem 0;padding-left:.85rem;border-left:3px solid color-mix(in srgb,var(--accent) 45%,transparent);font-style:italic;line-height:1.6}
+.wd-quote{margin:.3rem 0;padding:.75rem .95rem;border-radius:12px;background:color-mix(in srgb,var(--text) 5%,transparent)}
+.wd-quote p{margin:0 0 .35rem;line-height:1.6}
+.wd-quote cite{font-size:.85em;color:var(--muted);font-style:normal}
+.wd-sec>p{margin:.25rem 0 .6rem;line-height:1.65}
+
+/* ========== Tabs in the top bar (wide screens) ==========
+   Several pages open at once, like a browser: + opens a new one, a pin keeps one at the front, × closes. */
+@media (min-width:900px){
+  html:not(#x) .topbar.has-tabs{max-width:none;gap:.8rem}
+  .topbar.has-tabs .brand-flame{margin-right:0}
+  .topbar.has-tabs .row{margin-left:0}
+}
+.tabs{flex:1;min-width:0;display:flex;align-items:center;gap:.3rem;padding:.25rem;border-radius:14px;background:var(--glass-bg);border:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.tabs[hidden]{display:none}
+.tabs-strip{flex:0 1 auto;min-width:0;display:flex;gap:.2rem;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.tabs-strip::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:0 1 190px;min-width:92px;max-width:220px;display:flex;align-items:center;gap:.4rem;height:36px;padding:0 .35rem 0 .7rem;border-radius:10px;color:var(--muted);cursor:pointer;user-select:none;font-size:.86rem;font-weight:600;transition:background .15s,color .15s}
+.tab>.ti{font-size:17px;flex:none}
+.tab-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab:hover{background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text)}
+.tab.on{background:var(--surface);color:var(--text);box-shadow:0 1px 0 var(--glass-hi,transparent) inset,0 4px 14px -8px rgba(0,0,0,.45)}
+.tab.on>.ti{color:var(--accent-text,var(--accent))}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tab-pin,.tab-x{flex:none;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:7px;background:transparent;color:inherit;cursor:pointer;opacity:0;transition:opacity .12s,background .12s}
+.tab-pin .ti,.tab-x .ti{font-size:14px}
+.tab:hover .tab-pin,.tab:hover .tab-x,.tab.on .tab-x{opacity:.75}
+.tab-pin:hover,.tab-x:hover{opacity:1!important;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.tab.pinned{flex:none;min-width:0;width:auto;padding:0 .5rem}
+.tab.pinned .tab-t{display:none}
+.tab.pinned .tab-pin{width:0;overflow:hidden;margin:0}
+.tab.pinned:hover .tab-pin{width:24px}
+.tab.pinned::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
+.tab-add{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--muted);cursor:pointer}
+.tab-add:hover{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text)}
+.tab-add .ti{font-size:18px}
+.tab-menu{position:fixed;z-index:95;min-width:220px;padding:.35rem;border-radius:14px;background:var(--surface);border:1px solid var(--border);box-shadow:0 20px 50px -20px rgba(0,0,0,.6);animation:pop-in .14s ease-out}
+.tab-menu .menu-item{width:100%}

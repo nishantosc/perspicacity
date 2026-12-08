@@ -520,6 +520,36 @@ export async function bitsView(root, modeArg) {
     else { c.style.transition = 'transform .25s ease'; c.style.transform = ''; c.style.removeProperty('--got'); c.style.removeProperty('--later'); c.classList.remove('dragging'); }
   };
   addEventListener('pointermove', onMove); addEventListener('pointerup', onUp); addEventListener('pointercancel', onUp);
+  // Scrolling on through the stack (in every tab) counts as Got it: the card is marked done and the next one comes up,
+  // exactly like the button. A card longer than the screen scrolls first; scrolling back up undoes the last one.
+  let stackWheelAt = 0;
+  const stackOn = (down, from) => {
+    const now = Date.now(); if (now < stackWheelAt) return true;
+    const c = topCard(); if (!c) return false;
+    stackWheelAt = now + 650;
+    if (down) stackAct(1); else if (lastAct) undo(); else return false;
+    if (down && !localStorage.getItem('pp.stackScrollTip')) { localStorage.setItem('pp.stackScrollTip', '1'); toast(from === 'touch' ? 'Swiped on, so it counts as Got it. Swipe down to undo.' : 'Scrolled on, so it counts as Got it. Scroll up to undo.'); }
+    return true;
+  };
+  const innerScroll = (el, down) => { for (let n = el; n && n !== feed; n = n.parentElement) if (n.scrollHeight > n.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(n).overflowY) && (down ? n.scrollTop + n.clientHeight < n.scrollHeight - 2 : n.scrollTop > 0)) return true; return false; };
+  feed.addEventListener('wheel', e => {
+    if (!isStack() || e.ctrlKey || Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (document.querySelector('.reader, .pop-wrap, .lightbox, .browse') || e.target.closest('.gem-inline, textarea, input, select')) return;
+    const down = e.deltaY > 0;
+    if (innerScroll(e.target, down)) return;
+    const pageMore = down ? scrollY + innerHeight < document.documentElement.scrollHeight - 2 : scrollY > 2;
+    const c = topCard(); if (!c) return;
+    const r = c.getBoundingClientRect();
+    if (pageMore && (down ? r.bottom > innerHeight - 8 : r.top < 0)) return; // the page still has card to show
+    if (stackOn(down, 'wheel')) e.preventDefault();
+  }, { passive: false });
+  { let t0 = null;
+    feed.addEventListener('touchstart', e => { if (!isStack() || e.touches.length > 1) { t0 = null; return; } const c = e.target.closest('.bit'); if (!c || c !== topCard() || e.target.closest('.gem-inline, textarea, input, select, .story-slide')) { t0 = null; return; } t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), atEnd: !innerScroll(e.target, true), atTop: !innerScroll(e.target, false) }; }, { passive: true });
+    feed.addEventListener('touchend', e => {
+      if (!t0) return; const p = e.changedTouches[0], dx = p.clientX - t0.x, dy = p.clientY - t0.y, s = t0; t0 = null;
+      if (Date.now() - s.t > 700 || Math.abs(dy) < 70 || Math.abs(dy) < Math.abs(dx) * 1.5) return;
+      if (dy < 0 && s.atEnd) stackOn(true, 'touch'); else if (dy > 0 && s.atTop && lastAct) stackOn(false, 'touch');
+    }, { passive: true }); }
   feed.addEventListener('click', e => { const c = e.target.closest('.bit'); if (c && Date.now() - (c._dragged || 0) < 400) { e.stopPropagation(); e.preventDefault(); } }, true);
   // Reels-style navigation: up/down buttons on the laptop, and the arrow keys or J and K.
   const cards = () => [...feed.querySelectorAll('.bit')];
@@ -772,6 +802,40 @@ function quiz(q, options, answer, why, onAnswered, source) {
   return [h('p', { class: 'bit-q' }, q), opts, w];
 }
 
+// Word of the day arrives as one run-on line with HTML entities left in it ("\VEEZ-uh-VEE\&nbsp; preposition ...").
+// Split it into its real parts: the word, how to say it, what it means, example sentences, a quote and "Did you know?".
+const decodeHtml = s => { const t = document.createElement('textarea'); t.innerHTML = String(s || '').replace(/<[^>]+>/g, ' '); return t.value; };
+function wordParts(a) {
+  const t = decodeHtml(a.text || a.summary).replace(/[\u0080-\u009f\u00a0]/g, ' ').replace(/\s+/g, ' ').replace(/ ([,.;:!?])/g, '$1').trim();
+  const out = { word: a.title, pron: '', pos: '', def: '', ex: [], quotes: [], know: [] };
+  let rest = t;
+  const m = t.match(/is:\s*(.+?)\s*\\([^\\]+)\\\s*([a-z]+)\s+(.*)$/i);
+  if (m) { out.pron = m[2].trim(); out.pos = m[3]; rest = m[4]; } else rest = t.replace(/^.*?\bis:\s*/i, '');
+  const k = rest.search(/Did you know\?/i);
+  const know = k >= 0 ? rest.slice(k).replace(/^Did you know\?\s*/i, '') : '';
+  if (k >= 0) rest = rest.slice(0, k);
+  const [defPart, exPart = ''] = rest.split(/\s*See the entry\s*>?\s*/i);
+  const parts = defPart.split(/\s*\/\/\s*/).map(x => x.trim()).filter(Boolean);
+  out.def = parts.shift() || ''; out.ex = parts;
+  const qs = exPart.replace(/^Examples:\s*/i, '').trim();
+  if (qs) out.quotes = [...qs.matchAll(/[“"]([^”"]+)[”"]\s*(?:—\s*([^“"]+?))?(?=\s*[“"]|$)/g)].map(q => ({ text: q[1].trim(), by: (q[2] || '').replace(/\s+,/g, ',').trim() }));
+  if (qs && !out.quotes.length) out.quotes = [{ text: qs, by: '' }];
+  // "Did you know?" is one long paragraph: break it after every second or third sentence.
+  const sents = know.match(/[^.!?]+[.!?]+["”’)]*\s*/g) || (know ? [know] : []);
+  for (let i = 0, cur = ''; i < sents.length; i++) { cur += sents[i]; if (cur.length > 260 || i === sents.length - 1) { out.know.push(cur.trim()); cur = ''; } }
+  return out;
+}
+function wordNodes(w) {
+  const sec = (ic, title, ...kids) => h('div', { class: 'wd-sec' }, h('h4', { class: 'wd-h' }, icon(ic), title), ...kids);
+  return [
+    w.pron || w.pos ? h('p', { class: 'wd-say' }, w.pron ? h('span', { class: 'wd-pron' }, '\\' + w.pron + '\\') : null, w.pos ? h('em', { class: 'wd-pos' }, w.pos) : null) : null,
+    w.def ? sec('book-2', 'What it means', h('p', { class: 'wd-def' }, w.def)) : null,
+    w.ex.length ? sec('message-2', 'In a sentence', ...w.ex.map(x => h('p', { class: 'wd-ex' }, x))) : null,
+    w.quotes.length ? sec('quote', 'Seen in the wild', ...w.quotes.map(q => h('blockquote', { class: 'wd-quote' }, h('p', {}, q.text), q.by ? h('cite', {}, '— ' + q.by) : null))) : null,
+    w.know.length ? sec('bulb', 'Did you know?', ...w.know.map(x => h('p', {}, x))) : null,
+  ].filter(Boolean);
+}
+
 // The feed's full text is used only when it reads like an article; page menus and footers fall back to the summary.
 const JUNK = /skip to content|contact us|subscribe|sign up|cookie|all topics|rss/i;
 const cleanText = a => (a.text && !JUNK.test(a.text.slice(0, 400))) ? a.text : (a.summary || '');
@@ -928,7 +992,7 @@ function render(b, onDone) {
       break;
     }
     case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: b.a.title || '', loading: 'lazy', title: 'Tap to view full screen', onclick: zoomImg }) : null,
-      h('p', { class: 'bit-big' }, b.a.title), (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.note ? h('p', { class: 'muted tiny bit-note' }, icon(b.a.kind === 'Trending on Wikipedia' ? 'trending-up' : 'info-circle'), ' ', b.a.note) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
+      h('p', { class: 'bit-big' }, b.a.title), b.a.kind === 'Word of the day' ? h('div', { class: 'wd' }, ...wordNodes(wordParts(b.a))) : (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.note ? h('p', { class: 'muted tiny bit-note' }, icon(b.a.kind === 'Trending on Wikipedia' ? 'trending-up' : 'info-circle'), ' ', b.a.note) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
       h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`)); break;
     case 'note': {
       const flag = h('button', { class: 'btn ghost small', onclick: () => { const f = JSON.parse(localStorage.getItem('pp.flagged') || '[]'); f.push(b.id); localStorage.setItem('pp.flagged', JSON.stringify(f)); toast('Thanks, it will not show again'); el.remove(); } }, icon('flag'), 'Report wrong');
@@ -1006,4 +1070,4 @@ export const getMood = () => mood;
 export function setSharedMood(m) { mood = m || ''; m ? sessionStorage.setItem('pp.mood', m) : sessionStorage.removeItem('pp.mood'); musicMood(); }
 export const topicOk = b => byTopic(b);
 export const moodOk = b => byMood(b);
-export { arrange, stateOf, isDue, noteSeen, forgotBit, render, wikiSummary, randomVideos, cleanText, estSecs, goalOf, celebrate, openReader, cardSheet, PINS };
+export { wordParts, wordNodes, arrange, stateOf, isDue, noteSeen, forgotBit, render, wikiSummary, randomVideos, cleanText, estSecs, goalOf, celebrate, openReader, cardSheet, PINS };

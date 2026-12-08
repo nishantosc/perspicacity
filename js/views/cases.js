@@ -41,7 +41,7 @@ export async function caseView(root, id) {
   root.append(h('a', { class: 'back', href: '#/cases' }, icon('arrow-left'), 'Investigations'),
     x.ai ? h('p', { class: 'muted small ai-note' }, icon('wand'), ' AI-written by the nightly factory, fact-checked, sources link-checked. ', h('button', { class: 'btn ghost small', onclick: () => { const f = JSON.parse(localStorage.getItem('pp.flagged') || '[]'); f.push(x.gid); localStorage.setItem('pp.flagged', JSON.stringify(f)); toast('Thanks, it will not show again'); location.hash = '#/cases'; } }, icon('flag'), 'Report wrong')) : '',
     h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('search'), x.ai ? 'AI case' : `Case ${x.n}`), fieldChip(x.field), h('span', { class: 'muted small' }, x.date)),
-    h('div', { class: 'row between' }, h('h1', {}, x.title), geminiButton(() => x.title + '. ' + (x.hook || ''), 'Ask Gemini about this case')), h('p', { class: 'lead', html: md(x.hook) }),
+    h('div', { class: 'row between' }, h('h1', {}, x.title), geminiButton(() => x.title + '. ' + (x.hook || ''), 'Ask Gemini about this case', { pane: { about: x.title, src: () => (root.innerText || '') + '\n\n(The learner is solving this case. Help them reason about the clues they can see; do not just give away the answer unless they ask for it.)' } })), h('p', { class: 'lead', html: md(x.hook) }),
     x.ai ? '' : h('p', { class: 'ic-link' }, h('a', { class: 'btn', href: '#/incident/' + x.id }, icon('urgent'), 'Play as incident commander')),
     listenBar(() => root, { label: 'Listen to this case', onStart: () => { shown = x.clues.length; renderClues(); } }));
 

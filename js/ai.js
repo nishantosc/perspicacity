@@ -16,7 +16,9 @@ export const callsToday = () => { try { const u = JSON.parse(localStorage.getIte
 export function setGeminiKey(k) { k && k.trim() ? localStorage.setItem(KEY, k.trim()) : localStorage.removeItem(KEY); }
 export function setGeminiModel(m) { m && m.trim() ? localStorage.setItem(MODEL, m.trim()) : localStorage.removeItem(MODEL); }
 const cache = () => JSON.parse(localStorage.getItem(CACHE) || '{}');
-const clip = s => (s || '').replace(/\s+/g, ' ').trim().slice(0, MAX_CONTEXT);
+const clip = (s, n = MAX_CONTEXT) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+// A source is text, a function returning text, or a function returning a promise (a video's transcript).
+const resolveSrc = async (src, max = MAX_CONTEXT) => clip(typeof src === 'function' ? await src() : await src, max);
 
 // ---- Reply length (applies to every button, the chat box and the full chat) ----
 const LENGTHS = { short: ['Short', 'Keep the reply under 60 words.'], medium: ['Medium', 'Keep the reply under 150 words.'], long: ['Long', 'Give a thorough reply of up to 350 words.'] };
@@ -38,10 +40,10 @@ function explain(status, msg) {
   return `Gemini returned an error (${status}). ${msg || ''}`.trim();
 }
 async function http(url, init, headers) {
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+  const ms = init.timeout || 20000, ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
   let r;
   try { r = await fetch(url, { ...init, signal: ctl.signal, headers: { 'Content-Type': 'application/json', ...headers } }); }
-  catch (err) { const e = new Error(err.name === 'AbortError' ? 'Gemini took too long to answer (over 20 seconds).' : 'Could not reach Gemini. Check your connection.'); e.status = 0; throw e; }
+  catch (err) { const e = new Error(err.name === 'AbortError' ? `Gemini took too long to answer (over ${Math.round(ms / 1000)} seconds).` : 'Could not reach Gemini. Check your connection.'); e.status = 0; throw e; }
   finally { clearTimeout(timer); }
   if (!r.ok) {
     let msg = ''; try { const j = await r.json(); msg = (Array.isArray(j) ? j[0] : j).error?.message || ''; } catch { }
@@ -139,6 +141,34 @@ export async function ask(input, onStatus) {
   throw firstErr || new Error('No Gemini model answered.');
 }
 
+// ---- Videos: Gemini watches a public YouTube video and writes down what is said. Kept on this device. ----
+const TX = 'pp.gemini.tx.';
+export const cachedTranscript = v => (v?.yt && localStorage.getItem(TX + v.yt)) || '';
+export async function videoTranscript(v) {
+  if (!v?.yt) return '';
+  const hit = cachedTranscript(v); if (hit) return hit;
+  needKey();
+  const part = { fileData: { fileUri: `https://www.youtube.com/watch?v=${v.yt}` } };
+  if (v.start || v.end) part.videoMetadata = { ...(v.start ? { startOffset: v.start + 's' } : {}), ...(v.end ? { endOffset: v.end + 's' } : {}) };
+  const body = JSON.stringify({ contents: [{ parts: [part, { text: 'Write a plain transcript of what is said in this video, in order, as short paragraphs. No timestamps and no commentary. If nobody speaks, describe what happens in a few sentences instead.' }] }], generationConfig: { mediaResolution: 'MEDIA_RESOLUTION_LOW' } });
+  const order = [...new Set([activeModel(), ...ranked(cachedModels()).filter(n => /flash/.test(n)), ...SEEDS])].slice(0, 4);
+  let err;
+  for (const m of order) {
+    try {
+      const j = await viaNative(`/models/${m}:generateContent`, { method: 'POST', body, timeout: 120000 });
+      const t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+      if (!t) continue;
+      try { // keep the last 12 transcripts
+        const ids = JSON.parse(localStorage.getItem('pp.gemini.txs') || '[]').filter(x => x !== v.yt);
+        ids.push(v.yt); while (ids.length > 12) localStorage.removeItem(TX + ids.shift());
+        localStorage.setItem('pp.gemini.txs', JSON.stringify(ids)); localStorage.setItem(TX + v.yt, t.slice(0, 30000));
+      } catch { }
+      return t;
+    } catch (e) { err = e; if (!isModelProblem(e)) break; }
+  }
+  throw err || new Error('Gemini could not read this video.');
+}
+
 // ---- Settings: key, model list, connection test ----
 export function settingsBlock(onChange) {
   const box = h('div', { class: 'gem-settings' });
@@ -187,7 +217,7 @@ export const BUTTONS = [
   ['Go sideways', 'Write a fresh mini-bit about a surprising, well-established topic that is related to this but different: a catchy title, then 3 short sentences, then one question to wonder about.', false],
 ];
 const withContext = (instruction, text) => `${instruction}\n\nText from the app:\n"""\n${text}\n"""`;
-const topicOf = src => clip(typeof src === 'function' ? src() : src);
+const topicOf = (src, max) => resolveSrc(src, max).catch(() => '');
 const systemFor = text => `You are a clear, friendly tutor helping a curious learner. ${text ? `The learner is looking at this text from the app:\n"""\n${text}\n"""\n` : ''}Answer follow-up questions about it. Use plain language. ${lengthHint()}`;
 
 function answerNode(text) {
@@ -233,8 +263,8 @@ export function richAnswer(text) {
 let openReader = null;
 export function openAnswerReader({ label = 'Gemini', src = '', prompt = null, answer = null, pending = null } = {}) {
   openReader?.close(true);
-  const context = topicOf(src);
-  const history = [{ role: 'system', content: systemFor(context) }];
+  const history = [{ role: 'system', content: systemFor('') }];
+  topicOf(src).then(t => { history[0].content = systemFor(t); });
   const body = h('div', { class: 'air-body', tabindex: '-1' });
   const scroller = h('div', { class: 'air-scroll' }, body);
   const bar = h('div', { class: 'air-progress' }, h('i', {}));
@@ -304,27 +334,33 @@ export function openAnswerReader({ label = 'Gemini', src = '', prompt = null, an
 }
 
 // `opts.auto` runs one button as soon as the panel opens, so a specific button gives its answer straight away.
+// `opts.inline` shows answers in the panel itself instead of the answer reader (the reader beside a reel uses it);
+// `opts.onChat(last)` replaces the full-screen chat (Reels opens its chat in a pane instead); `opts.max` is the context size.
 export function geminiPanel(src, opts = {}) {
-  const out = h('div', { class: 'gem-out small pre', 'aria-live': 'polite' });
+  const out = h('div', { class: 'gem-out small pre' + (opts.inline ? ' gem-out-inline' : ''), 'aria-live': 'polite' });
   let last = null; // { prompt, answer } so the full chat can continue from here
-  const fullBtn = h('button', { class: 'btn small', onclick: () => openGeminiChat(src, last) }, 'Continue in chat');
+  const toChat = () => opts.onChat ? opts.onChat(last) : openGeminiChat(src, last);
+  const fullBtn = h('button', { class: 'btn small', onclick: toChat }, icon('messages'), 'Continue in chat');
   const copyBtn = h('button', { class: 'btn small ghost', onclick: () => { navigator.clipboard?.writeText(last?.answer || '').then(() => toast('Copied')); } }, 'Copy');
   const actions = h('div', { class: 'row gem-actions-row', hidden: true }, readAloudButton(() => last?.answer || '', 'Read this answer aloud'), voiceChip({ cls: 'btn ghost small', compact: true }), fullBtn, copyBtn);
-  // Answers open in the answer reader; the panel keeps a one-line way back to the last one.
+  const thinking = msg => h('p', { class: 'muted gem-thinking' }, h('span', { class: 'air-dots' }, h('i'), h('i'), h('i')), ' ' + msg);
+  // Answers open in the answer reader (or right here, inline); the panel keeps a one-line way back to the last one.
   const run = async (prompt, label = 'Your question') => {
     actions.hidden = true;
-    const pending = ask(prompt);
-    out.replaceChildren(h('p', { class: 'muted gem-thinking' }, 'Thinking…'));
-    openAnswerReader({ label, src, prompt, pending });
+    const pending = ask(prompt, m => { const t = out.querySelector('.gem-thinking'); if (t) t.lastChild.textContent = ' ' + m; });
+    out.replaceChildren(thinking('Thinking…'));
+    if (!opts.inline) openAnswerReader({ label, src, prompt, pending });
     try {
       const answer = await pending;
       last = { prompt, answer, label };
-      out.replaceChildren(h('button', { class: 'btn small gem-reopen', onclick: () => openAnswerReader({ label, src, prompt, answer }) }, icon('book-2'), ` Open answer: ${label}`));
+      if (opts.inline) out.replaceChildren(h('p', { class: 'gem-q' }, label), richAnswer(answer));
+      else out.replaceChildren(h('button', { class: 'btn small gem-reopen', onclick: () => openAnswerReader({ label, src, prompt, answer }) }, icon('book-2'), ` Open answer: ${label}`));
       actions.hidden = false;
     } catch (e) { out.replaceChildren(h('p', { class: 'bad' }, e.message)); }
   };
-  const fire = (instr, useLength, label) => {
-    const t = topicOf(src);
+  const context = async () => { out.replaceChildren(thinking(opts.loading || 'Reading…')); return topicOf(src, opts.max); };
+  const fire = async (instr, useLength, label) => {
+    const t = await context();
     if (!t) return out.replaceChildren(h('p', { class: 'muted' }, 'Nothing to send from this part of the page yet.'));
     run(withContext(useLength ? `${instr} ${lengthHint()}` : instr, t), label);
   };
@@ -335,15 +371,16 @@ export function geminiPanel(src, opts = {}) {
     h('button', { class: 'btn small', disabled: !ready, onclick: () => fire(instr, useLength, label) }, label)));
 
   const input = h('input', { type: 'text', placeholder: 'Ask about this…', disabled: !ready, 'aria-label': 'Ask Gemini a question' });
-  const send = () => {
+  const send = async () => {
     const q = input.value.trim(); if (!q) return;
-    const t = topicOf(src);
-    run(`Answer clearly. ${lengthHint()}${t ? `\n\nText from the app:\n"""\n${t}\n"""` : ''}\n\nQuestion: ${q}`, q.length > 60 ? q.slice(0, 57) + '…' : q);
     input.value = '';
+    const t = await context();
+    run(`Answer clearly. ${lengthHint()}${t ? `\n\nText from the app:\n"""\n${t}\n"""` : ''}\n\nQuestion: ${q}`, q.length > 60 ? q.slice(0, 57) + '…' : q);
   };
   input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
-  const chat = h('div', { class: 'row gem-chat' }, input, h('button', { class: 'btn small primary', disabled: !ready, onclick: send }, 'Ask'),
-    h('button', { class: 'btn small', disabled: !ready, onclick: () => openGeminiChat(src, last) }, 'Full chat'));
+  const mic = dictation(input);
+  const chat = h('div', { class: 'row gem-chat' }, input, mic?.btn, h('button', { class: 'btn small primary', disabled: !ready, onclick: send }, 'Ask'),
+    h('button', { class: 'btn small', disabled: !ready, onclick: toChat }, icon('messages'), 'Full chat'));
 
   const more = h('details', { class: 'gem-details' }, h('summary', { class: 'small' }, `Reply length and settings · ${activeModel()}`), lengthPicker(), settings);
   const panel = h('section', { class: 'gem-panel gem-compact' },
@@ -353,40 +390,118 @@ export function geminiPanel(src, opts = {}) {
   return panel;
 }
 
-// ---- Full-screen chat with memory of the conversation ----
-export function openGeminiChat(src, seed) {
-  const context = topicOf(src);
-  const history = [{ role: 'system', content: systemFor(context) }];
-  if (seed?.prompt && seed?.answer) history.push({ role: 'user', content: seed.prompt }, { role: 'assistant', content: seed.answer });
-  const log = h('div', { class: 'gchat-log', 'aria-live': 'polite' });
-  const bubble = (role, text, noRead) => { const b = h('div', { class: 'gchat-msg ' + role }, role === 'assistant' ? [richAnswer(text), noRead ? null : readAloudButton(() => text, 'Read this reply aloud')] : h('div', {}, text)); log.append(b); log.scrollTop = log.scrollHeight; return b; };
-  if (seed?.answer) { bubble('user', 'Earlier question about this text'); bubble('assistant', seed.answer); }
-  else bubble('assistant', context ? 'Ask me anything about the text you were looking at, or anything else you’re curious about.' : 'Ask me anything you’re curious about.', true);
-  const input = h('textarea', { rows: 1, placeholder: 'Message Gemini…', 'aria-label': 'Message' });
-  const sendBtn = h('button', { class: 'btn primary', onclick: () => send() }, 'Send');
-  const send = async () => {
-    const q = input.value.trim(); if (!q) return;
-    input.value = ''; sendBtn.disabled = true;
-    bubble('user', q);
+// ---- Voice dictation: speak instead of typing (where the browser offers speech recognition) ----
+export function dictation(input) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  let rec = null, base = '';
+  const btn = h('button', { class: 'btn ghost gp-mic', type: 'button', 'aria-label': 'Dictate: speak your question', title: 'Dictate (speak instead of typing)', 'aria-pressed': 'false', onclick: () => rec ? stop() : start() }, icon('microphone'));
+  const draw = on => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); btn.replaceChildren(icon(on ? 'player-stop-filled' : 'microphone')); input.classList.toggle('listening', on); };
+  function start() {
+    try { rec = new SR(); } catch { return; }
+    rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = true;
+    base = input.value.trim() ? input.value.trim() + ' ' : '';
+    rec.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; input.value = base + t.trimStart(); input.dispatchEvent(new Event('input')); };
+    rec.onerror = e => { if (/not-allowed/.test(e.error)) toast('Microphone access is blocked. Allow it in your browser to dictate.'); else if (!['no-speech', 'aborted'].includes(e.error)) toast('Dictation stopped (' + e.error + ')'); };
+    rec.onend = () => { rec = null; draw(false); };
+    try { rec.start(); draw(true); input.focus({ preventScroll: true }); } catch { rec = null; }
+  }
+  function stop() { try { rec?.stop(); } catch { } }
+  return { btn, stop };
+}
+
+// ---- The chat pane: a conversation with memory, the context already loaded, settings at hand, dictation ----
+// Used full screen (openGeminiChat), as the third pane beside a reel and its reader, and beside a paper or a case.
+export function chatPane({ src = '', seed = null, title = 'Chat with Gemini', about = '', onClose = null, max = MAX_CONTEXT, loading = 'Reading what you’re looking at…', chips = true } = {}) {
+  let context = '';
+  const history = [{ role: 'system', content: systemFor('') }];
+  const status = h('span', { class: 'gp-status muted' }, h('span', { class: 'air-dots' }, h('i'), h('i'), h('i')), ' ' + loading);
+  const ready = (async () => {
+    try { context = await resolveSrc(src, max); } catch { context = ''; }
+    history[0].content = systemFor(context);
+    status.replaceChildren(icon(context ? 'circle-check' : 'info-circle'), ' ' + (context ? (about ? `Knows: ${about.length > 48 ? about.slice(0, 46) + '…' : about}` : 'Knows what you were looking at') : 'No page context. Ask anything.'));
+    status.classList.add('ok');
+  })();
+  const log = h('div', { class: 'gchat-log gp-log', 'aria-live': 'polite' });
+  const autoRead = () => localStorage.getItem('pp.gemini.autoread') === '1';
+  const bubble = (role, ...kids) => { const b = h('div', { class: 'gchat-msg ' + role }, ...kids); log.append(b); log.scrollTop = log.scrollHeight; return b; };
+  const reply = (b, text, speak) => {
+    const ra = readAloudButton(() => text, 'Read this reply aloud');
+    b.replaceChildren(richAnswer(text), h('div', { class: 'gp-acts' }, ra, h('button', { class: 'btn ghost small', 'aria-label': 'Copy reply', title: 'Copy', onclick: () => navigator.clipboard?.writeText(text).then(() => toast('Copied')) }, icon('copy'))));
+    if (speak && autoRead()) setTimeout(() => ra.click(), 50);
+  };
+  if (!geminiKey()) bubble('assistant', h('p', {}, 'Connect Gemini to start. Your key stays on this device.'), settingsBlock());
+  if (seed?.prompt && seed?.answer) { history.push({ role: 'user', content: seed.prompt }, { role: 'assistant', content: seed.answer }); bubble('user', h('div', {}, seed.label || 'Earlier question')); reply(bubble('assistant'), seed.answer); }
+  else bubble('assistant', h('p', {}, about ? `Ask me anything about “${about}”, or tap a suggestion. You can also speak your question.` : 'Ask me anything about what you were looking at, or anything else you’re curious about.'));
+  const chipRow = chips ? h('div', { class: 'gp-chips', role: 'group', 'aria-label': 'Suggestions' }, BUTTONS.map(([label, instr, useLength]) => h('button', { class: 'btn small', onclick: () => send(useLength ? `${instr} ${lengthHint()}` : instr, label) }, label))) : null;
+  if (chipRow && seed?.answer) chipRow.hidden = true;
+  const input = h('textarea', { rows: 1, placeholder: 'Message Gemini…', 'aria-label': 'Message Gemini' });
+  const sendBtn = h('button', { class: 'btn primary gp-send', 'aria-label': 'Send', title: 'Send (Enter)', onclick: () => send() }, icon('arrow-up'));
+  const mic = dictation(input);
+  async function send(text, label) {
+    const q = String(text ?? input.value).trim(); if (!q) return;
+    if (text == null) { input.value = ''; input.style.height = ''; }
+    mic?.stop(); if (chipRow) chipRow.hidden = true;
+    sendBtn.disabled = true;
+    bubble('user', h('div', {}, label || q));
+    const pending = bubble('assistant', h('p', { class: 'muted air-thinking' }, h('span', { class: 'air-dots' }, h('i'), h('i'), h('i')), ' Thinking…'));
+    await ready;
     history[0].content = systemFor(context); // picks up a changed reply length
     history.push({ role: 'user', content: q });
-    const pending = bubble('assistant', 'Thinking…', true);
     try {
-      const answer = await ask(history, m => { pending.firstChild.textContent = m; });
-      history.push({ role: 'assistant', content: answer });
-      pending.replaceChildren(richAnswer(answer), readAloudButton(() => answer, 'Read this reply aloud'));
+      const a = await ask(history, m => { const t = pending.querySelector('.air-thinking'); if (t) t.lastChild.textContent = ' ' + m; });
+      history.push({ role: 'assistant', content: a }); reply(pending, a, true);
     } catch (e) { history.pop(); pending.replaceChildren(h('p', { class: 'bad' }, e.message)); }
-    sendBtn.disabled = false; log.scrollTop = log.scrollHeight; input.focus();
-  };
+    sendBtn.disabled = false; log.scrollTop = log.scrollHeight;
+  }
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
-  const close = () => wrap.remove();
-  const wrap = h('div', { class: 'gchat', role: 'dialog', 'aria-label': 'Gemini chat' },
-    h('div', { class: 'gchat-top' }, h('strong', {}, 'Chat with Gemini'), lengthPicker(), h('button', { class: 'btn small ghost', onclick: close, 'aria-label': 'Close chat' }, '✕')),
-    log, h('div', { class: 'gchat-input' }, input, sendBtn));
-  document.body.append(wrap);
-  setTimeout(() => input.focus(), 50);
+  input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(160, input.scrollHeight) + 'px'; });
+  const autoB = h('button', { class: 'btn ghost small gp-auto' + (autoRead() ? ' on' : ''), 'aria-pressed': String(autoRead()), title: 'Read every reply aloud as it arrives', onclick: () => { const on = !autoRead(); localStorage.setItem('pp.gemini.autoread', on ? '1' : '0'); autoB.classList.toggle('on', on); autoB.setAttribute('aria-pressed', String(on)); } }, icon('volume'), h('span', {}, 'Auto-read'));
+  const el = h('section', { class: 'gpane', role: 'region', 'aria-label': title },
+    h('div', { class: 'gp-head' },
+      h('div', { class: 'gp-title' }, h('span', { class: 'gem-spark' }, '✦'), h('strong', {}, title)),
+      status,
+      onClose ? h('button', { class: 'btn ghost small gp-x', 'aria-label': 'Close chat', title: 'Close chat', onclick: () => onClose() }, icon('x')) : null),
+    h('div', { class: 'gp-set' }, lengthPicker(), voiceChip({ cls: 'btn ghost small', compact: true }), autoB),
+    log, chipRow,
+    h('div', { class: 'gchat-input gp-input' }, input, mic?.btn, sendBtn));
+  return { el, send, ready, focus: () => setTimeout(() => input.focus({ preventScroll: true }), 60) };
+}
+
+// ---- Full-screen chat with memory of the conversation ----
+export function openGeminiChat(src, seed) {
+  const pane = chatPane({ src, seed, onClose: () => close() });
+  const close = () => { removeEventListener('keydown', esc, true); wrap.remove(); };
+  const esc = e => { if (e.key === 'Escape' && !document.querySelector('.air')) { e.stopPropagation(); close(); } };
+  const wrap = h('div', { class: 'gchat', role: 'dialog', 'aria-label': 'Gemini chat' }, pane.el);
+  document.body.append(wrap); addEventListener('keydown', esc, true);
+  pane.focus();
   return wrap;
 }
+
+// ---- A Gemini pane on the right of a page (papers, investigations) on wide screens ----
+// The page stays as it is, only narrower; the dock and the floating button step aside while the pane is open.
+let pagePane = null;
+export function openGeminiPane(src, { title = 'Ask Gemini', about = '', max = 12000 } = {}) {
+  if (pagePane) { const same = pagePane.about === about; pagePane.close(); if (same) return null; }
+  const pane = chatPane({ src, title, about, max, onClose: () => close() });
+  const wrap = h('aside', { class: 'page-pane', 'aria-label': title }, pane.el);
+  const onKey = e => { if (e.key === 'Escape' && !document.querySelector('.air, .reader, .lightbox, .gchat') && !e.target.closest?.('input, textarea')) close(); };
+  const onSize = () => { if (innerWidth < 1100) close(); };
+  function close() {
+    if (pagePane !== api) return;
+    removeEventListener('keydown', onKey); removeEventListener('hashchange', close); removeEventListener('resize', onSize);
+    wrap.classList.add('out'); setTimeout(() => wrap.remove(), 220);
+    document.body.classList.remove('pane-on'); pagePane = null;
+  }
+  const api = { close, about };
+  pagePane = api;
+  document.body.append(wrap); document.body.classList.add('pane-on');
+  addEventListener('keydown', onKey); addEventListener('hashchange', close); addEventListener('resize', onSize);
+  pane.focus();
+  return api;
+}
+export const paneFits = () => innerWidth >= 1100;
 
 // ---- Delivery: inline under an item, or a slim drawer. Nothing dims or locks the page. ----
 // Toggles an answer card directly under `host` (a bit, a paper title row, a fact card...).
@@ -418,11 +533,13 @@ export function openGeminiSheet(src, title = 'Ask Gemini', opts = {}) {
 }
 export function keyPopup() { if (!geminiKey()) openGeminiSheet('', 'Connect Gemini'); }
 // ✦ button for a single item: expands the answer right under it.
+// With `opts.pane` ({ about, src }) a wide screen opens the Gemini pane on the right instead, with the whole page as context.
 export function geminiButton(getText, label = 'Ask Gemini about this', opts = {}) {
   return h('button', { class: 'btn ghost gem-mini', 'aria-label': label, title: label, onclick: e => {
     e.stopPropagation();
+    if (opts.pane && paneFits()) { openGeminiPane(opts.pane.src || getText, { about: opts.pane.about, title: 'Ask Gemini' }); return; }
     const btn = e.currentTarget, host = btn.closest('.row') || btn.parentElement;
-    toggleInline(host, () => clip(typeof getText === 'function' ? getText() : getText), opts);
+    toggleInline(host, getText, opts);
   } }, '✦ Ask Gemini');
 }
 const selectionText = () => (window.getSelection()?.toString() || '').trim();

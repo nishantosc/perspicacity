@@ -95,3 +95,30 @@
 .splash-later{color:var(--muted)}
 .sp2 .splash-music{animation:rise .7s .9s both}
 .reduce-motion :is(.ob-card,.ob-body.ob-in>*,.ob-how-item,.ob-logo){animation:none}
+
+/* What is inside, the tools, a spark to try, and looks picked for you */
+.ob-stats{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.2rem}
+.ob-stat{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .7rem;border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 70%,transparent);font-size:.82rem;color:var(--muted)}
+.ob-stat .ti{color:var(--accent-text,var(--accent))}
+.ob-stat b{color:var(--text);font-variant-numeric:tabular-nums}
+.ob-tools{display:grid;gap:.5rem}
+@media (min-width:520px){.ob-tools{grid-template-columns:1fr 1fr}}
+.ob-tool{display:flex;gap:.65rem;align-items:flex-start;padding:.7rem .8rem;border-radius:16px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface-2,var(--surface)) 55%,transparent);animation:ob-in .45s calc(.06s + var(--i) * .06s) cubic-bezier(.2,.8,.2,1) both}
+.ob-tool>.ti{flex:none;font-size:1.25rem;margin-top:.1rem;color:var(--accent-text,var(--accent))}
+.ob-tool b{display:block;font-size:.92rem;margin-bottom:.1rem}
+.ob-tool p{margin:0;font-size:.82rem;line-height:1.45;color:var(--muted)}
+.ob-try{padding:.85rem .95rem;border-radius:18px;border:1px dashed color-mix(in srgb,var(--accent) 45%,var(--border));background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.ob-try-k{display:flex;align-items:center;gap:.35rem;margin:0 0 .35rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text,var(--accent))}
+.ob-try-fact{margin:0 0 .5rem;font-weight:650;line-height:1.45}
+.ob-try-q{margin:0 0 .45rem;font-size:.9rem;color:var(--muted)}
+.ob-try-opts{display:flex;flex-wrap:wrap;gap:.35rem}
+.ob-try-opts .btn.right{background:color-mix(in srgb,#16a34a 22%,transparent);border-color:#16a34a}
+.ob-try-opts .btn.wrong{background:color-mix(in srgb,#dc2626 18%,transparent);border-color:#dc2626}
+.ob-try-why{margin:.5rem 0 0;color:var(--muted)}
+.ob-look-h{display:flex;align-items:center;gap:.35rem;margin:.3rem 0 0;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (min-width:520px){.ob-looks{grid-template-columns:repeat(4,1fr)}}
+.ob-looks.ob-best{grid-template-columns:repeat(3,1fr)}
+.ob-best .splash-look .look-sw{height:64px!important}
+.splash-look small{display:block;max-width:9rem;font-size:.66rem;font-weight:500;line-height:1.3;color:var(--muted);text-align:center}
+.splash-look.rec{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.ob-look-note{margin:.2rem 0 0;min-height:1.2em}
