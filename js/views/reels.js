@@ -10,7 +10,7 @@ import { openLightbox } from '../lightbox.js';
 import { readText, stopSpeaking, prefetchSpeech } from '../listen.js';
 import { contentText } from '../readaloud.js';
 import { voiceChip, openVoicePicker } from '../voicepick.js';
-import { openGeminiSheet } from '../ai.js';
+import { openGeminiSheet, toggleInline } from '../ai.js';
 
 // ---------- Settings (settings.reels) ----------
 // readAloud: 'off' (no voice, button hidden) | 'on' (every card is read aloud as it opens) | 'muted' (button shown, silent)
@@ -118,11 +118,26 @@ export async function reelsView(root) {
   const moodBtn = h('button', { class: 'rl-chip rl-mood', 'aria-haspopup': 'dialog', onclick: () => openMood() });
   const closeBtn = h('button', { class: 'rl-x', 'aria-label': 'Close Reels (Esc)', title: 'Close (Esc)', onclick: () => exit() }, icon('x'));
   const autoB = h('button', { class: 'rl-x rl-auto', 'aria-pressed': 'false', 'aria-label': 'Autoplay (A)', title: 'Autoplay: moves to the next card by itself (A)', onclick: () => toggleAuto() }, icon('player-track-next'));
-  const topicsB = h('button', { class: 'rl-x rl-topics-b', 'aria-label': 'Topics', title: 'Topics', 'aria-haspopup': 'dialog', onclick: () => openTopics() }, icon('filter'));
+  const topicsB = h('button', { class: 'rl-chip rl-topics-b', 'aria-label': 'Topics', title: 'Topics', 'aria-haspopup': 'dialog', onclick: () => openTopics() });
+  const drawTopicsB = () => { const n = readTopics().size; topicsB.replaceChildren(h('span', {}, n ? `${n} topic${n > 1 ? 's' : ''}` : 'All topics'), icon('chevron-down')); tuneB.classList.toggle('dot', n > 0); };
   const voiceB = h('button', { class: 'rl-x rl-voice', 'aria-pressed': 'false', 'aria-label': 'Read every card aloud (V)', title: 'Read every card aloud (V)', onclick: () => toggleVoice() }, icon('volume-off'));
-  const voiceP = voiceChip({ cls: 'rl-x rl-voicepick', compact: true });
-  const top = h('div', { class: 'rl-top' }, closeBtn, moodBtn, h('span', { class: 'rl-grow' }), voiceP, voiceB, autoB, topicsB);
+  const voiceP = voiceChip({ cls: 'rl-chip rl-voicepick' });
+  // One quiet row: close, the categories as text tabs, then read aloud, autoplay and a Tune button.
+  // Mood, the reading voice and topics live in the Tune popover, since they are set once rather than tapped often.
   const cats = h('div', { class: 'rl-cats', role: 'tablist', 'aria-label': 'What to show' });
+  const tuneB = h('button', { class: 'rl-x rl-tune-b', 'aria-label': 'Tune: mood, voice and topics', title: 'Mood, voice and topics', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => { e.stopPropagation(); toggleTune(); } }, icon('adjustments-horizontal'));
+  const tune = h('div', { class: 'rl-tune', hidden: true, role: 'group', 'aria-label': 'Tune Reels' },
+    h('div', { class: 'rl-tune-row' }, h('span', { class: 'rl-tune-l' }, icon('mood-smile'), 'Mood'), moodBtn),
+    h('div', { class: 'rl-tune-row' }, h('span', { class: 'rl-tune-l' }, icon('microphone'), 'Voice'), voiceP),
+    h('div', { class: 'rl-tune-row' }, h('span', { class: 'rl-tune-l' }, icon('filter'), 'Topics'), topicsB));
+  const toggleTune = on => {
+    const open = on ?? tune.hidden;
+    tune.hidden = !open; tuneB.classList.toggle('on', open); tuneB.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(() => addEventListener('pointerdown', tuneAway, true), 0); else removeEventListener('pointerdown', tuneAway, true);
+  };
+  const tuneAway = e => { if (!tune.contains(e.target) && !tuneB.contains(e.target) && !e.target.closest?.('.rl-sheet, .vp-back, .pop-wrap')) toggleTune(false); };
+  [moodBtn, topicsB].forEach(b => b.addEventListener('click', () => toggleTune(false)));
+  const top = h('div', { class: 'rl-top' }, closeBtn, cats, voiceB, autoB, tuneB);
   const hud = h('div', { class: 'rl-hud', hidden: true, 'aria-live': 'polite', title: 'Answers in a row' }, icon('flame'), h('b', {}, '0'));
   const splash = h('div', { class: 'rl-splash', hidden: true, 'aria-hidden': 'true' });
   const undoPill = h('button', { class: 'rl-undo', hidden: true, onclick: () => undoFinish() }, icon('arrow-back-up'), 'Undo');
@@ -147,10 +162,13 @@ export async function reelsView(root) {
   const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, saveB, listenB, askB, shareB, moreB);
   const navB = (ic, label, keys, fn) => h('div', { class: 'rl-navi' }, h('button', { class: 'rl-nb', 'aria-label': label, title: label, onclick: fn }, icon(ic)), h('span', { class: 'rl-keys' }, ...keys.map(k => h('kbd', {}, k))));
   const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['A', 'autoplay'], ['S', 'save'], ['M', 'video sound'], ['V', 'read aloud'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
-  const frame = h('div', { class: 'rl-frame' }, stage, strip, dashes, top, cats, hud, splash, undoPill, soundChip, upNext, swipeHint, rail, nav);
+  const frame = h('div', { class: 'rl-frame' }, stage, strip, dashes, top, tune, hud, splash, undoPill, soundChip, upNext, swipeHint, rail, nav);
   const backdrop = h('div', { class: 'rl-backdrop', 'aria-hidden': 'true' });
   const holder = h('div', { class: 'rl-holder', hidden: true }); // Bits cards opened in the reader live here
-  const wrap = h('div', { class: 'reels', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Reels. Swipe up or press the down arrow for the next card.' }, backdrop, frame, live, holder);
+  // Desktop reader: on a wide screen the reel moves to the left and the full text opens in this panel on the right,
+  // with Gemini answering in the same panel, under the text. It follows the reel as you move between cards.
+  const side = h('aside', { class: 'rl-side', hidden: true, 'aria-label': 'Reader' });
+  const wrap = h('div', { class: 'reels', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Reels. Swipe up or press the down arrow for the next card.' }, backdrop, frame, side, live, holder);
   const late = () => { const hr = new Date().getHours(); return hr >= 23 || hr < 5; };
   wrap.classList.toggle('rl-late', late());
   document.body.append(wrap);
@@ -703,6 +721,7 @@ export async function reelsView(root) {
     live.textContent = c.el.getAttribute('aria-label') || '';
     readDone = null; autoSpeak(c);
     drawUpNext(); if (pos > 0) hideHint();
+    if (sideOn && sideFor !== c) fillSide(c);
     maybeRemind();
   }
   // "Read" only shows when the caption text is longer than the lines it has.
@@ -849,7 +868,7 @@ export async function reelsView(root) {
   // jump in speed) always moves the next one. Nothing here can stay locked: every lock expires on its own.
   let wheelLock = false, wheelT = 0, wheelAcc = 0, lockAt = 0, lastMag = 0, lastWheel = 0;
   const onWheel = e => {
-    if (e.ctrlKey || overlayOpen() || e.target.closest?.('.rl-sheet, .pop-wrap, .rl-cats')) return;
+    if (e.ctrlKey || overlayOpen() || e.target.closest?.('.rl-sheet, .pop-wrap, .rl-cats, .rl-side, .rl-tune')) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     if (scrollerOf(e.target, e.deltaY > 0)) return;
     e.preventDefault();
@@ -888,7 +907,7 @@ export async function reelsView(root) {
     else if (k === 'm' || k === 'M') { stop(); toggleSound(); }
     else if (k === 'l' || k === 'L') { stop(); toggleListen(); }
     else if (k === 'Enter' && !onBtn) { stop(); openCurrent(); }
-    else if (k === 'Escape') { stop(); exit(); }
+    else if (k === 'Escape') { stop(); if (sideOn) closeSide(); else exit(); }
     else if (k === 'v' || k === 'V') { stop(); toggleVoice(); }
     else if (k === 'r' || k === 'R') e.stopPropagation(); // keep the app's global shortcuts out of Reels
   };
@@ -945,7 +964,11 @@ export async function reelsView(root) {
     else { stopListen(); toast('Read aloud muted'); }
   }
   function autoSpeak(c) { if (voiceMode() === 'on' && voiceFits(c) && !listening) speak(c); }
-  function ask() { const c = slots.cur; if (!c?.b) return; openGeminiSheet(() => contentText(c.el), 'Ask Gemini'); }
+  function ask() {
+    const c = slots.cur; if (!c?.b) return;
+    if (sideFits() && sideCan(c)) { if (sideOn && sideFor === c) sideAsk(); else openSide(c, true); return; }
+    openGeminiSheet(() => contentText(c.el), 'Ask Gemini');
+  }
   async function share() {
     const c = slots.cur; if (!c?.b) return;
     const title = c.title || 'Perspicacity', url = c.url || (location.origin + location.pathname + '#/reels');
@@ -957,11 +980,59 @@ export async function reelsView(root) {
     if (c.open) { c.open(); return; }
     if (!c.b) return;
     if (c.b.type === 'video') { fullPlayer(c); return; }
+    if (sideFits()) { if (sideOn && sideFor === c) closeSide(); else openSide(c); return; }
     holder.replaceChildren();
     const el = B.render(c.b, () => { const s = B.stateOf(c.b.id); if (s?.done && !B.isDue(s)) { c.done = true; c.el.classList.add('is-done'); paintRing(c); drawRail(); } });
     el.dataset.id = c.b.id; holder.append(el);
     B.openReader(el);
   }
+  // ----- Desktop side reader -----
+  let sideOn = false, sideFor = null, sideEl = null;
+  const sideFits = () => innerWidth >= 1100 && innerHeight >= 560;
+  const sideCan = c => !!c?.b && c.b.type !== 'video' && !c.open;
+  const doneCb = c => () => { const s = B.stateOf(c.b.id); if (s?.done && !B.isDue(s)) { c.done = true; c.el.classList.add('is-done'); paintRing(c); drawRail(); } };
+  function openSide(c, thenAsk) {
+    sideOn = true; side.hidden = false; wrap.classList.add('rl-side-on');
+    fillSide(c);
+    if (thenAsk) sideAsk();
+  }
+  function fillSide(c) {
+    sideFor = c; sideEl = null;
+    const tool = (ic, label, fn, cls = '') => h('button', { class: 'btn ghost small rl-side-t ' + cls, 'aria-label': label, title: label, onclick: fn }, icon(ic), h('span', {}, label));
+    const head = h('div', { class: 'rl-side-head' },
+      h('span', { class: 'rl-side-kicker' }, icon('book-2'), 'Reader'),
+      h('span', { class: 'rl-side-keys muted' }, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' next card · ', h('kbd', {}, 'Esc'), ' close'),
+      tool('volume', 'Listen', () => toggleListen()),
+      tool('sparkles', 'Ask Gemini', () => sideAsk(), 'rl-side-ask'),
+      h('button', { class: 'btn ghost small rl-side-x', 'aria-label': 'Close reader', title: 'Close reader (Esc)', onclick: () => closeSide() }, icon('x')));
+    const body = h('div', { class: 'rl-side-body' });
+    if (sideCan(c)) {
+      sideEl = B.render(c.b, doneCb(c));
+      sideEl.dataset.id = c.b.id; sideEl.classList.add('open', 'in-side');
+      body.append(sideEl);
+    } else {
+      body.append(h('div', { class: 'rl-side-empty' }, icon('arrows-vertical'), h('p', {}, 'Nothing to read on this card.'), h('p', { class: 'muted small' }, 'Move on to the next one and its text opens here.')));
+    }
+    side.replaceChildren(head, body);
+    head.querySelectorAll('.rl-side-t').forEach(b => { b.disabled = !sideEl; });
+    if (!reduced()) body.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  // Gemini opens inside the panel, right under the text, so reading and asking stay in one place.
+  function sideAsk() {
+    if (!sideEl) return;
+    const body = side.querySelector('.rl-side-body');
+    const card = toggleInline(body, () => contentText(sideEl), { inside: true });
+    if (card) setTimeout(() => { card.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' }); card.querySelector('textarea, input')?.focus({ preventScroll: true }); }, 60);
+  }
+  function closeSide() {
+    if (!sideOn) return;
+    sideOn = false; sideFor = null; sideEl = null;
+    wrap.classList.remove('rl-side-on');
+    side.hidden = true; side.replaceChildren();
+  }
+  const onSideResize = () => { if (sideOn && !sideFits()) closeSide(); };
+  addEventListener('resize', onSideResize);
+
   async function fullPlayer(c) {
     ytStop();
     const { openPlayer } = await import('../player.js');
@@ -1057,6 +1128,7 @@ export async function reelsView(root) {
   function saveTopics(set) {
     localStorage.setItem('pp.topics', JSON.stringify([...set]));
     try { B.setSharedTopics?.([...set]); } catch { }
+    drawTopicsB();
     start(seq[pos]?.t === 'bit');
   }
   function openTopics() {
@@ -1156,7 +1228,7 @@ export async function reelsView(root) {
   }
 
   // ----- Boot -----
-  drawMood(); drawCats(); drawAuto(); drawVoice(); drawDashes();
+  drawMood(); drawCats(); drawAuto(); drawVoice(); drawDashes(); drawTopicsB();
   if (resumed && resumed.gen && resumed.seq?.length) {
     layout(); jump(); enterNow(); prepareAhead();
   } else {
@@ -1188,7 +1260,7 @@ export async function reelsView(root) {
     alive = false;
     saveSession();
     resume = { all, gen, seq, pos, from, t: Date.now(), out: outbound, cat };
-    cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(aheadT); clearTimeout(aimT); clearTimeout(splashT); clearTimeout(gotT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT); clearTimeout(upT);
+    cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(aheadT); clearTimeout(aimT); clearTimeout(splashT); clearTimeout(gotT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT); clearTimeout(upT); removeEventListener('pointerdown', tuneAway, true); removeEventListener('resize', onSideResize);
     removeEventListener('message', onMessage); removeEventListener('keydown', onKey, true);
     removeEventListener('pointermove', onMove); removeEventListener('pointerup', onFrameUp); removeEventListener('pointercancel', onFrameUp); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
     removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); offStore();

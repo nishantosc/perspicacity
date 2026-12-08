@@ -145,3 +145,63 @@
 
 /* Elements toggled with the hidden attribute keep their display rule from overriding it. */
 .brand-flame[hidden],.reels .rl-hint[hidden]{display:none!important}
+
+/* ========== Reels top bar: one quiet row ==========
+   Close, the categories as text tabs, then read aloud, autoplay and Tune. Smaller, lighter buttons;
+   mood, voice and topics sit in the Tune popover. */
+.reels .rl-top{gap:.35rem;left:8px;right:8px}
+.reels .rl-top .rl-x{width:36px;height:36px;flex:none;border-color:transparent;background:color-mix(in srgb,var(--bg) 38%,transparent)}
+.reels .rl-top .rl-x .ti{font-size:18px}
+.reels .rl-top .rl-x.on,.reels .rl-auto.on{background:color-mix(in srgb,var(--accent) 85%,transparent);color:var(--on-accent,var(--bg))}
+.reels .rl-tune-b{position:relative}
+.reels .rl-tune-b.dot::after{content:"";position:absolute;right:6px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
+.reels .rl-top .rl-cats{position:static;flex:1;min-width:0;padding:0 4px;gap:.1rem;align-items:center;height:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 16px),transparent)}
+.reels .rl-top .rl-cat{position:relative;min-height:32px;padding:.2rem .55rem;gap:.25rem;border:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:14px;font-weight:650;color:color-mix(in srgb,var(--text) 68%,transparent);text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.reels .rl-top .rl-cat .ti{display:none}
+.reels .rl-top .rl-cat.on{background:transparent;color:var(--text)}
+.reels .rl-top .rl-cat.on::after{content:"";position:absolute;left:30%;right:30%;bottom:1px;height:2.5px;border-radius:2px;background:var(--text)}
+.reels .rl-top .rl-cat-n{min-width:16px;height:16px;line-height:16px;font-size:10px;padding:0 4px}
+@media (min-width:768px){.reels .rl-card{padding-top:72px}}
+/* The Tune popover */
+.reels .rl-tune{position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 54px);z-index:8;display:grid;gap:.3rem;min-width:236px;padding:.55rem;border-radius:18px;background:color-mix(in srgb,var(--surface) 94%,transparent);border:1px solid var(--rl-edge);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:pop-in .16s ease-out;transform-origin:top right}
+@media (min-width:768px){.reels .rl-tune{top:56px}}
+.reels .rl-tune[hidden]{display:none}
+.reels .rl-tune-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.15rem .2rem .15rem .4rem}
+.reels .rl-tune-row:has(>[hidden]){display:none}
+.reels .rl-tune-l{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:var(--muted)}
+.reels .rl-tune .rl-chip,.reels .rl-tune .rl-x{min-height:36px;width:auto;height:auto;padding:.25rem .7rem;border-radius:999px;font-size:14px;border:1px solid var(--rl-edge);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.reels .rl-tune .rl-chip .ti{font-size:16px}
+
+/* ========== Reels on a desktop: the reader opens beside the reel ==========
+   The reel slides to the left (still playing, still swipeable), its action rail stays next to it, and the full text
+   fills the space on the right. Gemini answers in the same panel, under the text. */
+@media (min-width:1100px){
+  .reels .rl-frame{transition:left .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1)}
+  .reels.rl-side-on .rl-frame{left:28px;transform:none}
+  .reels.rl-side-on .rl-nav{opacity:0;pointer-events:none}
+  .reels .rl-side{position:fixed;z-index:9;top:16px;bottom:16px;left:calc(28px + var(--rl-colw) + 96px);right:28px;max-width:820px;display:flex;flex-direction:column;border-radius:var(--rl-r,24px);background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--rl-edge);box-shadow:0 40px 120px -40px rgba(0,0,0,.85);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);overflow:hidden;animation:side-in .45s cubic-bezier(.2,.8,.2,1)}
+  .reels .rl-side[hidden]{display:none}
+  @keyframes side-in{from{opacity:0;transform:translateX(40px)}}
+  .rl-side-head{display:flex;align-items:center;gap:.4rem;padding:.7rem .8rem .7rem 1.2rem;border-bottom:1px solid var(--border)}
+  .rl-side-kicker{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text,var(--accent))}
+  .rl-side-keys{margin-right:auto;margin-left:.8rem;font-size:.75rem}
+  .rl-side-keys kbd{font-family:var(--mono);font-size:.7rem;border:1px solid var(--border);border-radius:5px;padding:0 .3rem;margin-right:.15rem}
+  .rl-side-t{gap:.35rem}
+  .rl-side-ask{color:var(--accent-text,var(--accent))}
+  .rl-side-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1.4rem clamp(1.2rem,3vw,2.6rem) 2rem;scroll-padding-top:1rem}
+  html:not(#x) .rl-side-body>.bit{max-width:68ch;margin:0 auto;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:0!important;font-size:1.06rem}
+  .rl-side-body>.bit::after{display:none}
+  .rl-side-body>.bit .bit-body{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .rl-side-body>.bit .bit-more,.rl-side-body>.bit .bit-side [aria-label="Open in reader"],.rl-side-body>.bit .bit-dots{display:none!important}
+  .rl-side-body>.bit p{line-height:1.7}
+  .rl-side-body>.gem-inline{max-width:68ch;margin:1.4rem auto 0;animation:side-in .35s cubic-bezier(.2,.8,.2,1)}
+  .rl-side-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;height:100%;text-align:center;color:var(--muted)}
+  .rl-side-empty .ti{font-size:2rem;opacity:.6}
+  .rl-side-empty p{margin:0}
+}
+@media (max-width:1099px){.reels .rl-side{display:none!important}}
+.reduce-motion .reels .rl-frame,.reduce-motion .reels .rl-side{transition:none;animation:none}
+
+/* The morning brief opens in the reader on tap. */
+.brief-open{cursor:pointer}
+@media (hover:hover){.brief-open:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}}

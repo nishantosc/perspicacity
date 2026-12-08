@@ -40,7 +40,30 @@ export async function briefCard() {
   const date = new Date().toISOString().slice(0, 10);
   const prompt = `Today is ${date}. Write a five-minute morning brief for a curious adult learning computing, science and history. Give: (1) a short, lively summary of one important idea from computing or history; (2) one surprising, accurate fact; (3) one question to think about. Under 180 words. Plain text, short paragraphs, no headings.`;
   card.append(h('p', { class: 'muted small' }, 'Writing today’s brief…'));
-  try { const text = await ask(prompt); card.lastChild.replaceWith(h('div', { class: 'small pre', html: (await import('../util.js')).md(text) })); }
+  try {
+    const text = await ask(prompt), { md } = await import('../util.js');
+    card.lastChild.replaceWith(h('div', { class: 'small pre', html: md(text) }));
+    // Tap the brief to read it in the full-screen reader (bigger type, read aloud, Ask Gemini).
+    card.classList.add('brief-open'); card.tabIndex = 0; card.setAttribute('role', 'button'); card.setAttribute('aria-label', 'Open the morning brief in the reader');
+    const open = () => openBrief(text, md);
+    card.addEventListener('click', e => { if (!e.target.closest('button, a, input, textarea, .gem-inline') && getSelection().isCollapsed) open(); });
+    card.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); open(); } });
+  }
   catch (e) { card.lastChild.replaceWith(h('p', { class: 'bad small' }, e.message)); }
   return card;
+}
+
+// The brief as a reader card: the same reader Bits uses, with read aloud and Ask Gemini in its dock.
+async function openBrief(text, md) {
+  const [{ openReader }, { readAloudButton, contentText }] = await Promise.all([import('./bits.js'), import('../readaloud.js')]);
+  document.querySelector('.brief-holder')?.remove();
+  const body = h('div', { class: 'bit-body stack' }, ...text.split(/\n{2,}/).map(t => t.trim()).filter(Boolean).map(t => h('p', { html: md(t) })));
+  const say = readAloudButton(() => contentText(body), 'Read aloud'); say.classList.add('bit-act');
+  const askB = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this brief', onclick: e => toggleInline(e.currentTarget.closest('.bit'), () => body.innerText, { inside: true }) }, icon('sparkles'));
+  const art = h('article', { class: 'bit bit-text open', style: { '--hue': 'var(--accent)' } },
+    h('div', { class: 'bit-top' }, h('span', { class: 'bit-kind' }, icon('sun'), 'Morning brief'), h('div', { class: 'bit-side' }, say, askB)),
+    h('div', { class: 'bit-meta' }, h('span', { class: 'bit-field' }, new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }))),
+    body);
+  document.body.append(h('div', { class: 'brief-holder', hidden: true }, art));
+  openReader(art);
 }
