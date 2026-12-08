@@ -335,8 +335,15 @@ export async function bitsView(root, modeArg) {
   };
   const listenBtn = h('button', { class: 'btn small ghost bits-listen-btn', 'aria-label': 'Listen to this feed', title: 'Listen to this feed, one bit after another', onclick: listenFeed }, icon('headphones'));
   const menuBtn = h('button', { class: 'btn small ghost bits-menu-btn', 'aria-label': 'More options', title: 'More options', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', onclick: () => openMenu() }, icon('dots'));
+  // Reader: opens the reader pane beside the feed with the first card on screen (laptops); again to close it.
+  const readerBtn = h('button', { class: 'btn small ghost bits-reader-btn', 'aria-label': 'Open the reader beside the feed', title: 'Reader: read beside the feed', onclick: () => toggleReader() }, icon('book-2'), h('span', { class: 'tb-label' }, 'Reader'));
+  function toggleReader() {
+    if (pane?.on) { pane.close(); return; }
+    const vis = [...feed.querySelectorAll(':scope > .bit:not(.bit-pin)')].find(c => { const r = c.getBoundingClientRect(); return r.bottom > 80 && r.top < innerHeight; });
+    if (vis) openReader(vis);
+  }
   const head = h('div', { class: 'bits-head' },
-    h('div', { class: 'bits-bar' }, h('div', { class: 'bits-title' }, h('h1', {}, 'Bits'), goal), h('div', { class: 'bits-tools' }, listenBtn, topicBtn, menuBtn)),
+    h('div', { class: 'bits-bar' }, h('div', { class: 'bits-title' }, h('h1', {}, 'Bits'), goal), h('div', { class: 'bits-tools' }, readerBtn, listenBtn, topicBtn, menuBtn)),
     chips, moodSeg, subs, stats);
   // The ⋯ menu: reading comfort, layout, Browse, Wildcard, Random video and Desk mode in one place.
   function openMenu() {
@@ -402,6 +409,9 @@ export async function bitsView(root, modeArg) {
   feed.addEventListener('click', e => {
     const card = e.target.closest('.bit');
     if (!card || card.classList.contains('in-reader') || e.detail > 1 || Date.now() - (card._dragged || 0) < 400 || !getSelection().isCollapsed || e.target.closest('button, a, input, textarea, select, audio, video, img, label, .gem-inline, .opts, .story-slide, .video-poster, .flip')) return;
+    // Laptops: the reader pane is opt-in. A click opens the card in place; the reader button (on the card or in the
+    // header) opens the pane. Once the pane is open, a click shows that card in it. Phones keep the full-screen reader.
+    if (paneWide() && !pane?.on) { const m = card.querySelector('.bit-more'); if (m && !m.hidden) m.click(); return; }
     openReader(card);
   });
   // Phones: swipe a card right for Got it, left for "later" (it stays as Still waiting). Vertical scrolling is untouched.
@@ -814,7 +824,7 @@ function shell(b, kind, ic, onDone, ...body) {
   else if (!s?.done) footer.append(h('button', { class: 'btn small bit-done', onclick: () => { completeBit(b.id, false, b.field); finish(); } }, icon('check'), 'Got it'));
   else doneNote();
   art._finish = () => { if (!stateOf(b.id)?.done || due) { completeBit(b.id, false, b.field); finish(); } };
-  const expand = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Open in reader', title: 'Open in full-screen reader', onclick: () => openReader(art) }, icon('arrows-maximize'));
+  const expand = h('button', { class: 'btn ghost bit-act bit-readb', 'aria-label': 'Open in reader', title: 'Open in the reader', onclick: () => openReader(art) }, icon('book-2'));
   const bodyEl = h('div', { class: 'bit-body stack' }, ...body);
   const words = (bodyEl.textContent || '').trim().split(' ').length, secs = Math.max(10, Math.round(words / 3.3));
   const readTime = h('span', { class: 'bit-time', title: 'Estimated reading time' }, b.type === 'video' && b.v?.mins ? `${b.v.mins} min` : secs < 90 ? `${secs} s` : `${Math.round(secs / 60)} min`);

@@ -492,3 +492,7 @@ html:not(#x) .reels .rl-catmenu .rl-cat.on::after{display:none}
 @media (max-width:1500px){.bp-head .bp-t:not(.bp-ask):not(.bp-got) span{display:none}.bp-keys{display:none!important}.bp-kicker{margin-right:auto}}
 .air-prose p.air-opt{margin:.12rem 0}
 html:not(#x) .gpane .gp-tab{font-size:12.5px;line-height:1.2}
+/* Bits: the reader pane is opt-in on laptops: the Reader button in the header (lit while open) or on a card */
+.bits-reader-btn{display:none!important}
+@media (min-width:1100px) and (min-height:560px){.bits-reader-btn{display:inline-flex!important;gap:.35rem}}
+body.bits-reading .bits-reader-btn{color:var(--on-accent,var(--bg));background:var(--accent)}
