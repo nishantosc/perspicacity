@@ -25,18 +25,18 @@ const isImg = b => b?.type === 'article' && /^(Image|Picture) of the day$/.test(
 const isWord = b => b?.type === 'article' && b.a?.kind === 'Word of the day';
 const kindOf = b => isImg(b) ? 'image' : isWord(b) ? 'word' : b.type === 'gstory' ? 'story' : b.type;
 const VISUAL = new Set(['video', 'image', 'word', 'moment', 'otd']);
-const TEXTY = new Set(['wiki', 'article', 'story', 'paper', 'case', 'note', 'toy']);
+const TEXTY = new Set(['wiki', 'article', 'story', 'paper', 'case', 'note', 'toy', 'long']);
 const AUTO = new Set(['moment', 'otd', 'wiki', 'article', 'image', 'word', 'note']);
-const ICON = { spark: 'bolt', card: 'cards', moment: 'hourglass', otd: 'calendar-event', wiki: 'world', article: 'news', image: 'photo', word: 'speakerphone', note: 'sparkles', paper: 'file-text', case: 'fingerprint', toy: 'flask', story: 'slideshow', video: 'player-play' };
+const ICON = { spark: 'bolt', card: 'cards', moment: 'hourglass', otd: 'calendar-event', wiki: 'world', article: 'news', image: 'photo', word: 'speakerphone', note: 'sparkles', paper: 'file-text', case: 'fingerprint', toy: 'flask', story: 'slideshow', video: 'player-play', long: 'book-2' };
 const labelOf = b => {
   const k = kindOf(b);
   if (k === 'article' || k === 'image' || k === 'word') return b.a.kind || 'Fresh read';
   if (k === 'video') return b.tag || 'Watch';
   if (k === 'story') return b.x?.kind === 'Investigation' ? 'Investigation' : 'Story';
   if (k === 'moment') return b.tday ? `This day in tech · ${b.e.when}` : b.pinned ? 'Fact of the moment' : 'Moment in history';
-  return { spark: 'Spark', card: 'Flashcard', otd: 'On this day', wiki: 'Rabbit hole', note: b.n?.kind || 'Fresh bit', paper: 'Landmark paper', case: 'Unsolved mystery', toy: 'Lab' }[k] || 'Bit';
+  return { spark: 'Spark', card: 'Flashcard', otd: 'On this day', wiki: 'Rabbit hole', note: b.n?.kind || 'Fresh bit', paper: 'Landmark paper', case: 'Unsolved mystery', toy: 'Lab', long: 'Long read' }[k] || 'Bit';
 };
-const titleOf = b => b.s ? b.s.fact : b.c ? b.c.front : b.type === 'moment' ? b.e.title : b.type === 'otd' ? b.e.text : b.w ? b.w.t.replace(/_/g, ' ') : b.a ? b.a.title : b.n ? b.n.title : b.p ? b.p.title : b.x ? b.x.title : b.t ? b.t.title : b.v ? b.v.title : '';
+const titleOf = b => b.s ? b.s.fact : b.c ? b.c.front : b.type === 'moment' ? b.e.title : b.type === 'otd' ? b.e.text : b.w ? b.w.t.replace(/_/g, ' ') : b.a ? b.a.title : b.n ? b.n.title : b.p ? b.p.title : b.x ? b.x.title : b.t ? b.t.title : b.v ? b.v.title : b.l ? b.l.title : '';
 const hueOf = f => FIELDS[f]?.hue || 'var(--accent)';
 const fieldName = f => FIELDS[f]?.name || '';
 const GAMES = [
@@ -56,7 +56,7 @@ function parseWord(a) { const w = B.wordParts(a); return { ...w, ex: w.ex[0] || 
 // Topics are shared with Bits through localStorage (pp.topics). Bits reads them when it loads; setSharedTopics, if bits.js
 // offers it, keeps an already loaded Bits in step.
 // The same categories as the Bits tabs.
-const CATS = [['for', 'sparkles', 'For you'], ['fresh', 'flame', 'Fresh'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['ai', 'wand', 'AI-made']];
+const CATS = [['for', 'sparkles', 'For you'], ['fresh', 'flame', 'Fresh'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['ai', 'wand', 'AI-made'], ['long', 'book-2', 'Long reads']];
 const catName = k => (CATS.find(x => x[0] === k) || CATS[0])[2];
 const readCat = () => { const k = localStorage.getItem('pp.reels.cat'); return CATS.some(x => x[0] === k) ? k : 'for'; };
 // Mood decides which kinds of card make it into the feed. Play adds flashcards to Bits' play set.
@@ -127,33 +127,36 @@ export async function reelsView(root) {
   const toggleTune = on => {
     const open = on ?? tune.hidden;
     tune.hidden = !open; tuneB.classList.toggle('on', open); tuneB.setAttribute('aria-expanded', String(open));
-    if (open) setTimeout(() => addEventListener('pointerdown', tuneAway, true), 0); else removeEventListener('pointerdown', tuneAway, true);
+    if (open) { toggleCats(false); toggleDock?.(false); setTimeout(() => addEventListener('pointerdown', tuneAway, true), 0); } else removeEventListener('pointerdown', tuneAway, true);
   };
   const tuneAway = e => { if (!tune.contains(e.target) && !tuneB.contains(e.target) && !e.target.closest?.('.rl-sheet, .vp-back, .pop-wrap')) toggleTune(false); };
   [moodBtn, topicsB].forEach(b => b.addEventListener('click', () => toggleTune(false)));
   // On a laptop the tabs scroll with the wheel, by dragging, or with the small arrows that show at an edge with more.
-  const catL = h('button', { class: 'rl-catarrow l', 'aria-label': 'More tabs to the left', tabindex: '-1', onclick: () => cats.scrollBy({ left: -cats.clientWidth * 0.7, behavior: reduced() ? 'auto' : 'smooth' }) }, icon('chevron-left'));
-  const catR = h('button', { class: 'rl-catarrow r', 'aria-label': 'More tabs to the right', tabindex: '-1', onclick: () => cats.scrollBy({ left: cats.clientWidth * 0.7, behavior: reduced() ? 'auto' : 'smooth' }) }, icon('chevron-right'));
-  const catBox = h('div', { class: 'rl-catbox' }, catL, cats, catR);
-  const edges = () => { const max = cats.scrollWidth - cats.clientWidth; catBox.classList.toggle('can-l', cats.scrollLeft > 4); catBox.classList.toggle('can-r', cats.scrollLeft < max - 4); };
-  cats.addEventListener('scroll', edges, { passive: true });
-  cats.addEventListener('wheel', e => { const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (!d || cats.scrollWidth <= cats.clientWidth) return; e.preventDefault(); cats.scrollLeft += d * (e.deltaMode === 1 ? 33 : 1); }, { passive: false });
-  { let d = null; // mouse drag
-    cats.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; d = { x: e.clientX, l: cats.scrollLeft, moved: false, id: e.pointerId }; });
-    cats.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 5 && !d.moved) { d.moved = true; try { cats.setPointerCapture(e.pointerId); } catch { } cats.classList.add('dragging'); } if (d.moved) cats.scrollLeft = d.l - dx; });
-    const end = e => { if (!d || e.pointerId !== d.id) return; if (d.moved) { cats.classList.remove('dragging'); const stop = ev => { ev.stopPropagation(); ev.preventDefault(); }; cats.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => cats.removeEventListener('click', stop, true), 50); } d = null; };
-    cats.addEventListener('pointerup', end); cats.addEventListener('pointercancel', end); }
+  // Sections: one button names the current one; it opens every section at once, so any of them is one tap away.
+  // On a laptop the number keys 1 to 0 switch straight to a section.
+  const catPick = h('button', { class: 'rl-catpick', 'aria-haspopup': 'true', 'aria-expanded': 'false', title: 'Choose a section (1 to 0)', onclick: e => { e.stopPropagation(); toggleCats(); } });
+  const catBox = h('div', { class: 'rl-catbox' }, catPick);
+  cats.classList.add('rl-catmenu'); cats.hidden = true;
+  const edges = () => { };
+  const drawPick = () => { const c = CATS.find(x => x[0] === cat) || CATS[0]; catPick.replaceChildren(icon(c[1]), h('span', {}, c[2]), icon('chevron-down')); catPick.setAttribute('aria-label', `Section: ${c[2]}. Choose another`); };
+  const toggleCats = on => {
+    const open = on ?? cats.hidden;
+    cats.hidden = !open; catPick.classList.toggle('on', open); catPick.setAttribute('aria-expanded', String(open));
+    if (open) { toggleTune(false); toggleDock?.(false); setTimeout(() => addEventListener('pointerdown', catsAway, true), 0); (cats.querySelector('.rl-cat.on') || cats.querySelector('.rl-cat'))?.focus({ preventScroll: true }); }
+    else removeEventListener('pointerdown', catsAway, true);
+  };
+  const catsAway = e => { if (!cats.contains(e.target) && !catPick.contains(e.target)) toggleCats(false); };
   // The dock: one button opens the app's sections, so you can leave Reels for any of them in one tap.
   const dockB = h('button', { class: 'rl-x rl-dock-b', 'aria-label': 'Go to another section', title: 'Today, Bits, Learn, Play, You, Settings', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => { e.stopPropagation(); toggleDock(); } }, icon('layout-grid'));
   const DOCK = [['#/', 'sun', 'Today'], ['#/bits', 'bolt', 'Bits'], ['#/reels', 'player-play', 'Reels'], ['#/learn', 'compass', 'Learn'], ['#/play', 'device-gamepad-2', 'Play'], ['#/you', 'stars', 'You'], ['#/settings', 'settings', 'Settings']];
   const dock = h('nav', { class: 'rl-dock', hidden: true, 'aria-label': 'Sections' }, ...DOCK.map(([href, ic, label]) => h('a', { class: 'rl-dock-i' + (href === '#/reels' ? ' on' : ''), href, 'aria-current': href === '#/reels' ? 'page' : null, onclick: e => { toggleDock(false); if (href === '#/reels') { e.preventDefault(); return; } outbound = true; } }, icon(ic), h('span', {}, label))));
-  const toggleDock = on => {
+  var toggleDock = on => {
     const open = on ?? dock.hidden;
     dock.hidden = !open; dockB.classList.toggle('on', open); dockB.setAttribute('aria-expanded', String(open));
-    if (open) { toggleTune(false); setTimeout(() => addEventListener('pointerdown', dockAway, true), 0); dock.querySelector('a')?.focus({ preventScroll: true }); } else removeEventListener('pointerdown', dockAway, true);
+    if (open) { toggleTune(false); toggleCats(false); setTimeout(() => addEventListener('pointerdown', dockAway, true), 0); dock.querySelector('a')?.focus({ preventScroll: true }); } else removeEventListener('pointerdown', dockAway, true); removeEventListener('pointerdown', catsAway, true);
   };
   const dockAway = e => { if (!dock.contains(e.target) && !dockB.contains(e.target)) toggleDock(false); };
-  const top = h('div', { class: 'rl-top' }, closeBtn, dockB, catBox, voiceB, autoB, tuneB);
+  const top = h('div', { class: 'rl-top' }, closeBtn, dockB, catBox, voiceB, tuneB);
   const hud = h('div', { class: 'rl-hud', hidden: true, 'aria-live': 'polite', title: 'Answers in a row' }, icon('flame'), h('b', {}, '0'));
   const splash = h('div', { class: 'rl-splash', hidden: true, 'aria-hidden': 'true' });
   const undoPill = h('button', { class: 'rl-undo', hidden: true, onclick: () => undoFinish() }, icon('arrow-back-up'), 'Undo');
@@ -175,10 +178,13 @@ export async function reelsView(root) {
   const shareB = rb('share', 'Share', () => share());
   const moreB = rb('dots', 'More', () => openMore());
   moreB.setAttribute('aria-haspopup', 'dialog');
-  const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, saveB, listenB, askB, shareB, moreB);
+  // Keep playing: hands-free. The reel moves on by itself (and reads aloud if Listen is on) until you touch anything.
+  const playB = rb('player-play', 'Keep playing', () => toggleAuto(), 'A');
+  playB.classList.add('rl-keep');
+  const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, saveB, listenB, askB, shareB, moreB, playB);
   const navB = (ic, label, keys, fn) => h('div', { class: 'rl-navi' }, h('button', { class: 'rl-nb', 'aria-label': label, title: label, onclick: fn }, icon(ic)), h('span', { class: 'rl-keys' }, ...keys.map(k => h('kbd', {}, k))));
   const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['A', 'autoplay'], ['S', 'save'], ['M', 'video sound'], ['V', 'read aloud'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
-  const frame = h('div', { class: 'rl-frame' }, stage, strip, dashes, top, tune, dock, hud, splash, undoPill, soundChip, upNext, swipeHint, rail, nav);
+  const frame = h('div', { class: 'rl-frame' }, stage, strip, dashes, top, cats, tune, dock, hud, splash, undoPill, soundChip, upNext, swipeHint, rail, nav);
   const backdrop = h('div', { class: 'rl-backdrop', 'aria-hidden': 'true' });
   const holder = h('div', { class: 'rl-holder', hidden: true }); // Bits cards opened in the reader live here
   // Desktop reader: on a wide screen the reel moves to the left and the full text opens in this panel on the right,
@@ -396,6 +402,11 @@ export async function reelsView(root) {
       else body.append(h('div', { class: 'rl-glyph' }, icon(ICON.article)));
       c.el.append(body, caption(c, a.title, [cleanSummary(a), a.note ? h('p', { class: 'rl-note' }, a.note) : null], [a.audio ? h('audio', { controls: true, preload: 'none', src: a.audio, class: 'rl-audio' }) : null, ext(a.url, `Read on ${a.source}`)]));
       c.url = a.url;
+    } else if (k === 'long') { // a hand-picked long read: Read opens the whole card beside the reel
+      const l = b.l;
+      body.append(h('div', { class: 'rl-glyph' }, icon(ICON.long)));
+      c.el.append(body, caption(c, l.title, [h('p', { class: 'rl-note' }, [l.by, l.source, l.year, l.mins ? `about ${l.mins} min` : ''].filter(Boolean).join(' · ')), l.hook], [ext(l.url, 'Read the full piece')]));
+      c.longRead = true; c.url = l.url;
     } else { // note (AI-written) and anything new
       const n = b.n || {}, paras = String(n.body || '').split('\n').map(t => t.trim()).filter(Boolean);
       body.append(h('div', { class: 'rl-glyph' }, icon(ICON.note)));
@@ -936,7 +947,9 @@ export async function reelsView(root) {
     else if (k === 'm' || k === 'M') { stop(); toggleSound(); }
     else if (k === 'l' || k === 'L') { stop(); toggleListen(); }
     else if (k === 'Enter' && !onBtn) { stop(); openCurrent(); }
-    else if (k === 'Escape') { stop(); if (!dock.hidden) toggleDock(false); else if (chatOn) closeChat(); else if (sideOn) closeSide(); else exit(); }
+    else if (/^[0-9]$/.test(k) && CATS[(+k + 9) % 10]) { stop(); toggleCats(false); setCat(CATS[(+k + 9) % 10][0]); }
+    else if (k === '-' && CATS[10]) { stop(); toggleCats(false); setCat(CATS[10][0]); }
+    else if (k === 'Escape') { stop(); if (!cats.hidden) toggleCats(false); else if (!dock.hidden) toggleDock(false); else if (chatOn) closeChat(); else if (sideOn) closeSide(); else exit(); }
     else if (k === 'v' || k === 'V') { stop(); toggleVoice(); }
     else if (k === 'r' || k === 'R') e.stopPropagation(); // keep the app's global shortcuts out of Reels
   };
@@ -995,8 +1008,9 @@ export async function reelsView(root) {
   function autoSpeak(c) { if (voiceMode() === 'on' && voiceFits(c) && !listening) speak(c); }
   function ask() {
     const c = slots.cur; if (!c?.b) return;
-    if (sideFits() && sideCan(c)) { if (sideOn && sideFor === c) sideAsk(); else openSide(c, true); return; }
-    openGeminiSheet(() => contentText(c.el), 'Ask Gemini');
+    // Reader open (laptop): Gemini comes up as a chat beside it, context loaded. No reader: the usual pop-up.
+    if (sideFits() && sideOn && sideCan(c)) { openChat(c); return; }
+    openGeminiSheet(srcFor(c), 'Ask Gemini', { max: isVid(c) ? 16000 : 6000 });
   }
   async function share() {
     const c = slots.cur; if (!c?.b) return;
@@ -1042,7 +1056,7 @@ export async function reelsView(root) {
   }
   function fillSide(c) {
     sideFor = c; sideEl = null;
-    if (chatOn && chatFor !== c) closeChat();
+    const chatFollows = chatOn && chatFor !== c; // the chat follows the reader to the next card
     if (yt.c) ytStop();
     const vid = isVid(c);
     side.setAttribute('aria-label', vid ? 'Watcher' : 'Reader');
@@ -1051,8 +1065,7 @@ export async function reelsView(root) {
       h('span', { class: 'rl-side-kicker' }, icon(vid ? 'player-play' : 'book-2'), vid ? 'Watching' : 'Reader'),
       h('span', { class: 'rl-side-keys muted' }, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' next card · ', h('kbd', {}, 'Esc'), ' close'),
       vid ? tool('arrows-maximize', 'Full screen', () => { closeSide(); fullPlayer(c); }) : tool('volume', 'Listen', () => toggleListen()),
-      tool('sparkles', 'Ask Gemini', () => sideAsk(), 'rl-side-ask'),
-      tool('messages', 'Chat', () => openChat(c), 'rl-side-chat'),
+      tool('sparkles', 'Ask Gemini', () => openChat(c), 'rl-side-ask'),
       h('button', { class: 'btn ghost small rl-side-x', 'aria-label': 'Close', title: 'Close (Esc)', onclick: () => closeSide() }, icon('x')));
     const body = h('div', { class: 'rl-side-body' });
     if (vid) body.append(watcher(c));
@@ -1066,6 +1079,7 @@ export async function reelsView(root) {
     side.replaceChildren(head, body);
     head.querySelectorAll('.rl-side-t').forEach(b => { b.disabled = !vid && !sideEl; });
     if (!reduced()) body.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (chatFollows) { if (sideCan(c) && (vid || sideEl)) openChat(c); else closeChat(); }
   }
   // The watcher: the video plays here with its own controls (not full screen), with its details and actions under it.
   function watcher(c) {
@@ -1119,6 +1133,9 @@ export async function reelsView(root) {
     if (isVid(slots.cur)) slots.cur.enter?.(); // the reel's video picks up again
   }
   const onSideResize = () => { if (sideOn && !sideFits()) closeSide(); };
+  // The app's own dock slides in from the left edge on a laptop (js/edgedock.js); leaving through it keeps your place, like the Reels dock.
+  const viaDock = e => { if (e.target.closest?.('.tabbar a')) outbound = true; };
+  document.addEventListener('click', viaDock, true);
   addEventListener('resize', onSideResize);
 
   async function fullPlayer(c) {
@@ -1179,9 +1196,9 @@ export async function reelsView(root) {
   const catBtns = {};
   // Centre a chip by scrolling only the chip strip. scrollIntoView would also scroll the reels frame sideways
   // when the chip is at the end of the strip (AI-made), leaving the screen shifted with a gap on the right.
-  const centreCat = (k, smooth) => { const b = catBtns[k]; if (!b) return; cats.scrollTo({ left: b.offsetLeft - (cats.clientWidth - b.offsetWidth) / 2, behavior: smooth && !reduced() ? 'smooth' : 'auto' }); };
+  const centreCat = () => drawPick();
   function drawCats() {
-    cats.replaceChildren(...CATS.map(([k, ic, label]) => (catBtns[k] = h('button', { class: 'rl-cat' + (k === cat ? ' on' : ''), role: 'tab', 'aria-selected': String(k === cat), onclick: () => setCat(k) }, icon(ic), h('span', {}, label), h('b', { class: 'rl-cat-n', hidden: true })))));
+    cats.replaceChildren(...CATS.map(([k, ic, label], i) => (catBtns[k] = h('button', { class: 'rl-cat' + (k === cat ? ' on' : ''), role: 'tab', 'aria-selected': String(k === cat), onclick: () => { toggleCats(false); setCat(k); } }, icon(ic), h('span', {}, label), h('b', { class: 'rl-cat-n', hidden: true }), h('kbd', { class: 'rl-cat-k' }, i < 10 ? String((i + 1) % 10) : '−')))));
     countCats();
     requestAnimationFrame(() => { centreCat(cat, false); edges(); });
   }
@@ -1265,12 +1282,27 @@ export async function reelsView(root) {
     const base = Math.max(7, Math.min(45, B.estSecs(c.b) || 10));
     return B.getMood() === 'deep' ? base * 1.6 : B.getMood() === 'quick' ? base * 0.8 : base;
   };
-  function drawAuto() { autoB.classList.toggle('on', autoOn); autoB.setAttribute('aria-pressed', String(autoOn)); autoB.replaceChildren(icon(autoOn ? 'player-pause' : 'player-track-next')); wrap.classList.toggle('rl-autoplay', autoOn); }
-  function toggleAuto() {
-    autoOn = !autoOn; setRS('autoScroll', autoOn); drawAuto(); sfx.tap(); buzz(8);
-    if (slots.cur) slots.cur.elapsed = 0;
-    toast(autoOn ? 'Autoplay on: cards move on by themselves. Touch to pause.' : 'Autoplay off');
+  function drawAuto() {
+    autoB.classList.toggle('on', autoOn); autoB.setAttribute('aria-pressed', String(autoOn)); autoB.replaceChildren(icon(autoOn ? 'player-pause' : 'player-track-next')); wrap.classList.toggle('rl-autoplay', autoOn);
+    playB.classList.toggle('on', autoOn); playB.setAttribute('aria-pressed', String(autoOn));
+    playB.replaceChildren(icon(autoOn ? 'player-pause-filled' : 'player-play-filled'), h('span', {}, autoOn ? 'Playing' : 'Keep playing'));
+    playB.title = playB.ariaLabel = autoOn ? 'Playing hands-free. Tap anywhere to stop (A)' : 'Keep playing: hands-free, until you tap (A)';
   }
+  function toggleAuto(on = !autoOn, quiet) {
+    if (on === autoOn) return;
+    autoOn = on; setRS('autoScroll', autoOn); drawAuto(); sfx.tap(); buzz(8);
+    if (slots.cur) slots.cur.elapsed = 0;
+    if (!quiet) toast(autoOn ? 'Playing hands-free. Tap anywhere, scroll or press a key to stop.' : 'Stopped. Tap Keep playing to go on.');
+  }
+  // Any touch, click, scroll or key (other than the play button and A) stops hands-free play.
+  const interrupt = e => {
+    if (!autoOn || !alive) return;
+    if (e.type === 'keydown' && (e.key === 'a' || e.key === 'A' || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key))) return;
+    if (e.target?.closest?.('.rl-keep, .rl-auto')) return;
+    toggleAuto(false);
+  };
+  wrap.addEventListener('pointerdown', interrupt, true); wrap.addEventListener('wheel', interrupt, { capture: true, passive: true });
+  addEventListener('keydown', interrupt, true);
   function maybeRemind() {
     const r = RS().reminder || 0;
     if (!r || sess.secs < nextRemind || !gen) return;
@@ -1348,7 +1380,7 @@ export async function reelsView(root) {
     alive = false;
     saveSession();
     resume = { all, gen, seq, pos, from, t: Date.now(), out: outbound, cat };
-    cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(aheadT); clearTimeout(aimT); clearTimeout(splashT); clearTimeout(gotT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT); clearTimeout(upT); removeEventListener('pointerdown', tuneAway, true); removeEventListener('pointerdown', dockAway, true); removeEventListener('resize', onSideResize);
+    cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(aheadT); clearTimeout(aimT); clearTimeout(splashT); clearTimeout(gotT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT); clearTimeout(upT); removeEventListener('pointerdown', tuneAway, true); removeEventListener('pointerdown', dockAway, true); removeEventListener('pointerdown', catsAway, true); removeEventListener('resize', onSideResize); removeEventListener('keydown', interrupt, true); document.removeEventListener('click', viaDock, true);
     removeEventListener('message', onMessage); removeEventListener('keydown', onKey, true);
     removeEventListener('pointermove', onMove); removeEventListener('pointerup', onFrameUp); removeEventListener('pointercancel', onFrameUp); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
     removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); offStore();

@@ -191,9 +191,16 @@ The app fetches each article's summary and image live from Wikipedia. Titles mus
 
 ## 4i. RSS sources: `data/rss.json`
 ```json
-[ { "title": "Quanta Magazine", "url": "https://...feed-url...", "field": "math", "site": "https://..." } ]
+[ { "title": "Quanta Magazine", "url": "https://...feed-url...", "field": "math", "site": "https://...", "about": "One plain sentence on who publishes it." } ]
 ```
-A weekly GitHub job pulls recent articles from these feeds into `data/feed.json`.
+A weekly GitHub job pulls recent articles from these feeds into `data/feed.json`. `about` is shown under every article so a reader knows what the source is. Feed text is cleaned by `js/clean.js` (no HTML, entities, bare links or boilerplate).
+
+## 4j. Long reads: `data/longreads.json`
+Hand-picked long-form essays and articles worth an evening. They live only in the Long reads tab of Bits and Reels, never in For you.
+```json
+[ { "id": "hamming-research", "title": "You and Your Research", "by": "Richard Hamming", "year": 1986, "source": "Bell Labs talk", "url": "https://...", "mins": 45, "field": "ideas",
+    "hook": "One sentence on what it is.", "why": "Why it is worth the time.", "take": ["Three", "things", "you take away"] } ]
+```
 
 ## 5. Demos: `demos/<demoId>.js`
 Each demo is a self-contained ES module:

@@ -242,6 +242,7 @@ export function richAnswer(text) {
     let m;
     if ((m = line.match(/^\s{0,3}(#{1,4})\s+(.*)$/))) { flushPara(); endList(); out.append(h(m[1].length <= 2 ? 'h3' : 'h4', { html: md(m[2].replace(/[*#]+$/g, '').trim()) })); continue; }
     if ((m = line.match(/^\s*\*\*([^*]{2,80})\*\*:?\s*$/))) { flushPara(); endList(); out.append(h('h4', { html: md(m[1]) })); continue; }
+    if (/^\s*\(?[A-E][).:]\s+\S/.test(line)) { flushPara(); endList(); out.append(h('p', { class: 'air-opt', html: md(line.trim()) })); continue; } // quiz options, one per line
     if ((m = line.match(/^\s*>\s?(.*)$/))) { flushPara(); endList(); out.append(h('blockquote', { html: md(m[1]) })); continue; }
     if ((m = line.match(/^(\s*)([-*•]|\d{1,2}[.)])\s+(.*)$/))) {
       flushPara();
@@ -391,27 +392,63 @@ export function geminiPanel(src, opts = {}) {
 }
 
 // ---- Voice dictation: speak instead of typing (where the browser offers speech recognition) ----
-export function dictation(input) {
+// `opts.handsFree()`: when true, one phrase is heard and `opts.onPhrase(text)` gets it as soon as you stop talking.
+export function dictation(input, opts = {}) {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return null;
-  let rec = null, base = '';
-  const btn = h('button', { class: 'btn ghost gp-mic', type: 'button', 'aria-label': 'Dictate: speak your question', title: 'Dictate (speak instead of typing)', 'aria-pressed': 'false', onclick: () => rec ? stop() : start() }, icon('microphone'));
-  const draw = on => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); btn.replaceChildren(icon(on ? 'player-stop-filled' : 'microphone')); input.classList.toggle('listening', on); };
+  let rec = null, base = '', manual = false;
+  const btn = h('button', { class: 'btn ghost gp-mic', type: 'button', 'aria-label': 'Dictate: speak your question', title: 'Speak instead of typing', 'aria-pressed': 'false', onclick: () => rec ? stop() : start() }, icon('microphone'));
+  const draw = on => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); btn.replaceChildren(icon(on ? 'player-stop-filled' : 'microphone')); input.classList.toggle('listening', on); input.placeholder = on ? 'Listening… speak now' : (input.dataset.ph || input.placeholder); };
   function start() {
     try { rec = new SR(); } catch { return; }
-    rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = true;
+    input.dataset.ph ||= input.placeholder;
+    const free = !!opts.handsFree?.();
+    rec.lang = navigator.language || 'en-US'; rec.interimResults = true; rec.continuous = !free; manual = false;
     base = input.value.trim() ? input.value.trim() + ' ' : '';
     rec.onresult = e => { let t = ''; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript; input.value = base + t.trimStart(); input.dispatchEvent(new Event('input')); };
     rec.onerror = e => { if (/not-allowed/.test(e.error)) toast('Microphone access is blocked. Allow it in your browser to dictate.'); else if (!['no-speech', 'aborted'].includes(e.error)) toast('Dictation stopped (' + e.error + ')'); };
-    rec.onend = () => { rec = null; draw(false); };
+    rec.onend = () => { rec = null; draw(false); if (free && !manual && input.value.trim()) opts.onPhrase?.(input.value); };
     try { rec.start(); draw(true); input.focus({ preventScroll: true }); } catch { rec = null; }
   }
-  function stop() { try { rec?.stop(); } catch { } }
-  return { btn, stop };
+  function stop() { manual = true; try { rec?.stop(); } catch { } }
+  return { btn, stop, start, get on() { return !!rec; } };
+}
+
+// ---- Ready-made prompts: most of a learning session is predictable, so most of it is one tap ----
+// Four groups of four (well, fifteen), always at the top of the chat. Each sends a full prompt about what you are reading.
+export const PROMPT_GROUPS = [
+  ['understand', 'bulb', 'Understand', [
+    ['Explain simply', 'Explain this in plain words for a curious adult, with one everyday analogy.', true],
+    ['Key points', 'Give me the 4 or 5 key points of this as short bullets, then one sentence that ties them together.', false],
+    ['Jargon buster', 'List the technical terms, names and abbreviations in this, and explain each in one plain sentence.', false],
+    ['How it works', 'Walk me through how this works, step by step, as a short numbered list.', true]]],
+  ['deeper', 'zoom-in', 'Deeper', [
+    ['Deep dive', BUTTONS[1][1], false],
+    ['Why it matters', 'Explain why this matters today and what it changed.', true],
+    ['Backstory', 'Tell the backstory: where this came from, the key people and the turning points, as a short story.', true],
+    ['What’s new', 'What has changed recently on this topic? Give dated bullet points, and say when your knowledge may be out of date.', true]]],
+  ['test', 'checklist', 'Test me', [
+    ['Quiz me', 'Quiz me on this, one multiple-choice question at a time. Put each option on its own line as A), B), C) and D). Wait for my answer, tell me if I was right and why, then ask the next question. Ask question 1 now.', false],
+    ['Teach me', 'Teach me this like a patient tutor, one small idea at a time, in two or three sentences each. After each idea ask one quick check question with options A), B) and C) on their own lines, and wait for my answer before going on. Start with the first idea now.', false],
+    ['Explain it back', 'Ask me to explain the main idea in my own words (I may speak my answer). When I answer, grade it kindly: what I got right, what I missed, and one tip. Ask now, in one sentence.', false]]],
+  ['connect', 'route', 'Connect', [
+    ['Real examples', 'Give 3 concrete real-world examples of this, with names or numbers where possible.', true],
+    ['Other side', 'What is the strongest criticism or counter-argument to this? Then say how a defender would reply.', true],
+    ['Go sideways', BUTTONS[6][1], false],
+    ['What next', 'Suggest a short learning path from here: 3 things to learn next, in order, with one line each on why.', false]]],
+];
+// After every reply: the follow-ups people reach for most, one tap each.
+const FOLLOW = [['Simpler', 'Say that more simply, in two or three sentences.'], ['Example', 'Give me one concrete example of that.'], ['Go on', 'Go on, tell me more.'], ['Why?', 'Why is that? Explain the reasoning.'], ['Quiz me', 'Ask me one multiple-choice question about what you just said, with options A), B), C) and D) on their own lines.']];
+// A reply that asks a multiple-choice question gets its options as buttons, so answering needs no typing.
+function choicesIn(text) {
+  const seen = new Map();
+  for (const m of String(text).matchAll(/^\s*(?:[-*]\s*)?(?:\*\*)?\(?([A-E])[).:](?:\*\*)?\s+(.{1,160})$/gm)) if (!seen.has(m[1])) seen.set(m[1], m[2].replace(/\*\*/g, '').trim());
+  const keys = [...seen.keys()];
+  return keys.length >= 2 && keys[0] === 'A' && /\?/.test(text) ? [...seen] : [];
 }
 
 // ---- The chat pane: a conversation with memory, the context already loaded, settings at hand, dictation ----
-// Used full screen (openGeminiChat), as the third pane beside a reel and its reader, and beside a paper or a case.
+// Used full screen (openGeminiChat), beside a reel and its reader, beside a bit in the Bits reader, and beside a paper or a case.
 export function chatPane({ src = '', seed = null, title = 'Chat with Gemini', about = '', onClose = null, max = MAX_CONTEXT, loading = 'Reading what you’re looking at…', chips = true } = {}) {
   let context = '';
   const history = [{ role: 'system', content: systemFor('') }];
@@ -422,27 +459,55 @@ export function chatPane({ src = '', seed = null, title = 'Chat with Gemini', ab
     status.replaceChildren(icon(context ? 'circle-check' : 'info-circle'), ' ' + (context ? (about ? `Knows: ${about.length > 48 ? about.slice(0, 46) + '…' : about}` : 'Knows what you were looking at') : 'No page context. Ask anything.'));
     status.classList.add('ok');
   })();
+  const flag = (k, d = '0') => (localStorage.getItem(k) ?? d) === '1';
+  const autoRead = () => flag('pp.gemini.autoread');
+  const handsFree = () => flag('pp.gemini.handsfree');
   const log = h('div', { class: 'gchat-log gp-log', 'aria-live': 'polite' });
-  const autoRead = () => localStorage.getItem('pp.gemini.autoread') === '1';
   const bubble = (role, ...kids) => { const b = h('div', { class: 'gchat-msg ' + role }, ...kids); log.append(b); log.scrollTop = log.scrollHeight; return b; };
+  // Quick replies under the newest answer only: its options as buttons when it asks a question, otherwise the usual follow-ups.
+  const nextRow = text => {
+    log.querySelectorAll('.gp-next').forEach(x => x.remove());
+    const ch = choicesIn(text);
+    const row = h('div', { class: 'gp-next' + (ch.length ? ' gp-choices' : ''), role: 'group', 'aria-label': ch.length ? 'Your answer' : 'Follow-ups' },
+      ...(ch.length ? ch.map(([k, t]) => h('button', { class: 'btn small gp-choice', title: t, onclick: () => send(`My answer: ${k}) ${t}`, `${k}) ${t.length > 60 ? t.slice(0, 58) + '…' : t}`) }, h('b', {}, k), h('span', {}, t.length > 44 ? t.slice(0, 42) + '…' : t)))
+        : FOLLOW.map(([label, q]) => h('button', { class: 'btn small ghost', onclick: () => send(q, label) }, label))),
+      ch.length ? h('button', { class: 'btn small ghost', onclick: () => send('Give me a hint, without the answer.', 'Hint') }, icon('bulb'), 'Hint') : null,
+      ch.length ? h('button', { class: 'btn small ghost', onclick: () => send('Tell me the answer and explain it, then ask the next question.', 'Show answer') }, 'Show answer') : null);
+    return row;
+  };
   const reply = (b, text, speak) => {
     const ra = readAloudButton(() => text, 'Read this reply aloud');
     b.replaceChildren(richAnswer(text), h('div', { class: 'gp-acts' }, ra, h('button', { class: 'btn ghost small', 'aria-label': 'Copy reply', title: 'Copy', onclick: () => navigator.clipboard?.writeText(text).then(() => toast('Copied')) }, icon('copy'))));
+    b.after(nextRow(text));
     if (speak && autoRead()) setTimeout(() => ra.click(), 50);
   };
   if (!geminiKey()) bubble('assistant', h('p', {}, 'Connect Gemini to start. Your key stays on this device.'), settingsBlock());
   if (seed?.prompt && seed?.answer) { history.push({ role: 'user', content: seed.prompt }, { role: 'assistant', content: seed.answer }); bubble('user', h('div', {}, seed.label || 'Earlier question')); reply(bubble('assistant'), seed.answer); }
-  else bubble('assistant', h('p', {}, about ? `Ask me anything about “${about}”, or tap a suggestion. You can also speak your question.` : 'Ask me anything about what you were looking at, or anything else you’re curious about.'));
-  const chipRow = chips ? h('div', { class: 'gp-chips', role: 'group', 'aria-label': 'Suggestions' }, BUTTONS.map(([label, instr, useLength]) => h('button', { class: 'btn small', onclick: () => send(useLength ? `${instr} ${lengthHint()}` : instr, label) }, label))) : null;
-  if (chipRow && seed?.answer) chipRow.hidden = true;
-  const input = h('textarea', { rows: 1, placeholder: 'Message Gemini…', 'aria-label': 'Message Gemini' });
+  else bubble('assistant', h('p', {}, about ? `I’ve read “${about}”. Tap a prompt above, or just talk to me.` : 'Tap a prompt above, or ask me anything.'));
+
+  // The prompt deck: four tabs, each with its own few prompts. The last tab used is remembered.
+  let group = localStorage.getItem('pp.gemini.deck') || 'understand';
+  if (!PROMPT_GROUPS.some(g => g[0] === group)) group = 'understand';
+  const tabs = h('div', { class: 'gp-tabs', role: 'tablist', 'aria-label': 'Prompt groups' });
+  const deckChips = h('div', { class: 'gp-chips', role: 'group' });
+  const drawDeck = () => {
+    tabs.replaceChildren(...PROMPT_GROUPS.map(([k, ic, label]) => h('button', { class: 'gp-tab' + (k === group ? ' on' : ''), role: 'tab', 'aria-selected': String(k === group), onclick: () => { group = k; localStorage.setItem('pp.gemini.deck', k); drawDeck(); } }, icon(ic), h('span', {}, label))));
+    const g = PROMPT_GROUPS.find(x => x[0] === group);
+    deckChips.setAttribute('aria-label', g[2] + ' prompts');
+    deckChips.replaceChildren(...g[3].map(([label, instr, useLength], i) => h('button', { class: 'btn small gp-chip', title: `${label} (Alt+${i + 1})`, onclick: () => send(useLength ? `${instr} ${lengthHint()}` : instr, label) }, label)));
+  };
+  drawDeck();
+  const deck = chips ? h('div', { class: 'gp-deck' }, tabs, deckChips) : null;
+
+  const input = h('textarea', { rows: 1, placeholder: 'Message Gemini, or tap the mic…', 'aria-label': 'Message Gemini' });
   const sendBtn = h('button', { class: 'btn primary gp-send', 'aria-label': 'Send', title: 'Send (Enter)', onclick: () => send() }, icon('arrow-up'));
-  const mic = dictation(input);
+  const mic = dictation(input, { handsFree, onPhrase: () => send() });
+  let busy = false;
   async function send(text, label) {
-    const q = String(text ?? input.value).trim(); if (!q) return;
+    const q = String(text ?? input.value).trim(); if (!q || busy) return;
     if (text == null) { input.value = ''; input.style.height = ''; }
-    mic?.stop(); if (chipRow) chipRow.hidden = true;
-    sendBtn.disabled = true;
+    mic?.stop(); busy = true; sendBtn.disabled = true;
+    log.querySelectorAll('.gp-next').forEach(x => x.remove());
     bubble('user', h('div', {}, label || q));
     const pending = bubble('assistant', h('p', { class: 'muted air-thinking' }, h('span', { class: 'air-dots' }, h('i'), h('i'), h('i')), ' Thinking…'));
     await ready;
@@ -451,20 +516,36 @@ export function chatPane({ src = '', seed = null, title = 'Chat with Gemini', ab
     try {
       const a = await ask(history, m => { const t = pending.querySelector('.air-thinking'); if (t) t.lastChild.textContent = ' ' + m; });
       history.push({ role: 'assistant', content: a }); reply(pending, a, true);
+      // Hands-free: after the reply (and its reading, if Auto-read is on), listen again.
+      if (handsFree() && mic) setTimeout(() => { if (el.isConnected && !mic.on) waitQuiet(() => mic.start()); }, 400);
     } catch (e) { history.pop(); pending.replaceChildren(h('p', { class: 'bad' }, e.message)); }
-    sendBtn.disabled = false; log.scrollTop = log.scrollHeight;
+    busy = false; sendBtn.disabled = false; log.scrollTop = log.scrollHeight;
   }
+  // Wait until nothing is being read aloud before the mic opens again (so it does not hear itself).
+  const waitQuiet = fn => { let n = 0; const t = setInterval(() => { const talking = window.speechSynthesis?.speaking || document.querySelector('.listen-bar.on, .rbar.on.playing'); if (!talking || ++n > 240) { clearInterval(t); if (el.isConnected) fn(); } }, 250); };
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
   input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(160, input.scrollHeight) + 'px'; });
-  const autoB = h('button', { class: 'btn ghost small gp-auto' + (autoRead() ? ' on' : ''), 'aria-pressed': String(autoRead()), title: 'Read every reply aloud as it arrives', onclick: () => { const on = !autoRead(); localStorage.setItem('pp.gemini.autoread', on ? '1' : '0'); autoB.classList.toggle('on', on); autoB.setAttribute('aria-pressed', String(on)); } }, icon('volume'), h('span', {}, 'Auto-read'));
+
+  // Settings, behind the gear: reply length, voice, read replies aloud, and hands-free talk.
+  const toggle = (k, ic, label, tip) => { const b = h('button', { class: 'btn ghost small gp-toggle' + (flag(k) ? ' on' : ''), 'aria-pressed': String(flag(k)), title: tip, onclick: () => { const on = !flag(k); localStorage.setItem(k, on ? '1' : '0'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); } }, icon(ic), h('span', {}, label)); return b; };
+  const set = h('div', { class: 'gp-set', hidden: localStorage.getItem('pp.gemini.setOpen') !== '1' },
+    lengthPicker(), voiceChip({ cls: 'btn ghost small', compact: true }),
+    toggle('pp.gemini.autoread', 'volume', 'Read replies aloud', 'Read every reply aloud as it arrives'),
+    mic ? toggle('pp.gemini.handsfree', 'microphone', 'Hands-free', 'Sends when you stop talking, then listens again after each reply') : null);
+  const gear = h('button', { class: 'btn ghost small gp-gear', 'aria-label': 'Chat settings', title: 'Reply length, voice, read aloud, hands-free', 'aria-expanded': String(!set.hidden), onclick: () => { set.hidden = !set.hidden; gear.setAttribute('aria-expanded', String(!set.hidden)); localStorage.setItem('pp.gemini.setOpen', set.hidden ? '0' : '1'); } }, icon('adjustments-horizontal'));
   const el = h('section', { class: 'gpane', role: 'region', 'aria-label': title },
     h('div', { class: 'gp-head' },
       h('div', { class: 'gp-title' }, h('span', { class: 'gem-spark' }, '✦'), h('strong', {}, title)),
-      status,
+      status, gear,
       onClose ? h('button', { class: 'btn ghost small gp-x', 'aria-label': 'Close chat', title: 'Close chat', onclick: () => onClose() }, icon('x')) : null),
-    h('div', { class: 'gp-set' }, lengthPicker(), voiceChip({ cls: 'btn ghost small', compact: true }), autoB),
-    log, chipRow,
+    set, deck, log,
     h('div', { class: 'gchat-input gp-input' }, input, mic?.btn, sendBtn));
+  // Alt+1…4 fire the prompts in the open group; Alt+M starts or stops the mic.
+  el.addEventListener('keydown', e => {
+    if (!e.altKey || e.ctrlKey || e.metaKey) return;
+    if (/^[1-9]$/.test(e.key)) { const b = deckChips.children[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } }
+    else if (e.key.toLowerCase() === 'm' && mic) { e.preventDefault(); mic.btn.click(); }
+  });
   return { el, send, ready, focus: () => setTimeout(() => input.focus({ preventScroll: true }), 60) };
 }
 

@@ -6,7 +6,8 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { speakOnce } from '../listen.js';
-import { toggleInline } from '../ai.js';
+import { toggleInline, chatPane } from '../ai.js';
+import { cleanFeedText, clipSentences, hnNote, stripHtml } from '../clean.js';
 import { readAloudButton, contentText } from '../readaloud.js';
 import { playQueue } from '../queue.js';
 import { openLightbox, collectFeedImages } from '../lightbox.js';
@@ -47,11 +48,11 @@ export function popSheet(anchor, content, label) {
 // ---------- Mood: Quick, Deep or Play. Nothing by default; it lasts for this session only. ----------
 const MOODS = [['quick', 'bolt', 'Quick', 'Short things: sparks, flashcards, words and short videos'], ['deep', 'book-2', 'Deep', 'Stories, papers, cases and long reads, one at a time'], ['play', 'puzzle', 'Play', 'Quizzes, labs and brain games']];
 let mood = sessionStorage.getItem('pp.mood') || '';
-const textOf = b => b.s ? `${b.s.fact} ${b.s.q} ${(b.s.options || []).join(' ')}` : b.c ? `${b.c.front} ${b.c.back}` : b.e ? `${b.e.title || ''} ${b.e.text || ''}` : b.a ? `${b.a.title || ''} ${cleanText(b.a)}` : b.n ? `${b.n.title || ''} ${b.n.body || ''}` : '';
-const estSecs = b => b.type === 'video' ? (b.v?.mins || 4) * 60 : ['wiki', 'story', 'gstory', 'paper', 'case'].includes(b.type) ? 120 : Math.round(textOf(b).split(/\s+/).length / 3.3);
+const textOf = b => b.s ? `${b.s.fact} ${b.s.q} ${(b.s.options || []).join(' ')}` : b.c ? `${b.c.front} ${b.c.back}` : b.e ? `${b.e.title || ''} ${b.e.text || ''}` : b.a ? `${b.a.title || ''} ${cleanText(b.a)}` : b.n ? `${b.n.title || ''} ${b.n.body || ''}` : b.l ? `${b.l.title} ${b.l.hook} ${b.l.why}` : '';
+const estSecs = b => b.type === 'video' ? (b.v?.mins || 4) * 60 : ['wiki', 'story', 'gstory', 'paper', 'case', 'long'].includes(b.type) ? 120 : Math.round(textOf(b).split(/\s+/).length / 3.3);
 const MOOD_OK = {
   quick: b => ['spark', 'card', 'moment', 'otd'].includes(b.type) || (b.type === 'article' && b.a?.kind === 'Word of the day') || (b.type === 'video' && b.v?.mins > 0 && b.v.mins <= 5),
-  deep: b => ['story', 'gstory', 'paper', 'case', 'wiki'].includes(b.type) || (b.type === 'article' && (b.a?.kind === 'Featured article' || cleanText(b.a).length > 900)),
+  deep: b => ['story', 'gstory', 'paper', 'case', 'wiki', 'long'].includes(b.type) || (b.type === 'article' && (b.a?.kind === 'Featured article' || cleanText(b.a).length > 900)),
   play: b => b.type === 'spark' || b.type === 'toy' || b.type === 'pin',
 };
 const byMood = b => !mood || MOOD_OK[mood]?.(b) !== false;
@@ -121,8 +122,10 @@ function forgotBit(id) { store.update(s => { const b = s.bitState?.[id]; if (b) 
 // ---------- Pool ----------
 let poolP = null;
 async function buildPool() {
-  const [sparks, tracks, papers, cases, toys, tl, feed, stories, shorts, wiki] = await Promise.all([
-    C.sparks(), C.tracks(), C.papers(), C.investigations(), C.playground(), C.timeline(), C.feed(), C.stories(), C.shorts(), C.wiki()]);
+  const json = path => fetch(path).then(r => r.ok ? r.json() : []).catch(() => []);
+  const [sparks, tracks, papers, cases, toys, tl, feed, stories, shorts, wiki, sources, longs] = await Promise.all([
+    C.sparks(), C.tracks(), C.papers(), C.investigations(), C.playground(), C.timeline(), C.feed(), C.stories(), C.shorts(), C.wiki(), json('data/rss.json'), json('data/longreads.json')]);
+  const about = new Map((sources || []).map(x => [x.title, x.about]));
   const out = [];
   const vids = new Set();
   const addVideo = (v, field, tag) => { if (!v?.yt || vids.has(v.yt)) return; vids.add(v.yt); out.push({ type: 'video', id: 'vd:' + v.yt, field, v, tag }); };
@@ -139,12 +142,23 @@ async function buildPool() {
   toys.forEach(t => out.push({ type: 'toy', id: 'ty:' + t.id, field: t.field, t }));
   tl.forEach((e, i) => out.push({ type: 'moment', id: 'tl:' + e.year + ':' + i, field: e.field, e }));
   wiki.forEach(w => out.push({ type: 'wiki', id: 'wk:' + w.t, field: w.field, w }));
-  dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: f }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0 }, f.field, 'Fresh this week'));
+  dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: tidyArticle(f, about) }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0 }, f.field, 'Fresh this week'));
+  (longs || []).forEach(l => l?.id && l.url && out.push({ type: 'long', id: 'lr:' + l.id, field: FIELDS[l.field] ? l.field : 'ideas', l }));
   const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
   ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (flagged.has(id)) return; if (g.type === 'gcase') { if (g.c) out.push({ type: 'case', id, field: g.field, x: { ...g.c, id: 'ai-' + g.id } }); return; } out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n, x: g.x }); });
   return out;
 }
 const pool = () => (poolP ||= buildPool());
+// Feed items arrive with HTML, entities, bare links and boilerplate. Clean them once, here, so every card,
+// reader and Reel shows plain readable text (new fetches are already clean; this catches what is stored).
+function tidyArticle(f, about) {
+  const raw = f.text || '', title = stripHtml(f.title || '').replace(/\s+/g, ' ').trim();
+  const wasCut = raw.length >= 1390; // stored text was cut at 1,400 characters, often mid-word: end on a whole sentence
+  const text = (t => wasCut ? clipSentences(t, t.length - 1) : clipSentences(t, 1400))(cleanFeedText(raw, { title }));
+  const summary = clipSentences(cleanFeedText(f.summary || '', { title }), 280);
+  const note = f.note || hnNote(f.summary) || hnNote(raw);
+  return { ...f, title, summary, text: text.length > summary.length + 60 ? text : '', note, cut: !!(f.cut || wasCut), about: f.about || about?.get(f.source) || '' };
+}
 
 // "On this day" from Wikipedia: fresh history every day.
 // This day in tech history: one hand-checked entry for every day of the year (data/onthisday.json).
@@ -195,8 +209,8 @@ async function wikiToday() {
 }
 
 // ---------- Ordering ----------
-const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
-const PRIMARY = ['for', 'fresh', 'review', 'saved'], MORE = ['watch', 'read', 'images', 'words', 'stories', 'ai'];
+const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['long', 'book-2', 'Long reads'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
+const PRIMARY = ['for', 'fresh', 'review', 'saved'], MORE = ['long', 'watch', 'read', 'images', 'words', 'stories', 'ai'];
 const M = Object.fromEntries(MODES.map(m => [m[0], m]));
 const TYPES = { fresh: ['article'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card'], stories: ['story'] };
 // Fresh is split into topic sections; the choice is remembered for the session.
@@ -235,8 +249,10 @@ function arrange(all, mode) {
   const isWord = b => b.type === 'article' && b.a?.kind === 'Word of the day';
   // AI-written bits and the daily images live only in their own tabs. For you keeps its original mix, plus Merriam-Webster's newest Word of the Day.
   const newestWord = all.filter(b => b.type === 'article' && b.a?.source === 'Merriam-Webster Word of the Day').sort((x, y) => (y.a.published || '').localeCompare(x.a.published || ''))[0]?.id;
+  // Long reads live only in their own tab: hand-picked essays, in their own order, never mixed into For you.
+  if (mode === 'long') { const ls = all.filter(b => b.type === 'long'); return [...ls.filter(b => !stateOf(b.id)?.done), ...ls.filter(b => stateOf(b.id)?.done && isDue(stateOf(b.id)))]; }
   const base = mode === 'ai' ? all.filter(isGen) : mode === 'images' ? all.filter(isImg) : mode === 'words' ? all.filter(isWord)
-    : TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type) && !isGen(b) && !isImg(b)) : all.filter(b => !isGen(b) && !isImg(b));
+    : TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type) && !isGen(b) && !isImg(b)) : all.filter(b => !isGen(b) && !isImg(b) && b.type !== 'long');
   const items = mode === 'for' ? base.filter(b => b.type !== 'article' || b.id === newestWord || b.a?.kind === 'Featured article') : base;
   const stamp = b => (b.a?.published || b.published || '');
   const unseen = b => { const s = stateOf(b.id); return !s?.done || isDue(s); };
@@ -377,6 +393,7 @@ export async function bitsView(root, modeArg) {
   const stackCtl = h('div', { class: 'stack-ctl', role: 'group', 'aria-label': 'Card stack' },
     h('button', { class: 'btn stack-later', title: 'Later (←)', onclick: () => stackAct(-1) }, icon('arrow-left'), h('span', {}, 'Later')), undoBtn, gotBtn);
   root.append(head, feed, stackCtl);
+  pane?.destroy(); pane = readingPane({ feed, byId, mk: b => mk(b), more: n => more(n) });
   // Masonry: every card claims as many 8px rows as its height needs, so cards of different heights pack with no gaps.
   const fit = el => { el.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((el.getBoundingClientRect().height + 14) / 8)); };
   const ro = new ResizeObserver(es => es.forEach(en => fit(en.target)));
@@ -715,7 +732,7 @@ export async function bitsView(root, modeArg) {
   return () => {
     lastFeed = { key: feedKey(), ids: [...feed.querySelectorAll(':scope > .bit')].map(e => e.dataset.id).filter(Boolean), y: scrollY, t: Date.now() };
     removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); removeEventListener('keydown', onReelKey);
-    document.querySelector('.pop-wrap')?._close?.(); io?.disconnect(); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); root.classList.remove('bits-view'); };
+    document.querySelector('.pop-wrap')?._close?.(); io?.disconnect(); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); root.classList.remove('bits-view'); pane?.destroy(); pane = null; };
 }
 
 // Random video: a shuffled, unwatched-first stream of the best short videos, autoplaying full screen.
@@ -752,7 +769,12 @@ function shell(b, kind, ic, onDone, ...body) {
     save.classList.toggle('on', on); art.classList.toggle('is-saved', on); sfx.tap(); buzz(6); if (on) toast('Saved'); else toast('Removed from saved', { undo: () => save.click() });
   } }, icon('bookmark'));
   const say = readAloudButton(() => contentText(art.querySelector('.bit-body')), 'Read aloud'); say.classList.add('bit-act');
-  const ask = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this bit', onclick: e => { const bit = e.currentTarget.closest('.bit'); toggleInline(bit, () => bit.querySelector('.bit-body')?.innerText || '', { inside: true }); } }, icon('sparkles'));
+  const ask = h('button', { class: 'btn ghost bit-act', 'aria-label': 'Ask Gemini about this bit', onclick: e => {
+    // In reading mode (the pane on a laptop) Gemini opens as a chat beside the reader; otherwise it opens under the card.
+    const bit = e.currentTarget.closest('.bit');
+    if (pane?.on && paneWide()) { pane.chat(bit.classList.contains('in-pane') ? null : bit); return; }
+    toggleInline(bit, () => bit.querySelector('.bit-body')?.innerText || '', { inside: true });
+  } }, icon('sparkles'));
   const art = h('article', { class: `bit bit-${b.type}` + (s?.done && !due ? ' is-done' : '') + (saved ? ' is-saved' : ''), style: { '--hue': FIELDS[b.field]?.hue || 'var(--accent)' } });
   art.dataset.id = b.id;
   const footer = h('div', { class: 'bit-foot row' });
@@ -839,8 +861,100 @@ function wordNodes(w) {
 // The feed's full text is used only when it reads like an article; page menus and footers fall back to the summary.
 const JUNK = /skip to content|contact us|subscribe|sign up|cookie|all topics|rss/i;
 const cleanText = a => (a.text && !JUNK.test(a.text.slice(0, 400))) ? a.text : (a.summary || '');
+// Who a source is, in one line, so a name like “Marginal Revolution” means something.
+const aboutSource = a => a.about ? h('p', { class: 'bit-src' }, icon('info-circle'), h('span', {}, h('strong', {}, a.source), ' · ', a.about)) : null;
+
+// ---------- The reading pane (laptops) ----------
+// On a wide screen, reading a bit does not leave the feed: the bit opens in a pane on the right, the feed stays
+// on the left, and the Perspicacity bar and the dock step away (point at the top or left edge to bring them back).
+// Ask Gemini opens a chat beside the reader; the feed then folds into a bar on the far left.
+let pane = null;
+const paneWide = () => innerWidth >= 1100 && innerHeight >= 560;
+function readingPane({ feed, byId, mk, more }) {
+  let cur = null, copy = null, curB = null, chat = null, chatFor = null, on = false;
+  const side = h('aside', { class: 'bits-pane', 'aria-label': 'Reader', hidden: true });
+  const chatBox = h('aside', { class: 'bits-chat', 'aria-label': 'Gemini', hidden: true });
+  const edge = h('button', { class: 'bits-edge', hidden: true, 'aria-label': 'Back to the feed', title: 'Back to the feed', onclick: () => closeChat() }, icon('chevrons-right'), h('span', {}, 'Back to the feed'));
+  document.body.append(side, chatBox, edge);
+  const cards = () => [...feed.querySelectorAll(':scope > .bit')];
+  const tool = (ic, label, fn, cls = '') => h('button', { class: 'btn ghost small bp-t ' + cls, 'aria-label': label, title: label, onclick: fn }, icon(ic), h('span', {}, label));
+  function open(card) {
+    const b = byId.get(card.dataset.id); if (!b) return false;
+    cur?.classList.remove('is-reading');
+    cur = card; curB = b; card.classList.add('is-reading');
+    card.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    // A fresh copy of the bit, shown in full. Finishing it here also finishes the card in the feed.
+    copy = render(b, () => { const s = stateOf(b.id); if (s?.done && cur === card && card.isConnected) { const fresh = mk(b); card.replaceWith(fresh); cur = fresh; fresh.classList.add('is-reading'); } });
+    copy.dataset.id = b.id; copy.classList.add('open', 'in-pane');
+    const canDone = () => !!copy.querySelector('.bit-foot .bit-done, .bit-foot .btn.primary');
+    const got = tool('check', 'Got it, next', () => { copy.querySelector('.bit-foot .bit-done, .bit-foot .btn.primary')?.click(); setTimeout(() => step(1), 380); }, 'bp-got');
+    got.hidden = !canDone();
+    const head = h('div', { class: 'bp-head' },
+      h('span', { class: 'bp-kicker' }, icon('book-2'), 'Reader'),
+      h('span', { class: 'bp-keys muted' }, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' next · ', h('kbd', {}, 'Esc'), ' close'),
+      tool('volume', 'Listen', () => copy.querySelector('.bit-top .bit-act[aria-label="Read aloud"]')?.click()),
+      tool('sparkles', 'Ask Gemini', () => openChat(), 'bp-ask'),
+      got,
+      h('button', { class: 'btn ghost small bp-x', 'aria-label': 'Close reader', title: 'Close (Esc)', onclick: () => close() }, icon('x')));
+    const body = h('div', { class: 'bp-body' }, copy);
+    side.replaceChildren(head, body);
+    if (!on) { on = true; side.hidden = false; document.body.classList.add('bits-reading'); addEventListener('keydown', onKey, true); addEventListener('resize', onSize); }
+    else if (!reduceMotion()) body.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    // The chat follows the reader: moving to another bit starts a chat about that one.
+    if (chat && chatFor !== b) openChat();
+    return true;
+  }
+  function step(n) {
+    let list = cards(), i = list.indexOf(cur);
+    if (n > 0 && i >= list.length - 2) { more(6); list = cards(); i = list.indexOf(cur); }
+    const next = list[i + n];
+    if (next) open(next); else toast(n > 0 ? 'That is the last card for now' : 'That is the first card');
+  }
+  // What Gemini knows: the bit's full text, and for long reads and articles, what the piece and its source are.
+  const srcFor = () => {
+    const b = curB, el = copy;
+    return () => {
+      let t = contentText(el.querySelector('.bit-body') || el);
+      if (b?.type === 'long') t += `\n\nThis card is about the essay “${b.l.title}” by ${b.l.by} (${b.l.year}, ${b.l.source}). Draw on what you know of the full piece.`;
+      if (b?.type === 'article' && b.a.about) t += `\n\nSource: ${b.a.source}, ${b.a.about}`;
+      return t;
+    };
+  };
+  function openChat() {
+    if (!curB) return;
+    if (!chat || chatFor !== curB) {
+      chatFor = curB;
+      const title = copy.querySelector('.bit-big')?.textContent?.trim() || 'this bit';
+      const p = chatPane({ src: srcFor(), title: 'Gemini', about: title, max: 8000, loading: 'Reading the bit…', onClose: () => closeChat(true) });
+      chat = p; chatBox.replaceChildren(p.el); p.focus();
+    }
+    chatBox.hidden = false; edge.hidden = false; document.body.classList.add('bits-chat-on');
+  }
+  function closeChat(forget) {
+    chatBox.hidden = true; edge.hidden = true; document.body.classList.remove('bits-chat-on');
+    if (forget) { chat = null; chatFor = null; chatBox.replaceChildren(); }
+  }
+  function close() {
+    if (!on) return;
+    closeChat(true); on = false;
+    cur?.classList.remove('is-reading'); cur = null; copy = null; curB = null;
+    side.hidden = true; side.replaceChildren(); document.body.classList.remove('bits-reading');
+    removeEventListener('keydown', onKey, true); removeEventListener('resize', onSize);
+  }
+  const onSize = () => { if (!paneWide()) close(); };
+  const onKey = e => {
+    if (document.querySelector('.air, .pop-wrap, .lightbox, .browse, .gdrawer, .theatre')) return;
+    if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); if (!chatBox.hidden) closeChat(); else close(); return; }
+    if (e.target.closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'arrowdown' || k === 'j' || k === 'arrowright') { e.stopPropagation(); e.preventDefault(); step(1); }
+    else if (k === 'arrowup' || k === 'k' || k === 'arrowleft') { e.stopPropagation(); e.preventDefault(); step(-1); }
+  };
+  return { open, close, chat: card => { if (card && card !== cur) open(card); openChat(); }, get on() { return on; }, destroy: () => { close(); side.remove(); chatBox.remove(); edge.remove(); } };
+}
 
 function openReader(card) {
+  if (pane && paneWide() && card.closest('.bits-feed') && !card.classList.contains('bit-pin') && pane.open(card)) return;
   if (document.querySelector('.reader')) return;
   const nextBit = (el, dir) => { let n = dir > 0 ? el.nextElementSibling : el.previousElementSibling; while (n && !n.classList.contains('bit')) n = dir > 0 ? n.nextElementSibling : n.previousElementSibling; return n; };
   const ghost = h('div', { class: 'bit-ghost', style: { height: card.getBoundingClientRect().height + 'px', gridRowEnd: card.style.gridRowEnd } });
@@ -992,8 +1106,17 @@ function render(b, onDone) {
       break;
     }
     case 'article': el = shell(b, b.a.kind || 'Fresh read', b.a.kind === 'Word of the day' ? 'speakerphone' : 'news', onDone, b.a.image ? h('img', { class: 'bit-img', src: b.a.image, alt: b.a.title || '', loading: 'lazy', title: 'Tap to view full screen', onclick: zoomImg }) : null,
-      h('p', { class: 'bit-big' }, b.a.title), b.a.kind === 'Word of the day' ? h('div', { class: 'wd' }, ...wordNodes(wordParts(b.a))) : (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.note ? h('p', { class: 'muted tiny bit-note' }, icon(b.a.kind === 'Trending on Wikipedia' ? 'trending-up' : 'info-circle'), ' ', b.a.note) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
-      h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`)); break;
+      h('p', { class: 'bit-big' }, b.a.title), b.a.kind === 'Word of the day' ? h('div', { class: 'wd' }, ...wordNodes(wordParts(b.a))) : (cleanText(b.a)) ? h('p', { class: 'small' }, cleanText(b.a)) : null, b.a.cut && b.a.text ? h('p', { class: 'muted tiny bit-cut' }, icon('arrow-right'), ` The rest is on ${b.a.source}.`) : null, b.a.note ? h('p', { class: 'muted tiny bit-note' }, icon(b.a.kind === 'Trending on Wikipedia' ? 'trending-up' : 'info-circle'), ' ', b.a.note) : null, b.a.audio ? h('audio', { controls: true, preload: 'none', src: b.a.audio, class: 'bit-audio' }) : null,
+      h('a', { class: 'btn', href: b.a.url, target: '_blank', rel: 'noopener' }, icon('external-link'), `Read on ${b.a.source}`), aboutSource(b.a)); break;
+    case 'long': { // a hand-picked long read: what it is, why it is worth an evening, what you take away
+      const l = b.l;
+      el = shell(b, 'Long read', 'book-2', onDone, h('p', { class: 'muted small' }, [l.by, l.source, l.year].filter(Boolean).join(' · ')), h('p', { class: 'bit-big' }, l.title),
+        h('p', { class: 'small lr-hook' }, l.hook),
+        l.why ? h('div', { class: 'lr-sec' }, h('h4', {}, icon('star'), 'Why it’s worth it'), h('p', { class: 'small' }, l.why)) : null,
+        l.take?.length ? h('div', { class: 'lr-sec' }, h('h4', {}, icon('bulb'), 'What you’ll take away'), h('ul', { class: 'small' }, l.take.map(t => h('li', {}, t)))) : null,
+        h('a', { class: 'btn primary', href: l.url, target: '_blank', rel: 'noopener' }, icon('book'), `Read it${l.mins ? ` · about ${l.mins} min` : ''}`));
+      break;
+    }
     case 'note': {
       const flag = h('button', { class: 'btn ghost small', onclick: () => { const f = JSON.parse(localStorage.getItem('pp.flagged') || '[]'); f.push(b.id); localStorage.setItem('pp.flagged', JSON.stringify(f)); toast('Thanks, it will not show again'); el.remove(); } }, icon('flag'), 'Report wrong');
       const paras = (b.n.body || '').split(String.fromCharCode(10)).map(t => t.trim()).filter(Boolean);

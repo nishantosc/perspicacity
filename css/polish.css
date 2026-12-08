@@ -369,3 +369,126 @@ body.pane-on .tabbar,body.pane-on .gem-fab{opacity:0!important;pointer-events:no
 .tab-add .ti{font-size:18px}
 .tab-menu{position:fixed;z-index:95;min-width:220px;padding:.35rem;border-radius:14px;background:var(--surface);border:1px solid var(--border);box-shadow:0 20px 50px -20px rgba(0,0,0,.6);animation:pop-in .14s ease-out}
 .tab-menu .menu-item{width:100%}
+
+/* ========== Reels sections: one button, every section in one menu ========== */
+.reels .rl-catbox{justify-content:flex-start}
+.reels .rl-catpick{display:inline-flex;align-items:center;gap:.4rem;max-width:100%;height:36px;padding:0 .7rem 0 .75rem;border-radius:999px;border:1px solid transparent;background:color-mix(in srgb,var(--bg) 38%,transparent);color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.reels .rl-catpick>span{overflow:hidden;text-overflow:ellipsis}
+.reels .rl-catpick .ti{font-size:17px;flex:none}
+.reels .rl-catpick .ti:last-child{font-size:14px;opacity:.7;transition:transform .2s}
+.reels .rl-catpick.on .ti:last-child{transform:rotate(180deg)}
+.reels .rl-catpick:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reels.rl-dark .rl-catpick:not(.on){background:rgba(10,10,14,.46);color:#fff;border-color:rgba(255,255,255,.14)}
+.reels .rl-catpick.on{background:var(--text);color:var(--bg)}
+html:not(#x) .reels .rl-cats.rl-catmenu{position:absolute;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 54px);z-index:8;display:grid;grid-template-columns:repeat(2,1fr);gap:.3rem;padding:.5rem;overflow:visible;border-radius:18px;background:color-mix(in srgb,var(--surface) 96%,transparent);border:1px solid var(--rl-edge);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);-webkit-mask-image:none;mask-image:none;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:pop-in .16s ease-out;transform-origin:top center;touch-action:auto}
+@media (min-width:768px){html:not(#x) .reels .rl-cats.rl-catmenu{top:56px}}
+html:not(#x) .reels .rl-cats.rl-catmenu[hidden]{display:none}
+html:not(#x) .reels .rl-catmenu .rl-cat{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.35rem .7rem;border-radius:12px;border:0;background:transparent;color:var(--text);font-size:15px;font-weight:650;text-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not(#x) .reels .rl-catmenu .rl-cat .ti{display:inline-block;font-size:19px;opacity:.85;color:var(--accent-text,var(--accent))}
+html:not(#x) .reels .rl-catmenu .rl-cat:hover,html:not(#x) .reels .rl-catmenu .rl-cat:focus-visible{background:color-mix(in srgb,var(--text) 8%,transparent);outline:none}
+html:not(#x) .reels .rl-catmenu .rl-cat.on{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--text)}
+html:not(#x) .reels .rl-catmenu .rl-cat.on::after{display:none}
+.reels .rl-catmenu .rl-cat>span{flex:1;text-align:left}
+.reels .rl-cat-k{display:none;font-family:var(--mono);font-size:.7rem;color:var(--muted);border:1px solid var(--border);border-radius:5px;padding:0 .3rem}
+@media (hover:hover) and (pointer:fine){.reels .rl-cat-k{display:inline-block}}
+
+/* ===== Feed text: source line, "the rest is on…", long reads ===== */
+.bit-src{display:flex;gap:.45rem;align-items:flex-start;margin:.2rem 0 0;padding:.55rem .7rem;border-radius:12px;font-size:.8rem;line-height:1.45;color:var(--muted);background:color-mix(in srgb,var(--text) 4%,transparent)}
+.bit-src .ti{flex:none;margin-top:.1rem;color:var(--hue,var(--accent))}
+.bit-src strong{color:var(--text);font-weight:650}
+.bit-cut{display:flex;align-items:center;gap:.3rem}
+.lr-hook{font-size:1.02rem!important;line-height:1.6}
+.lr-sec h4{display:flex;align-items:center;gap:.35rem;margin:.3rem 0 .25rem;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--hue,var(--accent))}
+.lr-sec ul{margin:0;padding-left:1.15rem;display:grid;gap:.3rem}
+.lr-sec p{margin:0}
+
+/* ===== Edge strips: the dock (left) and the menu bar (top) come back on hover when a page hides them ===== */
+.edge-hot{display:none}
+@media (min-width:1100px) and (hover:hover){
+  body:is(.reels-on,.pane-on,.bits-reading) .edge-left{display:block;position:fixed;left:0;top:0;bottom:0;width:12px;z-index:190;cursor:pointer}
+  body.bits-reading .edge-top{display:block;position:fixed;left:12px;right:0;top:0;height:10px;z-index:190;cursor:pointer}
+  .edge-hot i{position:absolute;border-radius:4px;background:color-mix(in srgb,var(--text) 22%,transparent);transition:background .2s,height .25s,width .25s,opacity .2s}
+  .edge-left i{left:4px;top:50%;width:4px;height:56px;margin-top:-28px}
+  .edge-top i{top:3px;left:50%;height:4px;width:56px;margin-left:-28px}
+  .edge-left:hover i{background:var(--accent);height:110px;margin-top:-55px}
+  .edge-top:hover i{background:var(--accent);width:110px;margin-left:-55px}
+  body.peek-dock .edge-left i,body.peek-top .edge-top i{opacity:0}
+  html:not(#x) body:is(.reels-on,.pane-on,.bits-reading) .tabbar{display:flex!important;left:18px;z-index:200!important;opacity:0!important;pointer-events:none!important;transform:translate(calc(-100% - 40px),-50%)!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s!important;box-shadow:0 30px 80px -24px rgba(0,0,0,.6)!important}
+  html:not(#x) body:is(.reels-on,.pane-on,.bits-reading).peek-dock .tabbar{opacity:1!important;pointer-events:auto!important;transform:translate(0,-50%)!important}
+  html:not(#x) body.bits-reading .topbar{position:fixed!important;z-index:200;left:50%;top:8px;width:min(1100px,calc(100% - 48px));max-width:none;margin:0;padding:.45rem .8rem!important;border-radius:18px;background:color-mix(in srgb,var(--surface) 96%,transparent)!important;border:1px solid var(--border)!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.6);backdrop-filter:blur(16px);transform:translate(-50%,calc(-100% - 20px));opacity:0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+  html:not(#x) body.bits-reading.peek-top .topbar{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  /* Reels: the left-edge strip replaces the dock button on a laptop; keep a thin gap for it beside "Back to the reel" */
+  html:not(#x) .reels .rl-dock-b{display:none}
+  html:not(#x) .reels .rl-edge{left:16px}
+}
+
+/* ===== Bits reader pane: the feed on the left, the bit in full on the right, the menu bar out of the way ===== */
+:root{--bp-w:clamp(440px,40vw,700px);--bc-w:clamp(360px,30vw,520px)}
+.bits-pane,.bits-chat,.bits-edge{display:none}
+@media (min-width:1100px) and (min-height:560px){
+  html:not(#x) body.bits-reading{padding-left:0!important}
+  html:not(#x) body.bits-reading #main{max-width:none!important;margin:0 calc(var(--bp-w) + 30px) 0 30px!important;padding-top:16px!important;transition:margin .35s cubic-bezier(.2,.8,.2,1)}
+  body.bits-reading .gem-fab,body.bits-reading .reel-nav{opacity:0!important;pointer-events:none!important}
+  .bits-pane:not([hidden]),.bits-chat:not([hidden]){position:fixed;z-index:60;top:14px;bottom:14px;display:flex;flex-direction:column;border-radius:22px;background:color-mix(in srgb,var(--surface) 97%,transparent);border:1px solid var(--border);box-shadow:0 30px 90px -30px rgba(0,0,0,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;animation:pane-in .38s cubic-bezier(.2,.8,.2,1)}
+  .bits-pane{right:14px;width:var(--bp-w);transition:left .35s cubic-bezier(.2,.8,.2,1),right .35s cubic-bezier(.2,.8,.2,1),width .35s}
+  .bits-chat{right:14px;width:var(--bc-w)}
+  .bp-head{display:flex;align-items:center;gap:.3rem;padding:.55rem .6rem .55rem 1rem;border-bottom:1px solid var(--border)}
+  .bp-kicker{display:inline-flex;align-items:center;gap:.4rem;font-weight:750;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text,var(--accent))}
+  .bp-keys{margin-right:auto;margin-left:.6rem;font-size:.75rem;display:inline-flex;align-items:center;gap:.2rem;white-space:nowrap}
+  .bp-keys kbd{font-size:.7rem}
+  .bp-t{gap:.35rem}
+  .bp-t.bp-got{color:var(--on-accent,var(--bg));background:var(--accent)}
+  .bp-body{flex:1;min-height:0;overflow:auto;padding:1.1rem 1.4rem 2rem;overscroll-behavior:contain}
+  .bp-body>.bit{max-width:720px;margin:0 auto;border:0!important;box-shadow:none!important;background:transparent!important;padding:.2rem 0!important;animation:none}
+  .bp-body>.bit .bit-body{max-height:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  .bp-body>.bit .bit-more,.bp-body>.bit .bit-dots{display:none}
+  .bp-body>.bit .bit-big{font-size:calc(1.55rem * var(--read-scale,1))}
+  .bp-body>.bit .bit-body p.small,.bp-body>.bit .bit-body li{font-size:calc(1.08rem * var(--read-scale,1));line-height:1.75}
+  .bits-feed>.bit.is-reading{outline:2px solid var(--accent);outline-offset:2px;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 16%,transparent)!important}
+  /* With Gemini open: the feed folds into a bar on the far left, the reader and the chat share the width */
+  body.bits-chat-on #main{visibility:hidden}
+  body.bits-chat-on .bits-pane{left:76px;right:calc(var(--bc-w) + 24px);width:auto}
+  body.bits-chat-on .bp-keys{display:none}
+  body.bits-chat-on .bp-kicker{margin-right:auto}
+  .bits-edge:not([hidden]){display:flex;position:fixed;z-index:61;left:16px;top:14px;bottom:14px;width:48px;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:0;border-radius:16px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--text);cursor:pointer;animation:pane-in .35s ease-out}
+  .bits-edge span{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:650;font-size:.85rem;letter-spacing:.04em}
+  .bits-edge:hover{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+}
+.reduce-motion .bits-pane,.reduce-motion .bits-chat,.reduce-motion .bits-edge{animation:none!important}
+
+/* ===== Gemini chat: the prompt deck, quick replies, answer buttons, settings behind the gear ===== */
+.gp-gear{min-width:36px;justify-content:center}
+.gp-gear[aria-expanded=true]{color:var(--accent-text,var(--accent));background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.gp-set[hidden]{display:none}
+.gp-toggle{gap:.3rem}
+.gp-toggle.on{color:var(--accent-text,var(--accent));background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.gp-deck{display:flex;flex-direction:column;gap:.45rem;padding:.55rem .8rem .6rem;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--text) 2.5%,transparent)}
+.gp-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:.2rem;padding:.2rem;border-radius:12px;background:color-mix(in srgb,var(--text) 5%,transparent)}
+.gp-tab{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:32px;padding:.2rem .3rem;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:.76rem;font-weight:650;cursor:pointer;white-space:nowrap}
+.gp-tab .ti{font-size:15px}
+.gp-tab:hover{color:var(--text)}
+.gp-tab.on{background:var(--surface);color:var(--accent-text,var(--accent));box-shadow:0 1px 0 var(--glass-hi,transparent),0 4px 12px -6px rgba(0,0,0,.4)}
+.gp-deck .gp-chips{padding:0;gap:.3rem}
+.gp-deck .gp-chip{min-height:34px;font-size:.82rem;border-radius:999px;padding:.2rem .8rem}
+@media (max-width:380px){.gp-tab span{display:none}}
+.gp-next{display:flex;flex-wrap:wrap;gap:.3rem;margin:-.2rem 0 .6rem;animation:pane-in .3s ease-out}
+.gp-next .btn{min-height:30px;font-size:.78rem;border-radius:999px}
+.gp-choices{flex-direction:column;align-items:stretch}
+.gp-choices .gp-choice{justify-content:flex-start;gap:.55rem;min-height:40px;text-align:left;border-radius:14px;font-size:.86rem}
+.gp-choices .gp-choice b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent-text,var(--accent));font-size:.78rem}
+.gp-choices .gp-choice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp-choices>.btn.ghost{align-self:flex-start}
+.gp-input textarea.listening{border-color:#dc2626;box-shadow:0 0 0 3px color-mix(in srgb,#dc2626 22%,transparent)}
+.gpane .gp-mic{min-width:46px;min-height:46px;border-radius:50%}
+
+/* ===== Reels: Keep playing (hands-free) at the bottom of the rail, where the thumb rests ===== */
+.reels .rl-rb.rl-keep{background:color-mix(in srgb,var(--accent) 88%,transparent);color:var(--on-accent,var(--bg));border-color:transparent;box-shadow:0 10px 28px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+.reels .rl-rb.rl-keep span{position:absolute;top:100%;left:50%;width:auto;height:auto;overflow:visible;clip:auto;transform:translateX(-50%);margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--text);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.reels .rl-rb.rl-keep.on{background:var(--surface);color:var(--accent-text,var(--accent));border:2px solid var(--accent);animation:rl-play-pulse 1.8s ease-in-out infinite}
+.reels .rl-rail:has(.rl-keep){gap:10px}
+@keyframes rl-play-pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 22%,transparent)}}
+.reduce-motion .reels .rl-rb.rl-keep.on{animation:none}
+.bp-t span,.bp-t{white-space:nowrap}
+@media (max-width:1500px){.bp-head .bp-t:not(.bp-ask):not(.bp-got) span{display:none}.bp-keys{display:none!important}.bp-kicker{margin-right:auto}}
+.air-prose p.air-opt{margin:.12rem 0}
+html:not(#x) .gpane .gp-tab{font-size:12.5px;line-height:1.2}

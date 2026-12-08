@@ -4,6 +4,7 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cleanFeedText, clipSentences, hnNote, stripHtml } from '../js/clean.js';
 
 const data = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 const libDir = join(data, 'library');
@@ -79,18 +80,22 @@ if (existsSync(rssFile)) for (const src of JSON.parse(readFileSync(rssFile, 'utf
     const xml = await res.text();
     const blocks = [...xml.matchAll(/<(item|entry)\b[\s\S]*?<\/\1>/g)].map(m => m[0]).slice(0, src.count || 4);
     for (const b of blocks) {
-      const title = strip(b.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]);
+      const title = stripHtml(b.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]).replace(/\s+/g, ' ').trim();
       const link = b.match(/<link[^>]*href="([^"]+)"/)?.[1] || strip(b.match(/<link>([\s\S]*?)<\/link>/)?.[1]);
       const date = strip(b.match(/<(pubDate|published|updated|dc:date)>([\s\S]*?)<\/\1>/)?.[2]);
-      const summary = strip(b.match(/<(description|summary|content)[^>]*>([\s\S]*?)<\/\1>/)?.[2]).slice(0, 280);
+      // Clean text only: no HTML, entities, bare links or feed boilerplate (js/clean.js); whole sentences.
+      const rawSummary = b.match(/<(description|summary|content)[^>]*>([\s\S]*?)<\/\1>/)?.[2] || '';
+      const summary = clipSentences(cleanFeedText(rawSummary, { title }), 280);
       const img = b.match(/<media:(?:content|thumbnail)[^>]*url="([^"]+)"/)?.[1] || b.match(/<enclosure[^>]*url="([^"]+\.(?:jpg|jpeg|png|webp))"/i)?.[1] || null;
       // Richer items: the full text when the feed carries it, an audio file when there is one (Word of the Day).
       const audio = b.match(/<enclosure[^>]*url="([^"]+)"[^>]*type="audio/i)?.[1] || null;
-      const full = strip(b.match(/<content:encoded[^>]*>([^]*?)<[/]content:encoded>/)?.[1] || b.match(/<content[^>]*>([^]*?)<[/]content>/)?.[1] || b.match(/<description[^>]*>([^]*?)<[/]description>/)?.[1]);
-      const text = full.length > summary.length + 80 && !/skip to content|contact us|subscribe|sign up|cookie|all topics|rss/i.test(full.slice(0, 400)) ? full.slice(0, 1400) : '';
+      const full = cleanFeedText(b.match(/<content:encoded[^>]*>([^]*?)<[/]content:encoded>/)?.[1] || b.match(/<content[^>]*>([^]*?)<[/]content>/)?.[1] || b.match(/<description[^>]*>([^]*?)<[/]description>/)?.[1], { title });
+      const long = full.length > summary.length + 80 && !/skip to content|contact us|subscribe|sign up|cookie|all topics|rss/i.test(full.slice(0, 400));
+      const text = long ? clipSentences(full, 1400) : '';
+      const note = hnNote(rawSummary);
       const t = Date.parse(date);
       if (!title || !link || (t && t < cutoff)) continue;
-      items.push({ type: 'article', id: 'a-' + Buffer.from(link).toString('base64url').slice(-24), field: src.field, source: src.title, title, url: link, summary, image: img, audio, text, kind: src.kind || '', published: t ? new Date(t).toISOString() : '2000-01-01T00:00:00.000Z' });
+      items.push({ type: 'article', id: 'a-' + Buffer.from(link).toString('base64url').slice(-24), field: src.field, source: src.title, title, url: link, summary, image: img, audio, text, cut: long && full.length > 1400 || undefined, note: note || undefined, about: src.about || undefined, kind: src.kind || '', published: t ? new Date(t).toISOString() : '2000-01-01T00:00:00.000Z' });
     }
   } catch (err) { console.warn(`skip ${src.title}: ${err.message}`); }
 }
