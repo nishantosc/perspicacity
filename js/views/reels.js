@@ -67,6 +67,8 @@ const readTopics = () => { try { return new Set(JSON.parse(localStorage.getItem(
 let resume = null;       // { all, gen, seq, pos, from, t, out }
 let lastOutside = null;  // the last hash that was not #/reels
 addEventListener('hashchange', e => { try { const o = new URL(e.oldURL).hash || '#/'; if (!/^#\/reels/.test(o)) lastOutside = o; } catch { } });
+// Safety net: after leaving Reels, no Reels layer may stay on screen.
+addEventListener('hashchange', () => { if (/^#\/reels/.test(location.hash)) return; setTimeout(() => { if (/^#\/reels/.test(location.hash)) return; document.querySelectorAll('body > .reels').forEach(x => x.remove()); document.body.classList.remove('reels-on'); }, 600); });
 const prevEntryHash = () => { try { const nav = window.navigation, i = nav.currentEntry.index; const p = i > 0 ? nav.entries()[i - 1] : null; return p?.url ? (new URL(p.url).hash || '#/') : null; } catch { return null; } };
 const cameFrom = () => { const p = prevEntryHash(); return (p && !/^#\/reels/.test(p)) ? p : (sessionStorage.getItem('pp.reelsFrom') || lastOutside || '#/'); };
 
@@ -149,7 +151,7 @@ export async function reelsView(root) {
   // The dock: one button opens the app's sections, so you can leave Reels for any of them in one tap.
   const dockB = h('button', { class: 'rl-x rl-dock-b', 'aria-label': 'Go to another section', title: 'Today, Bits, Learn, Play, You, Settings', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => { e.stopPropagation(); toggleDock(); } }, icon('layout-grid'));
   const DOCK = [['#/', 'sun', 'Today'], ['#/bits', 'bolt', 'Bits'], ['#/reels', 'player-play', 'Reels'], ['#/learn', 'compass', 'Learn'], ['#/play', 'device-gamepad-2', 'Play'], ['#/you', 'stars', 'You'], ['#/settings', 'settings', 'Settings']];
-  const dock = h('nav', { class: 'rl-dock', hidden: true, 'aria-label': 'Sections' }, ...DOCK.map(([href, ic, label]) => h('a', { class: 'rl-dock-i' + (href === '#/reels' ? ' on' : ''), href, 'aria-current': href === '#/reels' ? 'page' : null, onclick: e => { toggleDock(false); if (href === '#/reels') { e.preventDefault(); return; } outbound = true; } }, icon(ic), h('span', {}, label))));
+  const dock = h('nav', { class: 'rl-dock', hidden: true, 'aria-label': 'Sections' }, ...DOCK.map(([href, ic, label]) => h('a', { class: 'rl-dock-i' + (href === '#/reels' ? ' on' : ''), href, 'aria-current': href === '#/reels' ? 'page' : null, onclick: e => { e.preventDefault(); toggleDock(false); if (href === '#/reels') return; outbound = true; location.hash = href; } }, icon(ic), h('span', {}, label))));
   var toggleDock = on => {
     const open = on ?? dock.hidden;
     dock.hidden = !open; dockB.classList.toggle('on', open); dockB.setAttribute('aria-expanded', String(open));
@@ -1354,9 +1356,12 @@ export async function reelsView(root) {
 
   // ----- Exit -----
   function exit() {
-    if (!alive) return;
     const target = from || '#/';
-    if (prevEntryHash() === target) history.back(); else location.hash = target;
+    if (!alive) { wrap.remove(); document.body.classList.remove('reels-on'); if (/^#\/reels/.test(location.hash)) location.hash = target; return; }
+    // Going back keeps the history tidy, but some phones ignore it (installed apps, history the page added itself).
+    // If Reels is still open a moment later, go straight to where you came from.
+    if (prevEntryHash() === target) { history.back(); setTimeout(() => { if (alive && /^#\/reels/.test(location.hash)) location.hash = target; }, 350); }
+    else location.hash = target;
   }
 
   // ----- Boot -----
@@ -1388,20 +1393,26 @@ export async function reelsView(root) {
   setTimeout(() => wrap.focus?.({ preventScroll: true }), 0);
   wrap.tabIndex = -1;
 
+  // Leaving must always work: whatever fails while tidying up, the Reels layer is removed at the end.
+  // (A failure here used to leave a dead Reels layer on top: Close did nothing and the links changed the page beneath it.)
   return () => {
     alive = false;
-    saveSession();
+    const safe = f => { try { f(); } catch (err) { console.warn('Reels cleanup', err); } };
+    try {
+    safe(saveSession);
     resume = { all, gen, seq, pos, from, t: Date.now(), out: outbound, cat };
     cancelAnimationFrame(raf); clearTimeout(settleT); clearTimeout(aheadT); clearTimeout(aimT); clearTimeout(splashT); clearTimeout(gotT); clearTimeout(seenT); clearTimeout(lpT); clearTimeout(tapT); clearTimeout(undoT); clearTimeout(wheelT); clearTimeout(upT); removeEventListener('pointerdown', tuneAway, true); removeEventListener('pointerdown', dockAway, true); removeEventListener('pointerdown', catsAway, true); removeEventListener('resize', onSideResize); removeEventListener('keydown', interrupt, true); document.removeEventListener('click', viaDock, true);
     removeEventListener('message', onMessage); removeEventListener('keydown', onKey, true);
     removeEventListener('pointermove', onMove); removeEventListener('pointerup', onFrameUp); removeEventListener('pointercancel', onFrameUp); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp);
     removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); offStore();
-    slots.cur?.leave?.(); ytStop(); stopListen();
-    for (const c of built.values()) c.destroy?.();
+    safe(() => slots.cur?.leave?.()); safe(ytStop); safe(stopListen);
+    for (const c of built.values()) safe(() => c.destroy?.());
     built.clear();
-    document.querySelector('.pop-wrap')?._close?.();
-    document.querySelector('.reader')?.querySelector('.reader-x')?.click();
-    wrap.remove(); document.body.classList.remove('reels-on'); root.classList.remove('reels-host');
+    safe(() => document.querySelector('.pop-wrap')?._close?.());
+    safe(() => document.querySelector('.reader')?.querySelector('.reader-x')?.click());
+    } finally {
+      wrap.remove(); document.body.classList.remove('reels-on'); root.classList.remove('reels-host');
+    }
   };
 }
 
