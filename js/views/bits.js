@@ -473,6 +473,7 @@ export async function bitsView(root, modeArg) {
     if (feed.isConnected) { const t = Math.round(feed.getBoundingClientRect().top + scrollY); if (t > 0) root.style.setProperty('--stack-top', t + 'px'); } else if (!retried) { retried = true; requestAnimationFrame(() => { if (feed.isConnected) syncStack(); }); }
     if (cs.length < 5) more(6);
     const c = topCard();
+    if (c) pane?.follow(c);
     const due = c && isDue(stateOf(c.dataset.id)), done = c?.classList.contains('is-done');
     gotBtn.firstChild.textContent = !c ? 'Got it' : c.classList.contains('bit-pin') || done ? 'Next' : due ? 'Remembered' : 'Got it';
     gotBtn.disabled = !c; stackCtl.querySelector('.stack-later').disabled = !c || cs.length < 2;
@@ -715,6 +716,20 @@ export async function bitsView(root, modeArg) {
   }
   onScroll = () => { if (!feed.isConnected) { removeEventListener('scroll', onScroll); return; } if (!isStack() && scrollY + innerHeight * 3 > document.documentElement.scrollHeight) more(6); };
   addEventListener('scroll', onScroll, { passive: true });
+  // With the reader open, the card nearest the middle of the screen is the one the reader shows.
+  let followT = 0;
+  const onFollow = () => {
+    if (!feed.isConnected) { removeEventListener('scroll', onFollow); return; }
+    if (!pane?.on || isStack()) return;
+    clearTimeout(followT);
+    followT = setTimeout(() => {
+      const mid = innerHeight * 0.45, fr = feed.getBoundingClientRect(), cx = fr.left + fr.width / 2;
+      let best = null, bd = Infinity;
+      for (const c of feed.querySelectorAll(':scope > .bit')) { const r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue; const d = Math.abs((r.top + r.bottom) / 2 - mid) + Math.abs((r.left + r.right) / 2 - cx) * 0.35; if (d < bd) { bd = d; best = c; } }
+      pane.follow(best);
+    }, 180);
+  };
+  addEventListener('scroll', onFollow, { passive: true });
   const onKey = e => {
     if (!feed.isConnected) { removeEventListener('keydown', onKey); return; }
     if (e.target.closest?.('input, textarea, select') || document.querySelector('.theatre')) return;
@@ -732,7 +747,7 @@ export async function bitsView(root, modeArg) {
   return () => {
     lastFeed = { key: feedKey(), ids: [...feed.querySelectorAll(':scope > .bit')].map(e => e.dataset.id).filter(Boolean), y: scrollY, t: Date.now() };
     removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); removeEventListener('pointercancel', onUp); removeEventListener('keydown', onReelKey);
-    document.querySelector('.pop-wrap')?._close?.(); io?.disconnect(); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); root.classList.remove('bits-view'); pane?.destroy(); pane = null; };
+    document.querySelector('.pop-wrap')?._close?.(); io?.disconnect(); removeEventListener('keydown', onKey); removeEventListener('scroll', onScroll); removeEventListener('scroll', onFollow); root.classList.remove('bits-view'); pane?.destroy(); pane = null; };
 }
 
 // Random video: a shuffled, unwatched-first stream of the best short videos, autoplaying full screen.
@@ -871,18 +886,18 @@ const aboutSource = a => a.about ? h('p', { class: 'bit-src' }, icon('info-circl
 let pane = null;
 const paneWide = () => innerWidth >= 1100 && innerHeight >= 560;
 function readingPane({ feed, byId, mk, more }) {
-  let cur = null, copy = null, curB = null, chat = null, chatFor = null, on = false;
+  let cur = null, copy = null, curB = null, chat = null, chatFor = null, on = false, steered = 0;
   const side = h('aside', { class: 'bits-pane', 'aria-label': 'Reader', hidden: true });
   const chatBox = h('aside', { class: 'bits-chat', 'aria-label': 'Gemini', hidden: true });
   const edge = h('button', { class: 'bits-edge', hidden: true, 'aria-label': 'Back to the feed', title: 'Back to the feed', onclick: () => closeChat() }, icon('chevrons-right'), h('span', {}, 'Back to the feed'));
   document.body.append(side, chatBox, edge);
   const cards = () => [...feed.querySelectorAll(':scope > .bit')];
   const tool = (ic, label, fn, cls = '') => h('button', { class: 'btn ghost small bp-t ' + cls, 'aria-label': label, title: label, onclick: fn }, icon(ic), h('span', {}, label));
-  function open(card) {
+  function open(card, quiet) {
     const b = byId.get(card.dataset.id); if (!b) return false;
     cur?.classList.remove('is-reading');
     cur = card; curB = b; card.classList.add('is-reading');
-    card.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' });
+    if (!quiet) { steered = Date.now(); card.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }); }
     // A fresh copy of the bit, shown in full. Finishing it here also finishes the card in the feed.
     copy = render(b, () => { const s = stateOf(b.id); if (s?.done && cur === card && card.isConnected) { const fresh = mk(b); card.replaceWith(fresh); cur = fresh; fresh.classList.add('is-reading'); } });
     copy.dataset.id = b.id; copy.classList.add('open', 'in-pane');
@@ -950,7 +965,10 @@ function readingPane({ feed, byId, mk, more }) {
     if (k === 'arrowdown' || k === 'j' || k === 'arrowright') { e.stopPropagation(); e.preventDefault(); step(1); }
     else if (k === 'arrowup' || k === 'k' || k === 'arrowleft') { e.stopPropagation(); e.preventDefault(); step(-1); }
   };
-  return { open, close, chat: card => { if (card && card !== cur) open(card); openChat(); }, get on() { return on; }, destroy: () => { close(); side.remove(); chatBox.remove(); edge.remove(); } };
+  // The reader follows the feed: scroll the feed (or move the stack on) and the reader shows the card you are on.
+  // Right after the reader itself moved the feed, its own choice wins.
+  const follow = card => { if (!on || !card || card === cur || Date.now() - steered < 900 || card.classList.contains('bit-pin')) return; open(card, true); };
+  return { open, close, follow, chat: card => { if (card && card !== cur) open(card); openChat(); }, get on() { return on; }, destroy: () => { close(); side.remove(); chatBox.remove(); edge.remove(); } };
 }
 
 function openReader(card) {

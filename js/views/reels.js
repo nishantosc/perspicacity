@@ -171,6 +171,9 @@ export async function reelsView(root) {
   const rb = (ic, label, fn, key) => h('button', { class: 'rl-rb', 'aria-label': label + (key ? ` (${key})` : ''), title: label + (key ? ` (${key})` : ''), onclick: fn }, icon(ic), h('span', {}, label));
   const gotB = rb('circle-check', 'Got it', () => gotIt(), 'G');
   gotB.classList.add('rl-got');
+  // Reader: every card opens in the reader (beside the reel on a laptop, full screen on a phone), whatever its kind.
+  const readB = rb('book-2', 'Reader', () => readCurrent(), 'R');
+  readB.classList.add('rl-readb');
   const saveB = rb('bookmark', 'Save', () => toggleSave(), 'S');
   const listenB = rb('volume', 'Listen', () => toggleListen(), 'L');
   listenB.addEventListener('contextmenu', e => { e.preventDefault(); openVoicePicker(); });
@@ -181,9 +184,9 @@ export async function reelsView(root) {
   // Keep playing: hands-free. The reel moves on by itself (and reads aloud if Listen is on) until you touch anything.
   const playB = rb('player-play', 'Keep playing', () => toggleAuto(), 'A');
   playB.classList.add('rl-keep');
-  const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, saveB, listenB, askB, shareB, moreB, playB);
+  const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, readB, saveB, listenB, askB, shareB, moreB, playB);
   const navB = (ic, label, keys, fn) => h('div', { class: 'rl-navi' }, h('button', { class: 'rl-nb', 'aria-label': label, title: label, onclick: fn }, icon(ic)), h('span', { class: 'rl-keys' }, ...keys.map(k => h('kbd', {}, k))));
-  const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['A', 'autoplay'], ['S', 'save'], ['M', 'video sound'], ['V', 'read aloud'], ['L', 'listen'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
+  const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['A', 'autoplay'], ['S', 'save'], ['M', 'video sound'], ['V', 'read aloud'], ['L', 'listen'], ['R', 'reader'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
   const frame = h('div', { class: 'rl-frame' }, stage, strip, dashes, top, cats, tune, dock, hud, splash, undoPill, soundChip, upNext, swipeHint, rail, nav);
   const backdrop = h('div', { class: 'rl-backdrop', 'aria-hidden': 'true' });
   const holder = h('div', { class: 'rl-holder', hidden: true }); // Bits cards opened in the reader live here
@@ -951,7 +954,7 @@ export async function reelsView(root) {
     else if (k === '-' && CATS[10]) { stop(); toggleCats(false); setCat(CATS[10][0]); }
     else if (k === 'Escape') { stop(); if (!cats.hidden) toggleCats(false); else if (!dock.hidden) toggleDock(false); else if (chatOn) closeChat(); else if (sideOn) closeSide(); else exit(); }
     else if (k === 'v' || k === 'V') { stop(); toggleVoice(); }
-    else if (k === 'r' || k === 'R') e.stopPropagation(); // keep the app's global shortcuts out of Reels
+    else if (k === 'r' || k === 'R') { stop(); readCurrent(); } // the reader (and it keeps the app's R shortcut out of Reels)
   };
   addEventListener('keydown', onKey, true);
 
@@ -959,7 +962,9 @@ export async function reelsView(root) {
   function drawRail() {
     const c = slots.cur, b = c?.b;
     rail.classList.toggle('rl-off', !b);
-    [gotB, saveB, listenB, askB, shareB].forEach(x => { x.disabled = !b; });
+    [gotB, readB, saveB, listenB, askB, shareB].forEach(x => { x.disabled = !b; });
+    const reading = !!(b && sideOn && sideFor === c);
+    readB.classList.toggle('on', reading); readB.setAttribute('aria-pressed', String(reading));
     const done = !!c?.done;
     gotB.classList.toggle('on', done); gotB.setAttribute('aria-pressed', String(done));
     gotB.replaceChildren(icon(done ? 'circle-check-filled' : 'circle-check'), h('span', {}, done ? 'Finished. Tap to undo' : 'Got it'));
@@ -1021,7 +1026,12 @@ export async function reelsView(root) {
   function openCurrent() {
     const c = slots.cur; if (!c) return;
     if (c.open) { c.open(); return; }
-    if (!c.b) return;
+    readCurrent();
+  }
+  // The Reader button: papers, cases and labs too (their page stays one tap away inside the reader).
+  function readCurrent() {
+    const c = slots.cur; if (!c) return;
+    if (!c.b) { toast('Nothing to read on this card'); return; }
     if (sideFits()) { if (sideOn && sideFor === c && !chatOn) closeSide(); else openSide(c); return; }
     if (c.b.type === 'video') { fullPlayer(c); return; }
     holder.replaceChildren();
@@ -1034,7 +1044,7 @@ export async function reelsView(root) {
   // The full chat adds a third pane: the reel folds into a bar on the far left and the panes share the width.
   let sideOn = false, sideFor = null, sideEl = null, chatOn = false, chatFor = null, chatEl = null;
   const sideFits = () => innerWidth >= 1100 && innerHeight >= 560;
-  const sideCan = c => !!c?.b && !c.open;
+  const sideCan = c => !!c?.b;
   const isVid = c => c?.b?.type === 'video';
   const doneCb = c => () => { const s = B.stateOf(c.b.id); if (s?.done && !B.isDue(s)) { c.done = true; c.el.classList.add('is-done'); paintRing(c); drawRail(); } };
   // What Gemini knows: the card's text, or for a video its title, description and transcript (Gemini watches it once).
@@ -1053,9 +1063,10 @@ export async function reelsView(root) {
     sideOn = true; side.hidden = false; wrap.classList.add('rl-side-on'); soundChip.hidden = true;
     if (sideFor !== c) fillSide(c);
     if (thenAsk) sideAsk();
+    drawRail();
   }
   function fillSide(c) {
-    sideFor = c; sideEl = null;
+    sideFor = c; sideEl = null; queueMicrotask(drawRail);
     const chatFollows = chatOn && chatFor !== c; // the chat follows the reader to the next card
     if (yt.c) ytStop();
     const vid = isVid(c);
@@ -1131,6 +1142,7 @@ export async function reelsView(root) {
     wrap.classList.remove('rl-side-on');
     side.hidden = true; side.replaceChildren();
     if (isVid(slots.cur)) slots.cur.enter?.(); // the reel's video picks up again
+    drawRail();
   }
   const onSideResize = () => { if (sideOn && !sideFits()) closeSide(); };
   // The app's own dock slides in from the left edge on a laptop (js/edgedock.js); leaving through it keeps your place, like the Reels dock.
