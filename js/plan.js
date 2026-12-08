@@ -25,6 +25,15 @@ export async function nextDay() {
     doneToday, limitReached: doneToday >= limit && !sessionStorage.getItem('pp.more.' + today),
   };
 }
+// A new learner picks their first track instead of being handed one. Someone who has already finished a track day
+// (from before this existed) counts as having picked.
+export const pickedTrack = () => set().track || null;
+export const needsTrack = () => !set().track && !Object.keys(store.get().done || {}).some(k => k.startsWith('day:'));
+// Picking a track puts it first in the order, so its next day becomes Today's mission. Progress elsewhere is kept.
+export function chooseTrack(id) {
+  store.update(s => { s.settings.track = id; const o = s.settings.order || []; s.settings.order = [id, ...o.filter(x => x !== id)]; });
+}
+
 export function allowMoreToday() { sessionStorage.setItem('pp.more.' + todayKey(), '1'); }
 
 // Side series (papers, cases): N per rolling 7 days, set in Settings. 0 means "no limit".

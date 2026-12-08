@@ -120,7 +120,11 @@ export async function tracksView(root, id) {
   }
   const t = ts.find(x => x.id === id);
   if (!t) { root.append(h('p', {}, 'Track not found.')); return; }
-  root.append(h('a', { class: 'back', href: '#/tracks' }, icon('arrow-left'), 'Tracks'), h('h1', {}, t.title), h('p', { class: 'muted' }, t.blurb));
+  const P = await import('../plan.js');
+  const mine = P.pickedTrack() === t.id;
+  root.append(h('a', { class: 'back', href: '#/tracks' }, icon('arrow-left'), 'Tracks'), h('h1', {}, t.title), h('p', { class: 'muted' }, t.blurb),
+    mine ? h('p', { class: 'good small' }, icon('circle-check'), ' This is your track. Today’s mission comes from here.')
+      : h('button', { class: 'btn primary', onclick: () => { P.chooseTrack(t.id); toast('Today’s mission now comes from ' + t.title); location.hash = '#/'; } }, icon('route'), 'Make this my track'));
   t.weeks.forEach(w => {
     const sec = h('section', { class: 'card' }, h('h2', {}, `Week ${w.week}: ${w.title}`));
     w.days.forEach(d => {

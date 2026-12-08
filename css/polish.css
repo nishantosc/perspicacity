@@ -137,10 +137,11 @@
 .reduce-motion :is(.tick,.vp-awake,.explain-pt) input:checked{animation:none}
 
 /* ========== 18. The welcome screen shows off the looks ========== */
-.splash-looks-t{margin:-.2rem 0 -.4rem;animation:rise .7s .85s both}
-.splash-looks{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;animation:rise .7s .9s both}
 .splash-look{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:.3rem;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--muted);font:inherit;font-size:.72rem;font-weight:650;cursor:pointer;min-width:58px}
 .splash-look .look-sw{width:52px;height:36px!important;border-radius:10px!important}
 .splash-look .look-sw::after{right:5px;bottom:5px;width:16px;height:6px}
 .splash-look.on{border-color:var(--accent);color:var(--text);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .splash-look.on .look-sw{box-shadow:0 0 0 2px var(--accent)}
+
+/* Elements toggled with the hidden attribute keep their display rule from overriding it. */
+.brand-flame[hidden],.reels .rl-hint[hidden]{display:none!important}

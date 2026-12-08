@@ -45,7 +45,17 @@ export async function todayView(root) {
     if (rc) main.append(R.recapCard(rc, { onDismiss: () => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })) }));
   } catch (e) { console.warn(e); }
   const { day, index, total, doneCount, doneToday, limitReached } = await P.nextDay();
-  if (day && limitReached) main.append(h('section', { class: 'card mission center' },
+  const rerender = () => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true }));
+  // A new learner chooses their first track here instead of being handed one.
+  if (P.needsTrack() && total) {
+    const { trackPicker } = await import('../onboard.js');
+    main.append(h('section', { class: 'card track-pick', 'data-nolisten': '' },
+      h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('route'), 'Start here')),
+      h('h2', {}, 'Pick your first track'),
+      h('p', { class: 'muted' }, 'Each track is a day-by-day path: one short mission a day of hand-picked videos, then a quick check so it sticks. Switch any time.'),
+      await trackPicker({ onPick: id => { P.chooseTrack(id); setTimeout(rerender, 250); } })));
+  }
+  else if (day && limitReached) main.append(h('section', { class: 'card mission center' },
     h('h2', {}, icon('confetti'), " Today's mission is done"),
     h('p', { class: 'muted' }, `You finished ${doneToday} mission${doneToday > 1 ? 's' : ''} today. Tomorrow: ${day.title}.`),
     h('div', { class: 'row center' },
@@ -75,7 +85,8 @@ export async function missionCard(day, index, total, doneCount, root) {
   const card = h('section', { class: 'card mission' });
   const key = day.key;
   const head = h('div', { class: 'mission-head' },
-    h('div', { class: 'row' }, fieldChip(day.field), h('span', { class: 'muted small' }, `Week ${day.week} · Day ${day.day}`)),
+    h('div', { class: 'row' }, fieldChip(day.field), h('span', { class: 'muted small' }, `Week ${day.week} · Day ${day.day}`),
+      h('button', { class: 'btn ghost small mission-switch', title: 'Choose a different track', onclick: async () => { const { openTrackSheet } = await import('../onboard.js'); openTrackSheet(() => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true }))); } }, icon('arrows-exchange'), 'Change track')),
     h('h2', {}, day.title),
     h('p', { class: 'muted small' }, `${day.weekTitle} · overall ${doneCount + 1} of ${total}`),
     h('div', { class: 'bar thin' }, h('div', { style: { width: `${Math.round(100 * doneCount / total)}%` } })));
