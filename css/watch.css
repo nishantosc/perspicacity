@@ -1,0 +1,76 @@
+/* Watch home (#/watch, js/views/watch.js). Rows scroll sideways inside themselves; the page never scrolls sideways. */
+.wt-view{min-width:0;overflow-x:clip}
+.wt-head h1{margin:0}
+.wt-head p{margin:.25rem 0 0;max-width:60ch}
+.wt-tools{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0 .4rem;min-width:0}
+.wt-search{display:flex;align-items:center;gap:.5rem;padding:.35rem .4rem .35rem .8rem;border:1px solid var(--border);border-radius:14px;background:var(--surface);min-width:0}
+.wt-search .ti{color:var(--muted);flex:none}
+.wt-search input{flex:1;min-width:0;border:0;background:none;color:var(--text);font:inherit;padding:.4rem 0;outline:none}
+.wt-search:focus-within{border-color:var(--accent)}
+.wt-controls{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center;min-width:0}
+.wt-budget{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;min-width:0}
+.wt-label{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;color:var(--muted);white-space:nowrap}
+.wt-explore{display:flex;align-items:center;gap:.5rem;min-width:0;flex:1 1 260px;max-width:420px}
+.wt-dial{flex:1;min-width:80px;accent-color:var(--accent)}
+.wt-body{gap:1.4rem;margin-top:.8rem;min-width:0}
+
+/* Rows */
+.wt-row{min-width:0}
+.wt-row-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.55rem}
+.wt-row-title{display:flex;align-items:center;gap:.45rem;margin:0;font-size:1.05rem}
+.wt-row-title .ti{color:var(--accent)}
+.wt-row-sub{font-size:.8rem;color:var(--muted)}
+.wt-shelf{display:grid;grid-auto-flow:column;grid-auto-columns:min(260px,74vw);gap:.85rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  padding:.15rem .15rem .6rem;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.wt-empty{margin:0}
+
+/* Cards */
+.wt-card{scroll-snap-align:start;min-width:0;display:flex;flex-direction:column;gap:.5rem}
+.wt-thumb{all:unset;cursor:pointer;position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--border)}
+.wt-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.wt-thumb:hover img{transform:scale(1.03)}
+.wt-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wt-dur{position:absolute;right:6px;bottom:6px;padding:.05rem .4rem;border-radius:6px;background:rgba(0,0,0,.78);color:#fff;font-size:.74rem;font-weight:600}
+.wt-flag{position:absolute;left:6px;top:6px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:.9rem}
+.wt-prog{position:absolute;left:0;bottom:0;height:3px;background:var(--accent)}
+.wt-meta{min-width:0}
+.wt-title-row{display:flex;gap:.3rem;align-items:flex-start;min-width:0}
+.wt-title{flex:1;min-width:0;margin:0;font-size:.92rem;line-height:1.3;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.wt-more{all:unset;cursor:pointer;flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--muted);margin:-.2rem -.3rem 0 0}
+.wt-more:hover,.wt-more:focus-visible{background:var(--accent-soft);color:var(--text)}
+.wt-sub{margin:.2rem 0 0;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt-tags{display:flex;flex-wrap:wrap;gap:.3rem;margin:.35rem 0 0}
+.wt-cat,.wt-worth{display:inline-flex;align-items:center;gap:.2rem;font-size:.7rem;font-weight:650;padding:.1rem .45rem;border-radius:999px;background:var(--accent-soft);color:var(--accent-text,var(--accent))}
+.wt-worth{background:color-mix(in srgb,#f5b301 18%,transparent);color:#d99a00}
+.wt-kicker{display:flex;align-items:center;gap:.35rem;margin:0;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text,var(--accent))}
+.wt-learn{padding:.5rem .7rem .6rem;border-bottom:1px solid var(--border);margin-bottom:.3rem}
+.wt-learn ul{margin:.35rem 0 .3rem;padding-left:1.1rem;font-size:.86rem;line-height:1.45}
+
+/* Your week and channels */
+.wt-diet h2,.wt-chans h2{display:flex;align-items:center;gap:.45rem;margin:0 0 .6rem;font-size:1.05rem}
+.wt-diet-row{display:grid;grid-template-columns:minmax(0,9.5rem) 1fr auto;gap:.6rem;align-items:center;font-size:.85rem}
+.wt-diet-name{display:flex;align-items:center;gap:.35rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt-diet-bar{height:8px;border-radius:99px;background:var(--border);overflow:hidden}
+.wt-diet-bar i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.wt-diet-min{color:var(--muted);font-variant-numeric:tabular-nums;min-width:3.2rem;text-align:right}
+.wt-add{display:flex;gap:.5rem;margin:.6rem 0;min-width:0}
+.wt-add input{flex:1;min-width:0;padding:.55rem .75rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.wt-add input:focus{outline:none;border-color:var(--accent)}
+.wt-chan-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+.wt-chan-list li{display:flex;align-items:center;gap:.6rem;min-width:0;padding:.3rem 0}
+.wt-chan-list img{width:28px;height:28px;border-radius:50%;flex:none}
+.wt-chan-list span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* After-video check: sits above the player */
+.wt-check{position:fixed;z-index:2147482000;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(420px,calc(100vw - 24px));
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.6);animation:sheet-up .22s cubic-bezier(.2,.8,.2,1)}
+.wt-check-q{margin:.5rem 0 .7rem;font-weight:650;line-height:1.4}
+.wt-check .opt.ok{border-color:var(--good,#2ea043);background:color-mix(in srgb,var(--good,#2ea043) 16%,transparent)}
+.wt-check .opt.bad{border-color:var(--bad,#d73a49);background:color-mix(in srgb,var(--bad,#d73a49) 14%,transparent)}
+
+@media (max-width:640px){
+  .wt-controls{flex-direction:column;align-items:stretch}
+  .wt-explore{max-width:none}
+  .wt-shelf{grid-auto-columns:min(240px,78vw)}
+  .wt-search .btn{padding-inline:.7rem}
+}

@@ -23,10 +23,18 @@ export const playerOpen = () => !!open;
 export function closePlayer() { open?.close(); }
 
 // items: [{yt, title, by, mins, start?, end?}], onWatched(index)
-export async function openPlayer(items, startIndex = 0, { onWatched, title = '', maxMins = 0 } = {}) {
+// Sponsor segments, intros and "like and subscribe" bits, from the community SponsorBlock database (no key).
+const sbCache = new Map();
+function segments(yt) {
+  if (!sbCache.has(yt)) sbCache.set(yt, fetch(`https://sponsor.ajay.app/api/skipSegments?videoID=${yt}&categories=${encodeURIComponent('["sponsor","selfpromo","interaction","intro","outro"]')}`)
+    .then(r => r.ok ? r.json() : []).then(a => (a || []).map(x => x.segment).filter(g => g?.length === 2 && g[1] - g[0] > 1)).catch(() => []));
+  return sbCache.get(yt);
+}
+export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, title = '', maxMins = 0 } = {}) {
   if (open) open.close();
   const st = () => store.get().settings;
-  let idx = startIndex, player = null, timer = null, countdown = null;
+  let idx = startIndex, player = null, timer = null, countdown = null, segs = [], sbTimer = null, skippedOnce = false;
+  const endedAt = new Set();
   const wrap = h('div', { class: 'theatre', role: 'dialog', 'aria-label': 'Video player' });
   const frame = h('div', { class: 'theatre-frame' }, h('div', { id: 'theatre-yt' }));
   const titleEl = h('div', { class: 'theatre-title' }), metaEl = h('div', { class: 'muted small' }), posEl = h('span', { class: 'muted small' });
@@ -53,8 +61,9 @@ export async function openPlayer(items, startIndex = 0, { onWatched, title = '',
 
   async function go(i) {
     if (i < 0 || i >= items.length) { if (i >= items.length) { toast(title ? `That's everything in ${title}` : 'That was the last video'); } return; }
+    if (idx !== i && items[idx] && !endedAt.has(idx)) { let t = 0; try { t = player?.getCurrentTime?.() || 0; } catch { } const m = items[idx].mins; if (!m || t < m * 60 * 0.6) onSkipped?.(idx); }
     idx = i; clearInterval(timer); clearInterval(countdown); upNext.replaceChildren();
-    const it = items[idx];
+    const it = items[idx]; segs = []; segments(it.yt).then(g => { if (items[idx] === it) segs = g; });
     titleEl.textContent = it.title; metaEl.textContent = [it.by, it.mins ? fmtMins(it.mins) : ''].filter(Boolean).join(' · ');
     posEl.textContent = items.length > 1 ? `${idx + 1} / ${items.length}` : '';
     const saved = store.get().video[resumeKey(it)];
@@ -78,7 +87,9 @@ export async function openPlayer(items, startIndex = 0, { onWatched, title = '',
   function onState(e, YT) {
     clearInterval(timer);
     const it = items[idx];
+    clearInterval(sbTimer);
     if (e.data === YT.PlayerState.PLAYING) {
+      sbTimer = setInterval(() => { let t = 0; try { t = player.getCurrentTime(); } catch { return; } const g = segs.find(([a, b]) => t >= a && t < b - 0.5); if (g) { try { player.seekTo(g[1], true); } catch { } if (!skippedOnce) { skippedOnce = true; toast('Skipped a sponsor or intro (SponsorBlock)'); } } }, 700);
       // A video whose length was unknown is skipped if it turns out to be longer than the limit.
       const dur = (() => { try { return player.getDuration?.() || 0; } catch { return 0; } })();
       if (maxMins && !it.mins && dur > maxMins * 60 && idx < items.length - 1) { toast(`Skipped a video over ${maxMins} minutes`); go(idx + 1); return; }
@@ -86,6 +97,7 @@ export async function openPlayer(items, startIndex = 0, { onWatched, title = '',
       timer = setInterval(() => { store.get().video[resumeKey(it)] = player.getCurrentTime?.() || 0; try { localStorage.setItem('perspicacity.v1', JSON.stringify(store.get())); } catch { } }, 5000);
     }
     if (e.data === YT.PlayerState.ENDED) {
+      endedAt.add(idx);
       store.update(s => { s.video[resumeKey(it)] = it.start || 0; });
       onWatched?.(idx);
       if (st().autoplayNext !== false && idx < items.length - 1) {
@@ -128,7 +140,7 @@ export async function openPlayer(items, startIndex = 0, { onWatched, title = '',
 
   function close() {
     if (!open) return;
-    clearInterval(timer); clearInterval(countdown);
+    clearInterval(timer); clearInterval(countdown); clearInterval(sbTimer);
     try { player?.destroy(); } catch { }
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('fullscreenchange', onFs);

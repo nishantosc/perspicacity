@@ -414,6 +414,7 @@ export async function learnView(root) {
     ['#/papers', 'file-text', 'Landmark papers', `${pd} of ${papers.length} read`, 'The ideas that built computing, each with a story and often a demo.', '#6366f1', pd / (papers.length || 1)],
     ['#/cases', 'search', 'Investigations', `${cd} of ${cases.length} solved`, 'Real disasters as detective cases. Find the root cause.', '#e11d48', cd / (cases.length || 1)],
     ['#/tracks', 'route', 'Tracks', `${tracks.length} fields`, 'Day-by-day video journeys through each field.', '#0d9488'],
+    ['#/watch', 'player-play', 'Watch', 'Picked for you', 'Great videos beyond the tracks, from your channels and new finds.', '#dc2626'],
     ['#/play', 'hand-click', 'Playground', `${toys.length} toys`, 'Interactive toys and arcade games.', '#d97706'],
     ['#/library', 'books', 'Library', 'Books, podcasts, blogs', 'Hand-picked, story-driven and worth your time.', '#7c3aed'],
     ['#/timeline', 'timeline', 'Timeline', 'From 1936 to now', 'The history of computing, plus an ordering game.', '#0284c7'],

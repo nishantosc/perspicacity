@@ -51,6 +51,13 @@ const TOURS = [
     { sel: '.brain-profile', title: 'Brain profile', text: 'How you are doing in each kind of brain game, from your recent scores.' },
     { sel: 'header a[href="#/settings"]', title: 'Settings', text: 'Sound, reading voice, your Gemini key, these tips, and the dotted hard-word hints all live here.' },
   ] },
+  { id: 'watch', re: /^\/watch$/, steps: [
+    { sel: '.wt-search', title: 'Search', text: 'Search YouTube from here. Shorts and videos already in your tracks are left out.' },
+    { sel: '.wt-budget', title: 'Short on time?', text: 'Pick how long you have and a queue that fits plays straight away, best first.' },
+    { sel: '.wt-explore', title: 'Comfort or surprise', text: 'Slide left for more of what you already like, right for channels and topics you haven’t tried.' },
+    { sel: '.wt-more', title: 'Teach it your taste', text: 'Each video’s **⋮** menu shows what you’ll get from it, and has Watch later, Already know this, Not interested and Less from this channel.' },
+    { sel: '.wt-chans', title: 'Your channels', text: 'Paste a channel link or @handle. Its newest videos join Watch, Bits and Reels.' },
+  ] },
   { id: 'case', re: /^\/case\//, steps: [
     { sel: '.case-help', title: 'Start here', text: '**In plain words** sets the scene without jargon. **Words you’ll meet** explains the technical terms before you start.' },
     { sel: '#main .term', title: 'Dotted words', text: 'Tap any word with a dotted underline to see what it means. You can keep it in your glossary.' },

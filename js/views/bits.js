@@ -135,7 +135,7 @@ async function buildPool() {
   stories.forEach(x => x.watch && addVideo(x.watch, x.field, 'Story video'));
   for (const t of tracks) for (const d of C.trackDays(t)) {
     C.cardsOf(d.key, d.cards || []).forEach(c => out.push({ type: 'card', id: 'cd:' + c.id, field: t.field, c, src: `${t.title} · ${d.title}` }));
-    (d.items || []).filter(it => it.type === 'video' && it.mins && it.mins <= 12 && !it.start).forEach(it => addVideo(it, t.field, 'From the tracks'));
+    // Track videos stay in their tracks; the feed gets videos from Watch instead.
   }
   papers.forEach(p => { out.push({ type: 'paper', id: 'pp:' + p.id, field: p.field, p }); C.cardsOf('paper:' + p.id, p.cards).forEach(c => out.push({ type: 'card', id: 'cd:' + c.id, field: p.field, c, src: p.title })); });
   cases.forEach(x => out.push({ type: 'case', id: 'cs:' + x.id, field: x.field, x }));
@@ -143,6 +143,12 @@ async function buildPool() {
   tl.forEach((e, i) => out.push({ type: 'moment', id: 'tl:' + e.year + ':' + i, field: e.field, e }));
   wiki.forEach(w => out.push({ type: 'wiki', id: 'wk:' + w.t, field: w.field, w }));
   dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: tidyArticle(f, about) }) : freshVideo(f) && addVideo({ yt: f.id, title: videoTitle(f.title, f.source), by: channelName(f.source), about: f.about || '', mins: f.mins || 0 }, f.field, 'Fresh this week'));
+  // Watch picks (js/views/watch.js): your channels and nightly finds, 20 minutes or less, ranked for you, never track videos.
+  try {
+    const Wm = await import('./watch.js'), tids = await Wm.trackIds();
+    for (let k = out.length - 1; k >= 0; k--) if (out[k].type === 'video' && tids.has(out[k].v?.yt)) out.splice(k, 1);
+    (await Wm.rankedVideos()).slice(0, 60).forEach(v => addVideo({ yt: v.yt, title: v.honest || v.title, by: v.by, mins: v.mins, about: v.about || '', why: v.learn?.[0] || '' }, FIELDS[v.field] ? v.field : 'ideas', v.mine ? 'Your channel' : 'Picked for you'));
+  } catch { }
   (longs || []).forEach(l => l?.id && l.url && out.push({ type: 'long', id: 'lr:' + l.id, field: FIELDS[l.field] ? l.field : 'ideas', l }));
   const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
   ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (flagged.has(id)) return; if (g.type === 'gcase') { if (g.c) out.push({ type: 'case', id, field: g.field, x: { ...g.c, id: 'ai-' + g.id } }); return; } out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n, x: g.x }); });
