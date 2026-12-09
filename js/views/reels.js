@@ -914,8 +914,14 @@ export async function reelsView(root) {
   // A trackpad flick moves one card and its inertia tail is ignored, but a new flick (after a pause, or a sudden
   // jump in speed) always moves the next one. Nothing here can stay locked: every lock expires on its own.
   let wheelLock = false, wheelT = 0, wheelAcc = 0, lockAt = 0, lastMag = 0, lastWheel = 0;
+  // Only the reel pane moves the reel. With the reader or chat open, a wheel anywhere else (the panes, the gap, the
+  // back bar) never changes the card, and a trackpad's momentum that drifts from a pane onto the reel is ignored too.
+  let paneWheelAt = 0;
   const onWheel = e => {
-    if (e.ctrlKey || overlayOpen() || e.target.closest?.('.rl-sheet, .pop-wrap, .rl-cats, .rl-side, .rl-tune')) return;
+    const inPane = e.target.closest?.('.rl-side, .rl-chat, .rl-edge');
+    if (inPane || ((sideOn || chatOn) && !frame.contains(e.target))) { paneWheelAt = performance.now(); return; }
+    if (performance.now() - paneWheelAt < 350) { paneWheelAt = performance.now(); e.preventDefault(); return; }
+    if (e.ctrlKey || overlayOpen() || e.target.closest?.('.rl-sheet, .pop-wrap, .rl-cats, .rl-tune')) return;
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
     if (scrollerOf(e.target, e.deltaY > 0)) return;
     e.preventDefault();
@@ -948,8 +954,15 @@ export async function reelsView(root) {
 
   // Keys: ↓ J Space next · ↑ K previous · S save · M mute · L listen · Enter open · Esc exit
   const overlayOpen = () => !!document.querySelector('.reader, .pop-wrap, .lightbox, .browse, .gchat, .theatre, .rl-sheet, .overlay, .air');
+  // The arrow, Page and Space keys belong to whichever pane you last clicked or focused: in the reader or chat they
+  // scroll that pane; on the reel they move the card.
+  let keysTo = 'reel';
+  const claim = e => { if (e.target.closest?.('.rl-side, .rl-chat')) keysTo = 'pane'; else if (frame.contains(e.target) || e.target.closest?.('.rl-edge')) keysTo = 'reel'; };
+  wrap.addEventListener('pointerdown', claim, true); wrap.addEventListener('focusin', claim);
+  const NAV = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'j', 'J', 'k', 'K', 'Home', 'End']);
   const onKey = e => {
     if (!alive || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (NAV.has(e.key) && (e.target.closest?.('.rl-side, .rl-chat') || (keysTo === 'pane' && (sideOn || chatOn)))) return;
     if (e.target.closest?.('input, textarea, select, [contenteditable], .td-root')) return;
     if (overlayOpen()) return;
     if (document.querySelector('.gdrawer') && e.key === 'Escape') return;
@@ -1087,7 +1100,7 @@ export async function reelsView(root) {
     const tool = (ic, label, fn, cls = '') => h('button', { class: 'btn ghost small rl-side-t ' + cls, 'aria-label': label, title: label, onclick: fn }, icon(ic), h('span', {}, label));
     const head = h('div', { class: 'rl-side-head' },
       h('span', { class: 'rl-side-kicker' }, icon(vid ? 'player-play' : 'book-2'), vid ? 'Watching' : 'Reader'),
-      h('span', { class: 'rl-side-keys muted' }, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' next card · ', h('kbd', {}, 'Esc'), ' close'),
+      h('span', { class: 'rl-side-keys muted' }, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' next card (on the reel) · ', h('kbd', {}, 'Esc'), ' close'),
       vid ? tool('arrows-maximize', 'Full screen', () => { closeSide(); fullPlayer(c); }) : tool('volume', 'Listen', () => toggleListen()),
       tool('sparkles', 'Ask Gemini', () => openChat(c), 'rl-side-ask'),
       h('button', { class: 'btn ghost small rl-side-x', 'aria-label': 'Close', title: 'Close (Esc)', onclick: () => closeSide() }, icon('x')));
