@@ -8,6 +8,7 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { sfx, buzz, confetti, xpPop } from '../fx.js';
 import { explain, wordsBox, plainBox, howToPlay } from '../terms.js';
+import { showTip } from '../tips.js';
 
 let dataP = null;
 const loadIncidents = () => (dataP ||= fetch('data/incidents.json').then(r => r.ok ? r.json() : null).then(d => d?.incidents || {}).catch(() => { dataP = null; return {}; }));
@@ -197,6 +198,7 @@ function level(wrap, x, sc, list) {
       hintBtn ? h('div', { class: 'ic-hint' }, hintBtn, hintBody) : null,
       choices, result);
     paint();
+    if (hintBtn) setTimeout(() => showTip('incident-hint', hintBtn, { title: 'Stuck?', text: 'Tap **What’s going on here?** (or press H) for a plain explanation of what the feed is telling you and what a good commander weighs right now. It never gives away the answer.' }), 700);
     const btns = opts.map((o, n) => h('button', { class: 'btn opt ic-opt', 'data-n': n + 1, onclick: () => choose(o) },
       h('kbd', { 'aria-hidden': 'true' }, n + 1), icon(TAG_ICON[o.tag] || 'point'), h('span', { html: md(o.text) })));
     choices.append(...btns);

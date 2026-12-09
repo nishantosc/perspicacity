@@ -12,6 +12,7 @@ import { deckStats } from '../srs.js';
 import { voices, canSpeak, speakOnce, listenBar, rankedVoices, voiceScore } from '../listen.js';
 import { GEMINI_VOICES } from '../gemini-voice.js';
 import { syncSettings } from '../sync.js';
+import { resetTips } from '../tips.js';
 import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
 import { applyTheme } from '../theme.js';
 import { lookPicker } from '../looks.js';
@@ -304,7 +305,9 @@ export function settingsView(root) {
       choice('Daily bits goal', 'bitsGoal', [[5, '5'], [10, '10'], [15, '15'], [20, '20'], [30, '30']], 'The ring next to the Bits title fills as you tap Got it. Hitting it gives a little celebration and +15 XP.'),
       noReviewRow(),
       glossarySettings(),
-      toggle('Explain hard words', 'termHints', 'Words a newcomer may not know get a dotted underline in cases, incidents and labs. Tap one to see what it means.')),
+      toggle('Explain hard words', 'termHints', 'Words a newcomer may not know get a dotted underline in cases, incidents and labs. Tap one to see what it means.'),
+      toggle('Show tips', 'tips', 'The first time you open a screen, small bubbles point at its main buttons and say what they do.'),
+      h('div', { class: 'set-row' }, h('div', {}, h('div', {}, 'See the tips again'), h('div', { class: 'muted small' }, 'Every screen shows its tips once more, as if you were new.')), h('button', { class: 'btn small', onclick: () => { resetTips(); store.update(x => { x.settings.tips = true; }); toast('Tips will show again on each screen.'); } }, 'Show again'))),
     sec('Recaps', recapSettings()),
     deskSettings(),
     notifySettings(),

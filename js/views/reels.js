@@ -14,7 +14,8 @@ import { openGeminiSheet, toggleInline, chatPane, videoTranscript, cachedTranscr
 
 // ---------- Settings (settings.reels) ----------
 // readAloud: 'off' (no voice, button hidden) | 'on' (every card is read aloud as it opens) | 'muted' (button shown, silent)
-const RDEF = { sound: 'muted', swipeSound: false, reminder: 0, checkpoints: true, autoScroll: false, readAloud: 'muted' };
+// Read aloud starts on each time Reels opens; muting with the speaker lasts for that visit. Only 'off' in Settings sticks.
+const RDEF = { sound: 'muted', swipeSound: false, reminder: 0, checkpoints: true, autoScroll: false, readAloud: 'on' };
 const RS = () => ({ ...RDEF, ...(store.get().settings.reels || {}) });
 const setRS = (k, v) => store.update(s => { s.settings.reels = { ...(s.settings.reels || {}), [k]: v }; });
 const reduced = () => !!store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -86,6 +87,7 @@ function ytStop() {
 // ---------- The view ----------
 export async function reelsView(root) {
   root.classList.add('reels-host');
+  if (RS().readAloud === 'muted') setRS('readAloud', 'on');
   const resumed = resume && Date.now() - resume.t < 30 * 60 * 1000 && resume.cat === readCat() ? resume : null;
   resume = null;
   const from = resumed?.out ? resumed.from : cameFrom();
@@ -1425,7 +1427,7 @@ export function reelsSettings() {
   return h('section', { class: 'card stack settings reels-settings' }, h('h2', {}, 'Reels'),
     row('Start the app in', 'What opens when you launch Perspicacity', sel('Start the app in', s.startIn || 'today', [['today', 'Today'], ['bits', 'Bits'], ['reels', 'Reels']], v => store.update(x => { x.settings.startIn = v; }))),
     row('Video sound', 'Videos play muted until you tap for sound', sel('Video sound', r.sound, [['muted', 'Start muted'], ['remember', 'Remember my choice']], v => setRS('sound', v))),
-    row('Read aloud', 'Reads each card to you as it opens, like sound on a reel. The speaker in the Reels top bar (or V) mutes it.', sel('Read aloud', r.readAloud, [['on', 'Read every card aloud'], ['muted', 'Muted (tap the speaker to hear)'], ['off', 'Off (hide the speaker)']], v => setRS('readAloud', v))),
+    row('Read aloud', 'Reads each card to you as it opens, like sound on a reel. It starts on every time you open Reels; the speaker in the top bar (or V) mutes it for that visit.', sel('Read aloud', r.readAloud === 'off' ? 'off' : 'on', [['on', 'On when Reels opens'], ['off', 'Off (hide the speaker)']], v => setRS('readAloud', v))),
     row('Reading voice', 'Studio (Gemini) or device voice, used by every read-aloud button', voiceChip({ cls: 'btn small' })),
     row('Swipe sound', 'A soft tick for each card (needs Sounds on)', cb('Swipe sound', r.swipeSound, v => setRS('swipeSound', v))),
     row('Session reminder', 'A calm “that’s a good session” card after a while', sel('Session reminder', r.reminder, [[0, 'Off'], [10, '10 min'], [20, '20 min'], [30, '30 min']], v => setRS('reminder', +v))),

@@ -528,3 +528,19 @@ body.bits-reading .bits-reader-btn{color:var(--on-accent,var(--bg));background:v
 .ic-hint-body{margin-top:.45rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 10px 10px 0;padding:.5rem .75rem}
 .ic-hint-body p{margin:0;line-height:1.5}
 .ic-intro .plain-box{margin:-.2rem 0 .2rem}
+
+/* ---------- Discovery tips (js/tips.js) ---------- */
+.tip-pop { position: fixed; z-index: 2147483000; width: min(320px, calc(100vw - 20px)); padding: .8rem .9rem .7rem; border-radius: 14px;
+  background: var(--surface); color: inherit; border: 1px solid var(--accent); box-shadow: 0 12px 40px rgba(0,0,0,.35); font-size: .92rem; line-height: 1.45;
+  animation: tip-in .18s ease-out; }
+.tip-pop::before { content: ''; position: absolute; left: var(--ax, 50%); top: -7px; width: 12px; height: 12px; margin-left: -6px; transform: rotate(45deg);
+  background: var(--surface); border-left: 1px solid var(--accent); border-top: 1px solid var(--accent); }
+.tip-pop.up::before { top: auto; bottom: -7px; border: 0; border-right: 1px solid var(--accent); border-bottom: 1px solid var(--accent); }
+.tip-head { display: flex; align-items: center; gap: .45rem; margin-bottom: .3rem; }
+.tip-head .ti { color: var(--accent); font-size: 1.15rem; }
+.tip-count { margin-left: auto; font-size: .78rem; color: var(--muted); }
+.tip-pop p { margin: 0 0 .6rem; }
+.tip-foot { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.tip-target { outline: 2px solid var(--accent) !important; outline-offset: 3px; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .tip-pop { animation: none; } }

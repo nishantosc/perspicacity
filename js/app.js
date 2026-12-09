@@ -22,6 +22,7 @@ import { checkBadges, noteTimeOfDay } from './game.js';
 import { initSelection } from './selection.js';
 import { initNotify } from './notify.js';
 import { initFeel, skeleton, prefetch } from './feel.js';
+import { runTips } from './tips.js';
 
 const routes = [
   [/^\/?$/, (...a) => import('./views/today.js').then(m => m.todayView(...a)), 'today'],
@@ -97,6 +98,7 @@ async function render() {
     if (!path.includes('/paper/') && !path.includes('/case/')) window.scrollTo(0, 0);
     try { root._afterShow?.(); } catch { }
     updateBadge();
+    runTips(path);
   };
   const still = store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || id === 1 || !main.querySelector(".view") || main.querySelector('.skel-view')) { if (!still && id !== 1) root.classList.add('view-in'); show(); }
