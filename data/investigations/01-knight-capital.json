@@ -11,12 +11,30 @@
     "In a system that sends orders faster than any human can read them, a small mistake does not stay small for long. That morning, every minute was worth millions of dollars."
   ],
   "timeline": [
-    { "t": "27 July", "text": "Knight starts copying the new RLP code onto its eight SMARS servers, a few at a time over several days." },
-    { "t": "08:01", "text": "An internal system starts emailing staff automatic messages that mention SMARS and an error called \"Power Peg disabled\". 97 arrive before the opening bell. Nobody treats them as alarms." },
-    { "t": "09:30", "text": "The market opens. SMARS starts firing child orders into the market non-stop for a handful of customer orders." },
-    { "t": "09:30+", "text": "Prices jump in dozens of stocks. Knight's trades make up a huge share of the volume in some of them." },
-    { "t": "During the chaos", "text": "Engineers try to fix things live. They remove the new code from the servers that had it. The problem gets worse." },
-    { "t": "About 45 min in", "text": "The flood of orders finally stops. Knight now owns billions of dollars of stock it never meant to buy, and owes billions more it sold short." }
+    {
+      "t": "27 July",
+      "text": "Knight starts copying the new RLP code onto its eight SMARS servers, a few at a time over several days."
+    },
+    {
+      "t": "08:01",
+      "text": "An internal system starts emailing staff automatic messages that mention SMARS and an error called \"Power Peg disabled\". 97 arrive before the opening bell. Nobody treats them as alarms."
+    },
+    {
+      "t": "09:30",
+      "text": "The market opens. SMARS starts firing child orders into the market non-stop for a handful of customer orders."
+    },
+    {
+      "t": "09:30+",
+      "text": "Prices jump in dozens of stocks. Knight's trades make up a huge share of the volume in some of them."
+    },
+    {
+      "t": "During the chaos",
+      "text": "Engineers try to fix things live. They remove the new code from the servers that had it. The problem gets worse."
+    },
+    {
+      "t": "About 45 min in",
+      "text": "The flood of orders finally stops. Knight now owns billions of dollars of stock it never meant to buy, and owes billions more it sold short."
+    }
   ],
   "clues": [
     "Only one of the eight SMARS servers behaved badly at first. The other seven handled the new orders correctly.",
@@ -27,10 +45,26 @@
   ],
   "question": "Why did Knight's router flood the market with orders?",
   "options": [
-    { "text": "A hacker broke into SMARS and sent fake orders", "correct": false, "feedback": "No outsider was involved: the orders came from Knight's own code doing exactly what an old version of it told it to do." },
-    { "text": "The new RLP code had a bug in its order-counting logic", "correct": false, "feedback": "The seven servers running the new RLP code handled orders correctly; the trouble came from the server that did not get it." },
-    { "text": "One server missed the update, so the reused flag woke up old Power Peg code that never stopped ordering", "correct": true, "feedback": "Right: a missed manual deployment plus a recycled flag reactivated dead code whose stop-counter had been moved away years before." },
-    { "text": "The NYSE's new program sent Knight corrupted orders", "correct": false, "feedback": "The incoming orders were normal; it was how Knight's eighth server interpreted the flag on them that went wrong." }
+    {
+      "text": "A hacker broke into SMARS and sent fake orders",
+      "correct": false,
+      "feedback": "No outsider was involved: the orders came from Knight's own code doing exactly what an old version of it told it to do."
+    },
+    {
+      "text": "The new RLP code had a bug in its order-counting logic",
+      "correct": false,
+      "feedback": "The seven servers running the new RLP code handled orders correctly; the trouble came from the server that did not get it."
+    },
+    {
+      "text": "One server missed the update, so the reused flag woke up old Power Peg code that never stopped ordering",
+      "correct": true,
+      "feedback": "Right: a missed manual deployment plus a recycled flag reactivated dead code whose stop-counter had been moved away years before."
+    },
+    {
+      "text": "The NYSE's new program sent Knight corrupted orders",
+      "correct": false,
+      "feedback": "The incoming orders were normal; it was how Knight's eighth server interpreted the flag on them that went wrong."
+    }
   ],
   "reveal": [
     "When Knight wrote the RLP code, it reused a flag in the order message that once meant \"use Power Peg\". The plan was simple: delete the old Power Peg code, so the flag would now switch on RLP instead. But a technician did not copy the new code to one of the eight servers, and nobody double-checked. That eighth server still had Power Peg on it, alive and callable.",
@@ -46,17 +80,178 @@
   ],
   "impact": "Over $440 million lost in about 45 minutes; Knight needed emergency funding and was absorbed by a rival within a year.",
   "sources": [
-    { "title": "SEC order against Knight Capital Americas (October 2013)", "url": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf" },
-    { "title": "Knight Capital Group, Wikipedia", "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group" }
+    {
+      "title": "SEC order against Knight Capital Americas (October 2013)",
+      "url": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf"
+    },
+    {
+      "title": "Knight Capital Group, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Knight_Capital_Group"
+    }
   ],
   "recall": [
-    { "q": "What finally set off the runaway orders at Knight?", "options": ["A new bug in the RLP code", "A repurposed flag reaching a server that still had old Power Peg code", "A failed network link to the exchange", "A trader typing an extra zero"], "answer": 1, "why": "The eighth server missed the update, so the reused flag triggered dead code instead of the new feature." },
-    { "q": "Why did rolling back the new code make things worse?", "options": ["The rollback deleted Knight's risk limits", "It restarted all eight servers at once", "The healthy servers fell back to reading the flag as Power Peg", "It cut Knight off from the market"], "answer": 2, "why": "Without the new code, the flag meant Power Peg again on those servers too." },
-    { "q": "Which practice would most directly have prevented the missed server?", "options": ["Automated deployment with a check that every server runs the same version", "Faster servers", "More customer orders in testing", "Encrypting the order messages"], "answer": 0, "why": "A manual copy with no second check is exactly what let one server keep the old code." }
+    {
+      "q": "What finally set off the runaway orders at Knight?",
+      "options": [
+        "A new bug in the RLP code",
+        "A repurposed flag reaching a server that still had old Power Peg code",
+        "A failed network link to the exchange",
+        "A trader typing an extra zero"
+      ],
+      "answer": 1,
+      "why": "The eighth server missed the update, so the reused flag triggered dead code instead of the new feature."
+    },
+    {
+      "q": "Why did rolling back the new code make things worse?",
+      "options": [
+        "The rollback deleted Knight's risk limits",
+        "It restarted all eight servers at once",
+        "The healthy servers fell back to reading the flag as Power Peg",
+        "It cut Knight off from the market"
+      ],
+      "answer": 2,
+      "why": "Without the new code, the flag meant Power Peg again on those servers too."
+    },
+    {
+      "q": "Which practice would most directly have prevented the missed server?",
+      "options": [
+        "Automated deployment with a check that every server runs the same version",
+        "Faster servers",
+        "More customer orders in testing",
+        "Encrypting the order messages"
+      ],
+      "answer": 0,
+      "why": "A manual copy with no second check is exactly what let one server keep the old code."
+    }
   ],
   "cards": [
-    { "front": "What is dead code, and why is it dangerous?", "back": "Code that is no longer used but still present and callable. A config change or reused flag can wake it up years later, as happened at Knight." },
-    { "front": "Why should you never repurpose an old flag?", "back": "Any system still running old code will read the flag with its old meaning. At Knight, the old meaning was \"start Power Peg\"." },
-    { "front": "What is a kill switch in an automated system?", "back": "A fast, tested way to stop the system entirely when it misbehaves. Knight had no procedure to halt its router while it kept trading." }
+    {
+      "front": "What is dead code, and why is it dangerous?",
+      "back": "Code that is no longer used but still present and callable. A config change or reused flag can wake it up years later, as happened at Knight."
+    },
+    {
+      "front": "Why should you never repurpose an old flag?",
+      "back": "Any system still running old code will read the flag with its old meaning. At Knight, the old meaning was \"start Power Peg\"."
+    },
+    {
+      "front": "What is a kill switch in an automated system?",
+      "back": "A fast, tested way to stop the system entirely when it misbehaves. Knight had no procedure to halt its router while it kept trading."
+    }
+  ],
+  "plain": "Knight Capital was a big Wall Street firm that bought and sold shares for customers using computers that trade far faster than people can. On the morning a new stock exchange programme launched, its trading software began sending orders it was never asked to send. Every minute it ran cost millions of dollars, and the firm's survival was on the line.",
+  "terms": [
+    {
+      "t": "Wall Street",
+      "d": "The New York street that stands for the US financial industry as a whole: banks, brokers and stock exchanges. Knight was one of its biggest share traders."
+    },
+    {
+      "t": "order router",
+      "d": "Software that takes an instruction to buy or sell and decides where and how to send it to the market. A mistake in a router is multiplied by its speed.",
+      "also": [
+        "router"
+      ]
+    },
+    {
+      "t": "SMARS",
+      "d": "Knight's own automated order router. It split large customer orders into many small ones and sent them to exchanges at machine speed, running on eight servers."
+    },
+    {
+      "t": "parent order",
+      "d": "A large customer order, such as 'buy 100,000 shares', that the router breaks into many smaller child orders. The parent is finished once enough child orders have been filled.",
+      "also": [
+        "parent"
+      ]
+    },
+    {
+      "t": "child orders",
+      "d": "The small orders the router sends to exchanges to complete a big parent order. They should stop once the parent order is fully filled.",
+      "also": [
+        "child order"
+      ]
+    },
+    {
+      "t": "exchanges",
+      "d": "Marketplaces where buy and sell orders meet, such as the New York Stock Exchange. Knight sent its child orders to them.",
+      "also": [
+        "exchange"
+      ]
+    },
+    {
+      "t": "NYSE",
+      "d": "The New York Stock Exchange, the largest stock market in the US. Its new retail programme started on the day of the incident.",
+      "also": [
+        "New York Stock Exchange"
+      ]
+    },
+    {
+      "t": "Retail Liquidity Program",
+      "d": "A new NYSE scheme, launched on 1 August 2012, for handling orders from ordinary investors. Knight wrote new SMARS code so its customers could join on day one.",
+      "also": [
+        "RLP"
+      ]
+    },
+    {
+      "t": "servers",
+      "d": "Computers that run software for other machines rather than for a person at a desk. SMARS ran on eight of them, and they all needed the same code.",
+      "also": [
+        "server"
+      ]
+    },
+    {
+      "t": "flag",
+      "d": "A single on/off setting inside a message that tells software which behaviour to switch on. Knight reused an old flag for a new meaning."
+    },
+    {
+      "t": "Power Peg",
+      "d": "An old Knight trading feature, unused since 2003 but never deleted. It kept sending child orders until told an order was filled, and the part that told it had been moved away."
+    },
+    {
+      "t": "dead code",
+      "d": "Program code that is no longer used but is still present and can still be run. Something like a reused flag can wake it up years later."
+    },
+    {
+      "t": "opening bell",
+      "d": "The moment the stock market opens for trading, 09:30 New York time. Warning emails arrived before it."
+    },
+    {
+      "t": "volume",
+      "d": "How many shares change hands in a stock during a period. Knight's own trades made up a huge share of the volume in some stocks that morning."
+    },
+    {
+      "t": "short",
+      "d": "Having sold shares you do not own, so you owe them back. Knight ended up short about $3.15 billion of stock it never meant to sell.",
+      "also": [
+        "sold short",
+        "short positions"
+      ]
+    },
+    {
+      "t": "long positions",
+      "d": "Shares a firm actually holds, which lose value if prices fall. Knight was left holding about $3.5 billion it did not want."
+    },
+    {
+      "t": "rollback",
+      "d": "Undoing a recent software change by putting the previous version back. At Knight the rollback made things worse, because the old version still read the flag as Power Peg.",
+      "also": [
+        "roll back",
+        "rolled the new code back"
+      ]
+    },
+    {
+      "t": "kill switch",
+      "d": "A fast, rehearsed way to stop an automated system completely when it misbehaves. Knight had no such procedure for its router."
+    },
+    {
+      "t": "pre-tax loss",
+      "d": "The money lost before any tax effects are counted. Knight first reported about $440 million."
+    },
+    {
+      "t": "SEC",
+      "d": "The US Securities and Exchange Commission, the government body that polices stock markets. It investigated Knight and fined it $12 million."
+    },
+    {
+      "t": "Getco",
+      "d": "A rival trading firm that took over Knight after the loss."
+    }
   ]
 }

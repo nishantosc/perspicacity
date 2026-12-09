@@ -136,5 +136,103 @@
       "front": "What is a livelock?",
       "back": "Programs stay busy, using CPU, but make no progress. In 2012, timers that fired instantly kept programs waking in an endless loop."
     }
+  ],
+  "plain": "The Earth's spin slows very slightly, so official clocks sometimes add an extra second to stay in step with the sun. These 'leap seconds' happen only every few years. At midnight on 30 June 2012 one was added, and within minutes many websites slowed or broke, and airline check-in in Australia had to be done by hand.",
+  "terms": [
+    {
+      "t": "UTC",
+      "d": "Coordinated Universal Time, the official world reference clock, close to London winter time. Leap seconds are added to it."
+    },
+    {
+      "t": "leap second",
+      "d": "An extra second occasionally added to official time, so the clock reads 23:59:60 before midnight. It keeps clocks in step with the Earth's slowing spin.",
+      "also": [
+        "leap seconds",
+        "leap"
+      ]
+    },
+    {
+      "t": "Network Time Protocol",
+      "d": "The system servers use to keep their clocks accurate by checking with time servers over the internet. It also announces upcoming leap seconds.",
+      "also": [
+        "time sync",
+        "time servers"
+      ]
+    },
+    {
+      "t": "Linux",
+      "d": "A free operating system that runs most of the world's web servers. The bug was in Linux, so many different programs on it failed together."
+    },
+    {
+      "t": "kernel",
+      "d": "The core of an operating system, managing the hardware, the clock and timers for every program. A bug here affects everything running on top.",
+      "also": [
+        "kernels"
+      ]
+    },
+    {
+      "t": "Java",
+      "d": "A popular programming language used to build large business and web applications. Java programs were among the worst hit."
+    },
+    {
+      "t": "CPU",
+      "d": "The processor: the part of a computer that does the work. Near 100 percent means it is completely busy.",
+      "also": [
+        "CPUs",
+        "processors"
+      ]
+    },
+    {
+      "t": "Hadoop",
+      "d": "Software for processing very large amounts of data across many machines. Mozilla's Hadoop servers misbehaved after the leap second."
+    },
+    {
+      "t": "ElasticSearch",
+      "d": "Software for searching large amounts of data quickly. It was another program caught by the bug."
+    },
+    {
+      "t": "Amadeus",
+      "d": "A company that runs booking and check-in systems for airlines. Its Altea system, used by Qantas and Virgin Australia, failed.",
+      "also": [
+        "Altea"
+      ]
+    },
+    {
+      "t": "high-resolution timers",
+      "d": "Precise alarms a program sets to be woken after a short delay. After the leap, they ran a second ahead of the real clock, so short ones went off instantly.",
+      "also": [
+        "hrtimers",
+        "timers",
+        "timer"
+      ]
+    },
+    {
+      "t": "livelock",
+      "d": "A state where a program is busy all the time but makes no progress, like someone pacing a corridor. Processors spun at full power doing nothing useful."
+    },
+    {
+      "t": "smearing",
+      "d": "Adding a leap second gradually through tiny clock adjustments over many hours, so the clock never jumps back. Google used this.",
+      "also": [
+        "smear",
+        "leap smear"
+      ]
+    },
+    {
+      "t": "Red Hat",
+      "d": "A major company that packages and supports Linux for businesses. It shipped fixes for the bug."
+    },
+    {
+      "t": "distributions",
+      "d": "Packaged versions of Linux, such as Red Hat, that companies install on their servers."
+    },
+    {
+      "t": "staging",
+      "d": "A test copy of your systems where changes can be tried safely before they reach the real, live service."
+    },
+    {
+      "t": "pegged",
+      "d": "Stuck at maximum. Here, processors pinned at full load."
+    }
   ]
 }

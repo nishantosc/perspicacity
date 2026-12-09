@@ -11,13 +11,34 @@
     "Webvan did not plan to grow slowly. It signed a $1 billion contract with the engineering firm Bechtel to build its warehouses and aimed to reach 26 US cities."
   ],
   "timeline": [
-    { "t": "1996", "text": "Louis Borders founds Webvan." },
-    { "t": "Jun 1999", "text": "Deliveries begin in the San Francisco Bay Area from a huge automated warehouse in Oakland." },
-    { "t": "Jul 1999", "text": "Webvan announces a $1 billion order with Bechtel to build distribution centres across the US." },
-    { "t": "Nov 1999", "text": "IPO raises $375 million, valuing Webvan at over $4.8 billion." },
-    { "t": "2000", "text": "Webvan buys rival HomeGrocer, also losing money, for about $1.2 billion in stock. The dot-com bubble bursts and new funding dries up." },
-    { "t": "Apr 2001", "text": "CEO George Shaheen resigns." },
-    { "t": "Jul 2001", "text": "Webvan shuts down and files for bankruptcy. About 2,000 people lose their jobs." }
+    {
+      "t": "1996",
+      "text": "Louis Borders founds Webvan."
+    },
+    {
+      "t": "Jun 1999",
+      "text": "Deliveries begin in the San Francisco Bay Area from a huge automated warehouse in Oakland."
+    },
+    {
+      "t": "Jul 1999",
+      "text": "Webvan announces a $1 billion order with Bechtel to build distribution centres across the US."
+    },
+    {
+      "t": "Nov 1999",
+      "text": "IPO raises $375 million, valuing Webvan at over $4.8 billion."
+    },
+    {
+      "t": "2000",
+      "text": "Webvan buys rival HomeGrocer, also losing money, for about $1.2 billion in stock. The dot-com bubble bursts and new funding dries up."
+    },
+    {
+      "t": "Apr 2001",
+      "text": "CEO George Shaheen resigns."
+    },
+    {
+      "t": "Jul 2001",
+      "text": "Webvan shuts down and files for bankruptcy. About 2,000 people lose their jobs."
+    }
   ],
   "clues": [
     "Each warehouse cost tens of millions of dollars and needed a very high volume of orders to beat the cost of a supermarket.",
@@ -28,10 +49,26 @@
   ],
   "question": "What sank Webvan?",
   "options": [
-    { "text": "Customers in 1999 simply weren't willing to buy groceries online", "correct": false, "feedback": "Many customers loved the service. The problem was not demand existing at all, but whether enough of it existed to fill giant warehouses at a profit." },
-    { "text": "It spent huge sums on fixed infrastructure and fast expansion before proving each order could make money", "correct": true, "feedback": "Yes. Webvan scaled a business whose unit economics didn't work yet, so growth multiplied the losses instead of fixing them." },
-    { "text": "Amazon entered the grocery market and undercut it", "correct": false, "feedback": "Amazon didn't seriously enter grocery delivery until years later; Webvan had already failed on its own." },
-    { "text": "Its warehouse robots and software didn't work", "correct": false, "feedback": "The technology largely worked. It was the cost and volume, not the machinery, that made the model fail." }
+    {
+      "text": "Customers in 1999 simply weren't willing to buy groceries online",
+      "correct": false,
+      "feedback": "Many customers loved the service. The problem was not demand existing at all, but whether enough of it existed to fill giant warehouses at a profit."
+    },
+    {
+      "text": "It spent huge sums on fixed infrastructure and fast expansion before proving each order could make money",
+      "correct": true,
+      "feedback": "Yes. Webvan scaled a business whose unit economics didn't work yet, so growth multiplied the losses instead of fixing them."
+    },
+    {
+      "text": "Amazon entered the grocery market and undercut it",
+      "correct": false,
+      "feedback": "Amazon didn't seriously enter grocery delivery until years later; Webvan had already failed on its own."
+    },
+    {
+      "text": "Its warehouse robots and software didn't work",
+      "correct": false,
+      "feedback": "The technology largely worked. It was the cost and volume, not the machinery, that made the model fail."
+    }
   ],
   "reveal": [
     "Webvan's model only worked at large scale. Its automated warehouses were designed to process thousands of orders a day; at lower volumes their huge fixed costs made each order a loss. With thin grocery margins, free delivery and expensive vans and drivers, the money lost on every order was made worse, not better, by adding more cities before the first one was full.",
@@ -46,17 +83,128 @@
   ],
   "impact": "A company valued at over $4.8 billion went bankrupt in July 2001, with about 2,000 jobs lost; it became the archetype of dot-com overexpansion.",
   "sources": [
-    { "title": "Webvan (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Webvan" },
-    { "title": "Dot-com bubble (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Dot-com_bubble" }
+    {
+      "title": "Webvan (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Webvan"
+    },
+    {
+      "title": "Dot-com bubble (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Dot-com_bubble"
+    }
   ],
   "recall": [
-    { "q": "What was Webvan's big strategic mistake?", "options": ["Launching in San Francisco", "Scaling to many cities before each order made money", "Hiring too few engineers", "Charging too much"], "answer": 1, "why": "Expansion multiplied a loss-making model." },
-    { "q": "Why were Webvan's warehouses a problem?", "options": ["They were too small", "Their huge fixed costs needed order volumes that never came", "They were built in the wrong country", "They were rented"], "answer": 1, "why": "High fixed costs only pay off at high volume." },
-    { "q": "What does Webvan teach about unit economics?", "options": ["They don't matter for internet companies", "They improve automatically with scale", "Each order or customer must be profitable, or growth just multiplies losses", "Only investors need to worry about them"], "answer": 2, "why": "If one sale loses money, a million sales lose a million times more." }
+    {
+      "q": "What was Webvan's big strategic mistake?",
+      "options": [
+        "Launching in San Francisco",
+        "Scaling to many cities before each order made money",
+        "Hiring too few engineers",
+        "Charging too much"
+      ],
+      "answer": 1,
+      "why": "Expansion multiplied a loss-making model."
+    },
+    {
+      "q": "Why were Webvan's warehouses a problem?",
+      "options": [
+        "They were too small",
+        "Their huge fixed costs needed order volumes that never came",
+        "They were built in the wrong country",
+        "They were rented"
+      ],
+      "answer": 1,
+      "why": "High fixed costs only pay off at high volume."
+    },
+    {
+      "q": "What does Webvan teach about unit economics?",
+      "options": [
+        "They don't matter for internet companies",
+        "They improve automatically with scale",
+        "Each order or customer must be profitable, or growth just multiplies losses",
+        "Only investors need to worry about them"
+      ],
+      "answer": 2,
+      "why": "If one sale loses money, a million sales lose a million times more."
+    }
   ],
   "cards": [
-    { "front": "Webvan in one line", "back": "A 1999 online grocer that built a billion dollars of automated warehouses before proving it could make money per order, and went bankrupt in 2001." },
-    { "front": "What are unit economics?", "back": "The revenue and cost of one unit, such as one order or one customer. If they're negative, growth makes things worse." },
-    { "front": "Right idea, wrong time", "back": "Grocery delivery later succeeded. Webvan shows that a good idea can still fail if it is built too big, too early, with too much fixed cost." }
+    {
+      "front": "Webvan in one line",
+      "back": "A 1999 online grocer that built a billion dollars of automated warehouses before proving it could make money per order, and went bankrupt in 2001."
+    },
+    {
+      "front": "What are unit economics?",
+      "back": "The revenue and cost of one unit, such as one order or one customer. If they're negative, growth makes things worse."
+    },
+    {
+      "front": "Right idea, wrong time",
+      "back": "Grocery delivery later succeeded. Webvan shows that a good idea can still fail if it is built too big, too early, with too much fixed cost."
+    }
+  ],
+  "plain": "Webvan was a company in 1999 that let people order groceries on a website and have them delivered at a time they chose. Instead of using shops, it built huge robot-filled warehouses to pack the orders. Investors loved it and valued it at billions of dollars. The question was whether all that machinery could ever pay for itself.",
+  "terms": [
+    {
+      "t": "Borders",
+      "d": "A large American bookshop chain. Webvan's founder, Louis Borders, had co-founded it, which gave the new company credibility with investors."
+    },
+    {
+      "t": "Andersen Consulting",
+      "d": "A big business-advice firm. Hiring its boss, George Shaheen, as CEO signalled that Webvan meant to be a serious, large company from the start."
+    },
+    {
+      "t": "Silicon Valley",
+      "d": "The area south of San Francisco where many technology companies and their investors are based. Its top investors put hundreds of millions of dollars into Webvan."
+    },
+    {
+      "t": "IPO",
+      "d": "Initial public offering: the first time a company sells shares to the public on a stock exchange. Webvan's raised $375 million and valued it at over $4.8 billion."
+    },
+    {
+      "t": "Bechtel",
+      "d": "A large engineering and construction firm. Webvan signed a $1 billion contract with it to build warehouses across the US, a huge commitment made very early."
+    },
+    {
+      "t": "distribution centres",
+      "d": "Large warehouses where goods are stored and orders are packed before delivery. Webvan's were heavily automated and very expensive to build."
+    },
+    {
+      "t": "carousels",
+      "d": "Rotating racks that bring stored goods to a worker, so they do not have to walk the aisles. They were part of Webvan's automated order picking."
+    },
+    {
+      "t": "fixed costs",
+      "d": "Costs you pay no matter how much you sell, like rent or a warehouse. Webvan's were huge, so it needed very many orders before each one could make money.",
+      "also": [
+        "fixed cost"
+      ]
+    },
+    {
+      "t": "margins",
+      "d": "The share of each sale left over as profit after paying for the goods. Groceries have thin margins, so there is little room to pay for vans, drivers and free delivery."
+    },
+    {
+      "t": "unit economics",
+      "d": "The money made or lost on one unit, such as one order or one customer. If it is negative, selling more makes the total loss bigger, which is what happened at Webvan."
+    },
+    {
+      "t": "perishable",
+      "d": "Likely to go off quickly, like milk or fresh vegetables. Perishable food must be delivered fast and kept cold, which makes delivery dearer."
+    },
+    {
+      "t": "HomeGrocer",
+      "d": "A rival online grocery company that was also losing money. Webvan bought it in 2000 for about $1.2 billion in its own shares."
+    },
+    {
+      "t": "dot-com bubble",
+      "d": "The late-1990s rush to invest in internet companies, which collapsed in 2000. Afterwards investors stopped funding firms that lost money, so Webvan could not raise more cash."
+    },
+    {
+      "t": "bankruptcy",
+      "d": "A legal process for a company that cannot pay its debts. Its remaining assets are used to repay the people it owes. Webvan filed in July 2001."
+    },
+    {
+      "t": "overhead",
+      "d": "The running costs of a business that do not depend on each sale, such as buildings and staff. Too much overhead early can sink a company even if its idea is good."
+    }
   ]
 }

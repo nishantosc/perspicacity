@@ -11,9 +11,60 @@
     "Two rules of thumb investors use: LTV should be at least about **three times** CAC, and **CAC payback** (months of gross profit needed to earn back the cost of acquiring a customer) should be short, often under about a year. Payback matters because a startup pays the acquisition cost up front and gets the money back slowly; long payback means you need a lot of cash to grow. Spending more on a channel also usually gets less efficient, because you have already reached the easiest customers, so there is a best budget, not just a best price. The numbers in this game are made up, but the trade-offs are real."
   ],
   "cards": [
-    { "front": "CAC", "back": "Customer acquisition cost: sales and marketing spend divided by the number of new customers it produced." },
-    { "front": "LTV (simple version)", "back": "Monthly gross profit per customer divided by monthly churn. At $40 a month gross profit and 4% churn, LTV is about $1,000." },
-    { "front": "CAC payback", "back": "CAC divided by monthly gross profit per customer: how many months until a new customer has paid back what they cost to win." },
-    { "front": "Why more customers can mean less profit", "back": "A lower price can raise signups but cut profit per customer and raise churn. Maximise profit, not headcount." }
-  ]
+    {
+      "front": "CAC",
+      "back": "Customer acquisition cost: sales and marketing spend divided by the number of new customers it produced."
+    },
+    {
+      "front": "LTV (simple version)",
+      "back": "Monthly gross profit per customer divided by monthly churn. At $40 a month gross profit and 4% churn, LTV is about $1,000."
+    },
+    {
+      "front": "CAC payback",
+      "back": "CAC divided by monthly gross profit per customer: how many months until a new customer has paid back what they cost to win."
+    },
+    {
+      "front": "Why more customers can mean less profit",
+      "back": "A lower price can raise signups but cut profit per customer and raise churn. Maximise profit, not headcount."
+    }
+  ],
+  "intro": {
+    "what": "A business can grow fast and still lose money if each customer costs more to win than they ever pay. This lab lets you run a subscription app for 24 simulated months and find the price and marketing that make the most profit.",
+    "how": [
+      "Pick a channel: **Search ads**, **Social and influencers** or **Sales team**.",
+      "Set the **Price per month** and **Monthly spend on this channel** sliders, then press **Run a 24-month test**.",
+      "Read the results: new customers, LTV : CAC and CAC payback. Each test appears as a dot on the profit chart.",
+      "Change one thing at a time. Finish with 3 tests, one setup with LTV 3x CAC and 12-month payback, and 90% of the best profit."
+    ],
+    "terms": [
+      {
+        "t": "Unit economics",
+        "d": "The money made or lost on a single customer, before adding up the whole business."
+      },
+      {
+        "t": "CAC (customer acquisition cost)",
+        "d": "How much you spend on marketing or sales to win one new customer."
+      },
+      {
+        "t": "LTV (lifetime value)",
+        "d": "The total profit a customer brings in before they cancel."
+      },
+      {
+        "t": "LTV : CAC ratio",
+        "d": "Lifetime value divided by acquisition cost. Investors like it to be at least 3."
+      },
+      {
+        "t": "Payback period",
+        "d": "How many months a customer takes to repay what it cost to win them."
+      },
+      {
+        "t": "Churn",
+        "d": "The share of customers who cancel each month. High churn shrinks lifetime value."
+      },
+      {
+        "t": "Subscription",
+        "d": "A product paid for regularly, such as monthly, rather than bought once."
+      }
+    ]
+  }
 }

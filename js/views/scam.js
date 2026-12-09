@@ -5,6 +5,7 @@ import { h, icon, todayKey, shuffle } from '../util.js';
 import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import * as G from '../game.js';
+import { howToPlay } from '../terms.js';
 
 const ROUND = 4;          // scenarios per round
 const SECS = 25;          // seconds per scenario
@@ -76,7 +77,7 @@ function renderMock(sc) {
 
 // ---------- View ----------
 export async function scamView(root) {
-  root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'));
+  root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'), howToPlay('scam'));
   const stage = h('div', { class: 'arcade card scam' });
   root.append(stage);
   let all;

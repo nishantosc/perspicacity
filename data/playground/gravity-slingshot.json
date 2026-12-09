@@ -11,8 +11,61 @@
     "Michael Minovitch worked out how to plan these trajectories at NASA's Jet Propulsion Laboratory in the early 1960s. Mariner 10 used Venus to reach Mercury in 1974, and the two Voyagers, launched in 1977, used Jupiter and Saturn to fling themselves toward interstellar space; Voyager 2 went on to Uranus and Neptune, a planetary line-up that comes round only about every 175 years. The toy squashes distances and makes Jupiter heavier so everything fits on one screen, but the physics is the same."
   ],
   "cards": [
-    { "front": "How does a gravity assist speed a probe up?", "back": "Relative to the planet the probe only changes direction, but because the planet is moving around the Sun, passing behind it adds some of the planet's speed to the probe." },
-    { "front": "Why do Mars missions launch only every 26 months or so?", "back": "The cheapest route is a half-ellipse that only meets Mars when Earth and Mars are in the right positions, and that alignment repeats roughly every 26 months." },
-    { "front": "What does a planet lose in a gravity assist?", "back": "A tiny amount of orbital energy, far too small to notice, because the planet is vastly heavier than the probe." }
-  ]
+    {
+      "front": "How does a gravity assist speed a probe up?",
+      "back": "Relative to the planet the probe only changes direction, but because the planet is moving around the Sun, passing behind it adds some of the planet's speed to the probe."
+    },
+    {
+      "front": "Why do Mars missions launch only every 26 months or so?",
+      "back": "The cheapest route is a half-ellipse that only meets Mars when Earth and Mars are in the right positions, and that alignment repeats roughly every 26 months."
+    },
+    {
+      "front": "What does a planet lose in a gravity assist?",
+      "back": "A tiny amount of orbital energy, far too small to notice, because the planet is vastly heavier than the probe."
+    }
+  ],
+  "intro": {
+    "what": "Spacecraft rarely carry enough fuel to reach the outer planets directly. Instead they swing close behind a moving planet and borrow some of its speed, a trick called a gravity assist. The Voyager probes used Jupiter and Saturn this way. Here you launch a probe from Earth and plan the flyby yourself.",
+    "how": [
+      "Drag from Earth on the map, or use the **Direction** and **Launch speed (fuel)** sliders, then press **Launch**. **Abort** stops a flight.",
+      "Level 1: hit Mars. It moves, so aim for where it will be, not where it is now.",
+      "Later levels: your fuel budget is too small for a direct route. Pass just behind Jupiter so its pull drags you forward.",
+      "Use the trails to adjust a degree at a time. **Clear trails** tidies up; **Hint** suggests a starting aim. Less fuel earns more stars.",
+      "Clearing level 2, Reach the outer ring, finishes the lab. Level 3 asks you to leave the Solar System."
+    ],
+    "terms": [
+      {
+        "t": "Probe",
+        "d": "An uncrewed spacecraft sent to explore, such as Voyager."
+      },
+      {
+        "t": "Orbit",
+        "d": "The path one body follows around another under gravity, such as Earth around the Sun."
+      },
+      {
+        "t": "Gravity assist (slingshot)",
+        "d": "Flying close behind a moving planet so its gravity bends your path and adds some of its speed to yours, without using fuel."
+      },
+      {
+        "t": "km/s",
+        "d": "Kilometres per second. Earth moves round the Sun at about 30 km/s; the sliders set the extra speed the rocket adds."
+      },
+      {
+        "t": "Fuel budget",
+        "d": "The most extra launch speed you are allowed. Rocket fuel is limited, so spending less is better."
+      },
+      {
+        "t": "Launch window",
+        "d": "A period when the planets are lined up for a cheap trip. For Mars it comes about every 26 months."
+      },
+      {
+        "t": "Escape",
+        "d": "Going fast enough that the Sun's gravity can never pull you back, so you leave the Solar System for good."
+      },
+      {
+        "t": "AU (astronomical unit)",
+        "d": "The average distance from Earth to the Sun, about 150 million kilometres. Used here to report how close you passed Jupiter."
+      }
+    ]
+  }
 }

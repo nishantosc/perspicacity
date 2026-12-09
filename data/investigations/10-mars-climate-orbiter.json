@@ -11,13 +11,34 @@
     "Navigating to Mars is a game of tiny pushes. During the cruise, small thruster firings kept the craft's spinning reaction wheels from saturating. Each firing nudged the trajectory a little, and navigators had to model every nudge to know where the spacecraft would arrive. The plan was to fire the main engine and slip into orbit about 226 km above the surface."
   ],
   "timeline": [
-    { "t": "11 Dec 1998", "text": "Launch. The orbiter begins its nine-month cruise to Mars." },
-    { "t": "Apr 1999", "text": "Navigators start using files of thruster-firing data from the ground software. Within a week, the data looks odd: the firings seem to push the craft less than expected." },
-    { "t": "15 Sep 1999", "text": "The last planned course correction is made, aiming for a closest approach of 226 km." },
-    { "t": "Week before arrival", "text": "Tracking suggests the closest approach has dropped to 150-170 km. An extra correction manoeuvre is discussed but never carried out." },
-    { "t": "23 Sep, ~1 hour before", "text": "Fresh tracking data puts the closest approach as low as 110 km. The minimum survivable height is about 80 km." },
-    { "t": "23 Sep, 09:00:46 UTC", "text": "The main engine fires for orbit insertion." },
-    { "t": "09:04:52 UTC", "text": "The signal disappears as the craft passes behind Mars, 49 seconds earlier than predicted. It never comes back." }
+    {
+      "t": "11 Dec 1998",
+      "text": "Launch. The orbiter begins its nine-month cruise to Mars."
+    },
+    {
+      "t": "Apr 1999",
+      "text": "Navigators start using files of thruster-firing data from the ground software. Within a week, the data looks odd: the firings seem to push the craft less than expected."
+    },
+    {
+      "t": "15 Sep 1999",
+      "text": "The last planned course correction is made, aiming for a closest approach of 226 km."
+    },
+    {
+      "t": "Week before arrival",
+      "text": "Tracking suggests the closest approach has dropped to 150-170 km. An extra correction manoeuvre is discussed but never carried out."
+    },
+    {
+      "t": "23 Sep, ~1 hour before",
+      "text": "Fresh tracking data puts the closest approach as low as 110 km. The minimum survivable height is about 80 km."
+    },
+    {
+      "t": "23 Sep, 09:00:46 UTC",
+      "text": "The main engine fires for orbit insertion."
+    },
+    {
+      "t": "09:04:52 UTC",
+      "text": "The signal disappears as the craft passes behind Mars, 49 seconds earlier than predicted. It never comes back."
+    }
   ],
   "clues": [
     "The software on board the spacecraft calculated thruster performance correctly. Only a piece of ground software got it wrong.",
@@ -28,10 +49,26 @@
   ],
   "question": "Why did Mars Climate Orbiter arrive far too low?",
   "options": [
-    { "text": "The main engine fired for too long during orbit insertion", "correct": false, "feedback": "The engine performed normally; the craft was already on a path that was too low before the burn started." },
-    { "text": "Ground software reported thruster impulse in pound-force seconds while navigation expected newton-seconds", "correct": true, "feedback": "Right: one pound-force is about 4.45 newtons, so every small push was underestimated and the error built up over the whole cruise." },
-    { "text": "Mars's atmosphere was much thicker than scientists had predicted", "correct": false, "feedback": "Even a normal atmosphere would have destroyed a craft passing about 57 km above the surface." },
-    { "text": "A radio fault made the craft ignore its course corrections", "correct": false, "feedback": "The craft carried out its commands correctly; it was the navigation model on the ground that was wrong." }
+    {
+      "text": "The main engine fired for too long during orbit insertion",
+      "correct": false,
+      "feedback": "The engine performed normally; the craft was already on a path that was too low before the burn started."
+    },
+    {
+      "text": "Ground software reported thruster impulse in pound-force seconds while navigation expected newton-seconds",
+      "correct": true,
+      "feedback": "Right: one pound-force is about 4.45 newtons, so every small push was underestimated and the error built up over the whole cruise."
+    },
+    {
+      "text": "Mars's atmosphere was much thicker than scientists had predicted",
+      "correct": false,
+      "feedback": "Even a normal atmosphere would have destroyed a craft passing about 57 km above the surface."
+    },
+    {
+      "text": "A radio fault made the craft ignore its course corrections",
+      "correct": false,
+      "feedback": "The craft carried out its commands correctly; it was the navigation model on the ground that was wrong."
+    }
   ],
   "reveal": [
     "The NASA investigation board found one root cause: a ground software program called SM_FORCES ('small forces') produced its output in English units, pound-force seconds, instead of the metric newton-seconds the interface specification required. Its output went into a file of thruster-firing data that JPL's navigation software read, assuming metric units. Every small thruster firing was therefore modelled as about 4.45 times weaker than it really was.",
@@ -46,16 +83,180 @@
   ],
   "impact": "A NASA mission costing about $327.6 million in total (spacecraft, operations and launch, shared with the lander) was lost.",
   "sources": [
-    { "title": "Mars Climate Orbiter Mishap Investigation Board, Phase I Report (10 November 1999)", "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf" },
-    { "title": "Mars Climate Orbiter, Wikipedia", "url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter" }
+    {
+      "title": "Mars Climate Orbiter Mishap Investigation Board, Phase I Report (10 November 1999)",
+      "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf"
+    },
+    {
+      "title": "Mars Climate Orbiter, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter"
+    }
   ],
   "recall": [
-    { "q": "What was the root cause of the Mars Climate Orbiter loss?", "options": ["A failed main engine", "Ground software output in English units where metric was specified", "A collision with a moon of Mars", "A software bug on board the spacecraft"], "answer": 1, "why": "Thruster impulse came out in pound-force seconds instead of newton-seconds, so navigation underestimated every push." },
-    { "q": "Why did a small error per thruster firing become fatal?", "options": ["Each firing added a little more error over a nine-month cruise", "The error doubled every day", "It only mattered at the moment of launch", "The spacecraft amplified it on purpose"], "answer": 0, "why": "Many small, consistently underestimated pushes added up to a large difference in where the craft arrived." },
-    { "q": "Which practice would most directly have caught the mistake before flight?", "options": ["A bigger antenna", "Faster computers at JPL", "End-to-end testing of the ground software against the interface specification", "More fuel"], "answer": 2, "why": "The specification said newton-seconds; testing against it would have shown the wrong units." }
+    {
+      "q": "What was the root cause of the Mars Climate Orbiter loss?",
+      "options": [
+        "A failed main engine",
+        "Ground software output in English units where metric was specified",
+        "A collision with a moon of Mars",
+        "A software bug on board the spacecraft"
+      ],
+      "answer": 1,
+      "why": "Thruster impulse came out in pound-force seconds instead of newton-seconds, so navigation underestimated every push."
+    },
+    {
+      "q": "Why did a small error per thruster firing become fatal?",
+      "options": [
+        "Each firing added a little more error over a nine-month cruise",
+        "The error doubled every day",
+        "It only mattered at the moment of launch",
+        "The spacecraft amplified it on purpose"
+      ],
+      "answer": 0,
+      "why": "Many small, consistently underestimated pushes added up to a large difference in where the craft arrived."
+    },
+    {
+      "q": "Which practice would most directly have caught the mistake before flight?",
+      "options": [
+        "A bigger antenna",
+        "Faster computers at JPL",
+        "End-to-end testing of the ground software against the interface specification",
+        "More fuel"
+      ],
+      "answer": 2,
+      "why": "The specification said newton-seconds; testing against it would have shown the wrong units."
+    }
   ],
   "cards": [
-    { "front": "What is an interface specification?", "back": "A written contract saying exactly what one piece of software hands another: formats, units and meanings. Mars Climate Orbiter was lost because one program ignored it." },
-    { "front": "Why can unit errors hide for months?", "back": "If the numbers look plausible, nobody questions them. A factor of 4.45 on tiny thruster pushes only became obvious when the craft arrived far too low." }
+    {
+      "front": "What is an interface specification?",
+      "back": "A written contract saying exactly what one piece of software hands another: formats, units and meanings. Mars Climate Orbiter was lost because one program ignored it."
+    },
+    {
+      "front": "Why can unit errors hide for months?",
+      "back": "If the numbers look plausible, nobody questions them. A factor of 4.45 on tiny thruster pushes only became obvious when the craft arrived far too low."
+    }
+  ],
+  "plain": "Mars Climate Orbiter was an unmanned NASA spacecraft sent to study the weather on Mars. Getting there meant a nine-month trip guided by many small pushes from its thrusters, each of which navigators on Earth had to track carefully. Two organisations, a contractor and a NASA lab, shared the work and swapped data. When it arrived in September 1999, the craft vanished behind the planet and never called home.",
+  "terms": [
+    {
+      "t": "Mars Polar Lander",
+      "d": "A sister NASA spacecraft meant to land on Mars. The orbiter was supposed to relay its messages to Earth."
+    },
+    {
+      "t": "Cape Canaveral",
+      "d": "The US launch site in Florida from which the orbiter left Earth."
+    },
+    {
+      "t": "Lockheed Martin",
+      "d": "A large US aerospace company. It built the spacecraft and wrote ground software that produced the thruster data files.",
+      "also": [
+        "Lockheed Martin Astronautics",
+        "Lockheed"
+      ]
+    },
+    {
+      "t": "NASA",
+      "d": "The US space agency, which ran the mission."
+    },
+    {
+      "t": "JPL",
+      "d": "NASA's Jet Propulsion Laboratory in California. Its navigators worked out where the craft was and where it was heading.",
+      "also": [
+        "Jet Propulsion Laboratory"
+      ]
+    },
+    {
+      "t": "navigation",
+      "d": "Working out a spacecraft's position and path, and planning corrections. It depends on knowing the size of every push.",
+      "also": [
+        "navigators",
+        "navigator"
+      ]
+    },
+    {
+      "t": "thruster",
+      "d": "A small rocket jet used to nudge or turn a spacecraft. Each firing changed the orbiter's path a little.",
+      "also": [
+        "thruster firings"
+      ]
+    },
+    {
+      "t": "reaction wheels",
+      "d": "Spinning wheels inside a spacecraft used to turn it without fuel. Over time they spin up too fast, called saturating, and thrusters are fired to slow them."
+    },
+    {
+      "t": "trajectory",
+      "d": "The path a spacecraft follows through space. Errors in the thruster data slowly bent the predicted path away from the real one."
+    },
+    {
+      "t": "orbit insertion",
+      "d": "Firing the main engine on arrival so a planet's gravity captures the craft in orbit. It had to happen at a safe height."
+    },
+    {
+      "t": "closest approach",
+      "d": "The lowest point a spacecraft reaches as it swings past a planet. The target was 226 km; below about 80 km the craft could not survive."
+    },
+    {
+      "t": "interface specification",
+      "d": "A written agreement saying exactly what one team's data must look like for another team to use it, including units.",
+      "also": [
+        "interface spec",
+        "spec"
+      ]
+    },
+    {
+      "t": "impulse",
+      "d": "The total push a thruster delivers: force multiplied by how long it acts. It is what navigators needed to model each firing."
+    },
+    {
+      "t": "newton-seconds",
+      "d": "The metric unit of impulse, which the specification required. One pound-force second is about 4.45 newton-seconds."
+    },
+    {
+      "t": "pound-force seconds",
+      "d": "The same quantity measured in English (imperial) units. The ground software used these, so every push looked about 4.45 times too small."
+    },
+    {
+      "t": "English units",
+      "d": "Feet, pounds and related measures, still common in US engineering. NASA's navigation software expected metric units instead."
+    },
+    {
+      "t": "SM_FORCES",
+      "d": "The ground software program ('small forces') that wrote the thruster data file. It produced the wrong units."
+    },
+    {
+      "t": "solar panel",
+      "d": "A panel that turns sunlight into electricity. The orbiter's single panel was lopsided, which caused 10 to 14 times more thruster firings than expected."
+    },
+    {
+      "t": "anomaly",
+      "d": "Something that does not behave as expected. Navigators noticed odd data months before arrival, but it was never formally tracked.",
+      "also": [
+        "anomalies"
+      ]
+    },
+    {
+      "t": "manoeuvre",
+      "d": "A planned engine firing to change course. An extra correction could have raised the orbiter's arrival height but was never carried out.",
+      "also": [
+        "contingency manoeuvre"
+      ]
+    },
+    {
+      "t": "UTC",
+      "d": "Coordinated Universal Time, the world's reference clock used for space mission timings."
+    },
+    {
+      "t": "systems engineering",
+      "d": "The discipline of making sure all the parts and teams of a big project fit together correctly. The board said it was weak here."
+    },
+    {
+      "t": "end-to-end testing",
+      "d": "Testing a whole chain, from where data is produced to where it is used, rather than each piece alone.",
+      "also": [
+        "end-to-end tests"
+      ]
+    }
   ]
 }

@@ -5,6 +5,7 @@
 import { h, icon, toast, todayKey, FIELDS } from '../util.js';
 import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
+import { howToPlay } from '../terms.js';
 
 // ---------- Seeded helpers (same as brain.js / crossword.js) ----------
 function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -102,7 +103,7 @@ function shareText(p, st) {
 export async function connectionsView(root) {
   root.classList.add('cn-view');
   root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'), h('h1', {}, 'Connections'),
-    h('p', { class: 'muted' }, 'Sixteen terms from across your fields hide four groups of four. Pick four that belong together and submit. You can make four mistakes. A new grid every day.'));
+    h('p', { class: 'muted' }, 'Sixteen terms from across your fields hide four groups of four. Pick four that belong together and submit. You can make four mistakes. A new grid every day.'), howToPlay('connections'));
   const stage = h('div', { class: 'card cn-stage' }, h('p', { class: 'muted' }, 'Loading today’s grid…'));
   root.append(stage);
   let p = null;

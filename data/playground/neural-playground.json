@@ -11,8 +11,61 @@
     "The same recipe, scaled up to billions of weights and enormous piles of examples, trains the models behind image recognition and chatbots. They are still functions with knobs, tuned downhill on a loss. And they share the toy's weakness: they only know what their training points showed them, which is why the background colour far away from any point is really a guess."
   ],
   "cards": [
-    { "front": "What does a single hidden unit contribute to a classifier?", "back": "One straight-line cut through the input space, softened at the edges. The network combines many such cuts into curved boundaries." },
-    { "front": "Why can't a network with no hidden layer solve XOR?", "back": "Without hidden units it can only draw one straight line, and no single line separates XOR's opposite corners." },
-    { "front": "What happens if the learning rate is too high?", "back": "Each update overshoots the low point of the loss, so the loss bounces around or blows up instead of decreasing." }
-  ]
+    {
+      "front": "What does a single hidden unit contribute to a classifier?",
+      "back": "One straight-line cut through the input space, softened at the edges. The network combines many such cuts into curved boundaries."
+    },
+    {
+      "front": "Why can't a network with no hidden layer solve XOR?",
+      "back": "Without hidden units it can only draw one straight line, and no single line separates XOR's opposite corners."
+    },
+    {
+      "front": "What happens if the learning rate is too high?",
+      "back": "Each update overshoots the low point of the loss, so the loss bounces around or blows up instead of decreasing."
+    }
+  ],
+  "intro": {
+    "what": "A neural network is a function with many adjustable numbers, called weights, that it tunes itself from examples. Here a tiny one learns to tell blue points from orange points on a board, live. The coloured background shows what the network believes about every spot, so you can watch its boundary bend as it learns.",
+    "how": [
+      "Pick a dataset under **Data**: Blobs, XOR, Circle or Spiral, or **Empty** to tap in your own points using **Tap adds**.",
+      "Press **Train** and watch the loss fall and accuracy rise. Points with a dark ring are still wrong. **Reset** gives new random weights.",
+      "Change **Hidden units**, **Layers** and **Learning rate**. One unit can draw only one straight line; spirals need more units and 2 layers.",
+      "If the loss jumps around, the learning rate is too big. Try a smaller one.",
+      "Get the Spiral below its loss target, or clear Blobs, XOR and Circle, to finish the lab."
+    ],
+    "terms": [
+      {
+        "t": "Neural network",
+        "d": "A chain of simple maths units joined by adjustable weights. Trained on examples, it learns to turn inputs into the right outputs."
+      },
+      {
+        "t": "Weight",
+        "d": "One adjustable number in the network. Training nudges every weight a little at a time."
+      },
+      {
+        "t": "Hidden unit",
+        "d": "A unit between the input and the output. Each one draws one straight cut across the board; the network combines the cuts."
+      },
+      {
+        "t": "Layer",
+        "d": "A row of hidden units. A second layer can combine the first layer's straight cuts into curves."
+      },
+      {
+        "t": "Epoch",
+        "d": "One full pass of training over all the points."
+      },
+      {
+        "t": "Loss",
+        "d": "A number for how confidently wrong the network is on the points. Lower is better, and training pushes it down."
+      },
+      {
+        "t": "Learning rate",
+        "d": "How big each nudge to the weights is. Too big and the loss bounces around instead of settling."
+      },
+      {
+        "t": "XOR",
+        "d": "A pattern where opposite corners share a colour. No single straight line can separate the two colours."
+      }
+    ]
+  }
 }

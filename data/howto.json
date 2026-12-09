@@ -1,0 +1,387 @@
+{
+ "games": {
+  "daily": {
+   "what": "One short puzzle a day, the same for everyone, with a result you can share. The type rotates between ordering events, higher or lower, odd one out and a cipher. It trains general knowledge and quick reasoning.",
+   "how": [
+    "**In order**: tap five moments from earliest to latest. Tap again to undo.",
+    "**Higher or lower**: say whether the second number is higher or lower than the first, over six rounds.",
+    "**Odd one out**: pick the topic from a different field, over five rounds.",
+    "**Cipher**: slide the dial until the scrambled quote reads. Speed matters and each hint costs a square.",
+    "You get one try a day. Each square shows a right or wrong answer; play daily to build a streak."
+   ],
+   "tip": "There is only one try, so take a moment before each tap; speed only matters in the cipher.",
+   "terms": [
+    {
+     "t": "Caesar cipher",
+     "d": "A code where every letter moves the same number of places along the alphabet. Julius Caesar used a shift of 3."
+    },
+    {
+     "t": "Streak",
+     "d": "How many days in a row you have solved the daily puzzle."
+    }
+   ]
+  },
+  "bitgrid": {
+   "what": "A logic puzzle like sudoku, but with only 0s and 1s. Each grid has exactly one solution, found by reasoning, not guessing. It trains careful step-by-step logic.",
+   "how": [
+    "Choose **Easy 6×6** or **Hard 8×8**, then press **Start**.",
+    "Tap a cell to cycle it: empty, 0, 1. Given cells are fixed.",
+    "Rules: no three 0s or 1s in a row; equal 0s and 1s in every row and column; no two rows or columns identical.",
+    "A cell turns red if it breaks a rule. Fill the grid correctly to finish; the faster you solve, the higher your score."
+   ],
+   "tip": "Look for two matching digits side by side: the cells at either end must be the other digit.",
+   "terms": [
+    {
+     "t": "Binary",
+     "d": "A system that uses only two digits, 0 and 1. Computers store everything this way."
+    },
+    {
+     "t": "Bit",
+     "d": "A single binary digit, 0 or 1."
+    }
+   ]
+  },
+  "gates": {
+   "what": "A puzzle game with logic circuits, the building blocks of every computer chip. You flip switches to make a bulb light up. It trains logical thinking and how computers make decisions.",
+   "how": [
+    "Tap the input squares on the left to flip them between 0 and 1. Lit wires carry a 1.",
+    "Signals pass through gates such as AND, OR, XOR, NAND and NOT. Make the final output 1 to light the bulb.",
+    "Use as few flips as you can. The counter shows your flips against the fewest possible.",
+    "Five circuits, each with one more input. Points depend on how close you get to the fewest flips, plus a bonus for later circuits."
+   ],
+   "tip": "Work backwards from the bulb: decide what the last gate needs, then what feeds it.",
+   "terms": [
+    {
+     "t": "Logic gate",
+     "d": "A tiny circuit that takes one or two inputs of 0 or 1 and gives an output by a fixed rule."
+    },
+    {
+     "t": "AND gate",
+     "d": "Outputs 1 only when both inputs are 1."
+    },
+    {
+     "t": "OR gate",
+     "d": "Outputs 1 when at least one input is 1."
+    },
+    {
+     "t": "XOR gate",
+     "d": "Outputs 1 when exactly one input is 1, that is when the inputs differ."
+    },
+    {
+     "t": "NOT gate",
+     "d": "Has one input and flips it: 0 becomes 1 and 1 becomes 0."
+    },
+    {
+     "t": "NAND gate",
+     "d": "AND followed by NOT. Outputs 1 unless both inputs are 1."
+    }
+   ]
+  },
+  "nback": {
+   "what": "A demanding working memory game. A square lights up in a grid with a letter inside, and you must remember both from a few steps back. It trains holding and updating information in your head.",
+   "how": [
+    "A new square and letter appear every 2.5 seconds, for about 20 turns.",
+    "Press **Position (A)** if the square is in the same place as N steps ago. Press **Letter (L)** if the letter matches N steps ago.",
+    "Both can match at once. Keys A and L work too. Pressing when there is no match counts as a false alarm.",
+    "Score 80% accuracy to move up to N plus 1 next time; below 50% drops you a level."
+   ],
+   "tip": "Quietly say the last N positions and letters to yourself as a moving list, dropping the oldest each turn.",
+   "terms": [
+    {
+     "t": "N-back",
+     "d": "A memory task where you compare each item with the one N steps earlier. 2-back means two steps ago."
+    },
+    {
+     "t": "Dual",
+     "d": "Tracking two things at once, here the position and the letter."
+    },
+    {
+     "t": "Working memory",
+     "d": "The mental notepad that holds a few things for a short time while you use them."
+    },
+    {
+     "t": "False alarm",
+     "d": "Pressing a button when there was no match."
+    }
+   ]
+  },
+  "hex": {
+   "what": "A 60-second speed quiz converting numbers between binary, decimal and hexadecimal, the number systems computers use. It trains fast number fluency useful in programming.",
+   "how": [
+    "Each question shows a number and a task, such as Binary to decimal or Decimal to hex. Tap the right answer of four.",
+    "Wrong options are near misses, often one bit off, so check carefully.",
+    "Every right answer scores points; a streak of 4 or more raises the multiplier, up to ×3, and makes the numbers harder.",
+    "A wrong answer resets the streak. Score as much as you can before the 60 seconds run out."
+   ],
+   "tip": "Learn that one hex digit equals four binary digits; then convert four bits at a time.",
+   "terms": [
+    {
+     "t": "Binary",
+     "d": "Base 2: numbers written with only 0 and 1. Each place is worth double the one to its right."
+    },
+    {
+     "t": "Decimal",
+     "d": "Base 10: the everyday number system with digits 0 to 9."
+    },
+    {
+     "t": "Hexadecimal",
+     "d": "Base 16: digits 0 to 9 then A to F, where A is 10 and F is 15. Often written with 0x in front."
+    },
+    {
+     "t": "Bit",
+     "d": "One binary digit. Four bits make one hex digit."
+    }
+   ]
+  },
+  "estimate": {
+   "what": "A guessing game for big, unknown numbers, like how many piano tuners work in a city. You reason your way to a rough answer. It trains numeric sense and back-of-the-envelope thinking.",
+   "how": [
+    "Read the question, then move the slider. It moves in powers of ten, so small movements make big changes.",
+    "Use **÷2** and **×2** to fine-tune. A **Hint** is available but costs 20 points.",
+    "Press **Lock it in** to see the real answer and how far off you were.",
+    "Within 2 times the answer scores about 90; within 10 times about 67. There are eight rounds."
+   ],
+   "tip": "Break the question into smaller numbers you do know, multiply them, and aim for the right power of ten rather than an exact figure.",
+   "terms": [
+    {
+     "t": "Fermi question",
+     "d": "A question that seems impossible to answer exactly but can be estimated by breaking it into simpler guesses. Named after physicist Enrico Fermi."
+    },
+    {
+     "t": "Order of magnitude",
+     "d": "A factor of ten. 300 and 500 are the same order of magnitude; 300 and 3,000 are one apart."
+    },
+    {
+     "t": "Logarithmic slider",
+     "d": "A slider where each equal step multiplies the value by the same amount, so it can cover tiny and huge numbers."
+    }
+   ]
+  },
+  "bugs": {
+   "what": "A code-reading game. Each round shows a short program with one mistake, and you find the line. It trains attention to detail and teaches the classic errors programmers make.",
+   "how": [
+    "Read the code and its title. The difficulty dots show how hard it is.",
+    "Tap the line you think holds the bug. You get one tap per round.",
+    "A right answer scores points by difficulty, plus a bonus for speed. Read the explanation either way.",
+    "Press **Next** to continue. There are eight rounds, getting harder as you go."
+   ],
+   "tip": "Check the edges first: loop limits, off-by-one counts, and comparisons using the wrong symbol.",
+   "terms": [
+    {
+     "t": "Bug",
+     "d": "A mistake in code that makes a program behave wrongly."
+    },
+    {
+     "t": "Off-by-one error",
+     "d": "A loop or count that goes one step too far or stops one step short, a very common bug."
+    }
+   ]
+  },
+  "blitz": {
+   "what": "A 60-second quick-fire quiz of multiple-choice questions from across the app's fields. It trains fast recall of facts you have met.",
+   "how": [
+    "Press **Start**. A short fact appears above each question; it often helps.",
+    "Tap the answer you think is right. Questions keep coming until the time runs out.",
+    "Each right answer scores 1 point. Three in a row doubles points; six in a row triples them.",
+    "A wrong answer scores nothing and resets the streak."
+   ],
+   "tip": "Read the fact line first; it frequently contains the answer.",
+   "terms": [
+    {
+     "t": "Streak",
+     "d": "Right answers in a row. Longer streaks multiply your points."
+    }
+   ]
+  },
+  "truefalse": {
+   "what": "A 45-second game of instant judgements. Each question comes with one suggested answer, and you decide if it is right. It trains quick recall of what you have learned.",
+   "how": [
+    "Read the question and the answer shown beneath it.",
+    "Tap **True** if the answer is correct for that question, or **False** if it is not.",
+    "Each right call scores 1 point; after five in a row each scores 2. A wrong call resets the streak.",
+    "Questions come from what you have finished, or from the landmark papers if you are new."
+   ],
+   "tip": "About half the answers shown are wrong, so do not lean towards True by default.",
+   "terms": []
+  },
+  "year": {
+   "what": "Guess when five moments in computing history happened. It trains your sense of how technology developed over time.",
+   "how": [
+    "Read the event, then slide to the year you think it happened, between 1930 and 2026.",
+    "Press **Lock it in** to see the real year and a short note.",
+    "Each round scores up to 100 points, minus 10 for every year you are off.",
+    "Play five rounds, then see your total."
+   ],
+   "tip": "Anchor on events you are sure of, such as the first iPhone in 2007, and place others relative to them.",
+   "terms": []
+  },
+  "rootcause": {
+   "what": "A 40-second rapid round using investigation cases you have already solved. You name the root cause of each disaster as fast as you can. It trains recall of why systems fail.",
+   "how": [
+    "Solve at least 3 cases first; the game only uses cases you have seen, so nothing is spoiled.",
+    "Each card shows a case title and question. Tap the option you think is the root cause.",
+    "Each right answer scores 2 points. A wrong one scores nothing, and the next question shows a moment later.",
+    "Answer as many as you can before the 40 seconds run out."
+   ],
+   "tip": "Look for the underlying failure, not the visible symptom.",
+   "terms": [
+    {
+     "t": "Root cause",
+     "d": "The deepest reason something went wrong, which, if fixed, stops it happening again."
+    }
+   ]
+  },
+  "duel": {
+   "what": "A two-player quiz on one device. You take turns answering questions on the same topic, passing the phone between turns. It trains fast recall with a bit of friendly rivalry.",
+   "how": [
+    "Enter both names, choose a topic and the number of rounds, then press **Start the duel**.",
+    "Pass the device when told. The player taps **I'm ready** and the 15-second clock starts straight away.",
+    "A right answer scores 10 points plus up to 10 more for speed. Wrong or out of time scores nothing.",
+    "Each round both players answer one question. Highest total wins; press **Rematch** to play again."
+   ],
+   "tip": "Answering quickly matters, but a wrong answer scores nothing, so do not rush a guess you are unsure of.",
+   "terms": []
+  },
+  "scam": {
+   "what": "A timed game where you inspect fake emails, texts, login pages and invoices and tap every sign of a scam. Some messages are genuine. It trains the habits that protect you from phishing and fraud.",
+   "how": [
+    "Each round has four messages, 25 seconds each. Hover or long-press a link to see where it really goes.",
+    "Tap every giveaway you find, such as an odd address or urgent threat. Each scores 10; a wrong tap costs 3 seconds.",
+    "Press **Done** when finished. Finding all giveaways adds 2 points per second left.",
+    "If a message is genuine, press **Looks fine** for 20 points plus a time bonus. After each, review what you missed."
+   ],
+   "tip": "Start with the sender address and link targets; they give away most scams.",
+   "terms": [
+    {
+     "t": "Phishing",
+     "d": "A fake message designed to trick you into giving away passwords, card numbers or money."
+    },
+    {
+     "t": "Domain",
+     "d": "The main part of a web or email address, such as example.com, showing who really owns it."
+    },
+    {
+     "t": "Spoofing",
+     "d": "Faking the sender's name or address so a message seems to come from someone you trust."
+    }
+   ]
+  },
+  "logicrush": {
+   "what": "A fast arcade game where logic gates fall down a lane and you flip their inputs to light the output before they land. It trains instant recall of how logic gates behave.",
+   "how": [
+    "Tap a gate's input bits, or use **Flip A** and **Flip B** for the lowest gate. Keys 1/2, A/S or arrows work too; P pauses.",
+    "A gate is solved when its lamp lights (output 1). Solving it higher up scores more.",
+    "A gate that lands unsolved costs one of your three lives. The game ends when all are gone.",
+    "Solve with the fewest flips to build a combo, which multiplies points up to ×5. New gate types join every five solves."
+   ],
+   "tip": "Read the truth table shown when a new gate appears; it explains exactly when it lights.",
+   "terms": [
+    {
+     "t": "Logic gate",
+     "d": "A tiny circuit that turns inputs of 0 or 1 into an output by a fixed rule."
+    },
+    {
+     "t": "AND gate",
+     "d": "Lights only when both inputs are 1."
+    },
+    {
+     "t": "OR gate",
+     "d": "Lights when at least one input is 1."
+    },
+    {
+     "t": "XOR gate",
+     "d": "Lights when the two inputs differ."
+    },
+    {
+     "t": "NOT gate",
+     "d": "Flips its single input. It lights when the input is 0."
+    },
+    {
+     "t": "NAND and NOR",
+     "d": "AND or OR followed by NOT. NAND lights unless both inputs are 1; NOR lights only when both are 0."
+    }
+   ]
+  },
+  "connections": {
+   "what": "A daily word puzzle. Sixteen terms from across the fields hide four groups of four that share something. It trains spotting links between ideas.",
+   "how": [
+    "Tap four terms you think belong together, then press **Submit**. **Deselect** clears; **Shuffle** rearranges the tiles.",
+    "A right group is revealed with its theme. If three of your four were right, you see \"One away\".",
+    "You can make four mistakes. Find all four groups before then to win.",
+    "Groups are colour-coded from easiest (yellow) to hardest (purple). A new grid arrives every day."
+   ],
+   "tip": "Some terms seem to fit several groups; solve the group you are surest of first to narrow the rest.",
+   "terms": []
+  },
+  "timeline-drop": {
+   "what": "A daily ordering game. You put five moments from history in order, earliest at the top. It trains your sense of when things happened.",
+   "how": [
+    "Drag events up or down, or use the arrow buttons. On a keyboard, press Space to pick up, arrows to move, Space to drop.",
+    "Put the earliest event at the top and the latest at the bottom, then press **Lock in**.",
+    "Each event scores by how close it lands to its true place: 20 if exact, 12 if one off, 6 if two off.",
+    "The daily set scores out of 100. Practice rounds are open whenever you like."
+   ],
+   "tip": "Place the one or two events you are surest of first, then fit the others around them.",
+   "terms": []
+  },
+  "crossword": {
+   "what": "A weekly crossword built from terms you met the week before, with clues taken from the app's own content. It trains vocabulary and recall of what you have studied.",
+   "how": [
+    "Tap a square or a clue to start, then type letters. Enter or Space switches between across and down; Tab jumps to the next word.",
+    "Press **Check** to see how many letters are wrong.",
+    "Stuck? Use **Reveal letter**, **Reveal word** or **Reveal all**, though reveals mark the puzzle as helped.",
+    "Fill the whole grid correctly to finish. A solve with no reveals sets your best time. A new grid arrives every Monday."
+   ],
+   "tip": "Fill in the answers you are sure of first; their crossing letters make the harder clues much easier.",
+   "terms": [
+    {
+     "t": "Across and down",
+     "d": "The two directions answers run in a crossword: left to right, and top to bottom."
+    }
+   ]
+  },
+  "boss": {
+   "what": "A ten-question finale at the end of each track, built from that track's own questions and flashcards. It tests whether what you learned has stuck.",
+   "how": [
+    "Finish 80% of a track to fight for a trophy; practice rounds are open any time.",
+    "Questions mix multiple choice, true or false and typing the term. Number keys pick options.",
+    "Each right answer hits the boss; 7 hits wins. Each wrong answer costs one of your 4 hearts.",
+    "You get two real tries a day. Your best is recorded by hearts left."
+   ],
+   "tip": "Do a practice round first; nothing is lost, and it shows which days of the track to revise.",
+   "terms": []
+  },
+  "incident": {
+   "what": "A decision game based on real technology disasters. You play the person in charge during the outage, reading live updates and making calls. It trains calm judgement under pressure.",
+   "how": [
+    "Press **Take command**. Read the feed of dashboards, logs and chat at each step.",
+    "Choose one action from the options, by tap or number key. Press H or **What's going on here?** for a hint.",
+    "Each call moves three meters: time to recovery, impact and trust. Read the result and why, then press **Next**.",
+    "At the end, compare your calls with the real responders'. You score out of 100, mostly for the quality of your calls."
+   ],
+   "tip": "Find out what changed recently before acting; rolling back a recent change is often the safest first move.",
+   "terms": [
+    {
+     "t": "Incident",
+     "d": "An unplanned outage or failure that harms a service and needs an urgent response."
+    },
+    {
+     "t": "Incident commander",
+     "d": "The person who coordinates the response, makes the calls and keeps everyone informed."
+    },
+    {
+     "t": "Rollback",
+     "d": "Undoing a recent change by going back to the last version that worked."
+    },
+    {
+     "t": "Failover",
+     "d": "Switching to a backup system when the main one fails."
+    },
+    {
+     "t": "Time to recovery",
+     "d": "How long it takes to get the service working again."
+    }
+   ]
+  }
+ }
+}

@@ -11,9 +11,52 @@
     "This toy is a simplified model with round-number settings, so treat it as a sketch, not a prediction. Real bodies differ: genes, age, health conditions and medicines all change the picture, and teenagers and young adults naturally tend to run later. If you have ongoing trouble sleeping or staying awake, talk to a doctor. The robust lessons are simple: keep a consistent wake time, get outside in the morning, keep caffeine to the first half of the day, dim the evening and protect enough hours in bed."
   ],
   "cards": [
-    { "front": "What are the two processes behind sleepiness?", "back": "Sleep pressure (adenosine builds while you are awake and clears during sleep) and the circadian clock (a roughly 24-hour rhythm set mainly by light)." },
-    { "front": "Why does morning daylight help early risers?", "back": "Light soon after waking shifts the body clock earlier, so melatonin rises earlier at night and mornings feel easier." },
-    { "front": "Why can caffeine at 4 pm affect sleep at midnight?", "back": "Its half-life is roughly three to seven hours in adults, so a good fraction is still active at bedtime." },
-    { "front": "What is sleep inertia?", "back": "The grogginess right after waking, which can last from minutes to around an hour. Waking just before an exam means sitting it groggy." }
-  ]
+    {
+      "front": "What are the two processes behind sleepiness?",
+      "back": "Sleep pressure (adenosine builds while you are awake and clears during sleep) and the circadian clock (a roughly 24-hour rhythm set mainly by light)."
+    },
+    {
+      "front": "Why does morning daylight help early risers?",
+      "back": "Light soon after waking shifts the body clock earlier, so melatonin rises earlier at night and mornings feel easier."
+    },
+    {
+      "front": "Why can caffeine at 4 pm affect sleep at midnight?",
+      "back": "Its half-life is roughly three to seven hours in adults, so a good fraction is still active at bedtime."
+    },
+    {
+      "front": "What is sleep inertia?",
+      "back": "The grogginess right after waking, which can last from minutes to around an hour. Waking just before an exam means sitting it groggy."
+    }
+  ],
+  "intro": {
+    "what": "How alert you feel depends on two things: how long you have been awake, and your body clock. This lab models both, so you can plan a day where you are sharp for an 8 am exam and still sleep well. It is a simplified model, not medical advice.",
+    "how": [
+      "Watch the 24-hour chart of alertness and sleep pressure as you change things.",
+      "Move the **Wake up** and **Go to bed** sliders, then choose morning daylight, coffee times, evening screens and exercise.",
+      "Tap a coffee time to add or remove a cup. Watch how long caffeine lingers towards bedtime.",
+      "Turn all four checks green: sharp at 8:00, 7+ hours in bed, little caffeine at bedtime, and bedtime after melatonin rises."
+    ],
+    "terms": [
+      {
+        "t": "Circadian rhythm",
+        "d": "Your body's roughly 24-hour clock, which makes you more alert at some times of day than others."
+      },
+      {
+        "t": "Sleep pressure",
+        "d": "The growing urge to sleep that builds the longer you are awake and drains while you sleep."
+      },
+      {
+        "t": "Melatonin",
+        "d": "A hormone that rises in the evening and signals night to your body. Bright light, including screens, delays it."
+      },
+      {
+        "t": "Caffeine half-life",
+        "d": "The time for half the caffeine to leave your body, several hours. An evening cup is still working at midnight."
+      },
+      {
+        "t": "Alertness",
+        "d": "How awake and sharp you feel. Here it is a score, and 65 or more counts as sharp."
+      }
+    ]
+  }
 }

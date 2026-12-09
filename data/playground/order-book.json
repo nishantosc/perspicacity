@@ -11,8 +11,61 @@
     "Market makers stand on both sides, buying on the bid and selling on the ask, and earn the spread on each round trip. The danger is holding a pile of shares when the price moves against them, so they lean their quotes to keep their position small. Today most market making is done by computer programs reacting in microseconds, but the job is the one you just tried."
   ],
   "cards": [
-    { "front": "What is the bid-ask spread?", "back": "The gap between the highest price a buyer is offering and the lowest price a seller will accept." },
-    { "front": "What is the difference between a limit order and a market order?", "back": "A limit order sets a price and waits in the book; a market order trades right away at the best prices available." },
-    { "front": "How does a market maker make money, and what is the risk?", "back": "By buying on the bid and selling on the ask to earn the spread. The risk is holding inventory when the price moves against them." }
-  ]
+    {
+      "front": "What is the bid-ask spread?",
+      "back": "The gap between the highest price a buyer is offering and the lowest price a seller will accept."
+    },
+    {
+      "front": "What is the difference between a limit order and a market order?",
+      "back": "A limit order sets a price and waits in the book; a market order trades right away at the best prices available."
+    },
+    {
+      "front": "How does a market maker make money, and what is the risk?",
+      "back": "By buying on the bid and selling on the ask to earn the spread. The risk is holding inventory when the price moves against them."
+    }
+  ],
+  "intro": {
+    "what": "A stock exchange is a big list of people wanting to buy and sell, each naming a price. You join a simulated market, trade against computer traders, and try to make a profit. Think of a market stall where everyone shouts offers at once.",
+    "how": [
+      "Pick a mission at the top: **Bargain hunter**, **Market maker** or **Free play**.",
+      "Read the ladder: red rows are sellers' asking prices, green rows are buyers' bids. Tap a row to use its price.",
+      "Choose **Buy** or **Sell**, **Limit** or **Market**, a size (10, 50, 100), adjust the price with - and +, then press **Place**.",
+      "Watch your position, average price and profit at the top. Waiting orders can be cancelled; **Pause market** stops the action.",
+      "Win Bargain hunter by buying 100 shares below 101.00 on average, or Market maker by trading 300 shares in 60 seconds without a loss."
+    ],
+    "terms": [
+      {
+        "t": "Order book",
+        "d": "The live list of all waiting offers to buy and sell a share, sorted by price."
+      },
+      {
+        "t": "Bid and ask",
+        "d": "The bid is the highest price a buyer will pay. The ask is the lowest price a seller will accept."
+      },
+      {
+        "t": "Spread",
+        "d": "The gap between the best bid and the best ask. Market makers earn money by capturing it."
+      },
+      {
+        "t": "Limit order",
+        "d": "An order to trade only at your chosen price or better. If nobody matches it, it waits in the book."
+      },
+      {
+        "t": "Market order",
+        "d": "An order to trade right now at whatever prices are available. Big ones can eat through several price levels."
+      },
+      {
+        "t": "Market maker",
+        "d": "A trader who keeps offers on both sides, buying a little lower and selling a little higher."
+      },
+      {
+        "t": "Position",
+        "d": "How many shares you currently hold. A big position loses a lot if the price moves against you."
+      },
+      {
+        "t": "Slippage",
+        "d": "The difference between the price you expected and the average price you actually got."
+      }
+    ]
+  }
 }

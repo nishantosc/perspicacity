@@ -11,8 +11,57 @@
     "The challenge showed the deep idea: predictable data compresses, random data does not. A message that is mostly one letter shrinks enormously, while a sentence that uses every letter once barely shrinks at all. Huffman coding still runs inside everyday formats such as ZIP, gzip, PNG and JPEG, usually after another step that first finds repeated chunks to squeeze."
   ],
   "cards": [
-    { "front": "How does Huffman coding build its tree?", "back": "Start with one leaf per symbol weighted by how often it appears, then repeatedly merge the two lightest trees until one is left." },
-    { "front": "Why can Huffman codes be decoded without separators?", "back": "Every symbol is a leaf, so no code is the beginning of another one (a prefix code). Reading bits down the tree always ends at exactly one symbol." },
-    { "front": "Which messages compress well?", "back": "Predictable ones, where a few symbols dominate. Random-looking data, with every symbol about equally likely, hardly compresses at all." }
-  ]
+    {
+      "front": "How does Huffman coding build its tree?",
+      "back": "Start with one leaf per symbol weighted by how often it appears, then repeatedly merge the two lightest trees until one is left."
+    },
+    {
+      "front": "Why can Huffman codes be decoded without separators?",
+      "back": "Every symbol is a leaf, so no code is the beginning of another one (a prefix code). Reading bits down the tree always ends at exactly one symbol."
+    },
+    {
+      "front": "Which messages compress well?",
+      "back": "Predictable ones, where a few symbols dominate. Random-looking data, with every symbol about equally likely, hardly compresses at all."
+    }
+  ],
+  "intro": {
+    "what": "Normal text spends the same 8 bits on every letter, common or rare. Huffman coding saves space by giving short codes to common letters and longer codes to rare ones, a bit like Morse code giving E a single dot. It still runs inside everyday formats such as ZIP, PNG and JPEG.",
+    "how": [
+      "Type a message in **Message to compress**, or pick one of the sample messages.",
+      "Tap **Merge the two rarest** to glue the two lightest groups in the **Queue (rarest first)** into one. Watch the tree grow.",
+      "Tap **Build the rest** to finish, then read each letter's code from the top of the tree: left is 0, right is 1.",
+      "Compare bits as ASCII with bits with Huffman. **Start over** resets.",
+      "Finish by doing 3 merges yourself, saving 40% on a 20+ character message, and saving 70% with at least 3 different symbols."
+    ],
+    "terms": [
+      {
+        "t": "Bit",
+        "d": "A single 0 or 1, the smallest unit of computer data."
+      },
+      {
+        "t": "ASCII",
+        "d": "A standard way to store text that uses 8 bits for every character, whatever the character is."
+      },
+      {
+        "t": "Compression",
+        "d": "Storing the same information in fewer bits. Huffman coding loses nothing: the original comes back exactly."
+      },
+      {
+        "t": "Huffman tree",
+        "d": "A branching diagram built by repeatedly joining the two rarest groups. Each letter ends at a leaf, and its path from the top gives its code."
+      },
+      {
+        "t": "Leaf and node",
+        "d": "A leaf is an end point of the tree holding one symbol. A node is a joining point whose weight is the total count below it."
+      },
+      {
+        "t": "Prefix code",
+        "d": "A set of codes where no code is the start of another, so a stream of bits can be decoded without any separators."
+      },
+      {
+        "t": "Entropy",
+        "d": "Claude Shannon's measure of how unpredictable a message is. It sets the lowest average number of bits per symbol any code can reach."
+      }
+    ]
+  }
 }

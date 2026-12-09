@@ -11,13 +11,34 @@
     "6 May 2010 was already a nervous day. The European debt crisis was in the news, worries about Greece were rising, and by 2:30 in the afternoon the Dow Jones index was down about 2.5 percent. Buy orders in a key futures contract, the E-Mini S&P 500, had already fallen by more than half since the morning."
   ],
   "timeline": [
-    { "t": "Morning", "text": "Markets open to unsettling news about European debt. Volatility climbs through the day." },
-    { "t": "14:32", "text": "A large mutual fund company starts an automated program to sell 75,000 E-Mini contracts, worth about $4.1 billion, as a hedge." },
-    { "t": "14:41 to 14:45:27", "text": "E-Mini prices fall more than 5 percent in about four and a half minutes." },
-    { "t": "14:45:13 to 14:45:27", "text": "In 14 seconds, HFTs trade over 27,000 contracts among themselves while buying only about 200 more, net." },
-    { "t": "14:45:28", "text": "The Chicago Mercantile Exchange's automatic safety logic pauses E-Mini trading for five seconds. When trading resumes, prices start to recover." },
-    { "t": "14:45 to 15:00", "text": "Chaos spreads to individual stocks. Some trade at a penny, others at $100,000. Accenture drops from about $40 to one cent in seconds." },
-    { "t": "About 15:00", "text": "Most prices return to normal. After the close, exchanges cancel trades executed more than 60 percent away from earlier prices." }
+    {
+      "t": "Morning",
+      "text": "Markets open to unsettling news about European debt. Volatility climbs through the day."
+    },
+    {
+      "t": "14:32",
+      "text": "A large mutual fund company starts an automated program to sell 75,000 E-Mini contracts, worth about $4.1 billion, as a hedge."
+    },
+    {
+      "t": "14:41 to 14:45:27",
+      "text": "E-Mini prices fall more than 5 percent in about four and a half minutes."
+    },
+    {
+      "t": "14:45:13 to 14:45:27",
+      "text": "In 14 seconds, HFTs trade over 27,000 contracts among themselves while buying only about 200 more, net."
+    },
+    {
+      "t": "14:45:28",
+      "text": "The Chicago Mercantile Exchange's automatic safety logic pauses E-Mini trading for five seconds. When trading resumes, prices start to recover."
+    },
+    {
+      "t": "14:45 to 15:00",
+      "text": "Chaos spreads to individual stocks. Some trade at a penny, others at $100,000. Accenture drops from about $40 to one cent in seconds."
+    },
+    {
+      "t": "About 15:00",
+      "text": "Most prices return to normal. After the close, exchanges cancel trades executed more than 60 percent away from earlier prices."
+    }
   ],
   "clues": [
     "The seller's algorithm was told to sell at 9 percent of the market's recent trading volume, paying no attention to price or time.",
@@ -28,10 +49,26 @@
   ],
   "question": "What best explains the Flash Crash, according to the official SEC and CFTC report?",
   "options": [
-    { "text": "A trader typed an extra zero and sold far more than intended", "correct": false, "feedback": "The investigation found the large sell order was deliberate; the problem was how it was executed." },
-    { "text": "A big automated sell order hit an already thin market, buyers vanished, and machines passed the selling pressure around until prices collapsed", "correct": true, "feedback": "Right: the regulators described a liquidity crisis, a volume-chasing sell algorithm feeding on hot-potato trading in a stressed market." },
-    { "text": "Hackers broke into the exchanges and placed fake orders", "correct": false, "feedback": "The investigation traced the trading to real market participants and their algorithms, not intruders." },
-    { "text": "A single fraudster caused the whole crash on his own", "correct": false, "feedback": "A trader was later convicted of spoofing, but even then the debate was about how much he contributed, not whether he alone caused it." }
+    {
+      "text": "A trader typed an extra zero and sold far more than intended",
+      "correct": false,
+      "feedback": "The investigation found the large sell order was deliberate; the problem was how it was executed."
+    },
+    {
+      "text": "A big automated sell order hit an already thin market, buyers vanished, and machines passed the selling pressure around until prices collapsed",
+      "correct": true,
+      "feedback": "Right: the regulators described a liquidity crisis, a volume-chasing sell algorithm feeding on hot-potato trading in a stressed market."
+    },
+    {
+      "text": "Hackers broke into the exchanges and placed fake orders",
+      "correct": false,
+      "feedback": "The investigation traced the trading to real market participants and their algorithms, not intruders."
+    },
+    {
+      "text": "A single fraudster caused the whole crash on his own",
+      "correct": false,
+      "feedback": "A trader was later convicted of spoofing, but even then the debate was about how much he contributed, not whether he alone caused it."
+    }
   ],
   "reveal": [
     "The joint report by the staffs of the SEC and CFTC described the crash as a liquidity crisis. At 14:32, with markets already stressed, a large fundamental seller (a mutual fund complex) began selling 75,000 E-Mini contracts with an algorithm that targeted 9 percent of trading volume but ignored price and time. HFTs and other buyers initially absorbed the selling, then began quickly reselling to each other. This hot-potato trading pumped up volume, and since the algorithm chased volume, it sold even faster.",
@@ -47,18 +84,180 @@
   ],
   "impact": "About $1 trillion in market value briefly vanished; over 20,000 trades in more than 300 securities were cancelled.",
   "sources": [
-    { "title": "CFTC and SEC staff, Findings Regarding the Market Events of May 6, 2010 (September 2010)", "url": "https://www.sec.gov/news/studies/2010/marketevents-report.pdf" },
-    { "title": "CFTC press release 7480-16 on Navinder Sarao (November 2016)", "url": "https://www.cftc.gov/node/108826" },
-    { "title": "2010 flash crash, Wikipedia", "url": "https://en.wikipedia.org/wiki/2010_flash_crash" }
+    {
+      "title": "CFTC and SEC staff, Findings Regarding the Market Events of May 6, 2010 (September 2010)",
+      "url": "https://www.sec.gov/news/studies/2010/marketevents-report.pdf"
+    },
+    {
+      "title": "CFTC press release 7480-16 on Navinder Sarao (November 2016)",
+      "url": "https://www.cftc.gov/node/108826"
+    },
+    {
+      "title": "2010 flash crash, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2010_flash_crash"
+    }
   ],
   "recall": [
-    { "q": "What was dangerous about how the big sell order was executed?", "options": ["It was sent by fax", "It was split across many countries", "It targeted a share of volume while ignoring price and time", "It was placed after the market closed"], "answer": 2, "why": "As volume rose in the panic, the algorithm sold faster, regardless of how low prices went." },
-    { "q": "What is 'hot potato' trading?", "options": ["Fast traders passing the same contracts back and forth without anyone wanting to hold them", "Trading during a heatwave", "Selling stocks before earnings", "Buying the most popular stocks"], "answer": 0, "why": "It created lots of volume but little real buying interest." },
-    { "q": "How did stocks end up trading at a penny?", "options": ["Companies went bankrupt", "Order books emptied, leaving only placeholder stub quotes for orders to hit", "Exchanges set prices to a penny on purpose", "A typo in a stock symbol"], "answer": 1, "why": "With real buyers gone, market orders filled at the only bids left, which were absurdly low." }
+    {
+      "q": "What was dangerous about how the big sell order was executed?",
+      "options": [
+        "It was sent by fax",
+        "It was split across many countries",
+        "It targeted a share of volume while ignoring price and time",
+        "It was placed after the market closed"
+      ],
+      "answer": 2,
+      "why": "As volume rose in the panic, the algorithm sold faster, regardless of how low prices went."
+    },
+    {
+      "q": "What is 'hot potato' trading?",
+      "options": [
+        "Fast traders passing the same contracts back and forth without anyone wanting to hold them",
+        "Trading during a heatwave",
+        "Selling stocks before earnings",
+        "Buying the most popular stocks"
+      ],
+      "answer": 0,
+      "why": "It created lots of volume but little real buying interest."
+    },
+    {
+      "q": "How did stocks end up trading at a penny?",
+      "options": [
+        "Companies went bankrupt",
+        "Order books emptied, leaving only placeholder stub quotes for orders to hit",
+        "Exchanges set prices to a penny on purpose",
+        "A typo in a stock symbol"
+      ],
+      "answer": 1,
+      "why": "With real buyers gone, market orders filled at the only bids left, which were absurdly low."
+    }
   ],
   "cards": [
-    { "front": "What is market liquidity?", "back": "How much buying and selling interest is ready and waiting. When liquidity vanishes, even ordinary orders can move prices wildly." },
-    { "front": "What is a circuit breaker in a stock market?", "back": "An automatic pause in trading when prices move too far too fast. After the Flash Crash, the SEC added them for individual stocks." },
-    { "front": "What is spoofing?", "back": "Placing orders you intend to cancel, to trick others about supply or demand. It is illegal in US markets." }
+    {
+      "front": "What is market liquidity?",
+      "back": "How much buying and selling interest is ready and waiting. When liquidity vanishes, even ordinary orders can move prices wildly."
+    },
+    {
+      "front": "What is a circuit breaker in a stock market?",
+      "back": "An automatic pause in trading when prices move too far too fast. After the Flash Crash, the SEC added them for individual stocks."
+    },
+    {
+      "front": "What is spoofing?",
+      "back": "Placing orders you intend to cancel, to trick others about supply or demand. It is illegal in US markets."
+    }
+  ],
+  "plain": "Today most buying and selling of shares is done by computers trading with other computers in fractions of a second. On a nervous afternoon in May 2010, US share prices suddenly plunged, with some well-known companies briefly trading for a penny, and then bounced back within about twenty minutes. Some people who sold in those minutes got absurd prices, and at first nobody could say why it happened.",
+  "terms": [
+    {
+      "t": "order books",
+      "d": "The electronic lists of all waiting offers to buy and sell something at each price. When they are thin, a modest order can move prices a long way.",
+      "also": [
+        "order book",
+        "books"
+      ]
+    },
+    {
+      "t": "microseconds",
+      "d": "Millionths of a second. Computers match buy and sell orders this fast."
+    },
+    {
+      "t": "high-frequency traders",
+      "d": "Firms whose computer programs buy and sell extremely quickly and rarely hold anything for long. They traded heavily with each other during the crash.",
+      "also": [
+        "HFTs",
+        "high-frequency trading"
+      ]
+    },
+    {
+      "t": "algorithms",
+      "d": "Sets of step-by-step instructions a computer follows. In trading, they decide automatically when and how much to buy or sell.",
+      "also": [
+        "algorithm"
+      ]
+    },
+    {
+      "t": "liquidity",
+      "d": "How much real buying and selling interest is waiting in the market. When it dries up, prices can fall a long way on small orders."
+    },
+    {
+      "t": "European debt crisis",
+      "d": "The 2010 fear that some European governments, Greece above all, could not repay their debts. It made markets nervous that day."
+    },
+    {
+      "t": "Dow Jones",
+      "d": "A widely watched index of 30 large US companies' share prices, used as a rough gauge of the market. It fell about 1,000 points at its worst.",
+      "also": [
+        "Dow"
+      ]
+    },
+    {
+      "t": "futures contract",
+      "d": "An agreement to buy or sell something at a set price on a future date. Traders use them to bet on, or protect against, market moves.",
+      "also": [
+        "futures",
+        "contracts"
+      ]
+    },
+    {
+      "t": "E-Mini S&P 500",
+      "d": "A popular futures contract that tracks the S&P 500, an index of 500 large US companies. The crash began here.",
+      "also": [
+        "E-Mini"
+      ]
+    },
+    {
+      "t": "volatility",
+      "d": "How sharply and quickly prices swing up and down. It was rising all day."
+    },
+    {
+      "t": "mutual fund",
+      "d": "A company that pools many investors' money and invests it. A big one started the large automated sale.",
+      "also": [
+        "mutual fund complex"
+      ]
+    },
+    {
+      "t": "hedge",
+      "d": "A trade made to protect against losses elsewhere, like insurance. The big sale was meant as one."
+    },
+    {
+      "t": "volume",
+      "d": "How much is traded in a period. The seller's program sold faster as volume rose, even though much of that volume was traders passing contracts back and forth."
+    },
+    {
+      "t": "Chicago Mercantile Exchange",
+      "d": "The exchange in Chicago where the E-Mini trades. Its automatic safety logic paused trading for five seconds."
+    },
+    {
+      "t": "market makers",
+      "d": "Firms that always offer to both buy and sell, keeping trading smooth. Many of their systems paused when prices moved too fast.",
+      "also": [
+        "market maker"
+      ]
+    },
+    {
+      "t": "stub quotes",
+      "d": "Placeholder offers set at absurd prices, such as a penny, never meant to be used. With real offers gone, some trades filled against them."
+    },
+    {
+      "t": "stop-loss orders",
+      "d": "Instructions to sell automatically if a price falls to a set level, meant to limit losses. In the crash they triggered sales at ridiculous prices."
+    },
+    {
+      "t": "SEC",
+      "d": "The US Securities and Exchange Commission, which regulates the stock market."
+    },
+    {
+      "t": "CFTC",
+      "d": "The US Commodity Futures Trading Commission, which regulates futures markets. It wrote the official report with the SEC."
+    },
+    {
+      "t": "spoofing",
+      "d": "Placing large orders you plan to cancel, to trick others about demand and move prices. Navinder Sarao later pleaded guilty to it."
+    },
+    {
+      "t": "circuit breakers",
+      "d": "Rules that pause trading automatically when prices move too far too fast, giving people and machines time to recover."
+    }
   ]
 }

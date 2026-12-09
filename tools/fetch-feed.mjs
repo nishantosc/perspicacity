@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cleanFeedText, clipSentences, hnNote, stripHtml } from '../js/clean.js';
+import { cleanFeedText, clipSentences, hnNote, stripHtml, videoSkip, videoTitle, channelName } from '../js/clean.js';
 
 const data = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 const libDir = join(data, 'library');
@@ -58,14 +58,18 @@ for (const c of (process.env.RSS_ONLY ? [] : channels)) {
     let n = 0;
     for (const e of entries) {
       const id = e.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1];
-      const title = decode(e.match(/<title>([^<]*)<\/title>/)?.[1] || '');
+      const title = videoTitle(decode(e.match(/<title>([^<]*)<\/title>/)?.[1] || ''), c.title);
       const published = e.match(/<published>([^<]+)<\/published>/)?.[1];
       if (!id || !published || Date.parse(published) < cutoff) continue;
-      if (/#shorts/i.test(title)) continue;
+      if (/#shorts/i.test(e)) continue;
+      const pre = videoSkip({ title, source: c.title, mins: 1 });
+      if (pre) { console.log(`skip ${title}: ${pre}`); continue; }
       const seconds = await videoSeconds(id);
+      const why = videoSkip({ title, source: c.title, mins: seconds ? Math.round(seconds / 60) : 0 });
+      if (why) { console.log(`skip ${title}: ${why}`); continue; }
       if (!seconds && looksLong(title)) { console.log(`skip ${title}: length unknown and the title looks long-form`); continue; }
       if (seconds && seconds > MAX_VIDEO_SECONDS) { console.log(`skip ${title}: ${Math.ceil(seconds / 60)} min (over 30)`); continue; }
-      items.push({ id, field: c.field, source: c.title, title, url: `https://www.youtube.com/watch?v=${id}`, published, mins: seconds ? Math.max(1, Math.round(seconds / 60)) : 0, unverified: !seconds });
+      items.push({ id, field: c.field, source: channelName(c.title), about: c.why || '', title, url: `https://www.youtube.com/watch?v=${id}`, published, mins: seconds ? Math.max(1, Math.round(seconds / 60)) : 0, unverified: !seconds });
       if (++n >= PER_CHANNEL) break;
     }
   } catch (err) { console.warn(`skip ${c.title}: ${err.message}`); }

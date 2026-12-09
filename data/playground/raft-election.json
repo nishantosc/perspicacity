@@ -23,5 +23,45 @@
       "front": "Why can't a Raft cluster end up with two leaders in one term?",
       "back": "Each server votes once per term and any two majorities overlap, so two candidates can't both collect a majority."
     }
-  ]
+  ],
+  "intro": {
+    "what": "Big online services run on groups of computers that must agree on who is in charge, even when some crash. Raft is a widely used method for this. Here you watch five servers elect a leader, then try to break them.",
+    "how": [
+      "Watch the five servers in a ring. Whoever's timer runs out first asks for votes; a majority makes it leader.",
+      "Choose **Tap = crash / restart** or **Tap = cut off from network**, then tap servers. **Slow motion** helps you follow.",
+      "Crash the leader and watch a new one take over in a higher term.",
+      "Break the cluster so no leader can be elected, then heal it with restarts or **Heal everything**.",
+      "Complete all four missions to finish."
+    ],
+    "terms": [
+      {
+        "t": "Cluster",
+        "d": "A group of computers working together as one system, so it keeps running if one fails."
+      },
+      {
+        "t": "Leader",
+        "d": "The one server that accepts changes and tells the others. Raft allows at most one leader at a time."
+      },
+      {
+        "t": "Heartbeat",
+        "d": "A regular \"I'm still here\" message from the leader. If it stops, followers start an election."
+      },
+      {
+        "t": "Election timeout",
+        "d": "How long a server waits without a heartbeat before running for leader. Timers are random so ties are rare."
+      },
+      {
+        "t": "Majority (quorum)",
+        "d": "More than half the servers, here 3 of 5. A leader needs a majority's votes, so two leaders can never coexist."
+      },
+      {
+        "t": "Term",
+        "d": "A numbered period of leadership. Each new election starts a higher term."
+      },
+      {
+        "t": "Network partition",
+        "d": "When cables or links fail and the servers split into groups that cannot talk to each other."
+      }
+    ]
+  }
 }

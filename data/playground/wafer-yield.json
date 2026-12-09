@@ -11,8 +11,57 @@
     "Chiplets are the modern answer. Instead of one huge die, a product is split into several smaller ones that are each tested, then joined in one package. Only known good dies are used, so a defect wastes a small piece instead of the whole thing. Splitting has costs too, extra circuitry to link the pieces and more assembly, so there is a best number of pieces, and it depends on how dirty the process is. AMD's Ryzen and EPYC processors, Apple's biggest M-series chips and many AI accelerators are built this way."
   ],
   "cards": [
-    { "front": "What is wafer yield?", "back": "The share of dies on a wafer that work. Random defects kill dies, and bigger dies are more likely to catch one." },
-    { "front": "Why do big chips cost disproportionately more?", "back": "Fewer fit on a wafer, more area is wasted at the round edge, and each one is more likely to contain a defect." },
-    { "front": "Why chiplets?", "back": "Several small dies, each tested before assembly, yield far better than one huge die, and each piece can use the process that suits it." }
-  ]
+    {
+      "front": "What is wafer yield?",
+      "back": "The share of dies on a wafer that work. Random defects kill dies, and bigger dies are more likely to catch one."
+    },
+    {
+      "front": "Why do big chips cost disproportionately more?",
+      "back": "Fewer fit on a wafer, more area is wasted at the round edge, and each one is more likely to contain a defect."
+    },
+    {
+      "front": "Why chiplets?",
+      "back": "Several small dies, each tested before assembly, yield far better than one huge die, and each piece can use the process that suits it."
+    }
+  ],
+  "intro": {
+    "what": "Chips are printed many at a time on round silicon discs called wafers, and one speck of dust can ruin a chip. This lab shows why giant chips cost far more than their size suggests, and why makers now build them from smaller pieces.",
+    "how": [
+      "Pick a mission button at the top and read its brief.",
+      "Press **Run a wafer**. Red dots are defects; any die with one is dead. Read the yield and cost per processor.",
+      "Mission 1 is a small phone chip; Mission 2 a giant 800 mm² chip. Compare their yields.",
+      "Missions 3 and 4: choose a number of **Chiplets** and run again. Beat the giant chip's cost by 25%, then find the cheapest split.",
+      "Completing all four missions finishes the lab."
+    ],
+    "terms": [
+      {
+        "t": "Wafer",
+        "d": "A thin, round slice of very pure silicon on which many chips are made at once."
+      },
+      {
+        "t": "Die",
+        "d": "One rectangular chip cut from a wafer, before it is packaged."
+      },
+      {
+        "t": "Defect",
+        "d": "A speck of dust or flaw in the crystal. Landing anywhere on a die usually kills it."
+      },
+      {
+        "t": "Yield",
+        "d": "The share of dies on a wafer that work. Bigger dies have lower yield because they catch more defects."
+      },
+      {
+        "t": "Chiplet",
+        "d": "A small die that is combined with others in one package to act as a single large processor."
+      },
+      {
+        "t": "Process node",
+        "d": "A generation of chip-making technology. New nodes make smaller parts but start with more defects."
+      },
+      {
+        "t": "mm²",
+        "d": "Square millimetres, the unit for chip area. 800 mm² is about the largest a machine can print in one go."
+      }
+    ]
+  }
 }

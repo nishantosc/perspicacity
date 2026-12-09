@@ -11,13 +11,34 @@
     "Because so many large sites share the same CDN, the network is a kind of hidden common ground for the web. When it works, nobody notices it is there."
   ],
   "timeline": [
-    { "t": "12 May", "text": "Fastly begins deploying new software across its network. Hidden inside it is a bug that only certain conditions will trigger." },
-    { "t": "8 Jun, 09:47 UTC", "text": "A customer pushes a valid configuration change. Within moments, about 85 percent of Fastly's network starts returning errors." },
-    { "t": "09:48", "text": "Fastly's monitoring detects the global disruption, about a minute after it begins." },
-    { "t": "09:58", "text": "Fastly posts on its status page." },
-    { "t": "10:27", "text": "Engineers identify the customer configuration that triggered the problem." },
-    { "t": "10:36", "text": "After the configuration is disabled, services begin to recover. Within 49 minutes of the start, 95 percent of the network is operating normally." },
-    { "t": "17:25", "text": "Fastly begins deploying a permanent fix for the bug." }
+    {
+      "t": "12 May",
+      "text": "Fastly begins deploying new software across its network. Hidden inside it is a bug that only certain conditions will trigger."
+    },
+    {
+      "t": "8 Jun, 09:47 UTC",
+      "text": "A customer pushes a valid configuration change. Within moments, about 85 percent of Fastly's network starts returning errors."
+    },
+    {
+      "t": "09:48",
+      "text": "Fastly's monitoring detects the global disruption, about a minute after it begins."
+    },
+    {
+      "t": "09:58",
+      "text": "Fastly posts on its status page."
+    },
+    {
+      "t": "10:27",
+      "text": "Engineers identify the customer configuration that triggered the problem."
+    },
+    {
+      "t": "10:36",
+      "text": "After the configuration is disabled, services begin to recover. Within 49 minutes of the start, 95 percent of the network is operating normally."
+    },
+    {
+      "t": "17:25",
+      "text": "Fastly begins deploying a permanent fix for the bug."
+    }
   ],
   "clues": [
     "The customer did nothing wrong: the setting they changed was allowed and correctly formed.",
@@ -28,10 +49,26 @@
   ],
   "question": "What took down so much of Fastly's network at once?",
   "options": [
-    { "text": "A large cyberattack targeted Fastly's servers", "correct": false, "feedback": "Fastly said the cause was a software bug triggered by a customer's valid change, not an attack." },
-    { "text": "A customer uploaded an invalid configuration that should have been rejected", "correct": false, "feedback": "The configuration was valid; the fault was in Fastly's software, which mishandled it." },
-    { "text": "A latent software bug, deployed weeks earlier, was triggered by one customer's valid configuration change", "correct": true, "feedback": "Right: a hidden bug waited until a specific, legitimate setting set it off across the network." },
-    { "text": "A major data centre lost power", "correct": false, "feedback": "A single site going down would not make 85 percent of a global network fail within moments." }
+    {
+      "text": "A large cyberattack targeted Fastly's servers",
+      "correct": false,
+      "feedback": "Fastly said the cause was a software bug triggered by a customer's valid change, not an attack."
+    },
+    {
+      "text": "A customer uploaded an invalid configuration that should have been rejected",
+      "correct": false,
+      "feedback": "The configuration was valid; the fault was in Fastly's software, which mishandled it."
+    },
+    {
+      "text": "A latent software bug, deployed weeks earlier, was triggered by one customer's valid configuration change",
+      "correct": true,
+      "feedback": "Right: a hidden bug waited until a specific, legitimate setting set it off across the network."
+    },
+    {
+      "text": "A major data centre lost power",
+      "correct": false,
+      "feedback": "A single site going down would not make 85 percent of a global network fail within moments."
+    }
   ],
   "reveal": [
     "On 12 May Fastly began rolling out a software update that contained an undiscovered bug. For almost four weeks nothing happened, because the bug needed a particular kind of customer configuration to wake it. Early on 8 June, a customer pushed exactly such a change. It was valid and within the rules, but it triggered the bug, and about 85 percent of Fastly's network began returning errors.",
@@ -46,16 +83,143 @@
   ],
   "impact": "About an hour of errors on many of the world's major websites, including news outlets, shops and government services.",
   "sources": [
-    { "title": "Fastly, Summary of June 8 outage", "url": "https://www.fastly.com/blog/summary-of-june-8-outage" },
-    { "title": "Fastly, Wikipedia", "url": "https://en.wikipedia.org/wiki/Fastly" }
+    {
+      "title": "Fastly, Summary of June 8 outage",
+      "url": "https://www.fastly.com/blog/summary-of-june-8-outage"
+    },
+    {
+      "title": "Fastly, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fastly"
+    }
   ],
   "recall": [
-    { "q": "What does a content delivery network do?", "options": ["Writes website code", "Keeps copies of sites on servers near visitors so pages load fast", "Sells domain names", "Encrypts email"], "answer": 1, "why": "CDNs sit between visitors and websites' own servers." },
-    { "q": "What triggered the Fastly outage?", "options": ["An invalid file from a hacker", "A power cut", "A valid customer configuration change that set off a hidden bug", "A cable cut under the sea"], "answer": 2, "why": "The bug had been deployed weeks earlier and waited for a specific setting." },
-    { "q": "What is a latent bug?", "options": ["A flaw that stays hidden until particular conditions trigger it", "A bug that only appears late at night", "A bug in old hardware", "A deliberate backdoor"], "answer": 0, "why": "Fastly's bug sat unnoticed for almost four weeks." }
+    {
+      "q": "What does a content delivery network do?",
+      "options": [
+        "Writes website code",
+        "Keeps copies of sites on servers near visitors so pages load fast",
+        "Sells domain names",
+        "Encrypts email"
+      ],
+      "answer": 1,
+      "why": "CDNs sit between visitors and websites' own servers."
+    },
+    {
+      "q": "What triggered the Fastly outage?",
+      "options": [
+        "An invalid file from a hacker",
+        "A power cut",
+        "A valid customer configuration change that set off a hidden bug",
+        "A cable cut under the sea"
+      ],
+      "answer": 2,
+      "why": "The bug had been deployed weeks earlier and waited for a specific setting."
+    },
+    {
+      "q": "What is a latent bug?",
+      "options": [
+        "A flaw that stays hidden until particular conditions trigger it",
+        "A bug that only appears late at night",
+        "A bug in old hardware",
+        "A deliberate backdoor"
+      ],
+      "answer": 0,
+      "why": "Fastly's bug sat unnoticed for almost four weeks."
+    }
   ],
   "cards": [
-    { "front": "Why can one CDN failure break many famous sites at once?", "back": "Many big sites share the same CDN. If its network fails, all of them fail together, even though their own servers are fine." },
-    { "front": "What happened at Fastly on 8 June 2021?", "back": "A valid customer setting triggered a bug deployed weeks earlier, and about 85 percent of Fastly's network returned errors. Most service was back within an hour." }
+    {
+      "front": "Why can one CDN failure break many famous sites at once?",
+      "back": "Many big sites share the same CDN. If its network fails, all of them fail together, even though their own servers are fine."
+    },
+    {
+      "front": "What happened at Fastly on 8 June 2021?",
+      "back": "A valid customer setting triggered a bug deployed weeks earlier, and about 85 percent of Fastly's network returned errors. Most service was back within an hour."
+    }
+  ],
+  "plain": "Fastly runs computers in cities around the world that keep copies of big websites close to visitors, so pages load quickly. Many news sites, shops and government services rely on it without most people knowing. One morning in June 2021, the BBC, the Guardian, Reddit, Amazon and the UK government's website all showed error pages at the same moment.",
+  "terms": [
+    {
+      "t": "Fastly",
+      "d": "A company whose servers sit between many big websites and their visitors, keeping copies of pages nearby. When it fails, many unrelated sites fail together."
+    },
+    {
+      "t": "content delivery network",
+      "d": "A network of servers in many cities that store copies of websites close to visitors, like local warehouses stocking popular goods so they arrive faster.",
+      "also": [
+        "CDN"
+      ]
+    },
+    {
+      "t": "configure",
+      "d": "To choose the settings that control how a system behaves. Fastly's customers set how their own content is handled.",
+      "also": [
+        "configuration",
+        "configurations",
+        "config",
+        "configs"
+      ]
+    },
+    {
+      "t": "deploying",
+      "d": "Putting new software live across real servers. Fastly's buggy software was deployed weeks before it caused trouble.",
+      "also": [
+        "deploy",
+        "deployed"
+      ]
+    },
+    {
+      "t": "latent",
+      "d": "Present but hidden, waiting to be triggered. The bug was latent for almost four weeks until a customer's setting woke it."
+    },
+    {
+      "t": "status page",
+      "d": "A public web page where a company reports whether its services are working and what it is doing about problems."
+    },
+    {
+      "t": "edge network",
+      "d": "Fastly's servers spread around the world, at the 'edge' of the internet close to users.",
+      "also": [
+        "edge"
+      ]
+    },
+    {
+      "t": "PAGE",
+      "d": "An urgent alert sent to on-duty engineers, usually to their phones, meaning someone must respond now."
+    },
+    {
+      "t": "major incident",
+      "d": "A formal declaration that a problem is serious, which brings the right people together quickly to handle it."
+    },
+    {
+      "t": "bridge",
+      "d": "A shared call or chat room where responders gather during an incident to coordinate."
+    },
+    {
+      "t": "failover",
+      "d": "Moving traffic to a backup location when one fails. It only helps if somewhere else is healthy.",
+      "also": [
+        "fail traffic away"
+      ]
+    },
+    {
+      "t": "roll back",
+      "d": "To undo a software release by going back to the previous version. With weeks-old software, that is slow and risky.",
+      "also": [
+        "rollback"
+      ]
+    },
+    {
+      "t": "isolation",
+      "d": "Keeping customers walled off from each other, so one customer's settings cannot break things for everyone else."
+    },
+    {
+      "t": "blast radius",
+      "d": "How far the damage from one failure can spread. Good design keeps it small."
+    },
+    {
+      "t": "UTC",
+      "d": "Coordinated Universal Time, the standard world reference clock, one hour behind UK summer time."
+    }
   ]
 }

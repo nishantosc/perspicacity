@@ -11,15 +11,42 @@
     "Germany largely took Wirecard's side. In February 2019 the financial regulator BaFin banned short-selling of Wirecard shares for two months, and it filed a criminal complaint against FT journalists for suspected market manipulation. Its auditor, EY, had signed off its accounts for years."
   ],
   "timeline": [
-    { "t": "2015", "text": "The FT's 'House of Wirecard' series begins questioning the company's accounts." },
-    { "t": "Sep 2018", "text": "Wirecard joins the DAX index." },
-    { "t": "Jan-Feb 2019", "text": "The FT reports suspected forgery in Singapore. Singapore police raid Wirecard's office. BaFin bans short selling of Wirecard shares." },
-    { "t": "Oct 2019", "text": "The FT reports that much of Wirecard's profit came through a few opaque partner companies. Wirecard commissions KPMG to do a special audit." },
-    { "t": "28 Apr 2020", "text": "KPMG says it could not verify that much of Wirecard's reported 2016-2018 profit was real, because the necessary documents were not provided." },
-    { "t": "18 Jun 2020", "text": "EY refuses to sign the 2019 accounts: it cannot confirm €1.9 billion supposedly held in trust accounts at two Philippine banks. Both banks say the documents are not genuine." },
-    { "t": "19 Jun 2020", "text": "Markus Braun resigns as CEO. He is arrested days later. COO Jan Marsalek is fired and disappears." },
-    { "t": "22 Jun 2020", "text": "Wirecard says the €1.9 billion very probably does not exist." },
-    { "t": "25 Jun 2020", "text": "Wirecard files for insolvency, the first DAX member ever to do so." }
+    {
+      "t": "2015",
+      "text": "The FT's 'House of Wirecard' series begins questioning the company's accounts."
+    },
+    {
+      "t": "Sep 2018",
+      "text": "Wirecard joins the DAX index."
+    },
+    {
+      "t": "Jan-Feb 2019",
+      "text": "The FT reports suspected forgery in Singapore. Singapore police raid Wirecard's office. BaFin bans short selling of Wirecard shares."
+    },
+    {
+      "t": "Oct 2019",
+      "text": "The FT reports that much of Wirecard's profit came through a few opaque partner companies. Wirecard commissions KPMG to do a special audit."
+    },
+    {
+      "t": "28 Apr 2020",
+      "text": "KPMG says it could not verify that much of Wirecard's reported 2016-2018 profit was real, because the necessary documents were not provided."
+    },
+    {
+      "t": "18 Jun 2020",
+      "text": "EY refuses to sign the 2019 accounts: it cannot confirm €1.9 billion supposedly held in trust accounts at two Philippine banks. Both banks say the documents are not genuine."
+    },
+    {
+      "t": "19 Jun 2020",
+      "text": "Markus Braun resigns as CEO. He is arrested days later. COO Jan Marsalek is fired and disappears."
+    },
+    {
+      "t": "22 Jun 2020",
+      "text": "Wirecard says the €1.9 billion very probably does not exist."
+    },
+    {
+      "t": "25 Jun 2020",
+      "text": "Wirecard files for insolvency, the first DAX member ever to do so."
+    }
   ],
   "clues": [
     "About half of Wirecard's transaction volume, and most of its profit, came from a few 'third-party acquirer' partners in places such as Dubai, the Philippines and Singapore, which handled customers on Wirecard's behalf.",
@@ -30,10 +57,26 @@
   ],
   "question": "What happened to Wirecard's €1.9 billion?",
   "options": [
-    { "text": "It was stolen by hackers from the Philippine banks", "correct": false, "feedback": "There was no hack: the banks said the accounts and documents were not genuine in the first place." },
-    { "text": "It was lost on risky trading bets", "correct": false, "feedback": "Wirecard was not a trading firm. The money never existed to be lost." },
-    { "text": "It was frozen by Philippine regulators", "correct": false, "feedback": "The Philippine central bank said the money had never entered its country's financial system." },
-    { "text": "It probably never existed: profits from the partner business were largely fictional, propped up by forged balance confirmations", "correct": true, "feedback": "Yes. The partner revenue could not be verified, the escrow cash was backed only by fake documents, and when the auditor finally went to the banks there was nothing there." }
+    {
+      "text": "It was stolen by hackers from the Philippine banks",
+      "correct": false,
+      "feedback": "There was no hack: the banks said the accounts and documents were not genuine in the first place."
+    },
+    {
+      "text": "It was lost on risky trading bets",
+      "correct": false,
+      "feedback": "Wirecard was not a trading firm. The money never existed to be lost."
+    },
+    {
+      "text": "It was frozen by Philippine regulators",
+      "correct": false,
+      "feedback": "The Philippine central bank said the money had never entered its country's financial system."
+    },
+    {
+      "text": "It probably never existed: profits from the partner business were largely fictional, propped up by forged balance confirmations",
+      "correct": true,
+      "feedback": "Yes. The partner revenue could not be verified, the escrow cash was backed only by fake documents, and when the auditor finally went to the banks there was nothing there."
+    }
   ],
   "reveal": [
     "Wirecard's core European payments business was real, but small and not very profitable. Most of the reported profit came from the third-party acquirer business in Asia and the Middle East, which outsiders could not see into. Prosecutors later alleged that much of this business was invented, and that its 'profits' were said to pile up as cash in trustee-run escrow accounts, conveniently far away.",
@@ -49,17 +92,146 @@
   ],
   "impact": "A €24 billion company went insolvent; €1.9 billion of reported cash did not exist; Germany's financial regulator was reformed.",
   "sources": [
-    { "title": "Wirecard scandal (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Wirecard_scandal" },
-    { "title": "Wirecard (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Wirecard" }
+    {
+      "title": "Wirecard scandal (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Wirecard_scandal"
+    },
+    {
+      "title": "Wirecard (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Wirecard"
+    }
   ],
   "recall": [
-    { "q": "Where did most of Wirecard's reported profit come from?", "options": ["Its German bank branches", "A few opaque third-party partners outside Europe", "Selling hardware", "Government contracts"], "answer": 1, "why": "That hidden partner business was where profits could be invented without outsiders checking." },
-    { "q": "What finally exposed the missing €1.9 billion?", "options": ["A hacker leak", "The auditor seeking confirmation directly from the banks", "A shareholder vote", "A tax inspection"], "answer": 1, "why": "Once the Philippine banks were asked directly, they said the documents were spurious." },
-    { "q": "How did Germany's regulator react to early warnings?", "options": ["It shut Wirecard down", "It ignored them", "It banned short selling and filed a complaint against journalists", "It hired the FT"], "answer": 2, "why": "BaFin treated critics as the threat, a classic sign of a regulator too close to a national champion." }
+    {
+      "q": "Where did most of Wirecard's reported profit come from?",
+      "options": [
+        "Its German bank branches",
+        "A few opaque third-party partners outside Europe",
+        "Selling hardware",
+        "Government contracts"
+      ],
+      "answer": 1,
+      "why": "That hidden partner business was where profits could be invented without outsiders checking."
+    },
+    {
+      "q": "What finally exposed the missing €1.9 billion?",
+      "options": [
+        "A hacker leak",
+        "The auditor seeking confirmation directly from the banks",
+        "A shareholder vote",
+        "A tax inspection"
+      ],
+      "answer": 1,
+      "why": "Once the Philippine banks were asked directly, they said the documents were spurious."
+    },
+    {
+      "q": "How did Germany's regulator react to early warnings?",
+      "options": [
+        "It shut Wirecard down",
+        "It ignored them",
+        "It banned short selling and filed a complaint against journalists",
+        "It hired the FT"
+      ],
+      "answer": 2,
+      "why": "BaFin treated critics as the threat, a classic sign of a regulator too close to a national champion."
+    }
   ],
   "cards": [
-    { "front": "Wirecard in one line", "back": "A German DAX payments company reported profits from opaque partners and €1.9 billion of escrow cash that turned out not to exist; it went insolvent in June 2020." },
-    { "front": "Why must auditors confirm cash with the bank directly?", "back": "Documents passed through the company or a middleman can be forged. A direct bank confirmation is the simplest check on whether money is real." },
-    { "front": "What is a short seller?", "back": "An investor who profits if a share price falls. They have strong reasons to dig into weak accounts, so their research can be an early warning." }
+    {
+      "front": "Wirecard in one line",
+      "back": "A German DAX payments company reported profits from opaque partners and €1.9 billion of escrow cash that turned out not to exist; it went insolvent in June 2020."
+    },
+    {
+      "front": "Why must auditors confirm cash with the bank directly?",
+      "back": "Documents passed through the company or a middleman can be forged. A direct bank confirmation is the simplest check on whether money is real."
+    },
+    {
+      "front": "What is a short seller?",
+      "back": "An investor who profits if a share price falls. They have strong reasons to dig into weak accounts, so their research can be an early warning."
+    }
+  ],
+  "plain": "Wirecard was a German company that handled card payments for online shops, a bit like a middleman between shoppers, shops and banks. It grew so fast it became one of Germany's most valuable firms. Journalists kept asking whether its profits were real, and the company kept saying they were. The question is who checked, and how.",
+  "terms": [
+    {
+      "t": "Wirecard",
+      "d": "A German payments company near Munich that processed card payments for online shops and ran its own bank. It collapsed in 2020 when 1.9 billion euros turned out not to exist."
+    },
+    {
+      "t": "DAX",
+      "d": "Germany's main stock market index of its 30 biggest listed companies. Joining it in 2018 made Wirecard a national champion."
+    },
+    {
+      "t": "Financial Times",
+      "d": "A major British business newspaper. Its reporter Dan McCrum spent years investigating Wirecard's accounts.",
+      "also": [
+        "FT"
+      ]
+    },
+    {
+      "t": "short sellers",
+      "d": "Investors who profit if a share price falls, by selling borrowed shares and buying them back cheaper later. They bet against Wirecard.",
+      "also": [
+        "short selling",
+        "short-selling"
+      ]
+    },
+    {
+      "t": "BaFin",
+      "d": "Germany's financial regulator. It banned short selling of Wirecard shares in 2019 and filed a complaint against FT journalists, then was reformed after the collapse."
+    },
+    {
+      "t": "auditor",
+      "d": "An outside firm that checks a company's accounts and says whether they give a true picture. Investors rely on its signature.",
+      "also": [
+        "auditors"
+      ]
+    },
+    {
+      "t": "EY",
+      "d": "Ernst & Young, one of the world's biggest audit firms. It signed off Wirecard's accounts for years, then refused to in June 2020."
+    },
+    {
+      "t": "third-party acquirer",
+      "d": "A partner company that handled card payments for customers on Wirecard's behalf. Most of Wirecard's profit was said to come from a few of them."
+    },
+    {
+      "t": "trustee",
+      "d": "A person or firm that holds money on someone else's behalf. Wirecard's partner cash was said to be held by a trustee, not by Wirecard itself."
+    },
+    {
+      "t": "escrow accounts",
+      "d": "Bank accounts where money is held by a third party until conditions are met. Wirecard's missing 1.9 billion euros was supposed to sit in them.",
+      "also": [
+        "escrow"
+      ]
+    },
+    {
+      "t": "confirmation",
+      "d": "Written proof from a bank of how much money an account holds. Auditors normally get it straight from the bank, not through the company.",
+      "also": [
+        "confirmations",
+        "balance confirmations"
+      ]
+    },
+    {
+      "t": "KPMG",
+      "d": "Another of the world's biggest audit firms. Wirecard hired it for a special audit in 2019; it could not verify much of the profit."
+    },
+    {
+      "t": "special audit",
+      "d": "An extra, focused investigation of part of a company's accounts, beyond the usual yearly audit."
+    },
+    {
+      "t": "insolvency",
+      "d": "Being unable to pay debts. Wirecard was the first DAX company ever to file for insolvency."
+    },
+    {
+      "t": "BDO",
+      "d": "One of the two Philippine banks where the 1.9 billion euros was said to be held. It said the documents were not genuine."
+    },
+    {
+      "t": "BPI",
+      "d": "The other Philippine bank named as holding Wirecard's cash. It also said the documents were not genuine."
+    }
   ]
 }

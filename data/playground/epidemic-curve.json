@@ -11,8 +11,61 @@
     "The surprise in the game is timing. Distancing that starts too early simply delays the wave: when it ends, almost everyone is still susceptible and the virus comes roaring back. Distancing works best on the steep part of the curve, spreading cases out so hospitals are never overwhelmed. That idea, \"flatten the curve\", became famous in 2020. Real epidemics are messier than SIR, with ages, places and changing behaviour, but this simple model captures why the shape of the curve matters as much as its size."
   ],
   "cards": [
-    { "front": "What does R0 measure?", "back": "How many people one infected person infects, on average, when nobody is immune. Above 1 an outbreak grows, below 1 it fades." },
-    { "front": "What is the herd immunity threshold?", "back": "1 - 1/R0: the share of people who must be immune so that each case infects fewer than one other. About 93% for an R0 of 15." },
-    { "front": "Why can distancing too early fail to lower the peak?", "back": "It pauses the epidemic but leaves almost everyone susceptible, so the wave returns when distancing ends." }
-  ]
+    {
+      "front": "What does R0 measure?",
+      "back": "How many people one infected person infects, on average, when nobody is immune. Above 1 an outbreak grows, below 1 it fades."
+    },
+    {
+      "front": "What is the herd immunity threshold?",
+      "back": "1 - 1/R0: the share of people who must be immune so that each case infects fewer than one other. About 93% for an R0 of 15."
+    },
+    {
+      "front": "Why can distancing too early fail to lower the peak?",
+      "back": "It pauses the epidemic but leaves almost everyone susceptible, so the wave returns when distancing ends."
+    }
+  ],
+  "intro": {
+    "what": "This is a simple model of how an infectious disease spreads through a city of a million people. Hospitals can only treat so many at once, so the aim is to keep the number sick at the same time below that limit. You choose how much vaccine to use and when to start a 60-day period of distancing.",
+    "how": [
+      "Read the level brief, then set **Vaccinated before the outbreak** and **Distancing starts on day**. In Free play you can also change **R0**.",
+      "Watch the red line of people sick right now against the dashed **hospital capacity** line. The shaded band shows your 60 days of distancing.",
+      "Press **Lock in this plan** to test it. Check peak sick at once, peak day and days over capacity.",
+      "Timing matters: distancing too early just delays the wave. Try starting it as the curve rises steeply.",
+      "Clear all three levels, A new flu, Something faster and Measles, to finish the lab."
+    ],
+    "terms": [
+      {
+        "t": "SIR model",
+        "d": "A simple model that sorts everyone into Susceptible (can catch it), Infected (has it now) or Recovered (immune). Each day some move from one group to the next."
+      },
+      {
+        "t": "Susceptible",
+        "d": "People who have not had the disease and are not immune, so they can still catch it."
+      },
+      {
+        "t": "R0",
+        "d": "Said \"R nought\". The average number of people one case infects when nobody is immune. Above 1 an outbreak grows; below 1 it dies out."
+      },
+      {
+        "t": "Herd immunity threshold",
+        "d": "The share of people who must be immune, 1 - 1/R0, so that each case infects fewer than one other on average and the outbreak cannot take off."
+      },
+      {
+        "t": "Distancing",
+        "d": "Measures that cut how many people meet, such as closing schools. In the toy it halves contacts for 60 days."
+      },
+      {
+        "t": "Hospital capacity",
+        "d": "How many sick people the hospitals can care for at once. In the toy it is 5% of the city sick at the same time."
+      },
+      {
+        "t": "Peak",
+        "d": "The highest point of the curve: the day the most people are sick at once."
+      },
+      {
+        "t": "Flatten the curve",
+        "d": "Spreading infections out over time so the peak is lower, even if a similar number catch it in the end."
+      }
+    ]
+  }
 }

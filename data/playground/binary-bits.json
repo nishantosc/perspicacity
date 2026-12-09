@@ -23,5 +23,45 @@
       "front": "Why does an 8-bit signed counter go from 127 to -128?",
       "back": "127 + 1 = 10000000, and in two's complement the top bit is worth -128, so the value wraps around."
     }
-  ]
+  ],
+  "intro": {
+    "what": "Computers store every number as a row of on-off switches called bits. This game gives you eight switches, one byte, and asks you to build numbers with them against a timer. It shows why a counter with a fixed number of bits can suddenly wrap round to zero or go negative.",
+    "how": [
+      "Press **Start**. Tap the eight switches (or press keys 1 to 8) so the values that are on add up to the target.",
+      "Watch the small number under each switch: from the right they are worth 1, 2, 4, 8 and so on up to 128.",
+      "Beat the time bar. Fast hits score more, hits in a row build a combo, and running out of time costs one of three lives.",
+      "Stages go Decimal, Hex, Negatives, then Overflow, where you set the bits the computer would really store and press **Lock in**.",
+      "Clearing the first stage completes the lab. Beat all four stages for the full game."
+    ],
+    "terms": [
+      {
+        "t": "Bit",
+        "d": "A single on-off switch, written as 1 or 0. It is the smallest piece of information a computer stores."
+      },
+      {
+        "t": "Byte",
+        "d": "A group of eight bits. It can hold 256 different patterns, such as the numbers 0 to 255."
+      },
+      {
+        "t": "Binary",
+        "d": "Counting with only 0 and 1. Each position is worth double the one to its right, instead of ten times as in ordinary numbers."
+      },
+      {
+        "t": "Hexadecimal (hex)",
+        "d": "A shorthand for bits that uses 0 to 9 and then A to F for 10 to 15. One hex digit stands for exactly four bits, so a byte is two hex digits, such as 0xB7."
+      },
+      {
+        "t": "Two's complement",
+        "d": "The usual way to store negative numbers. In a signed byte the leftmost bit is worth -128 instead of +128, so 11111111 means -1."
+      },
+      {
+        "t": "Signed and unsigned",
+        "d": "An unsigned byte holds 0 to 255. A signed byte uses two's complement and holds -128 to 127."
+      },
+      {
+        "t": "Overflow",
+        "d": "When a result needs more bits than are available. The extra carry is lost and the number wraps round, like a car odometer rolling over from 999999 to 000000."
+      }
+    ]
+  }
 }

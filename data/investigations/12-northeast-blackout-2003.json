@@ -11,14 +11,38 @@
     "FirstEnergy ran the grid around Cleveland and Akron in northern Ohio, using an energy management system called XA/21, made by GE. On 14 August 2003 it was hot, demand was high, and some trees under FirstEnergy's lines had not been trimmed."
   ],
   "timeline": [
-    { "t": "13:31", "text": "A FirstEnergy power plant, Eastlake 5, trips offline. The grid is stressed but still within safe limits." },
-    { "t": "14:14", "text": "The last valid alarm reaches FirstEnergy's control room. After this, no alarms appear, but nothing tells the operators that." },
-    { "t": "14:41", "text": "The server running the alarm software fails. Everything moves to the backup server automatically." },
-    { "t": "14:54", "text": "The backup server fails too." },
-    { "t": "15:05", "text": "The Harding-Chamberlin 345,000-volt line sags into a tree and trips. No alarm sounds." },
-    { "t": "15:32 and 15:41", "text": "Two more major lines trip, Hanna-Juniper after touching a tree, then Star-South Canton. Neighbours phone FirstEnergy with warnings; operators trust their screens." },
-    { "t": "16:05:57", "text": "The Sammis-Star line trips. This sets off a cascade that spreads across the northeast in minutes." },
-    { "t": "16:13", "text": "More than 508 generating units at 265 power plants have shut down. Tens of millions of people are in the dark." }
+    {
+      "t": "13:31",
+      "text": "A FirstEnergy power plant, Eastlake 5, trips offline. The grid is stressed but still within safe limits."
+    },
+    {
+      "t": "14:14",
+      "text": "The last valid alarm reaches FirstEnergy's control room. After this, no alarms appear, but nothing tells the operators that."
+    },
+    {
+      "t": "14:41",
+      "text": "The server running the alarm software fails. Everything moves to the backup server automatically."
+    },
+    {
+      "t": "14:54",
+      "text": "The backup server fails too."
+    },
+    {
+      "t": "15:05",
+      "text": "The Harding-Chamberlin 345,000-volt line sags into a tree and trips. No alarm sounds."
+    },
+    {
+      "t": "15:32 and 15:41",
+      "text": "Two more major lines trip, Hanna-Juniper after touching a tree, then Star-South Canton. Neighbours phone FirstEnergy with warnings; operators trust their screens."
+    },
+    {
+      "t": "16:05:57",
+      "text": "The Sammis-Star line trips. This sets off a cascade that spreads across the northeast in minutes."
+    },
+    {
+      "t": "16:13",
+      "text": "More than 508 generating units at 265 power plants have shut down. Tens of millions of people are in the dark."
+    }
   ],
   "clues": [
     "At 15:05 the grid was still secure: investigators found it could have survived losing any one of more than 800 possible components.",
@@ -29,10 +53,26 @@
   ],
   "question": "Why did a few tripped lines in Ohio grow into one of the largest blackouts in history?",
   "options": [
-    { "text": "A cyberattack shut down power stations across the northeast", "correct": false, "feedback": "Investigators found no attack: the trouble began with trees, stressed lines and a software bug." },
-    { "text": "A race condition froze the alarm system, so operators did not see lines failing and took no action", "correct": true, "feedback": "Right: a silent software failure left operators blind for over an hour while the system degraded." },
-    { "text": "A single huge power plant exploded and the grid could not replace its output", "correct": false, "feedback": "One plant did trip at 13:31, but the grid was still secure for well over an hour afterwards." },
-    { "text": "Lightning struck several high-voltage lines at once", "correct": false, "feedback": "The lines tripped because they sagged into overgrown trees on a hot, heavily loaded afternoon." }
+    {
+      "text": "A cyberattack shut down power stations across the northeast",
+      "correct": false,
+      "feedback": "Investigators found no attack: the trouble began with trees, stressed lines and a software bug."
+    },
+    {
+      "text": "A race condition froze the alarm system, so operators did not see lines failing and took no action",
+      "correct": true,
+      "feedback": "Right: a silent software failure left operators blind for over an hour while the system degraded."
+    },
+    {
+      "text": "A single huge power plant exploded and the grid could not replace its output",
+      "correct": false,
+      "feedback": "One plant did trip at 13:31, but the grid was still secure for well over an hour afterwards."
+    },
+    {
+      "text": "Lightning struck several high-voltage lines at once",
+      "correct": false,
+      "feedback": "The lines tripped because they sagged into overgrown trees on a hot, heavily loaded afternoon."
+    }
   ],
   "reveal": [
     "Shortly after 14:14, FirstEnergy's alarm software stopped working. GE's later analysis found a race condition: two processes were competing for the same data structure, and a coding error let both write to it at the same moment. The corrupted data sent the alarm process into an endless loop. The rest of the system kept collecting accurate measurements, but no alarm was ever raised again that afternoon. Finding the bug in about a million lines of alarm code took GE's engineers weeks.",
@@ -47,17 +87,157 @@
   ],
   "impact": "About 50 million people in eight US states and Ontario lost power, at an estimated US cost of $4 billion to $10 billion.",
   "sources": [
-    { "title": "U.S.-Canada Power System Outage Task Force, Final Report on the August 14, 2003 Blackout (April 2004)", "url": "https://www.energy.gov/oe/articles/blackout-2003-final-report-august-14-2003-blackout-united-states-and-canada-causes-and" },
-    { "title": "Kevin Poulsen, Tracking the blackout bug (The Register, April 2004)", "url": "https://www.theregister.com/2004/04/08/blackout_bug_report/" },
-    { "title": "Northeast blackout of 2003, Wikipedia", "url": "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003" }
+    {
+      "title": "U.S.-Canada Power System Outage Task Force, Final Report on the August 14, 2003 Blackout (April 2004)",
+      "url": "https://www.energy.gov/oe/articles/blackout-2003-final-report-august-14-2003-blackout-united-states-and-canada-causes-and"
+    },
+    {
+      "title": "Kevin Poulsen, Tracking the blackout bug (The Register, April 2004)",
+      "url": "https://www.theregister.com/2004/04/08/blackout_bug_report/"
+    },
+    {
+      "title": "Northeast blackout of 2003, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003"
+    }
   ],
   "recall": [
-    { "q": "What is a race condition?", "options": ["A bug where the result depends on the exact timing of two things happening at once", "A program that runs too slowly", "A network that is overloaded", "A competition between servers for power"], "answer": 0, "why": "When two processes touch shared data without proper coordination, an unlucky timing can corrupt it." },
-    { "q": "Why didn't switching to the backup server fix the alarms?", "options": ["The backup had no power", "The backup was already running a different program", "The stalled alarm program moved over to the backup still stuck", "Operators forgot to switch"], "answer": 2, "why": "Failover copied the broken state along with the program, so the backup failed too." },
-    { "q": "What design feature would most directly have warned FirstEnergy's operators?", "options": ["Bigger screens", "An alarm that fires when the alarm system itself stops working", "Taller power lines", "More power plants"], "answer": 1, "why": "Operators took silence to mean safety; a watchdog on the alarm system would have told them they were blind." }
+    {
+      "q": "What is a race condition?",
+      "options": [
+        "A bug where the result depends on the exact timing of two things happening at once",
+        "A program that runs too slowly",
+        "A network that is overloaded",
+        "A competition between servers for power"
+      ],
+      "answer": 0,
+      "why": "When two processes touch shared data without proper coordination, an unlucky timing can corrupt it."
+    },
+    {
+      "q": "Why didn't switching to the backup server fix the alarms?",
+      "options": [
+        "The backup had no power",
+        "The backup was already running a different program",
+        "The stalled alarm program moved over to the backup still stuck",
+        "Operators forgot to switch"
+      ],
+      "answer": 2,
+      "why": "Failover copied the broken state along with the program, so the backup failed too."
+    },
+    {
+      "q": "What design feature would most directly have warned FirstEnergy's operators?",
+      "options": [
+        "Bigger screens",
+        "An alarm that fires when the alarm system itself stops working",
+        "Taller power lines",
+        "More power plants"
+      ],
+      "answer": 1,
+      "why": "Operators took silence to mean safety; a watchdog on the alarm system would have told them they were blind."
+    }
   ],
   "cards": [
-    { "front": "Why are silent failures so dangerous?", "back": "People read silence as 'everything is fine'. In 2003, operators assumed no alarms meant a healthy grid while lines were tripping." },
-    { "front": "What is a cascading failure?", "back": "One failure shifts load onto other parts, which then fail and shift even more load. The 2003 cascade crossed eight states and Ontario in minutes." }
+    {
+      "front": "Why are silent failures so dangerous?",
+      "back": "People read silence as 'everything is fine'. In 2003, operators assumed no alarms meant a healthy grid while lines were tripping."
+    },
+    {
+      "front": "What is a cascading failure?",
+      "back": "One failure shifts load onto other parts, which then fail and shift even more load. The 2003 cascade crossed eight states and Ontario in minutes."
+    }
+  ],
+  "plain": "The electricity grid in eastern North America is one huge connected machine, with power flowing between states and Canada. Operators in control rooms watch screens that sound alarms when something breaks, so they can act before a small problem spreads. On a hot August afternoon in 2003, a few power lines in Ohio failed, and within hours about 50 million people were in the dark.",
+  "terms": [
+    {
+      "t": "power grid",
+      "d": "The network of power stations, lines and substations that delivers electricity. In eastern North America it is all connected, so trouble in one area can spread.",
+      "also": [
+        "grid"
+      ]
+    },
+    {
+      "t": "substations",
+      "d": "Sites where the voltage of electricity is changed and lines are connected or switched."
+    },
+    {
+      "t": "high-voltage lines",
+      "d": "The big overhead cables that carry electricity long distances. When one fails, its load shifts onto its neighbours."
+    },
+    {
+      "t": "tripping",
+      "d": "When a line or plant automatically disconnects itself, usually to protect itself from damage. Each trip put more strain on the rest.",
+      "also": [
+        "trips",
+        "tripped",
+        "trip"
+      ]
+    },
+    {
+      "t": "energy management system",
+      "d": "The control-room software that collects measurements from across the grid and raises alarms when something important changes.",
+      "also": [
+        "EMS"
+      ]
+    },
+    {
+      "t": "FirstEnergy",
+      "d": "The power company that ran the grid around Cleveland and Akron in northern Ohio, where the blackout began."
+    },
+    {
+      "t": "XA/21",
+      "d": "FirstEnergy's energy management system, made by GE. Its alarm software froze that afternoon."
+    },
+    {
+      "t": "GE",
+      "d": "General Electric, the large US company that made the XA/21 system and later found the bug."
+    },
+    {
+      "t": "Eastlake 5",
+      "d": "A FirstEnergy power plant that shut down at 13:31, leaving the grid stressed but still safe."
+    },
+    {
+      "t": "345,000-volt",
+      "d": "The voltage of FirstEnergy's biggest lines, often written 345 kV. Losing several of them is serious.",
+      "also": [
+        "345 kV"
+      ]
+    },
+    {
+      "t": "cascade",
+      "d": "A chain reaction where each failure causes the next, like falling dominoes. Here it spread across eight states and Ontario in about seven minutes."
+    },
+    {
+      "t": "generating units",
+      "d": "Individual generators within power plants. Over 508 of them shut down."
+    },
+    {
+      "t": "race condition",
+      "d": "A bug where the outcome depends on the exact timing of two things happening at once. Two parts of the alarm software wrote to the same data together and jammed it."
+    },
+    {
+      "t": "failover",
+      "d": "Automatically switching to a backup when the main system fails. Here the frozen alarm program moved over to the backup and froze it too.",
+      "also": [
+        "failed over"
+      ]
+    },
+    {
+      "t": "utilities",
+      "d": "Companies that provide electricity or other services. Neighbouring utilities phoned FirstEnergy with warnings.",
+      "also": [
+        "utility"
+      ]
+    },
+    {
+      "t": "contingency studies",
+      "d": "Calculations that check whether the grid would survive if any one more part failed."
+    },
+    {
+      "t": "load",
+      "d": "The amount of electricity being used. Cutting load means deliberately switching off some customers to protect the rest of the grid."
+    },
+    {
+      "t": "regional coordinator",
+      "d": "The organisation that oversees the grid across several power companies and can coordinate a response."
+    }
   ]
 }

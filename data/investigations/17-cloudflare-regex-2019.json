@@ -11,13 +11,34 @@
     "Because speed matters against fresh attacks, WAF rule changes could be pushed to every Cloudflare server worldwide within seconds. Ordinary software releases went out gradually, but these rules did not."
   ],
   "timeline": [
-    { "t": "13:31 UTC", "text": "An engineer merges a change containing a new WAF rule, after review and approval." },
-    { "t": "13:37", "text": "The build and automated tests pass." },
-    { "t": "13:42", "text": "The rule is deployed worldwide. It is meant to run in 'simulate' mode, logging matches without blocking anything." },
-    { "t": "Within moments", "text": "CPU usage on servers handling web traffic jumps toward 100 percent around the world. Visitors to Cloudflare-protected sites get 502 Bad Gateway errors." },
-    { "t": "14:07", "text": "Engineers globally switch off the WAF's managed rules." },
-    { "t": "14:09", "text": "Traffic and CPU levels return to normal worldwide." },
-    { "t": "14:52", "text": "After the cause is confirmed and fixed, the WAF is switched back on." }
+    {
+      "t": "13:31 UTC",
+      "text": "An engineer merges a change containing a new WAF rule, after review and approval."
+    },
+    {
+      "t": "13:37",
+      "text": "The build and automated tests pass."
+    },
+    {
+      "t": "13:42",
+      "text": "The rule is deployed worldwide. It is meant to run in 'simulate' mode, logging matches without blocking anything."
+    },
+    {
+      "t": "Within moments",
+      "text": "CPU usage on servers handling web traffic jumps toward 100 percent around the world. Visitors to Cloudflare-protected sites get 502 Bad Gateway errors."
+    },
+    {
+      "t": "14:07",
+      "text": "Engineers globally switch off the WAF's managed rules."
+    },
+    {
+      "t": "14:09",
+      "text": "Traffic and CPU levels return to normal worldwide."
+    },
+    {
+      "t": "14:52",
+      "text": "After the cause is confirmed and fixed, the WAF is switched back on."
+    }
   ],
   "clues": [
     "The trouble started the instant the new WAF rule was deployed, even though it was only in simulate mode.",
@@ -28,10 +49,26 @@
   ],
   "question": "Why did one WAF rule take down so much of Cloudflare?",
   "options": [
-    { "text": "A huge DDoS attack overwhelmed the servers at the same moment", "correct": false, "feedback": "The CPUs were busy running Cloudflare's own new rule, not fighting off an attack." },
-    { "text": "The rule blocked all legitimate traffic by mistake", "correct": false, "feedback": "The rule was in simulate mode and blocked nothing; the problem was how much work it took to evaluate." },
-    { "text": "The regex caused catastrophic backtracking, and it was deployed everywhere at once with no CPU limit", "correct": true, "feedback": "Right: the pattern made the engine try enormous numbers of combinations, on every server simultaneously." },
-    { "text": "A hardware failure in Cloudflare's main data centre", "correct": false, "feedback": "Every data centre was affected at once, which points to software pushed everywhere, not one failed site." }
+    {
+      "text": "A huge DDoS attack overwhelmed the servers at the same moment",
+      "correct": false,
+      "feedback": "The CPUs were busy running Cloudflare's own new rule, not fighting off an attack."
+    },
+    {
+      "text": "The rule blocked all legitimate traffic by mistake",
+      "correct": false,
+      "feedback": "The rule was in simulate mode and blocked nothing; the problem was how much work it took to evaluate."
+    },
+    {
+      "text": "The regex caused catastrophic backtracking, and it was deployed everywhere at once with no CPU limit",
+      "correct": true,
+      "feedback": "Right: the pattern made the engine try enormous numbers of combinations, on every server simultaneously."
+    },
+    {
+      "text": "A hardware failure in Cloudflare's main data centre",
+      "correct": false,
+      "feedback": "Every data centre was affected at once, which points to software pushed everywhere, not one failed site."
+    }
   ],
   "reveal": [
     "A backtracking regex engine tries to match a pattern by guessing how much text each part should swallow, and when a guess fails, it backs up and tries another. Patterns like .*(?:.*=.*), with several 'match anything' parts in a row, give the engine a huge number of ways to split the input. On some inputs the work grows much faster than the length of the text. This is called catastrophic backtracking.",
@@ -46,16 +83,167 @@
   ],
   "impact": "About 27 minutes of 502 errors for websites behind Cloudflare worldwide.",
   "sources": [
-    { "title": "Cloudflare, Details of the Cloudflare outage on July 2, 2019", "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/" },
-    { "title": "Cloudflare, Cloudflare outage caused by bad software deploy (updated)", "url": "https://blog.cloudflare.com/cloudflare-outage/" }
+    {
+      "title": "Cloudflare, Details of the Cloudflare outage on July 2, 2019",
+      "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+    },
+    {
+      "title": "Cloudflare, Cloudflare outage caused by bad software deploy (updated)",
+      "url": "https://blog.cloudflare.com/cloudflare-outage/"
+    }
   ],
   "recall": [
-    { "q": "What is catastrophic backtracking?", "options": ["A regex engine trying an explosive number of ways to match some inputs", "A network packet being sent back", "A database rolling back a transaction", "A server rebooting repeatedly"], "answer": 0, "why": "Patterns with several 'match anything' parts can make a backtracking engine's work explode." },
-    { "q": "Why did the bad rule affect every Cloudflare location at the same time?", "options": ["They share one CPU", "A hacker targeted all of them", "WAF rule changes were deployed globally at once, not in stages", "The rule was copied by customers"], "answer": 2, "why": "Fast global deployment meant there was no small first group to reveal the problem." },
-    { "q": "Why didn't simulate mode prevent the outage?", "options": ["It was switched off", "The rule was still evaluated on every request, using CPU", "Simulate mode only works on weekends", "It blocked all traffic"], "answer": 1, "why": "Simulate mode skips blocking, not the work of running the regex." }
+    {
+      "q": "What is catastrophic backtracking?",
+      "options": [
+        "A regex engine trying an explosive number of ways to match some inputs",
+        "A network packet being sent back",
+        "A database rolling back a transaction",
+        "A server rebooting repeatedly"
+      ],
+      "answer": 0,
+      "why": "Patterns with several 'match anything' parts can make a backtracking engine's work explode."
+    },
+    {
+      "q": "Why did the bad rule affect every Cloudflare location at the same time?",
+      "options": [
+        "They share one CPU",
+        "A hacker targeted all of them",
+        "WAF rule changes were deployed globally at once, not in stages",
+        "The rule was copied by customers"
+      ],
+      "answer": 2,
+      "why": "Fast global deployment meant there was no small first group to reveal the problem."
+    },
+    {
+      "q": "Why didn't simulate mode prevent the outage?",
+      "options": [
+        "It was switched off",
+        "The rule was still evaluated on every request, using CPU",
+        "Simulate mode only works on weekends",
+        "It blocked all traffic"
+      ],
+      "answer": 1,
+      "why": "Simulate mode skips blocking, not the work of running the regex."
+    }
   ],
   "cards": [
-    { "front": "What is a regular expression?", "back": "A compact pattern for matching text, like 'digits followed by @'. Powerful, but some patterns can be very slow to evaluate." },
-    { "front": "What is a staged rollout?", "back": "Releasing a change to a small group of servers first, watching for problems, then expanding. It limits how much one bad change can break." }
+    {
+      "front": "What is a regular expression?",
+      "back": "A compact pattern for matching text, like 'digits followed by @'. Powerful, but some patterns can be very slow to evaluate."
+    },
+    {
+      "front": "What is a staged rollout?",
+      "back": "Releasing a change to a small group of servers first, watching for problems, then expanding. It limits how much one bad change can break."
+    }
+  ],
+  "plain": "Cloudflare is a company that sits between millions of websites and the people visiting them, speeding pages up and filtering out attacks. It updates its attack filters often, and those updates reach every one of its servers around the world within seconds. One day in 2019, a single small filter update went out, and a large part of the web started showing error pages.",
+  "terms": [
+    {
+      "t": "Cloudflare",
+      "d": "A company whose servers sit in front of millions of websites, like a security desk in a building lobby. Visitors pass through it first, so when Cloudflare breaks, many unrelated sites break at once."
+    },
+    {
+      "t": "data centre",
+      "d": "A building full of computers that store and serve websites and apps. Cloudflare runs many around the world so that visitors connect to one nearby."
+    },
+    {
+      "t": "Web Application Firewall",
+      "d": "A filter that inspects each request to a website and blocks ones that look like attacks, like a bouncer checking each guest against a list of warning signs. Here, a new WAF rule is what caused the outage.",
+      "also": [
+        "WAF",
+        "WAF rules",
+        "WAF rule"
+      ]
+    },
+    {
+      "t": "regular expressions",
+      "d": "Compact patterns that describe text, such as 'any word followed by an equals sign'. Computers use them to search and match text quickly, usually. The WAF used them to spot attacks.",
+      "also": [
+        "regular expression",
+        "regex"
+      ]
+    },
+    {
+      "t": "simulate mode",
+      "d": "A trial setting where a rule only records what it would have blocked, without blocking anything. It was meant to be harmless, but the rule still had to be checked against every request, which took effort.",
+      "also": [
+        "simulate"
+      ]
+    },
+    {
+      "t": "CPU",
+      "d": "The processor: the part of a computer that does the actual work of running instructions. At 100 percent it has no spare time left, so everything else waits.",
+      "also": [
+        "CPUs",
+        "processors"
+      ]
+    },
+    {
+      "t": "502 Bad Gateway",
+      "d": "An error page meaning 'the server in the middle could not get a proper answer from the one behind it'. Visitors saw it because Cloudflare's busy servers could not pass requests on.",
+      "also": [
+        "502 errors",
+        "502",
+        "502 pages"
+      ]
+    },
+    {
+      "t": "deploy",
+      "d": "To put new software or settings live on real servers. A deploy that reaches everywhere at once means a mistake also reaches everywhere at once.",
+      "also": [
+        "deployed",
+        "deployment"
+      ]
+    },
+    {
+      "t": "DDoS",
+      "d": "A distributed denial-of-service attack: flooding a service with junk traffic from many machines so real visitors cannot get through. It was an obvious first suspect, but wrong here."
+    },
+    {
+      "t": "backtracking",
+      "d": "How some regex engines work: they guess how much text each part of a pattern should match, and when a guess fails, they step back and try another. With some patterns the number of guesses explodes.",
+      "also": [
+        "catastrophic backtracking"
+      ]
+    },
+    {
+      "t": "PCRE",
+      "d": "A widely used regex engine (the program that runs regular expressions). It uses backtracking and had no built-in limit to stop a runaway pattern, which is what Cloudflare's WAF relied on."
+    },
+    {
+      "t": "refactor",
+      "d": "Reorganising existing code without meaning to change what it does. Here a refactor accidentally removed a safety limit on how much CPU a rule could use."
+    },
+    {
+      "t": "kill switch",
+      "d": "A control that turns a whole feature off instantly. Cloudflare used one to switch off its managed WAF rules worldwide, which ended the outage in minutes."
+    },
+    {
+      "t": "managed rules",
+      "d": "The set of WAF rules that Cloudflare itself writes and maintains for its customers, as opposed to rules customers write themselves.",
+      "also": [
+        "managed WAF rules",
+        "WAF managed rules",
+        "managed"
+      ]
+    },
+    {
+      "t": "postmortem",
+      "d": "A written review after an incident explaining what happened, why, and what will change. Cloudflare's detailed one was widely praised for its honesty."
+    },
+    {
+      "t": "RE2",
+      "d": "A regex engine designed by Google that guarantees matching time grows only in step with the length of the text, so a pattern can never run away. Cloudflare considered moving to an engine like it."
+    },
+    {
+      "t": "staged rollout",
+      "d": "Releasing a change to a small group of servers first, checking it, then widening it step by step. WAF rules had skipped this, so the bad one hit every server at once.",
+      "also": [
+        "staged rule rollouts",
+        "in stages",
+        "staged"
+      ]
+    }
   ]
 }

@@ -6,6 +6,7 @@ import * as G from '../game.js';
 import { sfx, buzz, confetti, rankTitle } from '../fx.js';
 import { ensureCards } from '../srs.js';
 import { listenBar } from '../listen.js';
+import { howToPlay, howBox, explain } from '../terms.js';
 
 export async function playView(root) {
   const lv = store.level();
@@ -131,6 +132,10 @@ export async function toyView(root, id) {
   root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'),
     h('div', { class: 'row' }, fieldChip(t.field), h('span', { class: 'muted small' }, `${t.minutes || 5} min`)),
     h('h1', {}, t.title), h('p', { class: 'lead', html: md(t.hook) }));
+  const TT = t.intro?.terms || [];
+  explain(root.querySelector('.lead'), TT);
+  const how = howBox(t.intro, { open: !store.isDone(key) });
+  if (how) root.append(how);
   const stage = h('div', { class: 'card demo-stage toy-stage' });
   root.append(stage);
   let cleanup = null;
@@ -140,7 +145,7 @@ export async function toyView(root, id) {
       if (store.markDone(key, 15)) { sfx.done(); confetti(); const n = ensureCards(C.cardsOf(key, t.cards || []).map(c => ({ ...c, src: t.title }))); toast(n ? `Nice! ${n} cards added to your deck.` : 'Nice!'); }
     } }) || null;
   } catch (e) { stage.replaceChildren(h('p', { class: 'bad' }, 'This toy failed to load. ' + e.message)); }
-  const learn = h('section', { class: 'card prose' }, h('h2', {}, icon('bulb'), ' What you just played with'), ...paras(t.learn));
+  const learn = explain(h('section', { class: 'card prose' }, h('h2', {}, icon('bulb'), ' What you just played with'), ...paras(t.learn)), TT);
   root.append(listenBar(() => learn, { label: 'Listen' }), learn, explainBack(t));
   return () => cleanup?.();
 }
@@ -193,7 +198,7 @@ function explainBack(t) {
 
 // ---------- Arcade games ----------
 export async function arcadeView(root, id) {
-  root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'));
+  root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'), howToPlay(id));
   const stage = h('div', { class: 'arcade card' });
   root.append(stage);
   const games = { blitz, truefalse, year, rootcause, duel };

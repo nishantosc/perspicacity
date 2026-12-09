@@ -11,12 +11,30 @@
     "Facebook runs its own DNS servers. As a safety feature, each one watches its connection to Facebook's data centres. If it cannot reach them, it assumes it is broken and stops announcing its addresses via BGP, so users are sent to healthier DNS servers instead."
   ],
   "timeline": [
-    { "t": "~15:39 UTC", "text": "During routine maintenance, a command meant to assess the capacity of the global backbone is run." },
-    { "t": "~15:40", "text": "Outside observers see a burst of BGP changes from Facebook. Routes to its DNS servers are withdrawn." },
-    { "t": "~15:50", "text": "facebook.com stops resolving. Apps and browsers worldwide retry again and again; public DNS resolvers see about 30 times their usual query load." },
-    { "t": "Afterwards", "text": "Facebook's internal tools, which rely on the same network and DNS, stop working too. Engineers must travel to data centres to work on the hardware." },
-    { "t": "~21:00", "text": "BGP announcements from Facebook resume." },
-    { "t": "~21:20", "text": "facebook.com resolves again. Services come back gradually to avoid overloading power systems and caches." }
+    {
+      "t": "~15:39 UTC",
+      "text": "During routine maintenance, a command meant to assess the capacity of the global backbone is run."
+    },
+    {
+      "t": "~15:40",
+      "text": "Outside observers see a burst of BGP changes from Facebook. Routes to its DNS servers are withdrawn."
+    },
+    {
+      "t": "~15:50",
+      "text": "facebook.com stops resolving. Apps and browsers worldwide retry again and again; public DNS resolvers see about 30 times their usual query load."
+    },
+    {
+      "t": "Afterwards",
+      "text": "Facebook's internal tools, which rely on the same network and DNS, stop working too. Engineers must travel to data centres to work on the hardware."
+    },
+    {
+      "t": "~21:00",
+      "text": "BGP announcements from Facebook resume."
+    },
+    {
+      "t": "~21:20",
+      "text": "facebook.com resolves again. Services come back gradually to avoid overloading power systems and caches."
+    }
   ],
   "clues": [
     "Facebook's servers had not crashed. Many were running fine but unreachable.",
@@ -27,10 +45,26 @@
   ],
   "question": "Why did Facebook disappear from the Internet?",
   "options": [
-    { "text": "Hackers took over Facebook's DNS and deleted its records", "correct": false, "feedback": "Facebook traced the trigger to its own maintenance command, not to an attacker." },
-    { "text": "A maintenance command cut the backbone, and DNS servers responded by withdrawing their BGP routes", "correct": true, "feedback": "Right: a safety feature, working as designed, turned a backbone outage into a total disappearance from the Internet." },
-    { "text": "A power failure shut down Facebook's main data centre", "correct": false, "feedback": "The data centres had power; they were simply cut off from each other and the Internet." },
-    { "text": "Facebook's domain registration expired", "correct": false, "feedback": "The domain was still registered; the problem was that nobody could route to Facebook's DNS servers." }
+    {
+      "text": "Hackers took over Facebook's DNS and deleted its records",
+      "correct": false,
+      "feedback": "Facebook traced the trigger to its own maintenance command, not to an attacker."
+    },
+    {
+      "text": "A maintenance command cut the backbone, and DNS servers responded by withdrawing their BGP routes",
+      "correct": true,
+      "feedback": "Right: a safety feature, working as designed, turned a backbone outage into a total disappearance from the Internet."
+    },
+    {
+      "text": "A power failure shut down Facebook's main data centre",
+      "correct": false,
+      "feedback": "The data centres had power; they were simply cut off from each other and the Internet."
+    },
+    {
+      "text": "Facebook's domain registration expired",
+      "correct": false,
+      "feedback": "The domain was still registered; the problem was that nobody could route to Facebook's DNS servers."
+    }
   ],
   "reveal": [
     "According to Facebook's engineering write-up, a command issued during routine maintenance, meant to assess global backbone capacity, unintentionally took down all the connections in the backbone, disconnecting Facebook's data centres from each other and from the Internet. An audit tool was supposed to catch commands like that, but a bug let it through.",
@@ -45,18 +79,167 @@
   ],
   "impact": "Facebook, Instagram, WhatsApp and Messenger were unreachable worldwide for about six hours.",
   "sources": [
-    { "title": "Meta Engineering, More details about the October 4 outage", "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/" },
-    { "title": "Cloudflare, Understanding how Facebook disappeared from the Internet", "url": "https://blog.cloudflare.com/october-2021-facebook-outage/" },
-    { "title": "2021 Facebook outage, Wikipedia", "url": "https://en.wikipedia.org/wiki/2021_Facebook_outage" }
+    {
+      "title": "Meta Engineering, More details about the October 4 outage",
+      "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/"
+    },
+    {
+      "title": "Cloudflare, Understanding how Facebook disappeared from the Internet",
+      "url": "https://blog.cloudflare.com/october-2021-facebook-outage/"
+    },
+    {
+      "title": "2021 Facebook outage, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2021_Facebook_outage"
+    }
   ],
   "recall": [
-    { "q": "What does BGP do?", "options": ["Encrypts web traffic", "Lets networks announce which addresses can be reached through them", "Turns names into IP addresses", "Stores user passwords"], "answer": 1, "why": "BGP is how the Internet's routers learn where to send traffic." },
-    { "q": "Why did Facebook's DNS servers withdraw their routes?", "options": ["They were hacked", "They ran out of memory", "They were scheduled for upgrades", "They could not reach the data centres and assumed they were unhealthy"], "answer": 3, "why": "A health check designed for one broken server fired on all of them at once." },
-    { "q": "Why was recovery so slow?", "options": ["The outage also knocked out remote access and internal tools", "Facebook had no engineers on duty", "The fix required new hardware from abroad", "Users had to update their apps"], "answer": 0, "why": "Engineers had to go on site, through strict physical security, because their usual tools ran on the broken network." }
+    {
+      "q": "What does BGP do?",
+      "options": [
+        "Encrypts web traffic",
+        "Lets networks announce which addresses can be reached through them",
+        "Turns names into IP addresses",
+        "Stores user passwords"
+      ],
+      "answer": 1,
+      "why": "BGP is how the Internet's routers learn where to send traffic."
+    },
+    {
+      "q": "Why did Facebook's DNS servers withdraw their routes?",
+      "options": [
+        "They were hacked",
+        "They ran out of memory",
+        "They were scheduled for upgrades",
+        "They could not reach the data centres and assumed they were unhealthy"
+      ],
+      "answer": 3,
+      "why": "A health check designed for one broken server fired on all of them at once."
+    },
+    {
+      "q": "Why was recovery so slow?",
+      "options": [
+        "The outage also knocked out remote access and internal tools",
+        "Facebook had no engineers on duty",
+        "The fix required new hardware from abroad",
+        "Users had to update their apps"
+      ],
+      "answer": 0,
+      "why": "Engineers had to go on site, through strict physical security, because their usual tools ran on the broken network."
+    }
   ],
   "cards": [
-    { "front": "What is DNS?", "back": "The Internet's phone book: it turns names like facebook.com into the numeric IP addresses computers use to connect." },
-    { "front": "What is out-of-band access?", "back": "A separate way to reach and manage equipment that does not depend on the main network. In Facebook's 2021 outage, it failed too." },
-    { "front": "How can a safety feature cause an outage?", "back": "If every copy of it triggers at once. Facebook's DNS servers each withdrew themselves to be safe, so none were left." }
+    {
+      "front": "What is DNS?",
+      "back": "The Internet's phone book: it turns names like facebook.com into the numeric IP addresses computers use to connect."
+    },
+    {
+      "front": "What is out-of-band access?",
+      "back": "A separate way to reach and manage equipment that does not depend on the main network. In Facebook's 2021 outage, it failed too."
+    },
+    {
+      "front": "How can a safety feature cause an outage?",
+      "back": "If every copy of it triggers at once. Facebook's DNS servers each withdrew themselves to be safe, so none were left."
+    }
+  ],
+  "plain": "Facebook runs huge computer centres around the world, joined by its own private cables, and it also runs the address book that tells phones and browsers where to find facebook.com. In October 2021, Facebook, Instagram and WhatsApp did not just slow down: they vanished from the Internet for about six hours, and billions of people could not reach them.",
+  "terms": [
+    {
+      "t": "Meta",
+      "d": "The company that owns Facebook, Instagram, WhatsApp and Messenger. It renamed itself from Facebook shortly after this outage."
+    },
+    {
+      "t": "backbone",
+      "d": "A company's own private network of long-distance fibre-optic cables and routers linking its data centres, like a private motorway system. All of Facebook's services travel over it.",
+      "also": [
+        "global backbone",
+        "backbone links"
+      ]
+    },
+    {
+      "t": "data centres",
+      "d": "Buildings full of computers that store and run websites and apps. Facebook's were working, but were cut off from each other and the Internet.",
+      "also": [
+        "data centre"
+      ]
+    },
+    {
+      "t": "fibre-optic",
+      "d": "Cable that carries data as pulses of light through thin glass strands. It is how data travels long distances quickly."
+    },
+    {
+      "t": "routers",
+      "d": "Network devices that pass data along towards its destination, like sorting offices for traffic. Engineers needed to reach Facebook's routers to fix them."
+    },
+    {
+      "t": "DNS",
+      "d": "The Domain Name System: the Internet's phone book, turning a name like facebook.com into the numeric address computers use. When it fails, the site exists but nobody can find it.",
+      "also": [
+        "DNS servers",
+        "DNS server",
+        "name servers"
+      ]
+    },
+    {
+      "t": "IP address",
+      "d": "The numeric address of a computer on the Internet, like a street address for a server. DNS translates names into these.",
+      "also": [
+        "addresses"
+      ]
+    },
+    {
+      "t": "BGP",
+      "d": "Border Gateway Protocol: the Internet's map. Networks use it to announce 'you can reach these addresses through me'. If a network stops announcing, the rest of the Internet loses its route there.",
+      "also": [
+        "BGP announcements",
+        "BGP updates",
+        "BGP changes"
+      ]
+    },
+    {
+      "t": "withdrawn",
+      "d": "In BGP, a route is withdrawn when a network stops announcing it, like a road being wiped off every map. Routes to Facebook's DNS servers were withdrawn.",
+      "also": [
+        "withdrew",
+        "withdraw"
+      ]
+    },
+    {
+      "t": "resolving",
+      "d": "Looking up a name in DNS and getting its numeric address back. When facebook.com stopped resolving, browsers did not know where to go.",
+      "also": [
+        "resolves",
+        "resolution",
+        "resolvers",
+        "resolver"
+      ]
+    },
+    {
+      "t": "out-of-band",
+      "d": "A separate backup way to reach equipment that does not use the main network, like a back door into a building. Facebook's backup access went down too."
+    },
+    {
+      "t": "VPN",
+      "d": "Virtual private network: a secure connection that lets staff reach internal systems from elsewhere. It depended on the network that had failed."
+    },
+    {
+      "t": "audit tool",
+      "d": "Software meant to check commands before they run and block dangerous ones. A bug in it let the harmful command through."
+    },
+    {
+      "t": "Downdetector",
+      "d": "A website that collects public reports of services not working. It logged over 10 million reports for this outage, a record at the time."
+    },
+    {
+      "t": "caches",
+      "d": "Stores of recently used data kept close at hand so it can be served quickly. 'Cold' caches are empty after a restart, so everything must be fetched fresh, which adds load."
+    },
+    {
+      "t": "megawatts",
+      "d": "A unit of electrical power; one megawatt can supply hundreds of homes. Switching every service on at once could have caused a sudden surge of tens of megawatts."
+    },
+    {
+      "t": "UTC",
+      "d": "Coordinated Universal Time, the standard reference clock used worldwide, close to London winter time."
+    }
   ]
 }

@@ -11,13 +11,34 @@
     "At the time, npm let authors unpublish their packages, removing them from the registry entirely. Few people thought about what would happen if a widely used one simply disappeared."
   ],
   "timeline": [
-    { "t": "Before March 2016", "text": "The messaging company Kik asks developer Azer Koçulu to give up the name of his npm package called kik. He refuses." },
-    { "t": "The week before", "text": "Kik contacts npm, which decides the name should go to the company." },
-    { "t": "22 March", "text": "In protest, Koçulu unpublishes all 273 of his packages from npm, including left-pad." },
-    { "t": "About 2:30 pm Pacific", "text": "npm starts seeing hundreds of failures per minute as projects try and fail to download left-pad." },
-    { "t": "Within 10 minutes", "text": "Another developer publishes a functionally identical left-pad as version 1.0.0, but many projects ask specifically for the old version 0.0.3, so failures continue." },
-    { "t": "4:05 pm", "text": "npm announces it will take the unprecedented step of restoring the original version from a backup." },
-    { "t": "4:55 pm", "text": "left-pad 0.0.3 is back. The disruption has lasted about two and a half hours." }
+    {
+      "t": "Before March 2016",
+      "text": "The messaging company Kik asks developer Azer Koçulu to give up the name of his npm package called kik. He refuses."
+    },
+    {
+      "t": "The week before",
+      "text": "Kik contacts npm, which decides the name should go to the company."
+    },
+    {
+      "t": "22 March",
+      "text": "In protest, Koçulu unpublishes all 273 of his packages from npm, including left-pad."
+    },
+    {
+      "t": "About 2:30 pm Pacific",
+      "text": "npm starts seeing hundreds of failures per minute as projects try and fail to download left-pad."
+    },
+    {
+      "t": "Within 10 minutes",
+      "text": "Another developer publishes a functionally identical left-pad as version 1.0.0, but many projects ask specifically for the old version 0.0.3, so failures continue."
+    },
+    {
+      "t": "4:05 pm",
+      "text": "npm announces it will take the unprecedented step of restoring the original version from a backup."
+    },
+    {
+      "t": "4:55 pm",
+      "text": "left-pad 0.0.3 is back. The disruption has lasted about two and a half hours."
+    }
   ],
   "clues": [
     "Very few of the broken projects had ever listed left-pad as something they needed.",
@@ -28,10 +49,26 @@
   ],
   "question": "Why could deleting one tiny package break so many builds?",
   "options": [
-    { "text": "left-pad contained malicious code that corrupted other packages", "correct": false, "feedback": "The code was harmless; the problem was that it suddenly was not there at all." },
-    { "text": "Thousands of projects depended on it indirectly, and the registry let it vanish without warning", "correct": true, "feedback": "Right: deep, invisible dependency chains plus the power to unpublish turned one deletion into a worldwide failure." },
-    { "text": "npm's servers crashed under heavy load that day", "correct": false, "feedback": "npm was running fine; it was correctly reporting that the package no longer existed." },
-    { "text": "A JavaScript language update broke the way text padding worked", "correct": false, "feedback": "No language change was involved; builds failed because a download returned not found." }
+    {
+      "text": "left-pad contained malicious code that corrupted other packages",
+      "correct": false,
+      "feedback": "The code was harmless; the problem was that it suddenly was not there at all."
+    },
+    {
+      "text": "Thousands of projects depended on it indirectly, and the registry let it vanish without warning",
+      "correct": true,
+      "feedback": "Right: deep, invisible dependency chains plus the power to unpublish turned one deletion into a worldwide failure."
+    },
+    {
+      "text": "npm's servers crashed under heavy load that day",
+      "correct": false,
+      "feedback": "npm was running fine; it was correctly reporting that the package no longer existed."
+    },
+    {
+      "text": "A JavaScript language update broke the way text padding worked",
+      "correct": false,
+      "feedback": "No language change was involved; builds failed because a download returned not found."
+    }
   ],
   "reveal": [
     "Package managers resolve dependencies as a tree. Your project needs package A, which needs B, which needs left-pad. Most developers never see the lower branches. When left-pad disappeared, every build that reached it got a not found error and stopped, including builds of Babel and other projects used across the industry.",
@@ -46,17 +83,159 @@
   ],
   "impact": "About two and a half hours of failed builds for projects worldwide, and lasting changes to npm's unpublish policy.",
   "sources": [
-    { "title": "npm blog, kik, left-pad, and npm", "url": "https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm" },
-    { "title": "The Register, How one developer just broke Node, Babel and thousands of projects in 11 lines of JavaScript", "url": "https://www.theregister.com/2016/03/23/npm_left_pad_chaos/" },
-    { "title": "npm left-pad incident, Wikipedia", "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident" }
+    {
+      "title": "npm blog, kik, left-pad, and npm",
+      "url": "https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm"
+    },
+    {
+      "title": "The Register, How one developer just broke Node, Babel and thousands of projects in 11 lines of JavaScript",
+      "url": "https://www.theregister.com/2016/03/23/npm_left_pad_chaos/"
+    },
+    {
+      "title": "npm left-pad incident, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident"
+    }
   ],
   "recall": [
-    { "q": "Why did most broken projects not know they used left-pad?", "options": ["It was hidden in the operating system", "It was renamed", "They depended on it indirectly through other packages", "It was part of the browser"], "answer": 2, "why": "Transitive dependencies sit deep in the tree, out of sight." },
-    { "q": "Why didn't a quick replacement package fix everything?", "options": ["Many projects asked for an exact old version number", "It was written in another language", "npm blocked it", "It was too slow"], "answer": 0, "why": "Pinned versions such as 0.0.3 were not satisfied by a new 1.0.0." },
-    { "q": "What rule did npm change afterwards?", "options": ["Packages must be at least 100 lines", "Packages that others depend on can no longer be freely unpublished after a day", "Only companies may publish", "All packages must be paid for"], "answer": 1, "why": "Limiting unpublishing protects everyone downstream." }
+    {
+      "q": "Why did most broken projects not know they used left-pad?",
+      "options": [
+        "It was hidden in the operating system",
+        "It was renamed",
+        "They depended on it indirectly through other packages",
+        "It was part of the browser"
+      ],
+      "answer": 2,
+      "why": "Transitive dependencies sit deep in the tree, out of sight."
+    },
+    {
+      "q": "Why didn't a quick replacement package fix everything?",
+      "options": [
+        "Many projects asked for an exact old version number",
+        "It was written in another language",
+        "npm blocked it",
+        "It was too slow"
+      ],
+      "answer": 0,
+      "why": "Pinned versions such as 0.0.3 were not satisfied by a new 1.0.0."
+    },
+    {
+      "q": "What rule did npm change afterwards?",
+      "options": [
+        "Packages must be at least 100 lines",
+        "Packages that others depend on can no longer be freely unpublished after a day",
+        "Only companies may publish",
+        "All packages must be paid for"
+      ],
+      "answer": 1,
+      "why": "Limiting unpublishing protects everyone downstream."
+    }
   ],
   "cards": [
-    { "front": "What is a transitive dependency?", "back": "A package your project needs only because another package you use needs it. Most of a project's dependencies are usually transitive." },
-    { "front": "Why did left-pad matter?", "back": "An 11-line package vanished from npm and broke builds worldwide, showing how fragile deep dependency chains can be." }
+    {
+      "front": "What is a transitive dependency?",
+      "back": "A package your project needs only because another package you use needs it. Most of a project's dependencies are usually transitive."
+    },
+    {
+      "front": "Why did left-pad matter?",
+      "back": "An 11-line package vanished from npm and broke builds worldwide, showing how fragile deep dependency chains can be."
+    }
+  ],
+  "plain": "Modern apps are built from thousands of small pieces of shared code downloaded from a public library called npm. One tiny piece, just 11 lines that add spaces to the start of some text, was quietly used by huge numbers of projects. In 2016 its author deleted it in protest, and software builds at companies around the world started failing.",
+  "terms": [
+    {
+      "t": "JavaScript",
+      "d": "The main programming language of websites, also widely used to build apps and tools."
+    },
+    {
+      "t": "packages",
+      "d": "Small, reusable pieces of code that people publish for others to use, like ready-made parts in a kit. A project may pull in thousands.",
+      "also": [
+        "package"
+      ]
+    },
+    {
+      "t": "npm",
+      "d": "The main public library (registry) for JavaScript packages. Build tools download packages from it automatically."
+    },
+    {
+      "t": "registry",
+      "d": "A central store where packages are published and from which they are downloaded, like a public lending library for code."
+    },
+    {
+      "t": "build",
+      "d": "The process of assembling a project, including downloading all its packages, into working software. If one package is missing, the build stops.",
+      "also": [
+        "builds"
+      ]
+    },
+    {
+      "t": "left-pad",
+      "d": "A tiny package of about 11 lines that adds spaces or zeros to the start of text until it reaches a set length. Its removal broke builds worldwide."
+    },
+    {
+      "t": "string",
+      "d": "Programmers' word for a piece of text, such as a name or a number written as characters."
+    },
+    {
+      "t": "unpublish",
+      "d": "To remove your package from the registry completely, so nobody can download it any more. npm's rules allowed this at the time.",
+      "also": [
+        "unpublishes",
+        "unpublishing"
+      ]
+    },
+    {
+      "t": "Kik",
+      "d": "A messaging app company that wanted the npm package name 'kik', which belonged to the developer. This dispute led to his protest."
+    },
+    {
+      "t": "dependency",
+      "d": "A package that your project needs in order to work. Dependencies have their own dependencies, forming a long chain most developers never see.",
+      "also": [
+        "dependencies",
+        "depended-on",
+        "dependency lists",
+        "dependency list",
+        "dependency tree"
+      ]
+    },
+    {
+      "t": "Babel",
+      "d": "A very widely used tool that converts modern JavaScript so older browsers can run it. It needed left-pad indirectly, so its builds broke."
+    },
+    {
+      "t": "compiler",
+      "d": "A program that translates code into another form a computer can run. Babel is a JavaScript compiler."
+    },
+    {
+      "t": "version",
+      "d": "A numbered release of a package, such as 0.0.3 or 1.0.0. Projects that asked for one exact version could not use a different one.",
+      "also": [
+        "versions"
+      ]
+    },
+    {
+      "t": "pin",
+      "d": "To insist on one exact version of a package. Pinned projects would not accept the replacement left-pad, so they kept failing.",
+      "also": [
+        "pinned"
+      ]
+    },
+    {
+      "t": "404",
+      "d": "The standard 'not found' error. Builds received it because left-pad no longer existed on npm."
+    },
+    {
+      "t": "backup",
+      "d": "A saved copy kept in case the original is lost. npm restored the original left-pad from one.",
+      "also": [
+        "backups"
+      ]
+    },
+    {
+      "t": "on-call",
+      "d": "The engineer responsible for responding to problems at any hour during their shift."
+    }
   ]
 }

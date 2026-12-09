@@ -11,12 +11,30 @@
     "One such firm was A.P. Moller-Maersk, the Danish giant that is one of the world's largest container shipping companies. Its ports, ships and booking systems all depended on computers talking to each other."
   ],
   "timeline": [
-    { "t": "27 Jun 2017", "text": "On the eve of Ukraine's Constitution Day, an M.E.Doc software update delivers malware to its customers." },
-    { "t": "Within hours", "text": "Screens across Ukraine and in global companies show a ransom note demanding $300 in Bitcoin. Banks, ministries, ports and factories go dark." },
-    { "t": "Same day", "text": "At Maersk, the malware spreads across the global network. Shutting everything down takes about seven hours, and any device still running is lost." },
-    { "t": "First days", "text": "Maersk discovers that its directory servers, the systems that control logins across the company, have all been wiped, except one copy in a West African office that had been offline during a power cut." },
-    { "t": "About 2 weeks", "text": "Maersk, rebuilding from scratch, restores basic business systems. Full operations take weeks more." },
-    { "t": "Feb 2018", "text": "The UK and US governments publicly blame the Russian military." }
+    {
+      "t": "27 Jun 2017",
+      "text": "On the eve of Ukraine's Constitution Day, an M.E.Doc software update delivers malware to its customers."
+    },
+    {
+      "t": "Within hours",
+      "text": "Screens across Ukraine and in global companies show a ransom note demanding $300 in Bitcoin. Banks, ministries, ports and factories go dark."
+    },
+    {
+      "t": "Same day",
+      "text": "At Maersk, the malware spreads across the global network. Shutting everything down takes about seven hours, and any device still running is lost."
+    },
+    {
+      "t": "First days",
+      "text": "Maersk discovers that its directory servers, the systems that control logins across the company, have all been wiped, except one copy in a West African office that had been offline during a power cut."
+    },
+    {
+      "t": "About 2 weeks",
+      "text": "Maersk, rebuilding from scratch, restores basic business systems. Full operations take weeks more."
+    },
+    {
+      "t": "Feb 2018",
+      "text": "The UK and US governments publicly blame the Russian military."
+    }
   ],
   "clues": [
     "The note demanded $300 in Bitcoin, yet researchers found the data could not be recovered even in principle.",
@@ -27,10 +45,26 @@
   ],
   "question": "What was NotPetya really, and how did it spread so far?",
   "options": [
-    { "text": "Ordinary ransomware spread by phishing emails, which victims could undo by paying", "correct": false, "feedback": "Paying did not help: the data could not be recovered, and the first infections came through a software update, not email." },
-    { "text": "A destructive wiper disguised as ransomware, launched through a hijacked software update and spread with EternalBlue and stolen credentials", "correct": true, "feedback": "Right: it was built to destroy, entered via M.E.Doc's update and moved through networks using both an exploit and stolen passwords." },
-    { "text": "A worm that only infected computers missing a Windows patch", "correct": false, "feedback": "EternalBlue only works on unpatched machines, but stolen credentials let NotPetya reach patched ones too." },
-    { "text": "A bug in M.E.Doc's update that accidentally corrupted disks", "correct": false, "feedback": "This was deliberate: attackers compromised the update process to deliver malware." }
+    {
+      "text": "Ordinary ransomware spread by phishing emails, which victims could undo by paying",
+      "correct": false,
+      "feedback": "Paying did not help: the data could not be recovered, and the first infections came through a software update, not email."
+    },
+    {
+      "text": "A destructive wiper disguised as ransomware, launched through a hijacked software update and spread with EternalBlue and stolen credentials",
+      "correct": true,
+      "feedback": "Right: it was built to destroy, entered via M.E.Doc's update and moved through networks using both an exploit and stolen passwords."
+    },
+    {
+      "text": "A worm that only infected computers missing a Windows patch",
+      "correct": false,
+      "feedback": "EternalBlue only works on unpatched machines, but stolen credentials let NotPetya reach patched ones too."
+    },
+    {
+      "text": "A bug in M.E.Doc's update that accidentally corrupted disks",
+      "correct": false,
+      "feedback": "This was deliberate: attackers compromised the update process to deliver malware."
+    }
   ],
   "reveal": [
     "Attackers had compromised the update system of M.E.Doc, so its own software delivered the malware. Once running, NotPetya spread in two ways at once. It used EternalBlue, an exploit for a Windows file-sharing flaw that had leaked earlier that year, to break into unpatched machines. And it used Mimikatz to pull administrators' passwords out of memory, then logged into other machines with them, patched or not. In flat, highly trusting corporate networks, that combination was devastating.",
@@ -45,18 +79,166 @@
   ],
   "impact": "Estimated global damage of over $10 billion; Maersk alone put its cost at roughly $300 million or more.",
   "sources": [
-    { "title": "2017 Ukraine ransomware attacks (NotPetya), Wikipedia", "url": "https://en.wikipedia.org/wiki/2017_Ukraine_ransomware_attacks" },
-    { "title": "Rebuilding after NotPetya: How Maersk moved forward (CSO Online)", "url": "https://www.csoonline.com/article/3444620/rebuilding-after-notpetya-how-maersk-moved-forward.html" },
-    { "title": "Semperis, U.S. indictment of Sandworm highlights the importance of protecting Active Directory", "url": "https://www.semperis.com/blog/u-s-indictment-of-sandworm-highlights-the-importance-of-protecting-active-directory/" }
+    {
+      "title": "2017 Ukraine ransomware attacks (NotPetya), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017_Ukraine_ransomware_attacks"
+    },
+    {
+      "title": "Rebuilding after NotPetya: How Maersk moved forward (CSO Online)",
+      "url": "https://www.csoonline.com/article/3444620/rebuilding-after-notpetya-how-maersk-moved-forward.html"
+    },
+    {
+      "title": "Semperis, U.S. indictment of Sandworm highlights the importance of protecting Active Directory",
+      "url": "https://www.semperis.com/blog/u-s-indictment-of-sandworm-highlights-the-importance-of-protecting-active-directory/"
+    }
   ],
   "recall": [
-    { "q": "Why was paying the NotPetya ransom pointless?", "options": ["The Bitcoin address was wrong", "The malware was a wiper: data could not be recovered", "Victims already had backups", "Police seized the ransom"], "answer": 1, "why": "It only pretended to be ransomware; its encryption could not be undone." },
-    { "q": "How did NotPetya infect fully patched Windows computers?", "options": ["By guessing serial numbers", "Through a printer bug", "By stealing administrators' passwords and logging in with them", "By overheating the CPU"], "answer": 2, "why": "Mimikatz harvested credentials from memory, which worked regardless of patches." },
-    { "q": "What made M.E.Doc such an effective way in?", "options": ["Its automatic updates were trusted and installed by customers without question", "It was open source", "It ran on phones", "It had no users outside Ukraine"], "answer": 0, "why": "Hijacking a trusted update channel delivers malware straight past defences." }
+    {
+      "q": "Why was paying the NotPetya ransom pointless?",
+      "options": [
+        "The Bitcoin address was wrong",
+        "The malware was a wiper: data could not be recovered",
+        "Victims already had backups",
+        "Police seized the ransom"
+      ],
+      "answer": 1,
+      "why": "It only pretended to be ransomware; its encryption could not be undone."
+    },
+    {
+      "q": "How did NotPetya infect fully patched Windows computers?",
+      "options": [
+        "By guessing serial numbers",
+        "Through a printer bug",
+        "By stealing administrators' passwords and logging in with them",
+        "By overheating the CPU"
+      ],
+      "answer": 2,
+      "why": "Mimikatz harvested credentials from memory, which worked regardless of patches."
+    },
+    {
+      "q": "What made M.E.Doc such an effective way in?",
+      "options": [
+        "Its automatic updates were trusted and installed by customers without question",
+        "It was open source",
+        "It ran on phones",
+        "It had no users outside Ukraine"
+      ],
+      "answer": 0,
+      "why": "Hijacking a trusted update channel delivers malware straight past defences."
+    }
   ],
   "cards": [
-    { "front": "What is a wiper?", "back": "Malware designed to destroy data or make computers unusable. NotPetya was a wiper dressed up as ransomware." },
-    { "front": "What is lateral movement?", "back": "An attacker spreading from one compromised machine to others inside a network, for example using stolen passwords, as NotPetya did." },
-    { "front": "What saved Maersk's recovery after NotPetya?", "back": "A single copy of its login directory in an office that happened to be offline during a power cut, so it was never wiped." }
+    {
+      "front": "What is a wiper?",
+      "back": "Malware designed to destroy data or make computers unusable. NotPetya was a wiper dressed up as ransomware."
+    },
+    {
+      "front": "What is lateral movement?",
+      "back": "An attacker spreading from one compromised machine to others inside a network, for example using stolen passwords, as NotPetya did."
+    },
+    {
+      "front": "What saved Maersk's recovery after NotPetya?",
+      "back": "A single copy of its login directory in an office that happened to be offline during a power cut, so it was never wiped."
+    }
+  ],
+  "plain": "Many Ukrainian businesses used the same tax software, which updated itself automatically and was trusted without question. Global companies with offices in Ukraine ran it too, on computers connected to their worldwide networks. In June 2017 a harmful program spread from there across the world in hours, shutting down banks, factories and one of the biggest shipping companies on Earth.",
+  "terms": [
+    {
+      "t": "M.E.Doc",
+      "d": "Ukrainian accounting software used to file taxes, with about 400,000 customers. Its own update system was hijacked to deliver the attack."
+    },
+    {
+      "t": "credentials",
+      "d": "Usernames and passwords that grant access to computers. In Maersk's network, administrators' credentials worked almost everywhere."
+    },
+    {
+      "t": "A.P. Moller-Maersk",
+      "d": "A Danish company, one of the world's largest container shipping firms. Its ports, ships and booking systems all relied on its computer network.",
+      "also": [
+        "Maersk"
+      ]
+    },
+    {
+      "t": "Constitution Day",
+      "d": "A Ukrainian national holiday on 28 June. The attack struck the day before."
+    },
+    {
+      "t": "malware",
+      "d": "Malicious software: any program designed to cause harm or take control of computers."
+    },
+    {
+      "t": "ransom note",
+      "d": "A message demanding payment to unlock files. NotPetya showed one, but paying could not bring the data back."
+    },
+    {
+      "t": "Bitcoin",
+      "d": "A digital currency that is hard to trace, often demanded by criminals. The note asked for $300 worth."
+    },
+    {
+      "t": "ransomware",
+      "d": "Malware that locks or scrambles a victim's files and demands payment to release them. NotPetya only pretended to be this."
+    },
+    {
+      "t": "directory servers",
+      "d": "The computers that control who can log in to what across a company, like a building's master key register. All of Maersk's were wiped except one.",
+      "also": [
+        "directory server",
+        "directory"
+      ]
+    },
+    {
+      "t": "EternalBlue",
+      "d": "A leaked hacking tool that broke into Windows computers through a file-sharing flaw. A fix already existed, but unpatched machines were open."
+    },
+    {
+      "t": "exploit",
+      "d": "A piece of code that takes advantage of a software flaw to break in."
+    },
+    {
+      "t": "Windows",
+      "d": "Microsoft's operating system, which runs most office computers."
+    },
+    {
+      "t": "unpatched",
+      "d": "Not yet updated with the fix for a known flaw. EternalBlue could only break into unpatched machines.",
+      "also": [
+        "patched"
+      ]
+    },
+    {
+      "t": "Mimikatz",
+      "d": "A tool that pulls passwords out of a computer's memory. NotPetya used it to log in to fully updated machines as well."
+    },
+    {
+      "t": "master boot record",
+      "d": "The first piece of code a PC runs when it starts. NotPetya overwrote it, so machines could not even start up.",
+      "also": [
+        "boot record"
+      ]
+    },
+    {
+      "t": "signed",
+      "d": "Carrying a digital signature that shows software really comes from its maker. The bad update was signed, so it looked legitimate."
+    },
+    {
+      "t": "wiper",
+      "d": "Malware built to destroy data permanently. Researchers concluded NotPetya was one disguised as ransomware."
+    },
+    {
+      "t": "GRU",
+      "d": "Russia's military intelligence agency. A US grand jury charged six of its officers in 2020."
+    },
+    {
+      "t": "antivirus",
+      "d": "Software that detects known malware using 'signatures', descriptions of what each threat looks like. A brand-new threat has no signature yet."
+    },
+    {
+      "t": "disk images",
+      "d": "Complete copies of a computer's disk that can be put back onto a machine."
+    },
+    {
+      "t": "segment",
+      "d": "To divide a network into separate zones so an infection in one cannot reach all the others."
+    }
   ]
 }

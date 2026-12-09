@@ -11,9 +11,65 @@
     "At an exit, percentages are not the whole story. Investors usually hold preferred shares with a liquidation preference: in a sale, they can take their money back first instead of taking their percentage. In a small sale, that can leave founders and employees with very little, even if they own a big share. Real term sheets have many more details, so read them carefully and get good advice."
   ],
   "cards": [
-    { "front": "Pre-money vs post-money valuation?", "back": "Pre-money is the agreed value before the new investment. Post-money is pre-money plus the new money raised." },
-    { "front": "What fraction of the company does an investor get?", "back": "Their investment divided by the post-money valuation. Putting in 5 crore at a 25 crore post-money buys 20 percent." },
-    { "front": "What is a 1x liquidation preference?", "back": "In a sale, the investor can take back the money they put in before ordinary shareholders are paid, instead of taking their percentage." },
-    { "front": "What is the option pool shuffle?", "back": "Creating the employee option pool before the new money arrives, so the dilution from the pool falls only on existing owners." }
-  ]
+    {
+      "front": "Pre-money vs post-money valuation?",
+      "back": "Pre-money is the agreed value before the new investment. Post-money is pre-money plus the new money raised."
+    },
+    {
+      "front": "What fraction of the company does an investor get?",
+      "back": "Their investment divided by the post-money valuation. Putting in 5 crore at a 25 crore post-money buys 20 percent."
+    },
+    {
+      "front": "What is a 1x liquidation preference?",
+      "back": "In a sale, the investor can take back the money they put in before ordinary shareholders are paid, instead of taking their percentage."
+    },
+    {
+      "front": "What is the option pool shuffle?",
+      "back": "Creating the employee option pool before the new money arrives, so the dilution from the pool falls only on existing owners."
+    }
+  ],
+  "intro": {
+    "what": "A cap table is the list of who owns what share of a company. Each time a startup sells new shares to raise money, the existing owners' slices shrink, like cutting the same cake into more pieces. Here you are the founders, and you raise three rounds of funding while trying to keep a good share.",
+    "how": [
+      "For each round (Seed, Series A, Series B), set the **Pre-money valuation**, **Amount you raise** and **ESOP pool after the round** sliders.",
+      "Read the messages: investors walk away if the valuation is too high or the raise too small. Watch the pie chart update.",
+      "Press **Close the round** when investors are happy. **Undo last round** or **Start over** if it goes badly.",
+      "After Series B, slide the exit **Sale price** from Fire sale to Big win and see who gets paid what.",
+      "You finish the lab when the founders still own more than 30% after Series B."
+    ],
+    "terms": [
+      {
+        "t": "Cap table",
+        "d": "Short for capitalisation table: a list of everyone who owns shares in a company and what percentage each holds."
+      },
+      {
+        "t": "Dilution",
+        "d": "When new shares are created and sold, everyone who already owns shares ends up with a smaller percentage, even though they still hold the same number of shares."
+      },
+      {
+        "t": "Pre-money valuation",
+        "d": "What investors agree the company is worth before their new money goes in."
+      },
+      {
+        "t": "Post-money valuation",
+        "d": "The pre-money valuation plus the new money raised. The investor's share is their money divided by this figure."
+      },
+      {
+        "t": "Seed, Series A, Series B",
+        "d": "Names for successive funding rounds. Seed is the earliest and smallest; each later round usually raises more at a higher valuation."
+      },
+      {
+        "t": "ESOP pool",
+        "d": "Shares set aside for future employees as stock options. It is usually created before the new money arrives, so only existing owners are diluted by it."
+      },
+      {
+        "t": "Exit",
+        "d": "When the company is sold or lists its shares, so owners can turn their shares into money."
+      },
+      {
+        "t": "Liquidation preference",
+        "d": "An investor's right, in a sale, to take their money back first instead of their percentage. With a 1x preference they get back what they put in."
+      }
+    ]
+  }
 }

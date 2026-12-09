@@ -7,7 +7,7 @@ import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import { speakOnce } from '../listen.js';
 import { toggleInline, chatPane } from '../ai.js';
-import { cleanFeedText, clipSentences, hnNote, stripHtml } from '../clean.js';
+import { cleanFeedText, clipSentences, hnNote, stripHtml, videoSkip, videoTitle, channelName } from '../clean.js';
 import { readAloudButton, contentText } from '../readaloud.js';
 import { playQueue } from '../queue.js';
 import { openLightbox, collectFeedImages } from '../lightbox.js';
@@ -142,13 +142,15 @@ async function buildPool() {
   toys.forEach(t => out.push({ type: 'toy', id: 'ty:' + t.id, field: t.field, t }));
   tl.forEach((e, i) => out.push({ type: 'moment', id: 'tl:' + e.year + ':' + i, field: e.field, e }));
   wiki.forEach(w => out.push({ type: 'wiki', id: 'wk:' + w.t, field: w.field, w }));
-  dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: tidyArticle(f, about) }) : addVideo({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0 }, f.field, 'Fresh this week'));
+  dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: tidyArticle(f, about) }) : freshVideo(f) && addVideo({ yt: f.id, title: videoTitle(f.title, f.source), by: channelName(f.source), about: f.about || '', mins: f.mins || 0 }, f.field, 'Fresh this week'));
   (longs || []).forEach(l => l?.id && l.url && out.push({ type: 'long', id: 'lr:' + l.id, field: FIELDS[l.field] ? l.field : 'ideas', l }));
   const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
   ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (flagged.has(id)) return; if (g.type === 'gcase') { if (g.c) out.push({ type: 'case', id, field: g.field, x: { ...g.c, id: 'ai-' + g.id } }); return; } out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n, x: g.x }); });
   return out;
 }
 const pool = () => (poolP ||= buildPool());
+// The weekly feed can carry Shorts, promos, thank-you clips and hour-long podcasts; keep only explainers.
+const freshVideo = f => !videoSkip({ title: videoTitle(f.title, f.source), source: f.source, mins: f.mins || 0 });
 // Feed items arrive with HTML, entities, bare links and boilerplate. Clean them once, here, so every card,
 // reader and Reel shows plain readable text (new fetches are already clean; this catches what is stored).
 function tidyArticle(f, about) {
@@ -1168,7 +1170,8 @@ function render(b, onDone) {
       } }, h('img', { src: `https://i.ytimg.com/vi/${b.v.yt}/mqdefault.jpg`, alt: '', loading: 'lazy' }), h('span', { class: 'play' }, icon('player-play')));
       poster._b = b;
       el = shell(b, b.tag || 'Watch', 'player-play', onDone, h('div', { class: 'video-frame' }, poster), h('p', { class: 'bit-big' }, b.v.title),
-        h('p', { class: 'muted small' }, [b.v.by, b.v.mins ? `${b.v.mins} min` : ''].filter(Boolean).join(' · ')), b.v.why ? h('p', { class: 'small' }, b.v.why) : null);
+        h('p', { class: 'muted small' }, [b.v.by, b.v.mins ? `${b.v.mins} min` : ''].filter(Boolean).join(' · ')), b.v.why ? h('p', { class: 'small' }, b.v.why) : null,
+        !b.v.why && b.v.about ? aboutSource({ source: b.v.by, about: b.v.about }) : null);
       break;
     }
     default: el = h('div');

@@ -11,13 +11,34 @@
     "On 7 March 2017, the Apache Struts team announced a critical vulnerability, CVE-2017-5638, and released a fix. Anyone who could send a crafted web request to an unpatched server could run their own commands on it. Once a flaw like this is public, attackers race to find servers that have not been fixed yet."
   ],
   "timeline": [
-    { "t": "7 Mar 2017", "text": "Apache Struts publishes a fix for a critical remote code execution flaw (CVE-2017-5638)." },
-    { "t": "10 Mar", "text": "Unidentified individuals scan Equifax's systems and find the dispute portal is vulnerable." },
-    { "t": "March", "text": "Equifax receives a US-CERT notice about the flaw and circulates it to system administrators. A network scan a week after the flaw was announced finds nothing on the dispute portal." },
-    { "t": "13 May", "text": "Attackers break into the dispute portal and begin exploring, hiding their traffic inside existing encrypted connections." },
-    { "t": "May to July", "text": "The attackers reach 48 more databases, run about 9,000 queries and remove data in small encrypted chunks." },
-    { "t": "29 Jul", "text": "A network administrator renews an expired digital certificate. Traffic inspection restarts, and suspicious activity shows up almost at once." },
-    { "t": "7 Sep", "text": "Equifax announces the breach to the public." }
+    {
+      "t": "7 Mar 2017",
+      "text": "Apache Struts publishes a fix for a critical remote code execution flaw (CVE-2017-5638)."
+    },
+    {
+      "t": "10 Mar",
+      "text": "Unidentified individuals scan Equifax's systems and find the dispute portal is vulnerable."
+    },
+    {
+      "t": "March",
+      "text": "Equifax receives a US-CERT notice about the flaw and circulates it to system administrators. A network scan a week after the flaw was announced finds nothing on the dispute portal."
+    },
+    {
+      "t": "13 May",
+      "text": "Attackers break into the dispute portal and begin exploring, hiding their traffic inside existing encrypted connections."
+    },
+    {
+      "t": "May to July",
+      "text": "The attackers reach 48 more databases, run about 9,000 queries and remove data in small encrypted chunks."
+    },
+    {
+      "t": "29 Jul",
+      "text": "A network administrator renews an expired digital certificate. Traffic inspection restarts, and suspicious activity shows up almost at once."
+    },
+    {
+      "t": "7 Sep",
+      "text": "Equifax announces the breach to the public."
+    }
   ],
   "clues": [
     "The flaw was in how Struts handled the Content-Type header of file-upload requests. A fix had been public for over two months before the break-in.",
@@ -27,10 +48,26 @@
   ],
   "question": "What let the attackers in, and kept them hidden for 76 days?",
   "options": [
-    { "text": "An employee was tricked by a phishing email into giving away a password", "correct": false, "feedback": "The way in was a software vulnerability on a public website, not a stolen password." },
-    { "text": "An unpatched Struts flaw on the dispute portal, plus an expired certificate that blinded traffic inspection", "correct": true, "feedback": "Right: a known, fixable bug opened the door, and an expired certificate meant the monitoring tool could not see the theft." },
-    { "text": "A brand-new zero-day vulnerability that nobody had a fix for", "correct": false, "feedback": "The fix had been public since 7 March, more than two months before the attackers got in." },
-    { "text": "A rogue insider copied the databases to a USB stick", "correct": false, "feedback": "The data left over the network in small encrypted chunks, sent by outside attackers." }
+    {
+      "text": "An employee was tricked by a phishing email into giving away a password",
+      "correct": false,
+      "feedback": "The way in was a software vulnerability on a public website, not a stolen password."
+    },
+    {
+      "text": "An unpatched Struts flaw on the dispute portal, plus an expired certificate that blinded traffic inspection",
+      "correct": true,
+      "feedback": "Right: a known, fixable bug opened the door, and an expired certificate meant the monitoring tool could not see the theft."
+    },
+    {
+      "text": "A brand-new zero-day vulnerability that nobody had a fix for",
+      "correct": false,
+      "feedback": "The fix had been public since 7 March, more than two months before the attackers got in."
+    },
+    {
+      "text": "A rogue insider copied the databases to a USB stick",
+      "correct": false,
+      "feedback": "The data left over the network in small encrypted chunks, sent by outside attackers."
+    }
   ],
   "reveal": [
     "CVE-2017-5638 was a flaw in the Jakarta Multipart parser that Struts uses for file uploads. A malicious Content-Type header triggered an error, and the error handling ended up running code supplied by the attacker. The fix arrived on 7 March. Equifax tried to patch, but its alert went to an outdated mailing list, and a later scan failed to spot the vulnerable portal. The site stayed unpatched.",
@@ -45,18 +82,176 @@
   ],
   "impact": "Personal data of at least 145.5 million Americans was stolen; settlements worth at least $575 million followed.",
   "sources": [
-    { "title": "GAO-18-559, Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach", "url": "https://www.gao.gov/products/gao-18-559" },
-    { "title": "Apache Struts security bulletin S2-045 (CVE-2017-5638)", "url": "https://cwiki.apache.org/confluence/display/WW/S2-045" },
-    { "title": "2017 Equifax data breach, Wikipedia", "url": "https://en.wikipedia.org/wiki/2017_Equifax_data_breach" }
+    {
+      "title": "GAO-18-559, Data Protection: Actions Taken by Equifax and Federal Agencies in Response to the 2017 Breach",
+      "url": "https://www.gao.gov/products/gao-18-559"
+    },
+    {
+      "title": "Apache Struts security bulletin S2-045 (CVE-2017-5638)",
+      "url": "https://cwiki.apache.org/confluence/display/WW/S2-045"
+    },
+    {
+      "title": "2017 Equifax data breach, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/2017_Equifax_data_breach"
+    }
   ],
   "recall": [
-    { "q": "Why was the Equifax dispute portal still vulnerable months after a fix existed?", "options": ["The fix did not work", "The alert went to an outdated list and a scan missed the portal", "Equifax decided the risk was too low", "The portal could not be patched"], "answer": 1, "why": "The right people never got the notice, and the automated check failed to flag the server." },
-    { "q": "How did an expired certificate help the attackers?", "options": ["It let them log in without a password", "It made the website crash", "It stopped the monitoring tool from inspecting encrypted traffic", "It gave them administrator rights"], "answer": 2, "why": "With the certificate expired, encrypted traffic passed through without being checked for attacks." },
-    { "q": "Which practice limits how far an attacker can spread once inside?", "options": ["Network and database segmentation", "Using longer URLs", "Faster servers", "Hiding the company logo"], "answer": 0, "why": "Isolating systems from each other keeps one breach from reaching every database." }
+    {
+      "q": "Why was the Equifax dispute portal still vulnerable months after a fix existed?",
+      "options": [
+        "The fix did not work",
+        "The alert went to an outdated list and a scan missed the portal",
+        "Equifax decided the risk was too low",
+        "The portal could not be patched"
+      ],
+      "answer": 1,
+      "why": "The right people never got the notice, and the automated check failed to flag the server."
+    },
+    {
+      "q": "How did an expired certificate help the attackers?",
+      "options": [
+        "It let them log in without a password",
+        "It made the website crash",
+        "It stopped the monitoring tool from inspecting encrypted traffic",
+        "It gave them administrator rights"
+      ],
+      "answer": 2,
+      "why": "With the certificate expired, encrypted traffic passed through without being checked for attacks."
+    },
+    {
+      "q": "Which practice limits how far an attacker can spread once inside?",
+      "options": [
+        "Network and database segmentation",
+        "Using longer URLs",
+        "Faster servers",
+        "Hiding the company logo"
+      ],
+      "answer": 0,
+      "why": "Isolating systems from each other keeps one breach from reaching every database."
+    }
   ],
   "cards": [
-    { "front": "What is a CVE?", "back": "A Common Vulnerabilities and Exposures ID: a public label for a known security flaw, like CVE-2017-5638 in Apache Struts." },
-    { "front": "Why does patching speed matter?", "back": "Once a fix is public, attackers study it and scan for unpatched systems. Equifax was breached two months after the Struts fix came out." },
-    { "front": "What is the lesson of Equifax's expired certificate?", "back": "Security tools can fail silently. If you do not check that monitoring works, you may be blind without knowing it." }
+    {
+      "front": "What is a CVE?",
+      "back": "A Common Vulnerabilities and Exposures ID: a public label for a known security flaw, like CVE-2017-5638 in Apache Struts."
+    },
+    {
+      "front": "Why does patching speed matter?",
+      "back": "Once a fix is public, attackers study it and scan for unpatched systems. Equifax was breached two months after the Struts fix came out."
+    },
+    {
+      "front": "What is the lesson of Equifax's expired certificate?",
+      "back": "Security tools can fail silently. If you do not check that monitoring works, you may be blind without knowing it."
+    }
+  ],
+  "plain": "Equifax is one of three big US companies that keep records on almost every adult's borrowing, which banks and landlords check before lending or renting. It holds very personal details, such as Social Security numbers, on hundreds of millions of people. In 2017 a known weakness in one of its many websites went unfixed, and for months nobody at Equifax noticed what was happening.",
+  "terms": [
+    {
+      "t": "credit bureaus",
+      "d": "Companies that collect records of people's borrowing and repayments and sell reports to lenders. Equifax is one of the three big US ones."
+    },
+    {
+      "t": "Social Security numbers",
+      "d": "The US national ID number used for tax, benefits and credit checks. Stolen ones can be used to open accounts in someone else's name."
+    },
+    {
+      "t": "credit reports",
+      "d": "Summaries of a person's borrowing history that lenders, landlords and employers use to decide whom to trust."
+    },
+    {
+      "t": "dispute portal",
+      "d": "An Equifax website where people could challenge mistakes on their credit reports. It was the way in."
+    },
+    {
+      "t": "Apache Struts",
+      "d": "A popular free framework, a ready-made foundation, for building Java websites. A serious flaw was found in it in March 2017.",
+      "also": [
+        "Struts"
+      ]
+    },
+    {
+      "t": "open-source",
+      "d": "Software whose code anyone can read, use and improve, usually free."
+    },
+    {
+      "t": "vulnerability",
+      "d": "A weakness in software that attackers can use to break in.",
+      "also": [
+        "vulnerable"
+      ]
+    },
+    {
+      "t": "CVE",
+      "d": "A public ID number given to each known security flaw. This one was CVE-2017-5638.",
+      "also": [
+        "CVE-2017-5638"
+      ]
+    },
+    {
+      "t": "patch",
+      "d": "A software update that fixes a flaw. Equifax failed to apply the Struts patch to the dispute portal.",
+      "also": [
+        "unpatched",
+        "patched"
+      ]
+    },
+    {
+      "t": "remote code execution",
+      "d": "When an attacker can make a distant computer run their own commands. It is one of the most serious kinds of flaw."
+    },
+    {
+      "t": "US-CERT",
+      "d": "The US government's computer emergency team, which sends out alerts about serious security flaws."
+    },
+    {
+      "t": "system administrators",
+      "d": "The staff who run and maintain an organisation's computers. Equifax's alert went to an out-of-date list of them.",
+      "also": [
+        "administrators",
+        "administrator"
+      ]
+    },
+    {
+      "t": "databases",
+      "d": "Organised stores of data that programs search and update. The attackers reached 48 beyond the portal's own.",
+      "also": [
+        "database"
+      ]
+    },
+    {
+      "t": "queries",
+      "d": "Requests to a database to look up or extract data. The attackers ran about 9,000."
+    },
+    {
+      "t": "digital certificate",
+      "d": "A small file that lets a computer prove its identity and handle encrypted traffic. Equifax's inspection tool needed one that had expired.",
+      "also": [
+        "certificate"
+      ]
+    },
+    {
+      "t": "encrypted",
+      "d": "Scrambled so outsiders cannot read it. The attackers hid inside encrypted traffic, which Equifax could not inspect while its certificate was expired."
+    },
+    {
+      "t": "Content-Type header",
+      "d": "A label attached to a web request saying what kind of data it carries. A booby-trapped one triggered the Struts flaw."
+    },
+    {
+      "t": "credentials",
+      "d": "Usernames and passwords or similar keys that grant access. The attackers found some that opened other databases."
+    },
+    {
+      "t": "GAO",
+      "d": "The US Government Accountability Office, Congress's investigative agency. It counted at least 145.5 million Americans affected."
+    },
+    {
+      "t": "forensic",
+      "d": "Specialist investigation of what attackers did, collecting evidence carefully so it holds up later."
+    },
+    {
+      "t": "segmentation",
+      "d": "Dividing a network and its data into separate zones, so a break-in to one part does not open everything."
+    }
   ]
 }

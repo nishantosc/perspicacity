@@ -11,13 +11,34 @@
     "A key business goal was that pilots already flying the previous model, the 737 NG, could move to the MAX without training in a flight simulator. To make the MAX handle like the NG, Boeing added software called MCAS, the Maneuvering Characteristics Augmentation System, which could automatically push the nose down by moving the horizontal stabilizer on the tail."
   ],
   "timeline": [
-    { "t": "Mar 2016", "text": "Boeing redesigns MCAS so it can also act at low speed, and increases how far it can move the stabilizer from 0.6 to 2.5 degrees." },
-    { "t": "2017", "text": "The 737 MAX is certified by the US Federal Aviation Administration and enters service. Pilot manuals do not describe MCAS." },
-    { "t": "28 Oct 2018", "text": "On the previous flight of the aircraft that would become Lion Air 610, the crew battle repeated nose-down trim, switch off the electric trim and land safely." },
-    { "t": "29 Oct 2018", "text": "Lion Air flight 610 crashes into the Java Sea 13 minutes after leaving Jakarta. All 189 people on board are killed. A rescue diver also dies during recovery." },
-    { "t": "Nov 2018", "text": "Boeing tells airlines about MCAS for the first time and issues guidance to pilots." },
-    { "t": "10 Mar 2019", "text": "Ethiopian Airlines flight 302 crashes six minutes after leaving Addis Ababa for Nairobi. All 157 people on board are killed." },
-    { "t": "Mar 2019 to Nov 2020", "text": "The 737 MAX is grounded worldwide while MCAS is redesigned and certification is reviewed." }
+    {
+      "t": "Mar 2016",
+      "text": "Boeing redesigns MCAS so it can also act at low speed, and increases how far it can move the stabilizer from 0.6 to 2.5 degrees."
+    },
+    {
+      "t": "2017",
+      "text": "The 737 MAX is certified by the US Federal Aviation Administration and enters service. Pilot manuals do not describe MCAS."
+    },
+    {
+      "t": "28 Oct 2018",
+      "text": "On the previous flight of the aircraft that would become Lion Air 610, the crew battle repeated nose-down trim, switch off the electric trim and land safely."
+    },
+    {
+      "t": "29 Oct 2018",
+      "text": "Lion Air flight 610 crashes into the Java Sea 13 minutes after leaving Jakarta. All 189 people on board are killed. A rescue diver also dies during recovery."
+    },
+    {
+      "t": "Nov 2018",
+      "text": "Boeing tells airlines about MCAS for the first time and issues guidance to pilots."
+    },
+    {
+      "t": "10 Mar 2019",
+      "text": "Ethiopian Airlines flight 302 crashes six minutes after leaving Addis Ababa for Nairobi. All 157 people on board are killed."
+    },
+    {
+      "t": "Mar 2019 to Nov 2020",
+      "text": "The 737 MAX is grounded worldwide while MCAS is redesigned and certification is reviewed."
+    }
   ],
   "clues": [
     "In both crashes, one of the aircraft's two angle-of-attack sensors gave a false, far-too-high reading shortly after take-off.",
@@ -28,10 +49,26 @@
   ],
   "question": "What system failure lay at the heart of both crashes?",
   "options": [
-    { "text": "Pilot error alone: the crews were poorly trained and mishandled a routine fault", "correct": false, "feedback": "The investigations found design, certification and disclosure failures that set the crews up against a hidden system; blaming the pilots alone misses them." },
-    { "text": "Engine failure caused by the new LEAP-1B engines", "correct": false, "feedback": "The engines worked; the danger came from software reacting to a single false sensor reading." },
-    { "text": "MCAS repeatedly pushed the nose down based on one faulty sensor, with powerful authority that pilots had not been told about", "correct": true, "feedback": "Yes: a single point of failure, too much authority, repeated activation and missing disclosure combined into a trap." },
-    { "text": "Sabotage of the aircraft's flight computers", "correct": false, "feedback": "There was no sabotage; the software behaved as designed, and the design itself was flawed." }
+    {
+      "text": "Pilot error alone: the crews were poorly trained and mishandled a routine fault",
+      "correct": false,
+      "feedback": "The investigations found design, certification and disclosure failures that set the crews up against a hidden system; blaming the pilots alone misses them."
+    },
+    {
+      "text": "Engine failure caused by the new LEAP-1B engines",
+      "correct": false,
+      "feedback": "The engines worked; the danger came from software reacting to a single false sensor reading."
+    },
+    {
+      "text": "MCAS repeatedly pushed the nose down based on one faulty sensor, with powerful authority that pilots had not been told about",
+      "correct": true,
+      "feedback": "Yes: a single point of failure, too much authority, repeated activation and missing disclosure combined into a trap."
+    },
+    {
+      "text": "Sabotage of the aircraft's flight computers",
+      "correct": false,
+      "feedback": "There was no sabotage; the software behaved as designed, and the design itself was flawed."
+    }
   ],
   "reveal": [
     "MCAS was designed to activate when the angle of attack looked dangerously high, and to trim the nose down. It read only one of the two angle-of-attack sensors. When that sensor failed and reported a very high angle, MCAS believed the aircraft was close to a stall when it was not. It pushed the nose down, waited, and if the false reading persisted, did it again, each time with up to 2.5 degrees of stabilizer movement, the authority it had been given in the 2016 redesign. Pilots could stop it by switching off electric trim, but turning the manual trim wheel against heavy aerodynamic forces could be extremely hard.",
@@ -46,17 +83,175 @@
   ],
   "impact": "346 people were killed in two crashes, and the 737 MAX was grounded worldwide for about 20 months.",
   "sources": [
-    { "title": "US House Committee on Transportation and Infrastructure, Final Committee Report: The Design, Development and Certification of the Boeing 737 MAX (September 2020)", "url": "https://democrats-transportation.house.gov/imo/media/doc/final_boeing_737_max_report.pdf" },
-    { "title": "Maneuvering Characteristics Augmentation System, Wikipedia", "url": "https://en.wikipedia.org/wiki/Maneuvering_Characteristics_Augmentation_System" }
+    {
+      "title": "US House Committee on Transportation and Infrastructure, Final Committee Report: The Design, Development and Certification of the Boeing 737 MAX (September 2020)",
+      "url": "https://democrats-transportation.house.gov/imo/media/doc/final_boeing_737_max_report.pdf"
+    },
+    {
+      "title": "Maneuvering Characteristics Augmentation System, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Maneuvering_Characteristics_Augmentation_System"
+    }
   ],
   "recall": [
-    { "q": "What is a single point of failure?", "options": ["A part whose failure alone can make the whole system fail", "A system with only one user", "The first failure in a test", "A backup that is never used"], "answer": 0, "why": "MCAS relied on one angle-of-attack sensor, so one bad sensor could trigger it." },
-    { "q": "Why did MCAS keep pushing the nose down?", "options": ["The pilots kept asking it to", "The engines were failing", "It kept re-activating while the faulty sensor still reported a high angle", "The autopilot was broken"], "answer": 2, "why": "The original design allowed repeated activations as long as the false reading persisted." },
-    { "q": "Which change to MCAS directly removed the single point of failure?", "options": ["Painting the sensors a brighter colour", "Requiring both angle-of-attack sensors to agree before it acts", "Making it act faster", "Hiding it from pilots"], "answer": 1, "why": "Comparing two sensors means one faulty reading is no longer enough to trigger it." }
+    {
+      "q": "What is a single point of failure?",
+      "options": [
+        "A part whose failure alone can make the whole system fail",
+        "A system with only one user",
+        "The first failure in a test",
+        "A backup that is never used"
+      ],
+      "answer": 0,
+      "why": "MCAS relied on one angle-of-attack sensor, so one bad sensor could trigger it."
+    },
+    {
+      "q": "Why did MCAS keep pushing the nose down?",
+      "options": [
+        "The pilots kept asking it to",
+        "The engines were failing",
+        "It kept re-activating while the faulty sensor still reported a high angle",
+        "The autopilot was broken"
+      ],
+      "answer": 2,
+      "why": "The original design allowed repeated activations as long as the false reading persisted."
+    },
+    {
+      "q": "Which change to MCAS directly removed the single point of failure?",
+      "options": [
+        "Painting the sensors a brighter colour",
+        "Requiring both angle-of-attack sensors to agree before it acts",
+        "Making it act faster",
+        "Hiding it from pilots"
+      ],
+      "answer": 1,
+      "why": "Comparing two sensors means one faulty reading is no longer enough to trigger it."
+    }
   ],
   "cards": [
-    { "front": "What was MCAS supposed to do?", "back": "Automatically push the 737 MAX's nose down at high angles of attack, so it would handle like the older 737 and not need new simulator training." },
-    { "front": "What is angle of attack?", "back": "The angle between a wing and the oncoming air. Too high, and the wing can stall; sensors measure it so the aircraft's systems can react." },
-    { "front": "Why limit an automated system's authority?", "back": "So that if it acts on bad data, humans can still overpower it. MCAS's large, repeated stabilizer movements were hard for pilots to counter." }
+    {
+      "front": "What was MCAS supposed to do?",
+      "back": "Automatically push the 737 MAX's nose down at high angles of attack, so it would handle like the older 737 and not need new simulator training."
+    },
+    {
+      "front": "What is angle of attack?",
+      "back": "The angle between a wing and the oncoming air. Too high, and the wing can stall; sensors measure it so the aircraft's systems can react."
+    },
+    {
+      "front": "Why limit an automated system's authority?",
+      "back": "So that if it acts on bad data, humans can still overpower it. MCAS's large, repeated stabilizer movements were hard for pilots to counter."
+    }
+  ],
+  "plain": "Boeing makes airliners, and the 737 is one of the most widely flown passenger jets ever. When Boeing fitted it with bigger engines, it added hidden software to make it fly like the older model. Within five months in 2018 and 2019, two of the new planes crashed minutes after take-off, killing 346 people.",
+  "terms": [
+    {
+      "t": "Boeing",
+      "d": "A large US maker of passenger aircraft. It designed the 737 MAX and its MCAS software."
+    },
+    {
+      "t": "Airbus",
+      "d": "Boeing's main European rival. Its fuel-efficient A320neo put commercial pressure on Boeing to update the 737 quickly.",
+      "also": [
+        "A320neo"
+      ]
+    },
+    {
+      "t": "737 MAX",
+      "d": "The fourth generation of the Boeing 737, with larger, more efficient engines. Both crashes involved this model.",
+      "also": [
+        "MAX"
+      ]
+    },
+    {
+      "t": "737 NG",
+      "d": "The previous generation of the 737. Boeing wanted pilots trained on it to fly the MAX without extra simulator training.",
+      "also": [
+        "NG"
+      ]
+    },
+    {
+      "t": "CFM LEAP-1B",
+      "d": "The larger, more fuel-efficient engines fitted to the 737 MAX. Their size and position changed how the plane's nose behaved.",
+      "also": [
+        "LEAP-1B"
+      ]
+    },
+    {
+      "t": "angle of attack",
+      "d": "The angle between the wing and the oncoming air. Too high, and the wing can stop producing lift, called a stall. Sensors on the nose measure it.",
+      "also": [
+        "angle-of-attack"
+      ]
+    },
+    {
+      "t": "MCAS",
+      "d": "Maneuvering Characteristics Augmentation System: software that automatically pushed the nose down when it believed the angle of attack was too high. It acted on a false reading in both crashes."
+    },
+    {
+      "t": "horizontal stabilizer",
+      "d": "The small horizontal wing at the tail. Tilting it raises or lowers the nose. MCAS moved it, and 2.5 degrees of movement is a powerful push.",
+      "also": [
+        "stabilizer"
+      ]
+    },
+    {
+      "t": "trim",
+      "d": "Adjusting the stabilizer so the plane holds its nose where the pilot wants without constant effort. MCAS used trim to push the nose down; pilots trimmed back up.",
+      "also": [
+        "trimmed",
+        "electric trim",
+        "manual trim wheel",
+        "nose-down trim"
+      ]
+    },
+    {
+      "t": "flight simulator",
+      "d": "A full-size cockpit replica on moving supports used to train pilots safely. Avoiding simulator training saved airlines time and money.",
+      "also": [
+        "simulator"
+      ]
+    },
+    {
+      "t": "Federal Aviation Administration",
+      "d": "The US government body that checks and certifies aircraft as safe to fly. It was criticised for its oversight of the MAX.",
+      "also": [
+        "FAA"
+      ]
+    },
+    {
+      "t": "certified",
+      "d": "Formally approved by a regulator as safe to carry passengers. Certification decided how closely MCAS was examined.",
+      "also": [
+        "certification"
+      ]
+    },
+    {
+      "t": "stall",
+      "d": "When a wing meets the air at too steep an angle and stops lifting properly. MCAS was meant to help prevent the conditions for one."
+    },
+    {
+      "t": "sensor-disagree alert",
+      "d": "A cockpit warning that the two angle-of-attack sensors are giving different readings. It was not working on most MAX planes.",
+      "also": [
+        "disagree"
+      ]
+    },
+    {
+      "t": "single point of failure",
+      "d": "One part whose failure alone can cause a disaster. MCAS relying on one sensor was exactly this.",
+      "also": [
+        "single sensor"
+      ]
+    },
+    {
+      "t": "grounded",
+      "d": "Banned from flying by regulators until a problem is fixed. The MAX was grounded worldwide for about 20 months.",
+      "also": [
+        "ground"
+      ]
+    },
+    {
+      "t": "safety-critical",
+      "d": "A label for systems whose failure could kill people. Such systems get much closer examination. MCAS was not treated as one."
+    }
   ]
 }

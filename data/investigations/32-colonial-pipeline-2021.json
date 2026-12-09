@@ -11,13 +11,34 @@
     "In 2021, ransomware gangs were thriving. Some, like DarkSide, ran ransomware as a service: they wrote the malware and ran the payment sites, while partners called affiliates broke into victims and shared the profits."
   ],
   "timeline": [
-    { "t": "6 May 2021", "text": "Attackers, already inside Colonial's network, steal about 100 gigabytes of data." },
-    { "t": "7 May", "text": "Colonial discovers a ransomware attack. Business computer systems have been encrypted by DarkSide ransomware." },
-    { "t": "7 May", "text": "Colonial shuts down the entire pipeline as a precaution, although its pumping control systems have not been encrypted. It pays a ransom of 75 bitcoin, about 4.4 million dollars, within hours." },
-    { "t": "9 to 11 May", "text": "Emergency measures loosen limits on fuel trucking across 17 states. Panic buying spreads; by 11 May, 71 percent of petrol stations around Charlotte, North Carolina are out of fuel." },
-    { "t": "12 May, 5 pm", "text": "Colonial restarts the pipeline after six days. Supplies take days more to return to normal." },
-    { "t": "7 June", "text": "The US Justice Department announces it has seized 63.7 bitcoin of the ransom, worth about 2.3 million dollars by then." },
-    { "t": "8 June", "text": "Chief executive Joseph Blount tells a Senate committee the attackers got in through an old VPN account that did not use multi-factor authentication." }
+    {
+      "t": "6 May 2021",
+      "text": "Attackers, already inside Colonial's network, steal about 100 gigabytes of data."
+    },
+    {
+      "t": "7 May",
+      "text": "Colonial discovers a ransomware attack. Business computer systems have been encrypted by DarkSide ransomware."
+    },
+    {
+      "t": "7 May",
+      "text": "Colonial shuts down the entire pipeline as a precaution, although its pumping control systems have not been encrypted. It pays a ransom of 75 bitcoin, about 4.4 million dollars, within hours."
+    },
+    {
+      "t": "9 to 11 May",
+      "text": "Emergency measures loosen limits on fuel trucking across 17 states. Panic buying spreads; by 11 May, 71 percent of petrol stations around Charlotte, North Carolina are out of fuel."
+    },
+    {
+      "t": "12 May, 5 pm",
+      "text": "Colonial restarts the pipeline after six days. Supplies take days more to return to normal."
+    },
+    {
+      "t": "7 June",
+      "text": "The US Justice Department announces it has seized 63.7 bitcoin of the ransom, worth about 2.3 million dollars by then."
+    },
+    {
+      "t": "8 June",
+      "text": "Chief executive Joseph Blount tells a Senate committee the attackers got in through an old VPN account that did not use multi-factor authentication."
+    }
   ],
   "clues": [
     "The attackers did not need a clever exploit to get in; they logged in.",
@@ -28,10 +49,26 @@
   ],
   "question": "How did the attackers get in, and why did the fuel stop flowing?",
   "options": [
-    { "text": "They hacked the pipeline's control systems directly and turned off the pumps", "correct": false, "feedback": "The pumping systems were not encrypted; Colonial chose to shut them down itself as a precaution." },
-    { "text": "An employee opened a malicious email attachment that destroyed the pipeline's software", "correct": false, "feedback": "Colonial's chief executive said the way in was an old VPN account, not an email attachment." },
-    { "text": "A stolen password for an old VPN account without multi-factor authentication let them in, and Colonial shut the pipeline down as a precaution", "correct": true, "feedback": "Right: one forgotten account with only a password opened the door, and fear of the unknown stopped the flow." },
-    { "text": "A rival company sabotaged the pipeline to raise fuel prices", "correct": false, "feedback": "Investigators attributed the attack to DarkSide ransomware, a criminal operation seeking a ransom." }
+    {
+      "text": "They hacked the pipeline's control systems directly and turned off the pumps",
+      "correct": false,
+      "feedback": "The pumping systems were not encrypted; Colonial chose to shut them down itself as a precaution."
+    },
+    {
+      "text": "An employee opened a malicious email attachment that destroyed the pipeline's software",
+      "correct": false,
+      "feedback": "Colonial's chief executive said the way in was an old VPN account, not an email attachment."
+    },
+    {
+      "text": "A stolen password for an old VPN account without multi-factor authentication let them in, and Colonial shut the pipeline down as a precaution",
+      "correct": true,
+      "feedback": "Right: one forgotten account with only a password opened the door, and fear of the unknown stopped the flow."
+    },
+    {
+      "text": "A rival company sabotaged the pipeline to raise fuel prices",
+      "correct": false,
+      "feedback": "Investigators attributed the attack to DarkSide ransomware, a criminal operation seeking a ransom."
+    }
   ],
   "reveal": [
     "The attackers entered through a VPN account that was no longer meant to be in use but had never been switched off. Its password was likely found among leaked credentials, and because the VPN did not require multi-factor authentication, the password alone was enough. Once inside, the attackers stole data and then launched DarkSide ransomware against Colonial's business systems, including billing.",
@@ -46,16 +83,166 @@
   ],
   "impact": "A six-day shutdown of the East Coast's largest fuel pipeline, widespread fuel shortages and panic buying, and a 4.4 million dollar ransom, 63.7 bitcoin of which the FBI later seized.",
   "sources": [
-    { "title": "Colonial Pipeline ransomware attack, Wikipedia", "url": "https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack" },
-    { "title": "PBS NewsHour, Colonial Pipeline CEO testifies as US recovers ransom payment", "url": "https://www.pbs.org/newshour/politics/watch-live-colonial-pipeline-ceo-testifies-on-cyber-attack-as-u-s-recovers-ransom-payment" }
+    {
+      "title": "Colonial Pipeline ransomware attack, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack"
+    },
+    {
+      "title": "PBS NewsHour, Colonial Pipeline CEO testifies as US recovers ransom payment",
+      "url": "https://www.pbs.org/newshour/politics/watch-live-colonial-pipeline-ceo-testifies-on-cyber-attack-as-u-s-recovers-ransom-payment"
+    }
   ],
   "recall": [
-    { "q": "How did the attackers get into Colonial's network?", "options": ["Through a zero-day exploit in the pumps", "A stolen password for an unused VPN account with no multi-factor authentication", "By bribing a guard", "Through a USB stick"], "answer": 1, "why": "A forgotten account protected only by a password was enough." },
-    { "q": "Why did the pipeline stop if the pump controls were not encrypted?", "options": ["The pipes froze", "The government ordered it", "Colonial shut it down as a precaution, unsure how far the attackers had reached", "The attackers turned off the electricity"], "answer": 2, "why": "Uncertainty and disrupted business systems led to a precautionary shutdown." },
-    { "q": "What is ransomware as a service?", "options": ["Criminal developers supply the malware and affiliates carry out attacks, sharing the profits", "A legal security product", "Insurance against ransomware", "A government cyber unit"], "answer": 0, "why": "DarkSide ran its operation this way." }
+    {
+      "q": "How did the attackers get into Colonial's network?",
+      "options": [
+        "Through a zero-day exploit in the pumps",
+        "A stolen password for an unused VPN account with no multi-factor authentication",
+        "By bribing a guard",
+        "Through a USB stick"
+      ],
+      "answer": 1,
+      "why": "A forgotten account protected only by a password was enough."
+    },
+    {
+      "q": "Why did the pipeline stop if the pump controls were not encrypted?",
+      "options": [
+        "The pipes froze",
+        "The government ordered it",
+        "Colonial shut it down as a precaution, unsure how far the attackers had reached",
+        "The attackers turned off the electricity"
+      ],
+      "answer": 2,
+      "why": "Uncertainty and disrupted business systems led to a precautionary shutdown."
+    },
+    {
+      "q": "What is ransomware as a service?",
+      "options": [
+        "Criminal developers supply the malware and affiliates carry out attacks, sharing the profits",
+        "A legal security product",
+        "Insurance against ransomware",
+        "A government cyber unit"
+      ],
+      "answer": 0,
+      "why": "DarkSide ran its operation this way."
+    }
   ],
   "cards": [
-    { "front": "Why is multi-factor authentication so important?", "back": "It means a stolen password alone cannot unlock an account. Colonial's attackers got in through a VPN account that did not have it." },
-    { "front": "IT versus OT?", "back": "IT runs business systems like billing and email; OT runs physical equipment like pumps and valves. At Colonial, an IT attack still led to an OT shutdown." }
+    {
+      "front": "Why is multi-factor authentication so important?",
+      "back": "It means a stolen password alone cannot unlock an account. Colonial's attackers got in through a VPN account that did not have it."
+    },
+    {
+      "front": "IT versus OT?",
+      "back": "IT runs business systems like billing and email; OT runs physical equipment like pumps and valves. At Colonial, an IT attack still led to an OT shutdown."
+    }
+  ],
+  "plain": "Colonial Pipeline runs a huge pipe that carries petrol, diesel and jet fuel from Texas to the eastern United States, supplying almost half the fuel used on the East Coast. In May 2021 criminals got into its computers and locked its files. The company switched the pipeline off for six days, and petrol stations across the Southeast ran dry.",
+  "terms": [
+    {
+      "t": "Colonial Pipeline",
+      "d": "The company running the largest fuel pipeline on the US East Coast, carrying about 45 percent of the region's fuel.",
+      "also": [
+        "Colonial"
+      ]
+    },
+    {
+      "t": "refineries",
+      "d": "Plants that turn crude oil into fuels such as petrol, diesel and jet fuel."
+    },
+    {
+      "t": "IT systems",
+      "d": "Business computers used for things like billing and email. These were the ones the attackers locked.",
+      "also": [
+        "business IT",
+        "business systems",
+        "business computer systems"
+      ]
+    },
+    {
+      "t": "operational technology",
+      "d": "Computers that control physical equipment, here the pumps and valves that move fuel. They were not locked, but the pipeline was stopped anyway.",
+      "also": [
+        "operational systems",
+        "control systems"
+      ]
+    },
+    {
+      "t": "VPN",
+      "d": "Virtual private network: a way for staff to log in to internal systems from outside. An old, forgotten VPN account was the way in.",
+      "also": [
+        "virtual private network"
+      ]
+    },
+    {
+      "t": "multi-factor authentication",
+      "d": "Needing a second proof, such as a code on your phone, as well as a password. Without it, a stolen password alone was enough to get in.",
+      "also": [
+        "MFA",
+        "second factor"
+      ]
+    },
+    {
+      "t": "ransomware",
+      "d": "Malicious software that scrambles a victim's files and demands payment to unscramble them.",
+      "also": [
+        "ransom"
+      ]
+    },
+    {
+      "t": "DarkSide",
+      "d": "A criminal ransomware gang. It wrote the software and ran payment sites, while partners carried out the break-ins."
+    },
+    {
+      "t": "ransomware as a service",
+      "d": "A criminal business model where one gang supplies the ransomware and partners use it to attack victims, splitting the money."
+    },
+    {
+      "t": "affiliates",
+      "d": "In ransomware as a service, the partners who break into victims and share the ransom with the gang.",
+      "also": [
+        "affiliate"
+      ]
+    },
+    {
+      "t": "encrypted",
+      "d": "Scrambled with a secret key so the files cannot be read without it. Colonial's billing systems were encrypted by the attackers."
+    },
+    {
+      "t": "bitcoin",
+      "d": "A digital currency often used for ransoms. Every payment is recorded publicly, which let the FBI trace and seize much of it."
+    },
+    {
+      "t": "decryption tool",
+      "d": "Software from the attackers that unscrambles the locked files once the ransom is paid. Colonial's was slow, so backups did most of the work.",
+      "also": [
+        "decryptor",
+        "decryption"
+      ]
+    },
+    {
+      "t": "backups",
+      "d": "Saved copies of data kept separately so systems can be restored after loss. Colonial relied largely on its own."
+    },
+    {
+      "t": "credentials",
+      "d": "Login details such as usernames and passwords. Leaked ones are traded online, which is likely how the attackers got the VPN password.",
+      "also": [
+        "credential dump",
+        "leaked credentials"
+      ]
+    },
+    {
+      "t": "dark web",
+      "d": "Hidden parts of the internet, not reachable through normal search, where criminals trade stolen data."
+    },
+    {
+      "t": "FBI",
+      "d": "The US federal police agency. It traced the ransom payment and seized 63.7 bitcoin."
+    },
+    {
+      "t": "critical infrastructure",
+      "d": "Systems a country depends on to function, such as fuel, power, water and transport."
+    }
   ]
 }

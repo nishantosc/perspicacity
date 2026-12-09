@@ -11,8 +11,57 @@
     "That makes Bloom filters a favourite first line of defence. Databases such as Cassandra and Google's Bigtable keep one per file on disk, so they can skip files that certainly do not hold a key instead of reading them. Browsers have used them to check web addresses against lists of dangerous sites before asking a server. The catch: a plain Bloom filter cannot delete anything, because switching off a bit might erase other items too."
   ],
   "cards": [
-    { "front": "What can a Bloom filter's answer be wrong about?", "back": "Only a \"probably yes\" can be wrong (a false positive). A \"no\" is always right, because an added item always sets all of its bits." },
-    { "front": "Why not use as many hash functions as possible?", "back": "Each extra hash sets more bits per item, so the array fills up faster. The best k is about (bits / items) x 0.69." },
-    { "front": "Where are Bloom filters used?", "back": "Anywhere a quick \"definitely not\" saves expensive work: databases skipping disk reads, caches, network routers and spell checkers." }
-  ]
+    {
+      "front": "What can a Bloom filter's answer be wrong about?",
+      "back": "Only a \"probably yes\" can be wrong (a false positive). A \"no\" is always right, because an added item always sets all of its bits."
+    },
+    {
+      "front": "Why not use as many hash functions as possible?",
+      "back": "Each extra hash sets more bits per item, so the array fills up faster. The best k is about (bits / items) x 0.69."
+    },
+    {
+      "front": "Where are Bloom filters used?",
+      "back": "Anywhere a quick \"definitely not\" saves expensive work: databases skipping disk reads, caches, network routers and spell checkers."
+    }
+  ],
+  "intro": {
+    "what": "A Bloom filter is a tiny memory that answers one question: have I seen this before? Think of a bouncer who remembers faces only as a few ticks on a list. A \"no\" is always right, but now and then he wrongly says \"probably yes\". Databases and browsers use it to skip slow work cheaply.",
+    "how": [
+      "In **Play with it**, type a word and tap **Add**, or tap **Add 5 random words**. Watch which bits in the row switch on.",
+      "Tap **Check 10 strangers**, or type a word you never added and tap **Check**. Look for a \"probably yes\" that is wrong: a false positive.",
+      "Move the **Bits in the array (m)** and **Hash functions (k)** sliders and watch the chance of a wrong \"yes\" change. **Empty it** starts again.",
+      "Open **Challenge: size it**. Pick m and k, then **Run the test** to hit the false-positive target with as few bits as you can.",
+      "The lab is done when you have added 5 words, caught a false positive and cleared the 5% challenge level."
+    ],
+    "terms": [
+      {
+        "t": "Bloom filter",
+        "d": "A row of bits plus a few hash functions, invented by Burton Bloom in 1970. It records that items were added without storing the items themselves."
+      },
+      {
+        "t": "Bit array",
+        "d": "A row of switches, each on or off. Here m is how many there are. More bits means fewer accidental overlaps but more memory."
+      },
+      {
+        "t": "Hash function",
+        "d": "A recipe that turns any word into a number in a fixed range, always giving the same number for the same word. Here each one picks a bit to switch on."
+      },
+      {
+        "t": "k (number of hashes)",
+        "d": "How many hash functions, and so how many bits, each word uses. Too few or too many both raise the error rate, so there is a sweet spot."
+      },
+      {
+        "t": "False positive",
+        "d": "A wrong \"yes\": the filter says a word was probably added when it never was, because other words happened to switch on all its bits."
+      },
+      {
+        "t": "Definitely not",
+        "d": "If any of a word's bits is off, it was certainly never added. A Bloom filter never gives a wrong \"no\"."
+      },
+      {
+        "t": "False-positive rate",
+        "d": "The share of never-added items the filter wrongly says yes to. About 9.6 bits per item gives roughly 1%."
+      }
+    ]
+  }
 }

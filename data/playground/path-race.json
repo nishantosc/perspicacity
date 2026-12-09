@@ -11,8 +11,53 @@
     "Your detour puzzle is the same game in reverse: level designers and warehouse planners think about how walls shape routes. Real robots plan on grids built from their sensors, often with diagonal moves and costs for rough ground, and for robot arms with many joints they switch to random-sampling planners such as RRT, because a grid over every joint angle would be far too big."
   ],
   "cards": [
-    { "front": "Breadth-first search", "back": "Explore every square one step away, then two, and so on. Finds a shortest route on an unweighted grid, but looks everywhere." },
-    { "front": "Greedy best-first search", "back": "Always expand the square that looks closest to the goal. Fast, but it ignores the cost so far and can take long detours." },
-    { "front": "Why A* is optimal", "back": "It ranks squares by cost so far plus an estimate that never overestimates, so it can never skip past the best route." }
-  ]
+    {
+      "front": "Breadth-first search",
+      "back": "Explore every square one step away, then two, and so on. Finds a shortest route on an unweighted grid, but looks everywhere."
+    },
+    {
+      "front": "Greedy best-first search",
+      "back": "Always expand the square that looks closest to the goal. Fast, but it ignores the cost so far and can take long detours."
+    },
+    {
+      "front": "Why A* is optimal",
+      "back": "It ranks squares by cost so far plus an estimate that never overestimates, so it can never skip past the best route."
+    }
+  ],
+  "intro": {
+    "what": "Robots, game characters and map apps all need to find a route from A to B. This lab races three classic search methods across a grid you design, so you can see which ones are thorough, which are fast, and which can be fooled.",
+    "how": [
+      "The green robot must reach the orange goal. Choose **Draw walls**, **Move robot** or **Move goal**, then tap or drag on the grid.",
+      "Press **Race BFS vs A*** and compare squares explored and path length for each planner.",
+      "Build walls that lure greedy best-first into a longer route, then press **Race greedy vs A***. **Show an example** helps.",
+      "For the detour goal, use at most 40 walls to stretch the shortest route to 50 steps, then **Measure with A***.",
+      "Finish all three goals: Race, Trap and Detour. Keep a route open; a walled-off goal scores nothing."
+    ],
+    "terms": [
+      {
+        "t": "Algorithm",
+        "d": "A fixed list of steps for solving a problem. Here, a method for finding a route."
+      },
+      {
+        "t": "Breadth-first search (BFS)",
+        "d": "Explores outwards evenly in all directions. It always finds a shortest route but checks many squares."
+      },
+      {
+        "t": "Greedy best-first",
+        "d": "Always heads for the square that looks closest to the goal. Often quick, but walls can trick it into long routes."
+      },
+      {
+        "t": "A* (A-star)",
+        "d": "Ranks squares by steps taken so far plus a guess of steps left. It finds a shortest route while exploring far less than BFS."
+      },
+      {
+        "t": "Heuristic",
+        "d": "A quick rule-of-thumb estimate, such as straight-line distance to the goal, used to guide a search."
+      },
+      {
+        "t": "Explored squares",
+        "d": "How many squares a planner had to look at before reaching the goal. Fewer means less work."
+      }
+    ]
+  }
 }

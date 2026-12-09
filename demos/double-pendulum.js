@@ -206,7 +206,7 @@ export function mount(el, ctx = {}) {
     goalEl.append(ul);
     if (goals.calm && goals.chaos && goals.butterfly && !doneCalled) {
       doneCalled = true; win.hidden = false;
-      win.textContent = 'All three. Same laws, same start to within a millionth of a degree, yet the future comes apart within seconds. Making the nudge 10 times smaller only buys a fixed few seconds more, which is why weather forecasts run out after a week or two, however good the computers get.';
+      win.textContent = 'All three. Same laws, same start to within a ten-thousandth of a degree, yet the future comes apart within seconds. Making the nudge 10 times smaller only buys a fixed few seconds more, which is why weather forecasts run out after a week or two, however good the computers get.';
       ctx.done && ctx.done();
     }
   }

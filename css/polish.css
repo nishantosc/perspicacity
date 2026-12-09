@@ -496,3 +496,35 @@ html:not(#x) .gpane .gp-tab{font-size:12.5px;line-height:1.2}
 .bits-reader-btn{display:none!important}
 @media (min-width:1100px) and (min-height:560px){.bits-reader-btn{display:inline-flex!important;gap:.35rem}}
 body.bits-reading .bits-reader-btn{color:var(--on-accent,var(--bg));background:var(--accent)}
+/* ==== Plain-language help: tappable words, word lists, plain summaries, how-to boxes, incident hints ==== */
+.term{text-decoration:underline dotted color-mix(in srgb,var(--accent) 70%,transparent);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.term:hover,.term[aria-expanded="true"]{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.term-pop{position:fixed;z-index:9000;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:.7rem .85rem .6rem;box-shadow:0 18px 44px -14px rgba(0,0,0,.45);animation:pane-in .14s ease-out}
+.term-pop-t{display:block;font-size:.95rem;margin-bottom:.2rem}
+.term-pop p{margin:0 0 .45rem;font-size:.92rem;line-height:1.45}
+.term-pop .term-save{padding:.2rem .5rem;font-size:.8rem}
+.words-box summary,.how-box summary{cursor:pointer;font-weight:650;list-style:none;display:flex;align-items:center;gap:.35rem}
+.words-box summary::-webkit-details-marker,.how-box summary::-webkit-details-marker{display:none}
+.words-box summary::after,.how-box summary::after{content:'';margin-left:auto;width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.55;transition:transform .15s}
+.words-box[open] summary::after,.how-box[open] summary::after{transform:rotate(-135deg)}
+.words-list{display:grid;grid-template-columns:minmax(7rem,max-content) 1fr;gap:.45rem .9rem;margin:.6rem 0 0}
+.words-list dt{font-weight:650}
+.words-list dd{margin:0;color:var(--muted,inherit);line-height:1.45}
+@media (max-width:560px){.words-list{grid-template-columns:1fr;gap:.1rem}.words-list dd{margin-bottom:.5rem}}
+.plain-box{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 10px 10px 0;padding:.55rem .8rem}
+.plain-box .plain-k{font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent-text,var(--accent))}
+.plain-box p{margin:.2rem 0 0;line-height:1.5}
+.case-help{gap:.7rem;margin:.4rem 0 1rem}
+.how-box{margin:.3rem 0 .9rem}
+.how-box .how-what{margin:.55rem 0 .3rem;line-height:1.5}
+.how-steps{margin:.3rem 0 .4rem;padding-left:1.3rem;line-height:1.5}
+.how-steps li{margin:.18rem 0}
+.how-tip{background:color-mix(in srgb,var(--accent) 9%,transparent);border-radius:8px;padding:.4rem .6rem;margin:.4rem 0}
+.how-words{margin-top:.5rem}
+.how-words>p{margin:0}
+.ic-hint{margin:.2rem 0 .6rem}
+.ic-hint-btn kbd{margin-left:.35rem;font-size:.7rem;opacity:.7}
+.ic-hint-body{margin-top:.45rem;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 10px 10px 0;padding:.5rem .75rem}
+.ic-hint-body p{margin:0;line-height:1.5}
+.ic-intro .plain-box{margin:-.2rem 0 .2rem}

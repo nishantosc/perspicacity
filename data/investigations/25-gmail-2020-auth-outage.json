@@ -140,5 +140,125 @@
       "front": "What happened in Google's December 2020 outage?",
       "back": "A migration left old quota parts reporting zero usage for the User ID Service. Automation cut its capacity and sign-ins failed worldwide for about 47 minutes."
     }
+  ],
+  "plain": "Almost every Google product, from Gmail to YouTube, first checks who you are when you are signed in. One internal system does that checking for all of them. In December 2020, for about 47 minutes, that system stopped working, and people around the world could not use any Google service that needed them signed in.",
+  "terms": [
+    {
+      "t": "User ID Service",
+      "d": "The internal Google system that keeps track of accounts and confirms who each signed-in user is. Every product that needs you signed in depends on it, so when it fails, they all fail."
+    },
+    {
+      "t": "credentials",
+      "d": "Proof of identity that a system hands out after checking who you are, like a wristband at a festival. Other Google services check it before letting you in."
+    },
+    {
+      "t": "Google Cloud",
+      "d": "Google's service that rents computing power and storage to other businesses. It also relies on Google's sign-in system.",
+      "also": [
+        "Cloud"
+      ]
+    },
+    {
+      "t": "quota",
+      "d": "A limit on how much shared computing resource a service may use, like a ration. Google's automation shrinks the quota of services that seem to use little.",
+      "also": [
+        "quota system",
+        "quota enforcement",
+        "quota management"
+      ]
+    },
+    {
+      "t": "migration",
+      "d": "Moving a system from an old setup to a new one. Leftover parts of the old quota system, still connected after the move, caused the trouble.",
+      "also": [
+        "migrations",
+        "migrating"
+      ]
+    },
+    {
+      "t": "grace period",
+      "d": "A set time during which a new rule is not yet enforced. While it lasted, the wrong usage figure did no harm."
+    },
+    {
+      "t": "data centre",
+      "d": "A building full of computers that run online services. Google has many, and the fix was tried in one before all the others.",
+      "also": [
+        "data centres",
+        "DC"
+      ]
+    },
+    {
+      "t": "PT",
+      "d": "Pacific Time, the time zone of California, where Google is based."
+    },
+    {
+      "t": "paged",
+      "d": "Alerted urgently, usually by phone, to deal with a problem. A 'PAGE' alert means someone must respond now.",
+      "also": [
+        "PAGE",
+        "pager"
+      ]
+    },
+    {
+      "t": "authenticated",
+      "d": "Confirmed as a particular signed-in user. 'Authenticated requests' are actions from people who are signed in, the ones that failed.",
+      "also": [
+        "authenticated traffic",
+        "authenticated requests"
+      ]
+    },
+    {
+      "t": "Paxos",
+      "d": "A method that lets several computers agree on the same data even if some fail. One elected 'leader' machine handles all changes. When it could not write, the system stalled.",
+      "also": [
+        "paxos"
+      ]
+    },
+    {
+      "t": "leader",
+      "d": "In a Paxos database, the one machine allowed to make changes (writes) on behalf of the group. Electing a different one would not help if all run under the same limit.",
+      "also": [
+        "leader election"
+      ]
+    },
+    {
+      "t": "consensus protocol",
+      "d": "A set of rules that lets several computers agree on one answer, such as what data is current, even when some fail.",
+      "also": [
+        "consensus"
+      ]
+    },
+    {
+      "t": "stale",
+      "d": "Out of date. The service refused to give answers it could not confirm were current, rather than risk being wrong.",
+      "also": [
+        "out of date"
+      ]
+    },
+    {
+      "t": "rate-limit",
+      "d": "To cap how many requests are allowed through per second. Useful against attacks, harmful if the traffic is genuine.",
+      "also": [
+        "throttle"
+      ]
+    },
+    {
+      "t": "failover",
+      "d": "Switching work to a backup system or location when the main one fails. It only helps if the backup is healthy.",
+      "also": [
+        "fail to"
+      ]
+    },
+    {
+      "t": "roll back",
+      "d": "To undo a recent software release by going back to the previous version.",
+      "also": [
+        "rollback"
+      ]
+    },
+    {
+      "t": "canary",
+      "d": "Trying a change in one small place first to check it is safe, named after canaries once taken into mines to warn of gas."
+    }
   ]
 }

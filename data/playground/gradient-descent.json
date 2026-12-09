@@ -11,8 +11,61 @@
     "Real models have millions or billions of dimensions instead of two, so nobody can draw the landscape. But the tools are the ones you just used: a learning rate, momentum (built into popular optimisers such as Adam), and patience. High-dimensional landscapes behave differently from this bumpy map, and in practice gradient descent finds good settings far more often than the toy suggests."
   ],
   "cards": [
-    { "front": "What does the learning rate control in gradient descent?", "back": "The size of each step taken against the slope. Too small is slow; too large overshoots and can diverge." },
-    { "front": "What is a local minimum?", "back": "A dip where every direction is uphill, but which is not the lowest point overall. Plain gradient descent stops there." },
-    { "front": "How does momentum help gradient descent?", "back": "Each step keeps a fraction of the previous step, so the ball builds speed and can roll over small ridges and through flat stretches." }
-  ]
+    {
+      "front": "What does the learning rate control in gradient descent?",
+      "back": "The size of each step taken against the slope. Too small is slow; too large overshoots and can diverge."
+    },
+    {
+      "front": "What is a local minimum?",
+      "back": "A dip where every direction is uphill, but which is not the lowest point overall. Plain gradient descent stops there."
+    },
+    {
+      "front": "How does momentum help gradient descent?",
+      "back": "Each step keeps a fraction of the previous step, so the ball builds speed and can roll over small ridges and through flat stretches."
+    }
+  ],
+  "intro": {
+    "what": "Training an AI model means hunting for the settings that make its errors smallest. Gradient descent does this like a walker in thick fog: it cannot see the whole landscape, only the slope underfoot, so it steps downhill and checks again. Here you drop a ball on a bumpy map and try to reach the deepest valley.",
+    "how": [
+      "Darker means lower loss, and the star marks the deepest valley. In **Challenge** mode, tap inside the glowing zone to drop the ball.",
+      "Pick a **Learning rate**: too small and the ball crawls, too big and it bounces or flies off the map.",
+      "Pick a **Momentum** to let the ball keep rolling over small ridges instead of stopping in the first dip.",
+      "Watch the loss chart below the board. Reach the star in few steps; at or under par earns gold.",
+      "Clear all three rounds to finish the lab. **Free play** lets you drop the ball anywhere."
+    ],
+    "terms": [
+      {
+        "t": "Loss",
+        "d": "A single number measuring how wrong a model is. Training tries to make it as small as possible. On the map, lower loss is darker."
+      },
+      {
+        "t": "Gradient",
+        "d": "The slope of the landscape at a point: which way is downhill and how steep it is."
+      },
+      {
+        "t": "Gradient descent",
+        "d": "Repeatedly taking a small step in the downhill direction to find a low point."
+      },
+      {
+        "t": "Learning rate",
+        "d": "How big each step is. Each step moves the ball by learning rate times slope."
+      },
+      {
+        "t": "Diverge",
+        "d": "When steps are so big the ball overshoots the valley, lands higher each time, and flies away instead of settling."
+      },
+      {
+        "t": "Local minimum",
+        "d": "A dip where every direction is uphill but which is not the lowest point overall. Plain gradient descent can get stuck there."
+      },
+      {
+        "t": "Global minimum",
+        "d": "The lowest point of the whole landscape. Here it is the star."
+      },
+      {
+        "t": "Momentum",
+        "d": "Letting each step keep part of the previous step, so the ball builds speed and can coast over small ridges."
+      }
+    ]
+  }
 }

@@ -132,5 +132,109 @@
       "front": "What caused the 2023 Optus outage?",
       "back": "A surge of routing information after an upstream software upgrade tripped default safety limits, and about 90 key routers disconnected. Over 10 million people lost service."
     }
+  ],
+  "plain": "Optus is one of Australia's biggest phone and internet companies, carrying calls and internet for millions of people. One morning in November 2023, its whole network went silent across the country. Phones, home internet, hospital systems, trains and card payments were hit, and thousands of people could not reach emergency services.",
+  "terms": [
+    {
+      "t": "Optus",
+      "d": "Australia's second-largest phone company, providing mobile, internet and landline services. Its network failed nationwide."
+    },
+    {
+      "t": "Singtel",
+      "d": "A large Singapore telecoms company that owns Optus. A software upgrade on one of its internet exchanges came just before the flood of updates."
+    },
+    {
+      "t": "telecommunications",
+      "d": "Phone, internet and data services that carry calls and messages over networks."
+    },
+    {
+      "t": "BGP",
+      "d": "Border Gateway Protocol: the system big networks use to tell each other which destinations they can reach, like constantly updated road maps shared between countries.",
+      "also": [
+        "Border Gateway Protocol"
+      ]
+    },
+    {
+      "t": "routers",
+      "d": "Devices that direct internet traffic towards its destination. About 90 of Optus's core routers switched themselves off.",
+      "also": [
+        "router",
+        "core routers"
+      ]
+    },
+    {
+      "t": "route",
+      "d": "A path through the networks to reach a destination. Routers keep a table of routes and update it as news arrives.",
+      "also": [
+        "routes",
+        "routing",
+        "route updates",
+        "route announcements",
+        "routing updates",
+        "routing information"
+      ]
+    },
+    {
+      "t": "internet exchange",
+      "d": "A place where networks connect to swap traffic with each other. Part of Optus's network connected to the world through a Singtel one overseas."
+    },
+    {
+      "t": "default",
+      "d": "The setting a device comes with from the manufacturer. Optus's routers still used default safety limits that did not suit its network.",
+      "also": [
+        "defaults"
+      ]
+    },
+    {
+      "t": "thresholds",
+      "d": "Set limits that trigger an action when crossed. When routing updates passed the routers' thresholds, they shut down to protect themselves.",
+      "also": [
+        "threshold"
+      ]
+    },
+    {
+      "t": "core network",
+      "d": "The central part of a network that everything else depends on. When its routers went down, all services fell together.",
+      "also": [
+        "core"
+      ]
+    },
+    {
+      "t": "AEDT",
+      "d": "Australian Eastern Daylight Time, the summer time zone of Sydney and Melbourne."
+    },
+    {
+      "t": "triple zero",
+      "d": "Australia's emergency phone number, 000. Mobiles should reach it through other networks when their own fails, but many calls failed.",
+      "also": [
+        "000"
+      ]
+    },
+    {
+      "t": "out-of-band",
+      "d": "A separate backup way to reach equipment that does not depend on the main network. Optus's management tools relied on the network that was down."
+    },
+    {
+      "t": "welfare checks",
+      "d": "Follow-up contact to make sure someone who tried to call emergency services is safe. Optus failed to do required checks on 369 people."
+    },
+    {
+      "t": "ACMA",
+      "d": "The Australian Communications and Media Authority, the regulator for phone and internet companies. It fined Optus 12 million dollars."
+    },
+    {
+      "t": "NOC",
+      "d": "Network operations centre: the room where staff watch over and run a network around the clock.",
+      "also": [
+        "noc"
+      ]
+    },
+    {
+      "t": "carrier",
+      "d": "A company that runs a phone network.",
+      "also": [
+        "carriers"
+      ]
+    }
   ]
 }

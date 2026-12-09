@@ -11,14 +11,38 @@
     "Even during construction, workers noticed the deck rising and falling in moderate winds, sometimes by several feet, and nicknamed it **Galloping Gertie**. The public felt the motion from opening day. Engineers tried tie-down cables and dampers and asked Professor F. B. Farquharson of the University of Washington to study the problem with wind-tunnel models. Most believed the bridge was safe."
   ],
   "timeline": [
-    { "t": "Late 1938", "text": "Construction begins on Moisseiff's slender design with 8-foot plate girders." },
-    { "t": "1 Jul 1940", "text": "The bridge opens to traffic. Its deck already ripples up and down in moderate winds." },
-    { "t": "1940", "text": "Fixes fail: tie-down cables snap shortly after installation, and hydraulic buffers are put out of action when their seals are damaged during sand-blasting." },
-    { "t": "2 Nov 1940", "text": "Farquharson's first wind-tunnel studies conclude. He proposes holes in the girders or streamlined fairings to change the airflow." },
-    { "t": "7 Nov, about 9:45", "text": "In winds of about 40 mph (64 km/h), the motion turns violent. The deck starts twisting: one side rises as the other falls, the two halves of the span twisting in opposite directions." },
-    { "t": "7 Nov, about 11:00", "text": "After over an hour of growing twists, suspender cables snap one after another and most of the main span falls into Puget Sound." },
-    { "t": "1941", "text": "A Federal Works Agency board including Othmar Ammann and Theodore von Kármán reports on possible causes." },
-    { "t": "14 Oct 1950", "text": "A replacement bridge opens on the same piers, with a deep, open stiffening truss tested in a wind tunnel." }
+    {
+      "t": "Late 1938",
+      "text": "Construction begins on Moisseiff's slender design with 8-foot plate girders."
+    },
+    {
+      "t": "1 Jul 1940",
+      "text": "The bridge opens to traffic. Its deck already ripples up and down in moderate winds."
+    },
+    {
+      "t": "1940",
+      "text": "Fixes fail: tie-down cables snap shortly after installation, and hydraulic buffers are put out of action when their seals are damaged during sand-blasting."
+    },
+    {
+      "t": "2 Nov 1940",
+      "text": "Farquharson's first wind-tunnel studies conclude. He proposes holes in the girders or streamlined fairings to change the airflow."
+    },
+    {
+      "t": "7 Nov, about 9:45",
+      "text": "In winds of about 40 mph (64 km/h), the motion turns violent. The deck starts twisting: one side rises as the other falls, the two halves of the span twisting in opposite directions."
+    },
+    {
+      "t": "7 Nov, about 11:00",
+      "text": "After over an hour of growing twists, suspender cables snap one after another and most of the main span falls into Puget Sound."
+    },
+    {
+      "t": "1941",
+      "text": "A Federal Works Agency board including Othmar Ammann and Theodore von Kármán reports on possible causes."
+    },
+    {
+      "t": "14 Oct 1950",
+      "text": "A replacement bridge opens on the same piers, with a deep, open stiffening truss tested in a wind tunnel."
+    }
   ],
   "clues": [
     "For four months the bridge had galloped up and down without failing. On the last morning the motion changed character: the deck began to twist about its centre line, a mode engineers had not seen it use before.",
@@ -28,10 +52,26 @@
   ],
   "question": "What tore Galloping Gertie apart?",
   "options": [
-    { "text": "Simple resonance: gusts or vortices pushing the deck at exactly its natural frequency, like a singer shattering a glass", "correct": false, "feedback": "The textbook story, but nothing in the wind was pulsing at 0.2 Hz: vortex shedding was about five times faster, and the wind was steady." },
-    { "text": "Aeroelastic flutter: as the deck twisted, it changed how the wind pushed on it, so the wind fed energy into every twist", "correct": true, "feedback": "Yes. The motion and the airflow formed a feedback loop that acted like negative damping, so the twisting grew until cables failed." },
-    { "text": "Weak, defective steel that cracked under the normal weight of traffic", "correct": false, "feedback": "The structure carried its loads fine for months; it failed because of motion the wind drove, with almost no traffic on it." },
-    { "text": "An earthquake shaking the towers", "correct": false, "feedback": "There was no earthquake; the whole event was filmed in a windstorm." }
+    {
+      "text": "Simple resonance: gusts or vortices pushing the deck at exactly its natural frequency, like a singer shattering a glass",
+      "correct": false,
+      "feedback": "The textbook story, but nothing in the wind was pulsing at 0.2 Hz: vortex shedding was about five times faster, and the wind was steady."
+    },
+    {
+      "text": "Aeroelastic flutter: as the deck twisted, it changed how the wind pushed on it, so the wind fed energy into every twist",
+      "correct": true,
+      "feedback": "Yes. The motion and the airflow formed a feedback loop that acted like negative damping, so the twisting grew until cables failed."
+    },
+    {
+      "text": "Weak, defective steel that cracked under the normal weight of traffic",
+      "correct": false,
+      "feedback": "The structure carried its loads fine for months; it failed because of motion the wind drove, with almost no traffic on it."
+    },
+    {
+      "text": "An earthquake shaking the towers",
+      "correct": false,
+      "feedback": "There was no earthquake; the whole event was filmed in a windstorm."
+    }
   ],
   "reveal": [
     "The deck was so shallow and flexible that it twisted easily, and its blunt, solid sides shaped the airflow badly. Once it started twisting, each twist changed the angle at which the wind met the deck, and large swirls of air formed above and below the roadway. The timing of those forces was such that the wind pushed in the same direction the deck was already moving. Instead of draining energy from the motion, as friction normally does, the air added energy every cycle. Engineers call this **aeroelastic flutter**, and in this regime it behaves like negative damping: the motion grows without limit for any steady wind above a threshold, around 35 mph for this bridge.",
@@ -47,33 +87,183 @@
   ],
   "impact": "No human deaths, but a $6.4 million bridge lost after four months, and a permanent change in how every long-span bridge is designed and wind-tested.",
   "sources": [
-    { "title": "Tacoma Narrows Bridge (1940) (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1940)" },
-    { "title": "Tacoma Narrows Bridge history (Washington State Department of Transportation)", "url": "https://wsdot.wa.gov/tnbhistory/" },
-    { "title": "Aeroelasticity, including flutter (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Aeroelasticity" }
+    {
+      "title": "Tacoma Narrows Bridge (1940) (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Tacoma_Narrows_Bridge_(1940)"
+    },
+    {
+      "title": "Tacoma Narrows Bridge history (Washington State Department of Transportation)",
+      "url": "https://wsdot.wa.gov/tnbhistory/"
+    },
+    {
+      "title": "Aeroelasticity, including flutter (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Aeroelasticity"
+    }
   ],
   "recall": [
     {
       "q": "What is the key difference between aeroelastic flutter and simple resonance?",
-      "options": ["Flutter needs an earthquake", "In flutter the structure's own motion makes the steady wind feed it energy; resonance needs an outside push at the right rhythm", "Resonance only happens in water", "There is no difference"],
+      "options": [
+        "Flutter needs an earthquake",
+        "In flutter the structure's own motion makes the steady wind feed it energy; resonance needs an outside push at the right rhythm",
+        "Resonance only happens in water",
+        "There is no difference"
+      ],
       "answer": 1,
       "why": "Tacoma Narrows twisted at its own rhythm while the wind, steady rather than pulsing, simply powered the motion."
     },
     {
       "q": "Which design choice made the bridge vulnerable?",
-      "options": ["Using too many cables", "A very shallow, solid plate-girder deck that was flexible in twisting and blocked the wind", "Building it too high above the water", "Painting it the wrong colour"],
+      "options": [
+        "Using too many cables",
+        "A very shallow, solid plate-girder deck that was flexible in twisting and blocked the wind",
+        "Building it too high above the water",
+        "Painting it the wrong colour"
+      ],
       "answer": 1,
       "why": "The 8-foot girders saved money and looked sleek, but made a thin, blunt ribbon that twisted easily."
     },
     {
       "q": "What became standard practice after the collapse?",
-      "options": ["Banning suspension bridges", "Wind-tunnel testing and aerodynamic design of long-span bridges", "Building only stone bridges", "Closing bridges whenever it is windy"],
+      "options": [
+        "Banning suspension bridges",
+        "Wind-tunnel testing and aerodynamic design of long-span bridges",
+        "Building only stone bridges",
+        "Closing bridges whenever it is windy"
+      ],
       "answer": 1,
       "why": "Engineers learned to treat long bridges as dynamic structures in moving air."
     }
   ],
   "cards": [
-    { "front": "Why did the Tacoma Narrows Bridge collapse?", "back": "Aeroelastic flutter: its twisting motion changed the airflow so that a steady 40 mph wind added energy every cycle, until cables snapped." },
-    { "front": "Negative damping?", "back": "When a system's surroundings add energy to a motion instead of removing it, so oscillations grow instead of dying away." },
-    { "front": "Why is 'resonance' a misleading textbook explanation for Tacoma Narrows?", "back": "Nothing in the wind pulsed at the bridge's 0.2 Hz twisting frequency; the motion was self-excited by a steady wind." }
+    {
+      "front": "Why did the Tacoma Narrows Bridge collapse?",
+      "back": "Aeroelastic flutter: its twisting motion changed the airflow so that a steady 40 mph wind added energy every cycle, until cables snapped."
+    },
+    {
+      "front": "Negative damping?",
+      "back": "When a system's surroundings add energy to a motion instead of removing it, so oscillations grow instead of dying away."
+    },
+    {
+      "front": "Why is 'resonance' a misleading textbook explanation for Tacoma Narrows?",
+      "back": "Nothing in the wind pulsed at the bridge's 0.2 Hz twisting frequency; the motion was self-excited by a steady wind."
+    }
+  ],
+  "plain": "In 1940 Washington State opened a long, elegant bridge across a stretch of sea called the Tacoma Narrows, with its road hung from steel cables. It was unusually thin for its length, and from the start it bounced up and down in the wind. Engineers had to decide whether the motion was a harmless quirk or a danger to the people driving across.",
+  "terms": [
+    {
+      "t": "suspension bridge",
+      "d": "A bridge whose road deck hangs from cables slung between tall towers, like a washing line holding up clothes. It can cross long distances but can be flexible.",
+      "also": [
+        "suspension bridges"
+      ]
+    },
+    {
+      "t": "deck",
+      "d": "The flat part of a bridge that carries the road. Tacoma's deck was very thin and narrow for its length, so it bent and twisted easily."
+    },
+    {
+      "t": "strait",
+      "d": "A narrow stretch of sea between two pieces of land. The Tacoma Narrows is a strait of Puget Sound, an inlet of the Pacific in Washington State."
+    },
+    {
+      "t": "Puget Sound",
+      "d": "A large inlet of the sea in Washington State. The bridge crossed one of its narrow channels, and the wreck still lies on its floor."
+    },
+    {
+      "t": "trusses",
+      "d": "Frameworks of steel beams joined in triangles, strong and stiff but open, so wind can blow through them. The state's own engineers wanted deep trusses to stiffen the deck.",
+      "also": [
+        "truss",
+        "open-truss"
+      ]
+    },
+    {
+      "t": "plate girders",
+      "d": "Beams made of solid steel sheets. Moisseiff's 8-foot plate girders were cheaper and sleeker, but formed a solid, blunt face that wind could not pass through.",
+      "also": [
+        "girders",
+        "girder"
+      ]
+    },
+    {
+      "t": "Leon Moisseiff",
+      "d": "A famous New York bridge engineer and consultant on the Golden Gate Bridge. His slimmer, cheaper design won out over the state's.",
+      "also": [
+        "Moisseiff"
+      ]
+    },
+    {
+      "t": "main span",
+      "d": "The longest stretch of a bridge between its two towers. At 2,800 feet, Tacoma's was the third longest in the world."
+    },
+    {
+      "t": "Galloping Gertie",
+      "d": "The nickname workers and the public gave the bridge because its deck rose and fell in moderate winds."
+    },
+    {
+      "t": "dampers",
+      "d": "Devices that soak up motion, like the shock absorbers in a car. Dampers and hydraulic buffers were fitted but failed or were put out of action.",
+      "also": [
+        "hydraulic buffers"
+      ]
+    },
+    {
+      "t": "tie-down cables",
+      "d": "Extra cables anchoring the deck to the ground to hold it still. At Tacoma they snapped shortly after being installed."
+    },
+    {
+      "t": "wind tunnel",
+      "d": "A chamber where air is blown over a scale model to see how a real structure would behave in wind. Professor Farquharson used one to study the deck.",
+      "also": [
+        "wind-tunnel"
+      ]
+    },
+    {
+      "t": "fairings",
+      "d": "Smooth, curved covers added to a structure so air flows round it more easily, like the nose of a plane. Farquharson proposed them to change the airflow over the deck."
+    },
+    {
+      "t": "mph",
+      "d": "Miles per hour. A steady 40 mph wind is about 64 km/h: strong, but not a hurricane."
+    },
+    {
+      "t": "mode",
+      "d": "A particular pattern of motion a structure can move in. For months the deck moved up and down; on the last day it switched to a new twisting mode."
+    },
+    {
+      "t": "suspender cables",
+      "d": "The vertical cables connecting the main cables to the deck, holding the road up. They snapped one after another as the twisting grew."
+    },
+    {
+      "t": "resonance",
+      "d": "When pushes arrive in time with a structure's natural rhythm and build up its motion, like pushing a swing at just the right moment. The textbook explanation for Tacoma, but the timing does not fit.",
+      "also": [
+        "natural frequency"
+      ]
+    },
+    {
+      "t": "vortices",
+      "d": "Swirls of air that peel off alternately from each side of an object in a wind. At Tacoma they would have swirled about five times faster than the bridge twisted.",
+      "also": [
+        "vortex",
+        "vortex shedding"
+      ]
+    },
+    {
+      "t": "aeroelastic flutter",
+      "d": "A feedback loop where a structure's own movement changes how the wind pushes on it, so a steady wind adds energy with every twist, like a flag flapping in a steady breeze.",
+      "also": [
+        "flutter"
+      ]
+    },
+    {
+      "t": "negative damping",
+      "d": "The opposite of friction: instead of draining energy from a motion so it dies away, the wind kept adding energy, so the twisting grew."
+    },
+    {
+      "t": "piers",
+      "d": "The foundations, set into the seabed, that support a bridge's towers. The replacement bridge reused the original piers."
+    }
   ]
 }

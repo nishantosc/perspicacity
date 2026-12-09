@@ -136,5 +136,124 @@
       "front": "What is split brain in databases?",
       "back": "Two copies each accept writes the other lacks, so neither is complete. Merging them safely can take far longer than the failure that caused it."
     }
+  ],
+  "plain": "GitHub is a website where millions of programmers store and work on their code. It keeps copies of its data in two places, on opposite coasts of the US, and automatic tools switch between them if one fails. In 2018 a network link dropped for under a minute, and the site was then slow and out of date for over a day.",
+  "terms": [
+    {
+      "t": "MySQL",
+      "d": "A widely used database program. GitHub stores things like issues, pull requests and user details in MySQL databases."
+    },
+    {
+      "t": "pull requests",
+      "d": "Proposed changes to code, put up for others to review and accept. Their records were among the data affected.",
+      "also": [
+        "PRs"
+      ]
+    },
+    {
+      "t": "cluster",
+      "d": "A group of database machines that work together to hold the same data.",
+      "also": [
+        "clusters",
+        "database cluster",
+        "database clusters"
+      ]
+    },
+    {
+      "t": "primary",
+      "d": "The one database machine in a cluster allowed to accept new changes (writes). Others copy from it.",
+      "also": [
+        "primaries",
+        "cluster primaries"
+      ]
+    },
+    {
+      "t": "replicas",
+      "d": "Copies of a database that follow the primary and can take over if it fails. Some were on the West Coast.",
+      "also": [
+        "replica"
+      ]
+    },
+    {
+      "t": "writes",
+      "d": "Changes saved to a database, such as a new comment or code push. Each coast ended up with writes the other lacked.",
+      "also": [
+        "write"
+      ]
+    },
+    {
+      "t": "Orchestrator",
+      "d": "The tool GitHub used to spot a failed primary and automatically promote a replica to replace it. It acted during the 43-second gap."
+    },
+    {
+      "t": "Raft",
+      "d": "A method that lets several computers vote to agree on a decision, such as whether a primary has really failed."
+    },
+    {
+      "t": "promotes",
+      "d": "In databases, to promote a replica is to make it the new primary.",
+      "also": [
+        "promoted",
+        "promoting",
+        "promote"
+      ]
+    },
+    {
+      "t": "milliseconds",
+      "d": "Thousandths of a second. An extra 60 for each database call across the country adds up when a page makes many calls.",
+      "also": [
+        "ms"
+      ]
+    },
+    {
+      "t": "partition",
+      "d": "A network split, where parts of a system can no longer talk to each other, even briefly. Each side may then act on its own.",
+      "also": [
+        "partitions"
+      ]
+    },
+    {
+      "t": "webhooks",
+      "d": "Automatic messages GitHub sends to other services when something happens, such as new code being pushed, often triggering tests or deployments.",
+      "also": [
+        "webhook"
+      ]
+    },
+    {
+      "t": "GitHub Pages",
+      "d": "A GitHub feature that builds and hosts simple websites from code stored on GitHub.",
+      "also": [
+        "Pages builds",
+        "Pages"
+      ]
+    },
+    {
+      "t": "consistency",
+      "d": "Every copy of the data agreeing. GitHub chose this over speed: slower recovery, but nobody's work thrown away.",
+      "also": [
+        "consistent",
+        "integrity",
+        "data integrity"
+      ]
+    },
+    {
+      "t": "terabytes",
+      "d": "Units of data, each about a million million bytes, roughly hundreds of hours of video. Restoring several takes hours."
+    },
+    {
+      "t": "backlog",
+      "d": "A queue of work waiting to be done. Over five million webhook events had piled up.",
+      "also": [
+        "queue"
+      ]
+    },
+    {
+      "t": "CI",
+      "d": "Continuous integration: automated testing that runs whenever code changes, often triggered by webhooks."
+    },
+    {
+      "t": "chaos testing",
+      "d": "Deliberately breaking parts of a system in controlled ways to check it copes, before real failures happen."
+    }
   ]
 }

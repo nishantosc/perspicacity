@@ -202,6 +202,15 @@ Hand-picked long-form essays and articles worth an evening. They live only in th
     "hook": "One sentence on what it is.", "why": "Why it is worth the time.", "take": ["Three", "things", "you take away"] } ]
 ```
 
+## 4k. Help for newcomers (cases, incident levels, labs, games)
+
+Readers are curious but not specialists. Anything a newcomer might not know gets explained in the content itself (no AI needed):
+
+- **Investigations** take `plain` (2 to 4 jargon-free sentences: what the organisation does and what was at stake, no spoilers) and `terms`: `[{ "t": "channel file", "d": "1 to 3 plain sentences: what it is, then why it matters here", "also": ["channel files"] }]`. Every `t`/`also` must appear in the case or its incident scenario. The app underlines the first use of each term in every section; a tap shows the meaning and offers to save it to the glossary. Skip everyday words ("server", "update").
+- **Incident scenarios** (`data/incidents.json`) take `brief_plain` (1 to 2 sentences: who you are, what the system does) and a `hint` on every step: decode the feed in plain words, then a nudge about priorities. Never name or point at an option. Every investigation should have a scenario.
+- **Playground toys** take `intro`: `{ "what": "...", "how": ["3 to 5 steps naming the real controls and what finishes it"], "terms": [{ "t", "d" }] }`, shown as "Before you start".
+- **Games**: `data/howto.json` → `games.<id>`: `{ what, how: [], tip, terms: [] }`, shown as "How to play" (open the first time a reader meets a game).
+
 ## 5. Demos: `demos/<demoId>.js`
 Each demo is a self-contained ES module:
 ```js

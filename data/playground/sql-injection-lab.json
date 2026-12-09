@@ -23,5 +23,45 @@
       "front": "Is it legal to test for SQL injection on any website?",
       "back": "No. Without the owner's permission it is unauthorised access; testers need written permission or an official bug bounty."
     }
-  ]
+  ],
+  "intro": {
+    "what": "Many websites build database commands by pasting in whatever you type. If that text contains code, the database may run it. This fake staff portal lets you break in with a single quote mark, then fix the flaw the way real developers do.",
+    "how": [
+      "Watch **The query the server will run** update as you type in the login box or the staff directory search.",
+      "Challenge 1: log in as admin without knowing the password. Use **Hint** if stuck.",
+      "Challenge 2: make the directory show everyone's passwords using UNION. **Peek at the database schema** shows column names.",
+      "Challenge 3: switch to **Parameterised queries (safe)** and try both attacks again. Watch them fail.",
+      "If you drop the users table, press **Restore the users table**. Completing all three challenges finishes the lab."
+    ],
+    "terms": [
+      {
+        "t": "SQL",
+        "d": "The language used to ask a database for data, for example \"select the user whose name is X\"."
+      },
+      {
+        "t": "Query",
+        "d": "A single command sent to a database, such as a lookup or an update."
+      },
+      {
+        "t": "SQL injection",
+        "d": "Typing text that the site pastes into its query, so your text becomes code the database runs."
+      },
+      {
+        "t": "UNION",
+        "d": "An SQL keyword that glues the results of a second query onto the first, if both have the same number of columns."
+      },
+      {
+        "t": "Comment (--)",
+        "d": "In SQL, two dashes tell the database to ignore the rest of the line, which can cut off a password check."
+      },
+      {
+        "t": "Parameterised query",
+        "d": "A query where the shape is fixed first and your input is sent separately as data, so it can never become code."
+      },
+      {
+        "t": "Schema",
+        "d": "The layout of a database: its tables and the names of their columns."
+      }
+    ]
+  }
 }

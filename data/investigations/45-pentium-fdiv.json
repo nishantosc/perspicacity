@@ -11,15 +11,42 @@
     "Nicely assumed the problem was his own: a programming error, the compiler, the motherboard. Professors who blame the hardware are usually wrong. He spent months ruling things out."
   ],
   "timeline": [
-    { "t": "1993", "text": "Intel launches the Pentium with a faster floating-point division unit." },
-    { "t": "May 1994", "text": "Intel's own testing finds that division is very rarely slightly wrong. Judging it trivial, Intel quietly fixes it in later chips and tells no one." },
-    { "t": "June 1994", "text": "Nicely first notices inconsistent results after adding a Pentium to his computers." },
-    { "t": "Oct 1994", "text": "Having ruled out other causes, Nicely reports the problem to Intel on 24 October, then emails other researchers on 30 October asking them to test their machines." },
-    { "t": "7 Nov 1994", "text": "Electronic Engineering Times reports the flaw after the email spreads on CompuServe and the internet." },
-    { "t": "22 Nov 1994", "text": "CNN covers the bug. Intel says it will replace chips only for customers who can show they need the accuracy." },
-    { "t": "12 Dec 1994", "text": "IBM stops shipping its Pentium-based computers." },
-    { "t": "Late Dec 1994", "text": "Intel gives in and offers to replace any flawed Pentium on request." },
-    { "t": "17 Jan 1995", "text": "Intel announces a 475 million dollar charge to cover replacing and writing off the chips." }
+    {
+      "t": "1993",
+      "text": "Intel launches the Pentium with a faster floating-point division unit."
+    },
+    {
+      "t": "May 1994",
+      "text": "Intel's own testing finds that division is very rarely slightly wrong. Judging it trivial, Intel quietly fixes it in later chips and tells no one."
+    },
+    {
+      "t": "June 1994",
+      "text": "Nicely first notices inconsistent results after adding a Pentium to his computers."
+    },
+    {
+      "t": "Oct 1994",
+      "text": "Having ruled out other causes, Nicely reports the problem to Intel on 24 October, then emails other researchers on 30 October asking them to test their machines."
+    },
+    {
+      "t": "7 Nov 1994",
+      "text": "Electronic Engineering Times reports the flaw after the email spreads on CompuServe and the internet."
+    },
+    {
+      "t": "22 Nov 1994",
+      "text": "CNN covers the bug. Intel says it will replace chips only for customers who can show they need the accuracy."
+    },
+    {
+      "t": "12 Dec 1994",
+      "text": "IBM stops shipping its Pentium-based computers."
+    },
+    {
+      "t": "Late Dec 1994",
+      "text": "Intel gives in and offers to replace any flawed Pentium on request."
+    },
+    {
+      "t": "17 Jan 1995",
+      "text": "Intel announces a 475 million dollar charge to cover replacing and writing off the chips."
+    }
   ],
   "clues": [
     "The same division gave exactly the same wrong answer on three different Pentium computers, while older machines with 486 chips got it right.",
@@ -30,10 +57,26 @@
   ],
   "question": "What made the Pentium divide wrongly?",
   "options": [
-    { "text": "A bug in Nicely's software or his compiler", "correct": false, "feedback": "Other people reproduced it with simple tools like a spreadsheet, and the same code was correct on 486 machines." },
-    { "text": "A batch of chips damaged by dust or overheating in the factory", "correct": false, "feedback": "A random manufacturing defect would hit some chips and not others, and would not give identical wrong answers on every machine." },
-    { "text": "A few missing entries in the lookup table used by the new division circuit", "correct": true, "feedback": "Yes. A handful of table cells that should have held +2 held 0, so certain divisions picked the wrong digit." },
-    { "text": "Cosmic rays flipping bits during long calculations", "correct": false, "feedback": "Cosmic-ray errors are random and rare; this error was perfectly repeatable for specific numbers." }
+    {
+      "text": "A bug in Nicely's software or his compiler",
+      "correct": false,
+      "feedback": "Other people reproduced it with simple tools like a spreadsheet, and the same code was correct on 486 machines."
+    },
+    {
+      "text": "A batch of chips damaged by dust or overheating in the factory",
+      "correct": false,
+      "feedback": "A random manufacturing defect would hit some chips and not others, and would not give identical wrong answers on every machine."
+    },
+    {
+      "text": "A few missing entries in the lookup table used by the new division circuit",
+      "correct": true,
+      "feedback": "Yes. A handful of table cells that should have held +2 held 0, so certain divisions picked the wrong digit."
+    },
+    {
+      "text": "Cosmic rays flipping bits during long calculations",
+      "correct": false,
+      "feedback": "Cosmic-ray errors are random and rare; this error was perfectly repeatable for specific numbers."
+    }
   ],
   "reveal": [
     "Long division by hand means guessing each next digit of the answer, multiplying back and subtracting. The SRT method lets a chip guess loosely, because a slightly wrong guess can be corrected in later steps, so the guess can come from a small lookup table indexed by the first few bits of the divisor and the current remainder. The Pentium's table, stored in a compact circuit called a programmable logic array, had 2,048 cells, of which 1,066 should have held a digit from −2 to +2.",
@@ -49,8 +92,14 @@
   ],
   "impact": "A 475 million dollar charge, the first full recall of a computer chip, and an industry-wide move to formal verification of hardware.",
   "sources": [
-    { "title": "Pentium FDIV bug (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Pentium_FDIV_bug" },
-    { "title": "Intel's $475 million error: the silicon behind the Pentium division bug (Ken Shirriff)", "url": "https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html" }
+    {
+      "title": "Pentium FDIV bug (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Pentium_FDIV_bug"
+    },
+    {
+      "title": "Intel's $475 million error: the silicon behind the Pentium division bug (Ken Shirriff)",
+      "url": "https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html"
+    }
   ],
   "recall": [
     {
@@ -88,8 +137,115 @@
     }
   ],
   "cards": [
-    { "front": "What was the Pentium FDIV bug?", "back": "Missing entries in a lookup table in the Pentium's division circuit made certain floating-point divisions slightly wrong." },
-    { "front": "Who found the FDIV bug?", "back": "Thomas Nicely, a mathematics professor at Lynchburg College, while computing sums over twin primes in 1994." },
-    { "front": "What is formal verification?", "back": "Using mathematical proof to show a circuit or program always meets its specification. Intel adopted it widely after FDIV." }
+    {
+      "front": "What was the Pentium FDIV bug?",
+      "back": "Missing entries in a lookup table in the Pentium's division circuit made certain floating-point divisions slightly wrong."
+    },
+    {
+      "front": "Who found the FDIV bug?",
+      "back": "Thomas Nicely, a mathematics professor at Lynchburg College, while computing sums over twin primes in 1994."
+    },
+    {
+      "front": "What is formal verification?",
+      "back": "Using mathematical proof to show a circuit or program always meets its specification. Intel adopted it widely after FDIV."
+    }
+  ],
+  "plain": "Intel makes the processors, the 'brains', inside most personal computers. In 1994 its new Pentium chip, sold on doing maths faster, was found to give slightly wrong answers to certain divisions. The error was very rare, but the chip was in millions of computers, and how the company responded would decide whether customers trusted it.",
+  "terms": [
+    {
+      "t": "Intel",
+      "d": "The world's biggest maker of computer processors. The Pentium was its flagship chip in the mid-1990s."
+    },
+    {
+      "t": "Pentium",
+      "d": "Intel's processor launched in 1993, the main chip inside millions of new PCs. One of its selling points was faster maths.",
+      "also": [
+        "Pentiums"
+      ]
+    },
+    {
+      "t": "processor",
+      "d": "The main chip in a computer that carries out instructions and calculations, sometimes called its brain."
+    },
+    {
+      "t": "486",
+      "d": "Intel's previous processor, the one the Pentium replaced. Older 486 machines did the same divisions correctly, which pointed to the new chip."
+    },
+    {
+      "t": "floating-point",
+      "d": "The way computers handle numbers with decimal points, such as 3.14159. Scientists, engineers and spreadsheets rely on it being exact."
+    },
+    {
+      "t": "prime numbers",
+      "d": "Whole numbers divisible only by 1 and themselves, such as 7 and 13. Twin primes are pairs two apart, such as 11 and 13. Thomas Nicely was studying them when he spotted the bug.",
+      "also": [
+        "twin primes"
+      ]
+    },
+    {
+      "t": "reciprocals",
+      "d": "One divided by a number: the reciprocal of 4 is 0.25. Nicely was adding up huge numbers of these, so division accuracy really mattered."
+    },
+    {
+      "t": "compiler",
+      "d": "A program that translates code written by a person into instructions the computer can run. Nicely checked whether it, rather than the chip, was causing the error."
+    },
+    {
+      "t": "motherboard",
+      "d": "The main circuit board inside a computer, which the processor and other parts plug into."
+    },
+    {
+      "t": "stepping",
+      "d": "Chipmakers' term for a revised version of the same chip design with fixes built in. Intel planned to correct the bug in a later stepping."
+    },
+    {
+      "t": "erratum",
+      "d": "A published notice listing a known mistake in a product, so users can work around it. Chipmakers publish errata for known bugs."
+    },
+    {
+      "t": "CompuServe",
+      "d": "An early online service where people swapped messages and files before the web was widespread. News of the bug spread there."
+    },
+    {
+      "t": "EE Times",
+      "d": "Electronic Engineering Times, a trade newspaper for the electronics industry. It broke the story in November 1994.",
+      "also": [
+        "Electronic Engineering Times"
+      ]
+    },
+    {
+      "t": "SRT",
+      "d": "A fast method for dividing in hardware, named after its inventors' initials. It guesses each next digit of the answer from a small table inside the chip, like a pupil checking a times table."
+    },
+    {
+      "t": "lookup table",
+      "d": "A stored grid of ready-made answers the chip checks instead of working them out each time. Five cells in the Pentium's division table held 0 where they should have held +2.",
+      "also": [
+        "table"
+      ]
+    },
+    {
+      "t": "bits",
+      "d": "The 1s and 0s computers use to store everything. The SRT method worked out two bits of the answer per clock tick."
+    },
+    {
+      "t": "write-offs",
+      "d": "Accounting for stock or assets as worthless. Intel's 475 million dollar charge covered replacing chips and writing off flawed ones.",
+      "also": [
+        "writing off"
+      ]
+    },
+    {
+      "t": "patch",
+      "d": "A software update that fixes or works around a problem. A hardware flaw built into a chip cannot be truly fixed by one."
+    },
+    {
+      "t": "test suite",
+      "d": "The collection of checks a product is run through before release. Random tests rarely hit a bug that appears once in 9 billion divisions."
+    },
+    {
+      "t": "formal verification",
+      "d": "Using mathematical proof to show a circuit always does what its specification says, covering every case rather than only the ones a test happens to try."
+    }
   ]
 }

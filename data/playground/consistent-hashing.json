@@ -23,5 +23,45 @@
       "front": "Why use virtual nodes?",
       "back": "Placing each server at many points on the ring splits its share into small arcs, which evens out the load."
     }
-  ]
+  ],
+  "intro": {
+    "what": "Big websites spread their data across many servers, so they need a rule for which server holds which item. The obvious rule reshuffles almost everything when you add or remove a server. Consistent hashing places servers and items around a ring, so a change only moves a small share of the items.",
+    "how": [
+      "Compare the hash ring on the left with plain **hash % n** on the right. Each square is a key, such as a user session.",
+      "Tap **+ Add a server** and read how many keys moved in each view. **Undo** puts it back.",
+      "Move the **Virtual nodes per server** slider to split each server into many small arcs and even out the load.",
+      "Tap a server to remove it and check that only its keys move.",
+      "Complete all three challenges: move under 25% of keys, get the busiest server to 1.35x its fair share or less, and remove a server."
+    ],
+    "terms": [
+      {
+        "t": "Key",
+        "d": "A name used to look up a piece of stored data, such as a user ID or a web address."
+      },
+      {
+        "t": "Hash",
+        "d": "A number worked out from a key by a fixed recipe. The same key always gives the same number, and different keys look randomly spread."
+      },
+      {
+        "t": "hash % n",
+        "d": "Take the key's hash and find the remainder after dividing by n, the number of servers. Simple, but change n and nearly every key's answer changes."
+      },
+      {
+        "t": "Cache",
+        "d": "A fast store of copies of data. When keys move to the wrong server, the cache misses and has to fetch everything again."
+      },
+      {
+        "t": "Hash ring",
+        "d": "Imagine the hash values bent into a circle. Servers and keys are both placed on it, and each key belongs to the next server clockwise."
+      },
+      {
+        "t": "Virtual nodes",
+        "d": "Placing each server at many points on the ring instead of one, so its share is many small arcs that average out to a fairer load."
+      },
+      {
+        "t": "Fair share",
+        "d": "The number of keys each server would hold if they were split perfectly evenly."
+      }
+    ]
+  }
 }

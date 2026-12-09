@@ -3,7 +3,7 @@
   "title": "Chaos twins",
   "field": "physics",
   "minutes": 6,
-  "hook": "Two identical pendulums start a millionth of a degree apart. Guess how long they stay twins before chaos tears them apart.",
+  "hook": "Two identical pendulums start a ten-thousandth of a degree apart. Guess how long they stay twins before chaos tears them apart.",
   "demo": "double-pendulum",
   "learn": [
     "A double pendulum is just one pendulum hanging from the end of another, and it obeys nothing more exotic than Newton's laws. There is no randomness anywhere in the simulation. Yet with a big starting swing, two pendulums that begin almost exactly together soon move completely differently. This is **chaos**: a system that is fully determined by its laws but so sensitive to its starting point that, in practice, its long-term future cannot be predicted.",
@@ -11,8 +11,57 @@
     "Edward Lorenz stumbled on this in the early 1960s, when re-running a weather simulation from rounded-off numbers produced a completely different forecast. It is why weather forecasts lose their skill after a week or two however powerful the computers, why forecasters run whole ensembles of slightly different starts, and why chaos turns up in planetary orbits over millions of years, dripping taps, heart rhythms and the stock market."
   ],
   "cards": [
-    { "front": "What is chaos, in physics?", "back": "Deterministic behaviour that is so sensitive to its starting conditions that tiny differences grow exponentially, making long-term prediction impossible in practice." },
-    { "front": "Why does a 10 times smaller nudge only buy a few seconds?", "back": "In chaos the gap multiplies by a fixed factor each second, so shrinking it 10 times only adds the few seconds needed to grow it back." },
-    { "front": "Butterfly effect?", "back": "Edward Lorenz's image for sensitive dependence: in a chaotic system like the weather, a tiny change can eventually lead to a completely different outcome." }
-  ]
+    {
+      "front": "What is chaos, in physics?",
+      "back": "Deterministic behaviour that is so sensitive to its starting conditions that tiny differences grow exponentially, making long-term prediction impossible in practice."
+    },
+    {
+      "front": "Why does a 10 times smaller nudge only buy a few seconds?",
+      "back": "In chaos the gap multiplies by a fixed factor each second, so shrinking it 10 times only adds the few seconds needed to grow it back."
+    },
+    {
+      "front": "Butterfly effect?",
+      "back": "Edward Lorenz's image for sensitive dependence: in a chaotic system like the weather, a tiny change can eventually lead to a completely different outcome."
+    }
+  ],
+  "intro": {
+    "what": "A double pendulum is one pendulum hanging from the end of another. It follows simple, exact laws with no randomness, yet two that start almost identically soon move completely differently. This is chaos, the same reason weather forecasts stop being reliable after a week or two.",
+    "how": [
+      "Set the start with the **Upper arm start angle** and **Lower arm start angle** sliders, or drag the bobs. Twin B is the outline.",
+      "Choose **Twin B's nudge**, from 1 degree down to 0.0001 degrees, then press **Release**.",
+      "Watch the **Gap between twins** and the log-scale chart. A straight rising line means the gap is multiplying steadily.",
+      "Try gentle swings and wild ones. **Reset to start** returns to your chosen start.",
+      "Finish three challenges: stay together 20 seconds, split in under 10 seconds with a tiny nudge, and split with three different nudges."
+    ],
+    "terms": [
+      {
+        "t": "Pendulum",
+        "d": "A weight on an arm that swings back and forth under gravity, like a clock pendulum."
+      },
+      {
+        "t": "Bob",
+        "d": "The weight at the end of a pendulum's arm. Here each pendulum has two."
+      },
+      {
+        "t": "Chaos",
+        "d": "Behaviour that follows exact rules but is so sensitive to its starting point that tiny differences grow huge, making long-term prediction impossible in practice."
+      },
+      {
+        "t": "Deterministic",
+        "d": "Fully decided by its rules and starting state, with no chance involved. Run it again from exactly the same start and you get exactly the same result."
+      },
+      {
+        "t": "Butterfly effect",
+        "d": "Edward Lorenz's image for chaos: in a system like the weather, a tiny change can eventually lead to a completely different outcome."
+      },
+      {
+        "t": "Exponential growth",
+        "d": "Growth by multiplying by roughly the same factor each step, such as doubling every second, rather than adding the same amount."
+      },
+      {
+        "t": "Log scale",
+        "d": "A chart axis where each step up means ten times more, not a fixed amount more. Exponential growth shows as a straight line on it."
+      }
+    ]
+  }
 }

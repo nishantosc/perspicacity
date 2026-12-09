@@ -11,8 +11,61 @@
     "Programmers and compilers exploit both. They choose loop orders that follow memory, process big arrays in small tiles that fit in cache (a key trick behind fast matrix multiplication), and fuse loops so data is reused while it is hot. None of this changes the answer, only the speed, which is exactly why it is easy to miss."
   ],
   "cards": [
-    { "front": "Why is looping over a 2D array row by row usually faster than column by column?", "back": "Rows are stored next to each other in memory, so each cache line fetched is fully used before moving on." },
-    { "front": "What is spatial locality?", "back": "Using data stored close to data you just used. Cache lines bring in neighbours, so they come almost for free." },
-    { "front": "What is loop tiling (blocking)?", "back": "Working on a small block of data that fits in the cache, using it fully before moving on, to avoid repeated trips to slow memory." }
-  ]
+    {
+      "front": "Why is looping over a 2D array row by row usually faster than column by column?",
+      "back": "Rows are stored next to each other in memory, so each cache line fetched is fully used before moving on."
+    },
+    {
+      "front": "What is spatial locality?",
+      "back": "Using data stored close to data you just used. Cache lines bring in neighbours, so they come almost for free."
+    },
+    {
+      "front": "What is loop tiling (blocking)?",
+      "back": "Working on a small block of data that fits in the cache, using it fully before moving on, to avoid repeated trips to slow memory."
+    }
+  ],
+  "intro": {
+    "what": "A processor works far faster than main memory can feed it, so it keeps a small, fast store of recently used data called a cache. It is like keeping the books you are using on your desk instead of walking to the library each time. The order you read data in decides how often the desk has what you need.",
+    "how": [
+      "The grid is an 8 x 8 table of numbers stored row by row. A gap marks where each 4-number cache line ends.",
+      "In each level, read the task, then pick one of the loops under **Choose your loop** and watch it run.",
+      "Green squares are hits (already in cache) and red squares are misses (fetched from slow memory). Beat the target hit rate shown.",
+      "Try the **Sandbox** to tap cells yourself: read four neighbours in a row, then jump down a column, and compare.",
+      "Clear all three levels to finish the lab."
+    ],
+    "terms": [
+      {
+        "t": "Cache",
+        "d": "A small, very fast memory next to the processor that holds copies of recently used data so it does not have to be fetched again from slow main memory."
+      },
+      {
+        "t": "RAM (main memory)",
+        "d": "The computer's large working memory. It holds far more than the cache but takes roughly a hundred times longer to reach."
+      },
+      {
+        "t": "Cache line",
+        "d": "The chunk of neighbouring values that moves between memory and cache in one go. Real CPUs use 64 bytes; the toy uses 4 numbers."
+      },
+      {
+        "t": "Hit and miss",
+        "d": "A hit means the value was already in the cache, which is fast. A miss means it had to be fetched from main memory, which is slow."
+      },
+      {
+        "t": "Hit rate",
+        "d": "The percentage of reads that were hits. Higher is faster."
+      },
+      {
+        "t": "Eviction (least recently used)",
+        "d": "When the cache is full, a line must be thrown out to make room. Here the one used longest ago goes first."
+      },
+      {
+        "t": "Spatial locality",
+        "d": "Using data stored next to data you just used. Because whole lines are fetched, neighbours arrive almost for free."
+      },
+      {
+        "t": "Temporal locality",
+        "d": "Reusing the same data again soon, while it is still in the cache."
+      }
+    ]
+  }
 }

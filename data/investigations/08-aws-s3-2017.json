@@ -11,13 +11,34 @@
     "Many other AWS services quietly depend on S3 too, from launching virtual machines to serverless functions. If S3 in us-east-1 stops, a lot of things you would not expect stop with it."
   ],
   "timeline": [
-    { "t": "09:37 PST", "text": "An S3 engineer, following an established playbook to debug a slow billing system, runs a command to remove a small number of servers. One input is entered incorrectly." },
-    { "t": "Minutes later", "text": "Requests to S3 in us-east-1 start failing. Websites lose images, apps stop loading, smart-home devices stop responding." },
-    { "t": "Meanwhile", "text": "AWS's Service Health Dashboard keeps showing green for S3. AWS posts updates on Twitter and in a banner instead." },
-    { "t": "11:37 PST", "text": "AWS can finally update individual service statuses on its dashboard." },
-    { "t": "12:26 PST", "text": "The index subsystem is back enough to serve reads, lists and deletes." },
-    { "t": "13:18 PST", "text": "The index subsystem is fully recovered." },
-    { "t": "13:54 PST", "text": "The placement subsystem recovers and S3 works normally again. Other AWS services clear their backlogs after that." }
+    {
+      "t": "09:37 PST",
+      "text": "An S3 engineer, following an established playbook to debug a slow billing system, runs a command to remove a small number of servers. One input is entered incorrectly."
+    },
+    {
+      "t": "Minutes later",
+      "text": "Requests to S3 in us-east-1 start failing. Websites lose images, apps stop loading, smart-home devices stop responding."
+    },
+    {
+      "t": "Meanwhile",
+      "text": "AWS's Service Health Dashboard keeps showing green for S3. AWS posts updates on Twitter and in a banner instead."
+    },
+    {
+      "t": "11:37 PST",
+      "text": "AWS can finally update individual service statuses on its dashboard."
+    },
+    {
+      "t": "12:26 PST",
+      "text": "The index subsystem is back enough to serve reads, lists and deletes."
+    },
+    {
+      "t": "13:18 PST",
+      "text": "The index subsystem is fully recovered."
+    },
+    {
+      "t": "13:54 PST",
+      "text": "The placement subsystem recovers and S3 works normally again. Other AWS services clear their backlogs after that."
+    }
   ],
   "clues": [
     "Nobody attacked AWS and no hardware failed. The trouble began with a person running a command that had been run safely many times before.",
@@ -27,10 +48,26 @@
   ],
   "question": "Why did S3 go down for hours?",
   "options": [
-    { "text": "A massive DDoS attack overwhelmed the region", "correct": false, "feedback": "There was no attack; AWS's own postmortem traces it to a command typed during debugging." },
-    { "text": "A power cut hit the Virginia data centres", "correct": false, "feedback": "The servers had power; they had been removed from service by a command." },
-    { "text": "A mistyped input removed too many servers, forcing a slow full restart of core subsystems", "correct": true, "feedback": "Right: one wrong input took out critical capacity, and a restart that had not been practised at that scale took hours." },
-    { "text": "A bad software release corrupted the stored data", "correct": false, "feedback": "The stored data itself was not the problem; the subsystems that find and place it were offline." }
+    {
+      "text": "A massive DDoS attack overwhelmed the region",
+      "correct": false,
+      "feedback": "There was no attack; AWS's own postmortem traces it to a command typed during debugging."
+    },
+    {
+      "text": "A power cut hit the Virginia data centres",
+      "correct": false,
+      "feedback": "The servers had power; they had been removed from service by a command."
+    },
+    {
+      "text": "A mistyped input removed too many servers, forcing a slow full restart of core subsystems",
+      "correct": true,
+      "feedback": "Right: one wrong input took out critical capacity, and a restart that had not been practised at that scale took hours."
+    },
+    {
+      "text": "A bad software release corrupted the stored data",
+      "correct": false,
+      "feedback": "The stored data itself was not the problem; the subsystems that find and place it were offline."
+    }
   ],
   "reveal": [
     "S3's billing system was running slowly, and an authorized engineer used an established playbook to remove a few servers from one of the subsystems it used. One of the command's inputs was wrong. Instead of a few servers, the tool removed a much larger set, including servers supporting the index subsystem and the placement subsystem.",
@@ -46,17 +83,176 @@
   ],
   "impact": "About four hours of S3 disruption in us-east-1, breaking many websites, apps and AWS services, plus a status page that could not report it.",
   "sources": [
-    { "title": "AWS: Summary of the Amazon S3 service disruption in the Northern Virginia (US-EAST-1) region", "url": "https://aws.amazon.com/message/41926/" },
-    { "title": "TechCrunch: Amazon AWS S3 outage is breaking things for a lot of websites and apps", "url": "https://techcrunch.com/2017/02/28/amazon-aws-s3-outage-is-breaking-things-for-a-lot-of-websites-and-apps/" }
+    {
+      "title": "AWS: Summary of the Amazon S3 service disruption in the Northern Virginia (US-EAST-1) region",
+      "url": "https://aws.amazon.com/message/41926/"
+    },
+    {
+      "title": "TechCrunch: Amazon AWS S3 outage is breaking things for a lot of websites and apps",
+      "url": "https://techcrunch.com/2017/02/28/amazon-aws-s3-outage-is-breaking-things-for-a-lot-of-websites-and-apps/"
+    }
   ],
   "recall": [
-    { "q": "What started the S3 outage?", "options": ["A cyberattack", "A hardware fire", "An incorrect input in a command meant to remove a few servers", "A failed software update"], "answer": 2, "why": "The command worked as written but removed far more capacity than intended." },
-    { "q": "Why did recovery take hours?", "options": ["Core subsystems needed a full restart that had not been done at that scale for years", "Engineers could not get into the building", "All the data had to be restored from backup tapes", "AWS waited for customers to approve the fix"], "answer": 0, "why": "An unrehearsed cold restart of a system that had grown enormously was slow." },
-    { "q": "What was AWS's main fix?", "options": ["Firing the engineer", "Banning all manual commands", "Moving S3 to another country", "Making the tool remove capacity slowly and never below a safe minimum"], "answer": 3, "why": "Guardrails in the tool stop the same typo from doing the same damage." }
+    {
+      "q": "What started the S3 outage?",
+      "options": [
+        "A cyberattack",
+        "A hardware fire",
+        "An incorrect input in a command meant to remove a few servers",
+        "A failed software update"
+      ],
+      "answer": 2,
+      "why": "The command worked as written but removed far more capacity than intended."
+    },
+    {
+      "q": "Why did recovery take hours?",
+      "options": [
+        "Core subsystems needed a full restart that had not been done at that scale for years",
+        "Engineers could not get into the building",
+        "All the data had to be restored from backup tapes",
+        "AWS waited for customers to approve the fix"
+      ],
+      "answer": 0,
+      "why": "An unrehearsed cold restart of a system that had grown enormously was slow."
+    },
+    {
+      "q": "What was AWS's main fix?",
+      "options": [
+        "Firing the engineer",
+        "Banning all manual commands",
+        "Moving S3 to another country",
+        "Making the tool remove capacity slowly and never below a safe minimum"
+      ],
+      "answer": 3,
+      "why": "Guardrails in the tool stop the same typo from doing the same damage."
+    }
   ],
   "cards": [
-    { "front": "What is a blast radius?", "back": "How much breaks when one thing fails. Splitting systems into cells and regions keeps the blast radius of a mistake small." },
-    { "front": "Why should a status page not depend on your own service?", "back": "When the service fails, the status page fails with it. In 2017, AWS's dashboard could not report the S3 outage because it relied on S3." },
-    { "front": "What is a guardrail in operations tooling?", "back": "A built-in check that refuses dangerous actions, like removing too much capacity at once. It catches human error instead of blaming humans." }
+    {
+      "front": "What is a blast radius?",
+      "back": "How much breaks when one thing fails. Splitting systems into cells and regions keeps the blast radius of a mistake small."
+    },
+    {
+      "front": "Why should a status page not depend on your own service?",
+      "back": "When the service fails, the status page fails with it. In 2017, AWS's dashboard could not report the S3 outage because it relied on S3."
+    },
+    {
+      "front": "What is a guardrail in operations tooling?",
+      "back": "A built-in check that refuses dangerous actions, like removing too much capacity at once. It catches human error instead of blaming humans."
+    }
+  ],
+  "plain": "Amazon Web Services rents out computing power and storage to a huge number of companies, and its storage service, S3, holds files for countless websites and apps. One February morning in 2017, S3 in its biggest US location stopped working. Images vanished from websites, apps stopped loading and smart-home gadgets went silent for hours.",
+  "terms": [
+    {
+      "t": "AWS",
+      "d": "Amazon Web Services, Amazon's business renting servers, storage and other computing services to other companies over the internet."
+    },
+    {
+      "t": "Amazon S3",
+      "d": "Amazon's Simple Storage Service, where many websites and apps keep their files. If it stops, anything that relies on those files breaks.",
+      "also": [
+        "S3",
+        "Simple Storage Service"
+      ]
+    },
+    {
+      "t": "object",
+      "d": "S3's word for a stored file plus its details, such as a photo or a backup.",
+      "also": [
+        "objects"
+      ]
+    },
+    {
+      "t": "us-east-1",
+      "d": "AWS's oldest and one of its largest regions, in Northern Virginia. Many companies run everything there."
+    },
+    {
+      "t": "regions",
+      "d": "Separate geographic locations where AWS runs its data centres. Each region is meant to work independently of the others.",
+      "also": [
+        "region"
+      ]
+    },
+    {
+      "t": "subsystems",
+      "d": "The separate parts that together make up a large system, each with its own job.",
+      "also": [
+        "subsystem"
+      ]
+    },
+    {
+      "t": "index subsystem",
+      "d": "The part of S3 that keeps track of every stored object and where it lives, like a library catalogue. Without it, S3 cannot find, list, save or delete anything.",
+      "also": [
+        "index"
+      ]
+    },
+    {
+      "t": "placement subsystem",
+      "d": "The part of S3 that decides where new files get stored. It also had to be restarted from scratch.",
+      "also": [
+        "placement"
+      ]
+    },
+    {
+      "t": "metadata",
+      "d": "Data about data: names, sizes and locations of stored files rather than the files themselves. Checking all of it after the restart took hours."
+    },
+    {
+      "t": "playbook",
+      "d": "A written, step-by-step procedure for a routine task. The engineer was following an established one."
+    },
+    {
+      "t": "PST",
+      "d": "Pacific Standard Time, US west coast time in winter, where AWS reported its timeline."
+    },
+    {
+      "t": "Service Health Dashboard",
+      "d": "AWS's public status page showing whether its services are working. It stayed green because it relied on S3 itself.",
+      "also": [
+        "dashboard",
+        "status dashboard"
+      ]
+    },
+    {
+      "t": "DDoS",
+      "d": "Distributed denial of service: an attack that floods a service with fake traffic from many machines. It was a natural first guess, but wrong."
+    },
+    {
+      "t": "EC2",
+      "d": "Amazon's service for renting virtual computers. New ones could not start because EC2 depends on S3."
+    },
+    {
+      "t": "Lambda",
+      "d": "Amazon's service for running small pieces of code on demand without managing servers. Some of it failed too."
+    },
+    {
+      "t": "EBS",
+      "d": "Elastic Block Store, Amazon's virtual hard disks for its rented computers. Some were affected."
+    },
+    {
+      "t": "pager",
+      "d": "The alerting system that wakes or summons the on-call engineer when something breaks."
+    },
+    {
+      "t": "SLO",
+      "d": "Service level objective: the target for how reliably a service should work, such as a share of requests that must succeed."
+    },
+    {
+      "t": "503s",
+      "d": "Error replies meaning 'service unavailable': the server is there but cannot handle the request right now."
+    },
+    {
+      "t": "GET",
+      "d": "A request to read a file. LIST, PUT and DELETE list, save and remove files. All need the index."
+    },
+    {
+      "t": "cells",
+      "d": "Smaller, independent slices of a big system, so one failure only affects one slice. AWS sped up splitting S3's index into cells."
+    },
+    {
+      "t": "postmortem",
+      "d": "A written review after an incident explaining what happened and what will change, ideally without blaming individuals."
+    }
   ]
 }

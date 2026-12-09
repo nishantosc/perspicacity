@@ -23,5 +23,49 @@
       "front": "Why doesn't frequency analysis work on AES?",
       "back": "AES output looks statistically random, with no letter patterns to exploit, and its key space is far too large to search."
     }
-  ]
+  ],
+  "intro": {
+    "what": "A cipher scrambles a message so only someone with the key can read it. Old ciphers just swapped letters by a fixed rule, which leaves a fingerprint: in English, E is by far the most common letter. Here you crack six secret messages by matching bar charts of letter counts.",
+    "how": [
+      "Look at the **Intercepted ciphertext** and the bar chart of its letter counts. The dashed outline shows normal English.",
+      "Use **Shift back** and **Shift forward** to turn the dial until the bars match the outline and **Your decryption** reads as English.",
+      "For Vigenere messages, tap each key letter to work on its column. In later ones, first pick the key length whose bar is tallest.",
+      "**Hint (-200)** costs points; **Give up and reveal** shows the answer. Fewer hints and less time score more.",
+      "Work through all six messages to reach the results screen and finish the lab."
+    ],
+    "terms": [
+      {
+        "t": "Cipher",
+        "d": "A method for scrambling a message so that only someone who knows the key can turn it back into readable text."
+      },
+      {
+        "t": "Plaintext and ciphertext",
+        "d": "Plaintext is the readable message. Ciphertext is the scrambled version that gets sent."
+      },
+      {
+        "t": "Key",
+        "d": "The secret setting that tells you how to scramble and unscramble. For a Caesar cipher it is the size of the shift."
+      },
+      {
+        "t": "Caesar cipher",
+        "d": "Shift every letter the same number of places along the alphabet, so with a shift of 3, A becomes D. There are only 26 possible keys."
+      },
+      {
+        "t": "Frequency analysis",
+        "d": "Breaking a cipher by counting which letters appear most often and matching them to how common letters are in the language."
+      },
+      {
+        "t": "Vigenere cipher",
+        "d": "A cipher that uses a keyword, so each letter position gets a different shift. Because the keyword repeats, it is really several Caesar ciphers woven together."
+      },
+      {
+        "t": "Key length",
+        "d": "How many letters a Vigenere keyword has. Once you know it, the message splits into that many columns, each a simple Caesar cipher."
+      },
+      {
+        "t": "Index of coincidence",
+        "d": "A score for how English-like a set of letters looks. The right key length makes every column score high."
+      }
+    ]
+  }
 }

@@ -7,10 +7,11 @@ import { h, icon, md, paras, todayKey, fieldChip, FIELDS, shuffle } from '../uti
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { sfx, buzz, confetti, xpPop } from '../fx.js';
+import { explain, wordsBox, plainBox, howToPlay } from '../terms.js';
 
 let dataP = null;
 const loadIncidents = () => (dataP ||= fetch('data/incidents.json').then(r => r.ok ? r.json() : null).then(d => d?.incidents || {}).catch(() => { dataP = null; return {}; }));
-let TOTAL = 47; // refreshed once the scenarios load
+let TOTAL = 57; // refreshed once the scenarios load
 
 const I = () => store.get().incident || {};
 const bests = () => I().best || {};
@@ -68,7 +69,7 @@ function picker(wrap, list) {
   const next = list.find(x => b[x.id] == null);
   wrap.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'),
     h('h1', {}, 'Incident commander'),
-    h('p', { class: 'muted' }, `Real disasters, replayed as live incidents. Read the feed, make the call, then see how the real responders did. About five minutes each. ${played} of ${list.length} played.`));
+    h('p', { class: 'muted' }, `Real disasters, replayed as live incidents. Read the feed, make the call, then see how the real responders did. About five minutes each. ${played} of ${list.length} played.`), howToPlay('incident'));
   if (next) {
     wrap.append(h('a', { class: 'card ic-next', href: `#/incident/${next.id}`, style: { '--hue': FIELDS[next.field]?.hue || 'var(--accent)' } },
       h('div', { class: 'ic-next-ico', 'aria-hidden': 'true' }, icon('urgent')),
@@ -114,18 +115,23 @@ function level(wrap, x, sc, list) {
   wrap.append(stage);
 
   let st, picks;
+  const T = x.terms || [];
   const intro = () => {
     const best = bests()[x.id];
     stage.replaceChildren(h('div', { class: 'stack ic-intro' },
       h('p', { class: 'ic-role' }, icon('id-badge-2'), ' ', h('span', { html: md(sc.role) })),
       h('p', { class: 'lead', html: md(sc.brief) }),
+      plainBox(sc.brief_plain),
       h('ul', { class: 'ic-howto muted small' },
         h('li', {}, `${sc.steps.length} decisions. Read the feed, then pick one call. Keys 1 to ${Math.max(...sc.steps.map(s => s.options.length))} work too.`),
         h('li', {}, 'Each call moves time to recovery, impact and trust.'),
+        h('li', {}, 'Stuck on a word? Tap anything with a dotted underline. Each decision also has a hint (key H) that explains what the feed means.'),
         h('li', {}, 'At the end: the real timeline, the real responders’ calls, and your score.')),
+      wordsBox(T),
       best != null ? h('p', { class: 'muted small' }, icon(rating(best).icon), ` Your best: ${best}`) : null,
       h('div', { class: 'row' }, h('button', { class: 'btn primary big', onclick: start }, icon('player-play'), 'Take command'))));
     onKey(e => { if (e.key === 'Enter') { e.preventDefault(); start(); } });
+    explain(stage.querySelector('.ic-intro'), T);
     stage.querySelector('.btn.primary')?.focus({ preventScroll: true });
   };
   const start = () => {
@@ -176,6 +182,11 @@ function level(wrap, x, sc, list) {
     const feed = h('ol', { class: 'ic-feed', 'aria-live': 'polite' });
     const choices = h('div', { class: 'ic-opts stack', role: 'group', 'aria-label': s.prompt });
     const result = h('div', { class: 'ic-result', 'aria-live': 'polite' });
+    const hintText = sc.hints?.[i] || s.hint;
+    const hintBody = hintText ? h('div', { class: 'ic-hint-body', hidden: true }, h('p', { html: md(hintText) })) : null;
+    const hintBtn = hintText ? h('button', { class: 'btn ghost small ic-hint-btn', 'aria-expanded': 'false' }, icon('help-circle'), 'What’s going on here?', h('kbd', { 'aria-hidden': 'true' }, 'H')) : null;
+    const toggleHint = () => { if (!hintBody) return; hintBody.hidden = !hintBody.hidden; hintBtn.setAttribute('aria-expanded', String(!hintBody.hidden)); if (!hintBody.hidden && !hintBody._x) { hintBody._x = 1; explain(hintBody, T); } };
+    if (hintBtn) hintBtn.onclick = toggleHint;
     stage.replaceChildren(
       h('div', { class: 'ic-top' },
         h('div', { class: 'ic-clock' }, h('span', { class: 'ic-live', 'aria-hidden': 'true' }), h('span', { class: 'mono' }, s.t)),
@@ -183,6 +194,7 @@ function level(wrap, x, sc, list) {
       hud(),
       feed,
       h('h2', { class: 'ic-prompt' }, s.prompt),
+      hintBtn ? h('div', { class: 'ic-hint' }, hintBtn, hintBody) : null,
       choices, result);
     paint();
     const btns = opts.map((o, n) => h('button', { class: 'btn opt ic-opt', 'data-n': n + 1, onclick: () => choose(o) },
@@ -191,6 +203,7 @@ function level(wrap, x, sc, list) {
     // Feed items arrive one by one, like a real incident channel.
     const quick = reduced();
     s.feed.forEach((it, n) => { const el = feedItem(it); if (!quick) el.classList.add('enter'); feed.append(el); if (!quick) later(() => el.classList.add('in'), 120 + n * 260); });
+    explain(feed, T); explain(stage.querySelector('.ic-prompt'), T);
     let chosen = false;
     const choose = o => {
       if (chosen) return; chosen = true;
@@ -207,11 +220,12 @@ function level(wrap, x, sc, list) {
         h('p', { class: 'ic-res' }, icon(o.grade >= 3 ? 'circle-check' : o.grade === 2 ? 'circle-half-2' : 'alert-circle'), ' ', h('span', { html: md(o.result) })),
         h('p', { class: 'ic-why muted' }, h('strong', {}, 'Why: '), h('span', { html: md(o.why) }))),
         h('div', { class: 'row' }, nextBtn));
+      explain(result, T);
       nextBtn.focus({ preventScroll: true });
       if (!quick) result.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
       onKey(e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { if (document.activeElement !== nextBtn) { e.preventDefault(); go(); } } });
     };
-    onKey(e => { const n = +e.key; if (n >= 1 && n <= opts.length) { e.preventDefault(); choose(opts[n - 1]); } });
+    onKey(e => { if ((e.key === 'h' || e.key === 'H') && hintBtn) { e.preventDefault(); toggleHint(); return; } const n = +e.key; if (n >= 1 && n <= opts.length) { e.preventDefault(); choose(opts[n - 1]); } });
     if (i > 0) stage.scrollIntoView?.({ block: 'start', behavior: quick ? 'auto' : 'smooth' });
   };
 
@@ -271,6 +285,7 @@ function level(wrap, x, sc, list) {
         h('a', { class: 'btn', href: `#/case/${x.id}` }, icon('search'), 'Read the full case'),
         h('a', { class: 'btn ghost', href: '#/incident' }, icon('list'), 'All levels'))));
     paint();
+    explain(stage.querySelector('.ic-end'), T);
     stage.scrollIntoView?.({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
   };
 

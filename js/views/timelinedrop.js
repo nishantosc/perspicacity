@@ -7,6 +7,7 @@ import { h, icon, toast, todayKey } from '../util.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
+import { howToPlay } from '../terms.js';
 
 function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const hashStr = s => { let x = 2166136261; for (const c of s) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0; };
@@ -249,7 +250,7 @@ const saveDaily = (date, score, order, sorted) => {
 export async function timelineDropView(root) {
   root.classList.add('td-view');
   root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'), h('h1', {}, 'Timeline drop'),
-    h('p', { class: 'muted' }, 'Put five moments in order, earliest at the top. Near misses still score. A new set every day, and practice rounds whenever you like.'));
+    h('p', { class: 'muted' }, 'Put five moments in order, earliest at the top. Near misses still score. A new set every day, and practice rounds whenever you like.'), howToPlay('timeline-drop'));
   const stage = h('div', { class: 'card td-root td-stage' }, h('p', { class: 'muted' }, 'Loading the timeline…'));
   root.append(stage);
   let events = [];

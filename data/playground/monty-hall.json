@@ -11,8 +11,53 @@
     "The birthday paradox is the same lesson in a different costume. With 23 people in a room, the chance that two share a birthday is just over 50 percent, because what matters is not your birthday but every possible pair, and 23 people make 253 pairs. Computer scientists meet this as hash collisions: with n possible hash values, collisions become likely after only about the square root of n items. In both puzzles the trick is to count all the ways something can happen, instead of trusting the first picture in your head."
   ],
   "cards": [
-    { "front": "Monty Hall: why does switching win two thirds of the time?", "back": "Your first pick is right only one time in three. The host, who knows where the car is, always shows a goat, so the remaining door holds the car the other two times." },
-    { "front": "Law of large numbers?", "back": "As you repeat a random experiment more times, the observed frequency gets closer to the true probability." },
-    { "front": "Birthday paradox?", "back": "Just 23 people give a better-than-even chance of a shared birthday, because there are 253 pairs. With 70 people the chance is over 99.9 percent." }
-  ]
+    {
+      "front": "Monty Hall: why does switching win two thirds of the time?",
+      "back": "Your first pick is right only one time in three. The host, who knows where the car is, always shows a goat, so the remaining door holds the car the other two times."
+    },
+    {
+      "front": "Law of large numbers?",
+      "back": "As you repeat a random experiment more times, the observed frequency gets closer to the true probability."
+    },
+    {
+      "front": "Birthday paradox?",
+      "back": "Just 23 people give a better-than-even chance of a shared birthday, because there are 253 pairs. With 70 people the chance is over 99.9 percent."
+    }
+  ],
+  "intro": {
+    "what": "This is a famous game-show puzzle. There are three doors, a car behind one and goats behind the others. You pick a door, the host opens another to show a goat, and offers a swap. Most people feel it makes no difference, but switching wins two times in three. A birthday puzzle shows the same trap.",
+    "how": [
+      "In **Play**, tap a door. The host opens a goat door; choose **Stay** or **Switch**, then **Next round**. Watch the tallies.",
+      "In **Simulate 1,000**, press **Run 1,000 games** and watch the stay and switch win rates settle down.",
+      "In **100 doors**, pick one of 100. The host opens 98 goat doors. Notice which door he carefully skipped.",
+      "In **Birthdays**, guess how many people it takes, then **Add a person** until two share a birthday.",
+      "Finish all four goals: 3 rounds by hand, 1,000 simulated games, the 100-door game and a shared birthday."
+    ],
+    "terms": [
+      {
+        "t": "Probability",
+        "d": "How likely something is, from 0 (never) to 1 (certain). One in three is about 33%."
+      },
+      {
+        "t": "Stay or switch",
+        "d": "Your choice after the host opens a door: keep your first pick, or swap to the other closed door."
+      },
+      {
+        "t": "The host knows",
+        "d": "The key detail: the host always opens a goat door on purpose, never the car, so his choice gives you information."
+      },
+      {
+        "t": "Simulation",
+        "d": "Running a random game many times on a computer to see how often each outcome really happens."
+      },
+      {
+        "t": "Law of large numbers",
+        "d": "The more times you repeat a random experiment, the closer the results get to the true probability. A few rounds can look like anything."
+      },
+      {
+        "t": "Birthday paradox",
+        "d": "With just 23 people, there is a better than even chance two share a birthday, because 23 people make 253 possible pairs."
+      }
+    ]
+  }
 }

@@ -6,6 +6,7 @@ import { recallQuiz, journalBox } from '../components.js';
 import { ensureCards } from '../srs.js';
 import { listenBar } from '../listen.js';
 import { sfx, confetti } from '../fx.js';
+import { explain, wordsBox, plainBox } from '../terms.js';
 
 // A case file: a folder tab with the case number, a typed date, and a stamp that reads OPEN or SOLVED.
 function caseTile(x, tab, ic) {
@@ -44,10 +45,13 @@ export async function caseView(root, id) {
     h('div', { class: 'row between' }, h('h1', {}, x.title), geminiButton(() => x.title + '. ' + (x.hook || ''), 'Ask Gemini about this case', { pane: { about: x.title, src: () => (root.innerText || '') + '\n\n(The learner is solving this case. Help them reason about the clues they can see; do not just give away the answer unless they ask for it.)' } })), h('p', { class: 'lead', html: md(x.hook) }),
     x.ai ? '' : h('p', { class: 'ic-link' }, h('a', { class: 'btn', href: '#/incident/' + x.id }, icon('urgent'), 'Play as incident commander')),
     listenBar(() => root, { label: 'Listen to this case', onStart: () => { shown = x.clues.length; renderClues(); } }));
+  const T = x.terms || [];
+  explain(root.querySelector('.lead'), T);
+  if (x.plain || T.length) root.append(h('div', { class: 'stack case-help' }, plainBox(x.plain), wordsBox(T)));
 
-  root.append(h('section', { class: 'card prose' }, h('h2', {}, icon('map-pin'), ' The setting'), ...paras(x.setting)));
-  root.append(h('section', { class: 'card' }, h('h2', {}, icon('clock'), ' Timeline'),
-    h('ol', { class: 'timeline-list' }, x.timeline.map(e => h('li', {}, h('span', { class: 'mono t' }, e.t), h('span', { html: md(e.text) }))))));
+  root.append(explain(h('section', { class: 'card prose' }, h('h2', {}, icon('map-pin'), ' The setting'), ...paras(x.setting)), T));
+  root.append(explain(h('section', { class: 'card' }, h('h2', {}, icon('clock'), ' Timeline'),
+    h('ol', { class: 'timeline-list' }, x.timeline.map(e => h('li', {}, h('span', { class: 'mono t' }, e.t), h('span', { html: md(e.text) }))))), T));
 
   // Clues revealed one at a time.
   const clueList = h('ol', { class: 'clues' });
@@ -57,6 +61,7 @@ export async function caseView(root, id) {
   const renderClues = () => {
     clueList.replaceChildren(...x.clues.slice(0, shown).map((c, i) => h('li', { class: 'clue', html: `<span class="muted small">Clue ${i + 1}</span><br>${md(c)}` })));
     moreBtn.hidden = shown >= x.clues.length;
+    explain(clueList, T);
   };
   moreBtn.onclick = () => { shown++; renderClues(); };
   renderClues();
@@ -80,6 +85,7 @@ export async function caseView(root, id) {
     shown = x.clues.length; renderClues();
     reveal();
   };
+  explain(opts, T);
   guessSec.append(opts, err, submit, revealSec);
   root.append(guessSec);
 
@@ -98,6 +104,7 @@ export async function caseView(root, id) {
         if (store.markDone(key, 20)) { const n = ensureCards(C.cardsOf(key, x.cards).map(c => ({ ...c, src: x.title }))); toast(`Case closed. ${n} cards added.`); }
       }),
       (store.get().settings.showJournal !== false ? journalBox(key, 'Which lesson would you apply to your own code?') : null));
+    explain(revealSec, T);
   }
   if (chosen != null) reveal();
 }

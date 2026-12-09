@@ -11,13 +11,34 @@
     "In March 2024 Andres Freund, a Microsoft engineer, was testing software on Debian's unstable \"sid\" branch, where new package versions land first. Something small felt off."
   ],
   "timeline": [
-    { "t": "Oct 2021", "text": "A newcomer calling themself \"Jia Tan\" sends a first, harmless patch to the xz mailing list." },
-    { "t": "2022", "text": "New accounts complain loudly that xz patches are too slow and push Lasse Collin to hand over maintainership. He replies that his capacity has been limited by long-term mental health issues." },
-    { "t": "Late 2022", "text": "Jia Tan is listed as a co-maintainer and gets commit access." },
-    { "t": "Mar 2023", "text": "Jia Tan tags and builds their first xz release." },
-    { "t": "24 Feb 2024", "text": "xz 5.6.0 is released by Jia Tan. Version 5.6.1 follows on 9 March." },
-    { "t": "28 Mar 2024", "text": "Freund privately alerts Debian and the Linux distributions' security list." },
-    { "t": "29 Mar 2024", "text": "Freund posts his findings publicly. Distributions roll back to older xz the same day." }
+    {
+      "t": "Oct 2021",
+      "text": "A newcomer calling themself \"Jia Tan\" sends a first, harmless patch to the xz mailing list."
+    },
+    {
+      "t": "2022",
+      "text": "New accounts complain loudly that xz patches are too slow and push Lasse Collin to hand over maintainership. He replies that his capacity has been limited by long-term mental health issues."
+    },
+    {
+      "t": "Late 2022",
+      "text": "Jia Tan is listed as a co-maintainer and gets commit access."
+    },
+    {
+      "t": "Mar 2023",
+      "text": "Jia Tan tags and builds their first xz release."
+    },
+    {
+      "t": "24 Feb 2024",
+      "text": "xz 5.6.0 is released by Jia Tan. Version 5.6.1 follows on 9 March."
+    },
+    {
+      "t": "28 Mar 2024",
+      "text": "Freund privately alerts Debian and the Linux distributions' security list."
+    },
+    {
+      "t": "29 Mar 2024",
+      "text": "Freund posts his findings publicly. Distributions roll back to older xz the same day."
+    }
   ],
   "clues": [
     "On the affected machine, a failed SSH login took about 0.8 seconds instead of about 0.3, and sshd was using a surprising amount of CPU.",
@@ -28,10 +49,26 @@
   ],
   "question": "What was behind the slow logins?",
   "options": [
-    { "text": "A trusted maintainer deliberately planted a hidden backdoor aimed at sshd", "correct": true, "feedback": "Right: a patient social-engineering campaign put an attacker in charge of releases, then hid a backdoor in the build." },
-    { "text": "A performance bug in the new xz compression code", "correct": false, "feedback": "Ordinary bugs do not hide in tarballs only, check for sshd by name, or switch off under debuggers." },
-    { "text": "Debian's patch to sshd introduced a memory leak", "correct": false, "feedback": "The patch only created the path to liblzma; the malicious code came from upstream xz release tarballs." },
-    { "text": "A hacker broke into the xz GitHub account and slipped in code overnight", "correct": false, "feedback": "No break-in was needed: \"Jia Tan\" had legitimately been given maintainer access after years of building trust." }
+    {
+      "text": "A trusted maintainer deliberately planted a hidden backdoor aimed at sshd",
+      "correct": true,
+      "feedback": "Right: a patient social-engineering campaign put an attacker in charge of releases, then hid a backdoor in the build."
+    },
+    {
+      "text": "A performance bug in the new xz compression code",
+      "correct": false,
+      "feedback": "Ordinary bugs do not hide in tarballs only, check for sshd by name, or switch off under debuggers."
+    },
+    {
+      "text": "Debian's patch to sshd introduced a memory leak",
+      "correct": false,
+      "feedback": "The patch only created the path to liblzma; the malicious code came from upstream xz release tarballs."
+    },
+    {
+      "text": "A hacker broke into the xz GitHub account and slipped in code overnight",
+      "correct": false,
+      "feedback": "No break-in was needed: \"Jia Tan\" had legitimately been given maintainer access after years of building trust."
+    }
   ],
   "reveal": [
     "Over about two and a half years, \"Jia Tan\" became a helpful contributor, then a co-maintainer, then the person making releases. Along the way, other accounts pressured the exhausted original maintainer to hand over more control, which looks in hindsight like a coordinated push. Who was really behind \"Jia Tan\" is still unknown.",
@@ -47,18 +84,195 @@
   ],
   "impact": "A near-miss: a backdoor in core Linux plumbing was found weeks after release, before it reached most stable systems.",
   "sources": [
-    { "title": "Andres Freund: backdoor in upstream xz/liblzma (oss-security, 29 March 2024)", "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4" },
-    { "title": "Russ Cox: Timeline of the xz open source attack", "url": "https://research.swtch.com/xz-timeline" },
-    { "title": "XZ Utils backdoor, Wikipedia", "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor" }
+    {
+      "title": "Andres Freund: backdoor in upstream xz/liblzma (oss-security, 29 March 2024)",
+      "url": "https://www.openwall.com/lists/oss-security/2024/03/29/4"
+    },
+    {
+      "title": "Russ Cox: Timeline of the xz open source attack",
+      "url": "https://research.swtch.com/xz-timeline"
+    },
+    {
+      "title": "XZ Utils backdoor, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/XZ_Utils_backdoor"
+    }
   ],
   "recall": [
-    { "q": "How did the attacker get their code into xz?", "options": ["By stealing the maintainer's password", "By slowly earning trust until they were a maintainer making releases", "By exploiting a bug in GitHub", "By bribing a distribution"], "answer": 1, "why": "It was social engineering over years, not a break-in." },
-    { "q": "Why did reading the xz source on git not reveal the backdoor?", "options": ["The code was encrypted with a password", "Git deletes suspicious files", "The trigger script lived only in the release tarballs, with the payload disguised as test files", "The backdoor was added by Debian"], "answer": 2, "why": "Distributions built from tarballs that differed from what reviewers saw in the repository." },
-    { "q": "How could a compression library affect SSH logins at all?", "options": ["Some distributions link sshd to systemd, which loads liblzma", "SSH compresses passwords with xz", "xz replaces OpenSSH during installation", "It cannot; the slowdown was a coincidence"], "answer": 0, "why": "An indirect dependency put liblzma's code inside the sshd process." }
+    {
+      "q": "How did the attacker get their code into xz?",
+      "options": [
+        "By stealing the maintainer's password",
+        "By slowly earning trust until they were a maintainer making releases",
+        "By exploiting a bug in GitHub",
+        "By bribing a distribution"
+      ],
+      "answer": 1,
+      "why": "It was social engineering over years, not a break-in."
+    },
+    {
+      "q": "Why did reading the xz source on git not reveal the backdoor?",
+      "options": [
+        "The code was encrypted with a password",
+        "Git deletes suspicious files",
+        "The trigger script lived only in the release tarballs, with the payload disguised as test files",
+        "The backdoor was added by Debian"
+      ],
+      "answer": 2,
+      "why": "Distributions built from tarballs that differed from what reviewers saw in the repository."
+    },
+    {
+      "q": "How could a compression library affect SSH logins at all?",
+      "options": [
+        "Some distributions link sshd to systemd, which loads liblzma",
+        "SSH compresses passwords with xz",
+        "xz replaces OpenSSH during installation",
+        "It cannot; the slowdown was a coincidence"
+      ],
+      "answer": 0,
+      "why": "An indirect dependency put liblzma's code inside the sshd process."
+    }
   ],
   "cards": [
-    { "front": "What is a software supply-chain attack?", "back": "Attacking the tools or libraries that software is built from, so the poison reaches everyone downstream. The xz backdoor is a textbook case." },
-    { "front": "What is a backdoor?", "back": "A hidden way to get into a system that bypasses normal security. The xz backdoor let the holder of one private key run commands on affected SSH servers." },
-    { "front": "Why are single-maintainer projects risky?", "back": "One tired volunteer can be pressured or deceived. The xz attacker exploited exactly that to take over releases." }
+    {
+      "front": "What is a software supply-chain attack?",
+      "back": "Attacking the tools or libraries that software is built from, so the poison reaches everyone downstream. The xz backdoor is a textbook case."
+    },
+    {
+      "front": "What is a backdoor?",
+      "back": "A hidden way to get into a system that bypasses normal security. The xz backdoor let the holder of one private key run commands on affected SSH servers."
+    },
+    {
+      "front": "Why are single-maintainer projects risky?",
+      "back": "One tired volunteer can be pressured or deceived. The xz attacker exploited exactly that to take over releases."
+    }
+  ],
+  "plain": "Linux is the free operating system that runs most of the world's internet servers, and it is built from thousands of small open-source tools. One of them, a file compression tool looked after by a single volunteer, quietly sits inside many of those systems. In 2024 an engineer noticed that logging in to a test machine was half a second slower than it should be, and asked why.",
+  "terms": [
+    {
+      "t": "xz Utils",
+      "d": "A small, free tool for compressing files, used on almost every Linux system. Its versions 5.6.0 and 5.6.1 contained hidden malicious code.",
+      "also": [
+        "xz"
+      ]
+    },
+    {
+      "t": "compression",
+      "d": "Squeezing data so it takes up less space, like vacuum-packing clothes. xz does this quietly in the background."
+    },
+    {
+      "t": "liblzma",
+      "d": "The part of xz that other programs plug into to compress data. The hidden code lived here and rode into the login program through it."
+    },
+    {
+      "t": "Linux",
+      "d": "A free operating system that runs most internet servers. It is assembled from thousands of open-source pieces like xz."
+    },
+    {
+      "t": "open-source",
+      "d": "Software whose code anyone can read, copy and improve, often maintained by volunteers. Much of the internet depends on it.",
+      "also": [
+        "open source"
+      ]
+    },
+    {
+      "t": "maintainer",
+      "d": "The person responsible for a software project: reviewing changes and publishing new versions. For years xz had essentially one, Lasse Collin.",
+      "also": [
+        "maintainers",
+        "maintainership",
+        "co-maintainer"
+      ]
+    },
+    {
+      "t": "SSH",
+      "d": "Secure Shell, the standard way administrators log in to servers over the internet. Its security guards the front door of millions of machines."
+    },
+    {
+      "t": "sshd",
+      "d": "The SSH server program, which accepts remote logins. The hidden code aimed to hijack it."
+    },
+    {
+      "t": "OpenSSH",
+      "d": "The most widely used SSH software. On its own it does not use liblzma at all."
+    },
+    {
+      "t": "distributions",
+      "d": "Ready-made packages of Linux, such as Debian or Fedora, each assembled and tested by its own team. Some patch sshd in ways that pull in liblzma.",
+      "also": [
+        "distribution",
+        "distros"
+      ]
+    },
+    {
+      "t": "systemd",
+      "d": "A program that starts and manages services on many Linux systems. Some distributions link sshd to it, and systemd uses liblzma, which created the hidden path."
+    },
+    {
+      "t": "Debian",
+      "d": "A popular, long-running Linux distribution. Its 'sid' branch is where brand-new package versions arrive first."
+    },
+    {
+      "t": "sid",
+      "d": "Debian's unstable testing branch, where new versions of software land before they are considered ready."
+    },
+    {
+      "t": "commit access",
+      "d": "Permission to change a project's official code directly. 'Jia Tan' gained it after about a year of helpful contributions."
+    },
+    {
+      "t": "CPU",
+      "d": "The computer's main processor. sshd was using an unusual amount of it during logins."
+    },
+    {
+      "t": "Valgrind",
+      "d": "A tool that watches a program run and reports memory mistakes. It flagged errors in liblzma during SSH logins.",
+      "also": [
+        "valgrind"
+      ]
+    },
+    {
+      "t": "git",
+      "d": "The system developers use to store and track every change to a project's code. The public git copy of xz looked clean."
+    },
+    {
+      "t": "tarballs",
+      "d": "Downloadable archive files of a software release, which distributions build from. The xz tarballs held an extra script that was not in git.",
+      "also": [
+        "tarball",
+        "release tarball",
+        "release tarballs"
+      ]
+    },
+    {
+      "t": "build script",
+      "d": "Instructions that turn source code into a working program. The tampered one, build-to-host.m4, secretly stitched the hidden code in.",
+      "also": [
+        "build-to-host.m4"
+      ]
+    },
+    {
+      "t": "backdoor",
+      "d": "A secret way into a system that skips the normal locks. This one would have let one person run commands on affected servers."
+    },
+    {
+      "t": "RSA",
+      "d": "A widely used method for proving identity with a pair of keys, one secret, one public. sshd uses it to check login keys, and the hidden code hijacked that check."
+    },
+    {
+      "t": "private key",
+      "d": "The secret half of a key pair, which proves who you are. The backdoor obeyed only whoever held one specific private key."
+    },
+    {
+      "t": "CVSS",
+      "d": "The Common Vulnerability Scoring System, a 0 to 10 scale for how dangerous a security flaw is. The xz backdoor scored 10.0."
+    },
+    {
+      "t": "Fedora",
+      "d": "Another major Linux distribution. Its pre-release editions had picked up the bad xz versions."
+    },
+    {
+      "t": "oss-security",
+      "d": "A public mailing list where security problems in open-source software are announced and discussed."
+    }
   ]
 }

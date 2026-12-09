@@ -475,7 +475,7 @@ export async function reelsView(root) {
     const scrub = h('div', { class: 'rl-scrub', role: 'slider', 'aria-label': 'Video position', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': '0', tabindex: '-1' }, h('i'));
     scrub.addEventListener('pointerdown', e => { e.stopPropagation(); if (!yt.dur || yt.c !== c) return; const r = scrub.getBoundingClientRect(); ytCmd('seekTo', [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * yt.dur, true]); });
     c.el.append(...[h('div', { class: 'rl-body rl-vbody' }, vbox), long ? h('div', { class: 'rl-long' }, icon('clock'), `Long video · ${v.mins} min`) : null,
-      caption(c, v.title, [[v.by, v.mins ? `${v.mins} min` : ''].filter(Boolean).join(' · '), v.why].filter(Boolean),
+      caption(c, v.title, [[v.by, v.mins ? `${v.mins} min` : ''].filter(Boolean).join(' · '), v.why || (v.about ? `${v.by}: ${v.about}` : '')].filter(Boolean),
         [h('button', { class: 'rl-more rl-watchb', onclick: e => { e.stopPropagation(); openCurrent(); } }, icon('layout-sidebar-right'), 'Watch beside')]), scrub].filter(Boolean));
     c.scrub = scrub; c.vbox = vbox; c.url = `https://www.youtube.com/watch?v=${v.yt}`;
     c.enter = () => { if (sideOn) return; if (!long || c.started) startVideo(c); if (!long && !soundOn && !soundHintShown) { soundHintShown = true; soundChip.hidden = false; } };
@@ -1108,7 +1108,7 @@ export async function reelsView(root) {
         h('p', { class: 'rl-watch-kind' }, icon('player-play'), labelOf(c.b), fieldName(c.b.field) ? ' · ' + fieldName(c.b.field) : '', v.mins ? ` · ${v.mins} min` : ''),
         h('h2', { class: 'rl-watch-title' }, v.title),
         v.by ? h('p', { class: 'muted' }, v.by) : null,
-        v.why ? h('p', { class: 'rl-watch-why', html: md(v.why) }) : null,
+        v.why ? h('p', { class: 'rl-watch-why', html: md(v.why) }) : v.about ? h('p', { class: 'rl-watch-why' }, h('strong', {}, v.by), ' · ', v.about) : null,
         h('div', { class: 'row rl-watch-acts' }, got,
           h('button', { class: 'btn ghost', onclick: () => { closeSide(); fullPlayer(c); } }, icon('arrows-maximize'), 'Full screen'),
           h('a', { class: 'btn ghost', href: c.url, target: '_blank', rel: 'noopener' }, icon('brand-youtube'), 'YouTube'))));

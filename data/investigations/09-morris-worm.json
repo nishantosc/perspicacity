@@ -11,12 +11,30 @@
     "At about 8:30 in the evening of 2 November, a new program started running on a computer at MIT. Its author, Robert Tappan Morris, was a graduate student at Cornell. He had launched it from MIT rather than Cornell so it would not point straight back at him."
   ],
   "timeline": [
-    { "t": "2 Nov, 20:30", "text": "The program is launched from a computer on MIT's network and starts copying itself to other machines." },
-    { "t": "Overnight", "text": "Computers at universities and research sites slow to a crawl. Rebooting helps for a while, then the machines are swamped again." },
-    { "t": "3 Nov", "text": "Administrators disconnect from the network to protect themselves. Teams at MIT, Berkeley and elsewhere start taking the program apart to see how it works." },
-    { "t": "Days later", "text": "Fixes for the holes it used are shared, and machines are cleaned up and reconnected." },
-    { "t": "Weeks later", "text": "DARPA funds a new Computer Emergency Response Team (CERT/CC) at Carnegie Mellon to coordinate responses to future network emergencies." },
-    { "t": "1990", "text": "Morris becomes the first person convicted of a felony under the US Computer Fraud and Abuse Act." }
+    {
+      "t": "2 Nov, 20:30",
+      "text": "The program is launched from a computer on MIT's network and starts copying itself to other machines."
+    },
+    {
+      "t": "Overnight",
+      "text": "Computers at universities and research sites slow to a crawl. Rebooting helps for a while, then the machines are swamped again."
+    },
+    {
+      "t": "3 Nov",
+      "text": "Administrators disconnect from the network to protect themselves. Teams at MIT, Berkeley and elsewhere start taking the program apart to see how it works."
+    },
+    {
+      "t": "Days later",
+      "text": "Fixes for the holes it used are shared, and machines are cleaned up and reconnected."
+    },
+    {
+      "t": "Weeks later",
+      "text": "DARPA funds a new Computer Emergency Response Team (CERT/CC) at Carnegie Mellon to coordinate responses to future network emergencies."
+    },
+    {
+      "t": "1990",
+      "text": "Morris becomes the first person convicted of a felony under the US Computer Fraud and Abuse Act."
+    }
   ],
   "clues": [
     "The program did not delete files or steal data. It had no destructive payload at all.",
@@ -27,10 +45,26 @@
   ],
   "question": "Why did a program with no destructive payload cripple thousands of computers?",
   "options": [
-    { "text": "It was secretly designed to wipe hard drives, but the wiping code failed", "correct": false, "feedback": "There was no wiping code; the program never tried to destroy data." },
-    { "text": "Its reinfection rule was far too aggressive, so machines filled up with copies of it", "correct": true, "feedback": "Right: copying itself one time in seven even onto infected machines meant copies piled up until the computers could do nothing else." },
-    { "text": "It flooded the network with so much email that mail servers crashed", "correct": false, "feedback": "It used sendmail as a way in, not as a weapon; the damage came from copies of itself eating processor time." },
-    { "text": "A hostile foreign government used it to attack US research centres", "correct": false, "feedback": "It was one student's experiment, launched from MIT to hide that it came from Cornell." }
+    {
+      "text": "It was secretly designed to wipe hard drives, but the wiping code failed",
+      "correct": false,
+      "feedback": "There was no wiping code; the program never tried to destroy data."
+    },
+    {
+      "text": "Its reinfection rule was far too aggressive, so machines filled up with copies of it",
+      "correct": true,
+      "feedback": "Right: copying itself one time in seven even onto infected machines meant copies piled up until the computers could do nothing else."
+    },
+    {
+      "text": "It flooded the network with so much email that mail servers crashed",
+      "correct": false,
+      "feedback": "It used sendmail as a way in, not as a weapon; the damage came from copies of itself eating processor time."
+    },
+    {
+      "text": "A hostile foreign government used it to attack US research centres",
+      "correct": false,
+      "feedback": "It was one student's experiment, launched from MIT to hide that it came from Cornell."
+    }
   ],
   "reveal": [
     "The Morris worm was a self-replicating program written in C. Once on a machine, it looked for new victims and tried each of its four tricks: a debug feature in sendmail that let a remote sender run commands, a buffer overflow in the finger service (sending more data than the program expected so it overwrote its own memory), machines that trusted logins from their neighbours, and a short list of common passwords.",
@@ -45,17 +79,169 @@
   ],
   "impact": "About 6,000 machines (a commonly quoted estimate) knocked out, cleanup costs estimated at $100,000 to $10 million, and the birth of CERT/CC.",
   "sources": [
-    { "title": "Morris worm, Wikipedia", "url": "https://en.wikipedia.org/wiki/Morris_worm" },
-    { "title": "Eugene H. Spafford, The Internet Worm Program: An Analysis (Purdue technical report, 1988)", "url": "https://docs.lib.purdue.edu/cstech/702/" }
+    {
+      "title": "Morris worm, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Morris_worm"
+    },
+    {
+      "title": "Eugene H. Spafford, The Internet Worm Program: An Analysis (Purdue technical report, 1988)",
+      "url": "https://docs.lib.purdue.edu/cstech/702/"
+    }
   ],
   "recall": [
-    { "q": "What made the Morris worm so damaging even though it destroyed nothing?", "options": ["It encrypted files for ransom", "Machines filled up with many copies of it, each using processor time", "It erased system logs", "It changed users' passwords"], "answer": 1, "why": "Its reinfection rule meant copies kept piling up until machines were too busy to work." },
-    { "q": "What is a buffer overflow, as used against the finger service?", "options": ["Sending more data than a program expects so it overwrites its own memory", "Filling a hard disk with junk files", "Guessing a password many times", "Opening too many network connections"], "answer": 0, "why": "Overwriting memory past the end of a buffer can let an attacker run their own code." },
-    { "q": "Which organization was created in response to the worm?", "options": ["The Internet Engineering Task Force", "The World Wide Web Consortium", "CERT/CC at Carnegie Mellon", "ICANN"], "answer": 2, "why": "DARPA funded CERT/CC to coordinate responses to network emergencies." }
+    {
+      "q": "What made the Morris worm so damaging even though it destroyed nothing?",
+      "options": [
+        "It encrypted files for ransom",
+        "Machines filled up with many copies of it, each using processor time",
+        "It erased system logs",
+        "It changed users' passwords"
+      ],
+      "answer": 1,
+      "why": "Its reinfection rule meant copies kept piling up until machines were too busy to work."
+    },
+    {
+      "q": "What is a buffer overflow, as used against the finger service?",
+      "options": [
+        "Sending more data than a program expects so it overwrites its own memory",
+        "Filling a hard disk with junk files",
+        "Guessing a password many times",
+        "Opening too many network connections"
+      ],
+      "answer": 0,
+      "why": "Overwriting memory past the end of a buffer can let an attacker run their own code."
+    },
+    {
+      "q": "Which organization was created in response to the worm?",
+      "options": [
+        "The Internet Engineering Task Force",
+        "The World Wide Web Consortium",
+        "CERT/CC at Carnegie Mellon",
+        "ICANN"
+      ],
+      "answer": 2,
+      "why": "DARPA funded CERT/CC to coordinate responses to network emergencies."
+    }
   ],
   "cards": [
-    { "front": "What is a computer worm?", "back": "A program that copies itself from computer to computer across a network on its own, without a person running it each time." },
-    { "front": "Why did the Morris worm reinfect machines one time in seven?", "back": "Its author feared administrators would fake an 'already infected' answer to block it. The rule meant copies piled up and swamped machines." },
-    { "front": "What four ways did the Morris worm use to spread?", "back": "A sendmail debug mode, a buffer overflow in finger, trusted logins between machines, and guessing weak passwords." }
+    {
+      "front": "What is a computer worm?",
+      "back": "A program that copies itself from computer to computer across a network on its own, without a person running it each time."
+    },
+    {
+      "front": "Why did the Morris worm reinfect machines one time in seven?",
+      "back": "Its author feared administrators would fake an 'already infected' answer to block it. The rule meant copies piled up and swamped machines."
+    },
+    {
+      "front": "What four ways did the Morris worm use to spread?",
+      "back": "A sendmail debug mode, a buffer overflow in finger, trusted logins between machines, and guessing weak passwords."
+    }
+  ],
+  "plain": "In 1988 the internet was a small network of about 60,000 computers, mostly at universities and research labs, where people trusted each other. One November evening a student released a program that could copy itself from computer to computer on its own, something nobody had seen before. Within hours, thousands of machines slowed to a crawl.",
+  "terms": [
+    {
+      "t": "VAX",
+      "d": "A popular family of computers made by Digital Equipment Corporation, common at universities in the 1980s."
+    },
+    {
+      "t": "Sun",
+      "d": "Sun Microsystems, a maker of computers called workstations, widely used at universities and labs."
+    },
+    {
+      "t": "Berkeley Unix",
+      "d": "A version of the Unix operating system developed at the University of California, Berkeley. Most targeted machines ran it."
+    },
+    {
+      "t": "Unix",
+      "d": "An operating system widely used on university and research computers at the time."
+    },
+    {
+      "t": "system administrators",
+      "d": "The people who run and look after an organisation's computers.",
+      "also": [
+        "system administrator",
+        "administrators"
+      ]
+    },
+    {
+      "t": "MIT",
+      "d": "The Massachusetts Institute of Technology. The worm was launched from a computer there."
+    },
+    {
+      "t": "Cornell",
+      "d": "Cornell University, where Robert Tappan Morris was a graduate student."
+    },
+    {
+      "t": "worm",
+      "d": "A program that spreads by itself from computer to computer across a network, without anyone opening a file."
+    },
+    {
+      "t": "payload",
+      "d": "The part of a malicious program that does the harm, such as deleting files. The Morris worm had none."
+    },
+    {
+      "t": "sendmail",
+      "d": "The common email server program on Unix. A debugging feature left switched on let a remote sender run commands."
+    },
+    {
+      "t": "debug mode",
+      "d": "A setting meant for developers to test and fix software. Left on in sendmail, it became a way in.",
+      "also": [
+        "debug feature",
+        "debugging features"
+      ]
+    },
+    {
+      "t": "buffer overflow",
+      "d": "Sending a program more data than the space it set aside, so the excess overwrites its own memory. It can let an attacker take control."
+    },
+    {
+      "t": "finger",
+      "d": "An old service that told you who was logged in to a computer. The worm attacked it with a buffer overflow.",
+      "also": [
+        "fingerd"
+      ]
+    },
+    {
+      "t": "trusted logins",
+      "d": "A setting that let users on one machine log in to a neighbour without a password. The worm used it to hop between machines.",
+      "also": [
+        "trusted hosts"
+      ]
+    },
+    {
+      "t": "load average",
+      "d": "A number showing how busy a Unix computer is. Far above normal means the machine is overloaded."
+    },
+    {
+      "t": "processes",
+      "d": "Running programs. Infected machines had dozens of copies of the worm running as separate processes."
+    },
+    {
+      "t": "CPU",
+      "d": "The computer's main processor. Each worm copy used some, and together they left none for real work.",
+      "also": [
+        "processor time"
+      ]
+    },
+    {
+      "t": "DARPA",
+      "d": "The US Defense Advanced Research Projects Agency, which funded early internet research. It paid for a new emergency team after the worm."
+    },
+    {
+      "t": "CERT/CC",
+      "d": "The Computer Emergency Response Team Coordination Center at Carnegie Mellon University, set up to coordinate responses to network emergencies.",
+      "also": [
+        "Computer Emergency Response Team"
+      ]
+    },
+    {
+      "t": "Computer Fraud and Abuse Act",
+      "d": "A US law against unauthorised access to computers. Morris was the first person convicted of a felony under it."
+    },
+    {
+      "t": "binary",
+      "d": "The ready-to-run machine-code form of a program, as opposed to its readable source code. Sites shared captured copies to analyse."
+    }
   ]
 }

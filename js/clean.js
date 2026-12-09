@@ -73,3 +73,38 @@ export function hnNote(s) {
   const raw = String(s || ''), p = raw.match(/Points:\s*(\d+)/i)?.[1], c = raw.match(/Comments:\s*(\d+)/i)?.[1];
   return p ? `${p} points${c ? ` · ${c} comments` : ''} on Hacker News` : '';
 }
+
+// ---- Fresh videos: keep the explainers, drop the noise ----
+// Used by tools/fetch-feed.mjs when videos are fetched, and in the app for anything already stored.
+// Channels whose uploads are mostly hour-long podcasts, lectures or livestreams: shown only when the length
+// is known and short, never on a guess.
+export const LONGFORM_CHANNELS = new Set(['Dwarkesh Patel', "Lenny's Podcast", 'Acquired', 'Andrew Huberman (Huberman Lab)', 'Darknet Diaries (Jack Rhysider)',
+  'Cal Newport', 'Computer History Museum', 'Stanford eCorner', 'Aswath Damodaran', 'Fall of Civilizations', 'Andrej Karpathy', 'Yannic Kilcher',
+  'ISRO Official', 'Cyrill Stachniss', 'Steve Brunton', 'Patrick Kelly', 'Jane Street', 'Figma', 'Lex Fridman']);
+const CHANNEL_ALIASES = { 'Kurzgesagt': 'Kurzgesagt – In a Nutshell', 'Kurzgesagt: In a Nutshell': 'Kurzgesagt – In a Nutshell' };
+export const channelName = s => { const t = String(s || '').replace(/�/g, '–').trim(); return CHANNEL_ALIASES[t] || t; };
+const JUNK = [
+  [/#shorts?\b|\bshorts\b\s*$/i, 'a Short'],
+  [/\b(trailer|teaser|coming soon|announcement|giveaway|merch|sponsored|discount|promo code|sale ends)\b/i, 'a promo'],
+  [/\b(live ?stream|is live|live now|premiere|watch party|live q ?& ?a|ama)\b/i, 'a livestream'],
+  [/^(thank you|thanks)\b|\bthank you for\b/i, 'a thank-you'],
+  [/\(audio\)|\bfull (episode|interview|lecture|course|talk)\b|\bpodcast\b|\b(episode|ep\.?)\s*\d+\b|\bE\d{2,4}\b/i, 'a podcast episode'],
+  [/\ball you need to know about\b.*\b(ipo|nfo)\b/i, 'an IPO promo'],
+  [/\b(\d+\s*hours?|hour-long|marathon|compilation|supercut)\b/i, 'long-form'],
+];
+/** Why a fetched video should be skipped ('' to keep it). */
+export function videoSkip({ title = '', source = '', mins = 0 } = {}) {
+  const t = String(title).trim();
+  if (t.replace(/[\p{Extended_Pictographic}\p{P}\s#]/gu, '').length < 8) return 'no real title';
+  for (const [re, why] of JUNK) if (re.test(t)) return why;
+  if (mins > 30) return 'over 30 minutes';
+  if (!mins && LONGFORM_CHANNELS.has(channelName(source))) return 'length unknown on a long-form channel';
+  return '';
+}
+/** A video title, tidied: entities decoded, channel suffixes (" - Computerphile") and hashtags removed. */
+export function videoTitle(title, source = '') {
+  let t = decodeEntities(title).replace(/�(?=\w)/g, '’').replace(/�/g, '–').replace(/\s+#[\p{L}\d_]+/gu, '').replace(/\s+/g, ' ').trim();
+  const src = channelName(source);
+  for (const s of new Set([String(source || '').trim(), src, src.split(/[–:(]/)[0].trim()])) if (s) t = t.replace(new RegExp(`\\s*[-|–:]\\s*${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*$`, 'i'), '');
+  return t;
+}

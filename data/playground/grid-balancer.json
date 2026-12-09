@@ -11,8 +11,61 @@
     "Batteries change the game because they react in milliseconds, soaking up midday solar and releasing it in the evening, and smoothing every wobble in between. The cleanest strategy you probably found is the one real grid operators are learning: turn coal down at midday, fill storage with sunshine, and use the fastest, cleanest resources to chase the evening peak. India's real grid averages around 700 grams of CO2 per kWh; every bit of storage and flexibility pushes that down."
   ],
   "cards": [
-    { "front": "Why does a grid's frequency drop when demand jumps?", "back": "The extra load slows the synchronised generators until more power is supplied. Frequency is a live measure of the balance." },
-    { "front": "What is the 'duck curve' problem?", "back": "Solar floods the grid at midday and disappears at sunset, so the remaining demand plunges and then shoots up steeply in the evening." },
-    { "front": "Why are batteries so useful to grid operators?", "back": "They respond in fractions of a second, both absorbing surplus and filling gaps, which steadies frequency and shifts solar into the evening." }
-  ]
+    {
+      "front": "Why does a grid's frequency drop when demand jumps?",
+      "back": "The extra load slows the synchronised generators until more power is supplied. Frequency is a live measure of the balance."
+    },
+    {
+      "front": "What is the 'duck curve' problem?",
+      "back": "Solar floods the grid at midday and disappears at sunset, so the remaining demand plunges and then shoots up steeply in the evening."
+    },
+    {
+      "front": "Why are batteries so useful to grid operators?",
+      "back": "They respond in fractions of a second, both absorbing surplus and filling gaps, which steadies frequency and shifts solar into the evening."
+    }
+  ],
+  "intro": {
+    "what": "A power grid has almost no storage, so the electricity made must match the electricity used at every moment. The sign of balance is the grid's frequency, 50 Hz in India. Here you run a large state's grid for one day, juggling different power stations and a battery, and try to avoid a blackout after sunset.",
+    "how": [
+      "Press **Start the day**. Watch the demand line, with the dashed part showing the forecast ahead.",
+      "Set the **Coal target**, **Gas target** and **Nuclear target** sliders. Coal and nuclear change slowly, so plan hours ahead; gas is fast but costly.",
+      "Use **Accept solar and wind** to curtail extra renewables if supply runs too high. The battery reacts by itself.",
+      "Keep frequency near 50 Hz: below 49.2 Hz or above 50.8 Hz trips the grid. Lower CO2 per kWh earns a better medal.",
+      "Get through all 24 hours without a blackout to finish the lab. **New day** starts again."
+    ],
+    "terms": [
+      {
+        "t": "Power grid",
+        "d": "The network of power stations, wires and substations that carries electricity to homes and businesses."
+      },
+      {
+        "t": "Demand",
+        "d": "How much electricity everyone is using right now. It rises in the evening when people get home."
+      },
+      {
+        "t": "Frequency (Hz)",
+        "d": "How many times per second the grid's alternating current cycles. It drops when demand outruns supply and rises when supply runs ahead. India's target is 50 Hz."
+      },
+      {
+        "t": "GW and MW",
+        "d": "Gigawatts and megawatts, units of power. One gigawatt is 1,000 megawatts, enough for several hundred thousand homes."
+      },
+      {
+        "t": "Ramp",
+        "d": "How fast a power station can raise or lower its output. Coal and nuclear ramp slowly; gas ramps in minutes."
+      },
+      {
+        "t": "Curtail",
+        "d": "Deliberately turning away solar or wind power that the grid cannot use or store."
+      },
+      {
+        "t": "Trip",
+        "d": "When automatic protection switches off a generator or a whole area to stop damage, which can cause a blackout."
+      },
+      {
+        "t": "CO2 per kWh",
+        "d": "Grams of carbon dioxide released for each unit of electricity made. Lower is cleaner; India's grid averages around 700."
+      }
+    ]
+  }
 }

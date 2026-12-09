@@ -11,8 +11,56 @@
     "On 2 July 2019 Cloudflare deployed a new web firewall rule containing the fragment .*(?:.*=.*). It backtracked so badly on ordinary traffic that CPUs worldwide hit 100%, and sites behind Cloudflare returned errors for about half an hour. Defences include avoiding nested quantifiers, limiting input length, setting time limits, and using engines like RE2, which follow Thompson's original method and guarantee time that grows only in step with the input."
   ],
   "cards": [
-    { "front": "What do ^ and $ do in a regex?", "back": "They anchor the pattern to the start and end of the text, so it must describe the whole string, not just a piece of it." },
-    { "front": "What is catastrophic backtracking?", "back": "A pattern like (a+)+b can split the input in exponentially many ways; when the match fails the engine tries them all, so time doubles with each character." },
-    { "front": "What caused Cloudflare's 2 July 2019 outage?", "back": "A single firewall regex with .*(?:.*=.*) in it backtracked so heavily that it used up CPU across their network for about half an hour." }
-  ]
+    {
+      "front": "What do ^ and $ do in a regex?",
+      "back": "They anchor the pattern to the start and end of the text, so it must describe the whole string, not just a piece of it."
+    },
+    {
+      "front": "What is catastrophic backtracking?",
+      "back": "A pattern like (a+)+b can split the input in exponentially many ways; when the match fails the engine tries them all, so time doubles with each character."
+    },
+    {
+      "front": "What caused Cloudflare's 2 July 2019 outage?",
+      "back": "A single firewall regex with .*(?:.*=.*) in it backtracked so heavily that it used up CPU across their network for about half an hour."
+    }
+  ],
+  "intro": {
+    "what": "A regular expression (regex) is a short pattern that finds text, like a supercharged search box. Programmers use them to check phone numbers, dates and file names. Eight levels teach the basics, ending with a pattern that once slowed part of the internet.",
+    "how": [
+      "Read the level's task. Green strings must match your pattern; red strings must not.",
+      "Type in **Your regular expression**. Matches highlight as you type, and a message appears if the pattern is not valid yet.",
+      "Use the **Cheat sheet** for symbols, or **Show an answer** if stuck. When every string is right, press **Next level**.",
+      "On the last level, watch the speed test as the input grows. Fix the slow pattern to finish the lab."
+    ],
+    "terms": [
+      {
+        "t": "Regular expression (regex)",
+        "d": "A compact pattern describing which text to match, such as \"three digits, a dash, four digits\"."
+      },
+      {
+        "t": "Character class",
+        "d": "Square brackets listing allowed characters. [ae] matches one a or one e."
+      },
+      {
+        "t": "Quantifier",
+        "d": "A symbol saying how many times something repeats. + means one or more; {3} means exactly three."
+      },
+      {
+        "t": "Anchor",
+        "d": "^ marks the start of the text and $ the end, so the pattern must match the whole string."
+      },
+      {
+        "t": "Escape",
+        "d": "A backslash that makes a special symbol literal. A plain . matches anything; \\. matches a real dot."
+      },
+      {
+        "t": "Alternation",
+        "d": "The | symbol meaning \"or\". (jpg|png) matches either word."
+      },
+      {
+        "t": "Catastrophic backtracking",
+        "d": "When a badly shaped pattern makes the matcher try exponentially many ways before giving up, so it freezes."
+      }
+    ]
+  }
 }

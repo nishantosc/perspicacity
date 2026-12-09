@@ -11,14 +11,38 @@
     "Landing on Mars is a robot's ultimate solo performance. Radio signals take minutes to cross the gap, so every step of entry, descent and landing has to run on its own. A heat shield slows the lander first, then a parachute, then twelve small rocket engines that throttle down to a gentle touchdown of about 2.4 metres per second. The moment a sensor in a landing leg feels the ground, the software must shut the engines off."
   ],
   "timeline": [
-    { "t": "3 Jan 1999", "text": "Mars Polar Lander launches from Cape Canaveral on a Delta II rocket." },
-    { "t": "23 Sep 1999", "text": "Mars Climate Orbiter, the planned radio relay for the lander, is lost at Mars. The lander will have to call Earth directly." },
-    { "t": "3 Dec 1999, 12:02 PST", "text": "The spacecraft turns to point its heat shield forward. Its antenna swings away from Earth and the signal drops out, exactly as planned." },
-    { "t": "About 12:14 PST", "text": "Expected touchdown near 76 degrees south. No data is sent during the descent." },
-    { "t": "About 12:39 PST", "text": "The first signal from the surface is due. Nothing arrives. The Deep Space 2 probes are silent too." },
-    { "t": "16 Dec 1999", "text": "Mars Global Surveyor photographs the landing area from orbit, but finds no sign of the lander." },
-    { "t": "17 Jan 2000", "text": "NASA ends the effort to contact the lander." },
-    { "t": "22 Mar 2000", "text": "The JPL Special Review Board publishes its report and names a most probable cause." }
+    {
+      "t": "3 Jan 1999",
+      "text": "Mars Polar Lander launches from Cape Canaveral on a Delta II rocket."
+    },
+    {
+      "t": "23 Sep 1999",
+      "text": "Mars Climate Orbiter, the planned radio relay for the lander, is lost at Mars. The lander will have to call Earth directly."
+    },
+    {
+      "t": "3 Dec 1999, 12:02 PST",
+      "text": "The spacecraft turns to point its heat shield forward. Its antenna swings away from Earth and the signal drops out, exactly as planned."
+    },
+    {
+      "t": "About 12:14 PST",
+      "text": "Expected touchdown near 76 degrees south. No data is sent during the descent."
+    },
+    {
+      "t": "About 12:39 PST",
+      "text": "The first signal from the surface is due. Nothing arrives. The Deep Space 2 probes are silent too."
+    },
+    {
+      "t": "16 Dec 1999",
+      "text": "Mars Global Surveyor photographs the landing area from orbit, but finds no sign of the lander."
+    },
+    {
+      "t": "17 Jan 2000",
+      "text": "NASA ends the effort to contact the lander."
+    },
+    {
+      "t": "22 Mar 2000",
+      "text": "The JPL Special Review Board publishes its report and names a most probable cause."
+    }
   ],
   "clues": [
     "There is no data from the descent at all. To save money, the mission was designed without sending telemetry during entry, descent and landing, so investigators must reason from design documents and ground tests.",
@@ -29,10 +53,26 @@
   ],
   "question": "What most probably destroyed Mars Polar Lander?",
   "options": [
-    { "text": "The parachute failed to open, so the lander hit the ground at high speed", "correct": false, "feedback": "The board looked at parachute problems but found no evidence to make them the most probable cause; the leg-sensor clue points somewhere more specific." },
-    { "text": "A units mix-up, like the one that doomed Mars Climate Orbiter, sent it off course", "correct": false, "feedback": "That error belonged to the orbiter. After it, the lander's navigation was checked carefully, and the approach to Mars looked healthy." },
-    { "text": "A false touchdown signal from the legs opening was remembered, so the engines shut off about 40 metres up", "correct": true, "feedback": "Yes. The spurious blip was stored, and as soon as touchdown sensing switched on at 40 m the software cut the engines and the lander fell." },
-    { "text": "It landed safely but tipped over on a steep, rocky slope", "correct": false, "feedback": "A rough landing site could not be ruled out, but the board judged the touchdown-sensor fault far more likely." }
+    {
+      "text": "The parachute failed to open, so the lander hit the ground at high speed",
+      "correct": false,
+      "feedback": "The board looked at parachute problems but found no evidence to make them the most probable cause; the leg-sensor clue points somewhere more specific."
+    },
+    {
+      "text": "A units mix-up, like the one that doomed Mars Climate Orbiter, sent it off course",
+      "correct": false,
+      "feedback": "That error belonged to the orbiter. After it, the lander's navigation was checked carefully, and the approach to Mars looked healthy."
+    },
+    {
+      "text": "A false touchdown signal from the legs opening was remembered, so the engines shut off about 40 metres up",
+      "correct": true,
+      "feedback": "Yes. The spurious blip was stored, and as soon as touchdown sensing switched on at 40 m the software cut the engines and the lander fell."
+    },
+    {
+      "text": "It landed safely but tipped over on a steep, rocky slope",
+      "correct": false,
+      "feedback": "A rough landing site could not be ruled out, but the board judged the touchdown-sensor fault far more likely."
+    }
   ],
   "reveal": [
     "The Special Review Board concluded that the most probable cause was a premature shutdown of the descent engines. Tests on the engineering model, the flight lander and the next lander being built for 2001 all showed that the **Hall-effect touchdown sensors** in the legs produced a spurious signal when the legs deployed. Most of those blips lasted long enough to pass the two-readings check, so it was almost certain that at least one leg reported a false touchdown during the descent.",
@@ -49,9 +89,18 @@
   ],
   "impact": "A 165 million dollar lander and both Deep Space 2 probes were lost; together with Mars Climate Orbiter, the failures reshaped NASA's Mars programme and ended the most aggressive 'faster, better, cheaper' era.",
   "sources": [
-    { "title": "Report on the loss of the Mars Polar Lander and Deep Space 2 missions, JPL Special Review Board, 22 March 2000 (PDF)", "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/internal_resources/details/original/3338_mpl_report_1.pdf" },
-    { "title": "Mars Polar Lander / Deep Space 2 (NASA Science)", "url": "https://science.nasa.gov/mission/mars-polar-lander-deep-space-2/" },
-    { "title": "Mars Polar Lander (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Mars_Polar_Lander" }
+    {
+      "title": "Report on the loss of the Mars Polar Lander and Deep Space 2 missions, JPL Special Review Board, 22 March 2000 (PDF)",
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/solar/internal_resources/details/original/3338_mpl_report_1.pdf"
+    },
+    {
+      "title": "Mars Polar Lander / Deep Space 2 (NASA Science)",
+      "url": "https://science.nasa.gov/mission/mars-polar-lander-deep-space-2/"
+    },
+    {
+      "title": "Mars Polar Lander (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Mars_Polar_Lander"
+    }
   ],
   "recall": [
     {
@@ -89,8 +138,117 @@
     }
   ],
   "cards": [
-    { "front": "Mars Polar Lander's most probable cause of loss", "back": "Leg deployment caused a false touchdown signal that the software stored. When touchdown sensing switched on at 40 m, the engines shut off and the lander fell at about 22 m/s." },
-    { "front": "Why record telemetry during a landing?", "back": "Without it a failure can never be diagnosed for certain. The board called skipping it defensible for the project but not for the programme." },
-    { "front": "Transient signal", "back": "A brief, spurious blip from a sensor. Robust software filters or ignores transients outside the window where they matter." }
+    {
+      "front": "Mars Polar Lander's most probable cause of loss",
+      "back": "Leg deployment caused a false touchdown signal that the software stored. When touchdown sensing switched on at 40 m, the engines shut off and the lander fell at about 22 m/s."
+    },
+    {
+      "front": "Why record telemetry during a landing?",
+      "back": "Without it a failure can never be diagnosed for certain. The board called skipping it defensible for the project but not for the programme."
+    },
+    {
+      "front": "Transient signal",
+      "back": "A brief, spurious blip from a sensor. Robust software filters or ignores transients outside the window where they matter."
+    }
+  ],
+  "plain": "Mars Polar Lander was a robot spacecraft sent by NASA to land near Mars's south pole and dig for water ice. Because radio messages take minutes to reach Mars, the landing had to happen entirely on autopilot, with no one able to step in. It was built on a tight budget, and after it went quiet for landing as planned, it never called home.",
+  "terms": [
+    {
+      "t": "NASA",
+      "d": "The US government space agency, which ran the mission."
+    },
+    {
+      "t": "polar cap",
+      "d": "The area of ice around a planet's pole. The lander aimed for the edge of Mars's south polar cap to search for water ice."
+    },
+    {
+      "t": "Deep Space 2",
+      "d": "Two small test probes carried by the lander, designed to smash into the ground and try out new technology. They were also never heard from."
+    },
+    {
+      "t": "faster, better, cheaper",
+      "d": "NASA's 1990s approach of building more, smaller, cheaper missions quickly. Investigators said this lander was asked to do a hard job on half the money of an earlier one."
+    },
+    {
+      "t": "Mars Pathfinder",
+      "d": "An earlier NASA mission that landed successfully on Mars in 1997. Mars Polar Lander had about half its budget."
+    },
+    {
+      "t": "Mars Climate Orbiter",
+      "d": "A sister spacecraft meant to circle Mars and pass on the lander's radio messages. It was lost in September 1999, less than three months before the landing."
+    },
+    {
+      "t": "heat shield",
+      "d": "A protective cover that faces forward as a spacecraft plunges into the atmosphere, absorbing the intense heat and slowing it down."
+    },
+    {
+      "t": "throttle",
+      "d": "To turn an engine's power up or down. The lander's twelve small rocket engines throttled down for a gentle landing.",
+      "also": [
+        "throttled"
+      ]
+    },
+    {
+      "t": "telemetry",
+      "d": "Data a spacecraft radios back about what it is doing. To save money, none was sent during the landing, so nobody can know exactly what happened."
+    },
+    {
+      "t": "relay",
+      "d": "A go-between that passes radio messages on. The lost orbiter was meant to be the lander's relay to Earth."
+    },
+    {
+      "t": "PST",
+      "d": "Pacific Standard Time, the time zone of NASA's Jet Propulsion Laboratory in California."
+    },
+    {
+      "t": "touchdown sensor",
+      "d": "A small magnetic sensor in each landing leg that detects when the leg hits the ground, telling the software to switch off the engines.",
+      "also": [
+        "touchdown sensors",
+        "Hall-effect touchdown sensors"
+      ]
+    },
+    {
+      "t": "deploy",
+      "d": "To unfold or open something into its working position. When the folded legs deployed during descent, their sensors gave a brief false signal.",
+      "also": [
+        "deployed"
+      ]
+    },
+    {
+      "t": "flight configuration",
+      "d": "The spacecraft set up exactly as it will fly. Testing in flight configuration checks that all the parts work together as they really will."
+    },
+    {
+      "t": "end to end",
+      "d": "Testing a whole chain at once, from the sensor through the software to the engines, rather than each piece separately."
+    },
+    {
+      "t": "requirements",
+      "d": "The written list of what a system must do, which programmers build and test against. The known leg glitch never made it into the software requirements."
+    },
+    {
+      "t": "m/s",
+      "d": "Metres per second. The planned landing speed was about 2.4 m/s, a gentle bump; about 22 m/s is roughly 80 km/h.",
+      "also": [
+        "metres per second"
+      ]
+    },
+    {
+      "t": "JPL Special Review Board",
+      "d": "The expert panel that investigated the loss. JPL, the Jet Propulsion Laboratory, is the NASA centre in California that runs many robot missions.",
+      "also": [
+        "review board",
+        "Special Review Board"
+      ]
+    },
+    {
+      "t": "Mars Global Surveyor",
+      "d": "A NASA spacecraft already orbiting Mars, used to photograph the landing area in the search for the lander."
+    },
+    {
+      "t": "Phoenix",
+      "d": "A later NASA lander that reused the same design with the lessons applied. It landed safely near Mars's north pole in 2008 and found water ice."
+    }
   ]
 }

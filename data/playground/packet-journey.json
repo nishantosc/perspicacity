@@ -23,5 +23,45 @@
       "front": "How does TCP cope with lost packets?",
       "back": "The receiver sends ACKs; anything not acknowledged in time is resent, and sequence numbers restore the original order."
     }
-  ]
+  ],
+  "intro": {
+    "what": "When you send a message online, it is chopped into small numbered pieces that each find their own way across a web of routers. This lab lets you break cables and destroy pieces mid-flight, then watch the internet quietly repair the damage.",
+    "how": [
+      "Pick a destination (cats, news or games) to send your first message.",
+      "Watch your computer ask DNS for the address, then see four numbered packets hop between routers.",
+      "Tap a cable to cut it (tap again to repair), or tap a flying packet, or press **Zap a packet**, to destroy one.",
+      "Watch for resends, detours and the receiver putting packets back in order. **Repair all cables** fixes everything.",
+      "Deliver 3 messages to complete the mission."
+    ],
+    "terms": [
+      {
+        "t": "Packet",
+        "d": "A small chunk of a message sent across a network on its own, with a number so it can be put back in order."
+      },
+      {
+        "t": "Router",
+        "d": "A box that passes packets towards their destination, choosing the next hop from its table of routes."
+      },
+      {
+        "t": "DNS",
+        "d": "The internet's phone book. It turns a name like a website address into the number computers actually use."
+      },
+      {
+        "t": "IP address",
+        "d": "The number that identifies a computer on a network, used to route packets to it."
+      },
+      {
+        "t": "TCP",
+        "d": "The set of rules that makes sure every packet arrives, in order, resending any that go missing."
+      },
+      {
+        "t": "ACK",
+        "d": "Short for acknowledgement: a tiny reply saying \"got it\". No ACK in time means the sender tries again."
+      },
+      {
+        "t": "TTL (time to live)",
+        "d": "A counter on each packet that drops at every hop. At zero the packet is thrown away, so lost packets cannot circle forever."
+      }
+    ]
+  }
 }

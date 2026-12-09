@@ -11,16 +11,46 @@
     "At her trial in 1999 the medical evidence was complex and the experts disagreed. Then a famous paediatrician, Professor Sir Roy Meadow, gave the jury a number that was simple, memorable and devastating."
   ],
   "timeline": [
-    { "t": "13 Dec 1996", "text": "Christopher Clark dies suddenly at home, aged about 11 weeks." },
-    { "t": "26 Jan 1998", "text": "Harry Clark, born three weeks premature, dies at home aged 8 weeks." },
-    { "t": "23 Feb 1998", "text": "Sally and Steve Clark are arrested. Only Sally is charged with murder." },
-    { "t": "11 Oct 1999", "text": "Her trial begins at Chester Crown Court." },
-    { "t": "9 Nov 1999", "text": "Convicted of both murders by a 10 to 2 majority and given the mandatory life sentence." },
-    { "t": "Oct 2000", "text": "First appeal dismissed. The court accepts the statistics were handled badly but upholds the convictions." },
-    { "t": "Oct 2001", "text": "The Royal Statistical Society publicly says there is no statistical basis for the 1 in 73 million figure." },
-    { "t": "2002", "text": "The Criminal Cases Review Commission refers the case back to the Court of Appeal after undisclosed medical evidence comes to light." },
-    { "t": "29 Jan 2003", "text": "The Court of Appeal quashes both convictions. Sally Clark is freed after more than three years in prison." },
-    { "t": "March 2007", "text": "Sally Clark dies at home, aged 42. Her family says she never recovered from the ordeal." }
+    {
+      "t": "13 Dec 1996",
+      "text": "Christopher Clark dies suddenly at home, aged about 11 weeks."
+    },
+    {
+      "t": "26 Jan 1998",
+      "text": "Harry Clark, born three weeks premature, dies at home aged 8 weeks."
+    },
+    {
+      "t": "23 Feb 1998",
+      "text": "Sally and Steve Clark are arrested. Only Sally is charged with murder."
+    },
+    {
+      "t": "11 Oct 1999",
+      "text": "Her trial begins at Chester Crown Court."
+    },
+    {
+      "t": "9 Nov 1999",
+      "text": "Convicted of both murders by a 10 to 2 majority and given the mandatory life sentence."
+    },
+    {
+      "t": "Oct 2000",
+      "text": "First appeal dismissed. The court accepts the statistics were handled badly but upholds the convictions."
+    },
+    {
+      "t": "Oct 2001",
+      "text": "The Royal Statistical Society publicly says there is no statistical basis for the 1 in 73 million figure."
+    },
+    {
+      "t": "2002",
+      "text": "The Criminal Cases Review Commission refers the case back to the Court of Appeal after undisclosed medical evidence comes to light."
+    },
+    {
+      "t": "29 Jan 2003",
+      "text": "The Court of Appeal quashes both convictions. Sally Clark is freed after more than three years in prison."
+    },
+    {
+      "t": "March 2007",
+      "text": "Sally Clark dies at home, aged 42. Her family says she never recovered from the ordeal."
+    }
   ],
   "clues": [
     "Meadow told the jury that the chance of one cot death in an affluent, non-smoking family like the Clarks was about 1 in 8,543, based on a large published study of infant deaths.",
@@ -31,10 +61,26 @@
   ],
   "question": "What was wrong with the 1 in 73 million figure?",
   "options": [
-    { "text": "The arithmetic was simply miscalculated: 8,543 times 8,543 is nowhere near 73 million", "correct": false, "feedback": "The multiplication itself was right, about 73 million. The problems were in why it was multiplied and how it was read." },
-    { "text": "It wrongly treated the two deaths as independent, and was then easily misread as the chance that she was innocent", "correct": true, "feedback": "Yes. Shared genetic and environmental risks make a second cot death far more likely than squaring suggests, and a rare explanation must be weighed against the rarity of the alternative, double murder." },
-    { "text": "The single-death figure came from another country, so it did not apply to a British family", "correct": false, "feedback": "The 1 in 8,543 figure came from a British study. The deeper errors were the independence assumption and the prosecutor's fallacy." },
-    { "text": "Nothing was wrong with the number; the conviction was overturned only because of a legal technicality", "correct": false, "feedback": "The convictions were quashed mainly because of undisclosed medical evidence, but statisticians and the appeal judges agreed the figure should never have been put to the jury as it was." }
+    {
+      "text": "The arithmetic was simply miscalculated: 8,543 times 8,543 is nowhere near 73 million",
+      "correct": false,
+      "feedback": "The multiplication itself was right, about 73 million. The problems were in why it was multiplied and how it was read."
+    },
+    {
+      "text": "It wrongly treated the two deaths as independent, and was then easily misread as the chance that she was innocent",
+      "correct": true,
+      "feedback": "Yes. Shared genetic and environmental risks make a second cot death far more likely than squaring suggests, and a rare explanation must be weighed against the rarity of the alternative, double murder."
+    },
+    {
+      "text": "The single-death figure came from another country, so it did not apply to a British family",
+      "correct": false,
+      "feedback": "The 1 in 8,543 figure came from a British study. The deeper errors were the independence assumption and the prosecutor's fallacy."
+    },
+    {
+      "text": "Nothing was wrong with the number; the conviction was overturned only because of a legal technicality",
+      "correct": false,
+      "feedback": "The convictions were quashed mainly because of undisclosed medical evidence, but statisticians and the appeal judges agreed the figure should never have been put to the jury as it was."
+    }
   ],
   "reveal": [
     "**Error one: false independence.** You may multiply probabilities only when events do not affect each other. Cot deaths are not like coin tosses: genetic factors and the shared home environment mean that a family that has suffered one cot death is at higher risk of another. The mathematician Ray Hill, analysing British data, estimated that after a first cot death the chance of a second is perhaps 5 to 10 times higher than for a random family. Squaring 1 in 8,543 therefore made two natural deaths look vastly rarer than they were.",
@@ -50,11 +96,26 @@
   ],
   "impact": "A wrongful conviction, more than three years in prison for a grieving mother, and a national review of expert evidence in cases of sudden infant death.",
   "sources": [
-    { "title": "Sally Clark (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Sally_Clark" },
-    { "title": "Prosecutor's fallacy (Wikipedia)", "url": "https://en.wikipedia.org/wiki/Prosecutor%27s_fallacy" },
-    { "title": "R v Clark [2003] EWCA Crim 1020, the Court of Appeal judgment (National Archives)", "url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2003/1020" },
-    { "title": "Criminal Cases Review Commission: Sally Clark case summary", "url": "https://ccrc.gov.uk/decision/clark-sally" },
-    { "title": "Roy Meadow, 'A case of murder and the BMJ', BMJ 2002 (the expert's own account)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1121945" }
+    {
+      "title": "Sally Clark (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Sally_Clark"
+    },
+    {
+      "title": "Prosecutor's fallacy (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Prosecutor%27s_fallacy"
+    },
+    {
+      "title": "R v Clark [2003] EWCA Crim 1020, the Court of Appeal judgment (National Archives)",
+      "url": "https://caselaw.nationalarchives.gov.uk/ewca/crim/2003/1020"
+    },
+    {
+      "title": "Criminal Cases Review Commission: Sally Clark case summary",
+      "url": "https://ccrc.gov.uk/decision/clark-sally"
+    },
+    {
+      "title": "Roy Meadow, 'A case of murder and the BMJ', BMJ 2002 (the expert's own account)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1121945"
+    }
   ],
   "recall": [
     {
@@ -92,8 +153,142 @@
     }
   ],
   "cards": [
-    { "front": "Where did '1 in 73 million' come from?", "back": "An estimated 1 in 8,543 chance of a cot death in a family like the Clarks, simply squared. That assumed the two deaths were independent, which they were not." },
-    { "front": "Prosecutor's fallacy?", "back": "Confusing the probability of the evidence if someone is innocent with the probability that they are innocent given the evidence." },
-    { "front": "What did the Royal Statistical Society say in 2001?", "back": "That the 1 in 73 million figure had no statistical basis, and that statistical evidence in court should be handled by properly qualified experts." }
+    {
+      "front": "Where did '1 in 73 million' come from?",
+      "back": "An estimated 1 in 8,543 chance of a cot death in a family like the Clarks, simply squared. That assumed the two deaths were independent, which they were not."
+    },
+    {
+      "front": "Prosecutor's fallacy?",
+      "back": "Confusing the probability of the evidence if someone is innocent with the probability that they are innocent given the evidence."
+    },
+    {
+      "front": "What did the Royal Statistical Society say in 2001?",
+      "back": "That the 1 in 73 million figure had no statistical basis, and that statistical evidence in court should be handled by properly qualified experts."
+    }
+  ],
+  "plain": "Sally Clark was an English mother whose two baby sons died suddenly at home, two years apart. She was put on trial for murdering them, and a famous doctor told the jury a striking number about how unlikely two natural deaths would be. The case turns on whether that number meant what people thought it meant, and a woman's freedom depended on the answer.",
+  "terms": [
+    {
+      "t": "solicitor",
+      "d": "A type of lawyer in England who advises clients and prepares legal cases. Both Sally Clark and her husband were solicitors."
+    },
+    {
+      "t": "premature",
+      "d": "Born earlier than the usual nine months of pregnancy. Harry was born three weeks premature."
+    },
+    {
+      "t": "sudden infant death syndrome",
+      "d": "The sudden, unexplained death of an apparently healthy baby, usually during sleep. It is rare but happens to ordinary, loving families.",
+      "also": [
+        "SIDS",
+        "cot death",
+        "cot deaths"
+      ]
+    },
+    {
+      "t": "paediatrician",
+      "d": "A doctor who specialises in children. Professor Sir Roy Meadow was a famous paediatrician who gave evidence against Sally Clark."
+    },
+    {
+      "t": "Crown Court",
+      "d": "The court in England where serious criminal cases are tried before a judge and jury. Sally Clark was tried at Chester Crown Court."
+    },
+    {
+      "t": "prosecution",
+      "d": "The side in a criminal trial that tries to prove the accused is guilty. Meadow was a witness for the prosecution.",
+      "also": [
+        "prosecutor's"
+      ]
+    },
+    {
+      "t": "counsel",
+      "d": "The barristers, a type of lawyer, who argue a case in court. 'Defence counsel' speaks for the accused."
+    },
+    {
+      "t": "10 to 2 majority",
+      "d": "Ten of the twelve jurors agreed on guilty and two did not. In England a jury can convict with a majority this large if it cannot agree unanimously."
+    },
+    {
+      "t": "mandatory life sentence",
+      "d": "In England, the only sentence a judge can give for murder is life imprisonment, so a conviction automatically meant life.",
+      "also": [
+        "life sentence"
+      ]
+    },
+    {
+      "t": "Grand National",
+      "d": "A famous, unpredictable British horse race. Meadow compared two cot deaths to backing an 80 to 1 outsider, a horse very unlikely to win, four years running and winning every time.",
+      "also": [
+        "80 to 1 outsider"
+      ]
+    },
+    {
+      "t": "independent",
+      "d": "In probability, events that do not affect each other, like two separate coin tosses. Only then can you multiply their chances. Two babies in one family share genes and a home, so their deaths may not be independent."
+    },
+    {
+      "t": "prosecutor's fallacy",
+      "d": "Mixing up 'how unlikely is this evidence if she is innocent?' with 'how unlikely is it that she is innocent?' They are different questions."
+    },
+    {
+      "t": "Bayes' theorem",
+      "d": "A rule of probability for updating beliefs from evidence by comparing competing explanations. Here it means weighing two natural deaths against two murders, since both are rare."
+    },
+    {
+      "t": "Court of Appeal",
+      "d": "The higher court in England that reviews whether a conviction was safe. It rejected Sally Clark's first appeal but quashed her convictions in 2003.",
+      "also": [
+        "appeal"
+      ]
+    },
+    {
+      "t": "Royal Statistical Society",
+      "d": "The UK's professional body for statisticians. In 2001 it said publicly that the 1 in 73 million figure had no statistical basis.",
+      "also": [
+        "RSS"
+      ]
+    },
+    {
+      "t": "Lord Chancellor",
+      "d": "A senior UK government minister responsible for the courts and justice system. The Royal Statistical Society wrote to him about the misuse of statistics in court."
+    },
+    {
+      "t": "pathologist",
+      "d": "A doctor who examines bodies and tissue samples to find causes of death. The pathologist in this case did not share key test results with the defence."
+    },
+    {
+      "t": "microbiology",
+      "d": "The study of bacteria and other germs. Microbiology tests showed a serious infection in Harry's body."
+    },
+    {
+      "t": "Staphylococcus aureus",
+      "d": "A common bacterium that can cause dangerous infections. It was found in Harry's body, including in the fluid around his brain and spine, suggesting a natural cause of death."
+    },
+    {
+      "t": "disclosed",
+      "d": "Shared with the other side before trial, as the law requires. Evidence that is not disclosed can lead to an unfair conviction.",
+      "also": [
+        "undisclosed"
+      ]
+    },
+    {
+      "t": "Criminal Cases Review Commission",
+      "d": "An independent body in England that investigates possible wrongful convictions and can send cases back to the Court of Appeal."
+    },
+    {
+      "t": "quashed",
+      "d": "Cancelled by a higher court, so the conviction no longer stands. Both of Sally Clark's convictions were quashed in January 2003.",
+      "also": [
+        "quashes",
+        "quash"
+      ]
+    },
+    {
+      "t": "General Medical Council",
+      "d": "The body that registers and disciplines doctors in the UK. It can 'strike off' a doctor, removing their right to practise.",
+      "also": [
+        "struck off"
+      ]
+    }
   ]
 }

@@ -12,12 +12,62 @@
     "This is why a chatbot can give a different answer when you ask again, and why it can sound confident while being wrong. It picks words that are likely to come next, not words it has checked are true."
   ],
   "cards": [
-    { "front": "What does a language model produce at each step?", "back": "A chance (probability) for every possible next token, from which one is picked." },
-    { "front": "What does temperature 0 do?", "back": "Always picks the single most likely next token, so the same input gives the same output." },
-    { "front": "Why can a higher temperature cause nonsense?", "back": "It flattens the chances, so unlikely tokens get picked more often and the text can drift." }
+    {
+      "front": "What does a language model produce at each step?",
+      "back": "A chance (probability) for every possible next token, from which one is picked."
+    },
+    {
+      "front": "What does temperature 0 do?",
+      "back": "Always picks the single most likely next token, so the same input gives the same output."
+    },
+    {
+      "front": "Why can a higher temperature cause nonsense?",
+      "back": "It flattens the chances, so unlikely tokens get picked more often and the text can drift."
+    }
   ],
   "explain": {
     "prompt": "Explain to a friend how a chatbot writes an answer, and what the temperature setting changes.",
-    "points": ["It writes one word (token) at a time", "Each step gives every possible next word a chance", "One word is picked and the process repeats", "Low temperature picks the likeliest word; high temperature picks riskier words"]
+    "points": [
+      "It writes one word (token) at a time",
+      "Each step gives every possible next word a chance",
+      "One word is picked and the process repeats",
+      "Low temperature picks the likeliest word; high temperature picks riskier words"
+    ]
+  },
+  "intro": {
+    "what": "Chatbots write one word at a time. At each step they give every possible next word a chance, then pick one. This lab shows a tiny model that learned from 20 short sentences, so you can see every chance and why it is there.",
+    "how": [
+      "Watch the bars under the sentence: each shows a possible next word and its chance. Tap a bar to choose that word yourself.",
+      "Press **Next word** to let the model pick one word, or **Write a sentence** to let it finish the whole sentence.",
+      "Move the **Temperature** slider. At 0 it always takes the top word; higher values give unlikely words more of a chance.",
+      "Complete the three tasks in the **Try this** box: two identical sentences at 0, varied ones at 1.5 or more, and one unlikely pick.",
+      "Press **Start over** for a fresh sentence start whenever you like."
+    ],
+    "terms": [
+      {
+        "t": "Language model",
+        "d": "A program that, given some text, predicts what is likely to come next. Chatbots are built on very large ones."
+      },
+      {
+        "t": "Token",
+        "d": "The unit a model writes in. It can be a whole word or a piece of one, such as \"un\" or \"ing\"."
+      },
+      {
+        "t": "Probability",
+        "d": "A number from 0 to 1 (or 0% to 100%) saying how likely something is. Here, how likely each word is to come next."
+      },
+      {
+        "t": "Temperature",
+        "d": "A setting that controls how adventurous the pick is. Low means safe and repeatable; high means varied and sometimes nonsense."
+      },
+      {
+        "t": "Trigram model",
+        "d": "A simple model that guesses the next word from the two words before it, by counting examples it has seen."
+      },
+      {
+        "t": "Training data",
+        "d": "The text a model learns from. Here it is 20 sentences; real chatbots learn from trillions of words."
+      }
+    ]
   }
 }

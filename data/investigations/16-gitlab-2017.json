@@ -11,12 +11,30 @@
     "On the evening of 31 January (UTC), the database was under heavy load, partly from spammers. Engineers spent hours fighting it. Then the replica fell so far behind that it could no longer catch up and had to be rebuilt by hand."
   ],
   "timeline": [
-    { "t": "~17:20 UTC", "text": "An engineer takes a manual snapshot of the production database to load into a staging environment for testing." },
-    { "t": "~19:00", "text": "Database load rises sharply, likely from spam. Many users cannot post comments." },
-    { "t": "~23:00", "text": "Replication to the secondary breaks. The engineer tries to rebuild it, but the tool hangs, and settings are changed while troubleshooting." },
-    { "t": "~23:30", "text": "Thinking he is on db2, the engineer deletes the database data directory on db1, the primary. He stops it within seconds, but about 300 GB is already gone." },
-    { "t": "Overnight", "text": "The team checks its backups one by one. GitLab.com goes offline, and the recovery is live-streamed on YouTube while notes go into a public document." },
-    { "t": "1 Feb, ~18:00", "text": "After about 18 hours of copying data on slow disks, GitLab.com is fully restored from the manual snapshot taken at 17:20." }
+    {
+      "t": "~17:20 UTC",
+      "text": "An engineer takes a manual snapshot of the production database to load into a staging environment for testing."
+    },
+    {
+      "t": "~19:00",
+      "text": "Database load rises sharply, likely from spam. Many users cannot post comments."
+    },
+    {
+      "t": "~23:00",
+      "text": "Replication to the secondary breaks. The engineer tries to rebuild it, but the tool hangs, and settings are changed while troubleshooting."
+    },
+    {
+      "t": "~23:30",
+      "text": "Thinking he is on db2, the engineer deletes the database data directory on db1, the primary. He stops it within seconds, but about 300 GB is already gone."
+    },
+    {
+      "t": "Overnight",
+      "text": "The team checks its backups one by one. GitLab.com goes offline, and the recovery is live-streamed on YouTube while notes go into a public document."
+    },
+    {
+      "t": "1 Feb, ~18:00",
+      "text": "After about 18 hours of copying data on slow disks, GitLab.com is fully restored from the manual snapshot taken at 17:20."
+    }
   ],
   "clues": [
     "The primary and secondary servers were named db1 and db2: their names differed by a single digit.",
@@ -27,10 +45,26 @@
   ],
   "question": "Why did a single mistaken delete command cost GitLab about six hours of data?",
   "options": [
-    { "text": "The backups had been encrypted by ransomware", "correct": false, "feedback": "No attacker was involved; the backups simply did not exist or had never been tested." },
-    { "text": "The engineer deleted the backups along with the database", "correct": false, "feedback": "The delete hit only the primary's data directory; the backups were missing or broken before that night." },
-    { "text": "Backups were silently failing, untested and partly never set up, so only a chance snapshot remained", "correct": true, "feedback": "Right: a version mismatch, rejected alert emails and unconfigured snapshots meant nobody knew the backups were not working." },
-    { "text": "The cloud provider lost GitLab's data in a data centre outage", "correct": false, "feedback": "The cloud provider's storage was fine; GitLab had not turned on snapshots for its database disks." }
+    {
+      "text": "The backups had been encrypted by ransomware",
+      "correct": false,
+      "feedback": "No attacker was involved; the backups simply did not exist or had never been tested."
+    },
+    {
+      "text": "The engineer deleted the backups along with the database",
+      "correct": false,
+      "feedback": "The delete hit only the primary's data directory; the backups were missing or broken before that night."
+    },
+    {
+      "text": "Backups were silently failing, untested and partly never set up, so only a chance snapshot remained",
+      "correct": true,
+      "feedback": "Right: a version mismatch, rejected alert emails and unconfigured snapshots meant nobody knew the backups were not working."
+    },
+    {
+      "text": "The cloud provider lost GitLab's data in a data centre outage",
+      "correct": false,
+      "feedback": "The cloud provider's storage was fine; GitLab had not turned on snapshots for its database disks."
+    }
   ],
   "reveal": [
     "The human mistake was ordinary: late at night, after hours of firefighting, an engineer ran a delete on db1 instead of db2. He realised within seconds, but about 300 GB of production data was gone. What turned an error into a disaster was what happened next, as the team went looking for a backup.",
@@ -45,17 +79,182 @@
   ],
   "impact": "GitLab.com was down for about 18 hours and lost about six hours of database changes, though no Git repositories.",
   "sources": [
-    { "title": "GitLab, Postmortem of database outage of January 31", "url": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" },
-    { "title": "Simon Sharwood, GitLab.com melts down after wrong directory deleted, backups fail (The Register)", "url": "https://www.theregister.com/2017/02/01/gitlab_data_loss/" }
+    {
+      "title": "GitLab, Postmortem of database outage of January 31",
+      "url": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"
+    },
+    {
+      "title": "Simon Sharwood, GitLab.com melts down after wrong directory deleted, backups fail (The Register)",
+      "url": "https://www.theregister.com/2017/02/01/gitlab_data_loss/"
+    }
   ],
   "recall": [
-    { "q": "What was the deepest cause of GitLab's data loss?", "options": ["One engineer's typo", "Backups that were failing silently and had never been tested", "A spam attack", "Slow disks"], "answer": 1, "why": "The mistake was survivable; the missing backups made it costly." },
-    { "q": "Why did nobody notice the nightly backups were failing?", "options": ["The failure emails were rejected and never arrived", "The job printed no output", "Engineers ignored a red light", "The backups looked successful in size"], "answer": 0, "why": "Alerts that never reach a human are the same as no alerts at all." },
-    { "q": "What is the best way to know your backups work?", "options": ["Check the backup job's schedule", "Buy more storage", "Regularly practise restoring from them", "Keep them on the same server"], "answer": 2, "why": "Only an actual restore proves the backup is complete and usable." }
+    {
+      "q": "What was the deepest cause of GitLab's data loss?",
+      "options": [
+        "One engineer's typo",
+        "Backups that were failing silently and had never been tested",
+        "A spam attack",
+        "Slow disks"
+      ],
+      "answer": 1,
+      "why": "The mistake was survivable; the missing backups made it costly."
+    },
+    {
+      "q": "Why did nobody notice the nightly backups were failing?",
+      "options": [
+        "The failure emails were rejected and never arrived",
+        "The job printed no output",
+        "Engineers ignored a red light",
+        "The backups looked successful in size"
+      ],
+      "answer": 0,
+      "why": "Alerts that never reach a human are the same as no alerts at all."
+    },
+    {
+      "q": "What is the best way to know your backups work?",
+      "options": [
+        "Check the backup job's schedule",
+        "Buy more storage",
+        "Regularly practise restoring from them",
+        "Keep them on the same server"
+      ],
+      "answer": 2,
+      "why": "Only an actual restore proves the backup is complete and usable."
+    }
   ],
   "cards": [
-    { "front": "What is database replication?", "back": "Continuously copying every change from a primary database to a secondary, so the secondary can take over if the primary fails." },
-    { "front": "Why is a replica not a backup?", "back": "A replica copies mistakes instantly, including deletes. A backup is a separate point-in-time copy you can restore from." },
-    { "front": "What is a blameless postmortem?", "back": "A write-up of an incident that focuses on how the system allowed the failure, not on punishing the person who made the last mistake." }
+    {
+      "front": "What is database replication?",
+      "back": "Continuously copying every change from a primary database to a secondary, so the secondary can take over if the primary fails."
+    },
+    {
+      "front": "Why is a replica not a backup?",
+      "back": "A replica copies mistakes instantly, including deletes. A backup is a separate point-in-time copy you can restore from."
+    },
+    {
+      "front": "What is a blameless postmortem?",
+      "back": "A write-up of an incident that focuses on how the system allowed the failure, not on punishing the person who made the last mistake."
+    }
+  ],
+  "plain": "GitLab.com is a website where software teams store their code and discuss their work, a bit like a shared filing cabinet for programmers. Behind it sits a database holding users, projects and comments, and the company believed it had several backups. One late night in January 2017, a tired engineer working on the database made a mistake, and the team went looking for those backups.",
+  "terms": [
+    {
+      "t": "GitLab",
+      "d": "A company and website, GitLab.com, that hosts software code for teams. Its main database was at stake.",
+      "also": [
+        "GitLab.com"
+      ]
+    },
+    {
+      "t": "GitHub",
+      "d": "A larger rival code-hosting website, mentioned for comparison."
+    },
+    {
+      "t": "Git repositories",
+      "d": "Folders of code tracked by Git, a tool that records every change. They were stored separately and were not deleted.",
+      "also": [
+        "Git"
+      ]
+    },
+    {
+      "t": "merge requests",
+      "d": "Proposals to add a set of code changes to a project, where others can review and comment before accepting."
+    },
+    {
+      "t": "PostgreSQL",
+      "d": "A popular free database system. GitLab kept its users, projects, issues and comments in it."
+    },
+    {
+      "t": "database",
+      "d": "An organised store of data that a website reads and writes constantly. Losing it meant losing everything except the code itself."
+    },
+    {
+      "t": "primary",
+      "d": "The main database server that handles all changes. GitLab's was called db1.",
+      "also": [
+        "db1"
+      ]
+    },
+    {
+      "t": "secondary",
+      "d": "A copy of the database kept up to date so it can take over. GitLab's was called db2.",
+      "also": [
+        "replica",
+        "db2"
+      ]
+    },
+    {
+      "t": "replication",
+      "d": "Constantly copying every change from the primary database to a secondary one. When it falls too far behind, the copy must be rebuilt."
+    },
+    {
+      "t": "backups",
+      "d": "Spare copies of data kept so it can be restored after a loss. GitLab had several kinds on paper, but none worked when needed.",
+      "also": [
+        "backup"
+      ]
+    },
+    {
+      "t": "dumps",
+      "d": "Full exports of a database to a file. GitLab's nightly dumps had been failing silently.",
+      "also": [
+        "pg_dump"
+      ]
+    },
+    {
+      "t": "snapshot",
+      "d": "A point-in-time copy of a whole disk. A manual one taken at 17:20 for testing became the only usable backup.",
+      "also": [
+        "snapshots",
+        "disk snapshots"
+      ]
+    },
+    {
+      "t": "UTC",
+      "d": "Coordinated Universal Time, the world's reference clock, the same as London time in winter."
+    },
+    {
+      "t": "staging",
+      "d": "A test copy of a system used to try changes safely before they reach the real, live service.",
+      "also": [
+        "staging environment"
+      ]
+    },
+    {
+      "t": "production",
+      "d": "The real, live system that users depend on, as opposed to a test copy."
+    },
+    {
+      "t": "data directory",
+      "d": "The folder on a server where the database keeps all its files. Deleting it on db1 wiped about 300 GB.",
+      "also": [
+        "data dir"
+      ]
+    },
+    {
+      "t": "GB",
+      "d": "Gigabytes: billions of bytes, a measure of how much data. About 300 GB was deleted in seconds."
+    },
+    {
+      "t": "bucket",
+      "d": "A named storage container in a cloud storage service. GitLab's backup bucket turned out to be empty."
+    },
+    {
+      "t": "rm -rf",
+      "d": "A Unix command that deletes a folder and everything in it immediately, without asking. Run on the wrong server, it erased the primary's data."
+    },
+    {
+      "t": "pg_basebackup",
+      "d": "A PostgreSQL tool for copying a database from one server to another to set up a replica. It hung while the engineer tried to rebuild db2."
+    },
+    {
+      "t": "Hacker News",
+      "d": "A popular discussion website for programmers and tech workers, where the outage drew attention."
+    },
+    {
+      "t": "postmortem",
+      "d": "A written review after an incident. GitLab published a detailed one focused on fixing systems rather than blaming people."
+    }
   ]
 }

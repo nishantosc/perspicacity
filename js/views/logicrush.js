@@ -5,6 +5,7 @@ import { h, icon, todayKey } from '../util.js';
 import { store } from '../store.js';
 import { sfx, buzz, confetti } from '../fx.js';
 import * as G from '../game.js';
+import { howToPlay } from '../terms.js';
 
 const GATES = {
   OR:   { f: (a, b) => a | b,        tip: 'OR lights when at least one input is 1.' },
@@ -70,7 +71,7 @@ export function logicRushStatus() {
 
 // ---------- View ----------
 export function logicRushView(root) {
-  root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'));
+  root.append(h('a', { class: 'back', href: '#/play' }, icon('arrow-left'), 'Play'), howToPlay('logicrush'));
   const stage = h('div', { class: 'arcade card lrush' });
   root.append(stage);
   let stop = () => { };

@@ -11,13 +11,34 @@
     "In early 2014, customers were already complaining about withdrawals that took weeks. Bitcoin was young, there was little regulation, and nobody outside the company could check whether the coins it claimed to hold actually existed."
   ],
   "timeline": [
-    { "t": "June 2011", "text": "Mt. Gox is hacked: a user database leaks and an attacker briefly crashes the bitcoin price on the exchange to one cent." },
-    { "t": "Late 2011", "text": "Bitcoins begin quietly leaving the exchange's hot wallet without matching withdrawal records, as later analysis would show." },
-    { "t": "7 Feb 2014", "text": "Mt. Gox halts all bitcoin withdrawals." },
-    { "t": "10 Feb 2014", "text": "A press release blames transaction malleability, a quirk in bitcoin that lets someone alter a transaction's ID so a payment appears not to have gone through." },
-    { "t": "24 Feb 2014", "text": "Trading is suspended and the website goes blank." },
-    { "t": "28 Feb 2014", "text": "Mt. Gox files for bankruptcy protection in Tokyo, saying about 750,000 customer bitcoins and 100,000 of its own are gone." },
-    { "t": "March 2014", "text": "The company says it found 199,999.99 bitcoins in an old wallet, cutting the missing total to about 650,000." }
+    {
+      "t": "June 2011",
+      "text": "Mt. Gox is hacked: a user database leaks and an attacker briefly crashes the bitcoin price on the exchange to one cent."
+    },
+    {
+      "t": "Late 2011",
+      "text": "Bitcoins begin quietly leaving the exchange's hot wallet without matching withdrawal records, as later analysis would show."
+    },
+    {
+      "t": "7 Feb 2014",
+      "text": "Mt. Gox halts all bitcoin withdrawals."
+    },
+    {
+      "t": "10 Feb 2014",
+      "text": "A press release blames transaction malleability, a quirk in bitcoin that lets someone alter a transaction's ID so a payment appears not to have gone through."
+    },
+    {
+      "t": "24 Feb 2014",
+      "text": "Trading is suspended and the website goes blank."
+    },
+    {
+      "t": "28 Feb 2014",
+      "text": "Mt. Gox files for bankruptcy protection in Tokyo, saying about 750,000 customer bitcoins and 100,000 of its own are gone."
+    },
+    {
+      "t": "March 2014",
+      "text": "The company says it found 199,999.99 bitcoins in an old wallet, cutting the missing total to about 650,000."
+    }
   ],
   "clues": [
     "Transaction malleability was a real weakness, but researchers who studied over a year of bitcoin network data found no widespread use of malleability attacks before Mt. Gox closed.",
@@ -28,10 +49,26 @@
   ],
   "question": "What really emptied Mt. Gox?",
   "options": [
-    { "text": "A single massive hack in February 2014 that drained everything at once", "correct": false, "feedback": "The losses built up over years; by early 2014 the exchange had long been running on far fewer coins than it owed." },
-    { "text": "Transaction malleability attacks, as the company announced", "correct": false, "feedback": "Malleability existed, but analysis of network data showed it could not explain losses on anything like this scale." },
-    { "text": "Years of theft from the hot wallet, hidden by weak key management and poor bookkeeping", "correct": true, "feedback": "Right: coins were stolen gradually from late 2011, and the exchange's records and checks never caught it." },
-    { "text": "A crash in the price of bitcoin that wiped out the exchange's value", "correct": false, "feedback": "A falling price changes what coins are worth, not how many there are; the coins themselves were missing." }
+    {
+      "text": "A single massive hack in February 2014 that drained everything at once",
+      "correct": false,
+      "feedback": "The losses built up over years; by early 2014 the exchange had long been running on far fewer coins than it owed."
+    },
+    {
+      "text": "Transaction malleability attacks, as the company announced",
+      "correct": false,
+      "feedback": "Malleability existed, but analysis of network data showed it could not explain losses on anything like this scale."
+    },
+    {
+      "text": "Years of theft from the hot wallet, hidden by weak key management and poor bookkeeping",
+      "correct": true,
+      "feedback": "Right: coins were stolen gradually from late 2011, and the exchange's records and checks never caught it."
+    },
+    {
+      "text": "A crash in the price of bitcoin that wiped out the exchange's value",
+      "correct": false,
+      "feedback": "A falling price changes what coins are worth, not how many there are; the coins themselves were missing."
+    }
   ],
   "reveal": [
     "When Mt. Gox blamed transaction malleability, it pointed at a genuine bitcoin quirk. Someone could alter a transaction's ID before it was confirmed, so a careless exchange might think a withdrawal had failed and send the coins again. But researchers at ETH Zurich analysed more than a year of network data before the collapse and found no widespread use of such attacks.",
@@ -47,17 +84,167 @@
   ],
   "impact": "About 650,000 bitcoins still missing after the bankruptcy; the largest exchange collapse of bitcoin's early years and a decade of creditor proceedings.",
   "sources": [
-    { "title": "Mt. Gox, Wikipedia", "url": "https://en.wikipedia.org/wiki/Mt._Gox" },
-    { "title": "WizSec, The missing MtGox bitcoins (2015)", "url": "https://blog.wizsec.jp/2015/04/the-missing-mtgox-bitcoins.html" },
-    { "title": "Decker and Wattenhofer, Bitcoin transaction malleability and MtGox (arXiv)", "url": "https://arxiv.org/abs/1403.6676" }
+    {
+      "title": "Mt. Gox, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Mt._Gox"
+    },
+    {
+      "title": "WizSec, The missing MtGox bitcoins (2015)",
+      "url": "https://blog.wizsec.jp/2015/04/the-missing-mtgox-bitcoins.html"
+    },
+    {
+      "title": "Decker and Wattenhofer, Bitcoin transaction malleability and MtGox (arXiv)",
+      "url": "https://arxiv.org/abs/1403.6676"
+    }
   ],
   "recall": [
-    { "q": "What did investigators conclude was the main cause of Mt. Gox's losses?", "options": ["Transaction malleability attacks", "Gradual theft from the hot wallet over years", "A power cut that erased its records", "Customers withdrawing too fast"], "answer": 1, "why": "Blockchain analysis showed coins leaving the hot wallet from late 2011." },
-    { "q": "What is a hot wallet?", "options": ["A wallet whose keys are on internet-connected servers for quick withdrawals", "A paper wallet locked in a safe", "A wallet that holds only fake coins", "A hardware device that overheats"], "answer": 0, "why": "Hot wallets are convenient but more exposed to theft than cold storage." },
-    { "q": "Which practice would most likely have revealed the problem early?", "options": ["Faster servers", "A new logo", "Regularly reconciling coins held against customer balances", "Lower trading fees"], "answer": 2, "why": "Comparing holdings with liabilities would have shown coins going missing." }
+    {
+      "q": "What did investigators conclude was the main cause of Mt. Gox's losses?",
+      "options": [
+        "Transaction malleability attacks",
+        "Gradual theft from the hot wallet over years",
+        "A power cut that erased its records",
+        "Customers withdrawing too fast"
+      ],
+      "answer": 1,
+      "why": "Blockchain analysis showed coins leaving the hot wallet from late 2011."
+    },
+    {
+      "q": "What is a hot wallet?",
+      "options": [
+        "A wallet whose keys are on internet-connected servers for quick withdrawals",
+        "A paper wallet locked in a safe",
+        "A wallet that holds only fake coins",
+        "A hardware device that overheats"
+      ],
+      "answer": 0,
+      "why": "Hot wallets are convenient but more exposed to theft than cold storage."
+    },
+    {
+      "q": "Which practice would most likely have revealed the problem early?",
+      "options": [
+        "Faster servers",
+        "A new logo",
+        "Regularly reconciling coins held against customer balances",
+        "Lower trading fees"
+      ],
+      "answer": 2,
+      "why": "Comparing holdings with liabilities would have shown coins going missing."
+    }
   ],
   "cards": [
-    { "front": "What is transaction malleability?", "back": "A former bitcoin quirk that let someone change a transaction's ID before confirmation. Mt. Gox blamed it, but data showed it could not explain the losses." },
-    { "front": "Hot wallet versus cold storage?", "back": "A hot wallet's keys sit online for everyday withdrawals; cold storage keeps keys offline. Most funds should be cold, and both should be checked constantly." }
+    {
+      "front": "What is transaction malleability?",
+      "back": "A former bitcoin quirk that let someone change a transaction's ID before confirmation. Mt. Gox blamed it, but data showed it could not explain the losses."
+    },
+    {
+      "front": "Hot wallet versus cold storage?",
+      "back": "A hot wallet's keys sit online for everyday withdrawals; cold storage keeps keys offline. Most funds should be cold, and both should be checked constantly."
+    }
+  ],
+  "plain": "Mt. Gox was a website in Tokyo where people bought and sold bitcoin, a digital currency, and at its peak it handled most of the world's bitcoin trading. Customers left their coins with the exchange, trusting it to keep them safe. In 2014 it stopped paying out, then admitted that about 850,000 bitcoins had gone missing.",
+  "terms": [
+    {
+      "t": "bitcoin",
+      "d": "A digital currency that exists only as entries on a shared public record. There is no bank behind it; whoever controls the secret key to some bitcoins can spend them.",
+      "also": [
+        "bitcoins",
+        "BTC"
+      ]
+    },
+    {
+      "t": "exchange",
+      "d": "A website where people buy and sell currencies such as bitcoin. Like a bank, it holds customers' coins for them, so customers must trust it.",
+      "also": [
+        "exchanges"
+      ]
+    },
+    {
+      "t": "Magic: The Gathering",
+      "d": "A popular collectible card game. Mt. Gox's name came from its first life as a site for trading these cards."
+    },
+    {
+      "t": "secret keys",
+      "d": "Long secret codes that control bitcoins. Whoever holds the key can spend the coins, so a stolen key means stolen money, with no bank to reverse it.",
+      "also": [
+        "keys",
+        "key management",
+        "wallet keys"
+      ]
+    },
+    {
+      "t": "hot wallet",
+      "d": "Bitcoins whose keys sit on internet-connected computers, ready for quick withdrawals. Convenient, but exposed to hackers, like cash in a shop till.",
+      "also": [
+        "wallet"
+      ]
+    },
+    {
+      "t": "cold storage",
+      "d": "Bitcoins whose keys are kept offline, away from the internet, so hackers cannot reach them. Like money locked in a vault."
+    },
+    {
+      "t": "regulation",
+      "d": "Government rules and checks on how financial businesses operate. Bitcoin had very little in 2014, so nobody outside Mt. Gox checked its holdings."
+    },
+    {
+      "t": "transaction malleability",
+      "d": "A real quirk in bitcoin at the time: someone could change a payment's ID number before it was confirmed, making it look as though it had not gone through. Mt. Gox blamed its losses on this.",
+      "also": [
+        "malleability"
+      ]
+    },
+    {
+      "t": "blockchain",
+      "d": "Bitcoin's public record of every transaction ever made, which anyone can read. It let investigators trace where Mt. Gox's coins went.",
+      "also": [
+        "public ledger",
+        "ledger"
+      ]
+    },
+    {
+      "t": "reconcile",
+      "d": "To check that your records match reality: here, that the coins actually held equal what the exchange owed its customers. Mt. Gox's books did not.",
+      "also": [
+        "reconcile coins"
+      ]
+    },
+    {
+      "t": "insolvent",
+      "d": "Unable to pay everything you owe. Analysts concluded Mt. Gox was insolvent from at least 2012 while it kept trading.",
+      "also": [
+        "insolvency"
+      ]
+    },
+    {
+      "t": "bankruptcy protection",
+      "d": "A legal process where a court takes control of a failed company, protects what is left, and shares it fairly among the people owed.",
+      "also": [
+        "bankruptcy"
+      ]
+    },
+    {
+      "t": "audit",
+      "d": "An independent check of a company's accounts and holdings by outsiders. It shows whether claims about what is held are true."
+    },
+    {
+      "t": "ETH Zurich",
+      "d": "A leading Swiss university. Its researchers studied bitcoin data and found no widespread malleability attacks before Mt. Gox closed."
+    },
+    {
+      "t": "WizSec",
+      "d": "A group of independent investigators who traced Mt. Gox's coins on the blockchain and concluded they had been stolen gradually from late 2011."
+    },
+    {
+      "t": "laundering",
+      "d": "Moving stolen money through other accounts or businesses to hide where it came from. US officials linked BTC-e's operator to laundering Mt. Gox coins.",
+      "also": [
+        "BTC-e"
+      ]
+    },
+    {
+      "t": "embezzlement",
+      "d": "Stealing money you were trusted to look after. The founder was acquitted of this but convicted of falsifying data."
+    }
   ]
 }

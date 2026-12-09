@@ -7,6 +7,7 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import * as G from '../game.js';
 import { sfx, buzz, confetti } from '../fx.js';
+import { howToPlay } from '../terms.js';
 
 // ---------- Helpers ----------
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -100,7 +101,7 @@ export function dailyStreak() {
 export const dailyDoneToday = () => !!B().daily?.[todayKey()];
 
 async function gameView(root, id) {
-  root.append(h('a', { class: 'back', href: '#/brain' }, icon('arrow-left'), 'Brain gym'));
+  root.append(h('a', { class: 'back', href: '#/brain' }, icon('arrow-left'), 'Brain gym'), howToPlay(id));
   const stage = h('div', { class: 'arcade card brain-stage' });
   root.append(stage);
   const fns = { daily, bitgrid, gates, nback, hex, estimate, bugs };

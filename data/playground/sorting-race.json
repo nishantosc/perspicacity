@@ -11,8 +11,56 @@
     "The race also showed that the input matters. Insertion sort flies through data that is already nearly in order, while quicksort with a careless pivot, like the last item, collapses into its worst case on sorted data. Real libraries combine ideas: Python, and Java when sorting objects, use Timsort, written by Tim Peters in 2002, which hunts for runs that are already sorted, uses insertion sort on small pieces and merges the rest."
   ],
   "cards": [
-    { "front": "Why are bubble and insertion sort slow on big lists?", "back": "They compare items in neighbouring pairs, needing about n²/2 comparisons on random data, so doubling the list quadruples the work." },
-    { "front": "When does insertion sort beat merge sort?", "back": "On small or nearly sorted lists: each item only slides a short way, so it needs close to n steps." },
-    { "front": "What is quicksort's weak spot?", "back": "A bad pivot. If the pivot is always the largest or smallest item, such as the last item of sorted data, each split removes only one item and it slows to n²." }
-  ]
+    {
+      "front": "Why are bubble and insertion sort slow on big lists?",
+      "back": "They compare items in neighbouring pairs, needing about n²/2 comparisons on random data, so doubling the list quadruples the work."
+    },
+    {
+      "front": "When does insertion sort beat merge sort?",
+      "back": "On small or nearly sorted lists: each item only slides a short way, so it needs close to n steps."
+    },
+    {
+      "front": "What is quicksort's weak spot?",
+      "back": "A bad pivot. If the pivot is always the largest or smallest item, such as the last item of sorted data, each split removes only one item and it slows to n²."
+    }
+  ],
+  "intro": {
+    "what": "Computers constantly put things in order: search results, contacts, prices. There are many ways to sort, and the fastest depends on how jumbled the list starts. Four classic methods race on the same bars so you can see why.",
+    "how": [
+      "Choose an **Input** (random, already sorted, reversed or nearly sorted) and a number of **Bars**.",
+      "Under **Your bet**, pick the algorithm you think will finish first.",
+      "Press **Start the race**. Yellow bars are being compared; coloured bars are being moved. The **Speed** slider sets the pace.",
+      "Press **New race** to go again. Finish by racing random, sorted and reversed input and winning 2 bets."
+    ],
+    "terms": [
+      {
+        "t": "Sorting algorithm",
+        "d": "A step-by-step method for putting items in order."
+      },
+      {
+        "t": "Bubble sort",
+        "d": "Swaps neighbours that are out of order, sweeping through again and again until nothing moves."
+      },
+      {
+        "t": "Insertion sort",
+        "d": "Takes each item and slides it left into place, like sorting a hand of cards. Very fast on nearly sorted lists."
+      },
+      {
+        "t": "Merge sort",
+        "d": "Splits the list in halves, sorts each, then zips them together. Steady speed whatever the input."
+      },
+      {
+        "t": "Quick sort",
+        "d": "Picks a pivot, puts smaller items on one side and bigger on the other, then repeats. Fast, but has a bad worst case."
+      },
+      {
+        "t": "Pivot",
+        "d": "The item quick sort compares everything else against to split the list."
+      },
+      {
+        "t": "Comparison",
+        "d": "Checking which of two items is bigger. Counting comparisons is a common way to measure sorting work."
+      }
+    ]
+  }
 }

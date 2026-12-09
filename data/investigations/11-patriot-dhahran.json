@@ -11,12 +11,30 @@
     "Patriot was originally designed for Europe, against aircraft and cruise missiles, and to stay mobile, operating for only a few hours at one location. In the war, batteries were left switched on for days. At Dhahran, Alpha Battery had been running continuously for about 100 hours."
   ],
   "timeline": [
-    { "t": "11 Feb 1991", "text": "The Patriot project office receives Israeli data showing the range gate shifted by 20 percent after 8 hours of continuous operation." },
-    { "t": "16 Feb", "text": "The Army releases a corrected version of the software. It still has to be delivered to batteries in the field." },
-    { "t": "21 Feb", "text": "Patriot users are told that very long run times could shift the range gate. The message does not say how long 'very long' is." },
-    { "t": "25 Feb", "text": "Alpha Battery at Dhahran has been running for about 100 hours. A Scud is launched toward the area." },
-    { "t": "25 Feb, evening", "text": "The radar detects the Scud, but no interceptor is fired. The missile hits an Army barracks, killing 28 American soldiers." },
-    { "t": "26 Feb", "text": "The corrected software arrives at Dhahran, one day too late." }
+    {
+      "t": "11 Feb 1991",
+      "text": "The Patriot project office receives Israeli data showing the range gate shifted by 20 percent after 8 hours of continuous operation."
+    },
+    {
+      "t": "16 Feb",
+      "text": "The Army releases a corrected version of the software. It still has to be delivered to batteries in the field."
+    },
+    {
+      "t": "21 Feb",
+      "text": "Patriot users are told that very long run times could shift the range gate. The message does not say how long 'very long' is."
+    },
+    {
+      "t": "25 Feb",
+      "text": "Alpha Battery at Dhahran has been running for about 100 hours. A Scud is launched toward the area."
+    },
+    {
+      "t": "25 Feb, evening",
+      "text": "The radar detects the Scud, but no interceptor is fired. The missile hits an Army barracks, killing 28 American soldiers."
+    },
+    {
+      "t": "26 Feb",
+      "text": "The corrected software arrives at Dhahran, one day too late."
+    }
   ],
   "clues": [
     "The radar did detect the Scud. The failure happened in the step that checks where the target should appear next.",
@@ -26,10 +44,26 @@
   ],
   "question": "Why did the Patriot battery fail to intercept the Scud?",
   "options": [
-    { "text": "The Scud flew too fast for any interceptor to catch", "correct": false, "feedback": "Speed was not the issue here: no interceptor was even launched, because the computer dismissed the track as a false alarm." },
-    { "text": "Iraqi jamming blinded the radar", "correct": false, "feedback": "The radar saw the Scud perfectly well; the error was in the computer's arithmetic." },
-    { "text": "Rounding 0.1 to 24 bits made the clock drift, so after 100 hours the range gate looked in the wrong place", "correct": true, "feedback": "Right: a tiny chopping error, added up over millions of clock ticks, shifted the tracking window by about 687 metres." },
-    { "text": "The battery had run out of interceptor missiles", "correct": false, "feedback": "The computer never decided there was a real target to shoot at." }
+    {
+      "text": "The Scud flew too fast for any interceptor to catch",
+      "correct": false,
+      "feedback": "Speed was not the issue here: no interceptor was even launched, because the computer dismissed the track as a false alarm."
+    },
+    {
+      "text": "Iraqi jamming blinded the radar",
+      "correct": false,
+      "feedback": "The radar saw the Scud perfectly well; the error was in the computer's arithmetic."
+    },
+    {
+      "text": "Rounding 0.1 to 24 bits made the clock drift, so after 100 hours the range gate looked in the wrong place",
+      "correct": true,
+      "feedback": "Right: a tiny chopping error, added up over millions of clock ticks, shifted the tracking window by about 687 metres."
+    },
+    {
+      "text": "The battery had run out of interceptor missiles",
+      "correct": false,
+      "feedback": "The computer never decided there was a real target to shoot at."
+    }
   ],
   "reveal": [
     "The system clock counted tenths of a second as an integer. To turn that into seconds, the software multiplied by 1/10. But 0.1 cannot be written exactly in binary; its digits repeat forever. Squeezed into a 24-bit register, the value was chopped off, leaving it slightly too small. The error on each tick was tiny, roughly a ten-millionth of a second.",
@@ -44,17 +78,148 @@
   ],
   "impact": "28 American soldiers were killed when an unintercepted Scud hit their barracks in Dhahran.",
   "sources": [
-    { "title": "GAO, Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia (IMTEC-92-26)", "url": "https://www.gao.gov/products/imtec-92-26" },
-    { "title": "Text of the GAO report (mirror, NYU)", "url": "https://cs.nyu.edu/exact/resource/mirror/patriot.htm" },
-    { "title": "MIM-104 Patriot, Wikipedia", "url": "https://en.wikipedia.org/wiki/MIM-104_Patriot" }
+    {
+      "title": "GAO, Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia (IMTEC-92-26)",
+      "url": "https://www.gao.gov/products/imtec-92-26"
+    },
+    {
+      "title": "Text of the GAO report (mirror, NYU)",
+      "url": "https://cs.nyu.edu/exact/resource/mirror/patriot.htm"
+    },
+    {
+      "title": "MIM-104 Patriot, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/MIM-104_Patriot"
+    }
   ],
   "recall": [
-    { "q": "Why could the Patriot's computer not store 0.1 exactly?", "options": ["Its memory was full", "0.1 is a repeating fraction in binary, so it must be cut off", "It used decimal arithmetic", "The radar sent rounded numbers"], "answer": 1, "why": "Like 1/3 in decimal, 0.1 never ends in binary, so a fixed number of bits can only approximate it." },
-    { "q": "Why did the clock error matter more the longer the battery ran?", "options": ["The error per tick accumulated with every tick", "The battery overheated", "The radar slowly lost power", "The software deleted old data"], "answer": 0, "why": "A tiny constant error multiplied by millions of ticks became about a third of a second after 100 hours." },
-    { "q": "What simple action would have avoided the problem at Dhahran?", "options": ["Pointing the radar higher", "Firing two interceptors", "Restarting the system to reset the clock", "Using a faster missile"], "answer": 2, "why": "A restart reset the tick count and so cleared the accumulated drift." }
+    {
+      "q": "Why could the Patriot's computer not store 0.1 exactly?",
+      "options": [
+        "Its memory was full",
+        "0.1 is a repeating fraction in binary, so it must be cut off",
+        "It used decimal arithmetic",
+        "The radar sent rounded numbers"
+      ],
+      "answer": 1,
+      "why": "Like 1/3 in decimal, 0.1 never ends in binary, so a fixed number of bits can only approximate it."
+    },
+    {
+      "q": "Why did the clock error matter more the longer the battery ran?",
+      "options": [
+        "The error per tick accumulated with every tick",
+        "The battery overheated",
+        "The radar slowly lost power",
+        "The software deleted old data"
+      ],
+      "answer": 0,
+      "why": "A tiny constant error multiplied by millions of ticks became about a third of a second after 100 hours."
+    },
+    {
+      "q": "What simple action would have avoided the problem at Dhahran?",
+      "options": [
+        "Pointing the radar higher",
+        "Firing two interceptors",
+        "Restarting the system to reset the clock",
+        "Using a faster missile"
+      ],
+      "answer": 2,
+      "why": "A restart reset the tick count and so cleared the accumulated drift."
+    }
   ],
   "cards": [
-    { "front": "What is accumulated rounding error?", "back": "A tiny error made again and again, for example on every clock tick, that adds up to a large one. At Dhahran it reached about 0.34 seconds after 100 hours." },
-    { "front": "What is a range gate in radar tracking?", "back": "The small window where the computer expects a target to appear next. If the target is not there, the track is dropped as a false alarm." }
+    {
+      "front": "What is accumulated rounding error?",
+      "back": "A tiny error made again and again, for example on every clock tick, that adds up to a large one. At Dhahran it reached about 0.34 seconds after 100 hours."
+    },
+    {
+      "front": "What is a range gate in radar tracking?",
+      "back": "The small window where the computer expects a target to appear next. If the target is not there, the track is dropped as a false alarm."
+    }
+  ],
+  "plain": "During the 1991 Gulf War, Iraq fired missiles at Saudi Arabia and Israel, and the US Army defended key sites with Patriot systems designed to shoot them down. These systems were built to run for a few hours at a time, but in the war they were left on for days. One evening at Dhahran, a Patriot battery saw an incoming missile and did nothing.",
+  "terms": [
+    {
+      "t": "Gulf War",
+      "d": "The 1991 war in which a US-led coalition drove Iraqi forces out of Kuwait."
+    },
+    {
+      "t": "Scud",
+      "d": "A type of ballistic missile Iraq fired at Saudi Arabia and Israel. It flies very fast, more than half a kilometre in a third of a second.",
+      "also": [
+        "Scuds"
+      ]
+    },
+    {
+      "t": "ballistic missiles",
+      "d": "Missiles that are launched high on a rocket and then fall on their target along a curved path, like a thrown stone."
+    },
+    {
+      "t": "Patriot",
+      "d": "A US Army air-defence system that uses radar and a computer to track incoming threats and fire missiles to destroy them."
+    },
+    {
+      "t": "batteries",
+      "d": "In the army, a group of Patriot equipment and its crew deployed at one site. Alpha Battery defended Dhahran.",
+      "also": [
+        "battery",
+        "Alpha Battery"
+      ]
+    },
+    {
+      "t": "radar",
+      "d": "A system that sends out radio waves and listens for echoes to detect objects. The radar did spot the Scud."
+    },
+    {
+      "t": "interceptor",
+      "d": "A missile fired to hit and destroy an incoming missile. None was fired at Dhahran.",
+      "also": [
+        "interceptors",
+        "interceptor missiles"
+      ]
+    },
+    {
+      "t": "range gate",
+      "d": "The small window of space where the computer expects a target to appear next. If nothing shows up there, it dismisses the contact as a false alarm."
+    },
+    {
+      "t": "cruise missiles",
+      "d": "Missiles that fly low and level like small aircraft. Patriot was originally designed against these and aircraft, not fast ballistic missiles."
+    },
+    {
+      "t": "Dhahran",
+      "d": "A city in eastern Saudi Arabia where US troops were based. The failed interception happened there."
+    },
+    {
+      "t": "barracks",
+      "d": "Buildings where soldiers live. The Scud hit one, killing 28 American soldiers."
+    },
+    {
+      "t": "binary",
+      "d": "The base-2 number system computers use, written with only 0s and 1s. Some simple decimals, like 0.1, never end in binary, so they must be rounded."
+    },
+    {
+      "t": "registers",
+      "d": "Tiny, fixed-size storage slots inside a computer's processor. Patriot's held 24 bits, so 0.1 was chopped short.",
+      "also": [
+        "register",
+        "24-bit register"
+      ]
+    },
+    {
+      "t": "24 bits",
+      "d": "Twenty-four binary digits. Only so much precision fits, so a never-ending number like 0.1 has to be cut off."
+    },
+    {
+      "t": "integer",
+      "d": "A whole number. The clock counted time as a whole number of tenths of a second."
+    },
+    {
+      "t": "Government Accountability Office",
+      "d": "The investigative agency of the US Congress. It reported the range gate had shifted by about 687 metres."
+    },
+    {
+      "t": "theatre",
+      "d": "Military term for the area where a war is being fought."
+    }
   ]
 }

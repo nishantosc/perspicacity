@@ -11,13 +11,34 @@
     "Many organisations patch slowly. Hospitals in particular run medical equipment and old software that is hard to update without disrupting patient care. England's National Health Service had been warned to patch, but many of its computers had not been."
   ],
   "timeline": [
-    { "t": "14 Mar 2017", "text": "Microsoft publishes MS17-010, patching the SMBv1 flaws for supported versions of Windows." },
-    { "t": "April 2017", "text": "The Shadow Brokers leak NSA hacking tools, including the EternalBlue exploit." },
-    { "t": "12 May, 07:44 UTC", "text": "The first infections appear in Asia. WannaCry spreads by itself from computer to computer, encrypting files and demanding bitcoin." },
-    { "t": "12 May, afternoon", "text": "NHS trusts in England are hit. Staff are locked out of computers; some operations and appointments are cancelled and some ambulances diverted." },
-    { "t": "12 May, 15:03 UTC", "text": "Researcher Marcus Hutchins registers an odd, unregistered web domain found in the malware's code. New infections stop encrypting files." },
-    { "t": "13 May", "text": "Microsoft takes the unusual step of releasing the patch for old, unsupported systems such as Windows XP." },
-    { "t": "Days later", "text": "Variants appear, but the original outbreak has been contained. More than 200,000 computers in about 150 countries have been hit." }
+    {
+      "t": "14 Mar 2017",
+      "text": "Microsoft publishes MS17-010, patching the SMBv1 flaws for supported versions of Windows."
+    },
+    {
+      "t": "April 2017",
+      "text": "The Shadow Brokers leak NSA hacking tools, including the EternalBlue exploit."
+    },
+    {
+      "t": "12 May, 07:44 UTC",
+      "text": "The first infections appear in Asia. WannaCry spreads by itself from computer to computer, encrypting files and demanding bitcoin."
+    },
+    {
+      "t": "12 May, afternoon",
+      "text": "NHS trusts in England are hit. Staff are locked out of computers; some operations and appointments are cancelled and some ambulances diverted."
+    },
+    {
+      "t": "12 May, 15:03 UTC",
+      "text": "Researcher Marcus Hutchins registers an odd, unregistered web domain found in the malware's code. New infections stop encrypting files."
+    },
+    {
+      "t": "13 May",
+      "text": "Microsoft takes the unusual step of releasing the patch for old, unsupported systems such as Windows XP."
+    },
+    {
+      "t": "Days later",
+      "text": "Variants appear, but the original outbreak has been contained. More than 200,000 computers in about 150 countries have been hit."
+    }
   ],
   "clues": [
     "Infected computers sat on networks with no user clicking anything: the malware hopped between machines by itself.",
@@ -28,10 +49,26 @@
   ],
   "question": "How did WannaCry spread so fast, and how was it stopped?",
   "options": [
-    { "text": "Phishing emails tricked staff into opening attachments, and antivirus updates stopped it", "correct": false, "feedback": "It spread machine to machine without anyone clicking anything, and an antivirus update was not what halted the outbreak." },
-    { "text": "A leaked NSA exploit spread it through unpatched SMBv1, and registering a kill-switch domain halted it", "correct": true, "feedback": "Right: EternalBlue let it jump between unpatched machines, and the malware stopped itself once its test domain answered." },
-    { "text": "Hackers broke into the NHS's central server and pushed it out, and the server was switched off", "correct": false, "feedback": "There was no single central server: the worm spread across networks and countries on its own." },
-    { "text": "It only affected Windows XP, and upgrading to Windows 7 stopped it", "correct": false, "feedback": "About 98 percent of infected machines ran Windows 7; what mattered was the missing patch, not the version." }
+    {
+      "text": "Phishing emails tricked staff into opening attachments, and antivirus updates stopped it",
+      "correct": false,
+      "feedback": "It spread machine to machine without anyone clicking anything, and an antivirus update was not what halted the outbreak."
+    },
+    {
+      "text": "A leaked NSA exploit spread it through unpatched SMBv1, and registering a kill-switch domain halted it",
+      "correct": true,
+      "feedback": "Right: EternalBlue let it jump between unpatched machines, and the malware stopped itself once its test domain answered."
+    },
+    {
+      "text": "Hackers broke into the NHS's central server and pushed it out, and the server was switched off",
+      "correct": false,
+      "feedback": "There was no single central server: the worm spread across networks and countries on its own."
+    },
+    {
+      "text": "It only affected Windows XP, and upgrading to Windows 7 stopped it",
+      "correct": false,
+      "feedback": "About 98 percent of infected machines ran Windows 7; what mattered was the missing patch, not the version."
+    }
   ],
   "reveal": [
     "WannaCry was a ransomware worm. Ransomware encrypts your files and demands payment, here 300 dollars in bitcoin, rising to 600 after three days. A worm spreads by itself. WannaCry used EternalBlue to break into any reachable Windows machine that lacked the MS17-010 patch and still had SMBv1 exposed, then scanned for more victims inside the network and across the internet.",
@@ -46,18 +83,204 @@
   ],
   "impact": "More than 200,000 computers in about 150 countries; at least 81 NHS trusts disrupted and an estimated 19,000 appointments cancelled in England.",
   "sources": [
-    { "title": "National Audit Office, Investigation: WannaCry cyber attack and the NHS", "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/" },
-    { "title": "Microsoft, Customer guidance for WannaCrypt attacks", "url": "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks/" },
-    { "title": "WannaCry ransomware attack, Wikipedia", "url": "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack" }
+    {
+      "title": "National Audit Office, Investigation: WannaCry cyber attack and the NHS",
+      "url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/"
+    },
+    {
+      "title": "Microsoft, Customer guidance for WannaCrypt attacks",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks/"
+    },
+    {
+      "title": "WannaCry ransomware attack, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack"
+    }
   ],
   "recall": [
-    { "q": "What made WannaCry spread without anyone clicking anything?", "options": ["It was hidden in a popular app", "It was a worm using the EternalBlue exploit against unpatched SMBv1", "It was sent by text message", "It used stolen passwords"], "answer": 1, "why": "Worms spread on their own by exploiting network services." },
-    { "q": "How did the kill switch work?", "options": ["Microsoft remotely deleted the malware", "Police shut down the attackers' servers", "Infected machines rebooted automatically", "The malware stopped if a certain web domain answered, and a researcher registered it"], "answer": 3, "why": "Registering the domain made every new infection see a reply and halt." },
-    { "q": "What did the National Audit Office say would have prevented the NHS infections?", "options": ["Basic IT security such as patching and firewall management", "Paying the ransom quickly", "Buying new computers", "Banning email"], "answer": 0, "why": "The fix had been available since March 2017." }
+    {
+      "q": "What made WannaCry spread without anyone clicking anything?",
+      "options": [
+        "It was hidden in a popular app",
+        "It was a worm using the EternalBlue exploit against unpatched SMBv1",
+        "It was sent by text message",
+        "It used stolen passwords"
+      ],
+      "answer": 1,
+      "why": "Worms spread on their own by exploiting network services."
+    },
+    {
+      "q": "How did the kill switch work?",
+      "options": [
+        "Microsoft remotely deleted the malware",
+        "Police shut down the attackers' servers",
+        "Infected machines rebooted automatically",
+        "The malware stopped if a certain web domain answered, and a researcher registered it"
+      ],
+      "answer": 3,
+      "why": "Registering the domain made every new infection see a reply and halt."
+    },
+    {
+      "q": "What did the National Audit Office say would have prevented the NHS infections?",
+      "options": [
+        "Basic IT security such as patching and firewall management",
+        "Paying the ransom quickly",
+        "Buying new computers",
+        "Banning email"
+      ],
+      "answer": 0,
+      "why": "The fix had been available since March 2017."
+    }
   ],
   "cards": [
-    { "front": "What is a ransomware worm?", "back": "Malware that encrypts files for ransom and also spreads by itself between computers. WannaCry combined both." },
-    { "front": "What was EternalBlue?", "back": "An exploit for flaws in Windows file sharing (SMBv1), attributed to the NSA and leaked in 2017. Microsoft had already released a patch." },
-    { "front": "What is a kill switch in malware?", "back": "A condition that makes the malware stop. WannaCry halted if a particular web domain responded, so registering it stopped new infections." }
+    {
+      "front": "What is a ransomware worm?",
+      "back": "Malware that encrypts files for ransom and also spreads by itself between computers. WannaCry combined both."
+    },
+    {
+      "front": "What was EternalBlue?",
+      "back": "An exploit for flaws in Windows file sharing (SMBv1), attributed to the NSA and leaked in 2017. Microsoft had already released a patch."
+    },
+    {
+      "front": "What is a kill switch in malware?",
+      "back": "A condition that makes the malware stop. WannaCry halted if a particular web domain responded, so registering it stopped new infections."
+    }
+  ],
+  "plain": "In May 2017 a piece of malicious software spread across the world, locking up files on hundreds of thousands of computers and demanding payment to unlock them. In England, it hit the National Health Service hard: staff were locked out of computers, operations were cancelled and ambulances were sent elsewhere. Its spread was slowed by a young researcher who registered a web address.",
+  "terms": [
+    {
+      "t": "SMB",
+      "d": "Server Message Block: the way Windows computers share files and printers over a network. Its flaws let the attack spread between machines."
+    },
+    {
+      "t": "SMBv1",
+      "d": "The oldest version of SMB, decades old but still switched on in many places. The flaws WannaCry used were in this version."
+    },
+    {
+      "t": "protocol",
+      "d": "An agreed set of rules computers use to talk to each other, like a shared language for a particular job.",
+      "also": [
+        "protocols"
+      ]
+    },
+    {
+      "t": "MS17-010",
+      "d": "Microsoft's security update from March 2017 fixing the SMBv1 flaws. Computers that had installed it were safe from WannaCry's main way of spreading."
+    },
+    {
+      "t": "patch",
+      "d": "A software update that fixes a flaw. An unpatched machine still has the flaw open, like a door left unlocked.",
+      "also": [
+        "patched",
+        "unpatched",
+        "patching",
+        "patches"
+      ]
+    },
+    {
+      "t": "Shadow Brokers",
+      "d": "A mysterious group that leaked hacking tools in 2017 which it said came from the US National Security Agency."
+    },
+    {
+      "t": "NSA",
+      "d": "The US National Security Agency, which gathers intelligence electronically. Tools said to be built by it were leaked and reused by attackers.",
+      "also": [
+        "National Security Agency"
+      ]
+    },
+    {
+      "t": "EternalBlue",
+      "d": "One of the leaked NSA tools. It used the SMBv1 flaws to take over unpatched Windows computers across a network without anyone clicking anything."
+    },
+    {
+      "t": "exploit",
+      "d": "A piece of code that uses a software flaw to break into a system. Once an exploit is public, anyone can use it."
+    },
+    {
+      "t": "NHS",
+      "d": "The National Health Service, England's publicly funded health system. Many of its trusts had unpatched computers and were badly disrupted.",
+      "also": [
+        "National Health Service"
+      ]
+    },
+    {
+      "t": "NHS trusts",
+      "d": "The organisations that run hospitals and other health services in England. At least 81 of 236 were affected.",
+      "also": [
+        "trust",
+        "trusts",
+        "hospital trust"
+      ]
+    },
+    {
+      "t": "ransomware",
+      "d": "Malicious software that scrambles your files so you cannot open them, then demands payment, often in bitcoin, to unscramble them.",
+      "also": [
+        "ransom"
+      ]
+    },
+    {
+      "t": "worm",
+      "d": "Malicious software that copies itself from computer to computer on its own, with no one needing to open anything. That is why WannaCry spread so fast."
+    },
+    {
+      "t": "encrypting",
+      "d": "Scrambling data with a secret key so it cannot be read without that key. WannaCry encrypted victims' files and held the key to ransom.",
+      "also": [
+        "encrypts",
+        "encrypt"
+      ]
+    },
+    {
+      "t": "kill switch",
+      "d": "A built-in off switch. WannaCry checked whether a certain nonsense web address answered; if it did, the malware stopped. Registering that address made it answer.",
+      "also": [
+        "kill-switch domain"
+      ]
+    },
+    {
+      "t": "domain",
+      "d": "A web address such as example.com. Anyone can register an unused one, which is how the kill switch was triggered.",
+      "also": [
+        "domains"
+      ]
+    },
+    {
+      "t": "Windows XP",
+      "d": "An old version of Windows that Microsoft no longer supported in 2017. Headlines blamed it, but most infected machines ran the newer Windows 7.",
+      "also": [
+        "XP"
+      ]
+    },
+    {
+      "t": "firewalls",
+      "d": "Systems that control which network traffic can pass between parts of a network or to the internet, like checkpoints between areas.",
+      "also": [
+        "firewall"
+      ]
+    },
+    {
+      "t": "segments",
+      "d": "Separate sections of a network walled off from each other, so trouble in one cannot easily reach the rest.",
+      "also": [
+        "network segments",
+        "segment",
+        "segment by segment"
+      ]
+    },
+    {
+      "t": "proxy",
+      "d": "A gateway that handles a network's web traffic and can block unknown addresses. Blocking the kill-switch address would stop the malware hearing back, so it would carry on."
+    },
+    {
+      "t": "National Audit Office",
+      "d": "The UK body that checks how public money is spent. It found the NHS attack could have been prevented by basic IT security.",
+      "also": [
+        "NAO"
+      ]
+    },
+    {
+      "t": "A&E",
+      "d": "Accident and Emergency: a hospital's emergency department in the UK."
+    }
   ]
 }

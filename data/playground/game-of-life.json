@@ -11,8 +11,61 @@
     "The Game of Life is Turing complete: gliders can act as signals and collisions as logic gates, so in principle it can compute anything an ordinary computer can. It is a famous example of emergence, where simple local rules produce complex global behaviour, an idea that turns up in flocking birds, crystal growth and the patterns on seashells."
   ],
   "cards": [
-    { "front": "What are the rules of Conway's Game of Life?", "back": "A live cell with 2 or 3 live neighbours survives; a dead cell with exactly 3 live neighbours is born; all other cells die or stay dead." },
-    { "front": "What is a glider?", "back": "A five-cell pattern that reappears one cell further along the diagonal every four generations, so it travels across the grid." },
-    { "front": "Why does the Gosper glider gun matter?", "back": "It was the first pattern shown to grow forever, firing a glider every 30 generations, answering Conway's question in 1970." }
-  ]
+    {
+      "front": "What are the rules of Conway's Game of Life?",
+      "back": "A live cell with 2 or 3 live neighbours survives; a dead cell with exactly 3 live neighbours is born; all other cells die or stay dead."
+    },
+    {
+      "front": "What is a glider?",
+      "back": "A five-cell pattern that reappears one cell further along the diagonal every four generations, so it travels across the grid."
+    },
+    {
+      "front": "Why does the Gosper glider gun matter?",
+      "back": "It was the first pattern shown to grow forever, firing a glider every 30 generations, answering Conway's question in 1970."
+    }
+  ],
+  "intro": {
+    "what": "The Game of Life is a grid of cells that are either alive or dead, all updated at once by one simple rule about counting neighbours. Nobody plays after the start: you draw a pattern and watch. From that one rule come still shapes, blinking shapes and shapes that travel across the board.",
+    "how": [
+      "Tap or drag on the board to draw live cells. Press **Play** to run or **Step** for one generation. **Clear** and **Random** reset it.",
+      "Try the **Presets** such as Glider, Blinker and Glider gun to see the creatures. Use **Speed** to slow things down.",
+      "Pick a challenge, draw your own pattern by hand, then press **Test my pattern**. **Hint** helps if you are stuck.",
+      "Presets and Random do not count for challenges, and tests start from generation 0.",
+      "Clear all four challenges, Still life, Oscillator, Grower and Traveller, to finish the lab."
+    ],
+    "terms": [
+      {
+        "t": "Cell",
+        "d": "One square of the grid. Each cell is either alive (coloured) or dead (empty)."
+      },
+      {
+        "t": "Neighbours",
+        "d": "The eight cells touching a cell, including the diagonals."
+      },
+      {
+        "t": "Generation",
+        "d": "One update of the whole board. Every cell applies the rule at the same moment."
+      },
+      {
+        "t": "The rule",
+        "d": "A live cell with 2 or 3 live neighbours survives. A dead cell with exactly 3 is born. Every other cell dies or stays empty."
+      },
+      {
+        "t": "Still life",
+        "d": "A pattern that never changes from one generation to the next, such as a 2 by 2 block."
+      },
+      {
+        "t": "Oscillator",
+        "d": "A pattern that changes and then returns to exactly its starting shape, over and over. The blinker repeats every 2 generations."
+      },
+      {
+        "t": "Spaceship (glider)",
+        "d": "A pattern that reappears shifted across the board, so it seems to travel. The glider moves one cell diagonally every 4 generations."
+      },
+      {
+        "t": "Cellular automaton",
+        "d": "A grid of cells that all update together by a fixed rule based on their neighbours. The Game of Life is the best-known example."
+      }
+    ]
+  }
 }

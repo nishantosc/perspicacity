@@ -11,11 +11,26 @@
     "To save time and money, and because it had flown reliably many times, the inertial reference software was largely reused from Ariane 4."
   ],
   "timeline": [
-    { "t": "H0", "text": "Lift-off from Kourou, French Guiana, at 09:33:59 local time. The flight is normal." },
-    { "t": "H0 + ~36.7 s", "text": "The backup inertial reference unit shuts down with a software error." },
-    { "t": "72 ms later", "text": "The active unit shuts down with the very same error." },
-    { "t": "Moments later", "text": "The on-board computer receives garbage and swings the booster and main engine nozzles to their extreme positions." },
-    { "t": "H0 + ~39 s", "text": "The rocket tips sideways at more than 20 degrees, the airflow tears it apart, and the self-destruct system triggers about 4 km up." }
+    {
+      "t": "H0",
+      "text": "Lift-off from Kourou, French Guiana, at 09:33:59 local time. The flight is normal."
+    },
+    {
+      "t": "H0 + ~36.7 s",
+      "text": "The backup inertial reference unit shuts down with a software error."
+    },
+    {
+      "t": "72 ms later",
+      "text": "The active unit shuts down with the very same error."
+    },
+    {
+      "t": "Moments later",
+      "text": "The on-board computer receives garbage and swings the booster and main engine nozzles to their extreme positions."
+    },
+    {
+      "t": "H0 + ~39 s",
+      "text": "The rocket tips sideways at more than 20 degrees, the airflow tears it apart, and the self-destruct system triggers about 4 km up."
+    }
   ],
   "clues": [
     "Both inertial units failed within a fraction of a second of each other, with the same error. They were identical hardware running identical software.",
@@ -26,10 +41,26 @@
   ],
   "question": "What brought Flight 501 down?",
   "options": [
-    { "text": "A number overflowed when squeezed into 16 bits, crashing both identical guidance units", "correct": true, "feedback": "Right: reused Ariane 4 code met Ariane 5's bigger numbers, and the redundant backup failed the same way." },
-    { "text": "A mechanical failure in one of the solid boosters", "correct": false, "feedback": "The boosters worked; they swung hard only because the computer told them to, based on bad data." },
-    { "text": "The sensors were damaged by vibration at launch", "correct": false, "feedback": "The sensors were reporting real motion correctly; the software could not handle the size of the values." },
-    { "text": "A ground controller sent a wrong command", "correct": false, "feedback": "The rocket was flying itself; the failure was entirely inside its on-board software." }
+    {
+      "text": "A number overflowed when squeezed into 16 bits, crashing both identical guidance units",
+      "correct": true,
+      "feedback": "Right: reused Ariane 4 code met Ariane 5's bigger numbers, and the redundant backup failed the same way."
+    },
+    {
+      "text": "A mechanical failure in one of the solid boosters",
+      "correct": false,
+      "feedback": "The boosters worked; they swung hard only because the computer told them to, based on bad data."
+    },
+    {
+      "text": "The sensors were damaged by vibration at launch",
+      "correct": false,
+      "feedback": "The sensors were reporting real motion correctly; the software could not handle the size of the values."
+    },
+    {
+      "text": "A ground controller sent a wrong command",
+      "correct": false,
+      "feedback": "The rocket was flying itself; the failure was entirely inside its on-board software."
+    }
   ],
   "reveal": [
     "The alignment routine computed a value called horizontal bias, linked to the rocket's sideways speed. On Ariane 4 that value always stayed small, so engineers had judged it safe to leave the conversion to a 16-bit integer unprotected. On Ariane 5, which picks up horizontal speed much faster, the value grew too large to fit. The conversion raised an Operand Error, a hardware exception.",
@@ -45,18 +76,163 @@
   ],
   "impact": "Rocket and four Cluster satellites destroyed about 40 seconds after lift-off; losses reported at over US$370 million.",
   "sources": [
-    { "title": "Ariane 5 Flight 501 failure: report by the Inquiry Board (text copy, University of Glasgow)", "url": "https://www.dcs.gla.ac.uk/~johnson/teaching/safety/reports/ariane5.html" },
-    { "title": "ESA press release: Ariane 501, presentation of Inquiry Board report", "url": "https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report" },
-    { "title": "Ariane flight V88, Wikipedia", "url": "https://en.wikipedia.org/wiki/Ariane_flight_V88" }
+    {
+      "title": "Ariane 5 Flight 501 failure: report by the Inquiry Board (text copy, University of Glasgow)",
+      "url": "https://www.dcs.gla.ac.uk/~johnson/teaching/safety/reports/ariane5.html"
+    },
+    {
+      "title": "ESA press release: Ariane 501, presentation of Inquiry Board report",
+      "url": "https://www.esa.int/Newsroom/Press_Releases/Ariane_501_-_Presentation_of_Inquiry_Board_report"
+    },
+    {
+      "title": "Ariane flight V88, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ariane_flight_V88"
+    }
   ],
   "recall": [
-    { "q": "Why did the backup guidance unit not save the flight?", "options": ["It had no power", "It ran the same software on the same data, so it failed the same way", "It was switched off to save weight", "The main computer ignored it"], "answer": 1, "why": "Identical redundancy protects against random hardware faults, not shared software errors." },
-    { "q": "What is an integer overflow?", "options": ["A value too large for the number of bits used to store it", "A program that uses too much memory", "A disk that is full", "A loop that never ends"], "answer": 0, "why": "A 16-bit signed integer tops out at 32,767; Ariane 5's value went beyond that." },
-    { "q": "What was the deeper mistake behind the overflow?", "options": ["Using floating-point numbers at all", "Writing the software in the wrong language", "Reusing Ariane 4 code without re-checking its assumptions for Ariane 5", "Launching in bad weather"], "answer": 2, "why": "The safe range was true for Ariane 4's flight path, not Ariane 5's." }
+    {
+      "q": "Why did the backup guidance unit not save the flight?",
+      "options": [
+        "It had no power",
+        "It ran the same software on the same data, so it failed the same way",
+        "It was switched off to save weight",
+        "The main computer ignored it"
+      ],
+      "answer": 1,
+      "why": "Identical redundancy protects against random hardware faults, not shared software errors."
+    },
+    {
+      "q": "What is an integer overflow?",
+      "options": [
+        "A value too large for the number of bits used to store it",
+        "A program that uses too much memory",
+        "A disk that is full",
+        "A loop that never ends"
+      ],
+      "answer": 0,
+      "why": "A 16-bit signed integer tops out at 32,767; Ariane 5's value went beyond that."
+    },
+    {
+      "q": "What was the deeper mistake behind the overflow?",
+      "options": [
+        "Using floating-point numbers at all",
+        "Writing the software in the wrong language",
+        "Reusing Ariane 4 code without re-checking its assumptions for Ariane 5",
+        "Launching in bad weather"
+      ],
+      "answer": 2,
+      "why": "The safe range was true for Ariane 4's flight path, not Ariane 5's."
+    }
   ],
   "cards": [
-    { "front": "What is integer overflow?", "back": "Storing a number too big for its type, for example more than 32,767 in a 16-bit signed integer. It can wrap around, raise an error, or crash the program." },
-    { "front": "Why can redundancy fail?", "back": "Two identical copies share the same design flaws. Ariane 5's backup unit crashed for exactly the same reason as the main one." },
-    { "front": "What is the danger of reusing proven code?", "back": "It was proven under old conditions. Ariane 4's software had hidden assumptions that Ariane 5 broke." }
+    {
+      "front": "What is integer overflow?",
+      "back": "Storing a number too big for its type, for example more than 32,767 in a 16-bit signed integer. It can wrap around, raise an error, or crash the program."
+    },
+    {
+      "front": "Why can redundancy fail?",
+      "back": "Two identical copies share the same design flaws. Ariane 5's backup unit crashed for exactly the same reason as the main one."
+    },
+    {
+      "front": "What is the danger of reusing proven code?",
+      "back": "It was proven under old conditions. Ariane 4's software had hidden assumptions that Ariane 5 broke."
+    }
+  ],
+  "plain": "Ariane 5 was Europe's new, more powerful space rocket, and its first flight carried four science satellites but no crew. A rocket steers itself using on-board computers that constantly work out which way it is pointing. To save time and money, much of that steering software was borrowed from the older, very reliable Ariane 4. Years of work and hundreds of millions of dollars rode on the launch.",
+  "terms": [
+    {
+      "t": "Ariane 4",
+      "d": "Europe's earlier, very successful rocket. Much of Ariane 5's guidance software was copied from it, along with its hidden assumptions."
+    },
+    {
+      "t": "Flight 501",
+      "d": "The name of Ariane 5's first launch, on 4 June 1996."
+    },
+    {
+      "t": "Cluster",
+      "d": "A set of four European science satellites built to study Earth's magnetic environment. They were lost with the rocket."
+    },
+    {
+      "t": "inertial reference systems",
+      "d": "Computers with motion sensors that keep track of where a rocket is pointing and how fast it moves, without outside help. Ariane 5 had two identical ones.",
+      "also": [
+        "inertial reference unit",
+        "inertial unit",
+        "inertial units",
+        "inertial reference software"
+      ]
+    },
+    {
+      "t": "nozzles",
+      "d": "The bell-shaped exhausts of the rocket's engines. Swivelling them steers the rocket, so a wrong command can turn it sharply.",
+      "also": [
+        "nozzle"
+      ]
+    },
+    {
+      "t": "H0",
+      "d": "Space-launch shorthand for the moment of lift-off. 'H0 + 37 s' means 37 seconds after it."
+    },
+    {
+      "t": "Kourou",
+      "d": "The town in French Guiana, South America, where Europe launches its rockets."
+    },
+    {
+      "t": "booster",
+      "d": "An extra rocket strapped to the side to give more thrust at launch. Its nozzles were swung to their limits too.",
+      "also": [
+        "boosters"
+      ]
+    },
+    {
+      "t": "self-destruct",
+      "d": "A system that deliberately blows up a rocket that is going wrong, so falling pieces do not endanger people."
+    },
+    {
+      "t": "alignment routine",
+      "d": "A piece of software that sets up the guidance system before launch. On Ariane 5 it kept running after lift-off with no job to do, and it was where the error happened.",
+      "also": [
+        "routine"
+      ]
+    },
+    {
+      "t": "horizontal",
+      "d": "Sideways, as opposed to upwards. Ariane 5 gains sideways speed about five times faster than Ariane 4, which made one number grow too big.",
+      "also": [
+        "horizontal bias"
+      ]
+    },
+    {
+      "t": "64-bit floating-point",
+      "d": "A way of storing numbers in a computer that can hold very large values and fractions. The software tried to squeeze one into a much smaller slot."
+    },
+    {
+      "t": "16-bit signed integer",
+      "d": "A small whole-number slot that can hold values only from -32,768 to 32,767. Any larger value does not fit.",
+      "also": [
+        "16-bit integer",
+        "16 bits"
+      ]
+    },
+    {
+      "t": "overflow",
+      "d": "What happens when a number is too big for the space set aside for it, like a car odometer running out of digits. Here it triggered an error that shut both units down."
+    },
+    {
+      "t": "Operand Error",
+      "d": "The error the processor raised when the number would not fit. The software was told to shut the unit down whenever such an error occurred."
+    },
+    {
+      "t": "trajectory",
+      "d": "The path a rocket follows through the sky. Ariane 5's own trajectory was never used to test the borrowed software."
+    },
+    {
+      "t": "redundancy",
+      "d": "Having a backup to take over if the main part fails. It only helps if the backup does not share the same flaw, and Ariane 5's backup was identical."
+    },
+    {
+      "t": "angle of attack",
+      "d": "The angle between the direction a rocket points and the direction it is moving through the air. Over 20 degrees, airflow tore Ariane 5 apart."
+    }
   ]
 }

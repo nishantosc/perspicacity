@@ -5,6 +5,7 @@ import { h, icon, md, shuffle, todayKey, FIELDS, fieldChip } from '../util.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { sfx, buzz, confetti } from '../fx.js';
+import { howToPlay } from '../terms.js';
 
 const BOSS_HP = 7, HEARTS = 4, MAX_Q = 10, UNLOCK = 0.8, TRIES_PER_DAY = 2, XP_WIN = 30, XP_REMATCH = 5;
 const reduced = () => !!store.get().settings.reduceMotion || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -150,7 +151,7 @@ function listView(root, bosses, ts) {
   const sorted = [...ts].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   const won = sorted.filter(t => B()[t.id]?.won).length;
   root.append(h('a', { class: 'back', href: '#/tracks' }, icon('arrow-left'), 'Tracks'), h('h1', {}, 'Field bosses'),
-    h('p', { class: 'muted' }, `Every track ends with a boss built from its own questions. Finish ${Math.round(UNLOCK * 100)}% of a track to face it for a trophy, or practise any time. ${won} of ${sorted.length} defeated.`));
+    h('p', { class: 'muted' }, `Every track ends with a boss built from its own questions. Finish ${Math.round(UNLOCK * 100)}% of a track to face it for a trophy, or practise any time. ${won} of ${sorted.length} defeated.`), howToPlay('boss'));
   const grid = h('div', { class: 'boss-grid' });
   sorted.forEach(t => {
     const b = bosses[t.id] || fallbackBoss(t), st = bossStatus(t.id, t);
