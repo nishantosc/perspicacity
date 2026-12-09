@@ -936,6 +936,15 @@ export async function reelsView(root) {
     wheelLock = true; lockAt = now; go(wheelAcc > 0 ? 1 : -1); wheelAcc = 0;
   };
   wrap.addEventListener('wheel', onWheel, { passive: false });
+  // Only real scrolling panes move (the card stack, the reader, the chat). Focusing a field or scrolling an answer into
+  // view could otherwise shift the Reels frame itself, or another box that is not meant to scroll, and the whole page slid.
+  const pinScroll = e => {
+    const n = e.target === document ? null : e.target;
+    if (!n || n === stage || !(n.scrollTop || n.scrollLeft)) return;
+    if (n !== wrap && /auto|scroll/.test(getComputedStyle(n).overflowY + getComputedStyle(n).overflowX)) return;
+    n.scrollTop = 0; n.scrollLeft = 0;
+  };
+  wrap.addEventListener('scroll', pinScroll, true);
 
   // Keys: ↓ J Space next · ↑ K previous · S save · M mute · L listen · Enter open · Esc exit
   const overlayOpen = () => !!document.querySelector('.reader, .pop-wrap, .lightbox, .browse, .gchat, .theatre, .rl-sheet, .overlay, .air');

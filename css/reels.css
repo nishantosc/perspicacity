@@ -8,7 +8,7 @@ body.reels-on .theatre{z-index:100}
 body.reels-on .combo-pop{top:auto;bottom:calc(env(safe-area-inset-bottom) + 330px);left:calc(100% - 74px);z-index:100}
 @media (min-width:768px){body.reels-on .combo-pop{left:calc(50% + var(--rl-colw) / 2 + 42px);bottom:calc(16px + 330px)}}
 
-.reels{position:fixed;inset:0;z-index:58;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font,system-ui,sans-serif);
+.reels{position:fixed;inset:0;z-index:58;overflow:hidden;overflow:clip;background:var(--bg);color:var(--text);font-family:var(--font,system-ui,sans-serif);
   font-size:calc(18px * var(--read-scale,1));line-height:1.5;overscroll-behavior:none;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent;
   --rl-mix:30%;--rl-mix2:10%;--rl-glow:44%;--rl-ink:var(--text);--rl-glass:var(--glass-bg,color-mix(in srgb,var(--surface) 80%,transparent));--rl-edge:var(--glass-edge,var(--border));
   --rl-rs:var(--read-scale,1);--rl-title:calc(clamp(26px,7.6cqw,34px) * var(--rl-rs));--rl-r:22px;animation:rl-in .22s ease-out}
