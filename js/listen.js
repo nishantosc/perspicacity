@@ -266,7 +266,9 @@ export function readText(text, { onStart, onEnd, label: title, album, next, prev
       else { toast('No sound came out. Check the volume and silent mode.'); finish(); }
     }, 3000);
   };
-  if (['auto', 'gemini'].includes(settings.voiceEngine) && geminiVoiceReady()) {
+  // After Gemini voice fails (every key busy), the device voice reads for 10 minutes instead of failing on every card.
+  const geminiResting = +(localStorage.getItem('pp.gemini.voiceRest') || 0) > Date.now();
+  if (['auto', 'gemini'].includes(settings.voiceEngine) && geminiVoiceReady() && !geminiResting) {
     reader = { label, ...extra, paused: false,
       pause() { geminiPause(); this.paused = true; emit(); },
       resume() { geminiResume(); this.paused = false; emit(); },
@@ -274,7 +276,7 @@ export function readText(text, { onStart, onEnd, label: title, album, next, prev
       rate(r) { setGeminiSpeed(r); } };
     emit(); onStart?.();
     geminiSpeak(pack(700), { voice: settings.geminiVoice || 'Kore', speed: settings.rate || 1, onEnd: finish,
-      onError: e => { if (my !== readToken) return; toast('Gemini voice failed (' + (e.message || e) + '). Using your device voice.'); device(false); } });
+      onError: e => { if (my !== readToken) return; localStorage.setItem('pp.gemini.voiceRest', String(Date.now() + 10 * 60e3)); toast('Gemini voice is busy (' + (e.message || e) + '). Using your device voice for the next 10 minutes.'); device(false); } });
   } else device(false);
   return hardStop;
 }

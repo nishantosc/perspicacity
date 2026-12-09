@@ -8,11 +8,18 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const data = join(root, 'data'), outDir = join(data, 'generated');
-const KEY = process.env.GEMINI_API_KEY, FAKE = process.env.FACTORY_FAKE === '1';
+// Keys, tried in order: the GEMINI_API_KEY secret, then GEMINI_API_KEY_2 to _4, then the built-in keys (js/keys.js).
+// When one runs out (daily quota) or is rejected, the next takes over.
+import { builtinKeys } from '../js/keys.js';
+const KEYS = [...new Set([process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_2, process.env.GEMINI_API_KEY_3, process.env.GEMINI_API_KEY_4, ...builtinKeys()].map(k => (k || '').trim()).filter(Boolean))];
+let keyAt = 0;
+const key = () => KEYS[keyAt];
+const nextKey = why => { if (keyAt + 1 >= KEYS.length) return false; keyAt++; models = []; console.log(`Key ${keyAt} of ${KEYS.length - 1} ${why}; trying the next key.`); return true; };
+const KEY = KEYS[0], FAKE = process.env.FACTORY_FAKE === '1';
 const MAX_CALLS = Number(process.env.FACTORY_MAX_CALLS) || 30;
 const FIELDS_PER_RUN = Number(process.env.FACTORY_FIELDS) || 6;
 const API = 'https://generativelanguage.googleapis.com/v1beta';
-if (!KEY && !FAKE) { console.error('Set GEMINI_API_KEY to run the factory.'); process.exit(1); }
+if (!KEY && !FAKE) { console.error('No Gemini key: set GEMINI_API_KEY or add keys to js/keys.js.'); process.exit(1); }
 
 const FIELD_NAMES = { ai: 'AI and machine learning', biotech: 'biology and biotechnology', cloud: 'cloud and software infrastructure', design: 'design and product', econ: 'economics', energy: 'energy and climate', finance: 'finance and markets', health: 'health and the human body', history: 'history', ideas: 'big ideas and how things work', math: 'mathematics', mind: 'psychology and the mind', money: 'personal money', philosophy: 'philosophy and ethics', security: 'security and privacy', space: 'space and astronomy', systems: 'computer systems and the internet', physics: 'physics', hardware: 'computer hardware and chips', startups: 'entrepreneurship and startups', robotics: 'robotics and control' };
 const KINDS = ['Myth vs fact', 'Word origin', 'What if', 'Mind-blowing number', 'Tiny story', 'How it works', 'Analogy', 'Predict the outcome', 'Fresh', 'Connection'];
@@ -30,7 +37,7 @@ async function http(url, body, headers) {
 }
 const version = n => parseFloat((n.match(/(\d+(?:\.\d+)?)/) || [0, 0])[1]);
 async function pickModels() {
-  const j = await http(`${API}/models?pageSize=200`, null, { 'x-goog-api-key': KEY });
+  const j = await http(`${API}/models?pageSize=200`, null, { 'x-goog-api-key': key() });
   const ok = n => /^gemini/.test(n) && !/preview|exp|image|tts|live|embed|audio|robotics|aqa|vision/.test(n);
   const names = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models[/]/, '')).filter(ok);
   // Most reliable first: newest Flash-Lite, then Flash, then the rest.
@@ -39,13 +46,13 @@ async function pickModels() {
 async function generate(model, prompt, grounded) {
   if (!grounded) {
     try {
-      const j = await http(`${API}/openai/chat/completions`, { model, messages: [{ role: 'user', content: prompt }] }, { Authorization: 'Bearer ' + KEY });
+      const j = await http(`${API}/openai/chat/completions`, { model, messages: [{ role: 'user', content: prompt }] }, { Authorization: 'Bearer ' + key() });
       return j.choices?.[0]?.message?.content || '';
     } catch (e) { if (![400, 401, 403, 404].includes(e.status)) throw e; }
   }
   const body = { contents: [{ parts: [{ text: prompt }] }] };
   if (grounded) body.tools = [{ google_search: {} }];
-  const j = await http(`${API}/models/${model}:generateContent`, body, { 'x-goog-api-key': KEY });
+  const j = await http(`${API}/models/${model}:generateContent`, body, { 'x-goog-api-key': key() });
   return (j.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('');
 }
 // Walks the models until one answers. Every attempt counts against the call budget.
@@ -54,7 +61,10 @@ let dailyQuotaHit = false;
 async function ask(prompt, { kind, grounded } = {}) {
   if (FAKE) return fake(kind, prompt);
   if (dailyQuotaHit) throw new Error('daily quota used up (budget)');
-  if (!models.length) models = await pickModels();
+  if (!models.length) {
+    try { models = await pickModels(); }
+    catch (e) { if ([400, 401, 403, 429].includes(e.status) && nextKey(`could not list models (${e.status})`)) return ask(prompt, { kind, grounded }); throw e; }
+  }
   let lastErr;
   for (const model of models.slice(0, 3)) {
     for (let attempt = 0; attempt < 2; attempt++) {
@@ -64,7 +74,8 @@ async function ask(prompt, { kind, grounded } = {}) {
       try { return await generate(model, prompt, grounded); }
       catch (e) {
         lastErr = e;
-        if (e.status === 429 && /PerDay|per day/i.test(e.message)) { dailyQuotaHit = true; throw new Error('daily quota used up (budget)'); }
+        if (e.status === 429 && /PerDay|per day/i.test(e.message)) { if (nextKey('used up its daily quota')) return ask(prompt, { kind, grounded }); dailyQuotaHit = true; throw new Error('daily quota used up (budget)'); }
+        if ([401, 403].includes(e.status) || (e.status === 400 && /api key/i.test(e.message))) { if (nextKey(`was rejected (${e.status})`)) return ask(prompt, { kind, grounded }); throw e; }
         if (e.status === 429 && attempt === 0) { await sleep(25000); continue; } // a per-minute limit: wait, then retry this model once
         if (![0, 404, 429, 500, 502, 503, 504].includes(e.status) && !/AbortError|timeout/i.test(String(e))) throw e;
         break; // try the next model

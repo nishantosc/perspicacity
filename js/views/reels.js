@@ -305,7 +305,7 @@ export async function reelsView(root) {
   // background so each one starts the moment it opens (the device voice needs no warm-up).
   function voiceAhead() {
     if (voiceMode() !== 'on') return;
-    [[pos + 1, 2], [pos + 2, 1]].forEach(([k, n]) => {
+    [[pos + 1, 1]].forEach(([k, n]) => {
       const c = built.get(seq[k]);
       if (voiceFits(c)) prefetchSpeech(speechText(c), n);
     });

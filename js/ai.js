@@ -3,12 +3,29 @@
 import { h, md, toast, icon } from './util.js';
 import { readAloudButton } from './readaloud.js';
 import { voiceChip } from './voicepick.js';
+import { builtinKeys } from './keys.js';
 
 const KEY = 'pp.gemini.key', MODEL = 'pp.gemini.model', MODELS = 'pp.gemini.models', CACHE = 'pp.gemini.cache', LENGTH = 'pp.gemini.length';
 const API = 'https://generativelanguage.googleapis.com/v1beta';
 const MAX_CONTEXT = 4000;
 
-export const geminiKey = () => localStorage.getItem(KEY) || '';
+// Keys, in order: your own, your backups (Settings), then the built-in ones (js/keys.js). A key that hits its limit
+// rests for a while (pp.gemini.cool) and the next one answers; a key Google rejects rests for hours.
+const BACKUPS = 'pp.gemini.backups', COOL = 'pp.gemini.cool';
+export const ownKey = () => localStorage.getItem(KEY) || '';
+export const backupKeys = () => (localStorage.getItem(BACKUPS) || '').split(/[\s,]+/).filter(Boolean);
+export function setBackupKeys(text) { const ks = String(text || '').split(/[\s,]+/).filter(Boolean); ks.length ? localStorage.setItem(BACKUPS, ks.join(' ')) : localStorage.removeItem(BACKUPS); }
+export const usingBuiltin = () => !ownKey() && !backupKeys().length;
+const allKeys = () => [...new Set([ownKey(), ...backupKeys(), ...builtinKeys()].filter(Boolean))];
+const tagOf = k => k.slice(-8);
+const cools = () => { try { return JSON.parse(localStorage.getItem(COOL) || '{}'); } catch { return {}; } };
+export function restKey(k, ms) { if (!k) return; const c = cools(), now = Date.now(); for (const t in c) if (c[t] < now) delete c[t]; c[tagOf(k)] = now + ms; localStorage.setItem(COOL, JSON.stringify(c)); }
+// Keys that are not resting, best first (all of them, if every one is resting).
+export const geminiKeys = () => { const ks = allKeys(), c = cools(), now = Date.now(), ok = ks.filter(k => !(c[tagOf(k)] > now)); return ok.length ? ok : ks; };
+export const geminiKey = () => geminiKeys()[0] || '';
+// How long a key rests after an error: a rate limit for a few minutes, a rejected key for hours. 0 means not the key's fault.
+export const restFor = (status, msg = '') => status === 429 ? (/per ?day|PerDay/i.test(msg) ? 3 * 3600e3 : 3 * 60e3)
+  : (status === 401 || status === 403 || (status === 400 && /api key/i.test(msg))) ? 6 * 3600e3 : 0;
 export const geminiModel = () => localStorage.getItem(MODEL) || '';
 export const cachedModels = () => JSON.parse(localStorage.getItem(MODELS) || '[]');
 export const ttsModels = () => JSON.parse(localStorage.getItem('pp.gemini.tts') || '[]');
@@ -39,7 +56,17 @@ function explain(status, msg) {
   if (status === 429) return `Quota or rate limit reached (429). Wait a minute, or choose a different model.`;
   return `Gemini returned an error (${status}). ${msg || ''}`.trim();
 }
-async function http(url, init, headers) {
+// Sends with the best key; if that key is rate-limited or rejected, it rests and the next key tries.
+async function http(url, init = {}, headersFor) {
+  if (typeof headersFor !== 'function') return send(url, init, headersFor);
+  let last;
+  for (const k of geminiKeys().slice(0, 4)) {
+    try { return await send(url, init, headersFor(k)); }
+    catch (e) { last = e; const rest = restFor(e.status, e.raw); if (!rest) throw e; restKey(k, rest); }
+  }
+  throw last;
+}
+async function send(url, init = {}, headers) {
   const ms = init.timeout || 20000, ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), ms);
   let r;
   try { r = await fetch(url, { ...init, signal: ctl.signal, headers: { 'Content-Type': 'application/json', ...headers } }); }
@@ -47,14 +74,14 @@ async function http(url, init, headers) {
   finally { clearTimeout(timer); }
   if (!r.ok) {
     let msg = ''; try { const j = await r.json(); msg = (Array.isArray(j) ? j[0] : j).error?.message || ''; } catch { }
-    const e = new Error(explain(r.status, msg) + (msg ? ` Google said: "${msg.slice(0, 140)}"` : '')); e.status = r.status; throw e;
+    const e = new Error(explain(r.status, msg) + (msg ? ` Google said: "${msg.slice(0, 140)}"` : '')); e.status = r.status; e.raw = msg; throw e;
   }
   return r.json();
 }
 const needKey = () => { if (!geminiKey()) throw new Error('Paste your Gemini key first.'); };
 // Same style of endpoint as the Chrome side panel (OpenAI-compatible), then Google's native one as a fallback.
-const viaOpenAI = (path, init) => http(`${API}/openai${path}`, init, { Authorization: 'Bearer ' + geminiKey() });
-const viaNative = (path, init) => http(`${API}${path}`, init, { 'x-goog-api-key': geminiKey() });
+const viaOpenAI = (path, init) => http(`${API}/openai${path}`, init, k => ({ Authorization: 'Bearer ' + k }));
+const viaNative = (path, init) => http(`${API}${path}`, init, k => ({ 'x-goog-api-key': k }));
 
 export async function listModels() {
   needKey();
@@ -174,12 +201,15 @@ export function settingsBlock(onChange) {
   const box = h('div', { class: 'gem-settings' });
   const draw = (msg, tone) => {
     const names = cachedModels(), current = geminiModel() || pickModel(names);
-    const keyIn = h('input', { type: 'password', placeholder: geminiKey() ? 'Key saved. Paste a new one to replace it' : 'Paste your Gemini API key', autocomplete: 'off', 'aria-label': 'Gemini API key' });
-    const status = h('p', { class: 'gem-status small ' + (tone || 'muted') }, msg || (geminiKey() ? `Connected key. Using ${current || 'no model yet'} · ${callsToday()} calls today.` : 'No key saved yet. Your key stays on this device.'));
+    const keyIn = h('input', { type: 'password', placeholder: ownKey() ? 'Key saved. Paste a new one to replace it' : 'Optional: paste your own Gemini API key', autocomplete: 'off', 'aria-label': 'Gemini API key' });
+    const status = h('p', { class: 'gem-status small ' + (tone || 'muted') }, msg || (usingBuiltin() ? `Using the built-in key, so it works without setup. Using ${current || 'the default model'} · ${callsToday()} calls today.` : `Connected key. Using ${current || 'no model yet'} · ${callsToday()} calls today.`));
+    const backIn = h('textarea', { class: 'gem-backups', rows: 2, placeholder: 'Backup keys, one per line (used when a key hits its limit)', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Backup Gemini keys' });
+    backIn.value = backupKeys().join(String.fromCharCode(10));
     const sel = h('select', { 'aria-label': 'Gemini model', onchange: e => { setGeminiModel(e.target.value); draw(`Model set to ${e.target.value}.`); } },
       (names.length ? names : [current || 'gemini-3.5-flash-lite']).map(n => h('option', { value: n, selected: n === current }, n)));
     const test = async () => {
       if (keyIn.value.trim()) setGeminiKey(keyIn.value);
+      setBackupKeys(backIn.value);
       if (!geminiKey()) return draw('Paste a key first.', 'bad');
       draw('Checking your key…');
       try {
@@ -194,12 +224,13 @@ export function settingsBlock(onChange) {
     const forget = () => { setGeminiKey(''); setGeminiModel(''); localStorage.removeItem(MODELS); toast('Key removed from this device'); draw(); onChange?.(); };
     box.replaceChildren(
       h('div', { class: 'gem-field' }, h('label', { class: 'small' }, 'API key'), h('div', { class: 'row' }, keyIn)),
+      h('div', { class: 'gem-field' }, h('label', { class: 'small' }, 'Backup keys'), backIn),
       h('div', { class: 'gem-field' }, h('label', { class: 'small' }, 'Model'), h('div', { class: 'row' }, sel,
         h('button', { class: 'btn small', onclick: async () => { try { await listModels(); draw('Model list refreshed.'); } catch (e) { draw(e.message, 'bad'); } } }, 'Refresh'))),
       status,
       h('div', { class: 'row gem-actions' },
         h('button', { class: 'btn small primary', onclick: test }, 'Save & test'),
-        geminiKey() ? h('button', { class: 'btn small ghost', onclick: forget }, 'Remove key') : null));
+        ownKey() ? h('button', { class: 'btn small ghost', onclick: forget }, 'Remove my key') : null));
   };
   draw();
   return box;

@@ -14,6 +14,9 @@ jobs:
     timeout-minutes: 15
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+      GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+      GEMINI_API_KEY_4: ${{ secrets.GEMINI_API_KEY_4 }}
       YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
     steps:
       - uses: actions/checkout@v4
@@ -25,8 +28,7 @@ jobs:
       - name: Refresh the calendar feed (launches, eclipses, tech events)
         continue-on-error: true
         run: node tools/events.mjs
-      - name: Content factory (skipped until the GEMINI_API_KEY secret is added)
-        if: ${{ env.GEMINI_API_KEY != '' }}
+      - name: Content factory (secret keys first, then the built-in ones in js/keys.js)
         run: node tools/factory.mjs
       - name: Keep a copy of the new bits (so nothing is lost if saving to the repo fails)
         if: always()
