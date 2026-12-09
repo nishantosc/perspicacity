@@ -240,3 +240,18 @@ A tiny `demos/_harness.html` is provided to open a single demo in a browser whil
 - Every URL and YouTube id verified as live and correct.
 - Stories plus light tech: someone who has never studied the topic should follow it and enjoy it.
 - Validate JSON (it must parse). Run `node tools/validate.mjs` once it exists.
+
+## 4l. Reveal cards: `data/kinds/<kind>s.json`
+Hand-written cards that ask first and reveal second. Shown in Bits (For you, Read) and Reels. One file per kind: `{ "kind": "myth" | "why" | "place" | "chart", "items": [...] }`. Every item has a unique `id`, a `field` and a `source` link.
+```json
+{ "id": "head-heat", "field": "health", "claim": "You lose most heat through your head.", "verdict": "myth", "story": ["2 short paragraphs: the truth, then why people believed it."], "source": { "title": "...", "url": "https://..." } }
+{ "id": "sky-blue", "field": "physics", "q": "Why is the sky blue?", "think": "One-line nudge shown before the answer.", "a": ["2 short paragraphs."], "source": {...} }
+{ "id": "bolivia", "field": "history", "iso": "bo", "name": "Bolivia", "clues": ["3 clues, hardest first"], "options": ["Peru", "Bolivia", "Chile"], "answer": 1, "reveal": ["2 paragraphs: the story behind the clues."], "source": {...} }
+{ "id": "co2-air", "field": "energy", "title": "...", "unit": "parts per million", "log": false, "points": [[1959, 316], [1980, 339], [2023, 421]], "cut": 1, "q": "...", "options": ["..."], "answer": 1, "why": "One paragraph on the curve.", "source": {...} }
+```
+- Myth or fact? mixes in true-but-surprising facts (`"verdict": "fact"`) so the answer is never a given.
+- Where in the world: `options[answer]` must equal `name`; `iso` is the two-letter country code (the flag appears at the reveal, from flagcdn.com).
+- Chart of the day: the line is drawn up to `points[cut]`, the reader guesses, then the rest appears. Use `"log": true` for exponential series. Round figures and say so in `why` when they are estimates.
+- The planet right now is live (USGS earthquake feed, no file).
+
+Object stories live in `data/stories/` with `"kind": "Object story"` on each story (same shape as 4f): the biography of an everyday thing.

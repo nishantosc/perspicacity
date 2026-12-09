@@ -91,5 +91,35 @@ if (!only || only === 'investigations') for (const [f, x] of load('investigation
   recall(f, 'investigation', x.recall); cards(f, 'investigation', x.cards);
 }
 
+// Reveal cards (data/kinds/) and stories (data/stories/).
+const quizOk = (o, a) => Array.isArray(o) && o.length >= 2 && o.length <= 4 && o.every(isStr) && Number.isInteger(a) && a >= 0 && a < o.length;
+const kindIds = new Set();
+if (!only || only === 'kinds') for (const [f, file] of load('kinds')) {
+  const kind = file.kind;
+  if (!['myth', 'why', 'place', 'chart'].includes(kind)) { err(f, 'kind must be myth|why|place|chart'); continue; }
+  (file.items || []).forEach((x, i) => {
+    const w = `item ${i} (${x.id})`;
+    if (!isStr(x.id) || kindIds.has(kind + x.id)) err(f, `${w}: missing or duplicate id`); kindIds.add(kind + x.id);
+    if (!FIELDS.includes(x.field)) err(f, `${w}: field`);
+    link(f, `${w} source`, x.source);
+    if (kind === 'myth') { if (!isStr(x.claim) || !['myth', 'fact'].includes(x.verdict) || !isStrArr(x.story)) err(f, `${w}: claim, verdict (myth|fact), story[]`); }
+    if (kind === 'why') { if (!isStr(x.q) || !isStrArr(x.a)) err(f, `${w}: q, a[]`); }
+    if (kind === 'place') { if (!isStr(x.name) || !/^[a-z]{2}$/.test(x.iso || '') || !isStrArr(x.clues) || !isStrArr(x.reveal) || !quizOk(x.options, x.answer) || x.options[x.answer] !== x.name) err(f, `${w}: name, iso, clues[], reveal[], options with the answer = name`); }
+    if (kind === 'chart') {
+      const P = x.points;
+      if (!isStr(x.title) || !isStr(x.unit) || !isStr(x.q) || !isStr(x.why) || !quizOk(x.options, x.answer)) err(f, `${w}: title, unit, q, why, options/answer`);
+      if (!Array.isArray(P) || P.length < 4 || !P.every((p, j) => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]) && (!x.log || p[1] > 0) && (!j || p[0] > P[j - 1][0]))) err(f, `${w}: points [[year, value]] in year order`);
+      if (!Number.isInteger(x.cut) || x.cut < 1 || x.cut >= (P?.length || 0) - 1) err(f, `${w}: cut must leave points on both sides`);
+    }
+  });
+}
+if (!only || only === 'stories') for (const [f, file] of load('stories')) (file.stories || []).forEach((x, i) => {
+  const w = `story ${i} (${x.id})`;
+  if (!isStr(x.id) || !isStr(x.title) || !isStr(x.hook) || !FIELDS.includes(x.field)) err(f, `${w}: id, title, hook, field`);
+  if (!Array.isArray(x.slides) || x.slides.length < 3 || !x.slides.every(s => isStr(s.h) && isStr(s.text))) err(f, `${w}: slides need h and text`);
+  if (x.q && !quizOk(x.options, x.answer)) err(f, `${w}: options/answer`);
+  (x.sources || []).forEach((s, j) => link(f, `${w} source ${j}`, s));
+});
+
 if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors.length} problem(s) in ${files} file(s).`); process.exit(1); }
 console.log(`OK: ${files} file(s) valid.`);
