@@ -307,7 +307,7 @@ export async function reelsView(root) {
     if (voiceMode() !== 'on') return;
     [[pos + 1, 2], [pos + 2, 1]].forEach(([k, n]) => {
       const c = built.get(seq[k]);
-      if (voiceFits(c)) prefetchSpeech(contentText(c.el), n);
+      if (voiceFits(c)) prefetchSpeech(speechText(c), n);
     });
   }
 
@@ -561,7 +561,13 @@ export async function reelsView(root) {
       area.scrollTop = 0;
       if (dir && !reduced()) area.animate([{ opacity: 0, transform: `translateX(${dir * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'ease-out' });
     };
-    const step = d => { const n = i + d; if (n < 0 || n >= pages.length) return false; i = n; sfx.tap(); buzz(4); draw(d); return true; };
+    const step = d => { const n = i + d; if (n < 0 || n >= pages.length) return false; i = n; sfx.tap(); buzz(4); draw(d); pageTurned(c); return true; };
+    // Read aloud goes through the whole story, page by page, turning the slides as it reads.
+    const txt = t => { const d = document.createElement('div'); d.innerHTML = md(t || ''); return d.textContent.replace(/\s+/g, ' ').trim(); };
+    const say = (...xs) => xs.map(txt).filter(Boolean).map(t => /[.!?:;]$/.test(t) ? t : t + '.').join(' ');
+    c.pages = { count: pages.length, at: () => i,
+      text: k => { const p = pages[k]; return p.cover ? say(x.title, x.hook) : p.s ? say(p.s.h, p.s.text) : say(x.why, x.q); },
+      go: k => { if (k === i || k < 0 || k >= pages.length) return; const d = k - i; i = k; draw(Math.sign(d)); } };
     c.el.append(h('div', { class: 'rl-story' }, bars, kindLine(c), area, h('div', { class: 'rl-row rl-story-nav' },
       h('button', { class: 'rl-btn ghost', 'aria-label': 'Previous slide', onclick: () => step(-1) }, icon('chevron-left')),
       h('button', { class: 'rl-btn ghost', 'aria-label': 'Next slide', onclick: () => step(1) }, icon('chevron-right')))));
@@ -1014,7 +1020,22 @@ export async function reelsView(root) {
     if (listening) { stopListen(); return; }
     speak(c);
   }
+  // What read aloud says for a card: a story's current page (it then reads on through the rest), otherwise the card's text.
+  const speechText = c => c.pages ? c.pages.text(c.pages.at()) : contentText(c.el);
+  function speakPages(c) {
+    const k = c.pages.at(), text = c.pages.text(k);
+    listening = true; listenB.classList.add('on'); readDone = null;
+    readText(text || ' ', { label: c.title || undefined, album: 'Reels', onEnd: why => {
+      if (slots.cur !== c || c.pages.at() !== k) return; // you turned the page yourself: that page is being read now
+      if (why === 'done' && k + 1 < c.pages.count) { c.pages.go(k + 1); speakPages(c); return; }
+      listening = false; listenB.classList.remove('on'); if (why === 'done') readDone = c;
+    } });
+    return true;
+  }
+  // Turning a story's page while it is being read (or with read aloud on) reads the new page from its start.
+  function pageTurned(c) { if (slots.cur === c && c.pages && (listening || (voiceMode() === 'on' && voiceFits(c)))) speakPages(c); }
   function speak(c) {
+    if (c.pages) return speakPages(c);
     const text = contentText(c.el); if (!text.trim()) return false;
     listening = true; listenB.classList.add('on'); readDone = null;
     readText(text, { label: c.title || undefined, album: 'Reels', onEnd: why => { if (slots.cur !== c) return; listening = false; listenB.classList.remove('on'); if (why === 'done') readDone = c; } });

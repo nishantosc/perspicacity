@@ -1182,7 +1182,7 @@ function render(b, onDone) {
 // A swipeable mini-story: slides, optional video, then a one-tap check.
 function storyBit(b, onDone, ai) {
   const x = b.x; let i = 0;
-  const slideBox = h('div', { class: 'story-slide' }), dots = h('div', { class: 'story-dots' });
+  const slideBox = h('div', { class: 'story-slide', 'data-nolisten': '' }), dots = h('div', { class: 'story-dots' });
   const end = h('div', { class: 'stack', hidden: true });
   const draw = () => {
     const sl = x.slides[i];
@@ -1197,6 +1197,8 @@ function storyBit(b, onDone, ai) {
   slideBox.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); else go(1); });
   const el = shell(b, x.kind === 'Investigation' ? 'Investigation' : 'Story', x.kind === 'Investigation' ? 'fingerprint' : 'slideshow', onDone,
     h('p', { class: 'muted small' }, x.date), h('p', { class: 'bit-big' }, x.title), h('p', { class: 'small', html: md(x.hook) }),
+    // Read aloud reads the whole story, not just the slide on screen: a copy of every slide that only it sees.
+    h('div', { class: 'ra-only', 'aria-hidden': 'true' }, ...x.slides.map(sl => [h('h3', {}, sl.h), h('p', { html: md(sl.text) })]), x.why ? h('p', { html: md(x.why) }) : null),
     slideBox, h('div', { class: 'row between' }, h('button', { class: 'btn small', 'aria-label': 'Previous slide', onclick: () => go(-1) }, icon('chevron-left')), dots, h('button', { class: 'btn small', 'aria-label': 'Next slide', onclick: () => go(1) }, icon('chevron-right'))),
     end);
   end.append(h('p', { class: 'small accent', html: md(x.why || '') }));
