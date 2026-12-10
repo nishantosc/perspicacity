@@ -203,29 +203,39 @@ function menu(anchor, v, redraw) {
     const close = popSheet(anchor, body, 'Video options');
   });
 }
+// Sideways strips: arrow buttons at the edges (shown only when there is more that way) and, for the category bar,
+// the mouse wheel scrolls it sideways. Touch and trackpads scroll natively.
+function sideScroll(el, cls, wheel = false) {
+  const btn = (dir, ic, label) => h('button', { class: 'wt-arrow ' + dir, type: 'button', 'aria-label': label, tabindex: '-1',
+    onclick: () => el.scrollBy({ left: (dir === 'next' ? 1 : -1) * Math.max(200, el.clientWidth * 0.8), behavior: 'smooth' }) }, icon(ic));
+  const prev = btn('prev', 'chevron-left', 'Scroll left'), next = btn('next', 'chevron-right', 'Scroll right');
+  const wrap = h('div', { class: 'wt-hs ' + cls }, prev, el, next);
+  const sync = () => { const max = el.scrollWidth - el.clientWidth - 2; prev.hidden = el.scrollLeft <= 2; next.hidden = el.scrollLeft >= max; };
+  el.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(el);
+  if (wheel) el.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth) return;
+    const before = el.scrollLeft; el.scrollLeft += e.deltaY; if (el.scrollLeft !== before) e.preventDefault();
+  }, { passive: false });
+  requestAnimationFrame(sync);
+  return wrap;
+}
 // A row: a sideways shelf with an optional "See all" that opens the matching tab.
 function row(title, ic, list, redraw, { sub = '', empty = '', all = null, link = null, cardOpts = () => ({}) } = {}) {
   if (!list.length && !empty) return null;
   const more = all ? h('button', { class: 'wt-seeall', onclick: all }, 'See all', icon('chevron-right')) : link ? h('a', { class: 'wt-seeall', href: link[0] }, link[1], icon('chevron-right')) : null;
   return h('section', { class: 'wt-row' },
     h('div', { class: 'wt-row-head' }, h('h2', { class: 'wt-row-title' }, icon(ic), title), sub ? h('span', { class: 'wt-row-sub' }, sub) : null, more),
-    list.length ? h('div', { class: 'wt-shelf', role: 'list' }, list.map((v, i) => card(v, list, i, redraw, cardOpts(v, i)))) : h('p', { class: 'muted small wt-empty' }, empty));
+    list.length ? sideScroll(h('div', { class: 'wt-shelf', role: 'list' }, list.map((v, i) => card(v, list, i, redraw, cardOpts(v, i)))), 'wt-hs-shelf') : h('p', { class: 'muted small wt-empty' }, empty));
 }
 function grid(list, redraw, cardOpts = () => ({}), cls = '') {
   return h('div', { class: 'wt-grid ' + cls, role: 'list' }, list.map((v, i) => card(v, list, i, redraw, cardOpts(v, i))));
 }
 
-// A queue that fits the time you have, best first.
-function fitBudget(ranked, mins) {
-  const out = []; let left = mins;
-  for (const v of ranked) { if (!v.mins || v.mins > left) continue; out.push(v); left -= v.mins; if (left < 3) break; }
-  return out;
-}
-
 // Top picks: only tagged, high-value videos; at most 2 per channel and 3 per category, each with its reason.
-async function topPicks(n = 8) {
+async function topPicks(n = 8, fits = () => true) {
   const s = W(), list = await allVideos(), sc = scorer(s, list), seenCh = {}, seenCat = {}, out = [];
-  const pool = list.filter(v => !s.done[v.yt] && (!v.mins || v.mins <= 45)).map(v => [sc(v, true), v]).sort((a, b) => (!!b[1].find === !!a[1].find ? b[0].x - a[0].x : a[1].find ? 1 : -1));
+  const pool = list.filter(v => !s.done[v.yt] && fits(v) && (!v.mins || v.mins <= (v.pick ? 60 : 45))).map(v => [sc(v, true), v]).sort((a, b) => (!!b[1].find === !!a[1].find ? b[0].x - a[0].x : a[1].find ? 1 : -1));
   for (const [r, v] of pool) {
     const ch = v.ch || v.by;
     if ((seenCh[ch] || 0) >= 2) continue;
@@ -262,8 +272,14 @@ export async function watchView(root) {
   const s0 = W();
   const dial = h('input', { type: 'range', min: 0, max: 100, value: Math.round(s0.explore * 100), class: 'wt-dial', 'aria-label': 'Explore: from more of what you like to surprise me',
     onchange: e => { setW(s => { s.explore = +e.target.value / 100; }); draw(); } });
-  const budget = h('div', { class: 'wt-budget', role: 'group', 'aria-label': 'Play a queue that fits your time' }, h('span', { class: 'wt-label' }, icon('hourglass'), 'I have'),
-    ...[5, 15, 30, 60].map(m => h('button', { class: 'chip-btn', onclick: async () => { const q = fitBudget(await rankedVideos({ maxMins: m >= 60 ? 0 : LONG }), m); q.length ? play(q, 0) : toast('Nothing fits that yet'); } }, m === 60 ? '1 hour' : `${m} min`)));
+  // Length filter: every row and tab shows only videos up to the length you pick. Tap the active one again for any length.
+  let lenCap = +sessionStorage.getItem('pp.watch.len') || 0;
+  const fits = v => !lenCap || (v.mins > 0 && v.mins <= lenCap);
+  const budget = h('div', { class: 'wt-budget', role: 'group', 'aria-label': 'Show videos up to this length' });
+  const drawLen = () => budget.replaceChildren(h('span', { class: 'wt-label' }, icon('hourglass'), 'Length'),
+    ...[[0, 'Any'], [5, 'Up to 5 min'], [15, 'Up to 15 min'], [30, 'Up to 30 min'], [60, 'Up to 1 hour']].map(([m, label]) =>
+      h('button', { class: 'chip-btn' + (lenCap === m ? ' on' : ''), 'aria-pressed': String(lenCap === m), onclick: () => { lenCap = lenCap === m ? 0 : m; sessionStorage.setItem('pp.watch.len', String(lenCap)); drawLen(); shown = 24; draw(); } }, label)));
+  drawLen();
   const sIn = h('input', { type: 'search', placeholder: 'Search YouTube (no Shorts, no track videos)', 'aria-label': 'Search YouTube', enterkeyhint: 'search' });
   const sForm = h('form', { class: 'wt-search', onsubmit: async e => {
     e.preventDefault(); const q = sIn.value.trim(); if (!q) { results = null; return draw(); }
@@ -273,8 +289,8 @@ export async function watchView(root) {
     h('label', { class: 'wt-explore' }, h('span', { class: 'wt-label' }, icon('compass'), 'Comfort'), dial, h('span', { class: 'wt-label' }, 'Surprise me'))));
   const tabs = h('div', { class: 'wt-tabs', role: 'tablist', 'aria-label': 'Categories' });
   const body = h('div', { class: 'wt-body' });
-  const discover = h('div', { class: 'wt-discover' }, tools, tabs, body);
-  const setCat = k => { cat = k; shown = 24; sessionStorage.setItem('pp.watch.cat', k); draw(); if (tabs.getBoundingClientRect().top < 0) tabs.scrollIntoView({ block: 'start' }); };
+  const discover = h('div', { class: 'wt-discover' }, tools, sideScroll(tabs, 'wt-tabbar', true), body);
+  const setCat = k => { cat = k; shown = 24; sessionStorage.setItem('pp.watch.cat', k); draw(); if (tabs.getBoundingClientRect().top < 0) tabs.parentElement.scrollIntoView({ block: 'start' }); };
   const TABS = () => { const s = W(); return [['for', 'sparkles', 'For you'], ...(s.later.length ? [['later', 'clock', 'Watch later']] : []), ...Object.entries(CATS).map(([k, [ic, n]]) => [k, ic, n]), ...Object.entries(TOPICS).map(([k, [ic, n]]) => ['t:' + k, ic, n]), ['long', 'armchair', 'Long watch']]; };
   const drawTabs = () => {
     const ts = TABS(); if (!ts.some(t => t[0] === cat)) cat = 'for';
@@ -285,14 +301,14 @@ export async function watchView(root) {
   async function draw() {
     if (tab !== 'discover') return;
     drawTabs();
-    const s = W(), all = await allVideos(), ranked = await rankedVideos({ maxMins: 0 }), redraw = () => draw();
+    const s = W(), all = (await allVideos()).filter(fits), ranked = (await rankedVideos({ maxMins: 0 })).filter(fits), redraw = () => draw();
     const short = ranked.filter(v => !v.mins || v.mins <= LONG);
     if (cat !== 'for') {
       const list = cat === 'later' ? s.later.map(id => all.find(v => v.yt === id)).filter(Boolean)
         : cat === 'long' ? ranked.filter(v => v.mins > LONG)
         : cat.startsWith('t:') ? ranked.filter(v => topicOf(v) === cat.slice(2)) : ranked.filter(v => v.cat === cat);
       const [ic, name] = (TABS().find(t => t[0] === cat) || []).slice(1);
-      body.replaceChildren(...[h('div', { class: 'wt-grid-head' }, h('h2', { class: 'wt-row-title' }, icon(ic || 'sparkles'), name || ''), h('span', { class: 'wt-row-sub' }, `${list.length} videos, best first`)),
+      body.replaceChildren(...[h('div', { class: 'wt-grid-head' }, h('h2', { class: 'wt-row-title' }, icon(ic || 'sparkles'), name || ''), h('span', { class: 'wt-row-sub' }, `${list.length} videos${lenCap ? `, up to ${lenCap === 60 ? '1 hour' : lenCap + ' min'}` : ''}, best first`)),
         list.length ? grid(list.slice(0, shown), redraw) : h('p', { class: 'muted wt-empty' }, cat === 'later' ? 'Nothing saved yet. Use ⋮ → Watch later on any video.' : 'Nothing here yet. The nightly refresh adds more.'),
         list.length > shown ? h('button', { class: 'btn wt-showmore', onclick: () => { shown += 24; draw(); } }, `Show more (${list.length - shown} left)`) : null].filter(Boolean));
       return;
@@ -300,11 +316,11 @@ export async function watchView(root) {
     const used = new Set(); const take = (l, n = 14) => { const o = l.filter(v => !used.has(v.yt)).slice(0, n); o.forEach(v => used.add(v.yt)); return o; };
     const byId = new Map(all.map(v => [v.yt, v]));
     const cont = Object.entries(store.get().video || {}).filter(([k, t]) => t > 30 && byId.has(k) && !s.done[k]).map(([k]) => byId.get(k)).slice(0, 12);
-    const picks = await topPicks(8); picks.forEach(p => used.add(p.v.yt));
+    const picks = await topPicks(8, fits); picks.forEach(p => used.add(p.v.yt));
     const pickList = picks.map(p => p.v);
     const seeAll = k => () => setCat(k);
     const rows = [
-      results ? row(`Results for “${results.q}”`, 'search', results.items, redraw, { empty: 'Nothing found.', sub: `${Math.max(0, SEARCH_CAP - (W().searches.n || 0))} searches left today` }) : null,
+      results ? row(`Results for “${results.q}”`, 'search', results.items.filter(fits), redraw, { empty: 'Nothing found.', sub: `${Math.max(0, SEARCH_CAP - (W().searches.n || 0))} searches left today` }) : null,
       row('Continue watching', 'player-play', cont, redraw),
       pickList.length ? h('section', { class: 'wt-row' }, h('div', { class: 'wt-row-head' }, h('h2', { class: 'wt-row-title' }, icon('sparkles'), 'Top picks for you'), h('span', { class: 'wt-row-sub' }, 'The best of your channels right now')),
         grid(pickList, redraw, (v, i) => ({ why: picks[i].why }), 'wt-top')) : h('p', { class: 'muted wt-empty' }, 'Picks appear after the nightly refresh.'),

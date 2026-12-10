@@ -86,7 +86,7 @@ for (const c of extra) if (/^UC[\w-]{22}$/.test(c.channelId || '')) { picked.set
 
 if (process.env.VIDEOS_FAKE) { console.log(`fake run: ${channels.length} channels, ${trackIds.size} track videos, ${YT_KEYS.length} YouTube keys, ${GM_KEYS.length} Gemini keys`); process.exit(0); }
 
-const since = new Date(Date.now() - 60 * 864e5).toISOString(), sincePick = new Date(Date.now() - 540 * 864e5).toISOString();
+const since = new Date(Date.now() - 60 * 864e5).toISOString(), sincePick = '';  // your channels: their latest uploads, however old
 for (const c of channels) {
   try {
     const j = await yt('playlistItems', { part: 'contentDetails', playlistId: 'UU' + c.channelId.slice(2), maxResults: c.pick ? 25 : 6 });
@@ -125,7 +125,7 @@ const items = [];
 for (const v of facts) {
   const s = secs(v.contentDetails?.duration), views = +v.statistics?.viewCount || 0, c = cand.get(v.id);
   const title = videoTitle(v.snippet?.title || '', v.snippet?.channelTitle || '');
-  if (!title || s < 120 || s > 3 * 3600 || v.status?.embeddable === false) continue;
+  if (!title || s < 120 || s > (picked.has(v.snippet?.channelId) ? 5 : 3) * 3600 || v.status?.embeddable === false) continue;
   if (/#shorts/i.test(v.snippet?.title + ' ' + v.snippet?.description)) continue;
   if (c.src === 'discover' && views < 20000) continue; // the views floor for strangers' videos
   if (videoSkip({ title, source: v.snippet.channelTitle, mins: Math.min(29, Math.round(s / 60)) })) continue;
@@ -166,7 +166,8 @@ const cutoff = Date.now() - 14 * 864e5;
 for (const v of prev.items || []) if (!out.some(x => x.yt === v.yt) && Date.parse(v.seen || v.published) > cutoff && !trackIds.has(v.yt)) out.push(v);
 const stamp = new Date().toISOString();
 for (const v of out) v.seen ||= stamp;
-writeFileSync(OUT, JSON.stringify({ updated: stamp, items: out }, null, 1) + '\n');
+// Retry: on Windows another program reading the file can briefly lock it.
+for (let t = 0; ; t++) { try { writeFileSync(OUT, JSON.stringify({ updated: stamp, items: out }, null, 1) + '\n'); break; } catch (e) { if (t >= 5) { console.warn('could not save videos.json: ' + e.message); break; } Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 400); } }
 return out.length;
 }
 console.log(`videos.json: ${save()} videos · YouTube units ≈ ${units}`);

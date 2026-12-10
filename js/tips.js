@@ -55,7 +55,7 @@ const TOURS = [
     { sel: '.wt-seg', title: 'Two kinds of watching', text: 'Discover has new videos picked for you. From your tracks has the videos from your day-by-day tracks, starting where you are.' },
     { sel: '.wt-tabs', title: 'Categories', text: 'Jump to a category or topic, such as Career or Space, to see all of its videos, best first.' },
     { sel: '.wt-search', title: 'Search', text: 'Search YouTube from here. Shorts and videos already in your tracks are left out.' },
-    { sel: '.wt-budget', title: 'Short on time?', text: 'Pick how long you have and a queue that fits plays straight away, best first.' },
+    { sel: '.wt-budget', title: 'Short on time?', text: 'Pick a length and every row shows only videos up to that long. Tap it again for any length.' },
     { sel: '.wt-explore', title: 'Comfort or surprise', text: 'Slide left for more of what you already like, right for channels and topics you haven’t tried.' },
     { sel: '.wt-more', title: 'Teach it your taste', text: 'Each video’s **⋮** menu shows what you’ll get from it, and has Watch later, Already know this, Not interested and Less from this channel.' },
     { sel: '.wt-chans', title: 'Your channels', text: 'Paste a channel link or @handle. Its newest videos join Watch, Bits and Reels.' },

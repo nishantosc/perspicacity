@@ -130,3 +130,19 @@ body:has(.wt-view) main{max-width:min(96vw,1560px)!important}
   .wt-budget .chip-btn{flex:none;padding:.35rem .7rem;font-size:.84rem}
   .wt-tools{margin-top:.8rem;gap:.55rem}
 }
+
+/* Sideways strips with arrow buttons (category bar and rows) */
+.wt-hs{position:relative;min-width:0}
+.wt-arrow{all:unset;cursor:pointer;position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);border:1px solid var(--border);color:var(--text);box-shadow:0 6px 18px -6px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wt-arrow[hidden]{display:none}
+.wt-arrow:hover{border-color:var(--accent);color:var(--accent-text,var(--accent))}
+.wt-arrow.prev{left:4px}.wt-arrow.next{right:4px}
+.wt-hs-shelf .wt-arrow{top:calc(50% - 2.2rem)}
+.wt-tabbar{position:sticky;top:0;z-index:5;margin:.9rem 0 .2rem;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.wt-tabbar .wt-tabs{position:static;margin:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:.55rem 0}
+.wt-tabbar .wt-arrow{width:32px;height:32px}
+.wt-tabbar .wt-arrow.prev{left:0;box-shadow:12px 0 14px -2px var(--bg)}
+.wt-tabbar .wt-arrow.next{right:0;box-shadow:-12px 0 14px -2px var(--bg)}
+/* Touch screens swipe; the arrows are for mouse users */
+@media (hover:none),(pointer:coarse){.wt-arrow{display:none!important}}
