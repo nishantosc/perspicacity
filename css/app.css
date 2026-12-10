@@ -81,3 +81,21 @@ html[data-ambience=off] body::before,html[data-ambience=off] body::after{display
 ::view-transition-new(page){animation:vt-in .24s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+
+/* Reveal cards (Myth or fact?, Why does...?, Where in the world?, Chart of the day, The planet right now) */
+.kx-clues { margin: .4rem 0 .6rem; padding-left: 1.3rem; display: grid; gap: .35rem; }
+.kx-after { display: grid; gap: .5rem; margin-top: .4rem; }
+.kx-flag { width: 120px; max-width: 40%; border-radius: 6px; border: 1px solid var(--border); }
+.kx-chart { margin: .3rem 0; }
+.kx-chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.kx-chart .kx-axis { stroke: var(--border); stroke-width: 1; }
+.kx-chart .kx-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.kx-chart .kx-dot { fill: var(--accent); }
+.kx-chart .kx-val { fill: var(--text); font-size: 11px; font-weight: 600; }
+.kx-chart .kx-yr { fill: var(--muted); font-size: 11px; font-weight: 600; }
+.kx-chart .kx-fog { fill: var(--accent-soft); opacity: .45; }
+.kx-chart .kx-qmark { fill: var(--accent); font-size: 34px; font-weight: 700; opacity: .7; }
+.kx-chart .kx-rest { opacity: 0; transition: opacity .6s ease; }
+.kx-chart.shown .kx-rest { opacity: 1; }
+.kx-chart.shown .kx-fog, .kx-chart.shown .kx-qmark { opacity: 0; transition: opacity .4s ease; }
+.kx-chart .kx-unit { margin: .2rem 0 0; }

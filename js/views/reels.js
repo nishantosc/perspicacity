@@ -28,16 +28,17 @@ const kindOf = b => isImg(b) ? 'image' : isWord(b) ? 'word' : b.type === 'gstory
 const VISUAL = new Set(['video', 'image', 'word', 'moment', 'otd']);
 const TEXTY = new Set(['wiki', 'article', 'story', 'paper', 'case', 'note', 'toy', 'long']);
 const AUTO = new Set(['moment', 'otd', 'wiki', 'article', 'image', 'word', 'note']);
-const ICON = { spark: 'bolt', card: 'cards', moment: 'hourglass', otd: 'calendar-event', wiki: 'world', article: 'news', image: 'photo', word: 'speakerphone', note: 'sparkles', paper: 'file-text', case: 'fingerprint', toy: 'flask', story: 'slideshow', video: 'player-play', long: 'book-2' };
+const ICON = { spark: 'bolt', card: 'cards', moment: 'hourglass', otd: 'calendar-event', wiki: 'world', article: 'news', image: 'photo', word: 'speakerphone', note: 'sparkles', paper: 'file-text', case: 'fingerprint', toy: 'flask', story: 'slideshow', video: 'player-play', long: 'book-2', myth: 'scale', why: 'bulb', place: 'map-pin', chart: 'chart-line', quake: 'world' };
 const labelOf = b => {
   const k = kindOf(b);
   if (k === 'article' || k === 'image' || k === 'word') return b.a.kind || 'Fresh read';
   if (k === 'video') return b.tag || 'Watch';
-  if (k === 'story') return b.x?.kind === 'Investigation' ? 'Investigation' : 'Story';
+  if (k === 'story') return b.x?.kind === 'Investigation' ? 'Investigation' : b.x?.kind === 'Object story' ? 'Object story' : 'Story';
+  if (b.k || k === 'quake') return B.revealOf(b).label;
   if (k === 'moment') return b.tday ? `This day in tech · ${b.e.when}` : b.pinned ? 'Fact of the moment' : 'Moment in history';
   return { spark: 'Spark', card: 'Flashcard', otd: 'On this day', wiki: 'Rabbit hole', note: b.n?.kind || 'Fresh bit', paper: 'Landmark paper', case: 'Unsolved mystery', toy: 'Lab', long: 'Long read' }[k] || 'Bit';
 };
-const titleOf = b => b.s ? b.s.fact : b.c ? b.c.front : b.type === 'moment' ? b.e.title : b.type === 'otd' ? b.e.text : b.w ? b.w.t.replace(/_/g, ' ') : b.a ? b.a.title : b.n ? b.n.title : b.p ? b.p.title : b.x ? b.x.title : b.t ? b.t.title : b.v ? b.v.title : b.l ? b.l.title : '';
+const titleOf = b => (b.k || b.type === 'quake') ? (B.revealOf(b).title || '') : b.s ? b.s.fact : b.c ? b.c.front : b.type === 'moment' ? b.e.title : b.type === 'otd' ? b.e.text : b.w ? b.w.t.replace(/_/g, ' ') : b.a ? b.a.title : b.n ? b.n.title : b.p ? b.p.title : b.x ? b.x.title : b.t ? b.t.title : b.v ? b.v.title : b.l ? b.l.title : '';
 const hueOf = f => FIELDS[f]?.hue || 'var(--accent)';
 const fieldName = f => FIELDS[f]?.name || '';
 const GAMES = [
@@ -61,7 +62,7 @@ const CATS = [['for', 'sparkles', 'For you'], ['fresh', 'flame', 'Fresh'], ['rev
 const catName = k => (CATS.find(x => x[0] === k) || CATS[0])[2];
 const readCat = () => { const k = localStorage.getItem('pp.reels.cat'); return CATS.some(x => x[0] === k) ? k : 'for'; };
 // Mood decides which kinds of card make it into the feed. Play adds flashcards to Bits' play set.
-const moodFits = (b, mood) => mood === 'play' ? ['spark', 'card', 'toy'].includes(b.type) || (b.type === 'gstory' && b.x?.q) : B.moodOk(b);
+const moodFits = (b, mood) => mood === 'play' ? ['spark', 'card', 'toy', 'myth', 'place', 'chart', 'quake'].includes(b.type) || (b.type === 'gstory' && b.x?.q) : B.moodOk(b);
 const readTopics = () => { try { return new Set(JSON.parse(localStorage.getItem('pp.topics') || '[]').filter(f => FIELDS[f])); } catch { return new Set(); } };
 
 // ---------- Where you came from, and where you were ----------
@@ -319,7 +320,7 @@ export async function reelsView(root) {
       c.el = h('section', { class: `rl-card rl-t-${k}`, role: 'region', 'aria-roledescription': 'card', style: { '--hue': hueOf(b.field) } });
       const s = B.stateOf(b.id);
       c.done = !!(s?.done && !B.isDue(s));
-      ({ spark: sparkCard, card: flashCard, video: videoCard, story: storyCard, paper: posterCard, case: posterCard, toy: posterCard }[k] || textCard)(c);
+      ({ spark: sparkCard, card: flashCard, video: videoCard, story: storyCard, paper: posterCard, case: posterCard, toy: posterCard, myth: revealCard, why: revealCard, place: revealCard, chart: revealCard, quake: revealCard }[k] || textCard)(c);
       if (AUTO.has(k) && !c.autoSecs) c.autoSecs = readSecs(contentText(c.el));
     } else {
       c.label = { check: 'Checkpoint', tdrop: 'Timeline drop', game: 'Brain game', daily: 'Daily puzzle', calm: 'Session check', empty: 'Nothing here', load: 'Loading' }[e.t];
@@ -446,6 +447,27 @@ export async function reelsView(root) {
     c.leave = () => clearTimeout(t);
     c.tap = () => reveal();
     c.pause = () => clearTimeout(t);
+  }
+
+  // Myth or fact?, Why does...?, Where in the world?, Chart of the day, The planet right now: prompt, question or pause, reveal.
+  function revealCard(c) {
+    const r = B.revealOf(c.b), vis = r.visual?.();
+    const why = h('div', { class: 'rl-why-box', hidden: true }, r.pic ? h('img', { class: 'kx-flag', src: r.pic.src, alt: r.pic.alt, decoding: 'async', draggable: 'false' }) : null,
+      ...r.why.filter(Boolean).map(t => h('p', { html: md(t) })), r.source?.url ? ext(r.source.url, r.source.title || 'Source') : null);
+    const show = () => { if (!why.hidden) return; vis?.reveal?.(); why.hidden = false; finish(c); requestAnimationFrame(() => why.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' })); };
+    const lead = r.lead?.length ? (r.list ? h('ol', { class: 'kx-clues rl-lead' }, r.lead.map(t => h('li', { html: md(t) }))) : r.lead.map(t => h('p', { class: 'rl-lead', html: md(t) }))) : null;
+    let ctl;
+    if (r.options) {
+      ctl = h('div', { class: 'rl-opts' + (r.options.length === 2 ? ' rl-opts-2' : ''), role: 'group', 'aria-label': 'Answers' });
+      r.options.forEach((o, i) => ctl.append(h('button', { class: 'rl-opt', onclick: () => {
+        const right = i === r.answer;
+        [...ctl.children].forEach((x, j) => { x.disabled = true; x.classList.toggle('rl-ok', j === r.answer); x.classList.toggle('rl-no', j === i && !right); });
+        right ? sfx.right() : sfx.wrong(); buzz(right ? 14 : 6); streak(right); show();
+      } }, o)));
+    } else ctl = h('button', { class: 'rl-btn primary', onclick: e => { e.stopPropagation(); e.currentTarget.remove(); sfx.tap(); show(); } }, icon('bulb'), r.cta || 'Show the answer');
+    c.el.append(h('div', { class: 'rl-spark rl-kx rl-scroll' }, kindLine(c), r.title ? h('h2', { class: 'rl-title' + (r.title.length > 90 ? ' long' : '') }, r.title) : null, lead, vis,
+      r.q ? h('p', { class: 'rl-qtext' }, r.q) : null, ctl, why));
+    c.tap = () => { if (!r.options && why.hidden) { ctl.remove(); show(); } };
   }
 
   function flashCard(c) {
@@ -1432,7 +1454,7 @@ export async function reelsView(root) {
     if (!alive || !gen || !xs?.length || gen.simple) { if (xs?.length) xs.forEach(b => { if (!byId.has(b.id)) { byId.set(b.id, b); all.push(b); } }); return; }
     const fresh = xs.filter(b => !byId.has(b.id));
     fresh.forEach(b => { byId.set(b.id, b); all.push(b); });
-    const add = fresh.filter(b => gen.ok(b) && (b.type === 'otd' || isImg(b) || b.a?.kind === 'Featured article' || b.a?.kind === 'Picture of the day') && !B.stateOf(b.id)?.done);
+    const add = fresh.filter(b => gen.ok(b) && (b.type === 'otd' || b.type === 'quake' || isImg(b) || b.a?.kind === 'Featured article' || b.a?.kind === 'Picture of the day') && !B.stateOf(b.id)?.done);
     add.forEach(b => gen.fresh.splice(Math.min(gen.fresh.length, 2 + Math.floor(Math.random() * 12)), 0, b));
   }).catch(() => { });
   setTimeout(() => wrap.focus?.({ preventScroll: true }), 0);

@@ -36,6 +36,8 @@ export async function library() { return part('library', 'library'); }
 export async function playground() { return part('playground', 'playground'); }
 let sparksFlat = null;
 export async function sparks() { return (sparksFlat ||= (await part('sparks', 'sparks')).flatMap(f => (f.sparks || []).map(x => ({ ...x, field: f.field })))); }
+// Hand-made reveal cards (data/kinds/<kind>s.json): each item carries its kind (myth, why, place, chart).
+export async function kinds() { return (await part('kinds', 'kinds')).flatMap(f => (f.items || []).map(x => ({ ...x, kind: f.kind }))); }
 export async function stories() { return (await part('stories', 'stories')).flatMap(f => f.stories || []); }
 export async function shorts() { return (await part('shorts', 'shorts')).flatMap(f => (f.shorts || []).map(x => ({ ...x, field: f.field }))); }
 export async function wiki() { return (await part('wiki', 'wiki')).flatMap(f => (f.topics || []).map(x => ({ ...x, field: f.field, file: f.file }))); }

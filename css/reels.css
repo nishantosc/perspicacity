@@ -313,3 +313,13 @@ html[data-contrast] .reels .rl-card.has-full::after{background:linear-gradient(1
 .reels[data-mood=play] .rl-card{--rl-glow:52%;--rl-mix:34%}
 @media (prefers-reduced-motion:reduce){.reels .rl-splash.in .rl-splash-box{animation:none}}
 .reduce-motion .reels .rl-splash.in .rl-splash-box{animation:none}
+
+/* Reveal cards in Reels */
+.rl-kx .kx-clues { text-align: left; }
+.rl-kx .kx-chart { width: 100%; max-width: 520px; margin: .4rem auto; }
+.rl-kx .rl-opts-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.rl-kx .rl-why-box .kx-flag { display: block; margin: 0 0 .5rem; }
+.rl-kx .rl-title + .rl-lead, .rl-kx .kx-chart { margin-top: .2rem; }
+.rl-kx .rl-qtext { font-size: clamp(1rem, 2.4vh, 1.2rem); line-height: 1.35; margin: .5rem 0 .4rem; }
+.rl-kx .kx-chart svg { max-height: 24vh; }
+.rl-kx .kx-clues li { font-size: clamp(.95rem, 2.2vh, 1.1rem); }

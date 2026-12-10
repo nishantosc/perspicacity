@@ -48,12 +48,12 @@ export function popSheet(anchor, content, label) {
 // ---------- Mood: Quick, Deep or Play. Nothing by default; it lasts for this session only. ----------
 const MOODS = [['quick', 'bolt', 'Quick', 'Short things: sparks, flashcards, words and short videos'], ['deep', 'book-2', 'Deep', 'Stories, papers, cases and long reads, one at a time'], ['play', 'puzzle', 'Play', 'Quizzes, labs and brain games']];
 let mood = sessionStorage.getItem('pp.mood') || '';
-const textOf = b => b.s ? `${b.s.fact} ${b.s.q} ${(b.s.options || []).join(' ')}` : b.c ? `${b.c.front} ${b.c.back}` : b.e ? `${b.e.title || ''} ${b.e.text || ''}` : b.a ? `${b.a.title || ''} ${cleanText(b.a)}` : b.n ? `${b.n.title || ''} ${b.n.body || ''}` : b.l ? `${b.l.title} ${b.l.hook} ${b.l.why}` : '';
+const textOf = b => b.s ? `${b.s.fact} ${b.s.q} ${(b.s.options || []).join(' ')}` : b.c ? `${b.c.front} ${b.c.back}` : b.e ? `${b.e.title || ''} ${b.e.text || ''}` : b.a ? `${b.a.title || ''} ${cleanText(b.a)}` : b.n ? `${b.n.title || ''} ${b.n.body || ''}` : b.l ? `${b.l.title} ${b.l.hook} ${b.l.why}` : b.k ? kindText(b) : '';
 const estSecs = b => b.type === 'video' ? (b.v?.mins || 4) * 60 : ['wiki', 'story', 'gstory', 'paper', 'case', 'long'].includes(b.type) ? 120 : Math.round(textOf(b).split(/\s+/).length / 3.3);
 const MOOD_OK = {
-  quick: b => ['spark', 'card', 'moment', 'otd'].includes(b.type) || (b.type === 'article' && b.a?.kind === 'Word of the day') || (b.type === 'video' && b.v?.mins > 0 && b.v.mins <= 5),
-  deep: b => ['story', 'gstory', 'paper', 'case', 'wiki', 'long'].includes(b.type) || (b.type === 'article' && (b.a?.kind === 'Featured article' || cleanText(b.a).length > 900)),
-  play: b => b.type === 'spark' || b.type === 'toy' || b.type === 'pin',
+  quick: b => ['spark', 'card', 'moment', 'otd', 'myth', 'why', 'quake'].includes(b.type) || (b.type === 'article' && b.a?.kind === 'Word of the day') || (b.type === 'video' && b.v?.mins > 0 && b.v.mins <= 5),
+  deep: b => ['story', 'gstory', 'paper', 'case', 'wiki', 'long', 'chart'].includes(b.type) || (b.type === 'article' && (b.a?.kind === 'Featured article' || cleanText(b.a).length > 900)),
+  play: b => ['spark', 'toy', 'pin', 'myth', 'place', 'chart', 'quake'].includes(b.type),
 };
 const byMood = b => !mood || MOOD_OK[mood]?.(b) !== false;
 const PINS = [{ type: 'pin', id: 'pin:daily', field: 'math' }, { type: 'pin', id: 'pin:gym', field: 'math' }];
@@ -123,8 +123,8 @@ function forgotBit(id) { store.update(s => { const b = s.bitState?.[id]; if (b) 
 let poolP = null;
 async function buildPool() {
   const json = path => fetch(path).then(r => r.ok ? r.json() : []).catch(() => []);
-  const [sparks, tracks, papers, cases, toys, tl, feed, stories, shorts, wiki, sources, longs] = await Promise.all([
-    C.sparks(), C.tracks(), C.papers(), C.investigations(), C.playground(), C.timeline(), C.feed(), C.stories(), C.shorts(), C.wiki(), json('data/rss.json'), json('data/longreads.json')]);
+  const [sparks, tracks, papers, cases, toys, tl, feed, stories, shorts, wiki, sources, longs, kinds] = await Promise.all([
+    C.sparks(), C.tracks(), C.papers(), C.investigations(), C.playground(), C.timeline(), C.feed(), C.stories(), C.shorts(), C.wiki(), json('data/rss.json'), json('data/longreads.json'), C.kinds ? C.kinds() : []]);
   const about = new Map((sources || []).map(x => [x.title, x.about]));
   const out = [];
   const vids = new Set();
@@ -150,6 +150,8 @@ async function buildPool() {
     (await Wm.rankedVideos()).slice(0, 60).forEach(v => addVideo({ yt: v.yt, title: v.honest || v.title, by: v.by, mins: v.mins, about: v.about || '', why: v.learn?.[0] || '' }, FIELDS[v.field] ? v.field : 'ideas', v.mine ? 'Your channel' : 'Picked for you'));
   } catch { }
   (longs || []).forEach(l => l?.id && l.url && out.push({ type: 'long', id: 'lr:' + l.id, field: FIELDS[l.field] ? l.field : 'ideas', l }));
+  // Hand-made reveal cards: Myth or fact?, Why does...?, Where in the world?, Chart of the day (data/kinds/).
+  (kinds || []).forEach(k => KIND_PREFIX[k.kind] && k.id && out.push({ type: k.kind, id: KIND_PREFIX[k.kind] + k.id, field: FIELDS[k.field] ? k.field : 'ideas', k }));
   const flagged = new Set(JSON.parse(localStorage.getItem('pp.flagged') || '[]'));
   ((typeof C.generated === 'function' ? await C.generated() : []) || []).forEach(g => { const id = 'gn:' + g.id; if (flagged.has(id)) return; if (g.type === 'gcase') { if (g.c) out.push({ type: 'case', id, field: g.field, x: { ...g.c, id: 'ai-' + g.id } }); return; } out.push({ type: g.type, id, field: g.field, s: g.s, n: g.n, x: g.x }); });
   return out;
@@ -220,7 +222,7 @@ async function wikiToday() {
 const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['long', 'book-2', 'Long reads'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
 const PRIMARY = ['for', 'fresh', 'review', 'saved'], MORE = ['long', 'watch', 'read', 'images', 'words', 'stories', 'ai'];
 const M = Object.fromEntries(MODES.map(m => [m[0], m]));
-const TYPES = { fresh: ['article'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card'], stories: ['story'] };
+const TYPES = { fresh: ['article'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card', 'myth', 'why', 'place', 'chart', 'quake'], stories: ['story'] };
 // Fresh is split into topic sections; the choice is remembered for the session.
 const FRESH_GROUPS = [['all', 'All'], ['today', 'Today'], ['wiki', 'Wikipedia today'], ['tech', 'Tech & AI'], ['science', 'Science & space'], ['money', 'Money & world'], ['culture', 'Ideas & culture']];
 let freshSub = sessionStorage.getItem('pp.freshSub') || 'all';
@@ -299,7 +301,7 @@ function arrange(all, mode) {
   return out;
 }
 function weave(items) {
-  const weights = { spark: 4, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1 };
+  const weights = { spark: 4, story: 3, video: 3, wiki: 3, card: 2, moment: 1, otd: 2, article: 2, paper: 1, case: 1, toy: 1, myth: 2, why: 2, place: 2, chart: 1, quake: 1 };
   const q = {};
   for (const b of shuffle(items)) (q[kindOf(b)] ||= []).push(b);
   const bag = Object.entries(weights).flatMap(([k, n]) => Array(n).fill(k));
@@ -316,7 +318,7 @@ function weave(items) {
 export async function bitsView(root, modeArg) {
   root.classList.add('bits-view');
   let mode = modeArg || sessionStorage.getItem('pp.bitsMode') || 'for';
-  const all = (await Promise.all([pool(), onThisDay(), wikiToday()])).flat();
+  const all = (await Promise.all([pool(), onThisDay(), wikiToday(), planetNow()])).flat();
   const byId = new Map(all.map(b => [b.id, b]));
   const chips = h('div', { class: 'bits-modes', role: 'tablist', 'aria-label': 'Bits tabs' });
   const stats = h('div', { class: 'muted tiny bits-stats' });
@@ -1166,6 +1168,7 @@ function render(b, onDone) {
       h('a', { class: 'btn primary', href: `#/case/${b.x.id}` }, icon('search'), store.isDone('inv:' + b.x.id) ? 'Revisit the case' : 'Can you solve it?')); break;
     case 'toy': el = shell(b, 'Toy', 'hand-click', onDone, h('p', { class: 'bit-big' }, b.t.title), h('p', { html: md(b.t.hook) }), h('a', { class: 'btn primary', href: `#/toy/${b.t.id}` }, icon('player-play'), 'Play')); break;
     case 'story': el = storyBit(b, onDone); break;
+    case 'myth': case 'why': case 'place': case 'chart': case 'quake': el = revealBit(b, onDone); break;
     case 'gstory': el = storyBit({ ...b, x: b.x }, onDone, true); break;
     case 'video': {
       const poster = h('button', { class: 'video-poster bit-video', 'aria-label': 'Play ' + b.v.title, onclick: async () => {
@@ -1201,7 +1204,7 @@ function storyBit(b, onDone, ai) {
   let x0 = null;
   slideBox.addEventListener('pointerdown', e => { x0 = e.clientX; });
   slideBox.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); else go(1); });
-  const el = shell(b, x.kind === 'Investigation' ? 'Investigation' : 'Story', x.kind === 'Investigation' ? 'fingerprint' : 'slideshow', onDone,
+  const el = shell(b, x.kind === 'Investigation' ? 'Investigation' : x.kind === 'Object story' ? 'Object story' : 'Story', x.kind === 'Investigation' ? 'fingerprint' : x.kind === 'Object story' ? 'box' : 'slideshow', onDone,
     h('p', { class: 'muted small' }, x.date), h('p', { class: 'bit-big' }, x.title), h('p', { class: 'small', html: md(x.hook) }),
     // Read aloud reads the whole story, not just the slide on screen: a copy of every slide that only it sees.
     h('div', { class: 'ra-only', 'aria-hidden': 'true' }, ...x.slides.map(sl => [h('h3', {}, sl.h), h('p', { html: md(sl.text) })]), x.why ? h('p', { html: md(x.why) }) : null),
@@ -1224,12 +1227,87 @@ function wikiSummary(t) {
   return p;
 }
 
+// ---------- Reveal cards: Myth or fact?, Why does...?, Where in the world?, Chart of the day, The planet right now ----------
+// One shape for all of them, used by Bits (revealBit) and Reels (revealCard): a prompt, an optional picture,
+// a question (or a "think first" pause), then the reveal with its source.
+const KIND_PREFIX = { myth: 'my:', why: 'wy:', place: 'pl:', chart: 'ch:' };
+const kindText = b => { const k = b.k || {}; return [k.claim, k.q, k.think, ...(k.clues || []), ...(k.story || []), ...(k.a || []), ...(k.reveal || []), k.why, k.title].filter(Boolean).join(' '); };
+const fmtNum = v => v >= 1e9 ? `${+(v / 1e9).toPrecision(3)} billion` : v >= 1e6 ? `${+(v / 1e6).toPrecision(3)} million` : v.toLocaleString();
+function revealOf(b) {
+  const k = b.k || {};
+  if (b.type === 'myth') return { label: 'Myth or fact?', icon: 'scale', title: k.claim, q: 'Myth or fact?', options: ['Myth', 'Fact'], answer: k.verdict === 'fact' ? 1 : 0,
+    why: [`**${k.verdict === 'fact' ? 'Fact' : 'Myth'}.** ${k.story?.[0] || ''}`, ...(k.story || []).slice(1)], source: k.source };
+  if (b.type === 'why') return { label: 'Why does...?', icon: 'bulb', title: k.q, lead: k.think ? [`*Think first:* ${k.think}`] : [], cta: 'Show the answer', why: k.a || [], source: k.source };
+  if (b.type === 'place') return { label: 'Where in the world?', icon: 'map-pin', title: 'Where in the world?', lead: k.clues || [], list: true, q: 'Which country is it?', options: k.options, answer: k.answer,
+    why: [`It's **${k.name}**.`, ...(k.reveal || [])], pic: k.iso ? { src: `https://flagcdn.com/w320/${k.iso}.png`, alt: `Flag of ${k.name}` } : null, source: k.source };
+  if (b.type === 'chart') return { label: 'Chart of the day', icon: 'chart-line', title: k.title, visual: () => chartNode(k), q: k.q, options: k.options, answer: k.answer, why: [k.why], source: k.source };
+  if (b.type === 'quake') return { label: 'The planet right now', icon: 'world', title: 'Earthquakes in the last 24 hours', lead: ['Seismometers around the world record every tremor. How many earthquakes did they log in the last 24 hours?'],
+    q: 'Your guess?', options: k.options, answer: k.answer, why: k.why, source: { title: 'USGS: live earthquake map', url: 'https://earthquake.usgs.gov/earthquakes/map/' } };
+  return { label: 'Bit', icon: 'point', why: [] };
+}
+// A small line chart. The line stops at the cut until reveal() draws the rest.
+function chartNode(k) {
+  const P = k.points || [], W = 320, H = 170, L = 8, R = 8, T = 22, B = 22;
+  const x0 = P[0][0], x1 = P[P.length - 1][0], tv = v => k.log ? Math.log10(v) : v;
+  const lo = k.log ? Math.floor(tv(Math.min(...P.map(p => p[1])))) : 0, hi = Math.max(...P.map(p => tv(p[1]))) * (k.log ? 1.04 : 1.1);
+  const X = y => L + (y - x0) / (x1 - x0) * (W - L - R), Y = v => T + (1 - (tv(v) - lo) / (hi - lo)) * (H - T - B);
+  const cut = Math.min(k.cut ?? P.length - 1, P.length - 1), pts = a => a.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ');
+  const dot = (p, cls) => `<circle class="${cls}" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.2"/>`;
+  const lbl = (p, cls, anchor) => `<text class="${cls}" x="${X(p[0]).toFixed(1)}" y="${(Y(p[1]) - 8).toFixed(1)}" text-anchor="${anchor}">${fmtNum(p[1])}</text>`;
+  const el = h('div', { class: 'kx-chart', role: 'img', 'aria-label': `Line chart: ${k.title}, in ${k.unit}` });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+    <line class="kx-axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/>
+    <rect class="kx-fog" x="${X(P[cut][0]).toFixed(1)}" y="${T - 14}" width="${(W - R - X(P[cut][0])).toFixed(1)}" height="${H - T - B + 14}"/>
+    <text class="kx-qmark" x="${((X(P[cut][0]) + W - R) / 2).toFixed(1)}" y="${(H / 2 + 8).toFixed(1)}" text-anchor="middle">?</text>
+    <polyline class="kx-line" points="${pts(P.slice(0, cut + 1))}"/>
+    <polyline class="kx-line kx-rest" points="${pts(P.slice(cut))}"/>
+    ${P.slice(0, cut + 1).map(p => dot(p, 'kx-dot')).join('')}${P.slice(cut + 1).map(p => dot(p, 'kx-dot kx-rest')).join('')}
+    ${lbl(P[cut], 'kx-val', cut ? 'middle' : 'start')}${lbl(P[P.length - 1], 'kx-val kx-rest', 'end')}
+    <text class="kx-yr" x="${L}" y="${H - 6}">${x0}</text><text class="kx-yr" x="${X(P[cut][0]).toFixed(1)}" y="${H - 6}" text-anchor="middle">${P[cut][0]}</text><text class="kx-yr kx-rest" x="${W - R}" y="${H - 6}" text-anchor="end">${x1}</text>
+  </svg><p class="muted tiny kx-unit">${k.unit}${k.log ? ' (each step up is ten times more)' : ''}</p>`;
+  el.reveal = () => el.classList.add('shown');
+  return el;
+}
+// The planet right now: the last 24 hours of earthquakes from the US Geological Survey's live feed (free, no key).
+async function planetNow() {
+  const d = new Date(), day = d.toISOString().slice(0, 10), key = `pp.quake.${day}T${d.getUTCHours()}`;
+  try {
+    let q = JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (!q) {
+      const j = await (await fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson')).json();
+      const fs = (j.features || []).filter(f => f?.properties && typeof f.properties.mag === 'number');
+      if (fs.length < 5) return [];
+      const big = fs.reduce((a, f) => f.properties.mag > a.properties.mag ? f : a);
+      q = { count: fs.length, m45: fs.filter(f => f.properties.mag >= 4.5).length, mag: big.properties.mag, place: big.properties.place || 'an unnamed place', felt: big.properties.felt || 0 };
+      try { sessionStorage.setItem(key, JSON.stringify(q)); } catch { }
+    }
+    const round = n => n < 100 ? Math.max(5, Math.round(n / 5) * 5) : n < 1000 ? Math.round(n / 10) * 10 : Math.round(n / 100) * 100;
+    const opts = [round(q.count / 8), round(q.count), round(q.count * 6)], at = new Date(day).getUTCDate() % 3;
+    const order = [[0, 1, 2], [1, 0, 2], [0, 2, 1]][at].map(i => opts[i]);
+    return [{ type: 'quake', id: 'qk:' + day, field: 'physics', k: { options: order.map(n => `About ${n.toLocaleString()}`), answer: order.indexOf(opts[1]),
+      why: [`**${q.count.toLocaleString()} earthquakes** were recorded in the last 24 hours. ${q.m45 ? `${q.m45} of them reached magnitude 4.5 or more, strong enough to be felt widely.` : 'None reached magnitude 4.5, a quiet day.'}`,
+        `The biggest was magnitude ${q.mag.toFixed(1)}, ${/^\d/.test(q.place) ? '' : 'near '}${q.place}${q.felt ? `, and ${q.felt.toLocaleString()} people reported feeling it` : ''}.`,
+        'Most are tiny tremors only instruments notice. They cluster where tectonic plates grind past each other, like the Pacific Ring of Fire. Each step up in magnitude means about 32 times more energy released.'] } }];
+  } catch { return []; }
+}
+function revealBit(b, onDone) {
+  const r = revealOf(b); let el;
+  const vis = r.visual?.(), pic = r.pic ? h('img', { class: 'kx-flag', src: r.pic.src, alt: r.pic.alt, loading: 'lazy' }) : null;
+  const after = h('div', { class: 'kx-after', hidden: true }, pic, ...r.why.filter(Boolean).map(t => h('p', { class: 'small', html: md(t) })),
+    r.source?.url ? h('a', { class: 'small', href: r.source.url, target: '_blank', rel: 'noopener' }, icon('external-link'), ' ', r.source.title || 'Source') : null);
+  const show = () => { if (!after.hidden) return; vis?.reveal?.(); after.hidden = false; el._finish(); };
+  const lead = r.lead?.length ? (r.list ? h('ol', { class: 'kx-clues' }, r.lead.map(t => h('li', { html: md(t) }))) : r.lead.map(t => h('p', { class: 'small muted', html: md(t) }))) : null;
+  const ask = r.options ? quiz(r.q, r.options, r.answer, '', show) : [h('button', { class: 'btn primary', onclick: e => { e.currentTarget.remove(); sfx.tap(); show(); } }, icon('bulb'), r.cta || 'Show the answer')];
+  el = shell(b, r.label, r.icon, onDone, r.title ? h('p', { class: 'bit-big' }, r.title) : null, lead, vis, ...ask, after);
+  return el;
+}
+
 // ---------- Shared with Reels (#/reels): same pool, schedule, saves, topics and mood ----------
 export const bitsPool = () => pool();
-export const extras = async () => (await Promise.all([onThisDay(), wikiToday()])).flat();
+export const extras = async () => (await Promise.all([onThisDay(), wikiToday(), planetNow()])).flat();
 export function setSharedTopics(arr) { topics = new Set((arr || []).filter(f => FIELDS[f])); }
 export const getMood = () => mood;
 export function setSharedMood(m) { mood = m || ''; m ? sessionStorage.setItem('pp.mood', m) : sessionStorage.removeItem('pp.mood'); musicMood(); }
 export const topicOk = b => byTopic(b);
 export const moodOk = b => byMood(b);
-export { wordParts, wordNodes, arrange, stateOf, isDue, noteSeen, forgotBit, render, wikiSummary, randomVideos, cleanText, estSecs, goalOf, celebrate, openReader, cardSheet, PINS };
+export { revealOf, chartNode, wordParts, wordNodes, arrange, stateOf, isDue, noteSeen, forgotBit, render, wikiSummary, randomVideos, cleanText, estSecs, goalOf, celebrate, openReader, cardSheet, PINS };
