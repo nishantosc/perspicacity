@@ -1,0 +1,616 @@
+{
+ "date": "2026-12-10",
+ "bits": [
+  {
+   "id": "2026-12-10-01301-0",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Frank Rosenblatt's 1958 Perceptron machine could recognize simple shapes, sparking a breathless New York Times headline that the Navy was building an electronic computer that 'the Navy expects will be able to walk, talk, see, write, reproduce and be conscious of its existence.'",
+    "q": "What brought an abrupt end to the massive early hype surrounding the Perceptron?",
+    "options": [
+     "A lack of electricity in research labs",
+     "A mathematical proof showing it couldn't solve simple non-linear problems like XOR",
+     "The invention of the internet"
+    ],
+    "answer": 1,
+    "why": "In 1969, Marvin Minsky and Seymour Papert published a book proving single-layer perceptrons could not compute basic functions like XOR, freezing funding and research for a decade."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-1",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Deep blue s 1997 chess victory over Garry Kasparov relied heavily on brute-force search, evaluating up to 200 million positions per second rather than human-like intuition.",
+    "q": "Which specialized hardware component allowed Deep Blue to calculate chess moves at such staggering speeds?",
+    "options": [
+     "Quantum processors",
+     "Custom VLSI chess chips",
+     "Cloud-based neural networks"
+    ],
+    "answer": 1,
+    "why": "IBM built custom Very Large Scale Integration (VLSI) chips dedicated entirely to evaluating chess positions in hardware."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-2",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The astronomical parameters of modern AI",
+    "body": "Modern large language models operate with hundreds of billions, or even trillions, of parameters. These parameters are simply numerical weights that scale inputs as they flow through layers of matrix multiplication.\n\nTo visualize the scale, if every parameter in a 100-billion-parameter model were represented by a single grain of sand, you would have enough sand to fill an Olympic-sized swimming pool several times over."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-3",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Arthur Samuel created a checkers-playing program in 1959 on an IBM 704 that learned by playing against itself thousands of times, eventually beating its own creator.",
+    "q": "Which widely adopted term did Arthur Samuel officially coin while describing his checkers program?",
+    "options": [
+     "Artificial Intelligence",
+     "Machine Learning",
+     "Deep Learning"
+    ],
+    "answer": 1,
+    "why": "Samuel coined the term 'machine learning' in 1959 to describe computers getting programmed to learn from experience without being explicitly reprogrammed."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-4",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The ELIZA effect",
+    "body": "In the mid-1960s, Joseph Weizenbaum created ELIZA, a primitive program that simulated a Rogerian psychotherapist by reflecting users' statements back to them as questions.\n\nWeizenbaum was horrified to discover that people quickly grew emotionally attached to the text-based bot, sharing deep secrets and treating strings of pattern-matching code as a confidant. This proved that humans are evolutionarily wired to project empathy and consciousness onto simple conversational loops."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-5",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "In 2012, an unsupervised deep neural network developed by Google watched 10 million YouTube video thumbnails and spontaneously learned to identify cats without ever being told what a cat was.",
+    "q": "What crucial feature did the network extract entirely on its own from the pixel data?",
+    "options": [
+     "The concept of feline facial structures",
+     "English grammar rules",
+     "Human speech patterns"
+    ],
+    "answer": 0,
+    "why": "Without labels, the system autonomously formed high-level feature detectors specifically responsive to human faces and cat faces."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-6",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Backpropagation and the chain rule",
+    "body": "Training a neural network is essentially a massive optimization puzzle. A forward pass calculates an error, and backpropagation works backward through the layers to assign blame to individual weights.\n\nThis reverse journey relies on calculus—specifically the chain rule—to calculate partial derivatives. It tells the algorithm precisely how much to tweak every single weight in the network to reduce the final error."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-7",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Are neural networks actually modeled on the human brain?",
+    "body": "Popular science often compares artificial neural networks to biological brains, but the analogy is largely superficial. While both use interconnected nodes, biological neurons communicate via complex chemical neurotransmitters, variable firing rates, and dynamic physical structures.\n\nArtificial neurons are merely simplified mathematical functions passing floating-point numbers through static matrix multiplications. They borrow terminology from biology, but their underlying mechanics are pure linear algebra."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-8",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "If you shuffle a standard deck of 52 cards thoroughly, you almost certainly produce an arrangement of cards that has never existed before in human history.",
+    "q": "Roughly how many possible ways are there to arrange a standard deck of 52 cards?",
+    "options": [
+     "8 million",
+     "1.3 trillion",
+     "8.06 × 10^67"
+    ],
+    "answer": 2,
+    "why": "52 factorial (52!) is an unimaginably huge number—roughly 8 followed by 67 zeros, vastly outnumbering all seconds since the Big Bang."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-9",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'geometry' comes from",
+    "body": "Long before textbooks and protractors, geometry was born out of muddy necessity along the Nile River. The ancient Greek root words *ge* meaning 'earth' and *metron* meaning 'measurement' combined to literally describe land surveying.\n\nEvery year, annual floods erased property boundaries across Egyptian farm fields. Local mathematicians used basic spatial ratios to redraw the lines, turning practical ditch-digging into the elegant science of shapes we study today."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-10",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "In any room of just 23 people, there is a greater than 50 percent chance that at least two people share the exact same birthday.",
+    "q": "How many unique pairs of people must be compared to check for shared birthdays in a group of 23?",
+    "options": [
+     "23",
+     "253",
+     "529"
+    ],
+    "answer": 1,
+    "why": "While 253 pairs sounds like a lot, it is our flawed intuition about combinations—rather than linear odds—that tricks us into underestimating the probability."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-11",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The terrifying weight of a googolplex",
+    "body": "A 'googol' is a 1 followed by 100 zeros, a number famously named by the nine-year-old nephew of mathematician Edward Kasner. While immense, a googol can at least be written down on paper if you use a very small font.\n\nBy contrast, a 'googolplex' is a 1 followed by a googol of zeros. Physicists point out that it is physically impossible to write out every zero of a googolplex in our universe, because you would run out of matter to make the ink and paper long before you finished."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-12",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "Augustus De Morgan proposed a famous mathematical riddle in 1850 stating that his age was equal to the square root of the year he was born.",
+    "q": "If De Morgan was born in 1806, what year did he turn 43?",
+    "options": [
+     "1849",
+     "1855",
+     "1861"
+    ],
+    "answer": 0,
+    "why": "1806 plus 43 equals 1849, and 43 squared is indeed 1849, making his birth-year math check out perfectly."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-13",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Zero wasn't always a number",
+    "body": "We take zero for granted as a placeholder and a numerical value, but ancient mathematicians viewed it with intense suspicion. For centuries, thinkers treated zero merely as a punctuation mark between numbers rather than a mathematical quantity in its own right.\n\nAncient Greek philosophers wrestled with the void because it skirted too close to nothingness and infinity. It took centuries of trade, navigation, and the brilliant contributions of Indian mathematicians like Brahmagupta to finally elevate zero to a fully fledged number."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-14",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "The golden ratio, approximately 1.618, appears frequently in natural spirals, yet many popular claims about its use in ancient architecture are exaggerated.",
+    "q": "Which famous sequence of numbers converges directly on the golden ratio as the numbers get larger?",
+    "options": [
+     "Prime numbers",
+     "Fibonacci numbers",
+     "Triangle numbers"
+    ],
+    "answer": 1,
+    "why": "If you divide any Fibonacci number by the one immediately preceding it, the ratio oscillates closer and closer to 1.618033..."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-15",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if circles had square edges?",
+    "body": "If you measure distance using grid lines instead of standard straight-line Euclidean geometry—known to mathematicians as taxicab geometry—the fundamental rules of shapes break down in delightful ways.\n\nUnder taxicab rules, the distance between two points is calculated by how many blocks east, west, north, or south you must travel. In this bizarre urban landscape, a circle drawn with a constant radius from a central point suddenly transforms into a perfect square resting on its corner."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-16",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "The Königsberg bridge problem asked citizens to walk through the Prussian city crossing every single one of its seven bridges exactly once.",
+    "q": "Who solved this historical puzzle by inventing graph theory and proving the walk was impossible?",
+    "options": [
+     "Isaac Newton",
+     "Leonhard Euler",
+     "Carl Friedrich Gauss"
+    ],
+    "answer": 1,
+    "why": "In 1736, Euler proved that successful walks require an even number of paths connected to each landmass, laying the groundwork for network topology."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-17",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The napkin that saved a fortune",
+    "body": "In 1941, a brilliant young mathematician named Stanislaw Ulam found himself sitting in a Scottish Café in Lwów, Poland, deep in conversation with his colleagues about card games and probability.\n\nLacking paper, Ulam and his peers scribbled complex mathematical calculations directly onto the marble-topped table and paper napkins. Those casual café doodles ultimately helped launch the Monte Carlo method, a vital computational technique still used today to model everything from quantum physics to financial markets."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-18",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "During the 17th-century Dutch tulip mania, a single rare bulb could cost as much as a luxurious Amsterdam canal house.",
+    "q": "What was the name of the most coveted tulip variety during this speculative bubble?",
+    "options": [
+     "Semper Augustus",
+     "Royal Dutch",
+     "Golden Crown"
+    ],
+    "answer": 0,
+    "why": "The Semper Augustus bulb fetched astronomical sums before the market crashed in 1637, ruining many eager speculators."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-19",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "In 1946, Hungarian hyperinflation reached such absurd heights that the total value of all banknotes in circulation equaled less than one US tenth of a cent.",
+    "q": "What was the name of the high-denomination currency unit introduced in Hungary to combat this crisis?",
+    "options": [
+     "Forint",
+     "Pengő",
+     "Krona"
+    ],
+    "answer": 0,
+    "why": "The government introduced the Forint in July 1946, completely wiping out the old Pengő currency after printing notes as large as one hundred quintillion."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-20",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The truth about credit scores",
+    "body": "Many people believe that carrying a small balance on your credit card helps build your credit score faster because it shows you use the card. In reality, this is an expensive myth that only results in paying unnecessary interest charges.\n\nCredit scoring models simply want to see that you use credit responsibly and pay your bill in full every month. Carrying a balance does not improve your score any faster than paying the complete statement balance before the due date."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-21",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "The term 'blue chip' for high-value stocks was borrowed directly from the game of poker, where blue chips traditionally held the highest monetary value.",
+    "q": "In what decade did financial writers first start regularly using the term 'blue chip' for stocks?",
+    "options": [
+     "1870s",
+     "1920s",
+     "1950s"
+    ],
+    "answer": 1,
+    "why": "Trading desks and journalists adopted the poker slang in the 1920s to describe reliable, high-priced shares of well-established companies."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-22",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The staggering cost of the 1980 US penny redesign",
+    "body": "Copper prices spiked so high in the early 1980s that the US Mint was spending more than one cent to manufacture a single one-cent coin. To fix this, the government changed the coin's composition.\n\nIn 1982, the Mint switched from solid copper to a core of 99.2 percent zinc coated with a very thin exterior layer of copper. This clever switch instantly slashed the manufacturing cost, saving taxpayers millions of dollars every single year."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-23",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "The world's first national paper currency was issued in China during the Song dynasty in the 11th century to solve the problem of carrying heavy iron coins.",
+    "q": "What was the name of these pioneering paper notes?",
+    "options": [
+     "Jiaozi",
+     "Yuan",
+     "Ming"
+    ],
+    "answer": 0,
+    "why": "Known as 'jiaozi', these paper certificates allowed merchants to trade heavy coin strings for lightweight paper receipts, revolutionizing early commerce."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-24",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The king who accidentally created a gold standard",
+    "body": "In 1717, Sir Isaac Newton was serving as Master of the Royal Mint in England. Tasked with fixing a chaotic monetary system, he mistakenly overvalued gold relative to silver in the exchange rate.\n\nThis simple mathematical miscalculation caused merchants to stop using silver coins entirely and hoard gold instead. Newton's clerical error accidentally locked Great Britain onto a de facto gold standard for the next two centuries."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-25",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How compound interest actually builds wealth",
+    "body": "Compound interest is often called the eighth wonder of the world because it generates earnings on both your initial principal and the accumulated interest from previous periods. Over long stretches of time, this creates a snowball effect.\n\nIf you invest early, the growth curve starts out flat and nearly invisible for years. Eventually, the exponential curve bends sharply upward, meaning the vast majority of your total long-term wealth is generated in the final stages of the investment timeline."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-26",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if you never claimed your old savings bonds?",
+    "body": "Billions of dollars in old US savings bonds have stopped earning interest yet remain completely unredeemed in drawers and safety deposit boxes across America. Many owners simply forgot about them.\n\nUnlike physical cash, paper savings bonds do not technically expire, but once they reach final maturity, keeping them longer yields zero financial return. State treasuries and the US Treasury hold billions in these unclaimed funds, waiting for rightful owners to file a recovery claim."
+   }
+  },
+  {
+   "id": "2026-12-10-01301-27",
+   "field": "hardware",
+   "type": "gstory",
+   "x": {
+    "kind": "Story",
+    "title": "The First Microprocessor: How the 4004 Was Born",
+    "date": "November 1971",
+    "hook": "Intel set out to build a custom chip set for a Japanese calculator, but instead accidentally invented the brain of the personal computer revolution.",
+    "slides": [
+     {
+      "h": "The Calculator Crunch",
+      "text": "In 1969, Japanese calculator maker Busicom asked startup Intel to design a custom set of 12 integrated circuits for a new high-end desktop printing calculator. Designing a dozen separate chips was expensive, slow, and needlessly complex for a single device."
+     },
+     {
+      "h": "A Radical Simplification",
+      "text": "Intel engineer Federico Faggin and his team realized there had to be a better way. Instead of dozens of hardwired custom circuits, why not build one single, programmable chip that could fetch instructions from external memory and perform different tasks on demand?"
+     },
+     {
+      "h": "Silicon Alchemy",
+      "text": "Faggin led the physical design using a breakthrough silicon-gate technology he had previously developed at Fairchild. Shrinking microscopic transistors onto a tiny piece of silicon required astonishing precision, working by hand under microscopes."
+     },
+     {
+      "h": "Birth of the 4004",
+      "text": "Released in November 1971, the Intel 4004 packed 2,300 transistors onto a silicon chip no bigger than a fingernail. It operated at 740 kilohertz, roughly matching the raw computing power of the ENIAC room-filling computer built 25 years earlier."
+     },
+     {
+      "h": "Buying Back the Future",
+      "text": "Intel shrewdly bought back the patent rights from cash-strapped Busicom for a mere $60,000, retaining the right to sell the chip to others. This single business gamble transformed Intel from a memory chip maker into the undisputed king of microprocessors."
+     }
+    ],
+    "why": "This accidental shift from custom logic to a general-purpose programmable processor laid the foundational hardware architecture for the entire modern digital world.",
+    "q": "What was Intel originally trying to build when they designed the 4004?",
+    "options": [
+     "A custom chip set for a desktop calculator",
+     "A central processor for the US military",
+     "A low-cost memory chip for mainframe computers"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "2026-12-10-01301-28",
+   "field": "mind",
+   "type": "gstory",
+   "x": {
+    "kind": "Investigation",
+    "title": "The Bystander Apathetic Myth: The Kitty Genovese Mystery",
+    "date": "March 1964",
+    "hook": "For decades, textbooks blamed the brutal murder of a young New York woman on the cold apathy of her neighbors, but the real story was far more complex.",
+    "slides": [
+     {
+      "h": "The Shocking Headline",
+      "text": "On March 13, 1964, 28-year-old Catherine 'Kitty' Genovese was stalked and stabbed outside her apartment building in Kew Gardens, Queens. Two weeks later, The New York Times published a sensational front-page story claiming 38 respectable witnesses watched from their windows and did nothing for over half an hour."
+     },
+     {
+      "h": "Birth of a Psychological Theory",
+      "text": "The chilling narrative sparked an international outcry about urban alienation and inspired social psychologists Bibb Latané and John Darley to investigate. They conducted famous laboratory experiments proving the 'bystander effect': the more people present during an emergency, the less likely anyone is to help."
+     },
+     {
+      "h": "Unearthing the Archives",
+      "text": "Decades later, journalists and historians re-examined police records, trial transcripts, and eyewitness accounts. They discovered that the iconic New York Times article had dramatically exaggerated the facts, fueled by a sensationalist police commissioner and a careless reporter."
+     },
+     {
+      "h": "The Missing Context",
+      "text": "In reality, it was the middle of the night, most people were asleep, and the attacks occurred in two separate locations out of direct line of sight. Multiple neighbors did actually shout at the attacker, forcing him to flee temporarily, and at least two people called the police."
+     },
+     {
+      "h": "The Root Cause Revealed",
+      "text": "The widespread belief that 38 neighbors passively watched a murder was a media-constructed myth; the root cause of the infamous narrative was journalistic sensationalism and police exaggeration that distorted a chaotic nighttime tragedy into a parable of urban apathy."
+     }
+    ],
+    "why": "Understanding how this myth took root protects us from accepting dramatic psychological tropes without checking historical facts.",
+    "q": "What was the root cause of the famous narrative that 38 neighbors watched Kitty Genovese die without helping?",
+    "options": [
+     "Journalistic sensationalism and police exaggeration of the actual events",
+     "A coordinated cover-up by local authorities to protect the killer",
+     "A fabricated psychological study published in an academic journal"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "2026-12-10-01301-29",
+   "field": "startups",
+   "type": "gcase",
+   "c": {
+    "title": "The DeLorean Motor Company: Cash, Cocaine, and Collapse",
+    "date": "19 October 1982",
+    "field": "startups",
+    "hook": "An iconic gull-winged sports car immortalized by Hollywood survived barely two years before its creator was caught in a desperate $24 million drug sting.",
+    "setting": [
+     "In 1975, former General Motors executive John DeLorean left the corporate giant to build his dream car: the DMC-12, a futuristic, stainless-steel sports car featuring gull-wing doors. Seeking massive subsidies, he struck a deal with the British government to build a sprawling factory in Dunmurry, a troubled suburb of Belfast, Northern Ireland.",
+     "Despite generous funding of around £80 million from the UK government hoping to create jobs, the startup was plagued by manufacturing delays, poor build quality, a weak Peugeot-Renault-Volvo engine, and a sluggish economy. By early 1982, the company was drowning in millions of dollars of debt, with unsold cars piling up in storage yards."
+    ],
+    "timeline": [
+     {
+      "t": "October 1978",
+      "text": "DeLorean announces plans to build his revolutionary sports car, promising thousands of jobs."
+     },
+     {
+      "t": "January 1981",
+      "text": "Production begins in Northern Ireland amid severe engineering and supply chain bottlenecks."
+     },
+     {
+      "t": "February 1982",
+      "text": "With cash reserves evaporating, DeLorean lobbies the British government for a £15 million rescue package, which is denied."
+     },
+     {
+      "t": "19 October 1982",
+      "text": "John DeLorean is arrested by the FBI in a Los Angeles hotel room for attempting to finance a cocaine trafficking deal."
+     }
+    ],
+    "clues": [
+     "The startup burned through tens of millions of government subsidies before mass production even ramped up.",
+     "The flagship product suffered from terrible performance reviews, heavy weight, and a steep retail price of $25,000.",
+     "By late 1982, the company owed millions to creditors and faced imminent liquidation with unsold inventory stacking up.",
+     "Desperate for capital to save his failing enterprise, the founder turned to an illicit, high-stakes scheme proposed by an FBI informant."
+    ],
+    "question": "What led directly to the sudden collapse of the DeLorean Motor Company in late 1982?",
+    "options": [
+     {
+      "text": "The founder was arrested in an FBI cocaine sting after trying to secure financing to save the bankrupt business.",
+      "correct": true,
+      "feedback": "Correct! John DeLorean attempted to traffic 100 kilos of cocaine to raise bailout cash, sealing the company's fate."
+     },
+     {
+      "text": "A hostile takeover by General Motors stripped the startup of its proprietary stainless-steel patents.",
+      "correct": false,
+      "feedback": "GM had no involvement in the company's collapse, which was driven entirely by internal debt and cash burn."
+     },
+     {
+      "text": "The British government seized all factory assets overnight due to widespread labor union strikes in Belfast.",
+      "correct": false,
+      "feedback": "While labor relations were tense, the final blow came from the founder's criminal arrest, not a government asset seizure."
+     },
+     {
+      "text": "A catastrophic design flaw caused the stainless-steel body panels to rust rapidly in wet weather.",
+      "correct": false,
+      "feedback": "Stainless steel does not rust easily; the car's failures were commercial, financial, and managerial."
+     }
+    ],
+    "reveal": [
+     "John DeLorean’s vision of an ethical, high-performance sports car quickly crashed into the harsh realities of automotive manufacturing. The Dunmurry factory was expensive to run, and the DMC-12 proved sluggish, overpriced, and plagued by poor quality control. By 1982, the British government refused to pour any more taxpayer money into the venture, leaving the startup on the brink of bankruptcy.",
+     "In a desperate bid to keep his company afloat, DeLorean took a fateful meeting with James Hoffman, a neighbor who happened to be an FBI informant. Convinced that a successful drug deal could net him the millions needed to clear his debts, DeLorean agreed to finance a 100-kilogram cocaine shipment.",
+     "On October 19, 1982, federal agents raided a Los Angeles hotel room and arrested DeLorean on drug trafficking charges, famously watching him remark, 'Would you like to buy some used cars?' Though DeLorean was later acquitted on grounds of entrapment—arguing the government manufactured the scheme—the damage to his company was absolute. Receivers were appointed, the factory closed, and about 2,500 jobs vanished overnight."
+    ],
+    "lessons": [
+     "Burn rate and vanity projects can quickly outpace actual market demand.",
+     "Relying on government subsidies without a viable path to profitability creates a ticking clock.",
+     "Desperation can drive founders into catastrophic, illegal decisions when a startup fails."
+    ],
+    "impact": "The collapse left £80 million in unpaid British government loans, thousands of unemployed workers, and just about 9,000 DMC-12 cars ever built.",
+    "sources": [
+     {
+      "title": "DeLorean Motor Company - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/DeLorean_Motor_Company"
+     },
+     {
+      "title": "John DeLorean - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/John_DeLorean"
+     }
+    ],
+    "recall": [
+     {
+      "q": "Where was the DeLorean manufacturing plant located?",
+      "options": [
+       "Detroit, USA",
+       "Dunmurry, Northern Ireland",
+       "Dublin, Ireland"
+      ],
+      "answer": 1,
+      "why": "The factory was built in Dunmurry near Belfast, funded largely by the British government."
+     },
+     {
+      "q": "What signature feature did the DMC-12 sports car have?",
+      "options": [
+       "Gull-wing doors",
+       "Sliding glass doors",
+       "Removable hardtop"
+      ],
+      "answer": 0,
+      "why": "The car became famous for its upward-opening gull-wing doors."
+     },
+     {
+      "q": "How did John DeLorean attempt to raise bailout money in late 1982?",
+      "options": [
+       "A public IPO on the London Stock Exchange",
+       "Financing a cocaine trafficking deal",
+       "Selling the company to Ford"
+      ],
+      "answer": 1,
+      "why": "He walked into an FBI sting operation involving a massive drug trade investment."
+     }
+    ],
+    "cards": [
+     {
+      "front": "Why did John DeLorean choose Northern Ireland for his factory?",
+      "back": "To secure massive financial subsidies and grants from the British government."
+     },
+     {
+      "front": "What was the legal outcome of John DeLorean's 1982 drug arrest?",
+      "back": "He was acquitted in 1984 on grounds of government entrapment, but his business career was over."
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-10-01301-30",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Nvidia Files Delayed Report Amid Investigations and Scandal",
+    "body": "Nvidia has finally filed its delayed quarterly financial report, adding 7,000 extra words to its risk disclosures and warning investors of upcoming stock volatility. The company admitted it is currently under investigation by the SEC, multiple state authorities, and the US Departments of Justice and Commerce.\n\nThe federal probes include Nvidia's dealings with Megaspeed, a Singapore-based firm at the center of a scandal involving CEO Jensen Huang and suspicions of smuggling AI chips into China. The filing also addressed the board's controversial decision to reinstate Huang just eleven days after pushing him out, following a personal intervention by President Donald Trump.",
+    "source": {
+     "title": "Futurism",
+     "url": "https://futurism.com/artificial-intelligence/nvidia-forced-disclose-horrifying-reality"
+    }
+   }
+  },
+  {
+   "id": "2026-12-10-01301-31",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Sunflower Raises $4.2M for AI Email App",
+    "body": "Sunflower has secured $4.2 million in seed funding to develop its new artificial intelligence email application. \n\nThe app is designed to create a calmer inbox by personalizing messages, reducing clutter, and assisting users in responding using their own voice.",
+    "source": {
+     "title": "TechCrunch",
+     "url": "https://techcrunch.com/2026/12/10/sunflowers-ai-email-app-is-designed-to-make-your-inbox-a-calmer-place/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-10-01301-32",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Alta Resource Technologies extracts rare earths from e-waste",
+    "body": "Alta Resource Technologies has successfully turned e-waste into high-purity neodymium-praseodymium and dysprosium oxide powders at its Plant 1 in Boulder, Colorado. This semi-commercial extraction process aims to loosen China's grip on critical minerals.\n\nThe recovered materials are used in electric vehicles, wind turbines, and robots to provide horsepower and heat resistance. Backed by new investors including AE Industrial Partners and Salesforce Ventures, the startup has raised at least $33 million.",
+    "source": {
+     "title": "Ars Technica",
+     "url": "https://arstechnica.com/science/2026/12/the-us-needs-rare-earth-minerals-this-startup-has-a-cleaner-way-to-get-them/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-10-01301-33",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Scammers steal women's bodies to create AI goth influencers",
+    "body": "Social media scammers are stealing real women's videos and using AI to alter their faces, transforming them into fake goth influencers on platforms like TikTok and Instagram. Creators like Annika Osterlund have discovered their content misappropriated for personas such as Lily the Goth.\n\nThese fabricated accounts feature names like Gothy Girl Kira and Emo Girl Echo, often falsely claiming to be 19-year-old UCLA students. The accounts fail to include AI disclosures, presenting the manipulated videos as real women while the actual content creators express dismay at having their bodies stolen.",
+    "source": {
+     "title": "Futurism",
+     "url": "https://futurism.com/artificial-intelligence/scammers-stealing-womens-bodies-ai-goth-girl-influencers"
+    }
+   }
+  }
+ ]
+}
