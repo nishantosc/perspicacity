@@ -20,7 +20,7 @@ const YT_KEYS = uniq([process.env.YOUTUBE_API_KEY, process.env.YOUTUBE_API_KEY_2
 const GM_KEYS = uniq([process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_2, process.env.GEMINI_API_KEY_3, process.env.GEMINI_API_KEY_4, ...builtinKeys()]);
 const CATS = ['general', 'career', 'perspicacity', 'fun', 'life', 'conversations'];
 // A second label: what the video is about. Watch shows both as tabs.
-const TOPICS = ['tech', 'science', 'space', 'history', 'money', 'business', 'health', 'mind', 'design', 'society', 'nature'];
+const TOPICS = ['security', 'world', 'investigations', 'defense', 'tech', 'science', 'space', 'history', 'money', 'business', 'health', 'mind', 'design', 'society', 'nature'];
 const FIELDS = readdirSync(join(data, 'tracks')).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJSON = (p, d) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return d; } };
@@ -73,20 +73,24 @@ const known = new Map((prev.items || []).map(v => [v.yt, v]));
 const cand = new Map(); // yt -> { src, field?, about? }
 
 const channels = [];
-for (const f of readdirSync(join(data, 'library')).filter(n => n.endsWith('.json'))) {
+// Library channels are not used for Watch: only the owner's channels (data/channels.json) and strong discoveries.
+if (process.env.VIDEOS_LIBRARY) for (const f of readdirSync(join(data, 'library')).filter(n => n.endsWith('.json'))) {
   const lib = readJSON(join(data, 'library', f), {});
   for (const c of lib.channels || []) if (/^UC[\w-]{22}$/.test(c.channelId || '')) channels.push({ ...c, field: lib.field });
 }
-const extra = readJSON(join(data, 'channels.json'), []); // optional extra channels: [{ channelId, title, field }]
-for (const c of extra) if (/^UC[\w-]{22}$/.test(c.channelId || '')) channels.push(c);
+// Built-in channels the owner picked: [{ channelId, title, field, cat?, topic? }]. More of their uploads, over a longer
+// window, and their category and topic are fixed instead of guessed.
+const extra = readJSON(join(data, 'channels.json'), []);
+const picked = new Map();
+for (const c of extra) if (/^UC[\w-]{22}$/.test(c.channelId || '')) { picked.set(c.channelId, c); const i = channels.findIndex(x => x.channelId === c.channelId); if (i >= 0) channels.splice(i, 1); channels.push({ ...c, pick: true }); }
 
 if (process.env.VIDEOS_FAKE) { console.log(`fake run: ${channels.length} channels, ${trackIds.size} track videos, ${YT_KEYS.length} YouTube keys, ${GM_KEYS.length} Gemini keys`); process.exit(0); }
 
-const since = new Date(Date.now() - 60 * 864e5).toISOString();
+const since = new Date(Date.now() - 60 * 864e5).toISOString(), sincePick = new Date(Date.now() - 540 * 864e5).toISOString();
 for (const c of channels) {
   try {
-    const j = await yt('playlistItems', { part: 'contentDetails', playlistId: 'UU' + c.channelId.slice(2), maxResults: 6 });
-    for (const it of j.items || []) if ((it.contentDetails?.videoPublishedAt || '') > since) cand.set(it.contentDetails.videoId, { src: 'channel', field: c.field, about: c.why || '' });
+    const j = await yt('playlistItems', { part: 'contentDetails', playlistId: 'UU' + c.channelId.slice(2), maxResults: c.pick ? 25 : 6 });
+    for (const it of j.items || []) if ((it.contentDetails?.videoPublishedAt || '') > (c.pick ? sincePick : since)) cand.set(it.contentDetails.videoId, { src: 'channel', field: c.field, about: c.why || '' });
   } catch (e) { if (/used up/.test(e.message)) break; }
 }
 console.log(`channels: ${cand.size} recent uploads from ${channels.length} channels`);
@@ -134,7 +138,7 @@ const keepTag = t => t ? { cat: CATS.includes(t.cat) ? t.cat : 'general', worth:
   topic: TOPICS.includes(t.topic) ? t.topic : '', skip: String(t.skip || ''), evergreen: !!t.evergreen, field: FIELDS.includes(t.field) ? t.field : '', q: t.q?.q && Array.isArray(t.q.options) && t.q.options.length >= 2 ? { q: t.q.q, options: t.q.options.slice(0, 4).map(String), answer: +t.q.answer || 0 } : null } : {};
 // ---------- 4. Tags (reuse yesterday's tags; tag at most TAG_BATCHES new batches a night, saving after each) ----------
 const TAG_BATCHES = +process.env.VIDEOS_TAG_BATCHES || 10;
-const todo = items.filter(v => !known.get(v.yt)?.cat || !known.get(v.yt)?.topic).sort((a, b) => (b.src === 'channel') - (a.src === 'channel') || b.views - a.views);
+const todo = items.filter(v => !known.get(v.yt)?.cat || !known.get(v.yt)?.topic).sort((a, b) => picked.has(b.ch) - picked.has(a.ch) || (b.src === 'channel') - (a.src === 'channel') || b.views - a.views);
 save();
 for (let i = 0; i < Math.min(todo.length, TAG_BATCHES * 30); i += 30) {
   const batch = todo.slice(i, i + 30);
@@ -156,7 +160,7 @@ ${batch.map(v => JSON.stringify({ yt: v.yt, title: v.title, channel: v.by, mins:
   save();
 }
 function save() {
-const out = items.map(({ desc, hint, ...v }) => { const t = keepTag(known.get(v.yt)); return { ...v, ...t, cat: t.cat || hint || 'general', field: v.field || t.field || '' }; });
+const out = items.map(({ desc, hint, ...v }) => { const t = keepTag(known.get(v.yt)), p = picked.get(v.ch); return { ...v, ...t, cat: p?.cat || t.cat || hint || 'general', topic: p?.topic || t.topic || '', field: v.field || t.field || '', ...(p ? { pick: true } : {}) }; });
 // Keep last night's good discoveries for two weeks so the home isn't empty if tonight's run is short.
 const cutoff = Date.now() - 14 * 864e5;
 for (const v of prev.items || []) if (!out.some(x => x.yt === v.yt) && Date.parse(v.seen || v.published) > cutoff && !trackIds.has(v.yt)) out.push(v);

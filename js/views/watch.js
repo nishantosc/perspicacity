@@ -18,9 +18,9 @@ const weekKey = () => { const d = new Date(); d.setUTCDate(d.getUTCDate() - ((d.
 
 export const CATS = { career: ['briefcase', 'Career'], perspicacity: ['bulb', 'Perspicacity'], fun: ['mood-smile', 'Fun'], life: ['heart', 'Interesting lives'], conversations: ['messages', 'Conversations'], general: ['world', 'General'] };
 // What a video is about: tagged nightly, or worked out from its field.
-export const TOPICS = { tech: ['cpu', 'Tech & AI'], science: ['atom', 'Science'], space: ['rocket', 'Space'], history: ['hourglass', 'History'], money: ['coins', 'Money'], business: ['building-store', 'Business'],
+export const TOPICS = { security: ['shield-lock', 'Cybersecurity'], world: ['world-cog', 'How the world works'], investigations: ['search', 'Investigations'], defense: ['shield-half', 'Defense'], tech: ['cpu', 'Tech & AI'], science: ['atom', 'Science'], space: ['rocket', 'Space'], history: ['hourglass', 'History'], money: ['coins', 'Money'], business: ['building-store', 'Business'],
   health: ['heartbeat', 'Health'], mind: ['brain', 'Mind'], design: ['tools', 'Making & design'], society: ['users-group', 'Society'], nature: ['leaf', 'Nature'] };
-const FIELD_TOPIC = { ai: 'tech', security: 'tech', systems: 'tech', cloud: 'tech', hardware: 'tech', robotics: 'tech', physics: 'science', math: 'science', biotech: 'science', energy: 'science',
+const FIELD_TOPIC = { ai: 'tech', security: 'security', systems: 'tech', cloud: 'tech', hardware: 'tech', robotics: 'tech', physics: 'science', math: 'science', biotech: 'science', energy: 'science',
   space: 'space', history: 'history', finance: 'money', money: 'money', econ: 'money', startups: 'business', health: 'health', mind: 'mind', philosophy: 'mind', design: 'design', ideas: 'society' };
 export const topicOf = v => TOPICS[v.topic] ? v.topic : FIELD_TOPIC[v.field] || '';
 const LONG = 20; // minutes: longer videos live in Long watch, not in Bits or Reels
@@ -33,17 +33,19 @@ export function trackIds() {
 }
 let nightlyP = null;
 const nightly = () => nightlyP ||= fetch('data/videos.json').then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }));
-const norm = v => ({ cat: 'general', worth: 6, learn: [], ...v, title: videoTitle(v.title || '', v.by || ''), by: channelName(v.by || '') });
+// Your own channels keep their real titles; the plain rewritten title is only used for new finds.
+const norm = v => { const o = { cat: 'general', worth: 6, learn: [], ...v, title: videoTitle(v.title || '', v.by || ''), by: channelName(v.by || '') }; if (o.pick || o.mine) o.honest = ''; return o; };
 
 // Every video the home can show: nightly picks, the weekly feed, your channels, minus track videos and hidden ones.
 export async function allVideos() {
   const [n, feed, tracks] = await Promise.all([nightly(), C.feed().catch(() => ({ items: [] })), trackIds()]);
   const s = W(), out = new Map();
   const add = v => { if (!v?.yt || out.has(v.yt) || tracks.has(v.yt) || s.hidden.includes(v.yt)) return; out.set(v.yt, norm(v)); };
-  (n.items || []).forEach(add);
+  // Only your channels (data/channels.json and the ones you add) and strong discoveries (tagged, 8+/10, 100K+ views).
   for (const c of s.chans) (c.items || []).forEach(v => add({ ...v, mine: true }));
-  for (const f of feed.items || []) if (f.type !== 'article' && f.id && !videoSkip({ title: f.title, source: f.source, mins: f.mins || 0 }))
-    add({ yt: f.id, title: f.title, by: f.source, mins: f.mins || 0, published: f.published, field: f.field, about: f.about || '', src: 'channel', cat: 'general', worth: 6 });
+  (n.items || []).filter(v => v.pick).forEach(add);
+  (n.items || []).filter(v => !v.pick && v.src === 'discover' && v.honest && v.worth >= 8 && v.views >= 100000).forEach(v => add({ ...v, find: true }));
+  void feed;
   return [...out.values()];
 }
 
@@ -61,22 +63,21 @@ function scorer(s, list) {
   return (v, withWhy) => {
     const ch = v.ch || v.by, gem = v.views && v.likes && v.views < 400000 && v.likes / v.views > 0.035;
     let x = +v.worth || 6;
-    if (!v.honest && !v.mine) x -= 1;                                           // untagged: less sure it's good
+    if (!v.honest && !v.mine && !v.pick) x -= 1;                                           // untagged: less sure it's good
     x += Math.min(3, (chFinish[ch] || 0) * 0.8) - Math.min(3, (s.skipped[v.yt] || 0) * 1.5);
     x += (1 - Math.min(1, (wk[v.cat] || 0) / totalWk * 3)) * 0.8;              // balance across categories
     if (!chSeen.has(ch)) x += s.explore * 2;                                  // novelty
     if (gem) x += 0.8;
     if (mt.has(v.field)) x += 1.5;
     if (v.evergreen) x += 0.5; else if (v.published && Date.now() - Date.parse(v.published) > 21 * 864e5) x -= 1.5;
-    if (v.mine) x += 1.5;
+    if (v.mine) x += 1.5; else if (v.pick) x += 1;
     if (s.lessCh.includes(ch)) x -= 5;
     if (s.lessCat.includes(v.cat)) x -= 3;
     if (v.field && s.known[v.field]) x -= Math.min(2.5, s.known[v.field] * 0.6);
     x += jit(v.yt) * (0.4 + s.explore * 1.2);
     if (!withWhy) return x;
-    const why = v.mine ? ['user-check', 'From a channel you added'] : chFinish[ch] ? ['repeat', `You finish ${v.by}’s videos`]
-      : mt.has(v.field) ? ['target', `In your topics: ${FIELDS[v.field]?.name || v.field}`] : gem ? ['diamond', 'Hidden gem: a small channel people love']
-      : v.worth >= 9 ? ['star', `Rated ${v.worth}/10 for what you gain per minute`] : v.learn?.[0] ? ['bulb', 'You’ll learn: ' + v.learn[0].replace(/^[A-Z](?![A-Z])/, c => c.toLowerCase())] : ['star', `Top in ${(CATS[v.cat] || CATS.general)[1]}`];
+    const fresh = v.published && Date.now() - Date.parse(v.published) < 14 * 864e5;
+    const why = chFinish[ch] >= 2 ? ['repeat', `You finish ${v.by}’s videos`] : fresh && (v.pick || v.mine) ? ['sparkles', 'New this week'] : mt.has(v.field) ? ['target', `In your topics: ${FIELDS[v.field]?.name || v.field}`] : v.find ? ['compass', 'New find, outside your channels'] : null;
     return { x, why };
   };
 }
@@ -224,14 +225,25 @@ function fitBudget(ranked, mins) {
 // Top picks: only tagged, high-value videos; at most 2 per channel and 3 per category, each with its reason.
 async function topPicks(n = 8) {
   const s = W(), list = await allVideos(), sc = scorer(s, list), seenCh = {}, seenCat = {}, out = [];
-  const pool = list.filter(v => !s.done[v.yt] && (v.mine || (v.honest && v.worth >= 7)) && (!v.mins || v.mins <= 45)).map(v => [sc(v, true), v]).sort((a, b) => b[0].x - a[0].x);
+  const pool = list.filter(v => !s.done[v.yt] && (!v.mins || v.mins <= 45)).map(v => [sc(v, true), v]).sort((a, b) => (!!b[1].find === !!a[1].find ? b[0].x - a[0].x : a[1].find ? 1 : -1));
   for (const [r, v] of pool) {
     const ch = v.ch || v.by;
-    if ((seenCh[ch] || 0) >= 2 || (seenCat[v.cat] || 0) >= 3) continue;
+    if ((seenCh[ch] || 0) >= 2) continue;
     seenCh[ch] = (seenCh[ch] || 0) + 1; seenCat[v.cat] = (seenCat[v.cat] || 0) + 1;
     out.push({ v, why: r.why }); if (out.length >= n) break;
   }
   return out;
+}
+
+// One shelf per channel you follow, best and newest first; the channels you watch most come first.
+function chanRows(list, take, redraw) {
+  const by = new Map();
+  for (const v of list) if (v.pick || v.mine) { const k = v.ch || v.by; if (!by.has(k)) by.set(k, []); by.get(k).push(v); }
+  const s = W(), score = l => l.filter(v => s.done[v.yt]).length * 3 + l.length * 0.1;
+  return [...by.values()].sort((a, b) => score(b) - score(a)).map(l => {
+    const vids = [...l].sort((a, b) => (b.published || '').localeCompare(a.published || ''));
+    return row(l[0].by, 'user-circle', take(vids, 14), redraw);
+  });
 }
 
 // ---------- The view ----------
@@ -290,17 +302,14 @@ export async function watchView(root) {
     const cont = Object.entries(store.get().video || {}).filter(([k, t]) => t > 30 && byId.has(k) && !s.done[k]).map(([k]) => byId.get(k)).slice(0, 12);
     const picks = await topPicks(8); picks.forEach(p => used.add(p.v.yt));
     const pickList = picks.map(p => p.v);
-    const gems = short.filter(v => v.views && v.likes && v.views < 400000 && v.likes / v.views > 0.035);
     const seeAll = k => () => setCat(k);
     const rows = [
       results ? row(`Results for “${results.q}”`, 'search', results.items, redraw, { empty: 'Nothing found.', sub: `${Math.max(0, SEARCH_CAP - (W().searches.n || 0))} searches left today` }) : null,
       row('Continue watching', 'player-play', cont, redraw),
-      pickList.length ? h('section', { class: 'wt-row' }, h('div', { class: 'wt-row-head' }, h('h2', { class: 'wt-row-title' }, icon('sparkles'), 'Top picks for you'), h('span', { class: 'wt-row-sub' }, 'High-value videos, and why each one is here')),
+      pickList.length ? h('section', { class: 'wt-row' }, h('div', { class: 'wt-row-head' }, h('h2', { class: 'wt-row-title' }, icon('sparkles'), 'Top picks for you'), h('span', { class: 'wt-row-sub' }, 'The best of your channels right now')),
         grid(pickList, redraw, (v, i) => ({ why: picks[i].why }), 'wt-top')) : h('p', { class: 'muted wt-empty' }, 'Picks appear after the nightly refresh.'),
-      row('From your channels', 'users', take(short.filter(v => v.mine)), redraw, { sub: s.chans.length ? '' : 'Add channels at the bottom of this page' }),
-      row('Hidden gems', 'diamond', take(gems, 12), redraw, { sub: 'Small channels people love' }),
-      ...Object.entries(CATS).map(([k, [ic, name]]) => { const l = short.filter(v => v.cat === k); return l.length >= 3 ? row(name, ic, take(l), redraw, { all: seeAll(k), sub: `${l.length}` }) : null; }),
-      ...Object.entries(TOPICS).map(([k, [ic, name]]) => { const l = short.filter(v => topicOf(v) === k); return l.length >= 4 ? row(name, ic, take(l), redraw, { all: seeAll('t:' + k), sub: `${l.length}` }) : null; }),
+      ...chanRows(short.concat(ranked.filter(v => v.mins > LONG && v.topic === 'investigations')), take, redraw),
+      row('New finds', 'compass', take(short.filter(v => v.find), 12), redraw, { sub: 'Highly rated, outside your channels' }),
       row('Long watch', 'armchair', take(ranked.filter(v => v.mins > LONG), 14), redraw, { sub: `Over ${LONG} minutes`, all: seeAll('long') }),
     ].filter(Boolean);
     body.replaceChildren(...rows, h('div', { class: 'wt-foot' }, dietCard(s), channelsCard(redraw)));
