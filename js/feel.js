@@ -51,7 +51,7 @@ function initPrefetch() {
 
 // ---------- Command palette ----------
 const PAGES = [
-  ['Today', '#/', 'sun'], ['Bits', '#/bits', 'bolt'], ['Reels', '#/reels', 'player-play'], ['Learn', '#/learn', 'compass'], ['Play', '#/play', 'device-gamepad-2'], ['You', '#/you', 'stars'],
+  ['Today', '#/', 'sun'], ['Bits', '#/bits', 'bolt'], ['Reels', '#/reels', 'player-play'], ['Watch', '#/watch', 'device-tv'], ['Learn', '#/learn', 'compass'], ['Play', '#/play', 'device-gamepad-2'], ['You', '#/you', 'stars'],
   ['Settings', '#/settings', 'settings'], ['Papers', '#/papers', 'file-text'], ['Cases', '#/cases', 'search'], ['Tracks', '#/tracks', 'route'], ['Library', '#/library', 'books'],
   ['Timeline', '#/timeline', 'timeline'], ['Journal', '#/journal', 'notebook'], ['Glossary', '#/glossary', 'vocabulary'], ['Desk', '#/desk', 'layout-dashboard'], ['Review cards', '#/recall', 'cards'],
 ];
@@ -137,7 +137,7 @@ function initPalette() {
 }
 
 // ---------- Phones: swipe between tabs, pull to refresh on Bits ----------
-const TABS = ['#/', '#/bits', '#/reels', '#/learn', '#/play', '#/you'];
+const TABS = ['#/', '#/bits', '#/reels', '#/watch', '#/learn', '#/play', '#/you'];
 // Swipes only start on pages that don't use sideways gestures themselves.
 const SWIPE_FROM = /^#\/(|learn|play|you)$/;
 // A sideways swipe never starts on something that scrolls or drags sideways, or on a form control.

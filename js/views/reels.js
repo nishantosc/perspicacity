@@ -58,7 +58,7 @@ function parseWord(a) { const w = B.wordParts(a); return { ...w, ex: w.ex[0] || 
 // Topics are shared with Bits through localStorage (pp.topics). Bits reads them when it loads; setSharedTopics, if bits.js
 // offers it, keeps an already loaded Bits in step.
 // The same categories as the Bits tabs.
-const CATS = [['for', 'sparkles', 'For you'], ['fresh', 'flame', 'Fresh'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['ai', 'wand', 'AI-made'], ['long', 'book-2', 'Long reads']];
+const CATS = [['for', 'sparkles', 'For you'], ['curious', 'bulb', 'Curious'], ['fresh', 'flame', 'Fresh'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['ai', 'wand', 'AI-made'], ['long', 'book-2', 'Long reads']];
 const catName = k => (CATS.find(x => x[0] === k) || CATS[0])[2];
 const readCat = () => { const k = localStorage.getItem('pp.reels.cat'); return CATS.some(x => x[0] === k) ? k : 'for'; };
 // Mood decides which kinds of card make it into the feed. Play adds flashcards to Bits' play set.
@@ -153,7 +153,7 @@ export async function reelsView(root) {
   const catsAway = e => { if (!cats.contains(e.target) && !catPick.contains(e.target)) toggleCats(false); };
   // The dock: one button opens the app's sections, so you can leave Reels for any of them in one tap.
   const dockB = h('button', { class: 'rl-x rl-dock-b', 'aria-label': 'Go to another section', title: 'Today, Bits, Learn, Play, You, Settings', 'aria-haspopup': 'true', 'aria-expanded': 'false', onclick: e => { e.stopPropagation(); toggleDock(); } }, icon('layout-grid'));
-  const DOCK = [['#/', 'sun', 'Today'], ['#/bits', 'bolt', 'Bits'], ['#/reels', 'player-play', 'Reels'], ['#/learn', 'compass', 'Learn'], ['#/play', 'device-gamepad-2', 'Play'], ['#/you', 'stars', 'You'], ['#/settings', 'settings', 'Settings']];
+  const DOCK = [['#/', 'sun', 'Today'], ['#/bits', 'bolt', 'Bits'], ['#/reels', 'player-play', 'Reels'], ['#/watch', 'device-tv', 'Watch'], ['#/learn', 'compass', 'Learn'], ['#/play', 'device-gamepad-2', 'Play'], ['#/you', 'stars', 'You'], ['#/settings', 'settings', 'Settings']];
   const dock = h('nav', { class: 'rl-dock', hidden: true, 'aria-label': 'Sections' }, ...DOCK.map(([href, ic, label]) => h('a', { class: 'rl-dock-i' + (href === '#/reels' ? ' on' : ''), href, 'aria-current': href === '#/reels' ? 'page' : null, onclick: e => { e.preventDefault(); toggleDock(false); if (href === '#/reels') return; outbound = true; location.hash = href; } }, icon(ic), h('span', {}, label))));
   var toggleDock = on => {
     const open = on ?? dock.hidden;
@@ -162,6 +162,16 @@ export async function reelsView(root) {
   };
   const dockAway = e => { if (!dock.contains(e.target) && !dockB.contains(e.target)) toggleDock(false); };
   const top = h('div', { class: 'rl-top' }, closeBtn, dockB, catBox, voiceB, tuneB);
+  // Curious keeps one menu entry; its kinds are a slim chip strip that shows only while you are in it.
+  const kinds = h('div', { class: 'rl-kinds', role: 'tablist', 'aria-label': 'Kinds of card', hidden: true });
+  const drawKinds = () => {
+    kinds.hidden = cat !== 'curious';
+    if (kinds.hidden) return;
+    const cur = B.subOf('curious');
+    kinds.replaceChildren(...B.CURIOUS_GROUPS.map(([k, label]) => h('button', { class: 'rl-kindchip' + (k === cur ? ' on' : ''), role: 'tab', 'aria-selected': String(k === cur),
+      onclick: e => { e.stopPropagation(); if (k === B.subOf('curious')) return; B.setSub('curious', k); sfx.tap(); drawKinds(); start(false); } }, label)));
+    requestAnimationFrame(() => { const on = kinds.querySelector('.on'); if (on) kinds.scrollLeft = on.offsetLeft - (kinds.clientWidth - on.offsetWidth) / 2; });
+  };
   const hud = h('div', { class: 'rl-hud', hidden: true, 'aria-live': 'polite', title: 'Answers in a row' }, icon('flame'), h('b', {}, '0'));
   const splash = h('div', { class: 'rl-splash', hidden: true, 'aria-hidden': 'true' });
   const undoPill = h('button', { class: 'rl-undo', hidden: true, onclick: () => undoFinish() }, icon('arrow-back-up'), 'Undo');
@@ -192,7 +202,7 @@ export async function reelsView(root) {
   const rail = h('div', { class: 'rl-rail', role: 'toolbar', 'aria-label': 'Card actions' }, gotB, readB, saveB, listenB, askB, shareB, moreB, playB);
   const navB = (ic, label, keys, fn) => h('div', { class: 'rl-navi' }, h('button', { class: 'rl-nb', 'aria-label': label, title: label, onclick: fn }, icon(ic)), h('span', { class: 'rl-keys' }, ...keys.map(k => h('kbd', {}, k))));
   const nav = h('div', { class: 'rl-nav' }, navB('chevron-up', 'Previous card', ['↑', 'K'], () => go(-1)), navB('chevron-down', 'Next card', ['↓', 'Space'], () => go(1)), h('div', { class: 'rl-keys rl-keys-more' }, ...[['G', 'got it'], ['A', 'autoplay'], ['S', 'save'], ['M', 'video sound'], ['V', 'read aloud'], ['L', 'listen'], ['R', 'reader'], ['↵', 'open'], ['Esc', 'exit']].map(([k, t]) => h('span', {}, h('kbd', {}, k), ' ' + t))));
-  const frame = h('div', { class: 'rl-frame' }, stage, strip, dashes, top, cats, tune, dock, hud, splash, undoPill, soundChip, upNext, swipeHint, rail, nav);
+  const frame = h('div', { class: 'rl-frame' }, stage, strip, dashes, top, kinds, cats, tune, dock, hud, splash, undoPill, soundChip, upNext, swipeHint, rail, nav);
   const backdrop = h('div', { class: 'rl-backdrop', 'aria-hidden': 'true' });
   const holder = h('div', { class: 'rl-holder', hidden: true }); // Bits cards opened in the reader live here
   // Desktop reader: on a wide screen the reel moves to the left and the full text opens in this panel on the right,
@@ -915,7 +925,7 @@ export async function reelsView(root) {
   stage.addEventListener('pointerdown', onDown);
   // Swipes that start on the rail, the top bar or a pill still move the feed: you can scroll from anywhere.
   let F = null;
-  frame.addEventListener('pointerdown', e => { if (stage.contains(e.target) || e.target.closest('.rl-cats') || (e.pointerType === 'mouse' && e.button !== 0)) return; F = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; });
+  frame.addEventListener('pointerdown', e => { if (stage.contains(e.target) || e.target.closest('.rl-cats, .rl-kinds') || (e.pointerType === 'mouse' && e.button !== 0)) return; F = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now() }; });
   const onFrameUp = e => {
     if (!F || e.pointerId !== F.id) return;
     const dx = e.clientX - F.x, dy = e.clientY - F.y, dt = performance.now() - F.t; F = null;
@@ -1280,7 +1290,7 @@ export async function reelsView(root) {
   const centreCat = () => drawPick();
   function drawCats() {
     cats.replaceChildren(...CATS.map(([k, ic, label], i) => (catBtns[k] = h('button', { class: 'rl-cat' + (k === cat ? ' on' : ''), role: 'tab', 'aria-selected': String(k === cat), onclick: () => { toggleCats(false); setCat(k); } }, icon(ic), h('span', {}, label), h('b', { class: 'rl-cat-n', hidden: true }), h('kbd', { class: 'rl-cat-k' }, i < 10 ? String((i + 1) % 10) : '−')))));
-    countCats();
+    countCats(); drawKinds();
     requestAnimationFrame(() => { centreCat(cat, false); edges(); });
   }
   function countCats() {
@@ -1290,7 +1300,7 @@ export async function reelsView(root) {
   }
   function setCat(k) {
     if (k === cat) { centreCat(k, true); return; }
-    cat = k; localStorage.setItem('pp.reels.cat', k); sfx.tap(); buzz(6);
+    cat = k; localStorage.setItem('pp.reels.cat', k); sfx.tap(); buzz(6); drawKinds();
     for (const [x, b] of Object.entries(catBtns)) { b.classList.toggle('on', x === k); b.setAttribute('aria-selected', String(x === k)); }
     centreCat(k, true);
     start(false);

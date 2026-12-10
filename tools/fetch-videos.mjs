@@ -19,6 +19,8 @@ const uniq = a => [...new Set(a.map(k => (k || '').trim()).filter(Boolean))];
 const YT_KEYS = uniq([process.env.YOUTUBE_API_KEY, process.env.YOUTUBE_API_KEY_2, ...youtubeKeys()]);
 const GM_KEYS = uniq([process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_2, process.env.GEMINI_API_KEY_3, process.env.GEMINI_API_KEY_4, ...builtinKeys()]);
 const CATS = ['general', 'career', 'perspicacity', 'fun', 'life', 'conversations'];
+// A second label: what the video is about. Watch shows both as tabs.
+const TOPICS = ['tech', 'science', 'space', 'history', 'money', 'business', 'health', 'mind', 'design', 'society', 'nature'];
 const FIELDS = readdirSync(join(data, 'tracks')).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, ''));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const readJSON = (p, d) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return d; } };
@@ -91,10 +93,10 @@ console.log(`channels: ${cand.size} recent uploads from ${channels.length} chann
 
 // Discovery: Gemini writes the searches, spread across the categories; fallback list if Gemini is unavailable.
 const plan = await gemini(`You curate a personal YouTube feed for a curious adult who loves learning (technology, science, history, money, careers, big ideas) and also wants fun and inspiring life stories.
-Write 14 YouTube search queries that will surface outstanding, evergreen, high-production videos (documentary-style explainers, great lectures, deep conversations, inspiring stories), not news, not Shorts, not reactions.
-Spread them across these categories: general, career, perspicacity (deep understanding of how things really work), fun, life (interesting lives and how to live well), conversations (long-form interviews).
+Write 22 YouTube search queries that will surface outstanding, evergreen, high-production videos (documentary-style explainers, great lectures, deep conversations, inspiring stories), not news, not Shorts, not reactions.
+Spread them across these categories: general, career, perspicacity (deep understanding of how things really work), fun, life (interesting lives and how to live well), conversations (long-form interviews). Also spread them across these topics: tech, science, space, history, money, business, health, mind (psychology, thinking), design (making, craft, engineering), society, nature.
 Return JSON: {"queries":[{"q":"...","cat":"one of the categories","long":true|false}]}. "long" true for conversations and lectures.`);
-const queries = (plan?.queries || []).slice(0, 14).filter(x => x?.q);
+const queries = (plan?.queries || []).slice(0, 22).filter(x => x?.q);
 if (!queries.length) queries.push(...[['how the internet actually works documentary', 'perspicacity'], ['history of computing documentary', 'general'], ['career advice from engineers', 'career'], ['inspiring life story documentary', 'life'], ['best science explainer', 'fun'], ['long form interview founder', 'conversations']].map(([q, cat]) => ({ q, cat, long: cat === 'conversations' })));
 for (const s of queries) {
   try {
@@ -129,15 +131,16 @@ for (const v of facts) {
 console.log(`kept ${items.length} of ${facts.length}`);
 
 const keepTag = t => t ? { cat: CATS.includes(t.cat) ? t.cat : 'general', worth: Math.max(1, Math.min(10, +t.worth || 5)), honest: String(t.honest || '').slice(0, 90), learn: (t.learn || []).slice(0, 3).map(String),
-  skip: String(t.skip || ''), evergreen: !!t.evergreen, field: FIELDS.includes(t.field) ? t.field : '', q: t.q?.q && Array.isArray(t.q.options) && t.q.options.length >= 2 ? { q: t.q.q, options: t.q.options.slice(0, 4).map(String), answer: +t.q.answer || 0 } : null } : {};
+  topic: TOPICS.includes(t.topic) ? t.topic : '', skip: String(t.skip || ''), evergreen: !!t.evergreen, field: FIELDS.includes(t.field) ? t.field : '', q: t.q?.q && Array.isArray(t.q.options) && t.q.options.length >= 2 ? { q: t.q.q, options: t.q.options.slice(0, 4).map(String), answer: +t.q.answer || 0 } : null } : {};
 // ---------- 4. Tags (reuse yesterday's tags; tag at most TAG_BATCHES new batches a night, saving after each) ----------
 const TAG_BATCHES = +process.env.VIDEOS_TAG_BATCHES || 10;
-const todo = items.filter(v => !known.get(v.yt)?.cat).sort((a, b) => (b.src === 'channel') - (a.src === 'channel') || b.views - a.views);
+const todo = items.filter(v => !known.get(v.yt)?.cat || !known.get(v.yt)?.topic).sort((a, b) => (b.src === 'channel') - (a.src === 'channel') || b.views - a.views);
 save();
 for (let i = 0; i < Math.min(todo.length, TAG_BATCHES * 30); i += 30) {
   const batch = todo.slice(i, i + 30);
   const res = await gemini(`Tag these YouTube videos for a personal learning feed. For each, return:
 - cat: one of ${CATS.join(', ')} (perspicacity = deep understanding of how things work; life = interesting lives, how to live well; conversations = long interviews or podcasts)
+- topic: one of ${TOPICS.join(', ')} (mind = psychology and thinking; design = making, craft and engineering)
 - worth: 1-10, how much a curious adult gains per minute (insight, craft, accuracy; clickbait and fluff score low)
 - honest: a plain, non-clickbait title saying what it is actually about (max 70 chars)
 - learn: 3 short bullets, what you will learn or get

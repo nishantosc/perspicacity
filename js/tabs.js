@@ -13,7 +13,7 @@ const PAGES = [
   [/^\/journal/, 'Journal', 'notebook'], [/^\/glossary/, 'Glossary', 'vocabulary'], [/^\/desk/, 'Desk', 'layout-dashboard'], [/^\/crossword/, 'Crossword', 'grid-pattern'],
   [/^\/boss/, 'Boss fights', 'sword'], [/^\/day\//, null, 'calendar'], [/^\/talk\//, null, 'microphone-2'], [/^\/toy\//, null, 'flask'], [/^\/recall/, 'Recall', 'repeat'],
 ];
-const NEW = [['#/', 'sun', 'Today'], ['#/bits', 'bolt', 'Bits'], ['#/reels', 'player-play', 'Reels'], ['#/learn', 'compass', 'Learn'], ['#/play', 'device-gamepad-2', 'Play'], ['#/papers', 'file-text', 'Landmark papers'], ['#/cases', 'fingerprint', 'Investigations'], ['#/brain', 'brain', 'Brain gym'], ['#/you', 'stars', 'You']];
+const NEW = [['#/', 'sun', 'Today'], ['#/bits', 'bolt', 'Bits'], ['#/reels', 'player-play', 'Reels'], ['#/watch', 'device-tv', 'Watch'], ['#/learn', 'compass', 'Learn'], ['#/play', 'device-gamepad-2', 'Play'], ['#/papers', 'file-text', 'Landmark papers'], ['#/cases', 'fingerprint', 'Investigations'], ['#/brain', 'brain', 'Brain gym'], ['#/you', 'stars', 'You']];
 const pathOf = hash => (hash || '#/').replace(/^#/, '') || '/';
 const guess = hash => { const p = pathOf(hash); const m = PAGES.find(([re]) => re.test(p)); return { title: m?.[1] || null, icon: m?.[2] || 'file' }; };
 const uid = () => Math.random().toString(36).slice(2, 9);

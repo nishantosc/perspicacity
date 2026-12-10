@@ -52,6 +52,8 @@ const TOURS = [
     { sel: 'header a[href="#/settings"]', title: 'Settings', text: 'Sound, reading voice, your Gemini key, these tips, and the dotted hard-word hints all live here.' },
   ] },
   { id: 'watch', re: /^\/watch$/, steps: [
+    { sel: '.wt-seg', title: 'Two kinds of watching', text: 'Discover has new videos picked for you. From your tracks has the videos from your day-by-day tracks, starting where you are.' },
+    { sel: '.wt-tabs', title: 'Categories', text: 'Jump to a category or topic, such as Career or Space, to see all of its videos, best first.' },
     { sel: '.wt-search', title: 'Search', text: 'Search YouTube from here. Shorts and videos already in your tracks are left out.' },
     { sel: '.wt-budget', title: 'Short on time?', text: 'Pick how long you have and a queue that fits plays straight away, best first.' },
     { sel: '.wt-explore', title: 'Comfort or surprise', text: 'Slide left for more of what you already like, right for channels and topics you haven’t tried.' },

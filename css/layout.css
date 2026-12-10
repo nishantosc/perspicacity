@@ -1015,3 +1015,11 @@ html[data-theme=light][data-contrast]{--text:#000000;--muted:#25303a;--border:rg
 .bit.in-reader .wb{max-width:62ch;margin-inline:auto;width:100%;gap:1rem}
 .bit.in-reader .wb p,.bit.in-reader .wb li,.bit.in-reader .wb dd,.bit.in-reader .wb dt{font-size:calc(1.14rem * var(--read-scale,1));line-height:1.8}
 .bit.in-reader .wb-hook{font-size:calc(1.24rem * var(--read-scale,1));line-height:1.6}
+/* Seven dock items: tighter spacing on phones so the dock always fits the screen */
+@media (max-width:480px){
+  .tabbar{max-width:calc(100vw - 16px);gap:0!important;padding-left:.25rem!important;padding-right:.25rem!important}
+  .tabbar a{padding:.5rem .62rem}
+  .tabbar a.active{padding:.5rem .72rem;gap:.35rem}
+  .tabbar a .ti{font-size:1.22rem}
+}
+@media (max-width:360px){.tabbar a.active span:not(.badge){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}

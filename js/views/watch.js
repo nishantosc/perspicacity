@@ -2,7 +2,7 @@
 // Videos come from data/videos.json (nightly: library channels + Gemini-guided discovery, tagged with a worth-it
 // category and score), the weekly feed, the channels you add here and your searches (YouTube Data API, js/keys.js).
 // Ranking runs on this device from what you finish, skip, save or hide. Nothing about your viewing leaves the browser.
-import { h, icon, toast, fmtMins } from '../util.js';
+import { h, icon, toast, fmtMins, FIELDS } from '../util.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
 import { youtubeKeys } from '../keys.js';
@@ -17,6 +17,12 @@ const today = () => new Date().toISOString().slice(0, 10);
 const weekKey = () => { const d = new Date(); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 
 export const CATS = { career: ['briefcase', 'Career'], perspicacity: ['bulb', 'Perspicacity'], fun: ['mood-smile', 'Fun'], life: ['heart', 'Interesting lives'], conversations: ['messages', 'Conversations'], general: ['world', 'General'] };
+// What a video is about: tagged nightly, or worked out from its field.
+export const TOPICS = { tech: ['cpu', 'Tech & AI'], science: ['atom', 'Science'], space: ['rocket', 'Space'], history: ['hourglass', 'History'], money: ['coins', 'Money'], business: ['building-store', 'Business'],
+  health: ['heartbeat', 'Health'], mind: ['brain', 'Mind'], design: ['tools', 'Making & design'], society: ['users-group', 'Society'], nature: ['leaf', 'Nature'] };
+const FIELD_TOPIC = { ai: 'tech', security: 'tech', systems: 'tech', cloud: 'tech', hardware: 'tech', robotics: 'tech', physics: 'science', math: 'science', biotech: 'science', energy: 'science',
+  space: 'space', history: 'history', finance: 'money', money: 'money', econ: 'money', startups: 'business', health: 'health', mind: 'mind', philosophy: 'mind', design: 'design', ideas: 'society' };
+export const topicOf = v => TOPICS[v.topic] ? v.topic : FIELD_TOPIC[v.field] || '';
 const LONG = 20; // minutes: longer videos live in Long watch, not in Bits or Reels
 const SEARCH_CAP = 30;
 
@@ -44,23 +50,34 @@ export async function allVideos() {
 // ---------- Ranking ----------
 // worth-it score + how much you like the channel + categories you've had less of this week + novelty (the explore
 // dial) + hidden-gem and evergreen bonuses − what you asked to see less of.
+// A steady per-day jitter, so the order doesn't reshuffle on every visit.
+const jit = id => { let x = 2166136261; for (const c of id + today()) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return ((x >>> 0) % 1000) / 1000; };
+const myTopics = () => { try { return new Set(JSON.parse(localStorage.getItem('pp.topics') || '[]')); } catch { return new Set(); } };
 function scorer(s, list) {
-  const chFinish = {}, chSeen = new Set(), wk = s.week[weekKey()] || {};
+  const chFinish = {}, chSeen = new Set(), wk = s.week[weekKey()] || {}, mt = myTopics();
   for (const v of list) if (s.done[v.yt]) { chFinish[v.ch || v.by] = (chFinish[v.ch || v.by] || 0) + 1; chSeen.add(v.ch || v.by); }
   const totalWk = Object.values(wk).reduce((a, b) => a + b, 0) || 1;
-  return v => {
-    const ch = v.ch || v.by;
+  // withWhy: also return the strongest reason, in plain words, for Top picks.
+  return (v, withWhy) => {
+    const ch = v.ch || v.by, gem = v.views && v.likes && v.views < 400000 && v.likes / v.views > 0.035;
     let x = +v.worth || 6;
+    if (!v.honest && !v.mine) x -= 1;                                           // untagged: less sure it's good
     x += Math.min(3, (chFinish[ch] || 0) * 0.8) - Math.min(3, (s.skipped[v.yt] || 0) * 1.5);
-    x += (1 - Math.min(1, (wk[v.cat] || 0) / totalWk * 3)) * 1.2;              // balance across categories
-    if (!chSeen.has(ch)) x += s.explore * 3;                                  // novelty
-    if (v.views && v.likes && v.views < 400000 && v.likes / v.views > 0.035) x += 1; // hidden gem
+    x += (1 - Math.min(1, (wk[v.cat] || 0) / totalWk * 3)) * 0.8;              // balance across categories
+    if (!chSeen.has(ch)) x += s.explore * 2;                                  // novelty
+    if (gem) x += 0.8;
+    if (mt.has(v.field)) x += 1.5;
     if (v.evergreen) x += 0.5; else if (v.published && Date.now() - Date.parse(v.published) > 21 * 864e5) x -= 1.5;
     if (v.mine) x += 1.5;
     if (s.lessCh.includes(ch)) x -= 5;
     if (s.lessCat.includes(v.cat)) x -= 3;
     if (v.field && s.known[v.field]) x -= Math.min(2.5, s.known[v.field] * 0.6);
-    return x + Math.random() * (0.6 + s.explore * 1.5);                       // a little shuffle, more when exploring
+    x += jit(v.yt) * (0.4 + s.explore * 1.2);
+    if (!withWhy) return x;
+    const why = v.mine ? ['user-check', 'From a channel you added'] : chFinish[ch] ? ['repeat', `You finish ${v.by}’s videos`]
+      : mt.has(v.field) ? ['target', `In your topics: ${FIELDS[v.field]?.name || v.field}`] : gem ? ['diamond', 'Hidden gem: a small channel people love']
+      : v.worth >= 9 ? ['star', `Rated ${v.worth}/10 for what you gain per minute`] : v.learn?.[0] ? ['bulb', 'You’ll learn: ' + v.learn[0].replace(/^[A-Z](?![A-Z])/, c => c.toLowerCase())] : ['star', `Top in ${(CATS[v.cat] || CATS.general)[1]}`];
+    return { x, why };
   };
 }
 export async function rankedVideos({ maxMins = LONG } = {}) {
@@ -124,8 +141,9 @@ async function search(q) {
 
 // ---------- Playing, finishing, checking ----------
 const resumeAt = v => +(store.get().video?.[v.yt] || 0);
-async function play(list, i) {
+async function play(list, i, track = false) {
   const { openPlayer } = await import('../player.js');
+  if (track) return openPlayer(list.map(v => ({ yt: v.yt, title: v.title, by: v.by, mins: v.mins, start: v.start })), i, {});
   openPlayer(list.map(v => ({ yt: v.yt, title: v.honest || v.title, by: v.by, mins: v.mins })), i, {
     onWatched: k => { const v = list[k]; if (!v) return; finished(v); if (v.q) setTimeout(() => checkCard(v), 400); },
     onSkipped: k => { const v = list[k]; if (v) setW(s => { s.skipped[v.yt] = (s.skipped[v.yt] || 0) + 1; }); },
@@ -151,20 +169,23 @@ function checkCard(v) {
 
 // ---------- Cards and rows ----------
 const fmtViews = n => !n ? '' : n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)}M views` : n >= 1e3 ? `${Math.round(n / 1e3)}K views` : `${n} views`;
-function card(v, list, i, redraw) {
+// opts.why: a reason line (Top picks); opts.day: a track day label; opts.track: track videos have no taste menu.
+function card(v, list, i, redraw, opts = {}) {
   const s = W(), pos = resumeAt(v), pct = v.mins && pos > 20 ? Math.min(100, pos / (v.mins * 60) * 100) : 0;
-  const [cic, cname] = CATS[v.cat] || CATS.general;
-  const more = h('button', { class: 'wt-more', 'aria-label': 'More for this video', 'aria-haspopup': 'dialog', onclick: e => { e.stopPropagation(); menu(more, v, redraw); } }, icon('dots-vertical'));
-  return h('article', { class: 'wt-card' },
-    h('button', { class: 'wt-thumb', 'aria-label': 'Play ' + (v.honest || v.title), onclick: () => play(list, i) },
+  const [cic, cname] = CATS[v.cat] || CATS.general, tp = TOPICS[topicOf(v)];
+  const more = opts.track ? null : h('button', { class: 'wt-more', 'aria-label': 'More for this video', 'aria-haspopup': 'dialog', onclick: e => { e.stopPropagation(); menu(more, v, redraw); } }, icon('dots-vertical'));
+  return h('article', { class: 'wt-card' + (opts.done ? ' done' : ''), role: 'listitem' },
+    h('button', { class: 'wt-thumb', 'aria-label': 'Play ' + (v.honest || v.title), onclick: () => play(list, i, opts.track) },
       h('img', { src: `https://i.ytimg.com/vi/${v.yt}/mqdefault.jpg`, alt: '', loading: 'lazy', decoding: 'async' }),
       v.mins ? h('span', { class: 'wt-dur' }, fmtMins(v.mins)) : null,
-      s.later.includes(v.yt) ? h('span', { class: 'wt-flag', title: 'In Watch later' }, icon('clock')) : null,
+      opts.done ? h('span', { class: 'wt-flag', title: 'Watched' }, icon('check')) : s.later.includes(v.yt) ? h('span', { class: 'wt-flag', title: 'In Watch later' }, icon('clock')) : null,
       pct ? h('span', { class: 'wt-prog', style: { width: pct + '%' } }) : null),
     h('div', { class: 'wt-meta' },
       h('div', { class: 'wt-title-row' }, h('h3', { class: 'wt-title', title: v.title }, v.honest || v.title), more),
       h('p', { class: 'wt-sub' }, [v.by, fmtViews(v.views)].filter(Boolean).join(' · ')),
-      h('p', { class: 'wt-tags' }, h('span', { class: 'wt-cat' }, icon(cic), cname), v.worth >= 8 ? h('span', { class: 'wt-worth' }, icon('star'), 'Worth it') : null)));
+      opts.why ? h('p', { class: 'wt-why' }, icon(opts.why[0]), h('span', {}, opts.why[1])) : null,
+      opts.day ? h('p', { class: 'wt-tags' }, h('span', { class: 'wt-cat' }, icon('route'), opts.day))
+        : opts.why ? null : h('p', { class: 'wt-tags' }, h('span', { class: 'wt-cat' }, icon(cic), cname), tp ? h('span', { class: 'wt-cat soft' }, icon(tp[0]), tp[1]) : null, v.worth >= 8 ? h('span', { class: 'wt-worth' }, icon('star'), 'Worth it') : null)));
 }
 function menu(anchor, v, redraw) {
   import('./bits.js').then(({ popSheet }) => {
@@ -181,11 +202,16 @@ function menu(anchor, v, redraw) {
     const close = popSheet(anchor, body, 'Video options');
   });
 }
-function row(title, ic, list, redraw, { sub = '', empty = '' } = {}) {
+// A row: a sideways shelf with an optional "See all" that opens the matching tab.
+function row(title, ic, list, redraw, { sub = '', empty = '', all = null, link = null, cardOpts = () => ({}) } = {}) {
   if (!list.length && !empty) return null;
+  const more = all ? h('button', { class: 'wt-seeall', onclick: all }, 'See all', icon('chevron-right')) : link ? h('a', { class: 'wt-seeall', href: link[0] }, link[1], icon('chevron-right')) : null;
   return h('section', { class: 'wt-row' },
-    h('div', { class: 'wt-row-head' }, h('h2', { class: 'wt-row-title' }, icon(ic), title), sub ? h('span', { class: 'wt-row-sub' }, sub) : null),
-    list.length ? h('div', { class: 'wt-shelf', role: 'list' }, list.map((v, i) => card(v, list, i, redraw))) : h('p', { class: 'muted small wt-empty' }, empty));
+    h('div', { class: 'wt-row-head' }, h('h2', { class: 'wt-row-title' }, icon(ic), title), sub ? h('span', { class: 'wt-row-sub' }, sub) : null, more),
+    list.length ? h('div', { class: 'wt-shelf', role: 'list' }, list.map((v, i) => card(v, list, i, redraw, cardOpts(v, i)))) : h('p', { class: 'muted small wt-empty' }, empty));
+}
+function grid(list, redraw, cardOpts = () => ({}), cls = '') {
+  return h('div', { class: 'wt-grid ' + cls, role: 'list' }, list.map((v, i) => card(v, list, i, redraw, cardOpts(v, i))));
 }
 
 // A queue that fits the time you have, best first.
@@ -195,17 +221,32 @@ function fitBudget(ranked, mins) {
   return out;
 }
 
+// Top picks: only tagged, high-value videos; at most 2 per channel and 3 per category, each with its reason.
+async function topPicks(n = 8) {
+  const s = W(), list = await allVideos(), sc = scorer(s, list), seenCh = {}, seenCat = {}, out = [];
+  const pool = list.filter(v => !s.done[v.yt] && (v.mine || (v.honest && v.worth >= 7)) && (!v.mins || v.mins <= 45)).map(v => [sc(v, true), v]).sort((a, b) => b[0].x - a[0].x);
+  for (const [r, v] of pool) {
+    const ch = v.ch || v.by;
+    if ((seenCh[ch] || 0) >= 2 || (seenCat[v.cat] || 0) >= 3) continue;
+    seenCh[ch] = (seenCh[ch] || 0) + 1; seenCat[v.cat] = (seenCat[v.cat] || 0) + 1;
+    out.push({ v, why: r.why }); if (out.length >= n) break;
+  }
+  return out;
+}
+
 // ---------- The view ----------
 export async function watchView(root) {
   root.classList.add('wt-view');
-  const head = h('header', { class: 'wt-head' },
-    h('div', {}, h('h1', {}, 'Watch'), h('p', { class: 'muted' }, 'Great videos that aren’t in your tracks, picked for you and learning from what you watch.')));
-  const tools = h('div', { class: 'wt-tools' });
-  const body = h('div', { class: 'wt-body stack' }, h('div', { class: 'skel-line' }));
-  root.append(head, tools, body);
-  let results = null;
+  let tab = sessionStorage.getItem('pp.watch.tab') === 'tracks' ? 'tracks' : 'discover';
+  let cat = sessionStorage.getItem('pp.watch.cat') || 'for', shown = 24, results = null;
+  const seg = h('div', { class: 'wt-seg', role: 'tablist', 'aria-label': 'Watch' });
+  const head = h('header', { class: 'wt-head' }, h('h1', {}, 'Watch'), seg);
+  const panel = h('div', { class: 'wt-panel' });
+  root.append(head, panel);
+  const drawSeg = () => seg.replaceChildren(...[['discover', 'sparkles', 'Discover'], ['tracks', 'route', 'From your tracks']].map(([k, ic, label]) =>
+    h('button', { class: 'wt-seg-btn' + (k === tab ? ' on' : ''), role: 'tab', 'aria-selected': String(k === tab), onclick: () => { if (k === tab) return; tab = k; sessionStorage.setItem('pp.watch.tab', k); drawSeg(); show(); } }, icon(ic), h('span', {}, label))));
 
-  // Explore dial and time budget
+  // ----- Discover -----
   const s0 = W();
   const dial = h('input', { type: 'range', min: 0, max: 100, value: Math.round(s0.explore * 100), class: 'wt-dial', 'aria-label': 'Explore: from more of what you like to surprise me',
     onchange: e => { setW(s => { s.explore = +e.target.value / 100; }); draw(); } });
@@ -214,36 +255,84 @@ export async function watchView(root) {
   const sIn = h('input', { type: 'search', placeholder: 'Search YouTube (no Shorts, no track videos)', 'aria-label': 'Search YouTube', enterkeyhint: 'search' });
   const sForm = h('form', { class: 'wt-search', onsubmit: async e => {
     e.preventDefault(); const q = sIn.value.trim(); if (!q) { results = null; return draw(); }
-    try { results = { q, items: await search(q) }; draw(); } catch (err) { toast(err.message); }
+    try { results = { q, items: await search(q) }; setCat('for'); } catch (err) { toast(err.message); }
   } }, icon('search'), sIn, h('button', { class: 'btn small primary', type: 'submit' }, 'Search'));
-  tools.append(sForm, h('div', { class: 'wt-controls' }, budget,
+  const tools = h('div', { class: 'wt-tools' }, sForm, h('div', { class: 'wt-controls' }, budget,
     h('label', { class: 'wt-explore' }, h('span', { class: 'wt-label' }, icon('compass'), 'Comfort'), dial, h('span', { class: 'wt-label' }, 'Surprise me'))));
+  const tabs = h('div', { class: 'wt-tabs', role: 'tablist', 'aria-label': 'Categories' });
+  const body = h('div', { class: 'wt-body' });
+  const discover = h('div', { class: 'wt-discover' }, tools, tabs, body);
+  const setCat = k => { cat = k; shown = 24; sessionStorage.setItem('pp.watch.cat', k); draw(); if (tabs.getBoundingClientRect().top < 0) tabs.scrollIntoView({ block: 'start' }); };
+  const TABS = () => { const s = W(); return [['for', 'sparkles', 'For you'], ...(s.later.length ? [['later', 'clock', 'Watch later']] : []), ...Object.entries(CATS).map(([k, [ic, n]]) => [k, ic, n]), ...Object.entries(TOPICS).map(([k, [ic, n]]) => ['t:' + k, ic, n]), ['long', 'armchair', 'Long watch']]; };
+  const drawTabs = () => {
+    const ts = TABS(); if (!ts.some(t => t[0] === cat)) cat = 'for';
+    tabs.replaceChildren(...ts.map(([k, ic, label]) => h('button', { class: 'wt-tab' + (k === cat ? ' on' : ''), role: 'tab', 'aria-selected': String(k === cat), onclick: () => setCat(k) }, icon(ic), h('span', {}, label))));
+    requestAnimationFrame(() => { const on = tabs.querySelector('.on'); if (on && (on.offsetLeft < tabs.scrollLeft || on.offsetLeft + on.offsetWidth > tabs.scrollLeft + tabs.clientWidth)) tabs.scrollLeft = on.offsetLeft - 16; });
+  };
 
   async function draw() {
-    const s = W(), all = await allVideos(), ranked = await rankedVideos({ maxMins: 0 });
+    if (tab !== 'discover') return;
+    drawTabs();
+    const s = W(), all = await allVideos(), ranked = await rankedVideos({ maxMins: 0 }), redraw = () => draw();
     const short = ranked.filter(v => !v.mins || v.mins <= LONG);
-    const used = new Set(); const take = (l, n = 12) => { const o = l.filter(v => !used.has(v.yt)).slice(0, n); o.forEach(v => used.add(v.yt)); return o; };
+    if (cat !== 'for') {
+      const list = cat === 'later' ? s.later.map(id => all.find(v => v.yt === id)).filter(Boolean)
+        : cat === 'long' ? ranked.filter(v => v.mins > LONG)
+        : cat.startsWith('t:') ? ranked.filter(v => topicOf(v) === cat.slice(2)) : ranked.filter(v => v.cat === cat);
+      const [ic, name] = (TABS().find(t => t[0] === cat) || []).slice(1);
+      body.replaceChildren(...[h('div', { class: 'wt-grid-head' }, h('h2', { class: 'wt-row-title' }, icon(ic || 'sparkles'), name || ''), h('span', { class: 'wt-row-sub' }, `${list.length} videos, best first`)),
+        list.length ? grid(list.slice(0, shown), redraw) : h('p', { class: 'muted wt-empty' }, cat === 'later' ? 'Nothing saved yet. Use ⋮ → Watch later on any video.' : 'Nothing here yet. The nightly refresh adds more.'),
+        list.length > shown ? h('button', { class: 'btn wt-showmore', onclick: () => { shown += 24; draw(); } }, `Show more (${list.length - shown} left)`) : null].filter(Boolean));
+      return;
+    }
+    const used = new Set(); const take = (l, n = 14) => { const o = l.filter(v => !used.has(v.yt)).slice(0, n); o.forEach(v => used.add(v.yt)); return o; };
     const byId = new Map(all.map(v => [v.yt, v]));
     const cont = Object.entries(store.get().video || {}).filter(([k, t]) => t > 30 && byId.has(k) && !s.done[k]).map(([k]) => byId.get(k)).slice(0, 12);
-    const later = s.later.map(id => byId.get(id)).filter(Boolean);
-    const mine = short.filter(v => v.mine);
+    const picks = await topPicks(8); picks.forEach(p => used.add(p.v.yt));
+    const pickList = picks.map(p => p.v);
     const gems = short.filter(v => v.views && v.likes && v.views < 400000 && v.likes / v.views > 0.035);
-    const redraw = () => draw();
+    const seeAll = k => () => setCat(k);
     const rows = [
       results ? row(`Results for “${results.q}”`, 'search', results.items, redraw, { empty: 'Nothing found.', sub: `${Math.max(0, SEARCH_CAP - (W().searches.n || 0))} searches left today` }) : null,
       row('Continue watching', 'player-play', cont, redraw),
-      row('Watch later', 'clock', later, redraw),
-      row('Top picks for you', 'sparkles', take(short), redraw, { empty: 'Picks appear after the nightly refresh.' }),
-      row('From your channels', 'users', take(mine), redraw, { sub: 'Add channels below' }),
-      row('Hidden gems', 'diamond', take(gems, 10), redraw, { sub: 'Small channels people love' }),
-      ...Object.entries(CATS).map(([k, [ic, name]]) => row(name, ic, take(short.filter(v => v.cat === k), 10), redraw)),
-      row('Long watch', 'armchair', take(ranked.filter(v => v.mins > LONG), 10), redraw, { sub: `Over ${LONG} minutes, for when you have time` }),
+      pickList.length ? h('section', { class: 'wt-row' }, h('div', { class: 'wt-row-head' }, h('h2', { class: 'wt-row-title' }, icon('sparkles'), 'Top picks for you'), h('span', { class: 'wt-row-sub' }, 'High-value videos, and why each one is here')),
+        grid(pickList, redraw, (v, i) => ({ why: picks[i].why }), 'wt-top')) : h('p', { class: 'muted wt-empty' }, 'Picks appear after the nightly refresh.'),
+      row('From your channels', 'users', take(short.filter(v => v.mine)), redraw, { sub: s.chans.length ? '' : 'Add channels at the bottom of this page' }),
+      row('Hidden gems', 'diamond', take(gems, 12), redraw, { sub: 'Small channels people love' }),
+      ...Object.entries(CATS).map(([k, [ic, name]]) => { const l = short.filter(v => v.cat === k); return l.length >= 3 ? row(name, ic, take(l), redraw, { all: seeAll(k), sub: `${l.length}` }) : null; }),
+      ...Object.entries(TOPICS).map(([k, [ic, name]]) => { const l = short.filter(v => topicOf(v) === k); return l.length >= 4 ? row(name, ic, take(l), redraw, { all: seeAll('t:' + k), sub: `${l.length}` }) : null; }),
+      row('Long watch', 'armchair', take(ranked.filter(v => v.mins > LONG), 14), redraw, { sub: `Over ${LONG} minutes`, all: seeAll('long') }),
     ].filter(Boolean);
-    body.replaceChildren(...rows, dietCard(s), channelsCard(redraw));
+    body.replaceChildren(...rows, h('div', { class: 'wt-foot' }, dietCard(s), channelsCard(redraw)));
   }
-  draw();
+
+  // ----- From your tracks -----
+  async function drawTracks() {
+    const box = h('div', { class: 'wt-body' }, h('div', { class: 'skel-line' }));
+    panel.replaceChildren(box);
+    const ts = await C.tracks(), st = store.get(), redraw = () => drawTracks();
+    const started = t => Object.keys(st.done || {}).some(k => k.startsWith(`day:${t.id}:`));
+    const rows = [], cont = [];
+    for (const t of [...ts].sort((a, b) => started(b) - started(a))) {
+      const days = C.trackDays(t), next = days.findIndex(d => !st.done?.[d.key]);
+      const from = Math.max(0, next), vids = [];
+      for (const d of days.slice(from)) (d.items || []).forEach((it, j) => { if (it.yt && vids.length < 16) vids.push({ yt: it.yt, title: it.title || '', by: it.by || it.channel || '', mins: it.mins || 0, start: it.start, day: d.day, done: !!st.checks?.[d.key]?.[j] }); });
+      vids.forEach(v => { const p = +(st.video?.[v.yt] || 0); if (p > 30 && !v.done) cont.push(v); });
+      if (!vids.length) continue;
+      const nd = days[from];
+      rows.push(row(t.title, FIELDS[t.field]?.icon || 'route', vids, redraw, { sub: started(t) ? `Next: day ${nd.day}${nd.title ? ' · ' + nd.title : ''}` : `${days.length} days`, link: [`#/tracks/${t.id}`, 'Open track'],
+        cardOpts: v => ({ track: true, day: `Day ${v.day}`, done: v.done }) }));
+    }
+    box.replaceChildren(...[
+      h('p', { class: 'muted wt-lead' }, 'The videos from your day-by-day tracks, starting where you are. Watching here counts towards your place in each track only when you tick it off on the track day.'),
+      cont.length ? row('Pick up where you left off', 'player-play', cont.slice(0, 12), redraw, { cardOpts: v => ({ track: true, day: `Day ${v.day}` }) }) : null,
+      ...rows].filter(Boolean));
+  }
+
+  const show = () => { if (tab === 'tracks') drawTracks(); else { panel.replaceChildren(discover); draw(); } };
+  drawSeg(); show();
   refreshChannels().then(n => { if (n) draw(); });
-  const onVis = () => { if (document.visibilityState === 'visible') draw(); };
+  const onVis = () => { if (document.visibilityState === 'visible' && tab === 'discover') draw(); };
   document.addEventListener('visibilitychange', onVis);
   return () => document.removeEventListener('visibilitychange', onVis);
 }

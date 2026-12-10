@@ -219,8 +219,8 @@ async function wikiToday() {
 }
 
 // ---------- Ordering ----------
-const MODES = [['for', 'sparkles', 'For you'], ['watch', 'player-play', 'Watch'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['long', 'book-2', 'Long reads'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
-const PRIMARY = ['for', 'fresh', 'review', 'saved'], MORE = ['long', 'watch', 'read', 'images', 'words', 'stories', 'ai'];
+const MODES = [['for', 'sparkles', 'For you'], ['curious', 'bulb', 'Curious'], ['read', 'book', 'Read'], ['fresh', 'flame', 'Fresh'], ['ai', 'wand', 'AI-made'], ['images', 'photo', 'Images'], ['words', 'abc', 'Words'], ['stories', 'slideshow', 'Stories'], ['long', 'book-2', 'Long reads'], ['review', 'repeat', 'Review'], ['saved', 'bookmark', 'Saved']];
+const PRIMARY = ['for', 'curious', 'fresh', 'review', 'saved'], MORE = ['long', 'read', 'images', 'words', 'stories', 'ai'];
 const M = Object.fromEntries(MODES.map(m => [m[0], m]));
 const TYPES = { fresh: ['article'], watch: ['video'], read: ['spark', 'wiki', 'article', 'moment', 'otd', 'card', 'myth', 'why', 'place', 'chart', 'quake'], stories: ['story'] };
 // Fresh is split into topic sections; the choice is remembered for the session.
@@ -239,6 +239,12 @@ const groupOf = b => {
 const inGroup = b => freshSub === 'all' || (freshSub === 'wiki' ? b.a?.source === 'Wikipedia' : groupOf(b) === freshSub);
 const AI_GROUPS = [['all', 'All'], ['quiz', 'Quizzes'], ['link', 'Connections'], ['word', 'Word origins'], ['myth', 'Myth vs fact'], ['num', 'Numbers'], ['story', 'Stories'], ['case', 'Investigations'], ['how', 'How it works'], ['think', 'Think'], ['news', 'From the news']];
 let aiSub = sessionStorage.getItem('pp.aiSub') || 'all';
+// Curious: the hand-made puzzle and story cards in one place, split by kind with sub-tabs (no new menu entries per kind).
+export const CURIOUS_GROUPS = [['all', 'All'], ['myth', 'Myth or fact?'], ['why', 'Why does…?'], ['place', 'Where in the world?'], ['chart', 'Chart of the day'], ['quake', 'Planet right now'], ['object', 'Object stories']];
+export const curiousOf = b => ['myth', 'why', 'place', 'chart', 'quake'].includes(b.type) ? b.type : b.type === 'story' && b.x?.kind === 'Object story' ? 'object' : null;
+let curSub = sessionStorage.getItem('pp.curSub') || 'all';
+export const subOf = m => m === 'fresh' ? freshSub : m === 'ai' ? aiSub : m === 'curious' ? curSub : 'all';
+export const setSub = (m, k) => { if (m === 'fresh') { freshSub = k; sessionStorage.setItem('pp.freshSub', k); } else if (m === 'ai') { aiSub = k; sessionStorage.setItem('pp.aiSub', k); } else if (m === 'curious') { curSub = k; sessionStorage.setItem('pp.curSub', k); } };
 const aiGroupOf = b => b.type === 'case' ? 'case' : b.type === 'gstory' ? (b.x?.kind === 'Investigation' ? 'case' : 'story') : b.type === 'spark' ? 'quiz' : ({ 'Word origin': 'word', 'Myth vs fact': 'myth', 'Mind-blowing number': 'num', 'Tiny story': 'story', 'How it works': 'how', 'Fresh': 'news', 'Connection': 'link' })[b.n?.kind] || 'think';
 const kindOf = b => b.type;
 // Only the newest Word of the day and the newest two Images of the day are kept, so the feed is not full of them.
@@ -260,6 +266,7 @@ function arrange(all, mode) {
   // AI-written bits and the daily images live only in their own tabs. For you keeps its original mix, plus Merriam-Webster's newest Word of the Day.
   const newestWord = all.filter(b => b.type === 'article' && b.a?.source === 'Merriam-Webster Word of the Day').sort((x, y) => (y.a.published || '').localeCompare(x.a.published || ''))[0]?.id;
   // Long reads live only in their own tab: hand-picked essays, in their own order, never mixed into For you.
+  if (mode === 'curious') { const cs = all.filter(b => curiousOf(b) && (curSub === 'all' || curiousOf(b) === curSub)); const fresh = b => !stateOf(b.id)?.done; return [...shuffle(cs.filter(fresh)), ...cs.filter(b => !fresh(b))]; }
   if (mode === 'long') { const ls = all.filter(b => b.type === 'long'); return [...ls.filter(b => !stateOf(b.id)?.done), ...ls.filter(b => stateOf(b.id)?.done && isDue(stateOf(b.id)))]; }
   const base = mode === 'ai' ? all.filter(isGen) : mode === 'images' ? all.filter(isImg) : mode === 'words' ? all.filter(isWord)
     : TYPES[mode] ? all.filter(b => TYPES[mode].includes(b.type) && !isGen(b) && !isImg(b)) : all.filter(b => !isGen(b) && !isImg(b) && b.type !== 'long');
@@ -318,12 +325,14 @@ function weave(items) {
 export async function bitsView(root, modeArg) {
   root.classList.add('bits-view');
   let mode = modeArg || sessionStorage.getItem('pp.bitsMode') || 'for';
+  if (mode === 'watch') { location.hash = '#/watch'; return; }
+  if (!M[mode]) mode = 'for';
   const all = (await Promise.all([pool(), onThisDay(), wikiToday(), planetNow()])).flat();
   const byId = new Map(all.map(b => [b.id, b]));
   const chips = h('div', { class: 'bits-modes', role: 'tablist', 'aria-label': 'Bits tabs' });
   const stats = h('div', { class: 'muted tiny bits-stats' });
   const moodSeg = h('div', { class: 'mood-seg', role: 'group', 'aria-label': 'Mood' });
-  const subs = h('div', { class: 'bits-subs', role: 'tablist', 'aria-label': 'Fresh sections' });
+  const subs = h('div', { class: 'bits-subs', role: 'tablist', 'aria-label': 'Sections' });
   // Daily goal ring: tap to change the goal. Topic button: narrow the feed to the fields you want right now.
   const goal = h('button', { class: 'goal-ring', title: 'Daily goal. Tap to change it.', onclick: () => {
     const opts = [5, 10, 15, 20, 30], next = opts[(opts.indexOf(goalOf()) + 1) % opts.length];
@@ -624,17 +633,18 @@ export async function bitsView(root, modeArg) {
     const out = [];
     for (const [k, ic, label] of MODES) {
       out.push({ mode: k, sub: null, label, ic });
-      const subsOf = k === 'fresh' ? FRESH_GROUPS : k === 'ai' ? AI_GROUPS : [];
+      const subsOf = k === 'fresh' ? FRESH_GROUPS : k === 'ai' ? AI_GROUPS : k === 'curious' ? CURIOUS_GROUPS : [];
       subsOf.filter(g => g[0] !== 'all').forEach(([sk, sl]) => out.push({ mode: k, sub: sk, label: label + ' · ' + sl, ic }));
     }
     return out;
   };
   const countOf = d => {
     if (d.mode === 'for') return null;
-    const fs = freshSub, as = aiSub;
+    const fs = freshSub, as = aiSub, cs = curSub;
     if (d.mode === 'fresh') freshSub = d.sub || 'all';
     if (d.mode === 'ai') aiSub = d.sub || 'all';
-    try { return arrange(all, d.mode).filter(byTopic).filter(byMood).length; } finally { freshSub = fs; aiSub = as; }
+    if (d.mode === 'curious') curSub = d.sub || 'all';
+    try { return arrange(all, d.mode).filter(byTopic).filter(byMood).length; } finally { freshSub = fs; aiSub = as; curSub = cs; }
   };
   function openBrowse() {
     document.querySelector('.browse')?.remove();
@@ -647,9 +657,10 @@ export async function bitsView(root, modeArg) {
       mode = d.mode; sessionStorage.setItem('pp.bitsMode', mode);
       if (d.mode === 'fresh') { freshSub = d.sub || 'all'; sessionStorage.setItem('pp.freshSub', freshSub); }
       if (d.mode === 'ai') { aiSub = d.sub || 'all'; sessionStorage.setItem('pp.aiSub', aiSub); }
+      if (d.mode === 'curious') setSub('curious', d.sub || 'all');
       close(); start();
     };
-    const here = d => d.mode === mode && (d.sub || 'all') === (mode === 'fresh' ? freshSub : mode === 'ai' ? aiSub : 'all');
+    const here = d => d.mode === mode && (d.sub || 'all') === subOf(mode);
     const draw = () => {
       const q = input.value.trim().toLowerCase(), shown = items.filter(d => !q || d.label.toLowerCase().includes(q));
       first = shown[0];
@@ -689,9 +700,9 @@ export async function bitsView(root, modeArg) {
   };
 
   const drawSubs = () => {
-    const groups = mode === 'fresh' ? FRESH_GROUPS : mode === 'ai' ? AI_GROUPS : null, cur = mode === 'fresh' ? freshSub : aiSub;
+    const groups = mode === 'fresh' ? FRESH_GROUPS : mode === 'ai' ? AI_GROUPS : mode === 'curious' ? CURIOUS_GROUPS : null, cur = subOf(mode);
     subs.hidden = !groups;
-    subs.replaceChildren(...(groups ? groups.map(([k, label]) => h('button', { class: 'sub-btn' + (k === cur ? ' on' : ''), role: 'tab', 'aria-selected': k === cur, onclick: () => { if (mode === 'fresh') { freshSub = k; sessionStorage.setItem('pp.freshSub', k); } else { aiSub = k; sessionStorage.setItem('pp.aiSub', k); } start(); } }, label)) : []));
+    subs.replaceChildren(...(groups ? groups.map(([k, label]) => h('button', { class: 'sub-btn' + (k === cur ? ' on' : ''), role: 'tab', 'aria-selected': k === cur, onclick: () => { setSub(mode, k); start(); } }, label)) : []));
   };
   const build = () => {
     let d = arrange(all, mode).filter(byTopic).filter(byMood);
@@ -758,7 +769,7 @@ export async function bitsView(root, modeArg) {
     if (k === 'v') randomVideos(all);
   };
   addEventListener('keydown', onKey);
-  const feedKey = () => [mode, [...topics].sort().join(','), mood, freshSub, aiSub].join('|');
+  const feedKey = () => [mode, [...topics].sort().join(','), mood, freshSub, aiSub, curSub].join('|');
   const back = lastFeed && lastFeed.key === feedKey() && Date.now() - lastFeed.t < 30 * 60 * 1000 ? lastFeed : null;
   lastFeed = null;
   drawLayout(); musicMood();

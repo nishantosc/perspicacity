@@ -36,7 +36,7 @@ const routes = [
   [/^\/timeline-drop$/, (...a) => import('./views/timelinedrop.js').then(m => m.timelineDropView(...a)), 'play'],
   [/^\/incident$/, (...a) => import('./views/incident.js').then(m => m.incidentView(...a)), 'play'],
   [/^\/incident\/([\w-]+)$/, (...a) => import('./views/incident.js').then(m => m.incidentView(...a)), 'play'],
-  [/^\/watch$/, (...a) => import('./views/watch.js').then(m => m.watchView(...a)), 'bits'],
+  [/^\/watch$/, (...a) => import('./views/watch.js').then(m => m.watchView(...a)), 'watch'],
   [/^\/reels$/, (...a) => import('./views/reels.js').then(m => m.reelsView(...a)), 'reels'],
   [/^\/day\/([\w-]+)\/(\d+)$/, (...a) => import('./views/random.js').then(m => m.dayView(...a)), 'learn'],
   [/^\/talk\/([\w-]+)\/(\d+)$/, (...a) => import('./views/random.js').then(m => m.talkView(...a)), 'learn'],

@@ -323,3 +323,13 @@ html[data-contrast] .reels .rl-card.has-full::after{background:linear-gradient(1
 .rl-kx .rl-qtext { font-size: clamp(1rem, 2.4vh, 1.2rem); line-height: 1.35; margin: .5rem 0 .4rem; }
 .rl-kx .kx-chart svg { max-height: 24vh; }
 .rl-kx .kx-clues li { font-size: clamp(.95rem, 2.2vh, 1.1rem); }
+
+/* Curious: kinds as a slim chip strip under the top bar (only in that section) */
+.reels .rl-kinds{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 60px);z-index:6;display:flex;gap:.35rem;padding:0 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+.reels .rl-kinds[hidden]{display:none}
+.reels .rl-kinds::-webkit-scrollbar{display:none}
+.reels .rl-kindchip{flex:none;min-height:32px;padding:.2rem .75rem;border-radius:999px;border:1px solid var(--rl-edge);background:var(--rl-glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:inherit;font:inherit;font-size:13px;font-weight:650;cursor:pointer;white-space:nowrap}
+.reels .rl-kindchip.on{background:var(--text);color:var(--bg);border-color:transparent}
+.reels .rl-kindchip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reels.rl-clean .rl-kinds{opacity:0;pointer-events:none}
+@media (min-width:768px){.reels .rl-kinds{top:62px;left:12px;right:12px}}

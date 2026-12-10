@@ -74,3 +74,59 @@
   .wt-shelf{grid-auto-columns:min(240px,78vw)}
   .wt-search .btn{padding-inline:.7rem}
 }
+
+/* ---- v2: two tabs at the top, category tabs, wider grids ---- */
+body:has(.wt-view) main{max-width:min(96vw,1560px)!important}
+.wt-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.2rem;flex-wrap:wrap}
+.wt-seg{display:inline-flex;padding:4px;gap:4px;border-radius:14px;background:var(--surface);border:1px solid var(--border);max-width:100%}
+.wt-seg-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.5rem .95rem;border-radius:10px;font-weight:650;font-size:.92rem;color:var(--muted);white-space:nowrap}
+.wt-seg-btn:hover{color:var(--text)}
+.wt-seg-btn.on{background:var(--accent);color:var(--on-accent,#fff)}
+.wt-seg-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wt-tabs{position:sticky;top:0;z-index:5;display:flex;gap:.4rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:.9rem 0 .2rem;padding:.55rem 0;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.wt-tabs::-webkit-scrollbar{display:none}
+.wt-tab{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:.35rem;padding:.42rem .8rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);font-size:.86rem;font-weight:600;color:var(--text);white-space:nowrap}
+.wt-tab .ti{color:var(--muted);font-size:1rem}
+.wt-tab:hover{border-color:var(--accent)}
+.wt-tab.on{background:var(--text);color:var(--bg);border-color:transparent}
+.wt-tab.on .ti{color:inherit}
+.wt-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wt-body{display:flex;flex-direction:column;gap:1.6rem;margin-top:.6rem;min-width:0}
+.wt-lead{margin:.6rem 0 0;max-width:70ch}
+.wt-row-head{align-items:center}
+.wt-seeall{all:unset;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;gap:.15rem;font-size:.84rem;font-weight:650;color:var(--accent-text,var(--accent));padding:.2rem .4rem;border-radius:8px;white-space:nowrap}
+.wt-seeall:hover,.wt-seeall:focus-visible{background:var(--accent-soft)}
+.wt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:1.1rem .9rem;min-width:0}
+.wt-grid .wt-card{scroll-snap-align:none}
+.wt-grid-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.wt-showmore{align-self:center}
+.wt-why{display:flex;align-items:flex-start;gap:.3rem;margin:.3rem 0 0;font-size:.78rem;line-height:1.35;color:var(--accent-text,var(--accent))}
+.wt-why .ti{flex:none;margin-top:.1rem}
+.wt-why span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wt-cat.soft{background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--muted)}
+.wt-card.done .wt-thumb img{opacity:.55}
+.wt-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:1rem;align-items:start}
+@media (min-width:900px){.wt-shelf{grid-auto-columns:calc((100% - 2 * .9rem) / 3)}}
+@media (min-width:1200px){.wt-shelf{grid-auto-columns:calc((100% - 3 * .9rem) / 4)}.wt-top{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1500px){.wt-shelf{grid-auto-columns:calc((100% - 4 * .9rem) / 5)}}
+@media (max-width:640px){
+  .wt-head{flex-direction:column;align-items:stretch}
+  .wt-seg{display:flex}.wt-seg-btn{flex:1}
+  .wt-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem .7rem}
+  .wt-grid .wt-title{font-size:.84rem}
+  .wt-grid .wt-tags{display:none}
+}
+.wt-row-head{flex-wrap:nowrap;min-width:0}
+.wt-row-title{min-width:0;overflow:hidden}
+.wt-row-title>span,.wt-row-title{white-space:nowrap;text-overflow:ellipsis}
+.wt-row-sub{flex:none}
+@media (max-width:640px){.wt-row-sub{display:none}.wt-tracks .wt-row-sub{display:none}}
+@media (max-width:640px){
+  .wt-controls{gap:.55rem}
+  .wt-explore{flex:0 0 auto}
+  .wt-budget{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .wt-budget::-webkit-scrollbar{display:none}
+  .wt-budget .chip-btn{flex:none;padding:.35rem .7rem;font-size:.84rem}
+  .wt-tools{margin-top:.8rem;gap:.55rem}
+}
