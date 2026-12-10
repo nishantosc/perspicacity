@@ -55,6 +55,13 @@ function synthesize(text, voiceName) {
   }
   return memo.get(key);
 }
+// One-time clean-up: an older version rested whole keys when one speech model hit its limit.
+if (!localStorage.getItem('pp.gemini.voiceFix1')) { localStorage.removeItem('pp.gemini.cool'); localStorage.removeItem('pp.gemini.voiceRest'); localStorage.setItem('pp.gemini.voiceFix1', '1'); }
+// A speech model that ran out of its daily quota on one key is skipped on that key only; other models still work.
+const RK = 'pp.gemini.ttsRest';
+const modelRest = () => { try { return JSON.parse(localStorage.getItem(RK) || '{}'); } catch { return {}; } };
+const restModel = (k, model, ms) => { const r = modelRest(), now = Date.now(); for (const x in r) if (r[x] < now) delete r[x]; r[k.slice(-6) + '|' + model] = now + ms; localStorage.setItem(RK, JSON.stringify(r)); };
+const modelResting = (k, model) => (modelRest()[k.slice(-6) + '|' + model] || 0) > Date.now();
 async function make(text, voiceName, key) {
   const saved = await fromCache(key);
   if (saved) return saved;
@@ -63,7 +70,7 @@ async function make(text, voiceName, key) {
   // Each key in turn (your own, backups, then the built-in ones); a key whose every speech model is busy rests.
   for (const k of geminiKeys().slice(0, 4)) {
   let keyRest = 0;
-  for (const model of ttsOrder()) {
+  for (const model of ttsOrder().filter(m => !modelResting(k, m))) {
     try {
       const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
       const r = await fetch(`${API}/models/${model}:generateContent`, {
@@ -71,7 +78,7 @@ async function make(text, voiceName, key) {
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': k },
         body: JSON.stringify({ contents: [{ parts: [{ text }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } } } }),
       }).finally(() => clearTimeout(timer));
-      if (!r.ok) { const msg = await r.text().catch(() => ''); lastErr = new Error(`${model}: error ${r.status}`); keyRest = Math.max(keyRest, restFor(r.status, msg)); if (restFor(r.status, msg) >= 3600e3) break; continue; }
+      if (!r.ok) { const msg = await r.text().catch(() => ''); lastErr = new Error(`${model}: error ${r.status}`); if (r.status === 429) { restModel(k, model, restFor(429, msg)); continue; } keyRest = Math.max(keyRest, restFor(r.status, msg)); if (keyRest >= 3600e3) break; continue; }
       const j = await r.json();
       const part = (j.candidates?.[0]?.content?.parts || []).find(p => p.inlineData);
       if (!part) { lastErr = new Error(`${model}: no audio returned`); continue; }
