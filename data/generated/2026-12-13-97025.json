@@ -1,0 +1,753 @@
+{
+ "date": "2026-12-13",
+ "bits": [
+  {
+   "id": "2026-12-13-97025-0",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'phishing' got its bait",
+    "body": "The term 'phishing' entered the digital lexicon in the mid-1990s, coined by hackers stealing America Online accounts. They used 'lines' of code to 'fish' for passwords from naive users.\n\nThe spelling is a deliberate blend of 'fishing' and 'phreaking'—the 1970s subculture of telecommunication nerds who manipulated phone networks using audio tones. Just like angling, it relies on putting attractive bait in the water and waiting for someone to bite."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-1",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "The Data Encryption Standard (DES), adopted by the US government in 1975, had its key length slashed from 128 bits to 56 bits after the National Security Agency intervened.",
+    "q": "Why did the NSA secretly push to weaken the government's own encryption standard?",
+    "options": [
+     "To ensure they could still secretly decrypt messages themselves",
+     "Because computer processors were not powerful enough yet",
+     "To save expensive computer memory during the Cold War"
+    ],
+    "answer": 0,
+    "why": "A 56-bit key was strong enough to block foreign intelligence agencies while remaining small enough for the NSA to crack using brute-force hardware."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-2",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Incognito mode does not make you a ghost",
+    "body": "Many people believe that using a browser's 'Incognito' or 'Private' mode makes their web activity completely untraceable. In reality, it only stops your device from saving local histories, cookies, and site data.\n\nYour internet service provider, the websites you visit, and your employer or school network can still see every single page you load. Privacy mode hides your tracks from your roommate, not the global infrastructure of the internet."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-3",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "In 1999, a teenager named Jonathan James hacked into NASA and the Department of Defense, forcing the Dt. Defense Threat Reduction Agency to shut down its computers for three weeks.",
+    "q": "What unique distinction did Jonathan James earn following his arrest?",
+    "options": [
+     "He became the youngest person ever imprisoned for cybercrime in the US",
+     "He was hired by the Pentagon as a cybersecurity consultant at age 16",
+     "He accidentally deleted the Voyager space probe telemetry logs"
+    ],
+    "answer": 0,
+    "why": "Because he was just 15 years old when he committed the intrusions, he became the first juvenile incarcerated for computer hacking in the United States."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-4",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The terrifying odds of a 128-bit key",
+    "body": "A standard 128-bit encryption key has $3.4 \times 10^{38}$ possible combinations. That is roughly 340 undecillion—a number so vast it defies human intuition.\n\nIf every person on Earth had a billion supercomputers, and each computer tested a billion keys every second since the universe began, they would have barely scratched the surface of those possibilities. Symmetric 128-bit encryption is safe from brute-force attacks by any civilization bound by the laws of physics."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-5",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "The infamous Morris Worm of 1988, which crippled roughly ten percent of all internet-connected computers, was created by a grad student just to measure the size of the internet.",
+    "q": "How was the worm's destructive spread accidentally triggered?",
+    "options": [
+     "A programming bug caused it to replicate endlessly",
+     "It was attacked by a rival hacker group halfway through",
+     "NASA servers blocked the worm and caused a cascade error"
+    ],
+    "answer": 0,
+    "why": "The author built in a safety check to prevent infinite loops, but worried administrators would fake it, so he instructed the worm to infect machines anyway if it rolled a random dice."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-6",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Stenography: hiding secret maps in plain sight",
+    "body": "Digital steganography hides confidential messages inside ordinary, harmless files like JPEGs or audio clips. Instead of scrambling the text like cryptography, it alters the least significant bits of image pixels.\n\nTo the human eye, changing a pixel's color value by a fraction of a percent is completely invisible. An investigator looking at a cat picture sees only a cat, while a computer reading the binary data extracts an entirely separate manifesto or password list."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-7",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "During the Cold War, the US Embassy in Moscow discovered that their electric typewriter IBM Selectrics contained tiny, hidden passive listening devices planted by Soviet intelligence.",
+    "q": "How did these clever bugs transmit typed diplomatic secrets without needing a battery?",
+    "options": [
+     "They acted as tiny radio transmitters powered by local ambient radio waves",
+     "They used the building's metal water pipes to vibrate Morse code",
+     "They were wired directly into the Soviet heating grid"
+    ],
+    "answer": 0,
+    "why": "Known as the 'Thing' or passive resonators, these brilliant analog devices modulated radio frequencies beamed from outside the embassy using the physical movement of the typing keys."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-8",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The physicist who broke the bank with random numbers",
+    "body": "In 1993, physicist Doyne Farmer and a crew of gamblers built a wearable computer hidden in a shoe to predict the bounce of a roulette wheel. Using toe-tapped switches, they fed timing data into the device.\n\nThe miniature computer calculated velocity and deceleration, then buzzed a signal to a tiny speaker in the gambler's ear. They successfully beat casino odds before retiring quietly, proving that physical security often fails when clever minds get involved."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-9",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Muscles are named after tiny mice",
+    "body": "The word muscle comes from the Latin 'musculus', meaning 'little mouse'. Ancient Roman anatomists looked at the flexing biceps of athletes and thought the moving shapes under the skin resembled mice scurrying around.\n\nIt is a surprisingly cozy image for tissues capable of generating immense mechanical force. Every time you lift a heavy object, you are technically flexing a colony of tiny rodents."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-10",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Human teeth are the only part of the human body that cannot repair themselves once damaged.",
+    "q": "Why is dental enamel uniquely incapable of self-repair?",
+    "options": [
+     "It contains no living cells",
+     "It lacks a blood supply",
+     "It is made entirely of dead bone"
+    ],
+    "answer": 0,
+    "why": "Enamel is purely mineralized tissue with no living cells or blood vessels, meaning once it is chipped or decayed, your body cannot grow it back."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-11",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Your daily blood journey",
+    "body": "Your heart pumps roughly 2,000 gallons of blood through your circulatory system every single day. To move that much fluid, your cardiac muscle works harder than leg muscles running a marathon.\n\nIf you stretched out all the blood vessels in a single human adult end to end, they would span about 60,000 miles. That is enough length to circle the planet Earth more than twice, all packed tightly inside your skin."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-12",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Your eyes remain roughly the exact same size from the day you are born until the day you die.",
+    "q": "Which other facial feature continues to grow throughout your entire adult life?",
+    "options": [
+     "Eyelurs",
+     "Nose and ears",
+     "Chew muscles"
+    ],
+    "answer": 1,
+    "why": "Unlike your eyeballs, your nose and ears keep growing slowly throughout your life because they are shaped by cartilage that degrades and stretches with age."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-13",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Does hair keep growing after death?",
+    "body": "A persistent urban legend claims that hair and fingernails keep growing for days after a person dies. In reality, biological growth requires a continuous supply of glucose and hormonal regulation, which stops instantly at death.\n\nInstead, the illusion of growth is caused by dehydration. As the skin dries out and shrinks away from the roots of hair and nails, more of them becomes exposed, creating a spooky visual trick."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-14",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Human bones are pound-for-pound stronger than concrete, thanks to a clever composite structure of collagen and minerals.",
+    "q": "Which mineral gives human bones their incredible compressive strength?",
+    "options": [
+     "Calcium phosphate",
+     "Iron oxide",
+     "Sodium chloride"
+    ],
+    "answer": 0,
+    "why": "Bones are made of flexible collagen fibers reinforced with hard calcium phosphate crystals, creating a material that resists both bending and crushing."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-15",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Why yawning is contagious",
+    "body": "When you see someone yawn, your brain often forces you to do the same within seconds. This reflex is wired directly into the neural circuits responsible for empathy and social bonding in primates.\n\nScientists have found that we are more likely to catch a yawn from family members or close friends than from strangers. It appears to be an ancient, subconscious way of synchronizing group alertness and sleep schedules."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-16",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Your nose can remember and distinguish among roughly one trillion different scents.",
+    "q": "What specialized receptors inside the nasal cavity detect these airborne chemical molecules?",
+    "options": [
+     "Olfactory receptor neurons",
+     "Gustatory taste buds",
+     "Retinal photoreceptors"
+    ],
+    "answer": 0,
+    "why": "Millions of olfactory receptor neurons line your nasal passages, sending direct signals to the brain's emotional and memory centers."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-17",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if you lost your pinky toe?",
+    "body": "Most people assume the pinky toe is useless evolutionary baggage. If you lose it, however, you quickly discover that it plays a massive role in human locomotion and balance.\n\nWithout your smallest toe, you lose a critical anchor point for lateral stability. Walking on uneven ground becomes significantly harder because your foot loses its outer edge for shifting weight and maintaining equilibrium."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-18",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'broker' comes from",
+    "body": "When you buy stocks through a broker, you are technically dealing with someone whose historical title derives from small, sticky tree resin.\n\nThe word traces back to the Old French 'brocheur,' meaning a wine retailer who tapped barrels, or someone who broached kegs. Over time, the meaning shifted to petty traders and middlemen, eventually settling on anyone who acts as an intermediary in financial transactions."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-19",
+   "field": "finance",
+   "type": "spark",
+   "s": {
+    "fact": "In 1792, twenty-four New York stockbrokers signed the Buttonwood Agreement under a tree on Wall Street, establishing the rules for what would become the New York Stock Exchange.",
+    "q": "What specific rule was the primary focus of this foundational agreement?",
+    "options": [
+     "A ban on trading on Sundays",
+     "A fixed minimum commission rate for trades",
+     "A requirement to wear top hats on the trading floor"
+    ],
+    "answer": 1,
+    "why": "The brokers wanted to eliminate cutthroat price competition among themselves, so they agreed to charge clients a standardized minimum commission."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-20",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The legendary tulip mania peak",
+    "body": "During the peak of the Dutch tulip mania in 1637, rare bulb contracts traded for astronomical sums. A single bulb of the famous 'Semper Augustus' variety could cost upwards of 5,000 guilders.\n\nTo put that staggering price in perspective, a skilled craftsman at the time might earn roughly 150 guilders a year. That means a single flower bulb could comfortably buy you a luxurious house along one of Amsterdam's finest canals."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-21",
+   "field": "finance",
+   "type": "spark",
+   "s": {
+    "fact": "Before paper money became standard, the island of Yap in Micronesia used massive, circular carved stones called Rai stones as currency, some weighing over four tons.",
+    "q": "How did the islanders handle transactions involving stones too heavy to physically move?",
+    "options": [
+     "They broke the stones into smaller, portable stone chips.",
+     "They simply updated the oral history of who owned the stone.",
+     "They used wooden tokens backed by the heavy stones."
+    ],
+    "answer": 1,
+    "why": "Ownership was entirely communal and based on trust; when a stone changed hands, everyone on the island was informed, and the ledger was updated in their memories."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-22",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "The bizarre physics of negative oil prices",
+    "body": "In April 2020, the price of West Texas Intermediate crude oil plunged to minus $37.38 per barrel, meaning sellers had to pay buyers to take the oil off their hands.\n\nThis oddity happened because physical oil futures contracts were expiring, and traders had nowhere to store the crude. With global storage tanks completely full due to a sudden drop in demand, the cost of storing physical barrels briefly exceeded the actual value of the oil itself."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-23",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The truth about the Great Depression crash",
+    "body": "Popular culture paints the 1929 stock market crash as the singular catalyst that triggered the Great Depression, wiping out wealth in a single terrifying day.\n\nWhile Black Tuesday was indeed catastrophic, it was actually just the violent beginning of a prolonged economic collapse. The true devastation came from subsequent banking panics and monetary contractions over the next three years, which shuttered thousands of banks and destroyed nearly a third of the money supply."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-24",
+   "field": "finance",
+   "type": "spark",
+   "s": {
+    "fact": "The term 'bear market' originated from an old proverb about selling a bear's skin before you have actually caught the animal, mirroring short sellers who sell borrowed stock.",
+    "q": "What animal was traditionally used to represent the exact opposite market condition of rising prices?",
+    "options": [
+     "A bull",
+     "A hawk",
+     "A stallion"
+    ],
+    "answer": 0,
+    "why": "A bull was historically matched against a bear in bloody spectator blood sports popular in London, inspiring traders to use the animals to describe market fights."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-25",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The accidental invention of the index fund",
+    "body": "When economist John Bogle proposed creating an index fund for everyday retail investors in the 1970s, Wall Street professionals openly mocked the idea as un-American and doomed to fail.\n\nCritics argued that settling for average market returns by buying the whole market was a recipe for mediocrity. Yet, by stripping out expensive active management fees, Bogle's simple passive fund quietly grew to manage trillions of dollars, fundamentally altering how normal people save for retirement."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-26",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "In 17th-century Holland, a single rare tulip bulb could cost more than a luxurious Amsterdam canal house, a frenzy now studied as the classic archetype of a speculative market bubble.",
+    "q": "What was the famous name of this peak Dutch economic craze?",
+    "options": [
+     "Bulb Mania",
+     "Tulipomania",
+     "The Petal Panic"
+    ],
+    "answer": 1,
+    "why": "During the peak of 'Tulipmania' in 1637, rare contracts traded for astronomical sums before prices collapsed almost overnight."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-27",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The true cost of a coffee habit over decades",
+    "body": "Buying a five-dollar daily coffee seems harmless enough in the moment. Yet, if you invest that exact same five dollars every single day into a modest index fund averaging a standard historical return, the math changes drastically.\n\nOver forty years, that daily habit balloons into hundreds of thousands of dollars. It is a striking illustration of how micro-spending compounds just as aggressively as micro-savings."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-28",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "The modern credit card was invented after businessman Frank McNamara forgot his wallet at a restaurant in 1949 and had to scramble to pay his bill.",
+    "q": "What was the name of the revolutionary dining club card McNamara launched afterward?",
+    "options": [
+     "Diners Club",
+     "First Card",
+     "Table Tap"
+    ],
+    "answer": 0,
+    "why": "Frustrated by the mishap, McNamara created Diners Club, allowing members to charge meals at multiple restaurants and settle the bill monthly."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-29",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Does checking your credit score hurt it?",
+    "body": "Many people avoid looking at their own credit score out of fear that doing so will drag the number down. This comes from confusing two entirely different types of inquiries.\n\nWhen a lender checks your credit for a new loan, it is a 'hard inquiry' that can cause a temporary dip. Checking your own score is a 'soft inquiry,' which has zero impact no matter how often you look."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-30",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How index funds changed investing forever",
+    "body": "Before index funds appeared, investing meant paying high fees to professional stock pickers who rarely beat the broader market averages over the long haul. Bogle changed that by simply buying a little bit of every single company in an entire market index.\n\nInstead of hunting for the proverbial needle in a haystack, index funds let you buy the entire haystack for pennies. It turned investing from an exclusive high-stakes casino into a boring, reliable wealth-building machine."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-31",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "In 1959, computer scientist Arthur Samuel wrote a checkers-playing program that eventually learned to beat him by playing thousands of games against itself, proving machines could surpass their creators.",
+    "q": "What technique did Samuel's program pioneer to improve its play over time?",
+    "options": [
+     "Reinforcement learning",
+     "Genetic mutation",
+     "Deep convolutional scanning"
+    ],
+    "answer": 0,
+    "why": "Samuel coined the term 'machine learning' and used early trial-and-error concepts akin to modern reinforcement learning."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-32",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The Robotic Ancestor in Czech Fiction",
+    "body": "The word \"robot\" did not originate in a computer laboratory or an engineering workshop. It made its debut in 1920 in Karel Čapek’s science fiction play *R.U.R.* (Rossum's Universal Robots).\n\nDerived from the Czech word *robota*, which means forced labor or serfdom, the term originally described artificial biological workers rather than metal machines. The play introduced the world to an iconic concept: engineered servants rising up against their human masters."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-33",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "The Perceptron, built in 1957 as one of the earliest artificial neural networks, was a custom-built hardware machine containing motor-driven potentiometers rather than lines of software code.",
+    "q": "Which US agency funded the construction of the original Perceptron hardware?",
+    "options": [
+     "NASA",
+     "DARPA",
+     "US Navy"
+    ],
+    "answer": 2,
+    "why": "The Office of Naval Research funded Frank Rosenblatt's Perceptron project to explore pattern recognition for military defense."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-34",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "In 1997, IBM's Deep Blue defeated world chess champion Garry Kasparov by evaluating roughly 200 million positions per second using specialized hardware search algorithms.",
+    "q": "How many total chess moves could Deep Blue typically look ahead in a standard sequence?",
+    "options": [
+     "2 to 4 moves",
+     "6 to 8 moves",
+     "12 to 20 moves"
+    ],
+    "answer": 2,
+    "why": "Through brute-force parallel processing and specialized chess chips, Deep Blue routinely calculated lines up to 20 moves deep in complex positions."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-35",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Can Neural Networks Truly Understand Semantics?",
+    "body": "A persistent myth suggests large language models possess genuine comprehension of the concepts they discuss. In reality, they operate entirely on high-dimensional statistical correlations among word tokens.\n\nLanguage models build maps where words appearing in similar contexts sit close together geometrically. Their impressive conversational output stems from predicting the most statistically probable next token, rather than conscious thought or deep world understanding."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-36",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Decision trees split data using mathematical formulas like Gini impurity or entropy to determine which feature yields the most informative separation at each node.",
+    "q": "What core computer science concept describes the strategy used to build decision trees by splitting problems into smaller sub-problems?",
+    "options": [
+     "Dynamic programming",
+     "Greedy algorithms",
+     "Breadth-first search"
+    ],
+    "answer": 1,
+    "why": "Decision trees typically use a greedy approach, choosing the single best immediate split at every step without planning future branches globally."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-37",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Gradient Descent: Rolling Downhill",
+    "body": "Training a machine learning model is essentially an exercise in finding the lowest point in a vast, bumpy landscape of errors. This optimization process is called gradient descent.\n\nImagine standing blindfolded on a foggy mountain slope and wanting to reach the valley floor. You test the slope beneath your feet, find the direction that goes down most steeply, and take a step. Repeating this iterative process eventually leads the model to the parameters that minimize its prediction errors."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-38",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What If Training Data Ran Out?",
+    "body": "Modern machine learning models consume vast expanses of human-generated text, images, and code from the internet to learn patterns. As models scale, they edge closer to exhausting the supply of high-quality human data.\n\nIf the digital well runs completely dry, engineers might rely more heavily on synthetic data generated by other models or simulated environments. However, training models exclusively on synthetic data risks compounding errors and creating recursive feedback loops of digital hallucinations."
+   }
+  },
+  {
+   "id": "2026-12-13-97025-39",
+   "field": "hardware",
+   "type": "gstory",
+   "x": {
+    "kind": "Story",
+    "title": "The First Single-Chip Microprocessor",
+    "date": "November 1971",
+    "hook": "A Japanese calculator company wanted custom chips, so an American startup accidentally invented the personal computer revolution on a single piece of silicon. This is the story of how Intel birthed the 4004.",
+    "slides": [
+     {
+      "h": "The Busicom Request",
+      "text": "In 1969, Japanese calculator manufacturer Busicom asked Intel to design a set of 12 custom integrated circuits for a new family of desktop printing calculators. Intel was a young memory maker, not a logic designer, and the project threatened to drown their tiny engineering team in complex, bespoke chip layouts."
+     },
+     {
+      "h": "Faggin and Hoff's Epiphany",
+      "text": "Intel engineer Ted Hoff looked at Busicom's sprawling, multi-chip architecture and proposed a radical simplification: instead of custom hardware for every single function, why not build a single, universal processing chip that reads instructions from a separate memory chip? Federico Faggin joined to turn the wild idea into silicon."
+     },
+     {
+      "h": "The 2,300 Transistor Marvel",
+      "text": "Faggin invented silicon-gate MOS technology with a novel random-logic design methodology to fit the entire central processing unit onto a single die measuring just 3 by 4 millimeters. Released in November 1971, the Intel 4004 packed 2,300 transistors—roughly matching the processing power of the 1946 ENIAC room-filling computer."
+     },
+     {
+      "h": "Buying Back the Future",
+      "text": "Busicom initially owned the exclusive rights to the chip design they had paid Intel to create. Fortunately for Silicon Valley history, Busicom was struggling financially and asked Intel if they could lower the price of the chips by buying back their exclusivity; Intel agreed for a refund of just $60,000."
+     },
+     {
+      "h": "The Microchip Era Begins",
+      "text": "By relinquishing exclusive control, Intel gained the freedom to market the 4004 to the rest of the world as a general-purpose programmable component. That single business maneuver transformed Intel from a niche memory maker into the semiconductor giant that powered the modern digital world."
+     }
+    ],
+    "why": "The Intel 4004 proved that an entire computer CPU could fit on a single microscopic piece of silicon, launching the microprocessor era.",
+    "q": "What was the key idea that made the Intel 4004 revolutionary?",
+    "options": [
+     "Replacing dozens of custom calculator chips with one universal programmable processor",
+     "Using magnetic core memory instead of silicon transistors",
+     "Inventing the internet to connect calculators together"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "2026-12-13-97025-40",
+   "field": "space",
+   "type": "gcase",
+   "c": {
+    "title": "The Glass That Looked Too Late",
+    "date": "25 June 1997",
+    "field": "space",
+    "hook": "A routine radar experiment turned into a terrifying race for survival aboard the world's premier space station.",
+    "setting": [
+     "It was June 1997, and the Russian space station Mir was aging but still bustling. A crew of three—Commander Vasily Tsibliyev, Flight Engineer Aleksandr Lazutkin, and visiting NASA astronaut Michael Foale—were preparing for a complex manual docking test using a newly delivered cargo spacecraft called Progress M-34.",
+     "The test required the crew to guide the uncrewed freighter back toward Mir using a novel, experimental television-control system called TORU, bypassing the station's usual automated approach radar. Success meant a safer, cheaper way to dock supply ships; failure meant a multi-ton collision in low Earth orbit."
+    ],
+    "timeline": [
+     {
+      "t": "09:18 UTC",
+      "text": "Progress M-34 begins its final approach toward the Mir space station."
+     },
+     {
+      "t": "09:34 UTC",
+      "text": "Commander Tsibliyev reports the cargo ship is drifting too fast and veering off course."
+     },
+     {
+      "t": "09:35 UTC",
+      "text": "Progress M-34 collides with the Spektr module, puncturing its hull and depressurizing Mir."
+     }
+    ],
+    "clues": [
+     "The crew had no radar data because the automated 'Kurs' system was turned off for the test, forcing them to rely entirely on a tiny video monitor.",
+     "Through the fuzzy screen, the approaching cargo ship looked completely stationary, giving the commander a deadly illusion of safety.",
+     "Because the approaching ship lacked perspective cues on the camera feed, speed and distance were judged almost entirely by the changing size of a speck.",
+     "When the crew finally realized the ship was filling the entire screen, it was already crashing into their solar panels."
+    ],
+    "question": "Why did the commander fail to notice the speeding cargo ship until it was too late?",
+    "options": [
+     {
+      "text": "An optical illusion on the video screen made the rapidly approaching ship appear stationary.",
+      "correct": true,
+      "feedback": "The lack of depth perception on the two-dimensional video feed created a zero-motion illusion."
+     },
+     {
+      "text": "A sudden solar flare blinded the station's external docking cameras.",
+      "correct": false,
+      "feedback": "Solar activity was normal during the maneuver."
+     },
+     {
+      "text": "The Progress cargo ship suffered a complete onboard computer crash mid-approach.",
+      "correct": false,
+      "feedback": "The guidance computers on the freighter were functioning and executing their pre-programmed burn."
+     },
+     {
+      "text": "Language barriers between the Russian crew and ground control delayed emergency abort commands.",
+      "correct": false,
+      "feedback": "Communication was clear; the error happened purely in the pilot's visual perception."
+     }
+    ],
+    "reveal": [
+     "As Progress M-34 drifted toward Mir at nearly 1.5 meters per second, Commander Tsibliyev watched it through the TORU television system. Because the camera was mounted directly along the line of sight, the approaching spacecraft grew larger without appearing to move laterally or forward in the video frame—creating a classic optical illusion of zero relative motion.",
+     "Believing the ship was holding position, Tsibliyev delayed taking corrective action. In reality, the freighter was closing the distance at high speed. By the time the crew realized the ship was filling the monitor, momentum carried it straight into the Spektr scientific module.",
+     "The impact tore a hole in Spektr's hull, causing Mir's air pressure to drop instantly. Thinking fast, astronaut Michael Foale and the Russian crew cut the power cables running through the hatch and slammed it shut, saving the station from total depressurization and buying themselves time to survive."
+    ],
+    "lessons": [
+     "Two-dimensional video feeds strip away the vital depth cues humans need to judge speed and distance.",
+     "Never rely on a single sensory modality when performing high-stakes orbital maneuvers.",
+     "Time-critical feedback loops must account for human perceptual illusions."
+    ],
+    "impact": "Mir lost the Spektr module permanently, cutting the station's electrical power in half and triggering the worst crisis in the history of human orbital habitation.",
+    "sources": [
+     {
+      "title": "NASA History - The Mir Space Station Crash",
+      "url": "https://history.nasa.gov/SP-4225/nasa-history-mir.htm"
+     }
+    ],
+    "recall": [
+     {
+      "q": "Which Mir module was struck during the Progress M-34 collision?",
+      "options": [
+       "Kvant-2",
+       "Spektr",
+       "Kristall"
+      ],
+      "answer": 1,
+      "why": "The Spektr scientific module took the brunt of the impact and was permanently sealed off."
+     },
+     {
+      "q": "What manual docking system was being tested?",
+      "options": [
+       "TORU",
+       "Kurs",
+       "Proximity-1"
+      ],
+      "answer": 0,
+      "why": "TORU was the experimental manual television-control system."
+     },
+     {
+      "q": "What optical illusion fooled the commander?",
+      "options": [
+       "Mirage effect",
+       "Zero-motion illusion",
+       "Stroboscopic slip"
+      ],
+      "answer": 1,
+      "why": "A head-on camera angle made the approaching ship look stationary until it was too late."
+     }
+    ],
+    "cards": [
+     {
+      "front": "What caused the Mir and Progress M-34 collision?",
+      "back": "A head-on video feed created an optical illusion that made the speeding ship look stationary."
+     },
+     {
+      "front": "How did the crew save Mir after the hull was punctured?",
+      "back": "They cut the power cables running through the hatch and sealed it shut immediately."
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-13-97025-41",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "The Weight of a Groundhog Day Routine",
+    "body": "At age 22, the author spent six months living the exact same night over and over. Working a teaching job by day and visiting the same pubs with the same people by night, life eventually turned into a cycle of drinking, talking, and sleeping.\n\nWithout any dramatic turning point, a quiet dissatisfaction slowly took over. Even while sitting at a pub table sipping a drink and telling a story, the author's mind would wander away as life began to feel completely soulless.",
+    "source": {
+     "title": "Big Think",
+     "url": "https://bigthink.com/mini-philosophy/a-priest-a-guitarist-and-a-graduate-walk-onto-a-balcony/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-13-97025-42",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Dunkin' Sends Interstellar Message to Aliens",
+    "body": "In 1950, physicist Enrico Fermi famously asked \"Where is everybody?\" regarding the lack of evidence for alien life. Scientists like Frank Drake and Carl Sagan later used the Arecibo Telescope to broadcast binary-encoded messages into space containing DNA chemicals, human dimensions, and the periodic table.\n\nContinuing this tradition of reaching out to the cosmos rather than waiting for contact, the international coffee and pastry chain Dunkin’ has now transmitted its own message to the stars, providing aliens with instructions for opening a donut franchise.",
+    "source": {
+     "title": "Futurism",
+     "url": "https://futurism.com/space/dunkin-donuts-message-aliens"
+    }
+   }
+  },
+  {
+   "id": "2026-12-13-97025-43",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Hidden Health Risks of Popular Weight-Loss Drugs",
+    "body": "Popular weight-loss drugs like Wegovy and Mounjaro may carry an overlooked downside. A recent study reveals that some users are unknowingly consuming extremely low levels of essential nutrients and calories.\n\nThis issue highlights potentially serious gaps in dietary guidance and nutritional monitoring. Without proper oversight, these extreme dietary deficits could compromise the long-term health of patients using these medications.",
+    "source": {
+     "title": "ScienceDaily",
+     "url": "https://www.sciencedaily.com/releases/2026/12/261213004700.htm"
+    }
+   }
+  },
+  {
+   "id": "2026-12-13-97025-44",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Surfing Gravitational Waves Without Propellant",
+    "body": "Traditional rocketry relies on throwing matter backward—like fuel, xenon, or light—to push a spacecraft forward. However, a new preprint paper explores a radical alternative for advanced civilizations.\n\nResearcher Shaun David Brocus Fell outlines the mathematics for a gravitational wave engine. This theoretical method could propel a spacecraft without carrying any reaction mass or propellant at all.",
+    "source": {
+     "title": "Universe Today",
+     "url": "https://www.universetoday.com/articles/could-a-spacecraft-surf-its-own-gravitational-waves"
+    }
+   }
+  },
+  {
+   "id": "2026-12-13-97025-45",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Recommended Podcasts for 2026",
+    "body": "A reader shared a personal list of recommended podcasts for the year 2026. \n\nThe curated lineup includes TBPN, World War II with Tom Hanks, Bear Hunt, Prof G Markets, Philosophize This!, Stratechery, Sean Carroll’s Mindscape, and Cheeky Pint.",
+    "source": {
+     "title": "Hacker News Front Page",
+     "url": "https://news.ycombinator.com/item?id=50876124"
+    }
+   }
+  },
+  {
+   "id": "2026-12-13-97025-46",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Uncertain Time and Quantum Limits",
+    "body": "Physicists suggest that time itself may be inherently uncertain. Two unconventional quantum theories indicate that tiny fluctuations in spacetime could impose a fundamental limit on the precision of even the most perfect clock imaginable.\n\nAlthough these fluctuations are far too small to affect modern timekeeping, they could eventually reveal a hidden connection between quantum mechanics and gravity.",
+    "source": {
+     "title": "ScienceDaily",
+     "url": "https://www.sciencedaily.com/releases/2026/12/261212222916.htm"
+    }
+   }
+  },
+  {
+   "id": "2026-12-13-97025-47",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Why Are Superintelligent Agents Doing So Little Damage?",
+    "body": "Despite millions of superintelligent agents performing massive amounts of work, they currently cause less damage per hour than humans. When they fail, it is not due to malevolent plans.\n\nPopulation-level safety does not require an earth-shattering scientific breakthrough. Existing control techniques already work when used, making agent safety an engineering problem of incremental improvements and proper deployment in high-stakes areas.",
+    "source": {
+     "title": "Marginal Revolution",
+     "url": "https://marginalrevolution.com/marginalrevolution/2026/12/questions-that-are-increasingly-asked.html?utm_source=rss&utm_medium=rss&utm_campaign=questions-that-are-increasingly-asked"
+    }
+   }
+  }
+ ]
+}
