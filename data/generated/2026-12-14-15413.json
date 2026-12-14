@@ -1,0 +1,666 @@
+{
+ "date": "2026-12-14",
+ "bits": [
+  {
+   "id": "2026-12-14-15413-0",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "In 1950, Alan Turing proposed a game where a human evaluator tries to distinguish between a machine and a human via text chat. Originally, he called it the 'Imitation Game'.",
+    "q": "What name is this famous test more commonly known by today?",
+    "options": [
+     "The Lovelace Test",
+     "The Turing Test",
+     "The Shannon Limit"
+    ],
+    "answer": 1,
+    "why": "Though commonly referred to as the Turing Test today, Turing himself introduced it as the 'Imitation Game' in his landmark paper on computing machinery and intelligence."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-1",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Deep blue, the chess-playing supercomputer that defeated Garry Kasparov in 1997, relied heavily on raw brute-force calculation rather than human-like intuition.",
+    "q": "Roughly how many chess positions per second could Deep Blue evaluate during that historic match?",
+    "options": [
+     "2 million",
+     "200 million",
+     "20 billion"
+    ],
+    "answer": 1,
+    "why": "Deep Blue used custom VLSI chess chips to evaluate roughly 200 million positions per second, combining brute-force search with a sophisticated evaluation function."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-2",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Do neural networks actually 'think' like human brains?",
+    "body": "It is a common myth that artificial neural networks are digital replicas of the human brain. While inspired loosely by biological neurons, artificial models use simplified mathematical abstractions.\n\nReal neurons communicate via complex chemical synapses, variable firing rates, and intricate dendritic computations. Artificial neurons simply multiply inputs by weights, add a bias, and pass the result through an activation function. They are powerful curve-fitting engines, not conscious minds."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-3",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The parameter scale of modern transformers",
+    "body": "Modern machine learning models often boast parameters numbering in the hundreds of billions. Each parameter represents a tuned numerical weight connecting different parts of the network.\n\nIf you were to write out one billion parameters individually on paper, at a rate of one per second, it would take you over thirty years to finish. Today's largest models scale far past that, compressing vast swaths of human text into web-scale matrices of floating-point numbers."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-4",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "In 2012, a deep convolutional neural network named AlexNet dramatically slashed error rates in the ImageNet computer vision competition, triggering the modern deep learning boom.",
+    "q": "What major computing component did AlexNet leverage to process massive image datasets efficiently?",
+    "options": [
+     "Graphics Processing Units (GPUs)",
+     "Quantum annealing processors",
+     "Optical laser arrays"
+    ],
+    "answer": 0,
+    "why": "AlexNet utilized parallel processing on off-the-shelf Graphics Processing Units (GPUs), proving they were uniquely suited for training deep neural networks."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-5",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How gradient descent finds the lowest error",
+    "body": "Gradient descent is the optimization engine behind most machine learning. Imagine standing blindfolded on a foggy mountain and wanting to reach the lowest valley.\n\nYou test the slope beneath your feet in all directions, find the steepest downward tilt, and take a step that way. By repeating this process iteratively, the model adjusts its internal weights step-by-step, gradually minimizing its prediction errors until it reaches the bottom of the error landscape."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-6",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The logic gate that nearly halted neural networks",
+    "body": "In 1969, Marvin Minsky and Seymour Papert published a book mathematically proving that single-layer perceptrons could not compute a simple XOR logic gate.\n\nThis mathematical limitation highlighted that basic models failed to handle non-linearly separable data. The book inadvertently triggered an AI winter, starving neural network research of funding and academic interest for over a decade, until multi-layer backpropagation algorithms revived the field."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-7",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if training data contained zero human bias?",
+    "body": "Machine learning models learn patterns directly from historical training data. If that data contains societal prejudices, the model faithfully internalizes and replicates them.\n\nWithout curated datasets, algorithms can amplify historical discrimination in hiring, lending, and healthcare. A model does not possess a moral compass; it simply mirrors the statistical realities baked into the information humanity feeds it."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-8",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "The word 'salary' derives from the Latin 'salarium', referring to the salt rations given to Roman soldiers.",
+    "q": "Why was salt so valuable in the ancient Roman economy?",
+    "options": [
+     "It was used exclusively as a currency exchange medium",
+     "It was essential for preserving food before refrigeration",
+     "It could be transmuted into gold by alchemists"
+    ],
+    "answer": 1,
+    "why": "Before refrigeration, salt was a vital preservative for meat and fish, making it a critical commodity tied to soldiers' compensation."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-9",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The True Cost of a Penny",
+    "body": "It costs the United States Mint significantly more than one cent to manufacture a single penny. Due to the rising prices of zinc and copper, production costs have hovered around two to three cents per coin for years.\n\nThis means the government loses money on every single penny minted, resulting in annual losses reaching tens of millions of dollars. Despite proposals to retire the coin, public affection and lobbying keep it in circulation."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-10",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "In 1792, brokers trading stocks under a buttonwood tree in New York signed an agreement that founded the New York Stock Exchange.",
+    "q": "What kind of tree specifically sheltered these early financiers?",
+    "options": [
+     "An American sycamore, often locally called a buttonwood",
+     "A weeping willow planted by Alexander Hamilton",
+     "An old oak tree in front of Federal Hall"
+    ],
+    "answer": 0,
+    "why": "Twenty-four stockbrokers signed the Buttonwood Agreement in May 1792, establishing a structured system for trading securities under a tree at 68 Wall Street."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-11",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "Charles Ponzi did not invent the financial fraud that bears his name; earlier versions existed, including one by a Boston woman in the 1890s.",
+    "q": "What was the primary commodity Ponzi claimed to be trading to generate massive returns?",
+    "options": [
+     "International reply coupons for postage stamps",
+     "Surplus railroad bonds from South America",
+     "Rare Peruvian guano fertilizer shipments"
+    ],
+    "answer": 0,
+    "why": "Ponzi promised quick profits by exploiting price differences in international reply coupons across different countries, though he never actually bought them."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-12",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The Origin of Black Friday",
+    "body": "Many people believe the term 'Black Friday' originated from retailers finally turning a profit and moving 'into the black' for the year. However, the phrase was actually coined by police officers in Philadelphia during the 1960s.\n\nTraffic cops used it to describe the chaotic pedestrian and vehicular gridlock that occurred the day after Thanksgiving, as shoppers and football fans flooded downtown streets. Retailers later embraced the term, giving it a positive financial spin."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-13",
+   "field": "money",
+   "type": "spark",
+   "s": {
+    "fact": "The first automated teller machine (ATM) installed in the UK dispensed cash when customers inserted a paper voucher laced with a radioactive isotope.",
+    "q": "How did the ATM detect the radioactive material on the voucher?",
+    "options": [
+     "Using a Geiger counter to verify carbon-14 levels",
+     "Measuring gamma ray emissions from the paper",
+     "Scanning for a magnetic ink strip containing isotopes"
+    ],
+    "answer": 0,
+    "why": "Barclays installed the machine in 1967. The vouchers contained a tiny amount of Carbon-14, which the machine recognized to release the cash."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-14",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The Million-Dollar Mistake",
+    "body": "In 2008, a collector intended to sell a rare Magic: The Gathering card, the Black Lotus, on eBay. Instead of setting a proper starting auction price, the seller accidentally listed it with a starting bid of just one cent.\n\nBecause the auction lacked a reserve price, intense bidding quickly drove the final sale price up, but far below its actual market value of several thousand dollars at the time. The seller honored the transaction, creating one of the most famous pricing gaffes in trading card history."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-15",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How Index Funds Democratized Investing",
+    "body": "Before index funds were invented, investing in the stock market meant paying high fees to professional managers who tried to pick winning stocks. Most of them failed to beat the overall market average over the long term.\n\nIndex funds changed this by simply buying a tiny slice of every company in a major index, like the S&P 500. This passive strategy eliminated high management fees and guaranteed investors the average market return, which historically outperforms most active managers."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-16",
+   "field": "money",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What If You Lost All Your Old Coins?",
+    "body": "If you ever find old paper currency from defunct banks or obsolete denominations, you might wonder if they retain any financial value. In most cases, obsolete paper money is worth far more to collectors and numismatists than its original face value.\n\nHowever, standard legal tender issued by central banks generally retains its face value indefinitely, no matter how old it gets. Governments rarely invalidate old banknotes without offering a lengthy exchange window at commercial or central banks."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-17",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Geothermal power plants don't just use steam from the earth; they often reinject the cooled water back into the deep reservoir to maintain pressure and sustain the heat source.",
+    "q": "What is the primary purpose of reinjecting cooled water back into a geothermal reservoir?",
+    "options": [
+     "To cool down the surrounding rock to prevent magma eruptions",
+     "To maintain underground pressure and sustain the heat source",
+     "To purify the water for local municipal drinking supplies"
+    ],
+    "answer": 1,
+    "why": "Without reinjecting the fluid, underground pressure drops and the steam field eventually depletes, making the power plant unsustainable."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-18",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'smog' comes from",
+    "body": "Long before modern climate discussions, the portmanteau 'smog' was coined in 1905 by Dr. Harold Antoine de Voeux. He combined 'smoke' and 'fog' to describe the suffocating, coal-heavy air plaguing London.\n\nOriginally, the word referred specifically to the sulfurous coal smoke mixed with natural river fog that routinely blanketed British industrial cities."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-19",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "The color of a solar panel is dark blue or black because silicon is naturally reflective, and anti-reflective coatings are applied to trap as much light as possible inside the cell.",
+    "q": "Why do standard silicon solar panels look dark instead of shiny silver?",
+    "options": [
+     "Because they are painted with a dark pigment to absorb heat",
+     "Because anti-reflective coatings trap light rather than letting it bounce off",
+     "Because the silicon is mixed with carbon to increase conductivity"
+    ],
+    "answer": 1,
+    "why": "Pure silicon is a shiny gray semiconductor that reflects up to 30 percent of incoming light. Special chemical coatings trap that light so the panel can convert it into electricity."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-20",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Earth's daily solar energy bath",
+    "body": "The sun delivers more energy to Earth's surface in a single hour than the entire global human population consumes in a full year.\n\nThis staggering discrepancy highlights both the sheer abundance of solar energy and the engineering challenge of capturing, converting, and storing it efficiently before it dissipates."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-21",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Pumped-storage hydroelectricity acts as a giant water battery, pumping water uphill to a reservoir when electricity is cheap and abundant, then releasing it downhill to generate power during peak demand.",
+    "q": "What is the primary function of a pumped-storage hydroelectric facility?",
+    "options": [
+     "To irrigate arid agricultural land during droughts",
+     "To store electrical energy by moving water between two elevations",
+     "To filter sediments out of major river systems before they reach the ocean"
+    ],
+    "answer": 1,
+    "why": "It is currently the world's largest form of grid-scale energy storage, accounting for over 90 percent of global storage capacity."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-22",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Do electric cars produce zero emissions?",
+    "body": "It is a common myth that electric vehicles produce zero emissions. While EVs have no tailpipe, the electricity fueling them often comes from power plants that burn fossil fuels.\n\nEven so, lifecycle analyses show that EVs typically emit less greenhouse gas than gasoline cars over their lifetimes, and their overall footprint shrinks rapidly as regional power grids incorporate more renewable energy."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-23",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Wind turbines have grown so massive that the rotor sweep area of a modern offshore turbine can exceed the footprint of a regulation soccer field.",
+    "q": "Why are modern wind turbine blades built to be so enormous?",
+    "options": [
+     "To capture more wind energy, since power output scales with the rotor's swept area",
+     "To ensure the blades stay far enough away from the turbine tower during high gusts",
+     "To make the blades clearly visible to migrating birds and aircraft"
+    ],
+    "answer": 0,
+    "why": "Wind power is proportional to the area swept by the blades. Doubling the length of the blades quadruples the area they sweep, dramatically increasing energy capture."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-24",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How a conventional nuclear reactor makes electricity",
+    "body": "Nuclear power plants don't use atomic reactions to directly spin generators. Instead, controlled nuclear fission inside the reactor core generates intense heat.\n\nThis heat boils water into high-pressure steam. The steam drives a massive turbine, which spins a generator to produce electricity—the exact same mechanical principle used in coal and gas power plants."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-25",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if all clouds disappeared tomorrow?",
+    "body": "Clouds play a dual role in Earth's climate: they reflect incoming sunlight back into space and trap outgoing heat from the planet's surface.\n\nIf every cloud vanished instantly, the cooling reflection effect would initially outweigh the heat-trapping effect. The Earth would experience a dramatic, rapid drop in global temperatures within just a few days, fundamentally disrupting global weather and ecosystems."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-26",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "The Domain Name System (DNS) was originally designed to run entirely over UDP on port 53 for lightning-fast queries, but it switches to TCP whenever a single response payload exceeds 512 bytes.",
+    "q": "What happens when a DNS response exceeds the traditional 512-byte UDP packet limit?",
+    "options": [
+     "The query is dropped completely",
+     "It falls back to TCP to transmit the data",
+     "The server truncates the domain name"
+    ],
+    "answer": 1,
+    "why": "Because UDP packets risk fragmentation and loss over the internet, early architects mandated a TCP fallback for bulky records like zone transfers."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-27",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "When Git computes the unique hash for a commit, it includes not just the file contents and author, but also a hidden ASCII header containing the exact byte length of the data.",
+    "q": "What prefix does Git prepend to an object's data stream before calculating its SHA-1 hash?",
+    "options": [
+     "A header stating the object type and byte size",
+     "The current Unix timestamp of the local machine",
+     "The public SSH key of the committer"
+    ],
+    "answer": 0,
+    "why": "Prepending type and size metadata prevents collision attacks where a file could be spoofed to match a different object type."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-28",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Linux container technology relies heavily on cgroups (control groups), a kernel feature originally developed by Google engineers in 2006 under the name 'process containers'.",
+    "q": "What was the original motivation behind Google's creation of cgroups?",
+    "options": [
+     "To easily migrate virtual machines between data centers",
+     "To limit, account, and isolate resource usage of process groups",
+     "To speed up the Linux boot sequence on server blades"
+    ],
+    "answer": 1,
+    "why": "Google needed a way to tightly manage CPU, memory, and disk I/O limits for multi-tenant internal services long before Docker popularized containers."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-29",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'Daemon' came from in Unix systems",
+    "body": "In Unix and cloud infrastructure, background service processes are called daemons. Programmers borrowed the term from Greek mythology, where a daemon was a benevolent supernatural spirit that worked in the background without human intervention.\n\nMIT researchers in the 1960s applied the term to invisible utility programs, inspired by Maxwell's Demon, a famous physics thought experiment involving a tiny imaginary entity sorting molecules."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-30",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Myth: RAID 5 is completely safe for large hard drives",
+    "body": "Many infrastructure engineers assume RAID 5 arrays protect against hardware failure indefinitely. However, as hard drive capacities grew into terabytes, a dangerous mathematical reality emerged.\n\nWhen a drive fails in a massive RAID 5 array, rebuilding the lost data requires reading every single sector of the surviving drives. The intense workload frequently triggers latent, undetected read errors on those aging secondary drives, causing a catastrophic unrecoverable failure during the rebuild."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-31",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The terrifying lifespan of an unpatched internet-facing SSH port",
+    "body": "If you spin up a brand new virtual machine in a public cloud and leave port 22 open to the world with a default credential setup, you won't wait long for automated violence.\n\nWithin minutes, global botnets scour the IPv4 address space and begin hammering the service. Most servers experience their first automated brute-force login attempt in under three minutes of coming online."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-32",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How HTTP/3 replaces TCP with UDP for speed",
+    "body": "Traditional web traffic relies on TCP, which ensures reliable delivery by requiring packets to arrive in strict sequence. If a single packet drops, the entire connection stalls waiting for a retransmission, known as head-of-line blocking.\n\nHTTP/3 ditches TCP entirely in favor of QUIC, a transport protocol built on top of UDP. QUIC assigns a unique connection ID to every stream. If a packet drops on one stream, only that specific stream pauses, while other independent streams keep flowing seamlessly."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-33",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if Network Time Protocol (NTP) clocks stopped syncing?",
+    "body": "Modern distributed cloud architectures rely on microsecond-precise time synchronization to coordinate database transactions and log events across thousands of machines.\n\nIf global NTP sync vanished, distributed consensus algorithms like Raft and Paxos would instantly fail to determine which database write happened first. Financial markets would grind to a halt, security certificates would break due to perceived clock drift, and logs would become completely useless for debugging."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-34",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "Hackers stole data on about 57 million Uber riders and drivers, and the company paid them $100,000 to keep quiet for a year.",
+    "q": "How much did Uber pay the hackers to keep quiet?",
+    "options": [
+     "$100,000",
+     "$57 million",
+     "1 year of revenue"
+    ],
+    "answer": 0,
+    "why": "The text states that the company paid them 100,000 dollars."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-35",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "Hiding the Breach",
+    "body": "Imagine a store owner who discovers a break-in where customer records are stolen, but instead of calling the police, they hand the thieves cash to stay silent. Based on the text, what happened next when Uber paid the hackers and stayed quiet?\n\nThe company kept quiet for a year, but the event eventually became known as a bigger scandal because of how it was handled.",
+    "source": {
+     "title": "Uber: the breach that was paid to disappear"
+    }
+   }
+  },
+  {
+   "id": "2026-12-14-15413-36",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "A routine security update caused about 8.5 million Windows computers to show blue screens, grounding flights and stalling hospitals.",
+    "q": "How many Windows computers were turned into blue screens by the routine security update?",
+    "options": [
+     "About 57 million",
+     "About 8.5 million",
+     "Thousands"
+    ],
+    "answer": 1,
+    "why": "The text explicitly states that about 8.5 million Windows computers were turned into blue screens."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-37",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "The Domino Effect of a Security Update",
+    "body": "Think of a routine maintenance check on a major highway system where a single misplaced road sign causes a massive traffic jam. Similarly, a routine security update caused widespread disruption globally.\n\nAccording to the text, this update turned about 8.5 million Windows computers into blue screens, leading to grounded flights and stalled hospitals around the world.",
+    "source": {
+     "title": "CrowdStrike: the blue Friday"
+    }
+   }
+  },
+  {
+   "id": "2026-12-14-15413-38",
+   "field": "finance",
+   "type": "spark",
+   "s": {
+    "fact": "Britain's oldest merchant bank, founded in 1762, was destroyed by one young trader in Singapore and a secret account numbered 88888.",
+    "q": "In what year was Britain's oldest merchant bank founded?",
+    "options": [
+     "1762",
+     "1988",
+     "8888"
+    ],
+    "answer": 0,
+    "why": "The text states that Britain's oldest merchant bank was founded in 1762."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-39",
+   "field": "finance",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "The Secret Account",
+    "body": "Imagine a massive, historic ship steered entirely by a hidden compartment managed by a single inexperienced crew member. Given the vulnerability of such a setup, what was the fate of Britain's oldest merchant bank?\n\nAs noted in the text, the bank was destroyed by one young trader in Singapore and a secret account numbered 88888.",
+    "source": {
+     "title": "Barings: the account numbered 88888"
+    }
+   }
+  },
+  {
+   "id": "2026-12-14-15413-40",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "A graduate student's experiment slipped onto the young Internet, and by morning thousands of university and research computers had ground to a halt.",
+    "q": "What fraction of the young Internet did the Morris worm affect?",
+    "options": [
+     "One in five",
+     "One in seven",
+     "One in ten"
+    ],
+    "answer": 1,
+    "why": "The title and source description refer to the Morris worm as 'one in seven'."
+   }
+  },
+  {
+   "id": "2026-12-14-15413-41",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "The Accidental Digital Spark",
+    "body": "Picture a tiny, unnoticed spark landing in a massive dry forest late at night, growing into a sweeping event by sunrise. This mirrors how a graduate student's experiment spread.\n\nAccording to the text, the experiment slipped onto the young Internet one evening and by morning had caused thousands of university and research computers to grind to a halt.",
+    "source": {
+     "title": "The Morris worm: one in seven"
+    }
+   }
+  },
+  {
+   "id": "2026-12-14-15413-42",
+   "field": "design",
+   "type": "gcase",
+   "c": {
+    "title": "The Apple Maps Debacle: When Cupertino Lost Its Way",
+    "date": "September 2012",
+    "field": "design",
+    "hook": "Apple built its own maps app to replace Google, but it accidentally erased entire towns, twisted bridges into pretzels, and sent drivers straight to airport tarmacs.",
+    "setting": [
+     "In 2012, ahead of the release of iOS 6, Apple decided to drop Google Maps as the default navigation app on the iPhone. Seeking full control over the user experience and location data, Apple engineered its own proprietary mapping service from the ground up.",
+     "The launch was heavily hyped as a state-of-the-art replacement featuring vector-based graphics and turn-by-turn directions. Instead, millions of users upgrading their iPhones were greeted by a cartographic nightmare that turned mundane commutes into surrealist art."
+    ],
+    "timeline": [
+     {
+      "t": "June 2012",
+      "text": "Apple previews iOS 6 at WWDC, proudly introducing Apple Maps as a major new feature."
+     },
+     {
+      "t": "September 19, 2012",
+      "text": "iOS 6 is released to the public, instantly replacing Google Maps on hundreds of millions of devices."
+     },
+     {
+      "t": "September 21, 2012",
+      "text": "Social media floods with screenshots of melting overpasses, hidden cities, and airports in the middle of parking lots."
+     },
+     {
+      "t": "September 28, 2012",
+      "text": "CEO Tim Cook issues a rare public apology, admitting the product fell short of Apple's design standards."
+     }
+    ],
+    "clues": [
+     "Major cities like Stratford-upon-Avon completely vanished, replaced by blank green fields.",
+     "Bridges and overpasses appeared bent, warped, and melted as if rendered in a Salvador Dalí painting.",
+     "Users in Australia following the app's directions were guided deep into a dangerous regional park without water, requiring police rescue.",
+     "The transition happened overnight, replacing a mature, battle-tested service with a brand-new internal platform rushed to market."
+    ],
+    "question": "What was the primary root cause of the Apple Maps disaster?",
+    "options": [
+     {
+      "text": "Apple rushed a premature, incomplete vector mapping engine and flawed underlying data sources to market to beat contract deadlines with Google.",
+      "correct": true,
+      "feedback": "Spot on! Rushing an immature platform without adequate quality assurance led to catastrophic data and rendering errors."
+     },
+     {
+      "text": "A massive distributed denial-of-service attack corrupted the vector graphics rendering servers on launch day.",
+      "correct": false,
+      "feedback": "No cyberattack was involved; the errors were baked directly into the app's software and initial dataset."
+     },
+     {
+      "text": "A rounding error in GPS coordinate calculations shifted all global latitude lines by exactly 3.4 miles.",
+      "correct": false,
+      "feedback": "Incorrect. The errors were localized and erratic rather than a uniform mathematical shift."
+     },
+     {
+      "text": "Apple relied entirely on user-generated crowdsourcing like OpenStreetMap without any internal validation.",
+      "correct": false,
+      "feedback": "Incorrect. Apple cobbled together data from multiple commercial vendors and internal teams rather than pure crowdsourcing."
+     }
+    ],
+    "reveal": [
+     "Apple's ambition to break free from Google's ecosystem collided with the harsh reality of cartography. Building a world-class mapping engine requires years of painstaking data collection, ground-truthing, and edge-case testing.",
+     "To build the service quickly, Apple licensed and combined data from multiple disparate sources—including TomTom and Waze precursors—without properly harmonizing or verifying the overlapping datasets. The new 3D 'Flyover' vector engine also struggled wildly with complex geometries, resulting in the infamous melting bridges and distorted landmarks.",
+     "The backlash was so severe that Scott Forstall, Apple's head of iOS software, was ousted from the company. CEO Tim Cook took the unprecedented step of publishing an open letter suggesting users try competing services like Google Maps or Nokia Maps while Apple fixed the bugs."
+    ],
+    "lessons": [
+     "Never replace a mature, reliable utility with an immature in-house alternative just for strategic control.",
+     "Data harmonization is just as important as rendering performance when merging multiple third-party feeds.",
+     "Design and QA cannot be rushed when a product touches physical safety and real-world navigation."
+    ],
+    "impact": "A public relations disaster, the departure of a high-profile executive, and a multi-year rebuild that cost Apple billions in lost trust.",
+    "sources": [
+     {
+      "title": "Apple Maps - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Apple_Maps"
+     }
+    ],
+    "recall": [
+     {
+      "q": "Which service did Apple Maps replace as the default iOS navigation app in 2012?",
+      "options": [
+       "Google Maps",
+       "MapQuest",
+       "Yahoo Maps"
+      ],
+      "answer": 0,
+      "why": "Apple dropped Google Maps to take full control of its ecosystem and user data."
+     },
+     {
+      "q": "What executive left Apple in the wake of the Maps fiasco?",
+      "options": [
+       "Steve Jobs",
+       "Scott Forstall",
+       "Jony Ive"
+      ],
+      "answer": 1,
+      "why": "Scott Forstall, head of iOS software, left Apple following the disastrous launch."
+     },
+     {
+      "q": "What visual glitch became a viral meme for Apple Maps users?",
+      "options": [
+       "Inverted color palettes",
+       "Melting, distorted 3D bridges and overpasses",
+       "Flickering neon text"
+      ],
+      "answer": 1,
+      "why": "The new 3D vector engine rendered complex bridges into bizarre, distorted shapes."
+     }
+    ],
+    "cards": [
+     {
+      "front": "Why did Apple build its own Maps app in 2012?",
+      "back": "To end its reliance on Google, control user data, and own the core mobile experience."
+     },
+     {
+      "front": "What was the immediate consequence of the Apple Maps launch?",
+      "back": "Widespread public ridicule, stranded drivers, missing towns, and an apology from CEO Tim Cook."
+     }
+    ]
+   }
+  }
+ ]
+}
