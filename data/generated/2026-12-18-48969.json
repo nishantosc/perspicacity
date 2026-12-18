@@ -1,0 +1,1044 @@
+{
+ "date": "2026-12-18",
+ "bits": [
+  {
+   "id": "2026-12-18-48969-0",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "The very first computer password was created at MIT in 1961 for a time-sharing system, allowing multiple users to access files securely.",
+    "q": "What was the name of this pioneering MIT computing system?",
+    "options": [
+     "Compatible Time-Sharing System",
+     "ARPANET Terminal Host",
+     "UNIX Research Prototype"
+    ],
+    "answer": 0,
+    "why": "MIT's Compatible Time-Sharing System (CTSS) introduced password protection because multiple users needed private workspaces on the same mainframe."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-1",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where does the word 'phreaking' come from?",
+    "body": "In the 1960s and 70s, telephone hackers discovered that a plastic toy whistle from a Captain Crunch cereal box produced a precise 2600-hertz tone. This exact frequency could seize telephone switching trunks and give users free long-distance calls.\n\nTechnically minded rebels dubbed this activity 'phone freaking,' which quickly compressed into 'phreaking.' It laid the linguistic and tactical groundwork for modern computer hacking long before the internet existed."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-2",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "Before digital encryption, the Enigma machine used a series of rotating wired wheels to scramble messages, creating over 150 million million possible settings.",
+    "q": "How many rotor configurations were standard in the military Enigma?",
+    "options": [
+     "3 rotors chosen from a set of 5",
+     "5 rotors chosen from a set of 10",
+     "10 rotors used simultaneously"
+    ],
+    "answer": 0,
+    "why": "Operators selected three rotors from a pool of five and arranged them in any order, creating staggering mathematical complexity for codebreakers."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-3",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The sheer scale of a 128-bit encryption key",
+    "body": "A standard 128-bit symmetric encryption key has $2^{128}$ possible combinations. That is roughly $3.4 \times 10^{38}$ distinct possibilities.\n\nTo put that incomprehensible integer into perspective, if every person on Earth guessed one billion keys every second for the age of the universe, they would barely scratch the surface of the total possibilities. Brute-forcing a properly implemented 128-bit key is physically impossible with current thermodynamic limits."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-4",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "CAPTCHAs rely on human cognitive strengths, but the acronym itself stands for a surprisingly clunky computer science phrase.",
+    "q": "What does CAPTCHA stand for?",
+    "options": [
+     "Completely Automated Public Turing test to tell Computers and Humans Apart",
+     "Computer Algorithm for Proving That Computers Have Actions",
+     "Certified Automated Program To Check Human Access"
+    ],
+    "answer": 0,
+    "why": "The phrase describes the exact function: an automated test that acts like a reverse Turing test to block bots while letting people pass."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-5",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Do longer passwords automatically mean unbreakable security?",
+    "body": "People often assume a long string of random characters is bulletproof. However, security isn't just about length; it is about entropy, predictability, and how the credential is stored.\n\nA password like 'CorrectHorseBatteryStaple1!' is long, but if a database stores it using a fast, un-salted hashing algorithm, a modern GPU cluster can crack it in seconds through dictionary attacks. Cryptographic hashing speed matters just as much as user-chosen length."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-6",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "The Data Encryption Standard (DES), adopted by the US government in the 1970s, used a key length that today's laptops can break in mere minutes.",
+    "q": "How long was the original DES encryption key?",
+    "options": [
+     "56 bits",
+     "128 bits",
+     "256 bits"
+    ],
+    "answer": 0,
+    "why": "DES relied on a 56-bit key, which was secure against 1970s mainframes but became trivial to brute-force as computing power exploded."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-7",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The punch card that accidentally invented computer security auditing",
+    "body": "In the late 1960s, the US Department of Defense hired the RAND Corporation to evaluate the security of the Multics operating system. Researchers quickly discovered that users could easily read files and execute unauthorized code by exploiting flaws in file permission boundaries.\n\nThis pivotal security evaluation produced the Anderson Report in 1972, formally establishing the concepts of computer penetration testing, reference monitors, and systematic vulnerability auditing for the very first time."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-8",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Why salt makes password hashing exponentially safer",
+    "body": "When a website stores your password, it doesn't save the plain text. Instead, it runs the password through a cryptographic hash function. If two users pick 'password123', their hashes would normally match, letting hackers crack both at once using precomputed lookup tables called rainbow tables.\n\nTo prevent this, security systems prepend or append a unique, random string of bits called a 'salt' to every password before hashing. Even if two people choose identical passwords, their resulting stored hashes remain completely different."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-9",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if quantum computers successfully break RSA encryption?",
+    "body": "RSA encryption secures the vast majority of global internet traffic by relying on the extreme difficulty of factoring massive prime numbers. A sufficiently powerful quantum computer running Shor's algorithm could solve this math in seconds.\n\nIf that day arrives, secure web browsing, encrypted messaging, and digital signatures would instantly fail unless organizations transition to post-quantum cryptography—new mathematical algorithms designed to resist quantum attacks before large-scale quantum hardware becomes a reality."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-10",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Geothermal power plants don't just use steam; some utilize binary cycle systems where hot underground water boils a secondary fluid with a much lower boiling point, like isobutane, to spin the turbine.",
+    "q": "Why use a secondary fluid like isobutane in certain geothermal plants?",
+    "options": [
+     "It freezes water to create ice storage",
+     "It vaporizes at lower temperatures than water",
+     "It neutralizes corrosive underground minerals"
+    ],
+    "answer": 1,
+    "why": "Isobutane boils at a much lower temperature than water, allowing plants to generate electricity from moderately hot underground reservoirs that would otherwise be too cool."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-11",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "In the 1870s, solar pioneer Augustin Mouchout used parabolic mirrors to generate steam, successfully running a steam engine and even printing a newspaper powered entirely by sunshine in Algiers.",
+    "q": "What fuel did Augustin Mouchout's solar-powered printing press use in 1878?",
+    "options": [
+     "Coal briquettes",
+     "Concentrated sunlight",
+     "Wood pellets"
+    ],
+    "answer": 1,
+    "why": "Mouchout used massive conical reflectors to focus solar rays onto a boiler, proving industrial steam could be made without coal."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-12",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Wind turbine blades are so massive and flexible that they are engineered to bend significantly in high winds, drastically reducing the structural stress on the tower.",
+    "q": "How do modern wind turbine blades handle exceptionally strong gusts?",
+    "options": [
+     "They snap off automatically",
+     "They flex and bend with the wind",
+     "They retract into the nacelle"
+    ],
+    "answer": 1,
+    "why": "By flexing instead of resisting rigidly, giant fiberglass blades shed mechanical loads and prevent catastrophic structural failure."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-13",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Pumped-storage hydroelectricity acts as a giant battery by pumping water uphill to a reservoir when electricity is cheap and abundant, then releasing it downhill to generate power during peak demand.",
+    "q": "What is the primary function of a pumped-storage hydro facility?",
+    "options": [
+     "Flood control",
+     "Grid-scale energy storage",
+     "Desalinating ocean water"
+    ],
+    "answer": 1,
+    "why": "It is currently the world's largest form of grid energy storage, accounting for over 90 percent of global storage capacity."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-14",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where does the word 'smog' come from?",
+    "body": "Long before modern climate discussions, the portmanteau 'smog' was coined in 1905 by Dr. Harold Antoine Des Vœux in a paper for a public health conference.\n\nHe combined the words 'smoke' and 'fog' to describe the suffocating, coal-laden yellow-gray mists that routinely choked British industrial cities like London."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-15",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The astonishing scale of daily solar input",
+    "body": "Earth receives roughly 173,000 terawatts of solar power continuously from the sun. That is more than 10,000 times the total global energy consumption of all human civilization combined.\n\nIf we could capture just a tiny fraction of that relentless energy stream for a single hour, it would theoretically power humanity's electricity needs for an entire year."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-16",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Does dark solar panel color mean they absorb heat?",
+    "body": "It is a common myth that solar farms create massive localized heat islands because their dark surfaces look like they should trap heat. In reality, working photovoltaic panels convert a portion of incoming light directly into electrical current.\n\nWhile they do absorb heat, studies show that well-ventilated solar arrays return much of that energy to the grid, and utility-scale installations often create cooler microclimates directly underneath their shaded panels."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-17",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How pumped hydro turns elevation into electricity",
+    "body": "When electricity demand surges, water stored in a high-elevation reservoir rushes down giant steel pipes called penstocks. This kinetic torrent spins massive water turbines connected to generators.\n\nWhen electricity demand drops and power is cheap, reversible turbines spin in reverse to pump that exact same water back up to the upper reservoir, resetting the system for the next cycle."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-18",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The century-old geothermal pioneer in Italy",
+    "body": "In 1904, Prince Piero Ginori Conti hooked a primitive dynamo to a natural steam vent in Larderello, Tuscany. The hissing volcanic steam successfully powered five lightbulbs.\n\nThis modest experiment birthed the world's first geothermal power plant, transforming volatile underground volcanic heat into a reliable source of continuous electricity for surrounding Italian towns."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-19",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if the Sahara Desert was paved with solar panels?",
+    "body": "If you covered a mere 1.2 percent of the Sahara Desert with photovoltaic panels, it would theoretically capture enough energy to power the entire electricity demand of the global population.\n\nHowever, turning a vast desert into an energy farm is far from trivial. Dust storms constantly coat panels in grime, and transmitting power across oceans and continents incurs massive electrical losses."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-20",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "Diogenes the Cynic once walked through the streets of Athens in broad daylight carrying a lit lamp, claiming he was simply 'looking for a human being.'",
+    "q": "What point was Diogenes trying to make with his lamp in daylight?",
+    "options": [
+     "That daytime in Athens was unusually gloomy",
+     "That genuine, honest virtue was nearly impossible to find",
+     "That the city needed better municipal street lighting"
+    ],
+    "answer": 1,
+    "why": "Diogenes used extreme public stunts to mock human hypocrisy and social conventions, implying that most people lived artificial lives devoid of true reason."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-21",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The surprising roots of 'persona'",
+    "body": "The word 'personality' traces back to the Latin *persona*, which originally referred to the theatrical mask worn by actors on stage. These masks featured large megaphone-like mouths designed to project sound across massive ancient amphitheaters.\n\nOver time, the term shifted from the physical mask to the social role or character an individual played in public life. Eventually, philosophers and psychologists adopted it to describe the enduring mask of traits and behaviors we present to the world."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-22",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "In his political treatise *Leviathan*, Thomas Hobbes described the natural state of human life without a government as 'solitary, poor, nasty, brutish, and short.'",
+    "q": "What solution did Hobbes propose to escape this brutal state of nature?",
+    "options": [
+     "A strict communal democracy with rotating leaders",
+     "A powerful social contract enforced by an absolute sovereign",
+     "A complete return to nomadic hunter-gatherer tribes"
+    ],
+    "answer": 1,
+    "why": "Hobbes argued that humans must rationally surrender certain freedoms to a supreme authority in exchange for security and social order."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-23",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Did Isaac Newton invent the trolley problem?",
+    "body": "Popular culture often attributes the famous runaway trolley thought experiment to classical moral philosophers. In reality, the modern version of the dilemma was introduced by philosopher Philippa Foot in 1967.\n\nFoot designed the puzzle to explore the moral distinction between actively causing harm versus merely allowing it to happen. It was later expanded by Judith Jarvis Thomson to test our intuitions regarding rights, duties, and utilitarian calculus."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-24",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "The ancient Greek philosopher Zeno of Elea created paradoxes designed to prove that motion is entirely an illusion, including one where a fast runner can never overtake a slow tortoise.",
+    "q": "How does Zeno's paradox of the Achilles and the tortoise work?",
+    "options": [
+     "The tortoise moves faster backward than Achilles runs forward",
+     "Achilles must first reach the tortoise's starting point, by which time the tortoise has moved ahead, creating infinite steps",
+     "The track is infinitely long so no one can reach the finish line"
+    ],
+    "answer": 1,
+    "why": "Zeno exploited the infinite divisibility of space and time to stump mathematicians for centuries, until calculus proved how an infinite series of numbers can have a finite sum."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-25",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Kant's remarkably punctual morning walks",
+    "body": "Immanuel Kant lived such a rigidly disciplined life in Königsberg that neighbors reportedly set their clocks by his daily afternoon walk. Every day at exactly 3:30 PM, he stepped out of his door, regardless of the weather.\n\nThe only recorded exception to this strict routine occurred when he became so engrossed in reading Jean-Jacques Rousseau's novel *Émile* that he missed his walk entirely for several days."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-26",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "Philosopher Jean-Paul Sartre argued that human beings are 'condemned to be free,' meaning we possess no pre-written purpose and must invent our own meaning.",
+    "q": "According to existentialist thought, what is the primary consequence of this radical freedom?",
+    "options": [
+     "Profound anxiety and total personal responsibility",
+     "Absolute happiness and universal harmony",
+     "A guaranteed path to objective moral truth"
+    ],
+    "answer": 0,
+    "why": "Because there is no external authority or divine blueprint dictating our lives, every choice rests entirely on our own shoulders, generating existential dread."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-27",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The philosopher who lived in a ceramic jar",
+    "body": "When Alexander the Great visited the notorious Cynic philosopher Diogenes in Corinth, the conqueror found the thinker basking in the morning sun. Alexander grandly offered to grant him any wish he desired.\n\nDiogenes famously replied, 'Yes, stand a little out of my sun.' Rather than feeling insulted, Alexander was reportedly so struck by the philosopher's utter lack of greed that he declared, 'If I were not Alexander, I would be Diogenes.'"
+   }
+  },
+  {
+   "id": "2026-12-18-48969-28",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if the veil of ignorance determined society?",
+    "body": "Philosopher John Rawls proposed a brilliant thought experiment: imagine designing the rules of a brand-new society while standing behind a 'veil of ignorance.' You would not know your race, gender, wealth, or natural talents.\n\nRawls argued that any rational person behind this veil would naturally choose a fair society that protects the weakest members. After all, once the veil lifts, you might find yourself born into the most disadvantaged group."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-29",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Occam's razor cuts through unnecessary complexity",
+    "body": "Attributed to the 14th-century friar William of Ockham, Occam's razor is a foundational principle of logic and inquiry. It states that, all things being equal, the simplest explanation is usually the correct one, and entities should not be multiplied beyond necessity.\n\nScientists and philosophers use this razor to trim away convoluted hypotheses. If two competing theories explain a phenomenon equally well, you should provisionally prefer the one requiring fewer unproven assumptions."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-30",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "The sum of all positive integers 1 + 2 + 3 + ... to infinity does not equal a standard number, but in certain contexts of string theory, it is assigned the value -1/12.",
+    "q": "Which field of study utilizes this surprising result to model physical phenomena?",
+    "options": [
+     "Quantum mechanics",
+     "String theory",
+     "Topology"
+    ],
+    "answer": 1,
+    "why": "The value arises from the Riemann zeta function, which provides a meaningful 'regularized' sum for divergent series in theoretical physics."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-31",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The Algebra of Restoring Bones",
+    "body": "The word 'algebra' comes from the Arabic 'al-jabr', famously used in the 9th-century treatise by Muhammad ibn Musa al-Khwarizmi. \n\nInitially, 'al-jabr' didn't mean equations; it referred to the 'restoration' of broken parts. In a medical context, it meant setting a fractured bone. In mathematics, it described the process of moving negative terms from one side of an equation to the other to make them positive, effectively 'restoring' the balance of the equation. Thus, solving for x began as a surgical act of mending broken numerical structures."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-32",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "The 'Birthday Paradox' states that in a room of just 23 people, there is a greater than 50% chance that at least two people share the same birthday.",
+    "q": "Why does this probability feel so counterintuitive to humans?",
+    "options": [
+     "We ignore leap years",
+     "We underestimate the number of possible pairings",
+     "We assume everyone is born in the same month"
+    ],
+    "answer": 1,
+    "why": "With 23 people, there are 253 distinct pairs who could share a birthday, which is a surprisingly high number of opportunities for a match."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-33",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The Scale of a Googolplex",
+    "body": "A googol is a 1 followed by 100 zeros. A googolplex, however, is 1 followed by a googol of zeros. \n\nIf you tried to write a googolplex out in standard font, the physical universe is too small to contain it. Even if every atom in the observable universe were turned into a piece of paper, you would run out of atoms long before you finished writing the zeros. It is a number so vast that it serves primarily to illustrate the sheer, terrifying capacity of simple exponents to outpace physical reality."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-34",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "In a fair game of 'Rock, Paper, Scissors', if you play according to game theory, you should randomize your choices with perfect uniformity to remain unexploitable.",
+    "q": "What is the optimal percentage to choose each move?",
+    "options": [
+     "100% random",
+     "33.3% each",
+     "50% Rock, 25% Paper, 25% Scissors"
+    ],
+    "answer": 1,
+    "why": "If you choose any move more than 1/3 of the time, an observant opponent can predict your bias and win consistently."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-35",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if you folded paper to the Moon?",
+    "body": "If you could fold a standard sheet of paper in half 42 times, its thickness would exceed the distance from the Earth to the Moon. \n\nThis happens because paper thickness grows exponentially. Each fold doubles the current stack. Starting at 0.1 millimeters, by fold 42, the stack reaches roughly 440,000 kilometers. Physical limitations—like the paper's tension and the immense force required to overcome its structural integrity—make this impossible in reality, but mathematically, exponential growth is an unstoppable force of nature."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-36",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "The golden ratio, approximately 1.618, appears in geometry as the unique ratio where the whole is to the larger part as the larger is to the smaller.",
+    "q": "Which sequence of numbers generates ratios that converge toward the golden ratio?",
+    "options": [
+     "Prime numbers",
+     "Fibonacci sequence",
+     "Arithmetic progression"
+    ],
+    "answer": 1,
+    "why": "As you divide successive terms in the Fibonacci sequence (1, 1, 2, 3, 5, 8...), the result gets closer and closer to the golden ratio."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-37",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The Zero Problem",
+    "body": "Many people assume zero was always a number, but for ancient Greeks, it was a philosophical nightmare. They viewed math as the study of quantity, and 'nothing' simply didn't count. \n\nIt wasn't until around the 5th century in India that zero was treated as a placeholder and eventually as a full-fledged number. Before this, division by zero was unthinkable, and negative numbers were often ignored. By accepting zero, mathematicians didn't just add a digit; they unlocked the ability to create complex equations that define our modern technological world."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-38",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "The Bridges of Königsberg",
+    "body": "In 1736, Leonard Euler solved a puzzle about the city of Königsberg, which had seven bridges crossing its river. People wondered if one could cross every bridge exactly once and return to the start. \n\nEuler proved it was impossible by treating the landmasses as 'nodes' and bridges as 'edges'. He realized the possibility depended entirely on whether the nodes had an even or odd number of paths connected to them. By proving this, he effectively invented graph theory, showing that geometry is sometimes less about shapes and more about how things are connected."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-39",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The Hidden Library",
+    "body": "In 1906, mathematician Archimedes’ long-lost work was discovered in a prayer book. A 13th-century monk had scraped off the original Greek mathematical text to write his prayers on the parchment. \n\nUsing modern X-ray imaging, researchers revealed that Archimedes had actually used the concept of 'actual infinity'—a precursor to calculus—nearly 2,000 years before Newton and Leibniz. It is a haunting reminder that math is a universal language that can be silenced by history, only to be read again centuries later when the technology catches up."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-40",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'perceptron' comes from",
+    "body": "Frank Rosenblatt combined 'perception' and 'electron' when he invented the perceptron in 1957 at the Cornell Aeronautical Laboratory. He envisioned it not just as software, but as a physical machine that would eventually be able to perceive, recognize, and identify its surroundings without human training.\n\nWhile the original hardware implementation was a massive analog device wired with potentiometers and motorized knobs, the name stuck as the conceptual ancestor of modern deep learning architectures."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-41",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "In 1950, mathematician Alan Turing proposed a test for machine intelligence, but he predicted that by the year 2000, computers would be able to converse well enough to fool an average interrogator for five minutes at least 70 percent of the time.",
+    "q": "What was Turing's original name for this famous evaluation?",
+    "options": [
+     "The Imitation Game",
+     "The Cybernetic Assay",
+     "The Oracle Protocol"
+    ],
+    "answer": 0,
+    "why": "Turing titled his landmark 1950 paper 'Computing Machinery and Intelligence' with the parlor game 'The Imitation Game' as its opening premise."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-42",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The parameter scale of modern transformer models",
+    "body": "Early language models operated with millions of parameters, but contemporary frontier AI models boast hundreds of billions or even trillions of adjustable weights. These numerical values act as microscopic knobs that are tuned during training to capture the intricate statistical patterns of human language.\n\nStoring a model with a trillion parameters in standard 16-bit precision requires hundreds of gigabytes of raw memory just to hold the weights, demanding clusters of high-end graphics processing units working in parallel."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-43",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Before machine learning dominated computer vision, researchers had to hand-craft features like edges and corners using algorithms like SIFT. Today's convolutional networks learn these feature detectors automatically from raw pixels.",
+    "q": "What does SIFT stand for in classical computer vision?",
+    "options": [
+     "Scale-Invariant Feature Transform",
+     "Spatial Image Filtering Technique",
+     "Synthetic Intelligence for Facial Tracking"
+    ],
+    "answer": 0,
+    "why": "Developed by David Lowe in 1999, SIFT detected distinctive local image points that remained robust despite scale changes and rotation."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-44",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "AI models actually 'understand' text like humans do",
+    "body": "It is a common misconception that large language models comprehend the semantic meaning of the words they process. In reality, these models operate on high-dimensional vectors, mapping words and phrases into a vast mathematical space based purely on contextual co-occurrence.\n\nWhen an AI generates a coherent essay, it is predicting the most statistically probable next token based on billions of training examples, rather than reflecting on lived experiences or possessing conscious intent."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-45",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "The term 'artificial intelligence' was coined at a historic summer workshop held at Dartmouth College in 1956, organized by John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon.",
+    "q": "How long did the organizers estimate it would take a carefully selected group of researchers to solve the core problems of AI?",
+    "options": [
+     "Two months",
+     "Two summers",
+     "Two months with 10 men"
+    ],
+    "answer": 2,
+    "why": "The famous proposal stated that 'a 2 month, 10 man study of artificial intelligence be carried out'—underestimating the field's complexity by decades."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-46",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Gradient descent and the quest for the lowest valley",
+    "body": "Training a machine learning model is mathematically equivalent to walking down a foggy mountain in the dark, trying to reach the lowest valley. The 'loss function' measures your elevation, while the slope tells you which way is down.\n\nBy calculating the derivative of the loss at your current position, the algorithm takes a step in the steepest downward direction. Repeating this billions of time allows the model's parameters to settle near an optimal solution."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-47",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Reinforcement learning agents learn by trial and error using rewards and punishments, a paradigm directly inspired by behavioral psychology experiments conducted on animals in the mid-20th century.",
+    "q": "Which mathematical framework formalized this trial-and-error optimization long before modern deep RL?",
+    "options": [
+     "Markov Decision Processes",
+     "Euclidean Geometry",
+     "Boolean Algebra"
+    ],
+    "answer": 0,
+    "why": "Named after mathematician Andrey Markov, Markov Decision Processes model decision making where outcomes are partly random and partly under the control of a decision maker."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-48",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The winter that almost froze machine learning",
+    "body": "In 1973, a damning British report authored by Sir James Lighthill evaluated the state of artificial intelligence research and concluded that it had failed to achieve its grandiose promises. This critical assessment led the UK government to slash funding for AI projects.\n\nCombined with a similar US report regarding the severe limitations of single-layer perceptrons, this triggered the first 'AI winter'—a prolonged period of reduced funding and skepticism that lasted for nearly a decade."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-49",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where did the word 'byte' come from?",
+    "body": "In 1956, Werner Buchholz coined the term 'byte' while working on the IBM 7030 Stretch computer. He purposefully spelled it with a 'y' instead of an 'i'.\n\nThis decision was made to ensure the term would not be accidentally mistaken for a 'bit,' which was already an established unit of digital information. The change guaranteed that engineers would clearly distinguish between a single binary digit and the grouped sequence used to represent a character."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-50",
+   "field": "systems",
+   "type": "spark",
+   "s": {
+    "fact": "The '404 Not Found' error is not a random code; it follows the standard structure of HTTP status codes where the first digit identifies the class of response.",
+    "q": "What does the '4' in '404' indicate about the error?",
+    "options": [
+     "Server-side failure",
+     "Client-side error",
+     "Redirected request"
+    ],
+    "answer": 1,
+    "why": "HTTP codes starting with 4 indicate a client error, meaning the user made a request that the server cannot process as stated."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-51",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "The hidden world of undersea cables",
+    "body": "While we often credit satellites for global internet connectivity, over 99% of international data traffic travels through deep-sea fiber optic cables.\n\nThese cables, often no thicker than a garden hose, are laid across the ocean floor by specialized ships. They are surprisingly vulnerable; fishing trawlers and ship anchors are frequent culprits for accidental outages. Despite these risks, these cables are the essential highways of the internet, physically connecting continents at the speed of light."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-52",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The sheer scale of the Domain Name System",
+    "body": "As of recent counts, there are over 360 million registered domain names worldwide. Every time you type a URL, a 'phone book' of the internet called the Domain Name System (DNS) goes to work.\n\nDNS servers translate human-readable names like 'google.com' into the machine-readable IP addresses required for routing data across the network. Without this massive, distributed infrastructure constantly updating and caching these translations, the modern web would effectively cease to function, forcing users to memorize complex strings of numbers instead of names."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-53",
+   "field": "systems",
+   "type": "spark",
+   "s": {
+    "fact": "Early modems used sound to transmit data, literally 'dialing up' and singing to each other over standard telephone lines.",
+    "q": "What was the name of the sound produced by early 56k modems when connecting?",
+    "options": [
+     "Handshaking",
+     "Packet-syncing",
+     "Frequency-hopping"
+    ],
+    "answer": 0,
+    "why": "This 'handshake' was the audio exchange of configuration information between two devices to establish a connection speed and protocol."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-54",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Does the internet weigh anything?",
+    "body": "A common internet myth suggests the internet gains mass as data is added. In reality, the internet is information stored as physical states—electrons or photons—within hardware.\n\nWhile a hard drive's weight does not change when you fill it with files (as you are merely rearranging existing electrons), a device storing information might technically have a different energy state. However, due to mass-energy equivalence, this difference is so infinitesimally small that it is impossible to measure with standard scales. The internet is a system of movement and storage, not a physical object with cumulative mass."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-55",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The accidental invention of the webcam",
+    "body": "In 1991, researchers at the University of Cambridge were tired of walking to the break room only to find the coffee pot empty. They rigged a primitive camera to take a grayscale image of the pot every few seconds.\n\nThey uploaded these frames to the internal university network, creating the world’s first webcam. When the web went public, the 'Trojan Room Coffee Pot' became a global sensation, with people logging in from all over the world just to watch coffee brew in a dark lab."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-56",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Packet switching: The internet's backbone",
+    "body": "The internet doesn't send files in one piece. Instead, it breaks data into tiny 'packets,' each stamped with a destination address, a return address, and a sequence number.\n\nThese packets take different routes across the globe, bouncing between routers to avoid congestion. Once they reach their destination, the receiver reassembles them into the original file. If one packet goes missing, the system simply requests that specific piece to be resent. This decentralized method is why the internet is so resilient to individual network failures."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-57",
+   "field": "startups",
+   "type": "spark",
+   "s": {
+    "fact": "Better Place spent about $850 million and sold fewer than 1,200 cars in its attempt to end oil dependence through battery swapping.",
+    "q": "How many cars did Better Place sell?",
+    "options": [
+     "Fewer than 1,200 cars",
+     "About 850 million cars",
+     "Millions of cars"
+    ],
+    "answer": 0,
+    "why": "The text states that it spent about $850 million and sold fewer than 1,200 cars."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-58",
+   "field": "startups",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "The Expensive Pit Stop",
+    "body": "Better Place is like a company that builds an immensely expensive network of custom pit stops for a vehicle nobody is buying. Despite spending a massive fortune of about $850 million, the venture ultimately stalled with fewer than 1,200 cars sold.\n\nIt serves as a stark example of a grand vision to end oil dependence running out of fuel due to a massive gap between capital spent and actual vehicle adoption.",
+    "source": {
+     "title": "Better Place: swapping batteries, burning cash"
+    }
+   }
+  },
+  {
+   "id": "2026-12-18-48969-59",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "AlphaFold used a neural network to predict the 3D shape of a protein from its sequence of letters in hours instead of years.",
+    "q": "What did the neural network learn to predict?",
+    "options": [
+     "The 3D shape of a protein",
+     "The future price of oil",
+     "The distribution of relative humidity"
+    ],
+    "answer": 0,
+    "why": "The text explains that a neural network learned to predict the 3D shape of a protein from its sequence of letters."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-60",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "Speeding Up Biology",
+    "body": "Imagine a traditional laboratory taking years to manually determine what a neural network can now solve. If a neural network can accurately predict a protein's 3D shape from a sequence of letters in just hours...\n\nPredict what happens to the timeline of biological discoveries: research that previously required years of painstaking lab work can now be compressed into a fraction of a day, drastically accelerating scientific progress.",
+    "source": {
+     "title": "Highly accurate protein structure prediction with AlphaFold"
+    }
+   }
+  },
+  {
+   "id": "2026-12-18-48969-61",
+   "field": "energy",
+   "type": "spark",
+   "s": {
+    "fact": "Two scientists made the first believable forecast of doubling CO2 using a single column of virtual air and hundreds of hours of computer time.",
+    "q": "What did the two scientists forecast?",
+    "options": [
+     "The effects of doubling CO2",
+     "The wealth of nations",
+     "The manufacturing of pins"
+    ],
+    "answer": 0,
+    "why": "The text states they made the first believable forecast of what doubling CO2 would do."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-62",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "The Virtual Column",
+    "body": "Creating the first believable forecast of atmospheric thermal equilibrium is like testing a massive bridge using a single, meticulously crafted miniature model. Using just a single column of virtual air and hundreds of hours of precious computer time, two scientists achieved a breakthrough.\n\nEven though it required intensive computational resources, their forecast still holds up more than half a century later, proving the power of targeted atmospheric modeling.",
+    "source": {
+     "title": "Thermal equilibrium of the atmosphere with a given distribution of relative humidity"
+    }
+   }
+  },
+  {
+   "id": "2026-12-18-48969-63",
+   "field": "econ",
+   "type": "spark",
+   "s": {
+    "fact": "A shy Scottish professor asked why some nations grow rich, starting with a workshop that made pins, and wrote the founding book of economics.",
+    "q": "What did the workshop described in the text make?",
+    "options": [
+     "Pins",
+     "Electric cars",
+     "Virtual air columns"
+    ],
+    "answer": 0,
+    "why": "The text mentions a workshop that made pins."
+   }
+  },
+  {
+   "id": "2026-12-18-48969-64",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "From Pins to Prosperity",
+    "body": "Picture a shy Scottish professor closely observing a small workshop where workers make pins. By asking why some nations grow rich and analyzing this simple manufacturing process...\n\nPredict the outcome: this inquiry blossoms into the founding book of economics, providing foundational answers about the wealth of nations that shape our understanding of trade and labor to this day.",
+    "source": {
+     "title": "An Inquiry into the Nature and Causes of the Wealth of Nations"
+    }
+   }
+  },
+  {
+   "id": "2026-12-18-48969-65",
+   "field": "history",
+   "type": "gstory",
+   "x": {
+    "kind": "Story",
+    "title": "The Great Emu War of 1932",
+    "date": "November 1932",
+    "hook": "Desperate Australian farmers declared war on flightless birds. The military brought machine guns, but the emus had other plans.",
+    "slides": [
+     {
+      "h": "A Feathered Invasion",
+      "text": "Post-WWI veterans settled in Western Australia, struggling with wheat farming. During a drought, 20,000 emus migrated inland, trampling fences and devouring crops. The local farmers, many of them ex-soldiers, demanded heavy artillery. Minister of Defence George Pearce agreed, sending Major G.P.W. Meredith with two Lewis guns and 10,000 rounds of ammunition to cull the menace."
+     },
+     {
+      "h": "Tactical Superiority",
+      "text": "The military expected the birds to stand still. Instead, the emus deployed guerrilla tactics, splitting into small groups and vanishing into the scrub. Their speed and resilience were shocking; when fired upon, they scattered in every direction, absorbing bullets that would stop a man. One soldier joked the birds could replace the Australian infantry as they could endure machine gun fire like tanks."
+     },
+     {
+      "h": "The Truck Chase",
+      "text": "Major Meredith tried mounting a machine gun on a truck, hoping to mow down the flock while driving alongside. The terrain was too rugged, bouncing the vehicle so violently that the gunner couldn't aim, let alone hit a target. The emus easily outpaced the vehicle, leading the soldiers on a wild, fruitless chase across the dusty outback."
+     },
+     {
+      "h": "Humiliation",
+      "text": "After several weeks and thousands of rounds fired, the military withdrew. Official reports claimed only a few hundred emus were killed—a negligible fraction of the population. The media mocked the government, with one politician asking if medals would be awarded to the birds. The emus remained in the fields, effectively winning the conflict through sheer numbers and chaotic movement."
+     },
+     {
+      "h": "The Aftermath",
+      "text": "The Australian government eventually abandoned military intervention. Instead, they reverted to a bounty system, which proved far more effective. In the end, the 'Emu War' became a symbol of human hubris when pitted against the unpredictability of nature. The birds had proven that, sometimes, you can't just shoot your way out of an agricultural logistics problem."
+     }
+    ],
+    "why": "It illustrates the absurdity of applying military solutions to complex ecological problems.",
+    "q": "Why did the military's use of machine guns against the emus fail so spectacularly?",
+    "options": [
+     "The guns were faulty.",
+     "The emus used evasive maneuvers and scatter tactics.",
+     "The soldiers were outnumbered by farmers."
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "2026-12-18-48969-66",
+   "field": "systems",
+   "type": "gstory",
+   "x": {
+    "kind": "Investigation",
+    "title": "The 2003 Northeast Blackout",
+    "date": "August 14, 2003",
+    "hook": "On a sweltering summer afternoon, 50 million people lost power instantly. It started with a tree, but it ended with the collapse of an entire grid.",
+    "slides": [
+     {
+      "h": "The Silent Trigger",
+      "text": "At 2:02 PM, a high-voltage power line in Ohio sagged into overgrown tree branches. A short circuit tripped the line, causing it to shut down. Under normal circumstances, this would be a minor hiccup. However, the grid's monitoring software—the XA/21 system—experienced a race condition bug. It froze, preventing operators from seeing the cascade of alerts as other lines began to overload and trip."
+     },
+     {
+      "h": "A Blind Control Room",
+      "text": "Because the alarm system was dead, operators at FirstEnergy had no idea their grid was unstable. They dismissed calls from neighbors about local power fluctuations, believing their own screens were reporting accurately. While they poked at the unresponsive software, the electrical load shifted onto adjacent lines, which then tripped one by one, creating a massive, uncontrollable flow of power moving north toward Michigan."
+     },
+     {
+      "h": "The Cascade Begins",
+      "text": "By 4:00 PM, the system had lost enough capacity that the frequency of the grid began to swing wildly. Generating plants sensed the danger and automatically disconnected to protect their hardware, causing even more load to shift to the remaining, already-taxed lines. It was a digital and physical domino effect, moving at the speed of electricity across state lines."
+     },
+     {
+      "h": "Darkness Falls",
+      "text": "Within minutes, the failure jumped from Ohio to Michigan, then Ontario, New York, and New England. Subway systems stopped, airports went dark, and millions were stranded in elevators. The failure traveled at incredible speeds, dragging the entire Eastern Interconnection down into a state of total darkness. The grid had effectively committed suicide because it couldn't tell the operators that its internal monitoring was blind."
+     },
+     {
+      "h": "Root Cause Revealed",
+      "text": "The root cause was a combination of poorly maintained vegetation—which caused the initial trip—and a critical race condition bug in the XA/21 alarm management software that prevented operators from receiving critical failure notifications. Because the alarm system failed silently, operators remained unaware of the cascading failures until it was far too late to isolate the affected areas."
+     }
+    ],
+    "why": "It highlights the dangers of 'silent failures' in complex, interconnected automated systems.",
+    "q": "What was the root cause?",
+    "options": [
+     "A malicious cyberattack by a state actor.",
+     "A race condition bug in the alarm software alongside poor tree trimming.",
+     "A catastrophic hardware failure at a major nuclear power plant."
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "2026-12-18-48969-67",
+   "field": "security",
+   "type": "gcase",
+   "c": {
+    "title": "The Morris Worm's Older Brother: The 1988 Internet Worm",
+    "date": "2 November 1988",
+    "field": "security",
+    "hook": "A single graduate student's experiment accidentally brought the early internet to its knees.",
+    "setting": [
+     "In the late 1980s, the internet was a small, trusting network of research institutions and universities. It was a digital Wild West where 'security' was often treated as a polite suggestion rather than a requirement.",
+     "Robert Tappan Morris, a Cornell graduate student, wanted to gauge the size of this growing network. He unleashed a small program designed to replicate itself and hop between machines, never imagining it would become the first major worm to cripple the nascent infrastructure."
+    ],
+    "timeline": [
+     {
+      "t": "1988-11-02 18:00",
+      "text": "The worm is released from a terminal at MIT to disguise its origin."
+     },
+     {
+      "t": "1988-11-02 20:00",
+      "text": "Systems administrators at UC Berkeley notice their VAX computers are struggling."
+     },
+     {
+      "t": "1988-11-03 00:00",
+      "text": "The worm spreads globally, causing systems to crash as they become overwhelmed by thousands of copies of the program."
+     }
+    ],
+    "clues": [
+     "The program exploited a buffer overflow in 'fingerd', a service used to check user status.",
+     "The code was designed to only infect a machine if it wasn't already running, but a logic bug allowed it to ignore this check.",
+     "The worm did not have a malicious payload; it simply replicated so aggressively that it consumed all available system resources (CPU cycles)."
+    ],
+    "question": "What was the primary technical failure that turned a simple survey tool into a network-killing catastrophe?",
+    "options": [
+     {
+      "text": "A malicious command was injected to delete the system's root directory.",
+      "correct": false,
+      "feedback": "The worm was designed to be benign, not destructive; the damage was purely accidental exhaustion of resources."
+     },
+     {
+      "text": "A logic error caused the program to ignore its 'already infected' check, leading to infinite self-replication on single hosts.",
+      "correct": true,
+      "feedback": "The worm didn't realize it had already taken over a machine, so it kept spawning new processes until the CPU was maxed out."
+     },
+     {
+      "text": "The internet's DNS servers were flooded with requests, causing a total global resolution failure.",
+      "correct": false,
+      "feedback": "While the network felt the strain, the bottleneck was at the individual host level, not the DNS infrastructure."
+     }
+    ],
+    "reveal": [
+     "Robert Morris wrote the code to be 'polite'—it was supposed to ask if an infected machine was already running a copy of the worm before infecting it. However, he introduced a flaw in the logic: he assumed that if a machine answered 'yes', the worm would stay away.",
+     "In reality, the worm was programmed to ignore that check with a probability of 1 in 7. Even if the machine said 'I am already infected', the worm would sometimes force a re-infection anyway.",
+     "Because the worm infected machines so rapidly, these repeated infections overwhelmed the CPU capacity of the VAX and Sun machines of the day. The 'survey' effectively turned into a self-inflicted Denial of Service attack against the world's research network."
+    ],
+    "lessons": [
+     "Never underestimate the compounding effect of exponential processes in software.",
+     "Security by obscurity or 'trust-based' networking is insufficient for connected systems.",
+     "Even code intended for research requires rigorous edge-case testing before deployment to production environments."
+    ],
+    "impact": "It effectively crippled 10% of the world's 60,000 internet-connected computers and led to the creation of the first CERT (Computer Emergency Response Team).",
+    "sources": [
+     {
+      "title": "Morris worm (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Morris_worm"
+     }
+    ],
+    "recall": [
+     {
+      "q": "What was the primary method the Morris Worm used to propagate?",
+      "options": [
+       "Exploiting buffer overflows",
+       "Sending infected email attachments",
+       "Brute-forcing admin passwords"
+      ],
+      "answer": 0,
+      "why": "It targeted vulnerable network daemons like fingerd and sendmail via buffer overflows."
+     },
+     {
+      "q": "Why was the Morris Worm not intended to be malicious?",
+      "options": [
+       "It was designed by the US government",
+       "It was an academic experiment to estimate the size of the internet",
+       "It contained an kill switch to stop itself"
+      ],
+      "answer": 1,
+      "why": "Morris wanted to measure the growth of the internet, not cause damage."
+     },
+     {
+      "q": "What was the long-term impact on internet security?",
+      "options": [
+       "The internet was shut down",
+       "It led to the creation of CERT",
+       "All coding was banned"
+      ],
+      "answer": 1,
+      "why": "The massive outage highlighted the need for a dedicated team to handle network security incidents."
+     }
+    ],
+    "cards": [
+     {
+      "front": "What is a Buffer Overflow?",
+      "back": "A vulnerability where a program writes more data to a buffer than it can hold, overwriting adjacent memory and potentially allowing arbitrary code execution."
+     },
+     {
+      "front": "What is a Denial-of-Service (DoS) attack?",
+      "back": "An attack where a system is overwhelmed with requests until it can no longer provide service to legitimate users."
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-18-48969-68",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "What Drives People to Become Business Founders?",
+    "body": "A study of 10 million business founders reveals that startup propensities vary sharply by parental background and childhood location. Researchers analyzed three key components of the entrepreneurship pipeline: financial capital, early-career labor market experience, and the pre-labor-market childhood environment.\n\nAmong these factors, early-career labor market experience in entrepreneurial sectors emerges as the most important determinant of entrepreneurship. Furthermore, marginal entrepreneurs who are induced to start firms by shocks to their early-career labor market experience obtain similar returns to the average entrepreneur.",
+    "source": {
+     "title": "Marginal Revolution",
+     "url": "https://marginalrevolution.com/marginalrevolution/2026/12/who-becomes-a-founder.html?utm_source=rss&utm_medium=rss&utm_campaign=who-becomes-a-founder"
+    }
+   }
+  },
+  {
+   "id": "2026-12-18-48969-69",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Exploring the Candidate GRB Lens Pair",
+    "body": "The Astronomy Picture of the Day for December 18, 2026, highlights a fascinating astronomical discovery: a candidate gravitational lens pair involving a Gamma-Ray Burst (GRB).\n\nThis resource invites space enthusiasts to explore the cosmos through daily images and scientific discussions. It serves as a gateway for education and discovery regarding high-energy phenomena in our universe.",
+    "source": {
+     "title": "NASA News Releases",
+     "url": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/"
+    }
+   }
+  }
+ ]
+}
