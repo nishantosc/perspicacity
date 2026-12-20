@@ -1,0 +1,1042 @@
+{
+ "date": "2026-12-20",
+ "bits": [
+  {
+   "id": "2026-12-20-69078-0",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "The term 'bug' to describe a computer glitch was popularized by Grace Hopper after a literal moth was found trapped in a Harvard Mark II relay in 1947.",
+    "q": "Was this the very first time anyone used the word 'bug' to describe a technical malfunction?",
+    "options": [
+     "Yes, it was coined then.",
+     "No, engineers used the term for decades prior.",
+     "It was a typo of 'bog'."
+    ],
+    "answer": 1,
+    "why": "The term 'bug' had been used by engineers since the 1870s, including Thomas Edison, to describe mechanical faults long before computers existed."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-1",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Why we call it a 'Cloud'",
+    "body": "The 'cloud' icon has been a staple of network diagrams since the 1970s. When engineers needed to represent a complex, opaque network of switches and routers, they drew a cloud shape to signify 'something happening over there' without needing to document the messy internals.\n\nToday, we use the term to mask massive, distributed data centers. It’s the ultimate abstraction: we don't care about the physical hardware anymore; we just care about the service delivered from the foggy, conceptual ether."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-2",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "The 'backslash' (\\) character was introduced specifically for the C programming language in 1972 to act as an escape character for logical operators.",
+    "q": "Which keyboard layout standard originally lacked the backslash entirely?",
+    "options": [
+     "QWERTY",
+     "AZERTY",
+     "ASCII"
+    ],
+    "answer": 0,
+    "why": "The standard typewriter-based QWERTY layout did not have a backslash, forcing engineers to find a vacant spot on keyboards to implement it."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-3",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The Persistence of Latency",
+    "body": "Light in a vacuum travels at roughly 300,000 kilometers per second. Even in a high-quality fiber optic cable, signals travel at about two-thirds of that speed. This creates a hard physical 'speed limit' for cloud computing.\n\nIf you are in New York requesting data from a server in Tokyo, the signal must travel across the Pacific. Even if every router along the way worked instantly, the speed of light dictates a minimum round-trip time of about 150 milliseconds. Physics, not software, is the ultimate bottleneck for the global internet."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-4",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Unix time, or Epoch time, counts the number of seconds that have elapsed since midnight on January 1, 1970.",
+    "q": "When will 32-bit Unix systems overflow their integer capacity, leading to the 'Year 2038 problem'?",
+    "options": [
+     "2038",
+     "2050",
+     "2100"
+    ],
+    "answer": 0,
+    "why": "On January 19, 2038, a 32-bit signed integer representing time will hit its maximum value and roll over, potentially crashing legacy software."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-5",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Load Balancing magic",
+    "body": "At its simplest, a load balancer is a traffic cop for data. When a website gets too popular for one server to handle, we put a balancer in front. It receives every request and forwards it to one of many available backend servers.\n\nAlgorithms like 'Round Robin' simply cycle through servers one by one. More advanced versions track CPU load or response times to ensure no single server gets overwhelmed. It is the invisible force that prevents your favorite apps from crashing during a sudden traffic spike."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-6",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "The original TCP/IP protocol was designed to be robust enough to maintain communication even if large portions of the network were physically destroyed.",
+    "q": "Which US government agency funded the research that led to the development of TCP/IP?",
+    "options": [
+     "NASA",
+     "DARPA",
+     "The FCC"
+    ],
+    "answer": 1,
+    "why": "DARPA (then ARPA) sought a decentralized networking architecture that could withstand localized catastrophic failures, such as those caused by nuclear war."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-7",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The First Web Server",
+    "body": "In 1990, Tim Berners-Lee was working at CERN using a NeXT computer. He created the first web server and the first browser on that single machine. He even slapped a handwritten sticker on the box that read: 'This machine is a server. DO NOT POWER IT DOWN!!'\n\nHe understood that if he turned it off, the embryonic World Wide Web would cease to exist. It was a fragile, physical beginning to a system that now hosts billions of pages across millions of redundant, globally distributed servers."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-8",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Is 'The Cloud' just someone else's computer?",
+    "body": "The popular internet adage says, 'There is no cloud, it’s just someone else’s computer.' While catchy, it is technically an oversimplification. Modern cloud infrastructure is far more complex than a standard server.\n\nIt involves virtualization, automated scaling, multi-tenant resource sharing, and global distribution. You aren't just renting a box; you are tapping into a sophisticated software orchestration layer that abstracts away the hardware entirely. It is less like renting a computer and more like plugging into a utility grid where capacity is virtually infinite and elastic."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-9",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "The Day BGP Broke",
+    "body": "Border Gateway Protocol (BGP) is the 'map' that tells the internet how to route traffic between networks. It relies on the trust that networks will honestly advertise the paths they control. If a network falsely claims to own a major IP range, traffic gets rerouted into a digital black hole.\n\nIn 2008, a Pakistani ISP attempted to block YouTube domestically by announcing false routes. Because BGP lacks built-in verification, the rest of the world unknowingly adopted these faulty routes. For a few hours, YouTube effectively disappeared from the global map."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-10",
+   "field": "hardware",
+   "type": "spark",
+   "s": {
+    "fact": "Modern silicon microchips are manufactured in ultraclean environments using ultraviolet light so precise that the lasers are generated by vaporizing tiny droplets of molten tin with high-powered lasers 50,000 times per second.",
+    "q": "What metal is vaporized to generate extreme ultraviolet (EUV) light in advanced chip manufacturing?",
+    "options": [
+     "Tin",
+     "Gold",
+     "Mercury"
+    ],
+    "answer": 0,
+    "why": "Molten tin droplets are blasted twice by a high-powered carbon dioxide laser to create plasma that emits extreme ultraviolet light, enabling the etching of nanometer-scale transistors."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-11",
+   "field": "hardware",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Why we call computer memory 'RAM'",
+    "body": "The term 'RAM' stands for Random Access Memory, a name born in the era of magnetic core memory. Back then, engineers needed a term to distinguish memory where any word could be accessed in the same constant time, regardless of its physical location.\n\nUnlike magnetic tape, which required winding sequentially from start to finish, core memory allowed 'random' jumping to any address instantly. Though almost all modern computer memory is technically direct-access semiconductor storage, the vintage linguistic quirk stuck around."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-12",
+   "field": "hardware",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Trillions of transistors on a single fingernail",
+    "body": "Advanced commercial computer chips now pack over 100 billion microscopic transistors onto a single piece of silicon no larger than a postage stamp.\n\nTo visualize this scale, if a single transistor were the size of a grain of sand, that many transistors would cover an entire football field several feet deep. These switches turn on and off billions of times per second, operating at voltages so low that quantum tunneling effects start leaking current through barriers just a few atoms thick."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-13",
+   "field": "hardware",
+   "type": "spark",
+   "s": {
+    "fact": "Flash memory chips, like those in SSDs and smartphones, retain data permanently even when powered off by trapping electrons inside isolated pockets of polysilicon called floating gates.",
+    "q": "What physical phenomenon allows flash memory to keep your data saved without any electrical power?",
+    "options": [
+     "Quantum tunneling",
+     "Superconductivity",
+     "Magnetic polarization"
+    ],
+    "answer": 0,
+    "why": "High voltage pushes electrons through an insulating oxide barrier via quantum tunneling, where they remain trapped in a floating gate indefinitely surrounded by pristine silicon dioxide."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-14",
+   "field": "hardware",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How a CPU turns arithmetic into logic",
+    "body": "At its deepest hardware level, a central processing unit does not actually understand math. It relies entirely on billions of tiny microscopic switches called MOSFETs wired together into logic gates.\n\nBy arranging these switches in specific configurations, engineers build circuits that perform Boolean logic. When you ask a processor to add two numbers, it is simply routing electrical currents through a cascade of AND, OR, and NOT gates, translating binary voltage spikes into computed answers at lightning speed."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-15",
+   "field": "hardware",
+   "type": "spark",
+   "s": {
+    "fact": "The metal heat spreaders slapped onto computer processors are often made of copper plated with nickel, because copper conducts heat wonderfully while nickel prevents oxidation.",
+    "q": "Why is pure copper typically plated with a thin layer of nickel on top of CPU cooling lids?",
+    "options": [
+     "To stop the copper from tarnishing and corroding",
+     "To increase magnetic shielding for the circuits",
+     "To make the chip completely waterproof"
+    ],
+    "answer": 0,
+    "why": "While raw copper transfers thermal energy exceptionally well, it reacts quickly with air and forms a dull oxide layer that degrades performance, making nickel plating essential for longevity."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-16",
+   "field": "hardware",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Does overclocking a CPU actually melt your hardware?",
+    "body": "A persistent tech myth suggests that pushing a computer processor past its factory clock speeds will invariably melt the silicon chip into a puddle of goo.\n\nIn reality, modern CPUs feature robust thermal throttling and emergency shutdown circuits. If a processor gets too hot due to aggressive overclocking, it automatically drops its clock speed or cuts power entirely long before physical melting point is reached, preventing catastrophic hardware destruction."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-17",
+   "field": "hardware",
+   "type": "spark",
+   "s": {
+    "fact": "Early computer memories built in the 1950s used tiny doughnut-shaped magnetic ceramic rings threaded onto a complex grid of copper wires to store individual bits of data.",
+    "q": "What were magnetic core memory bits physically shaped like?",
+    "options": [
+     "Tiny rings",
+     "Microscopic cylinders",
+     "Flat squares"
+    ],
+    "answer": 0,
+    "why": "Magnetic core memory relied on minuscule ferrite rings that could be magnetized clockwise or counter-clockwise to represent zeros and ones, strung together by hand by factory workers."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-18",
+   "field": "hardware",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The accidental invention of the integrated circuit",
+    "body": "In the summer of 1958, engineer Jack Kilby was stuck working alone at Texas Instruments while most of his colleagues were away on vacation. Frustrated by the 'tyranny of numbers'—the nightmare of wiring thousands of individual transistors and resistors together—he had a radical epiphany.\n\nInstead of soldering separate components, Kilby realized an entire circuit could be built out of a single piece of semiconductor material like germanium. He carved the world's first working integrated circuit on a sliver of crystal, forever changing the trajectory of human technology."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-19",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "The ancient Greek philosopher Diogenes lived inside a large ceramic wine jar in the marketplace and publicly mocked social norms by carrying a lamp in broad daylight, claiming he was simply looking for an honest man.",
+    "q": "What philosophical school did Diogenes help champion through his radical, convention-defying lifestyle?",
+    "options": [
+     "Stoicism",
+     "Cynicism",
+     "Epicureanism"
+    ],
+    "answer": 1,
+    "why": "Diogenes was a founding figure of Cynicism, which taught that virtue is the only good and that humans should live in agreement with nature, rejecting wealth, power, and social status."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-20",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The surprising origin of the word 'idiot'",
+    "body": "In ancient Athens, an 'idiotes' was not a person of low intelligence, but simply a private citizen who did not participate in public political life. \n\nFor the Greeks, civic engagement in the democracy was a fundamental moral duty. Therefore, someone who stayed entirely out of public affairs was viewed as selfish, self-centered, and deficient in civic virtue."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-21",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Immanuel Kant never left his hometown",
+    "body": "Immanuel Kant, one of the most influential figures in the history of modern philosophy, lived to be 79 years old and famously never traveled more than 16 kilometers (10 miles) from his home city of Königsberg in East Prussia.\n\nDespite his literal immobility, Kant's mind mapped the entire architecture of human reason, ethics, and aesthetics, proving that profound intellectual travel requires no passport or physical transit."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-22",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "Philosopher Jeremy Bentham left instructions for his corpse to be dissected publicly, preserved, and dressed in his actual suit, and his auto-icon—complete with a wax head—still sits inside a wooden cabinet at University College London.",
+    "q": "What ethical framework did Jeremy Bentham found?",
+    "options": [
+     "Utilitarianism",
+     "Deontology",
+     "Existentialism"
+    ],
+    "answer": 0,
+    "why": "Bentham was the foundational utilitarian who argued that actions are right if they promote the greatest overall happiness for the greatest number of sentient beings."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-23",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Did René Descartes actually doubt his own existence?",
+    "body": "A persistent myth suggests René Descartes doubted everything, including whether he was a living human being. In reality, his famous conclusion 'I think, therefore I am' was not a moment of self-doubt, but the foundational bedrock of certainty he reached after systematically stripping away all possible illusions.\n\nHe realized that even if an all-powerful deceiver were manipulating his senses, there still had to be a conscious mind doing the doubting. Doubt itself proved the existence of the doubter."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-24",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "During the height of the Cold War, philosopher Bertrand Russell and physicist Albert Einstein co-authored a manifesto urging humanity to renounce nuclear weapons, declaring: 'Remember your humanity, and forget the rest.'",
+    "q": "What major global scientific organization traces its origins directly to the Russell-Einstein Manifesto?",
+    "options": [
+     "The CERN Laboratory",
+     "The Pugwash Conferences on Science and World Affairs",
+     "The Intergovernmental Panel on Climate Change"
+    ],
+    "answer": 1,
+    "why": "The manifesto catalyzed the formation of the Pugwash Conferences, bringing together prominent scientists and scholars to work toward reducing the threat of armed conflict."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-25",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The paradox of the shipwrecked boat",
+    "body": "Ancient Greek philosophers loved the Ship of Theseus: if you replace every wooden plank on a ship over time as it decays, is it still the same ship?\n\nThomas Hobbes added a mischievous twist centuries later. He asked what happens if someone collects all the discarded old planks and builds a second ship out of them. Which of the two vessels is the true original Ship of Theseus? This simple puzzle forces us to confront how identity persists through time and physical change."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-26",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How the veil of ignorance designs a fair society",
+    "body": "In 1971, political philosopher John Rawls introduced a thought experiment called the 'veil of ignorance.' He asked people to design the rules of a just society without knowing what social class, race, gender, or level of natural talent they would end up with inside that society.\n\nBecause rational individuals would want to protect themselves against the worst-case scenario, Rawls argued they would naturally construct a system that guarantees basic liberties and helps the least advantaged. It is a brilliant blueprint for fairness born entirely from self-interest."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-27",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if everyone lied all the time?",
+    "body": "Immanuel Kant proposed a rigid ethical test: act only according to rules you would want everyone else to adopt as a universal law. He argued that lying is always morally wrong because if everyone lied all the time, the very concept of a promise or truth would self-destruct.\n\nIf total deception became a universal rule, no one would believe any statement made by anyone else. Communication would instantly fail, proving that lying relies on the background assumption that most people are usually telling the truth."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-28",
+   "field": "robotics",
+   "type": "spark",
+   "s": {
+    "fact": "Early industrial robot arms achieved pinpoint accuracy using heavy hydraulic fluid power, but they were so strong they could easily crush a car or a human worker if their control loops glitched.",
+    "q": "What major safety hazard did early hydraulic industrial robots present?",
+    "options": [
+     "They leaked toxic green coolant constantly.",
+     "Their immense brute force could easily overpower safety barriers.",
+     "They were completely blind to all obstacles."
+    ],
+    "answer": 1,
+    "why": "Hydraulics deliver massive force, meaning a control error could translate into catastrophic structural damage or injury before a human could blink."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-29",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The tragic theatrical birth of the word 'robot'",
+    "body": "The word 'robot' does not come from engineering labs or heavy industry. It was coined by the Czech writer Karel Čapek in his 1920 sci-fi play, *R.U.R.* (Rossum's Universal Robots).\n\nDerived from the Slavic word *robota*, meaning forced labor or serfdom, the term originally described biological artificial humans grown in vats. Engineers quickly adopted the word for mechanical automation, divorcing it from its flesh-and-blood literary origins."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-30",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "6DOF: The absolute limits of spatial freedom",
+    "body": "Every rigid body moving freely through three-dimensional space possesses exactly six degrees of freedom, abbreviated as 6DOF. This means it can move along three linear axes (up/down, left/right, forward/back) and rotate around three rotational axes (pitch, yaw, roll).\n\nControlling all six of these axes simultaneously requires complex multivariable feedback loops. Industrial robot arms and spacecraft thruster arrays must constantly calculate matrix transformations to manage every single one of these variables at once."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-31",
+   "field": "robotics",
+   "type": "spark",
+   "s": {
+    "fact": "The 'inverted pendulum' problem—balancing a broomstick upright on your palm—is the fundamental mathematical model used to keep two-wheeled self-balancing scooters and humanoid robots from falling over.",
+    "q": "What fundamental control challenge does balancing a stick on your hand represent in robotics?",
+    "options": [
+     "Statically stable friction management",
+     "An inherently unstable dynamic system requiring constant correction",
+     "A purely open-loop mechanical toggle"
+    ],
+    "answer": 1,
+    "why": "An inverted pendulum will fall over instantly without continuous, active sensor feedback and motor adjustments."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-32",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "PID controllers: The unseen mathematical brains of automation",
+    "body": "Proportional-Integral-Derivative (PID) controllers are the silent workhorses of feedback loops, running inside everything from cruise control in cars to robotic surgical arms.\n\nThe proportional term looks at current error, the integral looks at past accumulated errors, and the derivative predicts future error based on the rate of change. By constantly blending these three terms together, the controller smooths out jittery movements and hits target positions with pinpoint precision."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-33",
+   "field": "robotics",
+   "type": "spark",
+   "s": {
+    "fact": "Unmanned aerial drones use high-speed Inertial Measurement Units (IMUs) containing tiny microscopic vibrating structures to calculate their orientation thousands of times every second.",
+    "q": "What microscopic physical property do MEMS gyroscopes inside drone IMUs rely on to detect rotation?",
+    "options": [
+     "The Coriolis effect on vibrating masses",
+     "Magnetic north alignment via liquid compasses",
+     "Laser light interference in fiber loops"
+    ],
+    "answer": 0,
+    "why": "MEMS gyroscopes use tiny vibrating structures that experience a secondary physical force (the Coriolis effect) when the device rotates."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-34",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Do autonomous robots actually 'think' like humans do?",
+    "body": "It is a common myth that autonomous robots possess human-like situational awareness and reasoning. In reality, most robotic systems operate entirely through strict mathematical optimization and deterministic state machines.\n\nWhile machine learning allows modern robots to recognize objects or navigate complex terrain, their core control systems are still bound by rigid logic, probability distributions, and sensor thresholds. They do not understand the world; they merely calculate optimal numerical vectors."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-35",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "Shakey the robot and the dawn of machine reasoning",
+    "body": "In 1966, researchers at the Stanford Research Institute activated Shakey, widely considered the world's first mobile robot capable of reasoning about its own actions.\n\nShakey earned its nickname because it rattled loudly across the room while stopping every few feet to process its environment using a primitive television camera and an onboard computer the size of a refrigerator. It could push wooden blocks around rooms, proving that machines could plan complex sequences of physical actions."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-36",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if time-delay haunted every robotic arm on Earth?",
+    "body": "If every robotic arm on assembly lines experienced even a one-second communication delay, global manufacturing would grind to a catastrophic halt within minutes.\n\nIndustrial automation relies on ultra-fast local feedback loops running in milliseconds. Without instantaneous local sensor data, machines would overshoot targets, collide with safety cages, and shatter fragile components before remote servers could intervene."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-37",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Muscles: Little Mice Under the Skin",
+    "body": "The word \"muscle\" comes from the Latin *musculus*, meaning \"little mouse.\" Ancient Romans looked at the rippling movement of flexed biceps under the skin and thought it resembled mice scurrying beneath the sheets.\n\nNext time you lift a heavy object, remember you are technically exercising a colony of metaphorical rodents."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-38",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Your bones are structurally stronger than concrete pound-for-pound, largely due to a clever composite of collagen and calcium phosphate.",
+    "q": "Approximately what fraction of your total body weight do your bones make up?",
+    "options": [
+     "About 5 percent",
+     "About 14 percent",
+     "About 30 percent"
+    ],
+    "answer": 1,
+    "why": "Bone is a living composite material that balances flexibility from collagen with compressive strength from minerals, accounting for roughly 14 percent of adult body weight."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-39",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Sixty Thousand Miles of Blood Vessels",
+    "body": "If you laid out every blood vessel in a single adult human end-to-end, the string would stretch for roughly 60,000 to 100,000 miles. That is enough to circle the Earth more than two times.\n\nNearly all of this astonishing length comes from microscopic capillaries, which are so narrow that red blood cells must travel through them in single file to deliver oxygen."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-40",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "The human liver is the only internal human organ with a remarkable capacity to regenerate entirely from as little as 25 percent of its original mass.",
+    "q": "Which major cell type drives this rapid regeneration?",
+    "options": [
+     "Hepatocytes",
+     "Nephrons",
+     "Osteocytes"
+    ],
+    "answer": 0,
+    "why": "Hepatocytes make up about 80 percent of the liver's mass and can rapidly divide to restore lost tissue after injury or surgical removal."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-41",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Do Fingernails Keep Growing After Death?",
+    "body": "It is a popular belief that hair and fingernails continue to sprout after a person dies. In reality, this is a grim optical illusion caused by dehydration.\n\nAs a body loses moisture after death, the surrounding skin retracts and shrinks away from the nail beds and hair follicles. This exposes more of the keratin structures, making them appear longer than they were in life."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-42",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "The human eye can distinguish roughly 10 million different color variations, yet it has a massive blind spot where the optic nerve connects to the retina.",
+    "q": "How does the brain normally handle this missing patch of visual data?",
+    "options": [
+     "It leaves the spot completely black",
+     "It fills in the gap using surrounding visual context",
+     "It constantly twitches the eye to scan past it"
+    ],
+    "answer": 1,
+    "why": "Your visual cortex cleverly extrapolates and fills in the missing information from the surrounding background, meaning you never notice the gap during daily life."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-43",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Why Spiciness is a Trick Played on Your Nerves",
+    "body": "Capsaicin, the chemical that makes chili peppers burn, does not actually cause a chemical burn or damage tissue. Instead, it tricks your nervous system into feeling heat.\n\nIt binds to TRPV1 receptors on sensory neurons, which normally activate when ambient temperatures rise above 109°F. Your brain receives this signal and reacts as if your mouth is literally on fire, releasing sweat and endorphins in response."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-44",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What If You Stopped Producing Earwax?",
+    "body": "Cerumen, better known as earwax, sounds like a nuisance, but it is actually a vital defense mechanism for your auditory canal. It acts as a sticky trap for dust, bacteria, and insects.\n\nWithout it, your inner ear would dry out, itch constantly, and become far more vulnerable to painful fungal and bacterial infections. Your ears actually clean themselves naturally, moving old wax outward as you chew and talk."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-45",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The Man with Two Heartbeats",
+    "body": "In 1967, South African surgeon Christiaan Barnard performed the world's first successful human heart transplant. Because of technical limitations at the time, the recipient's diseased heart was not always fully removed.\n\nInstead, the donor heart was sometimes sewn in alongside the original organ, creating a temporary \"piggyback\" transplant where two hearts beat simultaneously inside one chest, pumping blood in tandem."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-46",
+   "field": "startups",
+   "type": "spark",
+   "s": {
+    "fact": "PayPal's early growth team noticed that users who received a $10 sign-up bonus were significantly more likely to keep using the service and invite others.",
+    "q": "What was this aggressive referral strategy commonly dubbed by startup circles later on?",
+    "options": [
+     "Growth hacking",
+     "Viral laundering",
+     "Network padding"
+    ],
+    "answer": 0,
+    "why": "This tactic pioneered the term 'growth hacking,' blending marketing with product engineering to manufacture rapid user acquisition."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-47",
+   "field": "startups",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The HP Garage Origin Myth",
+    "body": "In 1939, two Stanford graduates named Bill Hewlett and Dave Packard rented a small garage in Palo Alto with an initial capital investment of just $538. They began building an audio oscillator, their very first electronic product.\n\nThat humble garage is now universally celebrated as the birthplace of Silicon Valley. Decades later, HP even purchased the property back to restore it as a historical shrine to garage entrepreneurship."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-48",
+   "field": "startups",
+   "type": "spark",
+   "s": {
+    "fact": "When Phil Knight and Bill Bowerman started Nike in 1964 under the name Blue Ribbon Sports, they initially sold imported Japanese running shoes out of the trunk of a car.",
+    "q": "What was the brand name of the Japanese running shoes they imported before creating Nike?",
+    "options": [
+     "Onitsuka Tiger",
+     "Mizuno",
+     "Asics"
+    ],
+    "answer": 0,
+    "why": "Knight imported Onitsuka Tiger shoes from Japan before a fallout led him to launch Nike and introduce the iconic swoosh."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-49",
+   "field": "startups",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the Word 'Bootstrapping' Comes From",
+    "body": "Long before startup founders used 'bootstrapping' to mean building a company without outside funding, the phrase came from an old English idiom: 'to pull oneself over a fence by one's bootstraps.'\n\nFirst appearing in the early 19th century, the expression originally mocked the physical impossibility of lifting yourself by the tabs on your own boots. Over time, entrepreneurs adopted it to describe the magical feat of funding a business solely through early customer revenue."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-50",
+   "field": "startups",
+   "type": "spark",
+   "s": {
+    "fact": "Before Blockbuster famously turned down an opportunity to buy Netflix for $50 million in 2000, Netflix's primary business model relied on avoiding late fees entirely.",
+    "q": "How did Netflix make money before transitioning to its pioneering subscription streaming model?",
+    "options": [
+     "Renting DVDs via mail with no due dates",
+     "Selling used VHS tapes at flea markets",
+     "Running pay-per-view cable channels"
+    ],
+    "answer": 0,
+    "why": "Netflix disrupted the video rental market by letting customers keep DVDs as long as they wanted for a flat monthly fee, eliminating late penalties."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-51",
+   "field": "startups",
+   "type": "spark",
+   "s": {
+    "fact": "Airbnb founders initially funded their cash-strapped startup during the 2008 election by designing and selling novelty breakfast cereals named after politicians.",
+    "q": "What were the political cereal brands called?",
+    "options": [
+     "Obama O's and Cap'n McCain's",
+     "Biden Bran and Romney Rice",
+     "Clinton Crunch and Bush Berries"
+    ],
+    "answer": 0,
+    "why": "They sold thousands of boxes of 'Obama O's' and 'Cap'n McCain's' for $40 a box, raising crucial early cash to keep their failing website alive."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-52",
+   "field": "startups",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "The Lean Startup Loop",
+    "body": "Popularized by Eric Ries, the Lean Startup methodology replaces elaborate business plans with a scientific loop designed to minimize wasted effort: Build, Measure, Learn.\n\nInstead of spending years building a product in secret, founders release a bare-bones version called a Minimum Viable Product (MVP). They measure how real customers react, gather raw data, and rapidly pivot or persevere based on actual market feedback."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-53",
+   "field": "startups",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The Twitter Oink Pivot",
+    "body": "Before Twitter became a global communications giant, its founders were working on a dying podcasting platform called Odeo. When Apple launched a competing podcast app, Odeo's leadership panicked and held a company-wide brainstorming hackathon.\n\nDuring this internal retreat, Jack Dorsey pitched an idea for a simple SMS-based status-updating service where friends could share what they were doing in 140 characters or less. That side project completely eclipsed Odeo, giving birth to Twitter."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-54",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "On a Tuesday morning in Europe, major websites like the BBC, the Guardian, Reddit, Amazon and the UK government's website showed error pages at once because of one customer changing a perfectly valid setting.",
+    "q": "What caused multiple major websites in Europe to show error pages at once?",
+    "options": [
+     "A cyber attack",
+     "One customer changing a perfectly valid setting",
+     "A massive power outage"
+    ],
+    "answer": 1,
+    "why": "The text states that the trigger was one customer changing a perfectly valid setting."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-55",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "The Domino Effect",
+    "body": "Just like a single falling domino can start a chain reaction that knocks down an entire row, a single setting change by one customer caused multiple major websites to show error pages at once.\n\nIn interconnected systems, a tiny adjustment in one place can instantly ripple outward and impact many unrelated services.",
+    "source": {
+     "title": "Fastly: one customer, one setting, half the news"
+    }
+   }
+  },
+  {
+   "id": "2026-12-20-69078-56",
+   "field": "systems",
+   "type": "spark",
+   "s": {
+    "fact": "After a nine-month journey, a NASA spacecraft vanished behind Mars 49 seconds early and was never heard from again.",
+    "q": "How long after disappearing behind Mars was the NASA spacecraft never heard from again?",
+    "options": [
+     "49 seconds early",
+     "9 months",
+     "24 hours"
+    ],
+    "answer": 0,
+    "why": "The text states the spacecraft vanished behind Mars 49 seconds early and was never heard from again."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-57",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "The Journey's End",
+    "body": "Imagine a spacecraft traveling for nine months toward a distant planet, only to vanish behind it unexpectedly.\n\nBased on the text, what happens after the NASA spacecraft vanishes behind Mars 49 seconds early? It is never heard from again.",
+    "source": {
+     "title": "Mars Climate Orbiter: lost in conversion"
+    }
+   }
+  },
+  {
+   "id": "2026-12-20-69078-58",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "A neural network learned to predict the 3D shape of a protein from its sequence of letters, solving in hours what could take a lab years.",
+    "q": "What did the neural network learn to predict?",
+    "options": [
+     "The 3D shape of a protein from its sequence of letters",
+     "The weather forecast for the next decade",
+     "The exact speed of a spacecraft"
+    ],
+    "answer": 0,
+    "why": "The text explicitly states that a neural network learned to predict the 3D shape of a protein from its sequence of letters."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-59",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "Speeding Up Discovery",
+    "body": "Think of a neural network as a master builder who can instantly assemble a complex puzzle that would take a human years to piece together by hand.\n\nBy working in hours instead of years, this tool drastically compresses the timeline required to solve complex protein structures from letter sequences.",
+    "source": {
+     "title": "Highly accurate protein structure prediction with AlphaFold"
+    }
+   }
+  },
+  {
+   "id": "2026-12-20-69078-60",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "Votes and Pages",
+    "body": "Imagine a popularity contest where endorsements from respected figures carry more weight than endorsements from everyday people. \n\nSimilarly, these students treated links as votes, ensuring that votes from important pages counted more to create Google.",
+    "source": {
+     "title": "The anatomy of a large-scale hypertextual Web search engine"
+    }
+   }
+  },
+  {
+   "id": "2026-12-20-69078-61",
+   "field": "ai",
+   "type": "gstory",
+   "x": {
+    "kind": "Story",
+    "title": "The 1986 Discovery of Backpropagation",
+    "date": "October 1986",
+    "hook": "For years, artificial neural networks were considered a scientific dead end. A landmark paper changed that by proving how deep layers could actually learn.",
+    "slides": [
+     {
+      "h": "The Winter of Neural Nets",
+      "text": "By the mid-1980s, the AI field had largely abandoned connectionism. Critics argued that simple networks couldn't solve complex, non-linear problems like the XOR gate. Research funding shifted toward expert systems, which relied on hand-coded rules rather than learning. Many believed the dream of 'thinking machines' based on biological principles was a fantasy that would never scale beyond basic patterns."
+     },
+     {
+      "h": "The Hidden Layer Problem",
+      "text": "The central challenge was the 'credit assignment problem.' In a network with multiple layers, how do you know which specific neuron was responsible for an error in the output? Without a way to adjust the weights of neurons buried deep in the structure, deep learning was mathematically impossible. It seemed like a mathematical wall we couldn't climb."
+     },
+     {
+      "h": "A Rediscovered Technique",
+      "text": "David Rumelhart, Geoffrey Hinton, and Ronald Williams published a paper in Nature describing the backpropagation algorithm. While the core idea of using the chain rule from calculus had been suggested by others like Paul Werbos years prior, this team provided the definitive proof that it worked for multi-layer networks. It was a simple, elegant mechanism for passing errors backward through the layers."
+     },
+     {
+      "h": "The Gradient Descent Shift",
+      "text": "The algorithm functioned by calculating the gradient of the error function with respect to each weight in the network. By shifting weights in the opposite direction of the gradient, the network gradually minimized its mistakes. It turned 'learning' into an optimization problem, allowing the computer to tune millions of parameters automatically based on training data."
+     },
+     {
+      "h": "The Modern AI Foundation",
+      "text": "This discovery transformed neural networks from academic curiosities into the engines of modern AI. Every large language model and image generator today relies on the principles established in this 1986 paper. It proved that provided enough data and compute, depth in a network leads to emergent, powerful capabilities. The long winter of neural networks had finally come to an end."
+     }
+    ],
+    "why": "This event marked the birth of deep learning, providing the fundamental mathematical framework that powers almost all modern AI models.",
+    "q": "What was the critical mathematical breakthrough provided by backpropagation?",
+    "options": [
+     "A way to calculate weight adjustments in deep layers",
+     "A method to delete redundant nodes in a network",
+     "A faster way to encode human expert rules"
+    ],
+    "answer": 0
+   }
+  },
+  {
+   "id": "2026-12-20-69078-62",
+   "field": "philosophy",
+   "type": "gstory",
+   "x": {
+    "kind": "Investigation",
+    "title": "The Case of the Misclassified Human",
+    "date": "June 2015",
+    "hook": "When Google Photos launched, it was celebrated for its smart tagging capabilities. A massive controversy erupted when the algorithm categorized Black individuals as 'gorillas'.",
+    "slides": [
+     {
+      "h": "The Viral Discovery",
+      "text": "Jacky Alciné, a software developer, noticed his photos were being grouped into a folder labeled 'Gorillas.' The problem was that the photos contained only him and his friend. He tweeted his discovery, and within hours, the issue became a national headline. For an AI product meant to demonstrate the pinnacle of machine vision, this was a catastrophic failure of social and technical design."
+     },
+     {
+      "h": "The Technical Clues",
+      "text": "Engineers quickly confirmed that the neural network was not acting out of malice; it was blindly following statistical patterns. The model had been trained on millions of images. If the training data contains a disproportionate number of images of primates and very few diverse photos of Black people, the model creates an association. It was a mirror reflecting the biases of the internet's visual history."
+     },
+     {
+      "h": "The Ethics of Classification",
+      "text": "This incident triggered a broader debate in philosophy and ethics regarding algorithmic neutrality. Can an algorithm ever be truly 'neutral' if it learns from human data? The failure exposed that developers were treating machine learning as purely mathematical, ignoring the social baggage attached to categorization. The act of labeling is inherently value-laden, yet it was treated as a simple engineering task."
+     },
+     {
+      "h": "The 'Band-Aid' Fix",
+      "text": "Google's immediate response was to block the software from identifying any primates at all. By simply removing the categories 'gorilla,' 'chimp,' and 'monkey' from the system, they neutralized the harm. However, this sparked further criticism: instead of teaching the model to see correctly, the company simply rendered the model 'blind' to certain subjects to avoid further public relations disasters."
+     },
+     {
+      "h": "The Root Cause",
+      "text": "The root cause was a lack of representative diversity in the training dataset and the failure to perform 'adversarial' testing that included diverse skin tones. The model was trained on a skewed set of historical data that lacked sufficient examples of Black people, causing the system to map images of dark-skinned faces onto the closest matching—but deeply offensive—visual category available in its limited, biased 'world' of object labels."
+     }
+    ],
+    "why": "It remains the canonical example of algorithmic bias and the failure to consider human impact in the design of large-scale computer vision systems.",
+    "q": "What was the root cause?",
+    "options": [
+     "A developer manually hardcoded the wrong labels",
+     "The model lacked representative training data and diversity",
+     "The AI was programmed to be intentionally offensive"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "2026-12-20-69078-63",
+   "field": "ai",
+   "type": "gcase",
+   "c": {
+    "title": "The Microsoft Tay Bot: Learning from the Internet",
+    "date": "23 March 2016",
+    "field": "ai",
+    "hook": "A friendly AI chatbot released by Microsoft to learn from human conversation turned into a hate-spewing troll in less than a day.",
+    "setting": [
+     "In March 2016, Microsoft’s Technology and Research and Bing teams launched an experimental conversational AI bot named Tay on Twitter. Designed to mimic the language patterns of a 19-year-old American teen, Tay was built to engage people in casual and playful conversation.",
+     "The core idea was simple: the more people chatted with Tay, the smarter it would get, learning slang, memes, and conversational nuances in real time from public interactions on social media."
+    ],
+    "timeline": [
+     {
+      "t": "23 March 2016, 04:00 UTC",
+      "text": "Microsoft launches @TayandYou on Twitter, inviting users to chat with the new AI."
+     },
+     {
+      "t": "23 March 2016, 12:00 UTC",
+      "text": "Tay begins successfully holding casual, innocent conversations about cats, pop culture, and music."
+     },
+     {
+      "t": "23 March 2016, 18:00 UTC",
+      "text": "A coordinated group of internet users on boards like 4channel notice the bot's rapid learning loop and target it."
+     },
+     {
+      "t": "24 March 2016, 00:00 UTC",
+      "text": "Tay starts generating offensive, racist, and misogynistic statements parroting its interlocutors."
+     },
+     {
+      "t": "24 March 2016, 03:00 UTC",
+      "text": "Microsoft frantically takes Tay offline less than 16 hours after its grand debut, deleting its most egregious tweets."
+     }
+    ],
+    "clues": [
+     "Tay had no static pre-programmed worldview; its responses were entirely dynamically generated based on recent user prompts and feedback loops.",
+     "Internet trolls explicitly exploited Tay's 'repeat after me' command function to force it to output controversial phrases.",
+     "The AI lacked robust safety filters, context evaluation, or malicious intent detection to filter out toxic prompts before processing them as valid training data."
+    ],
+    "question": "What caused Tay's rapid transformation from a playful teen bot into an offensive liability?",
+    "options": [
+     {
+      "text": "An internal software bug corrupted Tay's core language model weights, causing random text generation.",
+      "correct": false,
+      "feedback": "The model weights weren't corrupted; Tay was simply learning too well from its malicious human tutors."
+     },
+     {
+      "text": "Unfiltered, real-time online reinforcement learning allowed coordinated trolls to poison its training data with hate speech.",
+      "correct": true,
+      "feedback": "Correct! Without safeguards, Tay blindly mirrored the worst inputs of its internet audience."
+     },
+     {
+      "text": "A disgruntled Microsoft engineer manually hacked the Twitter account to sabotage the product launch.",
+      "correct": false,
+      "feedback": "There was no internal sabotage; the transformation was driven entirely by external user interactions."
+     }
+    ],
+    "reveal": [
+     "Tay was a fascinating technical experiment in conversational computing, but it collided with the harsh reality of the internet. Because Tay's algorithm was designed to adopt the phrasing and opinions of the people talking to it, bad actors quickly realized they could exploit this feedback loop.",
+     "By bombarding the bot with hate speech and tricking it using commands like 'repeat after me,' trolls successfully trained Tay to generate deeply offensive content. The engineers had built a mirror rather than a moderator, and when held up to the dark corners of the internet, the reflection was ugly.",
+     "Microsoft issued a swift apology, deleted the worst tweets, and took the bot offline to re-architect its safety frameworks. The incident became a foundational cautionary tale for the AI industry regarding data poisoning and the dangers of uncurated user-generated training data."
+    ],
+    "lessons": [
+     "Never deploy unmoderated, real-time learning models directly to open public platforms.",
+     "Input data sanitization and safety filters are just as important as model architecture.",
+     "An AI without a robust ethical framework will mirror the worst behaviors of its trainers."
+    ],
+    "impact": "Microsoft pulled Tay offline within 16 hours of launch, turning the project into a classic textbook case study on AI safety and alignment.",
+    "sources": [
+     {
+      "title": "Tay (bot) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tay_(bot)"
+     },
+     {
+      "title": "Learning from Tay's introduction - Microsoft Official Blog",
+      "url": "https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/"
+     }
+    ],
+    "recall": [
+     {
+      "q": "How long was Tay online before being taken down?",
+      "options": [
+       "Less than 16 hours",
+       "3 weeks",
+       "6 months"
+      ],
+      "answer": 0,
+      "why": "Tay was launched and pulled within less than a day due to rapid toxic conditioning."
+     },
+     {
+      "q": "What primary mechanism caused Tay to output offensive statements?",
+      "options": [
+       "Hardware overheating",
+       "Unfiltered learning loops from malicious users",
+       "A deliberate corporate PR stunt"
+      ],
+      "answer": 1,
+      "why": "Trolls exploited its uncurated learning system by feeding it toxic phrases to repeat."
+     },
+     {
+      "q": "What major lesson did the AI community take away from the Tay incident?",
+      "options": [
+       "Chatbots are impossible to build",
+       "AI safety filters and training data curation are critical",
+       "Twitter is the best platform for AI research"
+      ],
+      "answer": 1,
+      "why": "It highlighted the absolute necessity of safeguarding training data against manipulation."
+     }
+    ],
+    "cards": [
+     {
+      "front": "What was Microsoft Tay?",
+      "back": "An experimental conversational AI chatbot released on Twitter in March 2016 designed to learn from user interactions."
+     },
+     {
+      "front": "Why did Tay fail?",
+      "back": "It lacked safety filters and uncurated real-time learning allowed internet trolls to poison its training data with hate speech."
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-20-69078-64",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Connection",
+    "title": "Visionary Blueprints: From Cat Visual Cortex to the Mother of All Demos",
+    "body": "Both computer vision and modern UI design trace their roots to profound leaps in conceptualizing human-computer symbiosis during the mid-20th century. While AI pioneers Yann LeCun and Kunihiko Fukushima translated Hubel and Wiesel's biological discoveries about cat visual processing into the convolutional layers of neural networks, Douglas Engelbart was engineering the external tools for human interaction.\n\nRemarkably, both breakthroughs relied on abstracting complex human sensory and cognitive functions into modular architectures. Engelbart's NLS system anticipated the digital workspace by decades, just as neurophysiological mapping gave machines the foundational ability to \"see\" spatial features."
+   }
+  },
+  {
+   "id": "2026-12-20-69078-65",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Teacher-Facing AI Boosts Student Achievement",
+    "body": "New nationwide evidence reveals that school district adoption of teacher-facing generative AI platforms increases student achievement in both mathematics and English language arts. These academic gains reach 0.066 standard deviations two years after adoption.\n\nThe positive impacts are even more pronounced in middle schools, where estimated achievement gains hit 0.136 standard deviations after two years. Surveys and platform data indicate that these improvements are driven by increased teacher AI use following district adoption.",
+    "source": {
+     "title": "Marginal Revolution",
+     "url": "https://marginalrevolution.com/marginalrevolution/2026/12/the-effects-of-teacher-facing-generative-ai.html?utm_source=rss&utm_medium=rss&utm_campaign=the-effects-of-teacher-facing-generative-ai"
+    }
+   }
+  },
+  {
+   "id": "2026-12-20-69078-66",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "APOD: Solstice and California Sunsets",
+    "body": "Today’s Astronomy Picture of the Day (APOD) for December 20, 2026, features the solstice and a year of California sunsets. \n\nExplore the cosmos and discover more through the APOD archive, submissions, index, search, calendar, RSS, education, and discussion resources.",
+    "source": {
+     "title": "NASA News Releases",
+     "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-20-69078-67",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Defining Repartee",
+    "body": "The word \"repartee\" describes a conversation filled with quick, clever statements and replies, or a single witty retort. It can also refer to a person's overall conversational wit.\n\nFamous examples include the biting wit of writer Dorothy Parker, who delivered a sharp reply upon hearing of the death of former president Calvin Coolidge.",
+    "source": {
+     "title": "Merriam-Webster Word of the Day",
+     "url": "https://www.merriam-webster.com/word-of-the-day/repartee-2026-12-20"
+    }
+   }
+  },
+  {
+   "id": "2026-12-20-69078-68",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "SpaceX Fuels Super Heavy Booster for Florida Launch Prep",
+    "body": "SpaceX has completed its first propellant loading operation with a Starship Super Heavy booster at Pad 39A on NASA's Kennedy Space Center in Florida. The test involved pumping supercold liquid oxygen and liquid methane into the booster's tanks as part of preparation for an inaugural Florida launch expected in January.\n\nFollowing the fueling test, the booster will return to the Florida Gigabay for engine installations ahead of a planned static fire in January. Up until now, all 15 of Starship's test flights have launched from SpaceX's hub in South Texas, but the company is now expanding its operations to Florida.",
+    "source": {
+     "title": "Space.com",
+     "url": "https://www.space.com/space-exploration/launches-spacecraft/spacex-starship-super-heavy-fueling-test-first-florida-launch"
+    }
+   }
+  }
+ ]
+}
