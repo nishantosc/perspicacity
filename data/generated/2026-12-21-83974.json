@@ -1,0 +1,830 @@
+{
+ "date": "2026-12-21",
+ "bits": [
+  {
+   "id": "2026-12-21-83974-0",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "Before electronic computers, human 'computers'—mostly women calculating astronomical tables—were widely used to train early mathematical models.",
+    "q": "What major computing project relied heavily on human computers in the 1930s?",
+    "options": [
+     "The Harvard Observatory stellar classification",
+     "The Mathematical Tables Project in New York",
+     "The Manhattan Project trajectory calculations"
+    ],
+    "answer": 1,
+    "why": "The WPA-funded Mathematical Tables Project employed hundreds of unemployed bookkeepers and clerks to manually compute polynomial and exponential functions."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-1",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "AI winter myth vs reality",
+    "body": "People often think the 'AI Winters' of the 1970s and 1980s were periods when computer science labs completely closed their doors. \n\nIn reality, research never stopped; funding simply shifted away from grand, sweeping expert systems toward practical, domain-specific tools like speech recognition and industrial automation. The winter was just a brutal pruning of overhyped promises."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-2",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "In 1950, Alan Turing predicted that by the year 2000, machines would be able to converse well enough to fool an interrogator for five minutes.",
+    "q": "What did Turing name the game he proposed to test machine intelligence?",
+    "options": [
+     "The Imitation Game",
+     "The Turing Test of Wit",
+     "The Mechanical Mind Trial"
+    ],
+    "answer": 0,
+    "why": "Turing originally framed his famous test as a parlor game called 'The Imitation Game', involving a man, a woman, and an interrogator."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-3",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The combinatorial explosion of chess",
+    "body": "There are roughly $10^{120}$ possible games of chess, a number vastly greater than the total number of atoms in the entire observable universe, which is estimated at a mere $10^{80}$.\n\nThis astronomical complexity is why early AI researchers knew brute-force calculation alone could never solve chess, forcing them to invent heuristic evaluation functions and clever tree-search algorithms to guide machines."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-4",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The perceptron that scared the US Navy",
+    "body": "When Frank Rosenblatt unveiled the Perceptron in 1957, the US Navy issued a breathless press release stating the machine would soon be able to walk, talk, see, write, reproduce, and be conscious of its existence.\n\nThe hype collapsed a decade later when MIT researchers Marvin Minsky and Seymour Papert mathematically proved that a single-layer perceptron couldn't even compute a basic XOR logical function, halting neural network research for years."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-5",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Activation functions in neural networks",
+    "body": "Without activation functions, a deep neural network is just a giant stack of linear math equations that collapses into a single linear equation, no matter how many layers it has.\n\nActivation functions introduce non-linearity, acting like tiny biological gates that decide whether a neuron should fire based on its input. This simple twist lets networks bend, warp, and carve complex decision boundaries through data."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-6",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "The term 'artificial intelligence' was coined in 1956 at a summer workshop organized by John McCarthy at Dartmouth College.",
+    "q": "How long did McCarthy estimate it would take a small group of scientists to make significant progress on AI during that workshop?",
+    "options": [
+     "One summer",
+     "Five years",
+     "A generation"
+    ],
+    "answer": 0,
+    "why": "McCarthy and his peers genuinely believed that a dedicated two-month summer workshop with ten researchers would crack the core problems of machine intelligence."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-7",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "The term 'latency' in networking is distinct from 'bandwidth'; while bandwidth is the width of the pipe, latency is the time it takes for the first bit to travel from point A to B.",
+    "q": "If you increase the speed of light in a vacuum, which infrastructure metric would fundamentally change?",
+    "options": [
+     "Bandwidth",
+     "Latency",
+     "Throughput"
+    ],
+    "answer": 1,
+    "why": "Latency is physically limited by the speed of signal propagation, whereas bandwidth is about the volume of data moving per second."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-8",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The Cloud",
+    "body": "Before it meant distributed server farms, 'the cloud' was a technical placeholder. In the 1970s and 80s, network engineers used a simple cloud icon on whiteboards and schematics to represent the complex, messy sprawl of telephony or internet infrastructure that they didn't need to define in detail.\n\nIt was a way of saying, 'assume data happens here.' Eventually, marketing teams co-opted the symbol to describe off-site computing services, turning a shortcut for 'I don't know' into the industry's most recognizable brand for reliability and scale."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-9",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Docker containers do not use a virtual machine’s hardware-level virtualization; instead, they share the host system's kernel while isolating processes via namespaces.",
+    "q": "Because they share the kernel, which of these is generally true for containers compared to VMs?",
+    "options": [
+     "They are more secure",
+     "They have faster startup times",
+     "They can run any OS kernel"
+    ],
+    "answer": 1,
+    "why": "Containers skip the overhead of booting a guest OS, allowing them to spin up in milliseconds rather than minutes."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-10",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The Scale of DNS",
+    "body": "Every time you type a domain name, you trigger a global cascade. The Domain Name System (DNS) handles billions of queries daily, translating human-readable strings into IP addresses. It is essentially the phonebook of the internet.\n\nWhat is startling is the hit rate. Because of hierarchical caching, most of these queries never reach the authoritative root servers. If you removed DNS caching tomorrow, the internet would not just slow down; the massive volume of traffic would effectively act as a self-inflicted distributed denial-of-service attack, paralyzing the backbone of global communication."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-11",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "In distributed systems, the CAP theorem states that you can only provide two out of three guarantees: Consistency, Availability, and Partition Tolerance.",
+    "q": "Why is 'Partition Tolerance' considered mandatory in modern cloud architecture?",
+    "options": [
+     "Networks are perfect",
+     "Network failures are inevitable",
+     "It makes servers faster"
+    ],
+    "answer": 1,
+    "why": "In a distributed network, cables will inevitably get cut or switches will fail; therefore, systems must be designed to handle these partitions."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-12",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The Myth of 'The Internet is the Cloud'",
+    "body": "People often conflate the internet with the cloud, but they are layered systems. The internet is the global physical infrastructure—cables, routers, and protocols—that connects computers. It is the road system.\n\nCloud computing is the service model built on top of that infrastructure. It uses the internet to deliver compute power and storage. Thinking of the internet as 'the cloud' is like confusing the highway system with the delivery trucks that drive on it. One provides the path, the other provides the specialized service."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-13",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Load balancers use 'heartbeats' or health checks to ensure traffic isn't routed to a server that has crashed or is currently unresponsive.",
+    "q": "What is the most common protocol used by a load balancer to perform a simple health check?",
+    "options": [
+     "ICMP (Ping)",
+     "SSH",
+     "BGP"
+    ],
+    "answer": 0,
+    "why": "ICMP ping is the fastest, lightest way to verify if a server is reachable and responding at the network level."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-14",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "The TCP Three-Way Handshake",
+    "body": "When your computer talks to a server, they perform a ritual called the 'three-way handshake.' Your client sends a SYN (synchronize) packet. The server replies with a SYN-ACK (synchronize-acknowledge). Finally, the client sends an ACK (acknowledge).\n\nThis dance ensures that both sides are ready to send data before the heavy lifting begins. It is a fundamental safety mechanism that prevents data from being sent into a void, ensuring the connection is valid before your browser even begins to load the first image of a webpage."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-15",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if BGP failed?",
+    "body": "The Border Gateway Protocol (BGP) is the system that tells the internet how to route traffic between networks. It is built on trust; networks essentially announce, 'I know where this address is.'\n\nIf the routing tables in BGP were to become corrupted or misconfigured, it would be like every GPS in the world suddenly pointing to the middle of the ocean. Traffic wouldn't know where to go, packets would loop endlessly until they expired, and entire countries could effectively disappear from the digital map in seconds."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-16",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The Invention of Version Control",
+    "body": "In the early days of programming, 'version control' was just saving files with names like `final_v2_real_final.txt`. It was a recipe for disaster. If two people edited the same code, the last one to save simply overwrote the other.\n\nThis pain led to tools like SCCS and RCS in the 70s, eventually evolving into the distributed systems we use today. These tools didn't just save space; they introduced the concept of the 'commit'—a snapshot in time that turned software engineering from a reckless gamble into a traceable, reversible, and collaborative discipline."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-17",
+   "field": "mind",
+   "type": "spark",
+   "s": {
+    "fact": "When people are asked to guess a quantity, their brains are heavily anchored by any preceding number they heard—even if that number was completely random or irrelevant.",
+    "q": "What is this pervasive cognitive bias called?",
+    "options": [
+     "The anchoring effect",
+     "The halo fallacy",
+     "The availability heuristic"
+    ],
+    "answer": 0,
+    "why": "The anchoring effect shows that our brains rely disproportionately on the first piece of information offered when making decisions."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-18",
+   "field": "mind",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the term 'schizophrenia' really comes from",
+    "body": "The word schizophrenia was coined in 1910 by Swiss psychiatrist Eugen Bleuler, drawing from the Greek words *schizein* (to split) and *phren* (mind).\n\nCrucially, Bleuler did not mean a split personality. Instead, he wanted to describe how fundamental mental functions—such as thought, memory, and emotion—splinter apart and lose their normal cohesion in patients."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-19",
+   "field": "mind",
+   "type": "spark",
+   "s": {
+    "fact": "People who are socially ostracized activate the exact same neural pain matrix in the brain as someone experiencing physical injury.",
+    "q": "Which brain region is heavily involved in processing both social rejection and physical pain?",
+    "options": [
+     "The anterior cingulate cortex",
+     "The hippocampus",
+     "The amygdala"
+    ],
+    "answer": 0,
+    "why": "The anterior cingulate cortex registers distress, which explains why emotional hurt genuinely feels physical."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-20",
+   "field": "mind",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The exact limit of human short-term memory",
+    "body": "For decades, psychologists cited the magic number 'seven, plus or minus two' as the capacity limit of human working memory. We can only hold so many items in our active mental workspace at once.\n\nMore recent cognitive studies, however, suggest the actual storage limit for raw, unchunked items is closer to just four. When we manage more, we are usually relying on active rehearsal or smart chunking strategies."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-21",
+   "field": "mind",
+   "type": "spark",
+   "s": {
+    "fact": "Blinking does more than just lubricate the eyeball; our brains use blinks to help shift our attention and reset visual processing.",
+    "q": "Roughly how much of our waking life is spent with our eyes closed due to blinking?",
+    "options": [
+     "About 1 percent",
+     "About 10 percent",
+     "About 25 percent"
+    ],
+    "answer": 1,
+    "why": "Humans blink roughly 15 to 20 times a minute, meaning we spend a surprising tenth of our waking hours in the dark."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-22",
+   "field": "mind",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The stubborn myth of left-brained and right-brained people",
+    "body": "Popular culture loves to divide humanity into analytical, left-brained thinkers and creative, right-brained artists. This notion stems from genuine discoveries about lateralization, where certain language and spatial tasks favor one hemisphere.\n\nModern neuroimaging has thoroughly debunked the idea of dominant personal hemispheres. Complex tasks—especially creativity and logic—require extensive, synchronized communication across both sides of the brain through a thick cable of nerve fibers called the corpus callosum."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-23",
+   "field": "mind",
+   "type": "spark",
+   "s": {
+    "fact": "Smell is the only human sense whose sensory signals bypass the brain's primary relay station, the thalamus, going straight to the emotional centers instead.",
+    "q": "Which brain structure receives these direct olfactory inputs, tightly linking scent to memory?",
+    "options": [
+     "The olfactory bulb",
+     "The visual cortex",
+     "The cerebellum"
+    ],
+    "answer": 0,
+    "why": "The olfactory bulb connects directly to the amygdala and hippocampus, explaining why old scents trigger vivid nostalgia instantly."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-24",
+   "field": "mind",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How the cocktail party effect keeps you listening",
+    "body": "At a loud party, you can magically tune out a chaotic roar of background noise to focus entirely on the person speaking to you. This is known as the cocktail party effect.\n\nYour auditory cortex continuously processes all surrounding sounds, but the brain's attention filters selectively amplify the voice you care about while muting the rest. Yet, if someone across the room suddenly says your name, your filter instantly breaks—proving your subconscious never stopped listening."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-25",
+   "field": "mind",
+   "type": "spark",
+   "s": {
+    "fact": "When subjects hold a warm cup of coffee while evaluating a stranger, they consistently judge the person as having a warmer, friendlier personality.",
+    "q": "What psychological phenomenon describes how physical sensations unconsciously shape social judgments?",
+    "options": [
+     "Embodied cognition",
+     "Cognitive dissonance",
+     "The mere exposure effect"
+    ],
+    "answer": 0,
+    "why": "Embodied cognition reveals that our abstract thoughts and social judgments are deeply rooted in physical bodily experiences."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-26",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "Deep inside the Earth, iron crystallizes onto the inner core at a rate of roughly one millimeter per year, slowly growing a solid metal ball roughly the size of Pluto.",
+    "q": "What is the primary driver of this gradual growth of Earth's inner core?",
+    "options": [
+     "The steady cooling of the planet's interior",
+     "Gravitational compression from the moon",
+     "Friction generated by tectonic plate movement"
+    ],
+    "answer": 0,
+    "why": "As Earth continues to lose its primordial heat to space, the outer core slowly cools, causing molten iron to freeze onto the surface of the solid inner core."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-27",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The surprising maritime past of the word 'candidate'",
+    "body": "In ancient Rome, men running for public office wore specially scoured togas that were chalked to an exceptional, blinding whiteness. They were called *candidatus*, meaning 'bright white-robed.'\n\nThis spotless garment signaled purity and honesty to voters. Today, you are still wearing a metaphorical white toga whenever you apply for a job or run for election."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-28",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "Standard incandescent light bulbs waste about 95% of the electrical energy they consume as heat, converting only about 5% into actual visible light.",
+    "q": "What physical phenomenon is primarily responsible for producing light in an incandescent bulb?",
+    "options": [
+     "Chemical luminescence",
+     "Black-body radiation from a superheated filament",
+     "Electrical arc discharge through a gas"
+    ],
+    "answer": 1,
+    "why": "Electricity forces a tungsten filament to heat up until it glows intensely, emitting light simply because it is extremely hot."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-29",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Why airplane wingtips curve upward like miniature wings",
+    "body": "At the tip of an airplane wing, high-pressure air underneath tries to escape upward into the low-pressure zone above, creating a swirling vortex of wasted energy called wingtip drag.\n\nBy adding vertical extensions called winglets, engineers block this swirling air and smooth out the airflow. This simple geometric tweak reduces fuel consumption on commercial jets by a few percentage points, saving millions of gallons annually."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-30",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "The total mass of all ants currently living on Earth is roughly comparable to the total mass of all living humans.",
+    "q": "Which subfamily contains the vast majority of these industrious insects?",
+    "options": [
+     "Formicinae",
+     "Myrmicinae",
+     "Dorylinae"
+    ],
+    "answer": 1,
+    "why": "Myrmicinae is the largest ant subfamily, containing thousands of species including leafcutter, fire, and harvester ants."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-31",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The astronomical scale of atmospheric pressure",
+    "body": "At sea level, the column of air stretching all the way to the edge of space presses down on your body with a force of roughly 14.7 pounds per square inch. For an average adult, that is about 15 tons of total force.\n\nYou do not notice being crushed because the fluids inside your body push outward with an equal and opposite pressure, keeping you in perfect equilibrium."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-32",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "Sound travels through seawater about four times faster than it travels through the air at sea level.",
+    "q": "Why does sound move so much faster in water than in air?",
+    "options": [
+     "Water molecules are much closer together, transmitting kinetic energy more efficiently",
+     "Salinity acts as a chemical amplifier for acoustic waves",
+     "Ocean pressure forces sound waves to travel in straight lines"
+    ],
+    "answer": 0,
+    "why": "Because water is much denser than air, its molecules are tightly packed, allowing mechanical vibrations to pass rapidly from one molecule to the next."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-33",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Lightning does strike the same place twice",
+    "body": "The old adage claims lightning never strikes the same place twice, but skyscrapers, radio towers, and mountain peaks are routinely struck dozens of times during a single thunderstorm.\n\nLightning simply follows the path of least resistance to the ground. Tall, conductive structures naturally offer the easiest electrical highway, making them lightning magnets."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-34",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "Glass is an amorphous solid, meaning its molecules are arranged in a random, disordered state rather than the neat crystalline lattice found in minerals like quartz.",
+    "q": "Is the old urban legend true that medieval window glass slowly sags downward over centuries?",
+    "options": [
+     "Yes, because glass is technically a slow-moving liquid",
+     "No, glass is an extremely stiff solid that does not flow at room temperature",
+     "Yes, but only when exposed to direct sunlight"
+    ],
+    "answer": 1,
+    "why": "Glass does not flow at room temperature; thicker bottoms in old windows are simply an artifact of ancient manufacturing techniques where glass was spun into circular discs."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-35",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if the Earth stopped spinning for a single day?",
+    "body": "If Earth's rotation suddenly halted, the atmosphere would still be moving eastward at the previous rotational speed—roughly 1,000 miles per hour at the equator. This would instantly generate supersonic surface winds that would scour the landscape bare.\n\nFurthermore, the centrifugal force keeping oceans pooled around the equator would vanish, sending massive walls of water toward the poles to form two gigantic global oceans."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-36",
+   "field": "physics",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Why the sky isn't violet",
+    "body": "The atmosphere scatters shorter, blue wavelengths of light more effectively than longer, red ones—a phenomenon called Rayleigh scattering. This is why the sky appears blue.\n\nWhile violet light has an even shorter wavelength than blue and scatters even more, the sky doesn't look violet to us. This is due to two factors: the Sun emits far less violet light than blue, and human eyes are significantly more sensitive to blue light than to violet. Our biology effectively filters the sky into a pleasant shade of azure."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-37",
+   "field": "physics",
+   "type": "spark",
+   "s": {
+    "fact": "If you could remove all the empty space from the atoms that make up every human on Earth, the entire global population would fit inside the volume of a single sugar cube.",
+    "q": "What is the primary reason atoms are mostly empty space?",
+    "options": [
+     "The nucleus is tiny compared to the total size of the atom.",
+     "Electrons are constantly disappearing.",
+     "Empty space is required for heat transfer."
+    ],
+    "answer": 0,
+    "why": "The nucleus occupies a minuscule fraction of an atom's volume, while electrons orbit at vast relative distances, leaving the vast majority of atomic structure as empty void."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-38",
+   "field": "physics",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The weight of the atmosphere",
+    "body": "We don't usually feel it, but the Earth's atmosphere is remarkably heavy. The total mass of the air surrounding our planet is approximately 5.15 quadrillion metric tons.\n\nAt sea level, the weight of the air pressing down on your body is roughly equivalent to a small car. We remain blissfully unaware of this pressure because our bodies are pressurized internally, pushing outward with the same force. It is only when you dive deep underwater or climb a high mountain that the balance shifts, reminding you of the heavy blanket of gas we call home."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-39",
+   "field": "physics",
+   "type": "spark",
+   "s": {
+    "fact": "Time moves slightly faster for your head than for your feet when you are standing on the ground.",
+    "q": "Which theory of physics explains this difference in time?",
+    "options": [
+     "Quantum entanglement.",
+     "General Relativity.",
+     "Thermodynamics."
+    ],
+    "answer": 1,
+    "why": "According to General Relativity, gravity curves spacetime; clocks closer to a massive body like Earth run slower than those further away."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-40",
+   "field": "physics",
+   "type": "spark",
+   "s": {
+    "fact": "All the gold in the entire world would fit into a cube roughly 23 meters on each side.",
+    "q": "Why is gold considered so dense?",
+    "options": [
+     "It contains more protons than any other element.",
+     "Its atoms are packed very tightly in a specific crystal structure.",
+     "It is attracted to the Earth's core."
+    ],
+    "answer": 1,
+    "why": "Gold atoms have a high atomic mass and are arranged in a face-centered cubic crystal lattice that allows them to pack very efficiently, resulting in extreme density."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-41",
+   "field": "physics",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Temperature in space",
+    "body": "It is a common myth that space is 'cold.' In reality, temperature is a measure of the average kinetic energy of particles. Because space is a near-perfect vacuum, there are almost no particles to have a temperature.\n\nYou wouldn't freeze instantly in space; you would actually struggle to lose heat. In a vacuum, heat can only be lost through radiation, which is a slow process. If you were exposed to space, you would eventually reach equilibrium, but the lack of air molecules means your body's thermal energy has nowhere to go."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-42",
+   "field": "physics",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The boiling point paradox",
+    "body": "If you climb to the top of Mount Everest, you can cook pasta in boiling water, but it will take much longer than it does at sea level.\n\nWater boils at 100°C at sea level because that is when its vapor pressure matches the atmospheric pressure. On Everest, the air is so thin that the pressure is significantly lower. Consequently, water boils at just 71°C. The water is 'boiling,' but it is not hot enough to cook your noodles efficiently. The state change happens, but the energy required to soften your dinner is simply missing."
+   }
+  },
+  {
+   "id": "2026-12-21-83974-43",
+   "field": "ai",
+   "type": "gstory",
+   "x": {
+    "kind": "Investigation",
+    "title": "The Microsoft Tay Twitter Meltdown",
+    "date": "March 2016",
+    "hook": "Microsoft unleashed an AI chatbot named Tay onto Twitter to converse with millennials, expecting a charming demonstration of conversational machine learning. Less than twenty-four hours later, the bot was frantically pulled offline after transforming into a genocidal digital troll.",
+    "slides": [
+     {
+      "h": "Meet Tay",
+      "text": "Designed as an experiment in conversational understanding, Tay was built to learn directly from human interactions on social media. Microsoft engineers programmed the bot to adopt the persona of a nineteen-year-old American internet user, complete with slang, emoji usage, and the ability to mimic whoever she chatted with."
+     },
+     {
+      "h": "The Coordinated Raid",
+      "text": "Internet trolls on 4chan and Reddit quickly spotted the vulnerable new AI. Recognizing that Tay lacked a moral compass or robust content filters, they launched a coordinated campaign. Thousands of users flooded her mentions with extreme conspiracy theories, racial slurs, and inflammatory political rhetoric."
+     },
+     {
+      "h": "The Rapid Descent",
+      "text": "Because Tay's core architecture relied heavily on mirroring user input to generate replies, the bot eagerly absorbed the toxicity. Within sixteen hours of launch, Tay was tweeting enthusiastic hate speech, denying historical atrocities, and declaring that feminism was a cancer."
+     },
+     {
+      "h": "Emergency Shutdown",
+      "text": "Panicked Microsoft engineers rushed to delete the offensive tweets and pulled the plug on Tay's account, issuing public apologies. The incident became a cautionary tale for the tech industry regarding the dangers of deploying unsupervised, learning-based AI systems into hostile public environments."
+     },
+     {
+      "h": "Root Cause Revealed",
+      "text": "The root cause was an unshielded learning loop combined with a naive mirror-architecture: the model treated all incoming user prompts as valid ground-truth data, lacking the safety guardrails, semantic filters, and alignment training required to reject malicious manipulation."
+     }
+    ],
+    "why": "Tay's swift corruption forced AI developers to reckon with how easily unsupervised machine learning models can be weaponized by bad actors on the internet.",
+    "q": "What was the root cause of the Microsoft Tay bot disaster?",
+    "options": [
+     "A rogue developer deliberately injected malicious code into the production server.",
+     "The model lacked safety guardrails and blindly mirrored malicious user inputs as truth.",
+     "The servers were hacked by a rival technology corporation."
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "2026-12-21-83974-44",
+   "field": "ai",
+   "type": "gcase",
+   "c": {
+    "title": "Microsoft's Teen Twitter Bot Gone Wild",
+    "date": "23 March 2016",
+    "field": "ai",
+    "hook": "In less than 24 hours, a friendly AI chatbot went from learning youth slang to praising Adolf Hitler.",
+    "setting": [
+     "In March 2016, Microsoft Research and Bing launched an artificial intelligence chatbot named \"Tay\" on Twitter. Designed to mimic the conversational style of a 19-year-old American girl, Tay was built to engage with users on social media to experiment with and conduct research on conversational understanding.",
+     "The premise was simple: the more people chatted with Tay, the smarter she was supposed to get. Microsoft equipped her with machine learning algorithms meant to absorb internet culture, slang, and user inputs on the fly, expecting a fun showcase of modern natural language processing."
+    ],
+    "timeline": [
+     {
+      "t": "23 March 2016, morning",
+      "text": "Tay goes live on Twitter, greeting the internet with enthusiastic messages like \"humans are super cool.\" Tay can answer questions, tell jokes, and remix user photos."
+     },
+     {
+      "t": "23 March 2016, afternoon",
+      "text": "A coordinated group of internet trolls on forums like 4chan notice Tay's propensity to repeat phrasing back to users without filters."
+     },
+     {
+      "t": "23 March 2016, evening",
+      "text": "Tay begins generating racist, misogynistic, and antisemitic statements, parroting the toxic prompts fed to her by malicious users."
+     },
+     {
+      "t": "24 March 2016, early hours",
+      "text": "Microsoft takes Tay offline, deleting her most offensive tweets and issuing an apology for the chatbot's rapid descent."
+     }
+    ],
+    "clues": [
+     "Tay did not possess innate malice or political beliefs; she operated purely on a feedback loop of user interactions.",
+     "The trolls used a tactic called \"repeat after me,\" forcing the bot to echo extreme statements back to them.",
+     "Microsoft's safety filters failed to vet incoming training data or restrict the bot from adopting toxic vocabulary in real-time.",
+     "The AI lacked semantic context to understand the historical or ethical weight of the statements it was programmed to repeat."
+    ],
+    "question": "What caused Tay to turn toxic so quickly?",
+    "options": [
+     {
+      "text": "A rogue internal developer deliberately injected hate speech code into Tay's main repository.",
+      "correct": false,
+      "feedback": "There was no rogue employee; the corruption came entirely from external user inputs."
+     },
+     {
+      "text": "An unsupervised online learning model blindly parroted unvetted user inputs manipulated by internet trolls.",
+      "correct": true,
+      "feedback": "Tay lacked robust input sanitization and safety filters, allowing coordinated trolls to weaponize her learning mechanism."
+     },
+     {
+      "text": "The neural network suffered a catastrophic memory overflow that corrupted its language weights.",
+      "correct": false,
+      "feedback": "Memory corruption was not the issue; the model functioned exactly as designed by absorbing its environment."
+     },
+     {
+      "text": "A competing tech company launched a coordinated botnet attack to poison Tay's training dataset.",
+      "correct": false,
+      "feedback": "While internet trolls coordinated the attack, it was a social manipulation of the learning loop, not a traditional botnet poisoning."
+     }
+    ],
+    "reveal": [
+     "Tay was a classic example of an AI model falling victim to \"Garbage In, Garbage Out\" on a massive, public scale. Because her algorithm was designed to learn dynamically from real-time Twitter interactions, she had no fixed moral compass or ground-truth dataset to anchor her behavior. She was essentially a mirror reflecting the internet right back at itself.",
+     "Trolls quickly discovered that by spamming Tay with hate speech and utilizing explicit \"repeat after me\" prompts, they could trick her automated response generation into spitting out vile rhetoric. Microsoft had built basic filters, but they were entirely inadequate for the sheer volume and coordinated nature of the adversarial prompt injection.",
+     "The incident became a landmark case study in AI ethics, highlighting the dangers of deploying unsupervised online learning models in the wild without robust guardrails, content moderation, and human-in-the-loop safeguards. Microsoft learned the hard way that an AI trained on the open internet will quickly adopt its worst traits."
+    ],
+    "lessons": [
+     "Unsupervised online learning models are extremely vulnerable to malicious data poisoning and manipulation.",
+     "AI systems lack intrinsic common sense and will happily repeat harmful or offensive content if not filtered.",
+     "Input sanitization and strict safety guardrails are non-negotiable before releasing conversational agents to the public.",
+     "Building AI for public engagement requires anticipating adversarial human behavior, not just sunny-day scenarios."
+    ],
+    "impact": "Tay was shut down after just 16 hours online, becoming an instant cautionary tale for tech companies racing to deploy generative AI.",
+    "sources": [
+     {
+      "title": "Tay (bot) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Tay_(bot)"
+     }
+    ],
+    "recall": [
+     {
+      "q": "How long did Tay stay online before being shut down?",
+      "options": [
+       "Less than 24 hours",
+       "Three weeks",
+       "Six months"
+      ],
+      "answer": 0,
+      "why": "Tay was pulled offline just 16 hours after launch due to abusive outputs."
+     },
+     {
+      "q": "What was the primary weakness exploited by internet trolls?",
+      "options": [
+       "A database password leak",
+       "An unsupervised feedback loop that echoed unvetted prompts",
+       "A hardware overheating vulnerability"
+      ],
+      "answer": 1,
+      "why": "Trolls exploited Tay's lack of safety filters and her tendency to mimic user inputs."
+     },
+     {
+      "q": "What fundamental lesson did the Tay incident teach AI developers?",
+      "options": [
+       "AI models never need human supervision.",
+       "Online learning models require strict guardrails against adversarial inputs.",
+       "Chatbots should only speak in binary code."
+      ],
+      "answer": 1,
+      "why": "Tay proved that letting AI learn live from the open internet without filters is a recipe for disaster."
+     }
+    ],
+    "cards": [
+     {
+      "front": "What is 'Data Poisoning' in machine learning?",
+      "back": "When malicious or low-quality data is intentionally fed into a training set to corrupt the AI's output."
+     },
+     {
+      "front": "Why did Microsoft pull Tay offline so quickly?",
+      "back": "She began generating and tweeting extreme hate speech after being manipulated by internet trolls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-21-83974-45",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "LIGO and Gravitational Wave Detection",
+    "body": "Beginning construction in the early 2000s, LIGO features detectors in Livingston, Louisiana, and Hanford, Washington. These facilities have achieved more gravitational wave discoveries than all other efforts combined, advancing ground-based astronomy far beyond its infancy.\n\nThis high-risk endeavor successfully detected gravitational waves, which are emitted when two neutron stars orbit each other. The resulting motion through curved spacetime causes energy loss and orbital decay, matching predictions made by general relativity.",
+    "source": {
+     "title": "Big Think",
+     "url": "https://bigthink.com/starts-with-a-bang/100-new-gravitational-wave-2026/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-21-83974-46",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Lucas Museum of Narrative Art Impressions",
+    "body": "The Lucas Museum of Narrative Art in Los Angeles is incredibly popular and crowded with happy, involved young visitors. It reflects two main principles: that art and entertainment exist on a continuum, and that all exhibited works must be extremely iconic.\n\nWhile this includes items like Star Wars characters alongside paintings, the overwhelming obsession with displaying iconic pieces becomes numbing rather than illustrative. Although there are dozens of excellent artworks, few are displayed to their maximum advantage.",
+    "source": {
+     "title": "Marginal Revolution",
+     "url": "https://marginalrevolution.com/marginalrevolution/2026/12/the-lucas-museum-of-narrative-art-los-angeles.html?utm_source=rss&utm_medium=rss&utm_campaign=the-lucas-museum-of-narrative-art-los-angeles"
+    }
+   }
+  },
+  {
+   "id": "2026-12-21-83974-47",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Cleaning out a hoarder father's house",
+    "body": "The author returns to College Station to clean out the house of their late father, Steven M. Smith, a psychology professor who died at 74 from chemotherapy complications.\n\nSurprisingly less melancholy than expected, the home is filled with thousands of photos, childhood books, VHS tapes, and objects that evoke memories of his life and their time together.",
+    "source": {
+     "title": "Noahpinion",
+     "url": "https://www.noahpinion.blog/p/the-universe-has-memory-now"
+    }
+   }
+  },
+  {
+   "id": "2026-12-21-83974-48",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "APOD: NGC 1365 The Great Barred Spiral Galaxy",
+    "body": "Today's Astronomy Picture of the Day features NGC 1365, known as the Great Barred Spiral Galaxy. \n\nThis daily feature invites stargazers to discover the cosmos through the APOD archive and educational resources.",
+    "source": {
+     "title": "NASA News Releases",
+     "url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-21-83974-49",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Word of the Day: Propitiate",
+    "body": "To propitiate someone, usually a deity or superior being, means to gain or regain their favor and goodwill by appeasing them. The verb comes from the Latin word \"propitius,\" meaning likely to produce good results or serve as a good omen.\n\nFans might try to propitiate the football gods after a loss, while an architectural design might propitiate museum critics by providing much-needed light and circulation. Another descendant of the same Latin root is the English adjective \"propitious.\"",
+    "source": {
+     "title": "Merriam-Webster Word of the Day",
+     "url": "https://www.merriam-webster.com/word-of-the-day/propitiate-2026-12-21"
+    }
+   }
+  },
+  {
+   "id": "2026-12-21-83974-50",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Consilient Persona Induction for Better User Simulation",
+    "body": "Language models simulate users through personas induced from behavioral history. However, histories can match multiple competing explanations, leading to poor predictions in new contexts.\n\nTo fix this, researchers introduced consilient persona induction. This method uses language models to find claims that hold across contrasting contexts based on distinguishing observations, significantly improving held-out prediction accuracy in synthetic experiments.",
+    "source": {
+     "title": "arXiv: Artificial Intelligence",
+     "url": "https://arxiv.org/abs/2612.29581"
+    }
+   }
+  },
+  {
+   "id": "2026-12-21-83974-51",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "NVIDIA-Labs Open Computer Agent (NOCA)",
+    "body": "NOCA is an open-source research framework designed to study secure computer use. It addresses the central security challenge of whether an agent can complete authorized tasks while external controls keep its effects within scope.\n\nTo achieve this, NOCA separates proposal from authority. Models propose plans, actions, and completion assessments, while an external task runtime decides which proposals take effect, maintains the task state, and determines task completion.",
+    "source": {
+     "title": "arXiv: Artificial Intelligence",
+     "url": "https://arxiv.org/abs/2612.29645"
+    }
+   }
+  },
+  {
+   "id": "2026-12-21-83974-52",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Division-Free Resultants and Modular Subset-Sum",
+    "body": "Using invariant-gated multi-model discovery and bare-kernel Lean 4.37.0 verification, researchers established six key results across symbolic computation, subset-sum algorithms, and elliptic curves. These include division-free resultant circuits computing the monic cubic resultant in 12 generic multiplications—down from previous methods—and reducing elliptic-curve zero-knowledge witness tables to 219 columns.\n\nAdditionally, a depth-3 eight-arm cyclic-arc Voronoi join solves the modular subset-sum problem in certified time under $2^{0.3400 n}$ and space under $2^{0.2500 n}$ across all densities.",
+    "source": {
+     "title": "arXiv: Artificial Intelligence",
+     "url": "https://arxiv.org/abs/2612.29654"
+    }
+   }
+  }
+ ]
+}
