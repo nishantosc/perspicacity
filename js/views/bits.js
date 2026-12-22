@@ -137,6 +137,9 @@ async function buildPool() {
     C.cardsOf(d.key, d.cards || []).forEach(c => out.push({ type: 'card', id: 'cd:' + c.id, field: t.field, c, src: `${t.title} · ${d.title}` }));
     // Track videos stay in their tracks; the feed gets videos from Watch instead.
   }
+  // Flashcards from the old tracks that you saved, finished or have in review keep working.
+  { const st = store.get(), keep = id => st.bitState?.[id] || st.savedBits?.[id]; const { oldDays } = await import('../oldtracks.js');
+    for (const d of await oldDays()) C.cardsOf(d.key, d.cards || []).forEach(c => keep('cd:' + c.id) && out.push({ type: 'card', id: 'cd:' + c.id, field: d.field, c, src: `${d.trackTitle} · ${d.title}` })); }
   papers.forEach(p => { out.push({ type: 'paper', id: 'pp:' + p.id, field: p.field, p }); C.cardsOf('paper:' + p.id, p.cards).forEach(c => out.push({ type: 'card', id: 'cd:' + c.id, field: p.field, c, src: p.title })); });
   cases.forEach(x => out.push({ type: 'case', id: 'cs:' + x.id, field: x.field, x }));
   toys.forEach(t => out.push({ type: 'toy', id: 'ty:' + t.id, field: t.field, t }));

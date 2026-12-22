@@ -16,11 +16,13 @@ import { resetTips } from '../tips.js';
 import { resolvedDark, startSky, skyLabel, rankTitle } from '../fx.js';
 import { applyTheme } from '../theme.js';
 import { lookPicker } from '../looks.js';
+import { everyDay, oldDays } from '../oldtracks.js';
 
 // ---------- You: level, heatmap, map of computing, links ----------
 export async function youView(root) {
   const lv = store.level(), st = deckStats();
-  const days = (await Promise.all((await C.tracks()).map(C.trackDays))).flat();
+  // Days finished in the old tracks keep their star.
+  const days = [...(await C.tracks()).flatMap(C.trackDays), ...(await oldDays()).filter(d => store.isDone(d.key)).map(d => ({ ...d, title: d.title + ' (earlier track)' }))];
   const papers = await C.papers(), cases = await C.investigations();
   root.append(h('h1', {}, 'Your map'), h('p', { class: 'muted' }, `${rankTitle(lv.lvl)} · ${skyLabel().toLowerCase()} sky`),
     h('div', { class: 'stats3' },
@@ -101,52 +103,6 @@ function heatmap() {
   return h('div', {}, wrap, h('p', { class: 'muted small' }, 'Each square is a day; darker means more done.'));
 }
 
-// ---------- Tracks overview ----------
-export async function tracksView(root, id) {
-  const ts = await C.tracks();
-  const order = store.get().settings.order;
-  if (!id) {
-    root.append(h('h1', {}, 'Tracks'), h('p', { class: 'muted' }, 'The catch-up phase goes one field at a time, in this order. Change the order in settings.'));
-    const sorted = [...ts].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-    const grid = h('div', { class: 'track-grid' });
-    sorted.forEach(t => {
-      const ds = C.trackDays(t); const done = ds.filter(d => store.isDone(d.key)).length;
-      grid.append(h('a', { class: 'card tile track-card', href: '#/tracks/' + t.id, style: { '--hue': FIELDS[t.field]?.hue || 'var(--accent)' } }, h('div', { class: 'row' }, fieldChip(t.field), h('span', { class: 'muted small' }, `${t.weeks.length} weeks · ${ds.length} days`)),
-        h('h3', {}, t.title), h('p', { class: 'muted small' }, t.blurb), h('div', { class: 'bar thin' }, h('div', { style: { width: `${Math.round(100 * done / ds.length)}%` } }))));
-    });
-    root.append(grid);
-    const planned = order.filter(o => !ts.find(t => t.id === o));
-    if (planned.length) root.append(h('p', { class: 'muted small' }, `Coming: ${planned.map(p => FIELDS[p]?.name || p).join(', ')}.`));
-    return;
-  }
-  const t = ts.find(x => x.id === id);
-  if (!t) { root.append(h('p', {}, 'Track not found.')); return; }
-  const P = await import('../plan.js');
-  const mine = P.pickedTrack() === t.id;
-  root.append(h('a', { class: 'back', href: '#/tracks' }, icon('arrow-left'), 'Tracks'), h('h1', {}, t.title), h('p', { class: 'muted' }, t.blurb),
-    mine ? h('p', { class: 'good small' }, icon('circle-check'), ' This is your track. Today’s mission comes from here.')
-      : h('button', { class: 'btn primary', onclick: () => { P.chooseTrack(t.id); toast('Today’s mission now comes from ' + t.title); location.hash = '#/'; } }, icon('route'), 'Make this my track'));
-  t.weeks.forEach(w => {
-    const sec = h('section', { class: 'card' }, h('h2', {}, `Week ${w.week}: ${w.title}`));
-    w.days.forEach(d => {
-      const key = `day:${t.id}:${d.day}`, done = store.isDone(key);
-      const mins = (d.items || []).reduce((a, i) => a + (i.mins || 0), 0);
-      sec.append(h('details', { class: 'dayrow' + (done ? ' done' : '') },
-        h('summary', {}, done ? icon('circle-check') : icon('circle'), ' ', h('a', { href: `#/day/${t.id}/${d.day}` }, `Day ${d.day}: ${d.title}`), mins ? h('span', { class: 'muted small' }, ` · ${fmtMins(mins)}`) : null),
-        h('ul', { class: 'small' }, (d.items || []).map(it => h('li', {}, h('a', { href: it.type === 'video' ? `https://www.youtube.com/watch?v=${it.yt}${it.start ? `&t=${it.start}s` : ''}` : it.url, target: '_blank', rel: 'noopener' }, it.title), ` · ${it.by || ''}`)))));
-    });
-    root.append(sec);
-  });
-  // The finale: a boss built from the whole track.
-  try {
-    const { bossStatus } = await import('./boss.js');
-    const bs = bossStatus(t.id, t);
-    root.append(h('a', { class: 'card tile', href: '#/boss/' + t.id, style: { '--hue': FIELDS[t.field]?.hue } },
-      h('h3', {}, icon(bs.won ? 'trophy' : 'swords'), bs.won ? ' Boss defeated. Rematch?' : bs.unlocked ? ' Face the boss' : ' Practise the boss'),
-      h('p', { class: 'muted small' }, bs.won ? 'Your trophy is on your map.' : bs.unlocked ? 'Ten questions from the whole track. Win a trophy.' : `Unlocks at ${bs.need} of ${bs.total} days (${bs.done} done). Practise any time.`)));
-  } catch (e) { console.warn(e); }
-}
-
 // ---------- Library ----------
 export async function libraryView(root) {
   const libs = await C.library();
@@ -221,7 +177,9 @@ function orderGame(ev) {
 }
 
 // ---------- Journal ----------
-export function journalView(root) {
+export async function journalView(root) {
+  const dayNames = new Map((await everyDay()).map(d => [d.key, `${d.title} (${FIELDS[d.field]?.name || d.track}${d.old ? ', earlier track' : ''})`]));
+  const refLabel = r => dayNames.get(r) || baseRefLabel(r);
   const j = store.get().journal;
   const q = h('input', { type: 'search', placeholder: 'Search your journal', 'aria-label': 'Search journal', style: { width: '100%' } });
   const list = h('div', { class: 'stack' });
@@ -240,7 +198,7 @@ export function journalView(root) {
     h('button', { class: 'btn', onclick: () => download('journal.md', j.map(e => e.type === 'quote' ? `> ${e.text}\n> — ${e.source || 'Quote'}${e.kind ? ` (${e.kind})` : ''}, ${e.date}${e.url ? ` ${e.url}` : ''}\n` : `- ${e.date} (${refLabel(e.ref)}): ${e.text}`).join('\n')) }, icon('download'), 'Download as Markdown'));
   draw();
 }
-const refLabel = r => r.startsWith('day:') ? `Day ${r.split(':')[2]} (${FIELDS[r.split(':')[1]]?.name || r.split(':')[1]})` : r.startsWith('paper:') ? 'Paper' : r.startsWith('inv:') ? 'Case' : r.startsWith('quote:') ? 'Quote' : 'Note';
+const baseRefLabel = r => r.startsWith('day:') ? `Track day (${FIELDS[r.split(':')[1]]?.name || r.split(':')[1]})` : r.startsWith('paper:') ? 'Paper' : r.startsWith('inv:') ? 'Case' : r.startsWith('quote:') ? 'Quote' : 'Note';
 function download(name, text) { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/markdown' })), download: name }); document.body.append(a); a.click(); a.remove(); }
 
 // ---------- Settings ----------

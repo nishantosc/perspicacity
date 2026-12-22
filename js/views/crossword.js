@@ -169,7 +169,7 @@ export function collectTerms(content, state, weekId) {
   const mon = weekMonday(weekId), from = plus(mon, -7), to = plus(mon, -1);
   const inWin = d => typeof d === 'string' && d.slice(0, 10) >= from && d.slice(0, 10) <= to;
   const r = rng(hashStr('crossword-terms:' + weekId));
-  const { sparks = [], tracks = [], papers = [], cases = [], wiki = [], feed = { items: [] } } = content || {};
+  const { sparks = [], tracks = [], oldDays = [], papers = [], cases = [], wiki = [], feed = { items: [] } } = content || {};
 
   // Index content by bit id.
   const sparkById = new Map(sparks.map(s => [s.id, s]));
@@ -178,6 +178,7 @@ export function collectTerms(content, state, weekId) {
   const cardById = new Map(), cardsByOwner = new Map();
   const addCards = (owner, cards, field, src) => { const list = C.cardsOf(owner, cards || []).map(c => ({ c, field, src })); cardsByOwner.set(owner, list); list.forEach(x => cardById.set(x.c.id, x)); };
   for (const t of tracks) for (const d of C.trackDays(t)) addCards(d.key, d.cards, t.field, t.title);
+  for (const d of oldDays) addCards(d.key, d.cards, d.field, d.trackTitle);
   for (const p of papers) addCards('paper:' + p.id, p.cards, p.field, p.title);
   for (const x of cases) addCards('inv:' + x.id, x.cards, x.field, x.title);
 
@@ -367,9 +368,10 @@ export function crosswordStatus() {
 }
 
 async function loadContent() {
-  const [sparks, tracks, papers, cases, wiki, feed] = await Promise.all([
-    C.sparks().catch(() => []), C.tracks().catch(() => []), C.papers().catch(() => []), C.investigations().catch(() => []), C.wiki().catch(() => []), C.feed().catch(() => ({ items: [] }))]);
-  return { sparks, tracks, papers, cases, wiki, feed };
+  const { oldDays: getOld } = await import('../oldtracks.js');
+  const [sparks, tracks, papers, cases, wiki, feed, oldDays] = await Promise.all([
+    C.sparks().catch(() => []), C.tracks().catch(() => []), C.papers().catch(() => []), C.investigations().catch(() => []), C.wiki().catch(() => []), C.feed().catch(() => ({ items: [] })), getOld().catch(() => [])]);
+  return { sparks, tracks, oldDays, papers, cases, wiki, feed };
 }
 
 // ---------- View ----------

@@ -330,7 +330,8 @@ async function duel(stage) {
 
 async function truefalse(stage) {
   const pool = [];
-  for (const t of await C.tracks()) for (const d of C.trackDays(t)) if (store.isDone(d.key)) (d.recall || []).forEach(r => pool.push(r));
+  const { everyDay } = await import('../oldtracks.js');
+  for (const d of await everyDay()) if (store.isDone(d.key)) (d.recall || []).forEach(r => pool.push(r));
   for (const p of await C.papers()) if (store.isDone('paper:' + p.id)) p.recall.forEach(r => pool.push(r));
   for (const x of await C.investigations()) if (store.isDone('inv:' + x.id)) x.recall.forEach(r => pool.push(r));
   const source = pool.length >= 10 ? pool : (await C.papers()).flatMap(p => p.recall);

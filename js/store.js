@@ -15,7 +15,7 @@ const DEFAULT = () => ({
     sessionSize: 20, bitsGoal: 10, rate: 1, voice: '', voiceEngine: 'auto',
     rotation: null,
   },
-  done: {},        // itemKey -> date done. Keys: day:<track>:<n>, paper:<id>, inv:<id>, lib:<field>:<kind>:<i>, feed:<id>, demo:<id>
+  done: {},        // itemKey -> date done. Keys: day:<track>:<day id> (day:<track>:<n> for days of the old tracks), paper:<id>, inv:<id>, lib:<field>:<kind>:<i>, feed:<id>, demo:<id>
   checks: {},      // per-day item checkboxes: day:<track>:<n> -> [true,false,...]
   answers: {},     // recall answers: <ownerKey> -> [chosenIndex,...]
   invGuess: {},    // inv:<id> -> chosen option index
@@ -64,7 +64,8 @@ export const store = {
   onChange: fn => { listeners.add(fn); return () => listeners.delete(fn); },
   update(fn) { fn(state); save(); },
 
-  isDone: key => !!state.done[key],
+  // `credited`: rebuilt track days whose videos you had already watched in the old tracks (js/oldtracks.js).
+  isDone: key => !!state.done[key] || !!state.credited?.[key],
   markDone(key, xp = 10) {
     if (state.done[key]) return false;
     state.done[key] = todayKey();

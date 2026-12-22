@@ -1,6 +1,6 @@
 // Field boss: a ten-question finale at the end of each track, built from the track's own recall questions and flashcards.
 // Land 7 hits before you take 4 and the boss falls. Unlocks once most of the track is done; anyone can practise earlier.
-// Trophies live in store.bosses[trackId] = { won, best, date, tries, triedOn, triedToday }.
+// Trophies live in store.bosses[trackId] = { won, best, date, tries, triedOn, triedToday, open } (open: unlocked in the old tracks).
 import { h, icon, md, shuffle, todayKey, FIELDS, fieldChip } from '../util.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
@@ -29,7 +29,7 @@ export function bossStatus(trackId, track) {
   const ds = coreDays(t), done = ds.filter(d => store.isDone(d.key)).length;
   const progress = ds.length ? done / ds.length : 0;
   const triedToday = rec.triedOn === todayKey() ? rec.triedToday || 0 : 0;
-  return { unlocked: progress >= UNLOCK || !!rec.won, won: !!rec.won, progress: Math.round(progress * 100) / 100, done, total: ds.length, need: Math.ceil(ds.length * UNLOCK), best: rec.best || 0, tries: rec.tries || 0, triesLeft: rec.won ? Infinity : Math.max(0, TRIES_PER_DAY - triedToday) };
+  return { unlocked: progress >= UNLOCK || !!rec.won || !!rec.open, won: !!rec.won, progress: Math.round(progress * 100) / 100, done, total: ds.length, need: Math.ceil(ds.length * UNLOCK), best: rec.best || 0, tries: rec.tries || 0, triesLeft: rec.won ? Infinity : Math.max(0, TRIES_PER_DAY - triedToday) };
 }
 
 // ---------- Question building ----------

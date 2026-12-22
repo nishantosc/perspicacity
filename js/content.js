@@ -67,10 +67,11 @@ export async function generatedCases() {
 export async function anyInvestigation(id) { return (await investigation(id)) || (await generatedCases()).find(x => x.id === id); }
 export async function feed() { const ix = await index(); return (ix.feed && await safe('data/feed.json')) || { updated: null, items: [] }; }
 
-// Flatten a track into an ordered list of days with stable keys.
+// Flatten a track into an ordered list of days. A day's key uses its name (`id`), never its number, so days can be
+// added, moved or removed later without touching anyone's progress.
 export function trackDays(t) {
   const out = [];
-  for (const w of t.weeks) for (const d of w.days) out.push({ ...d, week: w.week, weekTitle: w.title, track: t.id, field: t.field, key: `day:${t.id}:${d.day}` });
+  for (const w of t.weeks) for (const d of w.days) out.push({ ...d, week: w.week, weekTitle: w.title, track: t.id, field: t.field, key: `day:${t.id}:${d.id ?? d.day}` });
   return out;
 }
 

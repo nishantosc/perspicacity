@@ -3,13 +3,15 @@ import { store } from '../store.js';
 import * as C from '../content.js';
 import { swipeDeck } from '../components.js';
 import { dueIds } from '../srs.js';
+import { everyDay } from '../oldtracks.js';
 import { glossaryCardList, syncGlossaryCards } from '../glossary.js';
 
 // Rebuild the card text from content (only ids live in storage).
 async function allCards() {
   const map = new Map();
   const add = (key, cards, src) => C.cardsOf(key, cards).forEach(c => map.set(c.id, { ...c, src }));
-  for (const t of await C.tracks()) for (const d of C.trackDays(t)) add(d.key, d.cards || [], `${t.title} · ${d.title}`);
+  const titles = new Map((await C.tracks()).map(t => [t.id, t.title]));
+  for (const d of await everyDay()) add(d.key, d.cards || [], `${titles.get(d.track) || d.trackTitle} · ${d.title}`);
   for (const p of await C.papers()) add('paper:' + p.id, p.cards, p.title);
   for (const x of await C.investigations()) add('inv:' + x.id, x.cards, x.title);
   // Your glossary words (only while the Glossary flashcards setting is on).

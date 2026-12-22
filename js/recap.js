@@ -3,6 +3,7 @@
 import { h, icon, toast, todayKey, addDays, daysBetween, FIELDS, fieldChip } from './util.js';
 import { store } from './store.js';
 import * as C from './content.js';
+import { everyDay } from './oldtracks.js';
 
 export const RECAP_KINDS = {
   daily: { days: 1, label: 'Daily recap', title: 'Your day', icon: 'sun' },
@@ -181,15 +182,14 @@ async function cardFront(cid) {
   const [owner, k] = cid.split('#'), n = +k;
   if (owner.startsWith('paper:')) return (await C.paper(owner.slice(6)))?.cards?.[n]?.front;
   if (owner.startsWith('day:')) {
-    const t = await C.track(owner.split(':')[1]);
-    return t && C.trackDays(t).find(d => d.key === owner)?.cards?.[n]?.front;
+    return (await everyDay()).find(d => d.key === owner)?.cards?.[n]?.front;
   }
   return null;
 }
 async function videoTitle(yt) {
   const sh = (await C.shorts()).find(v => v.yt === yt);
   if (sh) return sh.title;
-  for (const t of await C.tracks()) for (const d of C.trackDays(t)) { const it = (d.items || []).find(x => x.yt === yt); if (it) return it.title; }
+  for (const d of await everyDay()) { const it = (d.items || []).find(x => x.yt === yt); if (it) return it.title; }
   const st = (await C.stories()).find(x => x.watch?.yt === yt);
   if (st) return st.watch.title || st.title;
   return (await C.feed()).items?.find(x => x.id === yt)?.title;
