@@ -33,33 +33,65 @@ Only include URLs you have actually opened and confirmed. Prefer stable sources 
 ---
 
 ## 2. Tracks: `data/tracks/<trackId>.json`
-A track is a run of days (catch-up phase, one field at a time).
+A track is a short series you can watch over meals: press play once and it carries on by itself. `weeks` are **chapters** (the key keeps its old name; the app never says "week").
 ```json
 {
-  "id": "ai",
-  "title": "Artificial intelligence",
-  "field": "ai",
-  "blurb": "One sentence on what this track gives you.",
+  "id": "ai", "title": "Artificial intelligence", "field": "ai",
+  "blurb": "One or two plain sentences: what you will understand by the end.",
   "weeks": [
-    { "week": 1, "title": "What AI even is", "days": [
+    { "week": 1, "title": "The big picture", "about": "One line on what this chapter does.", "days": [
       {
-        "day": 1,
-        "title": "How machines learn",
+        "day": 1, "id": "last-invention",
+        "title": "Our last invention?",
+        "hook": "One line that makes you want to press play. Says what you are about to find out, not what the video is.",
+        "takeaway": "The one thing to remember, in one or two sentences. Shown big when the day ends.",
         "items": [
-          { "type": "video", "yt": "R9OHn5ZF4Uo", "title": "How Machines Learn", "by": "CGP Grey", "mins": 9 },
-          { "type": "video", "yt": "7xTGNNLPyMI", "title": "Deep dive into LLMs (part 2)", "by": "Andrej Karpathy", "mins": 70, "start": 4200, "end": 8400 },
-          { "type": "link", "url": "https://www.coursera.org/learn/ai-for-everyone", "title": "AI For Everyone, module 1", "by": "Andrew Ng", "mins": 60 }
+          { "type": "video", "yt": "fa8k8IQ1_X0", "title": "A.I.: Humanity's Final Invention?", "by": "Kurzgesagt", "mins": 17, "year": 2024 }
         ],
-        "recall": [ /* 3 recall questions */ ],
-        "cards": [ /* 2-4 flashcards */ ],
-        "prompt": "Optional journal prompt for the day (one line)."
+        "recall": [ /* exactly 3 */ ],
+        "cards": [ /* 2 or 3 */ ],
+        "prompt": "Optional one-line note prompt."
       }
     ]}
   ]
 }
 ```
-- `yt` = the 11-character YouTube video id. `start` / `end` in seconds (optional).
-- A catch-up day uses `"catchup": true` and an empty `items` list (no recall, no cards needed).
+
+### What makes a good track
+- **Order first, videos second.** Start with a hook and the big picture. Each day needs only what came before it: no unexplained word, no jump. End with a day that looks back over the whole track or out to what is next.
+- **Length follows the idea.** Usually 12 to 20 days in 3 to 6 chapters of 2 to 6 days. A shorter track that is all good beats a long one with filler. No catch-up days.
+- **One sitting a day.** One video, or two short ones that belong together. 5 to 22 minutes in total.
+- **Chapter titles are short** (2 to 5 words) and say what the chapter is about. Day titles too (2 to 7 words, sentence case).
+- **Old ideas come back.** From day 4 on, the third recall question goes back to an earlier day (`"back": "<that day's id>"`), and hooks can point back ("Remember the layers from day 4?").
+
+### Choosing videos
+- Explainers made for watching: animated, visual, story-led or demo-led. **No university lectures, no podcasts or interviews, no webcam talking heads, no news clips, no slide decks, no course adverts.**
+- **Well under 20 minutes.** 20 is the ceiling. Up to 22 only for an exceptional video, and only a few in a track. Never use `start`/`end` to cut a piece out of a long video.
+- **Reputation and engagement.** Prefer channels known for getting it right, and videos with a large audience for their topic (as a guide, over 100,000 views; less is fine only when it is clearly the best explanation). Avoid anonymous mass-produced AI-voice channels.
+- **Fresh where the topic moves** (AI, cloud, chips, space, energy, economics: usually the last 3 years). An older classic is right when it is still the best and still correct.
+- **Sit-back friendly:** makes sense while eating, without pausing to read code or fill in a worksheet.
+- **One video, one track.** `node tools/dupes.mjs` must not list a video in two tracks.
+- **Verify every one** with `node tools/yt.mjs check ID`: it exists, plays, can be embedded, and title, channel, minutes and year match. Never guess an id. Read `node tools/yt.mjs text ID` (or at least its description) to make sure it teaches what the day needs, and write the questions from what the video really says.
+
+### Questions, cards and lines
+- The first recall question is the big idea of the day: it is the one shown between days, so keep it short (answers under 9 words).
+- Someone who watched relaxed should get it right most of the time. Wrong answers are believable, not silly. Put the right answer in different positions.
+- `hook`, `takeaway`, questions and cards must be true and match the video. Plain, warm words. Explain a term the first time.
+
+### Text explainers (last resort)
+When no suitable video exists, a day may use one, read aloud by the app's voice, slide by slide:
+```json
+{ "type": "read", "title": "How a jet lag fades", "by": "Perspicacity", "mins": 5,
+  "slides": [ { "h": "Short heading", "text": "40 to 80 words, written to be heard." } ],
+  "sources": [ { "title": "...", "url": "https://..." } ] }
+```
+6 to 12 slides, two or more sources, facts checked. Keep these to a handful across the whole app.
+
+### Ids and progress
+- `id` is the day's permanent name (short, lowercase, dashes, never a number, unique in the track). Progress, flashcards and notes hang on it, so **never rename or reuse one**. `day` is only the position (1, 2, 3 with no gaps) and can change freely.
+- The tracks from before December 2026 live in `data/archive/old-tracks.json` (days with numbers for names). `js/oldtracks.js` keeps their flashcards and notes working and ticks new days whose videos you had already watched.
+- After editing: `node tools/validate.mjs tracks`, `node tools/dupes.mjs`, `node tools/check-tracks.mjs <trackId>` (asks YouTube about every video), then `node tools/build-index.mjs`.
+
 - Field ids: `ai`, `security`, `systems`, `cloud`, `finance`, `history`, `money` (personal finance, investing, startups and VC), `biotech` (biotech, pharma, medicine), `space`, `econ` (economics and geopolitics), `mind` (psychology, brain, learning), `energy` (energy and climate), `ideas` (history of ideas and civilisations), `math` (beautiful mathematics), `health` (health and performance), `philosophy` (philosophy and ethics of technology), `design` (design and product).
 
 ---

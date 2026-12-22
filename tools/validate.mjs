@@ -47,21 +47,42 @@ function load(dir) {
   }).filter(Boolean);
 }
 
-if (!only || only === 'tracks') for (const [f, t] of load('tracks')) {
-  if (!isStr(t.id) || !isStr(t.title) || !FIELDS.includes(t.field)) err(f, 'id/title/field');
-  if (!Array.isArray(t.weeks) || !t.weeks.length) { err(f, 'weeks'); continue; }
-  t.weeks.forEach(w => (w.days || []).forEach(d => {
-    const where = `week ${w.week} day ${d.day}`;
-    if (!Number.isInteger(d.day) || !isStr(d.title)) err(f, `${where}: day/title`);
-    if (d.catchup) return;
-    if (!Array.isArray(d.items) || !d.items.length) err(f, `${where}: items`);
-    (d.items || []).forEach((it, i) => {
-      if (it.type === 'video') video(f, `${where} item ${i}`, it);
-      else if (it.type === 'link') { link(f, `${where} item ${i}`, it); }
-      else err(f, `${where} item ${i}: type must be video|link`);
+const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+if (!only || only === 'tracks') {
+  const usedIn = new Map(); // one video, one track
+  for (const [f, t] of load('tracks')) {
+    if (!isStr(t.id) || !isStr(t.title) || !isStr(t.blurb) || !FIELDS.includes(t.field)) err(f, 'id/title/blurb/field');
+    if (!Array.isArray(t.weeks) || !t.weeks.length) { err(f, 'weeks'); continue; }
+    let n = 0; const dayIds = new Set();
+    t.weeks.forEach((w, wi) => {
+      if (w.week !== wi + 1 || !isStr(w.title) || !(w.days || []).length) err(f, `chapter ${wi + 1}: week number, title and days`);
+      (w.days || []).forEach(d => {
+        const where = `day ${d.day}`; n++;
+        if (d.day !== n) err(f, `${where}: day numbers must run 1, 2, 3 (expected ${n})`);
+        if (!/^[a-z][a-z0-9-]*$/.test(d.id || '') || dayIds.has(d.id)) err(f, `${where}: needs a unique name in id, like "attention" (not a number)`);
+        for (const k of ['title', 'hook', 'takeaway']) if (!isStr(d[k])) err(f, `${where}: missing ${k}`);
+        if (words(d.takeaway) > 45) err(f, `${where}: takeaway is too long to read from across a table`);
+        if (!Array.isArray(d.items) || !d.items.length) err(f, `${where}: items`);
+        (d.items || []).forEach((it, i) => {
+          const at = `${where} item ${i}`;
+          if (it.type === 'video') {
+            video(f, at, it);
+            if (it.start || it.end) err(f, `${at}: no pieces of longer videos`);
+            if (it.mins > 22) err(f, `${at}: ${it.mins} minutes is too long (22 at most)`);
+            if (!Number.isInteger(it.year)) err(f, `${at}: year`);
+            if (usedIn.has(it.yt)) err(f, `${at}: ${it.yt} is already used in ${usedIn.get(it.yt)}`); usedIn.set(it.yt, `${t.id} day ${d.day}`);
+          } else if (it.type === 'read') {
+            if (!isStr(it.title) || typeof it.mins !== 'number' || !Array.isArray(it.slides) || it.slides.length < 4 || !it.slides.every(s => isStr(s.h) && isStr(s.text))) err(f, `${at}: an explainer needs title, mins and slides with h and text`);
+            if (!Array.isArray(it.sources) || it.sources.length < 2) err(f, `${at}: an explainer needs two sources`); else it.sources.forEach((s, j) => link(f, `${at} source ${j}`, s));
+          } else err(f, `${at}: type must be video or read`);
+        });
+        if ((d.items || []).reduce((a, it) => a + (it.mins || 0), 0) > 25) err(f, `${where}: more than 25 minutes in one sitting`);
+        recall(f, where, d.recall); cards(f, where, d.cards);
+        (d.recall || []).forEach((r, i) => { if (r.back && !dayIds.has(r.back)) err(f, `${where} recall[${i}]: back must name an earlier day`); });
+        dayIds.add(d.id);
+      });
     });
-    recall(f, where, d.recall); cards(f, where, d.cards);
-  }));
+  }
 }
 
 const ids = new Set();
