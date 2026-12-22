@@ -143,8 +143,9 @@ async function search(q) {
 // ---------- Playing, finishing, checking ----------
 const resumeAt = v => +(store.get().video?.[v.yt] || 0);
 async function play(list, i, track = false) {
+  // Track videos play as part of their track: days get ticked and the next one follows by itself.
+  if (track) { const v = list[i], { playTrack } = await import('../trackplay.js'); return playTrack(v.track, v.key, v.item, { onClose: () => document.querySelector('.wt-body')?.dispatchEvent(new Event('redraw')) }); }
   const { openPlayer } = await import('../player.js');
-  if (track) return openPlayer(list.map(v => ({ yt: v.yt, title: v.title, by: v.by, mins: v.mins, start: v.start })), i, {});
   openPlayer(list.map(v => ({ yt: v.yt, title: v.honest || v.title, by: v.by, mins: v.mins })), i, {
     onWatched: k => { const v = list[k]; if (!v) return; finished(v); if (v.q) setTimeout(() => checkCard(v), 400); },
     onSkipped: k => { const v = list[k]; if (v) setW(s => { s.skipped[v.yt] = (s.skipped[v.yt] || 0) + 1; }); },
@@ -333,15 +334,15 @@ export async function watchView(root) {
 
   // ----- From your tracks -----
   async function drawTracks() {
-    const box = h('div', { class: 'wt-body' }, h('div', { class: 'skel-line' }));
+    const box = h('div', { class: 'wt-body', onredraw: () => drawTracks() }, h('div', { class: 'skel-line' }));
     panel.replaceChildren(box);
     const ts = await C.tracks(), st = store.get(), redraw = () => drawTracks();
     const started = t => Object.keys(st.done || {}).some(k => k.startsWith(`day:${t.id}:`));
     const rows = [], cont = [];
     for (const t of [...ts].sort((a, b) => started(b) - started(a))) {
-      const days = C.trackDays(t), next = days.findIndex(d => !st.done?.[d.key]);
+      const days = C.trackDays(t), next = days.findIndex(d => !store.isDone(d.key));
       const from = Math.max(0, next), vids = [];
-      for (const d of days.slice(from)) (d.items || []).forEach((it, j) => { if (it.yt && vids.length < 16) vids.push({ yt: it.yt, title: it.title || '', by: it.by || it.channel || '', mins: it.mins || 0, start: it.start, day: d.day, done: !!st.checks?.[d.key]?.[j] }); });
+      for (const d of days.slice(from)) (d.items || []).forEach((it, j) => { if (it.yt && vids.length < 16) vids.push({ yt: it.yt, title: it.title || '', by: it.by || it.channel || '', mins: it.mins || 0, track: t.id, key: d.key, item: j, day: d.day, done: store.isDone(d.key) || !!st.checks?.[d.key]?.[j] }); });
       vids.forEach(v => { const p = +(st.video?.[v.yt] || 0); if (p > 30 && !v.done) cont.push(v); });
       if (!vids.length) continue;
       const nd = days[from];
@@ -349,7 +350,7 @@ export async function watchView(root) {
         cardOpts: v => ({ track: true, day: `Day ${v.day}`, done: v.done }) }));
     }
     box.replaceChildren(...[
-      h('p', { class: 'muted wt-lead' }, 'The videos from your day-by-day tracks, starting where you are. Watching here counts towards your place in each track only when you tick it off on the track day.'),
+      h('p', { class: 'muted wt-lead' }, 'Your tracks, starting where you are. Press play and it carries on by itself; your place in each track moves along.'),
       cont.length ? row('Pick up where you left off', 'player-play', cont.slice(0, 12), redraw, { cardOpts: v => ({ track: true, day: `Day ${v.day}` }) }) : null,
       ...rows].filter(Boolean));
   }

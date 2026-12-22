@@ -52,7 +52,7 @@ const TOURS = [
     { sel: 'header a[href="#/settings"]', title: 'Settings', text: 'Sound, reading voice, your Gemini key, these tips, and the dotted hard-word hints all live here.' },
   ] },
   { id: 'watch', re: /^\/watch$/, steps: [
-    { sel: '.wt-seg', title: 'Two kinds of watching', text: 'Discover has new videos picked for you. From your tracks has the videos from your day-by-day tracks, starting where you are.' },
+    { sel: '.wt-seg', title: 'Two kinds of watching', text: 'Discover has new videos picked for you. From your tracks picks up each track where you left it.' },
     { sel: '.wt-tabs', title: 'Categories', text: 'Jump to a category or topic, such as Career or Space, to see all of its videos, best first.' },
     { sel: '.wt-search', title: 'Search', text: 'Search YouTube from here. Shorts and videos already in your tracks are left out.' },
     { sel: '.wt-budget', title: 'Short on time?', text: 'Pick a length and every row shows only videos up to that long. Tap it again for any length.' },
