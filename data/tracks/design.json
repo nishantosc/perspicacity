@@ -1,648 +1,1329 @@
 {
-  "id": "design",
-  "title": "Design and product",
-  "field": "design",
-  "blurb": "Two weeks on why some things feel great to use: Dieter Rams, Norman doors, type, colour and the laws of UX, then how startups turn that craft into products people love, from talking to users to designing for a billion Indians on UPI.",
-  "weeks": [
+ "id": "design",
+ "title": "Why things work the way they do",
+ "field": "design",
+ "blurb": "Doors, fonts, chairs, logos, shops, apps and a square of black dots on every tea stall. After this you will not be able to stop noticing design, good and bad.",
+ "weeks": [
+  {
+   "week": 1,
+   "title": "Seeing design",
+   "about": "It is not decoration. It is whether the thing makes sense to the person using it.",
+   "days": [
     {
-      "week": 1,
-      "title": "Why great things feel great",
-      "days": [
-        {
-          "day": 1,
-          "title": "What design really is",
-          "items": [
-            { "type": "video", "yt": "J6LtABooE2c", "title": "Why Design Matters", "by": "The School of Life", "mins": 4 },
-            { "type": "video", "yt": "wOrmr5kT-48", "title": "How to solve problems like a designer", "by": "Vox", "mins": 5 },
-            { "type": "video", "yt": "SdCzIDmfDAA", "title": "The Secret To \"Great\" Design Is Simpler Than You Think", "by": "The Futur", "mins": 7 },
-            { "type": "video", "yt": "RlQEoJaLQRA", "title": "The three ways that good design makes you happy", "by": "Don Norman (TED)", "mins": 13 },
-            { "type": "link", "url": "https://paulgraham.com/taste.html", "title": "Taste for Makers", "by": "Paul Graham", "mins": 15 }
-          ],
-          "recall": [
-            {
-              "q": "Steve Jobs said design is not just what it looks like. What did he say it is?",
-              "options": [
-                "How much it costs",
-                "How it works",
-                "What colour it is",
-                "What the marketing says"
-              ],
-              "answer": 1,
-              "why": "Design covers the whole experience: what something does, how you understand it and how it fits your life, not just the surface."
-            },
-            {
-              "q": "Don Norman describes three levels at which design affects us. Which list is right?",
-              "options": [
-                "Price, speed and size",
-                "Logo, colour and font",
-                "Visceral (first impression), behavioural (how it feels to use) and reflective (what it means to you)",
-                "Research, build and sell"
-              ],
-              "answer": 2,
-              "why": "A product can look beautiful, work smoothly and make you proud to own it, and great design usually hits all three."
-            },
-            {
-              "q": "Paul Graham argues in 'Taste for Makers' that good taste is what?",
-              "options": [
-                "Not purely personal: some designs really are better, and taste can be learned and improved",
-                "Completely subjective, so any opinion is as good as another",
-                "Something only artists are born with",
-                "Whatever is fashionable this year"
-              ],
-              "answer": 0,
-              "why": "He points to recurring traits of good work, such as simplicity, solving the right problem and being hard to improve on."
-            }
-          ],
-          "cards": [
-            { "front": "Design versus decoration", "back": "Decoration changes how something looks. Design decides what it is for, how it works and how people understand it." },
-            { "front": "What is design thinking, in one line?", "back": "Understand the people and the problem first, then generate many ideas, prototype quickly and test with real users." },
-            { "front": "Norman's three levels of design", "back": "Visceral (looks and first feeling), behavioural (ease and pleasure of use), reflective (meaning, pride, identity)." }
-          ],
-          "prompt": "Name one object you love using and one you hate. What exactly is the difference: looks, use, or meaning?"
-        },
-        {
-          "day": 2,
-          "title": "Dieter Rams: less, but better",
-          "items": [
-            { "type": "video", "yt": "-mlAdcQZZAM", "title": "Ask a Designer: Dieter Rams' 10 principles of good design", "by": "DW Cultures", "mins": 5 },
-            { "type": "video", "yt": "QkhrGUSf2ok", "title": "Dieter Rams: Less and More interview", "by": "gestalten", "mins": 7 },
-            { "type": "video", "yt": "p5InhRf2JrU", "title": "Minimalism is Getting Absurd: Updating Dieter Rams' 10 Principles", "by": "Design Theory", "mins": 24 },
-            { "type": "link", "url": "https://www.vitsoe.com/gb/about/good-design", "title": "Dieter Rams: ten principles for good design (with photos of his products)", "by": "Vitsœ", "mins": 10 }
-          ],
-          "recall": [
-            {
-              "q": "What does Dieter Rams' motto 'Weniger, aber besser' mean?",
-              "options": [
-                "Cheaper and faster",
-                "Bigger is better",
-                "Form follows money",
-                "Less, but better"
-              ],
-              "answer": 3,
-              "why": "Rams meant concentrating on the essential and removing what does not serve the user, not minimalism for its own sake."
-            },
-            {
-              "q": "Which of these is one of Rams' ten principles?",
-              "options": [
-                "Good design is as little design as possible",
-                "Good design follows every trend",
-                "Good design hides how a product works",
-                "Good design must be expensive"
-              ],
-              "answer": 0,
-              "why": "The tenth principle: back to purity, back to simplicity. Others include useful, understandable, honest and long-lasting."
-            },
-            {
-              "q": "Design Theory argues modern minimalism sometimes goes wrong. How?",
-              "options": [
-                "It uses too many colours",
-                "It copies the look of simplicity (blank, flat, hidden controls) while making products harder to understand",
-                "It is always too cheap",
-                "It ignores fashion"
-              ],
-              "answer": 1,
-              "why": "Rams' simplicity was in service of usefulness and clarity; stripping away labels and buttons for looks can break that."
-            }
-          ],
-          "cards": [
-            { "front": "Who is Dieter Rams?", "back": "A German industrial designer who led design at Braun for decades. His radios, calculators and shelves shaped Apple's look." },
-            { "front": "Name four of Rams' ten principles", "back": "Good design is innovative, useful, honest, long-lasting (others: aesthetic, understandable, unobtrusive, thorough, environmentally friendly, as little design as possible)." },
-            { "front": "Why is 'honest' a design principle?", "back": "A product should not pretend to be more powerful or valuable than it is, or manipulate people with false promises." }
-          ],
-          "prompt": "Pick an app on your phone. What would you remove to make it 'less, but better'?"
-        },
-        {
-          "day": 3,
-          "title": "Norman doors, affordances and signifiers",
-          "items": [
-            { "type": "video", "yt": "yY96hTb8WgI", "title": "It's not you. Bad doors are everywhere.", "by": "Vox", "mins": 6 },
-            { "type": "video", "yt": "_Kc57XAE_V4", "title": "Don Norman: The Design of Everyday Things", "by": "NNgroup", "mins": 2 },
-            { "type": "video", "yt": "rmM0kRf8Dbk", "title": "Principles of Human-Centered Design (Don Norman)", "by": "NNgroup", "mins": 3 },
-            { "type": "video", "yt": "MNqTmuCOC6I", "title": "What are Affordances in UX Design", "by": "Interaction Design Foundation", "mins": 4 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things", "title": "The Design of Everyday Things (read the summary of its key concepts)", "by": "Wikipedia", "mins": 8 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/Affordance", "title": "Affordance (read the intro and 'As perceived action possibilities')", "by": "Wikipedia", "mins": 6 }
-          ],
-          "recall": [
-            {
-              "q": "What is a 'Norman door'?",
-              "options": [
-                "A door designed by Don Norman",
-                "A revolving door",
-                "A door whose design sends the wrong signal, so you push when you should pull",
-                "An automatic door"
-              ],
-              "answer": 2,
-              "why": "Named after Don Norman, who argued that when many people get something wrong, it is the design's fault, not theirs."
-            },
-            {
-              "q": "What is the difference between an affordance and a signifier?",
-              "options": [
-                "An affordance is what an object lets you do; a signifier is the clue that tells you what to do and where",
-                "They mean exactly the same thing",
-                "Signifiers are only used in software",
-                "An affordance is a label; a signifier is a colour"
-              ],
-              "answer": 0,
-              "why": "A door affords pushing; a flat plate signals 'push here'. Norman added 'signifier' because designers were misusing 'affordance'."
-            },
-            {
-              "q": "Don Norman says that when a person makes a mistake with a product, a designer should usually do what?",
-              "options": [
-                "Blame the user and write a longer manual",
-                "Add a warning sticker",
-                "Ignore it, since a few users are careless",
-                "Treat it as a design problem and change the design so the error is less likely"
-              ],
-              "answer": 3,
-              "why": "Human-centred design starts from how people really behave, and good design makes the right action obvious and errors easy to recover from."
-            }
-          ],
-          "cards": [
-            { "front": "What is an affordance?", "back": "A relationship between an object and a person: what actions are possible. A chair affords sitting. The term comes from psychologist James J. Gibson." },
-            { "front": "What is a signifier?", "back": "A perceivable cue that shows where and how to act, like a handle, a label or an underlined link." },
-            { "front": "What is feedback in design?", "back": "Immediate, clear information that your action worked, like a button changing state or a click sound." },
-            { "front": "What is a mapping?", "back": "The relationship between controls and their effects. Stove knobs laid out like the burners are a good mapping." }
-          ],
-          "prompt": "Find a 'Norman door' in your day (a tap, a lift panel, a website). Sketch how you would fix it with a better signifier."
-        },
-        {
-          "day": 4,
-          "title": "Typography: the voice of words",
-          "items": [
-            { "type": "video", "yt": "sByzHoiYFX0", "title": "Beginning Graphic Design: Typography", "by": "LearnFree", "mins": 6 },
-            { "type": "video", "yt": "e31fNccOQSE", "title": "Where the \"comic book font\" came from", "by": "Vox", "mins": 9 },
-            { "type": "video", "yt": "GUCcObwIsOs", "title": "A Defense of Comic Sans", "by": "Vsauce", "mins": 10 },
-            { "type": "video", "yt": "wjE5eHLICzc", "title": "Hyperlegible: an approach to accessible type design", "by": "Linus Boman", "mins": 10 },
-            { "type": "link", "url": "https://practicaltypography.com/typography-in-ten-minutes.html", "title": "Typography in ten minutes", "by": "Matthew Butterick, Practical Typography", "mins": 10 }
-          ],
-          "recall": [
-            {
-              "q": "What is the difference between a serif and a sans-serif typeface?",
-              "options": [
-                "Serif fonts are always bold",
-                "Serif typefaces have small strokes at the ends of letters; sans-serif ('without serif') typefaces do not",
-                "Sans-serif fonts are only for headlines",
-                "Serif fonts are handwritten"
-              ],
-              "answer": 1,
-              "why": "Times New Roman has serifs; Helvetica and Arial do not. Both can be highly readable when used well."
-            },
-            {
-              "q": "Why was Comic Sans created?",
-              "options": [
-                "For speech bubbles in Microsoft Bob, a friendly program for beginners, because Times New Roman felt too formal",
-                "For legal documents",
-                "As a joke by a rival company",
-                "For printing newspapers"
-              ],
-              "answer": 0,
-              "why": "Vincent Connare designed it in 1994. It was meant for casual, friendly contexts, and the trouble came from using it everywhere."
-            },
-            {
-              "q": "What problem does a 'hyperlegible' typeface like Atkinson Hyperlegible try to solve?",
-              "options": [
-                "Making text look more stylish",
-                "Saving ink",
-                "Fitting more words on a page",
-                "Making letters that are easily confused, like I, l and 1, clearly different for readers with low vision"
-              ],
-              "answer": 3,
-              "why": "It was designed for the Braille Institute so each character is as distinct as possible."
-            }
-          ],
-          "cards": [
-            { "front": "Kerning, tracking, leading", "back": "Kerning: space between two specific letters. Tracking: spacing across a whole word or line. Leading: space between lines." },
-            { "front": "Butterick's four quick rules for body text", "back": "Good point size, comfortable line length (roughly 45 to 90 characters), line spacing around 120 to 145% of the size, and a well-chosen font." },
-            { "front": "Why does typography matter in apps?", "back": "Most of an interface is text. Hierarchy (size, weight, spacing) tells users what to read first without them thinking about it." }
-          ],
-          "prompt": "Screenshot a page you read today. What does its typography say about the brand, and is the body text comfortable to read?"
-        },
-        {
-          "day": 5,
-          "title": "Colour, layout and visual hierarchy",
-          "items": [
-            { "type": "video", "yt": "QkCVrNoqcBU", "title": "How To Use Color: Color Basics", "by": "The Futur Academy", "mins": 7 },
-            { "type": "video", "yt": "C1rQQ_YpgcI", "title": "How to Not Suck at Color: 5 colour theory tips", "by": "The Futur Academy", "mins": 8 },
-            { "type": "video", "yt": "a5KYlHNKQB8", "title": "Beginning Graphic Design: Layout & Composition", "by": "LearnFree", "mins": 5 },
-            { "type": "video", "yt": "M8afKKlwJAk", "title": "Grid Systems in Graphic Design", "by": "Adobe Creative Cloud", "mins": 5 },
-            { "type": "video", "yt": "gUzkRue28VI", "title": "Learn every graphic design grid in 8 minutes", "by": "Satori Graphics", "mins": 8 }
-          ],
-          "recall": [
-            {
-              "q": "What is visual hierarchy?",
-              "options": [
-                "Using as many colours as possible",
-                "Putting the logo at the top",
-                "Arranging size, colour, contrast and position so the eye sees the most important thing first",
-                "Making every element the same size so nothing stands out"
-              ],
-              "answer": 2,
-              "why": "Hierarchy guides attention: a big headline, then a subhead, then body text, then a clear call to action."
-            },
-            {
-              "q": "Why should you never rely on colour alone to carry meaning, like red for errors?",
-              "options": [
-                "Because about 1 in 12 men have some colour vision deficiency, and colour also disappears in bright sunlight or greyscale",
-                "Because red is unlucky",
-                "Because screens cannot show red",
-                "Because colours load slowly"
-              ],
-              "answer": 0,
-              "why": "Pair colour with an icon, a label or a shape so everyone gets the message."
-            },
-            {
-              "q": "What does a grid give a layout?",
-              "options": [
-                "Decoration",
-                "More colours",
-                "Faster loading",
-                "Consistent alignment and rhythm, so pages feel ordered and are easier to scan"
-              ],
-              "answer": 3,
-              "why": "Grids are invisible structure: elements line up, spacing repeats, and the eye trusts the page."
-            }
-          ],
-          "cards": [
-            { "front": "What is contrast in design?", "back": "Difference between elements in colour, size or weight. Text needs enough contrast with its background to be readable, which accessibility rules measure." },
-            { "front": "The 60-30-10 colour guideline", "back": "Roughly 60% dominant neutral colour, 30% secondary, 10% accent for the things you want noticed. A starting point, not a law." },
-            { "front": "Why does white space matter?", "back": "Empty space groups related items, separates unrelated ones and gives important elements room to stand out." }
-          ],
-          "prompt": "Open your favourite app's home screen. What does your eye land on first, second and third? Was that the designer's plan?"
-        },
-        {
-          "day": 6,
-          "title": "The laws of UX: Fitts, Hick and Jakob",
-          "items": [
-            { "type": "video", "yt": "M-9FbUJk6tI", "title": "Fitts's Law", "by": "NNgroup", "mins": 2 },
-            { "type": "video", "yt": "E3gS9tjACwU", "title": "Mouse Pointers & Fitts's Law", "by": "Computerphile", "mins": 8 },
-            { "type": "video", "yt": "pbbTOzArcWQ", "title": "Hick's Law: Designing Long Menu Lists", "by": "NNgroup", "mins": 3 },
-            { "type": "video", "yt": "wzb4mK9DiHM", "title": "Jakob's Law of Internet User Experience", "by": "NNgroup", "mins": 2 },
-            { "type": "video", "yt": "fYs2Mdyasuc", "title": "The Laws of UX: 19 Psychological Design Principles", "by": "Joseph Todaro", "mins": 10 },
-            { "type": "video", "yt": "6Bw0n6Jvwxk", "title": "Heuristic Evaluation of User Interfaces", "by": "NNgroup", "mins": 3 },
-            { "type": "link", "url": "https://lawsofux.com/", "title": "Laws of UX (browse the cards)", "by": "Jon Yablonski", "mins": 10 }
-          ],
-          "recall": [
-            {
-              "q": "What does Fitts's law predict?",
-              "options": [
-                "The time to reach a target depends on its distance and its size: far, small targets are slow to hit",
-                "Users read every word on a page",
-                "More features always make a product better",
-                "Colours affect mood"
-              ],
-              "answer": 0,
-              "why": "That is why important buttons are big and placed where thumbs or cursors already are, and why screen edges and corners are easy targets."
-            },
-            {
-              "q": "What does Hick's law say?",
-              "options": [
-                "People prefer the first option",
-                "Decision time grows as the number and complexity of choices grows",
-                "Users never scroll",
-                "Bigger buttons are always better"
-              ],
-              "answer": 1,
-              "why": "Fewer, well-grouped options help people decide faster, which is why good onboarding shows one clear next step."
-            },
-            {
-              "q": "Jakob's law reminds designers of what?",
-              "options": [
-                "That users love surprises",
-                "That every site should invent its own navigation",
-                "That design must follow fashion",
-                "That users spend most of their time on other sites, so they expect yours to work the same way"
-              ],
-              "answer": 3,
-              "why": "Familiar patterns, like a logo linking home or a cart icon top right, let people use your product without learning it."
-            }
-          ],
-          "cards": [
-            { "front": "Fitts's law in practice", "back": "Make important targets big and close. On phones, put key actions within easy thumb reach." },
-            { "front": "Hick's law in practice", "back": "Cut and group choices. A menu of 40 items is slow; 5 categories of 8 is faster." },
-            { "front": "What is a heuristic evaluation?", "back": "Experts check an interface against usability rules of thumb, such as Jakob Nielsen's ten heuristics, to find problems cheaply." }
-          ],
-          "prompt": "Find one button in an app you use that breaks Fitts's law. Where should it be instead?"
-        },
-        { "day": 7, "title": "Catch-up and review", "catchup": true, "items": [] }
-      ]
+     "day": 1,
+     "id": "bad-doors",
+     "title": "It is not you, it is the door",
+     "hook": "You push. It does not open. You feel stupid. You should not: somebody designed that moment, and designed it badly.",
+     "takeaway": "If a thing needs a sign to explain it, the design has failed. Good design shows you what to do, tells you what happened, and starts from watching real people.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "yY96hTb8WgI",
+       "title": "It’s not you. Bad doors are everywhere.",
+       "by": "Vox",
+       "mins": 6,
+       "year": 2016
+      },
+      {
+       "type": "video",
+       "yt": "wOrmr5kT-48",
+       "title": "How to solve problems like a designer",
+       "by": "Vox",
+       "mins": 5,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "Whose fault is it when people push a pull door?",
+       "options": [
+        "The people in a hurry",
+        "The missing sign",
+        "The door’s design",
+        "Nobody’s, it is chance"
+       ],
+       "answer": 2,
+       "why": "A flat plate says push and a handle says pull. If the shape gives the wrong message, people will make the wrong move."
+      },
+      {
+       "q": "What does a designer do first?",
+       "options": [
+        "Watch how people really behave",
+        "Draw the most beautiful version",
+        "Ask an expert what is right",
+        "Choose the materials"
+       ],
+       "answer": 0,
+       "why": "Observe, collect ideas, build a rough version, test it. Then go round again."
+      },
+      {
+       "q": "Why build a rough version early?",
+       "options": [
+        "To show the boss that the work is nearly done",
+        "To avoid having to talk to any users",
+        "To be the first one on the market",
+        "To find out what is wrong while it is cheap to fix"
+       ],
+       "answer": 3,
+       "why": "A cardboard model that fails on Monday saves a finished product that fails next year."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a Norman door?",
+       "back": "A door whose design tells you to do the wrong thing. It is named after Don Norman, who wrote The Design of Everyday Things."
+      },
+      {
+       "front": "What are two basics of usable design?",
+       "back": "Discoverability: can you see what is possible? Feedback: can you tell what just happened?"
+      }
+     ],
+     "prompt": "Which door, tap or switch near you gets it wrong?"
     },
     {
-      "week": 2,
-      "title": "Building products people love",
-      "days": [
-        {
-          "day": 8,
-          "title": "Product thinking and jobs to be done",
-          "items": [
-            { "type": "video", "yt": "Stc0beAxavY", "title": "Clay Christensen: The Jobs to be Done Theory", "by": "HubSpot Marketing", "mins": 7 },
-            { "type": "video", "yt": "z1iF1c8w5Lg", "title": "How To Talk To Users", "by": "Y Combinator (Startup School)", "mins": 18 },
-            { "type": "video", "yt": "1hHMwLxN6EM", "title": "How to Plan an MVP", "by": "Y Combinator (Michael Seibel)", "mins": 14 },
-            { "type": "link", "url": "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done", "title": "Know Your Customers' 'Jobs to Be Done'", "by": "Clayton Christensen and others, Harvard Business Review", "mins": 15 }
-          ],
-          "recall": [
-            {
-              "q": "In Christensen's milkshake story, what 'job' were morning customers hiring the milkshake to do?",
-              "options": [
-                "Be the healthiest breakfast",
-                "Taste better than coffee",
-                "Keep them full and make a long, boring commute more interesting, with one hand",
-                "Be the cheapest drink on the menu"
-              ],
-              "answer": 2,
-              "why": "Knowing the job (and the real competitors, like bananas and bagels) told the chain how to improve the product."
-            },
-            {
-              "q": "When talking to users, what kind of question gives the most reliable answers?",
-              "options": [
-                "Questions about specific things they did in the past, like 'tell me about the last time you tried to do this'",
-                "'Would you buy this if I built it?'",
-                "'Don't you think this is a great idea?'",
-                "'How much would you pay in the future?'"
-              ],
-              "answer": 0,
-              "why": "People are poor at predicting their own behaviour and polite about your ideas; past behaviour is evidence."
-            },
-            {
-              "q": "What is a minimum viable product (MVP) for?",
-              "options": [
-                "Impressing investors with polish",
-                "Launching every feature at once",
-                "Avoiding users until the product is perfect",
-                "Getting something real into users' hands quickly to learn whether you are solving a real problem"
-              ],
-              "answer": 3,
-              "why": "Michael Seibel's advice is to launch something simple fast, then iterate based on what real users do."
-            }
-          ],
-          "cards": [
-            { "front": "What is 'jobs to be done'?", "back": "People 'hire' products to make progress in a particular situation. Understand the job, and you understand who your real competitors are." },
-            { "front": "The Mom Test rule", "back": "Ask about their life and past behaviour, not your idea. Even your mum can't lie to you then." },
-            { "front": "Feature thinking versus product thinking", "back": "Feature thinking asks 'what can we add?'. Product thinking asks 'what problem, for whom, and how will we know it is solved?'." }
-          ],
-          "prompt": "Pick a product you used today. Write the job you hired it for in one sentence: 'When I..., I want to..., so I can...'."
-        },
-        {
-          "day": 9,
-          "title": "How great startups find product-market fit",
-          "items": [
-            { "type": "video", "yt": "9v0v5TLZKzA", "title": "When do you know you have product-market fit?", "by": "Y Combinator (Elad Gil)", "mins": 2 },
-            { "type": "video", "yt": "12D8zEdOPYo", "title": "How to Build Products Users Love (How to Start a Startup, lecture 7)", "by": "Y Combinator (Kevin Hale)", "mins": 48 },
-            { "type": "link", "url": "https://pmarchive.com/guide_to_startups_part4.html", "title": "The only thing that matters (read the product-market fit section)", "by": "Marc Andreessen", "mins": 8 },
-            { "type": "link", "url": "https://paulgraham.com/ds.html", "title": "Do Things that Don't Scale", "by": "Paul Graham", "mins": 20 }
-          ],
-          "recall": [
-            {
-              "q": "Marc Andreessen describes product-market fit as what?",
-              "options": [
-                "Having a beautiful logo",
-                "Being in a good market with a product that can satisfy that market, so that customers pull the product out of your hands",
-                "Raising a big funding round",
-                "Having more features than competitors"
-              ],
-              "answer": 1,
-              "why": "He argued it is the only thing that matters early on: before fit, little else works; after it, growth becomes much easier."
-            },
-            {
-              "q": "Why does Paul Graham tell founders to 'do things that don't scale'?",
-              "options": [
-                "Because scaling is bad",
-                "Because investors like manual work",
-                "Because doing things by hand early, like recruiting users one by one and delighting them personally, is how you learn and get the first users",
-                "Because automation is illegal for startups"
-              ],
-              "answer": 2,
-              "why": "The Airbnb founders went door to door in New York photographing hosts' homes; that unscalable work taught them what mattered."
-            },
-            {
-              "q": "Kevin Hale argues that a startup's relationship with early users is like what?",
-              "options": [
-                "A romantic relationship, where small gestures of care and delight build loyalty and word of mouth",
-                "A courtroom",
-                "A vending machine",
-                "A one-off transaction"
-              ],
-              "answer": 0,
-              "why": "He uses the analogy to show why attentive support, clear onboarding and small delights matter so much early on."
-            }
-          ],
-          "cards": [
-            { "front": "What is product-market fit?", "back": "The point where a product strongly satisfies a real market's need: users stay, return and tell others without being pushed." },
-            { "front": "The Sean Ellis test", "back": "Ask users how they would feel if they could no longer use your product. If around 40% or more say 'very disappointed', you may have fit." },
-            { "front": "Signs you don't have product-market fit yet", "back": "Users try it but don't come back, growth needs constant paid pushing, and feedback is polite rather than urgent." }
-          ],
-          "prompt": "For a project idea of yours, who would be 'very disappointed' if it vanished? If you can't name them, how will you find them?"
-        },
-        {
-          "day": 10,
-          "title": "Prototyping and user testing",
-          "items": [
-            { "type": "video", "yt": "4ZRzJTczMCE", "title": "What Is Paper Prototyping?", "by": "Interaction Design Foundation", "mins": 4 },
-            { "type": "video", "yt": "FS00UIo12Xk", "title": "UX Prototyping Tutorial: Paper prototyping techniques", "by": "LinkedIn Learning", "mins": 10 },
-            { "type": "video", "yt": "RhgUirqki50", "title": "Usability Testing with 5 Users: Design Process", "by": "NNgroup", "mins": 4 },
-            { "type": "video", "yt": "U23Bz5_eHII", "title": "Usability Testing with 5 Users: ROI Criteria", "by": "NNgroup", "mins": 3 },
-            { "type": "video", "yt": "bcfqmx2hnUQ", "title": "Introducing a Participant to a Usability Test: A Demonstration", "by": "NNgroup", "mins": 4 },
-            { "type": "video", "yt": "X0FG0jCqLYQ", "title": "5-Second Usability Test", "by": "NNgroup", "mins": 3 },
-            { "type": "link", "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/", "title": "Why You Only Need to Test with 5 Users", "by": "Jakob Nielsen, NN/g", "mins": 8 }
-          ],
-          "recall": [
-            {
-              "q": "Why start with paper or low-fidelity prototypes?",
-              "options": [
-                "They look more professional",
-                "They are required by law",
-                "Users prefer paper",
-                "They are fast and cheap to change, and people give more honest feedback on something that looks unfinished"
-              ],
-              "answer": 3,
-              "why": "You can test the flow and ideas in an afternoon, before anyone has written code worth defending."
-            },
-            {
-              "q": "Jakob Nielsen's research suggests what about the number of users per round of testing?",
-              "options": [
-                "You need at least 1,000 users",
-                "About five users find most of the big usability problems, so run many small rounds rather than one big one",
-                "Testing with one user is always enough",
-                "Only friends and family should test"
-              ],
-              "answer": 1,
-              "why": "Each extra user reveals fewer new problems, so it is better to fix issues and test again with another five."
-            },
-            {
-              "q": "In a usability test, what should the facilitator mostly do?",
-              "options": [
-                "Give tasks, ask the participant to think aloud, and watch without helping or defending the design",
-                "Explain how the product works first",
-                "Help whenever the user gets stuck",
-                "Argue when the user criticises the design"
-              ],
-              "answer": 0,
-              "why": "The goal is to see where real people struggle; helping them hides exactly the problems you need to find."
-            }
-          ],
-          "cards": [
-            { "front": "What is the 'think aloud' method?", "back": "Participants say what they are thinking as they use a product, revealing confusion and expectations you would never see in analytics." },
-            { "front": "Low fidelity versus high fidelity", "back": "Low: sketches and paper, for testing ideas and flow. High: realistic, interactive mock-ups, for testing details and visual design." },
-            { "front": "What is a five-second test?", "back": "Show a page for five seconds, then ask what people remember. It checks whether your main message and purpose come through instantly." }
-          ],
-          "prompt": "Sketch three screens of an app idea on paper today. Who are the first two people you could test them with this week?"
-        },
-        {
-          "day": 11,
-          "title": "Dark patterns and ethical design",
-          "items": [
-            { "type": "video", "yt": "e8r47hZX2G8", "title": "Dark Patterns: Some Examples to Watch Out For", "by": "Harry Brignull", "mins": 5 },
-            { "type": "video", "yt": "kxkrdLI6e6M", "title": "How Dark Patterns Trick You Online", "by": "Nerdwriter1", "mins": 7 },
-            { "type": "video", "yt": "lJUW0iZzAaQ", "title": "How to spot the dark patterns apps use to manipulate you", "by": "TEDx Talks", "mins": 10 },
-            { "type": "video", "yt": "Zmv7cRELFtM", "title": "Harry Brignull at the European Parliament hearing on dark patterns", "by": "Harry Brignull", "mins": 7 },
-            { "type": "link", "url": "https://www.deceptive.design/types", "title": "Types of deceptive patterns", "by": "Harry Brignull, deceptive.design", "mins": 10 }
-          ],
-          "recall": [
-            {
-              "q": "What is a dark pattern (or deceptive pattern)?",
-              "options": [
-                "A dark-mode colour scheme",
-                "A design trick that steers users into doing something they did not intend, like buying extras or signing up for recurring charges",
-                "A pattern used in security software",
-                "Any design that uses black"
-              ],
-              "answer": 1,
-              "why": "Harry Brignull coined the term in 2010 to name and shame interfaces built to trick people."
-            },
-            {
-              "q": "A subscription that takes one click to join but a phone call and five screens to cancel is which pattern?",
-              "options": [
-                "Confirmshaming",
-                "Disguised ads",
-                "A 'roach motel' (hard to cancel): easy to get into, hard to get out",
-                "Bait and switch"
-              ],
-              "answer": 2,
-              "why": "Regulators have started acting on this: the US Federal Trade Commission sued Amazon over how hard Prime was to cancel."
-            },
-            {
-              "q": "Why are dark patterns often bad business as well as bad ethics?",
-              "options": [
-                "They erode trust, invite regulation and refunds, and inflate short-term metrics while users quietly leave",
-                "They are expensive to code",
-                "They never work at all",
-                "They are too slow to load"
-              ],
-              "answer": 0,
-              "why": "India, the EU and the US have all introduced rules against them, and users who feel tricked do not come back."
-            }
-          ],
-          "cards": [
-            { "front": "What is confirmshaming?", "back": "Guilt-tripping users into opting in, like a decline button that says 'No thanks, I don't like saving money'." },
-            { "front": "What did India do about dark patterns in 2023?", "back": "The Central Consumer Protection Authority issued guidelines listing 13 specified dark patterns, including false urgency, basket sneaking and drip pricing." },
-            { "front": "A simple ethical test for a design", "back": "Would you be comfortable explaining exactly how it works to the user, out loud? If not, it is probably manipulative." }
-          ],
-          "prompt": "Find one dark pattern in an app or shopping site you used this month. What would an honest version look like?"
-        },
-        {
-          "day": 12,
-          "title": "Obsessed with craft: Apple, Notion and Stripe",
-          "items": [
-            { "type": "video", "yt": "Xa9L2yx_QH8", "title": "WWDC26: Principles of great design", "by": "Apple Developer", "mins": 17 },
-            { "type": "video", "yt": "aWGviOMQqSw", "title": "Why Everyone Is Obsessed With Notion", "by": "Enrico Tartarotti", "mins": 6 },
-            { "type": "video", "yt": "IEe-5VOv0Js", "title": "The principles behind great API design", "by": "Stripe (Sessions 2019)", "mins": 30 },
-            { "type": "link", "url": "https://developer.apple.com/design/human-interface-guidelines/", "title": "Human Interface Guidelines (skim the overview and one topic)", "by": "Apple", "mins": 10 }
-          ],
-          "recall": [
-            {
-              "q": "Why does Stripe treat its API as a design problem?",
-              "options": [
-                "Because APIs have colours",
-                "Because developers are its users, and a clear, consistent, well-documented API is the product experience for them",
-                "Because APIs are only for designers",
-                "Because it wants to hide how payments work"
-              ],
-              "answer": 1,
-              "why": "Good naming, predictable behaviour and great docs let developers integrate payments quickly, which was Stripe's edge."
-            },
-            {
-              "q": "What design idea is central to Notion?",
-              "options": [
-                "Building blocks: everything is a block that can be text, a list, a table or a page, so users can assemble their own tools",
-                "A fixed template that nobody can change",
-                "Using as few fonts as possible",
-                "Copying spreadsheets exactly"
-              ],
-              "answer": 0,
-              "why": "Flexible primitives let one product serve as notes, wiki, task tracker or database."
-            },
-            {
-              "q": "What does 'craft' mean in product design?",
-              "options": [
-                "Making products by hand",
-                "Adding as many animations as possible",
-                "Only caring about how the marketing site looks",
-                "Care for details users may never consciously notice, like transitions, error messages and empty states, which add up to a feeling of quality"
-              ],
-              "answer": 3,
-              "why": "Users rarely name these details, but they feel the difference between a product that was sweated over and one that was not."
-            }
-          ],
-          "cards": [
-            { "front": "What are Apple's Human Interface Guidelines?", "back": "Apple's public design guidance for its platforms, covering layout, typography, accessibility and interaction patterns." },
-            { "front": "Developer experience (DX)", "back": "The user experience for developers: docs, APIs, error messages and tools. For developer products it is the product." },
-            { "front": "What is an empty state?", "back": "What a screen shows before there is any data. Good empty states explain what to do next instead of showing a blank page." }
-          ],
-          "prompt": "Find one tiny detail in an app you love (an animation, a message, a sound). Why do you think someone spent time on it?"
-        },
-        {
-          "day": 13,
-          "title": "Designing for India: UPI-scale simplicity",
-          "items": [
-            { "type": "video", "yt": "OC0me95QWX8", "title": "Presenting UPI 123PAY: feature phone payment solution", "by": "NPCI", "mins": 3 },
-            { "type": "video", "yt": "aNb2pPrEjLo", "title": "UX Design for the Next Billion Users", "by": "Grow with Google", "mins": 3 },
-            { "type": "video", "yt": "sZQ1DESaDfg", "title": "Designing for the Next Billion Users: Designer vs. Developer #11", "by": "Chrome for Developers", "mins": 7 },
-            { "type": "video", "yt": "iCWQ0XCXH4A", "title": "Designing for Google's Next Billion Users", "by": "Rachel Ilan Simpson (UX Academy)", "mins": 31 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/Unified_Payments_Interface", "title": "Unified Payments Interface (read the intro, history and UPI 123PAY)", "by": "Wikipedia", "mins": 8 }
-          ],
-          "recall": [
-            {
-              "q": "What makes paying with UPI at a shop so simple?",
-              "options": [
-                "You need a credit card and a signature",
-                "You must install a different app for each bank",
-                "Scan a QR code, enter an amount, confirm with a PIN: one standard that works across banks and apps",
-                "You have to visit the bank first"
-              ],
-              "answer": 2,
-              "why": "UPI is shared public infrastructure run by NPCI, so any UPI app can pay any merchant's QR code."
-            },
-            {
-              "q": "What is UPI 123PAY designed for?",
-              "options": [
-                "Letting people with basic feature phones, without smartphones or mobile internet, make UPI payments",
-                "International payments only",
-                "Paying with cryptocurrency",
-                "Large business transfers"
-              ],
-              "answer": 0,
-              "why": "Launched in 2022, it supports options like voice calls (IVR) and missed calls, aimed at hundreds of millions of feature phone users."
-            },
-            {
-              "q": "Designing for 'the next billion users' usually means planning for what?",
-              "options": [
-                "The newest flagship phones and unlimited data",
-                "Only English-speaking users",
-                "Desktop computers first",
-                "Low-cost phones with little storage, patchy or expensive data, many languages and first-time internet users"
-              ],
-              "answer": 3,
-              "why": "Small apps, offline support, voice and icons, and local languages make products usable for far more people."
-            }
-          ],
-          "cards": [
-            { "front": "What is UPI?", "back": "India's Unified Payments Interface, launched in 2016 by NPCI. It lets any bank account send money instantly through any UPI app." },
-            { "front": "Why design 'lite' apps?", "back": "Many users have low-storage phones and costly or slow data. Smaller apps that work offline reach far more people." },
-            { "front": "Designing for many languages", "back": "Support Indian scripts properly, leave room for longer text, use clear icons, and consider voice for users who are more comfortable speaking than typing." }
-          ],
-          "prompt": "Imagine your app must work for a shopkeeper with a cheap phone, patchy 4G and little English. What would you change first?"
-        },
-        { "day": 14, "title": "Catch-up and review", "catchup": true, "items": [] }
-      ]
+     "day": 2,
+     "id": "frozen-choices",
+     "title": "Decisions that never die",
+     "hook": "Look at your keyboard. Nobody would arrange it like that today. So why is it still there?",
+     "takeaway": "Many everyday designs are old answers to old problems. Once everyone has learnt them, being familiar beats being better, which is why the first choice matters so much.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "c8f6us-Sjlo",
+       "title": "How QWERTY conquered keyboards",
+       "by": "Vox",
+       "mins": 6,
+       "year": 2017
+      },
+      {
+       "type": "video",
+       "yt": "hiuINZG-CcI",
+       "title": "The Intentionally Poor Design Of Phone Pads",
+       "by": "Cheddar",
+       "mins": 4,
+       "year": 2018
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why do we still use QWERTY?",
+       "options": [
+        "It is proven to be the fastest",
+        "Everyone has already learnt it",
+        "The law protects it",
+        "No other layout was ever made"
+       ],
+       "answer": 1,
+       "why": "Typists, schools and makers all settled on it. Changing would cost everybody something at once."
+      },
+      {
+       "q": "How was the layout of phone keys chosen?",
+       "options": [
+        "By testing which one people used best",
+        "By copying the calculator exactly",
+        "By the order in which numbers were invented",
+        "By letting the first customer decide"
+       ],
+       "answer": 0,
+       "why": "Researchers tried many arrangements and measured speed and mistakes before they settled."
+      },
+      {
+       "q": "What does this mean for someone designing an app?",
+       "options": [
+        "Always invent a completely new layout",
+        "Leave everything exactly as it was in 1870",
+        "Use patterns that people already know",
+        "Put a manual on the first screen"
+       ],
+       "answer": 2,
+       "why": "People bring habits from everything they have used before. Break those only when you have a very good reason."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is lock-in?",
+       "back": "When a choice stays because so many people and things now depend on it, not because it is still the best."
+      },
+      {
+       "front": "Why does familiarity matter in design?",
+       "back": "People spend most of their time with other products, so they expect yours to work in the same way."
+      }
+     ]
+    },
+    {
+     "day": 3,
+     "id": "go-and-watch",
+     "title": "Follow the footprints",
+     "hook": "Someone paid for a neat concrete path. Everyone walks across the grass. The grass is telling you something.",
+     "takeaway": "People show you what they need by what they do, often by going around your design. Google learnt this on Indian streets, where nobody gives directions with street names.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "LN6_S5_FE3o",
+       "title": "How Footpaths Help Shape Our Technology",
+       "by": "Cheddar",
+       "mins": 4,
+       "year": 2018
+      },
+      {
+       "type": "video",
+       "yt": "_HSYTIEXa5w",
+       "title": "How Google Maps fixed India’s street name problem",
+       "by": "Phoebe Yu",
+       "mins": 5,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is a desire path?",
+       "options": [
+        "The shortest road on a map",
+        "A path planned by the city",
+        "A route people make by walking it",
+        "A road leading to a shop"
+       ],
+       "answer": 2,
+       "why": "It shows where people really want to go, whatever the planner had in mind."
+      },
+      {
+       "q": "What did Google find out about directions in India?",
+       "options": [
+        "People only trust paper maps",
+        "People steer by landmarks",
+        "Everyone knows each street name",
+        "Nobody asks for directions"
+       ],
+       "answer": 1,
+       "why": "“Left after the temple, past the petrol pump.” So the app learnt to talk that way as well."
+      },
+      {
+       "q": "Which step from the first day is this all about?",
+       "options": [
+        "Drawing many ideas",
+        "Building a rough model",
+        "Choosing the colours",
+        "Watching people"
+       ],
+       "answer": 3,
+       "why": "Nobody at a desk would have guessed it. They had to go out and look.",
+       "back": "bad-doors"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is user research?",
+       "back": "Finding out how people really behave, by watching and asking, before deciding what to build."
+      },
+      {
+       "front": "What does a workaround tell a designer?",
+       "back": "That there is a real need the design does not meet. It is free advice."
+      }
+     ],
+     "prompt": "What workaround do you use every day?"
+    },
+    {
+     "day": 4,
+     "id": "teach-without-words",
+     "title": "The best teacher is level one",
+     "hook": "No manual, no instructions, no words. Within a minute you know how to run, jump and what to be afraid of.",
+     "takeaway": "Great design teaches by letting you try. Show one new thing at a time in a safe place, then make it harder. It should feel like playing, even though it was carefully planned.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "K-NBcP0YUQI",
+       "title": "How the inventor of Mario designs a game",
+       "by": "Vox",
+       "mins": 6,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "How does the first Mario level teach you?",
+       "options": [
+        "By letting you try things safely",
+        "By showing you a list of rules",
+        "By a voice that explains it",
+        "By making you watch first"
+       ],
+       "answer": 0,
+       "why": "The place of each block and enemy nudges you into finding out the rule for yourself."
+      },
+      {
+       "q": "What matters most to Miyamoto in a game?",
+       "options": [
+        "How long the story is",
+        "How real the pictures look",
+        "How it feels to play",
+        "How many levels there are"
+       ],
+       "answer": 2,
+       "why": "The feel of the action comes first; the rest is built around it."
+      },
+      {
+       "q": "Why does this beat a page of instructions?",
+       "options": [
+        "Printing a manual takes too long",
+        "The thing itself shows what to do",
+        "Players are not able to read",
+        "Rules spoil every kind of game"
+       ],
+       "answer": 1,
+       "why": "It is the good door again: the design carries the message, so no sign is needed.",
+       "back": "bad-doors"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is onboarding?",
+       "back": "The first minutes with a product, when a person learns what it does. The best kind feels like using it, not studying it."
+      },
+      {
+       "front": "How do good games raise the difficulty?",
+       "back": "They introduce one idea where it is safe, then mix it with others and add pressure."
+      }
+     ],
+     "prompt": "Which app taught you to use it without a single instruction?"
+    },
+    {
+     "day": 5,
+     "id": "the-edges",
+     "title": "Made for a few, better for all",
+     "hook": "A little ramp cut into the pavement, fought for by people in wheelchairs. Now watch who uses it.",
+     "takeaway": "Design for the person who has it hardest and you often help everyone. Subtitles, ramps and bigger text began as help for some and turned out to be good for most.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "PJoax1Z1x4Y",
+       "title": "Accessibility: The Curb Cut Effect",
+       "by": "Extra Credits",
+       "mins": 8,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is the curb cut effect?",
+       "options": [
+        "Cheaper roads are always safer roads",
+        "Small changes are never noticed",
+        "Rules make every design worse",
+        "Help for some ends up helping many"
+       ],
+       "answer": 3,
+       "why": "Prams, suitcases, bikes and delivery carts all roll down the ramp that was made for wheelchairs."
+      },
+      {
+       "q": "Where does the idea show up in games and apps?",
+       "options": [
+        "Higher prices for people with special needs",
+        "A separate product for each kind of user",
+        "Settings for text, colour and controls",
+        "Removing every difficult part of the game"
+       ],
+       "answer": 2,
+       "why": "Give people ways to adjust things, and many more of them can join in. Plenty will use those settings who never “needed” them."
+      },
+      {
+       "q": "How do you find out who your design shuts out?",
+       "options": [
+        "Go and watch people use it",
+        "Test it only on yourself",
+        "Read what other companies say",
+        "Wait until somebody sues you"
+       ],
+       "answer": 0,
+       "why": "The lesson of the desire paths: you cannot see a need that you do not have until you look.",
+       "back": "go-and-watch"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is accessibility?",
+       "back": "Making things that people with different bodies, senses and abilities can use."
+      },
+      {
+       "front": "Permanent, temporary, situational: what is the difference?",
+       "back": "One arm, a broken arm, or a baby on one arm. The same good design helps all three."
+      }
+     ],
+     "prompt": "Which feature made for others do you use every day?"
     }
-  ]
+   ]
+  },
+  {
+   "week": 2,
+   "title": "How it looks, what it says",
+   "about": "Letters, colours, marks and little figures that speak without words.",
+   "days": [
+    {
+     "day": 6,
+     "id": "a-font-everywhere",
+     "title": "The font you know without knowing it",
+     "hook": "You have seen it on album covers, biscuit packets and shop signs. You could not name it. It has been making you feel cosy all along.",
+     "takeaway": "Letters have a voice before you read the words. A typeface becomes popular when its mood, its moment and the machines that print it all fit together.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "Zu91meda2I8",
+       "title": "Why this font is everywhere",
+       "by": "Vox",
+       "mins": 10,
+       "year": 2020
+      }
+     ],
+     "recall": [
+      {
+       "q": "What does a typeface add to a text?",
+       "options": [
+        "Nothing that a reader notices",
+        "A mood, before you read a word",
+        "More information in each line",
+        "A guarantee that it is true"
+       ],
+       "answer": 1,
+       "why": "Say “welcome” in soft round letters and then in thin sharp ones. Same word, different greeting."
+      },
+      {
+       "q": "What gives Cooper Black its friendly feel?",
+       "options": [
+        "Its very thin and straight lines",
+        "Its sharp corners and points",
+        "Its tiny size on the page",
+        "Its soft and rounded shapes"
+       ],
+       "answer": 3,
+       "why": "There are hardly any hard edges. It also hides small printing errors well, which helped it to spread."
+      },
+      {
+       "q": "Why can one design choice last for a century?",
+       "options": [
+        "People have learnt what it means",
+        "It cannot be legally changed",
+        "It is always the cheapest one",
+        "Nobody makes new ones any more"
+       ],
+       "answer": 0,
+       "why": "As with the keyboard, familiarity builds up, and here it even becomes part of the charm.",
+       "back": "frozen-choices"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Typeface or font?",
+       "back": "A typeface is the design of the letters. Strictly, a font is one version of it, such as bold or a certain size, but most people use the words freely."
+      },
+      {
+       "front": "What is a serif?",
+       "back": "The small stroke at the end of a letter’s line. Typefaces without them are called sans serif."
+      }
+     ],
+     "prompt": "Look around the room. What mood are the letters in?"
+    },
+    {
+     "day": 7,
+     "id": "reading-at-speed",
+     "title": "Letters that must not fail",
+     "hook": "Is that a capital I, a small l or the number 1? On a poster nobody cares. On a motorway, or with poor eyesight, it matters a lot.",
+     "takeaway": "Beautiful is not the same as readable. When letters have a job to do, designers make each one clearly different from its neighbours, and then test it with real eyes.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "wjE5eHLICzc",
+       "title": "Hyperlegible: an approach to accessible type design",
+       "by": "Linus Boman",
+       "mins": 10,
+       "year": 2021
+      },
+      {
+       "type": "video",
+       "yt": "eky17clTEeQ",
+       "title": "Why the US has two different highway fonts",
+       "by": "Vox",
+       "mins": 5,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "What makes a letter easy to recognise?",
+       "options": [
+        "It is as decorative as possible",
+        "It matches all the others",
+        "It is always printed in red",
+        "It looks unlike the others"
+       ],
+       "answer": 3,
+       "why": "Many typefaces make letters match. A very readable one makes them differ where it counts."
+      },
+      {
+       "q": "What can blur letters on a road sign at night?",
+       "options": [
+        "Drivers reading them from too close",
+        "Bright light spreading into small gaps",
+        "Paint which dries in the wrong colour",
+        "Names of towns that are too short"
+       ],
+       "answer": 1,
+       "why": "Headlights make the letters glow, and tight openings fill up. More open shapes were meant to help."
+      },
+      {
+       "q": "Letters made for people with low vision help others too. Where have you met this?",
+       "options": [
+        "The keys of the old typewriter",
+        "The path across the grass",
+        "The ramp cut into the pavement",
+        "The first level of the game"
+       ],
+       "answer": 2,
+       "why": "Tired eyes, small screens and rain: everybody has low vision sometimes.",
+       "back": "the-edges"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is legibility?",
+       "back": "How easily you can tell one letter from another. Readability is how comfortably you can read a whole text."
+      },
+      {
+       "front": "Which characters are easily confused?",
+       "back": "Capital I, small l and 1; capital O and 0. Good typefaces for screens and forms make them clearly different."
+      }
+     ]
+    },
+    {
+     "day": 8,
+     "id": "colour",
+     "title": "What colour is doing to you",
+     "hook": "A man, a woman, a yellow dress, a blue night. The film is telling you how it ends, and it is not using words.",
+     "takeaway": "Colour means nothing fixed by itself. It gets meaning from what it is placed next to and what it is repeated with. Used with purpose, it tells you what to feel and where to look.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "YGRBXsMsyng",
+       "title": "when the director happens to be an expert in colour theory",
+       "by": "Archer Green",
+       "mins": 11,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "Where does a colour in a film get its meaning?",
+       "options": [
+        "From how it is used and repeated",
+        "From a fixed list of meanings",
+        "From the price of the paint",
+        "From the size of the screen"
+       ],
+       "answer": 0,
+       "why": "Red does not always mean love or danger. The film teaches you what red means in this story."
+      },
+      {
+       "q": "What does a strong contrast do?",
+       "options": [
+        "Makes the picture look older",
+        "Hides mistakes in the image",
+        "Makes everything equally important",
+        "Pulls your eye to one place"
+       ],
+       "answer": 3,
+       "why": "One yellow dress in a blue street, one bright button on a grey screen: you look there first."
+      },
+      {
+       "q": "What do colour and typeface have in common?",
+       "options": [
+        "They matter only to other designers",
+        "They set a mood before you think",
+        "They are chosen by the audience",
+        "They must always be the same"
+       ],
+       "answer": 1,
+       "why": "Both speak before the words do. That makes them powerful, and easy to misuse.",
+       "back": "a-font-everywhere"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Do colours have fixed meanings?",
+       "back": "Mostly not. White is for weddings in some places and for mourning in others. Context decides."
+      },
+      {
+       "front": "Why should colour never be the only signal?",
+       "back": "Many people cannot tell some colours apart, so add a shape, a word or a symbol."
+      }
+     ],
+     "prompt": "Which app or brand owns a colour in your head?"
+    },
+    {
+     "day": 9,
+     "id": "logos",
+     "title": "A mark that means something",
+     "hook": "Draw the Nike logo from memory. Easy. Now explain what a curved line has to do with shoes.",
+     "takeaway": "A logo is an empty vessel. It does not explain a company; it collects meaning over the years. The best ones are simple enough to remember and to work at any size.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "RBTiTcHm_ac",
+       "title": "What makes a truly great logo",
+       "by": "Vox",
+       "mins": 5,
+       "year": 2015
+      },
+      {
+       "type": "video",
+       "yt": "TfzEPtLPnP4",
+       "title": "Why 3D Logos Fell Out of Favor Overnight",
+       "by": "Cheddar",
+       "mins": 5,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "Where does a logo get its meaning?",
+       "options": [
+        "From a clever hidden picture",
+        "From having many small details",
+        "From years of experience with it",
+        "From the number of colours in it"
+       ],
+       "answer": 2,
+       "why": "On its first day the famous swoosh was only a shape. What people lived through with it did the rest."
+      },
+      {
+       "q": "Why did so many logos become flat and simple?",
+       "options": [
+        "They must work on tiny screens too",
+        "Shiny effects became too expensive",
+        "Designers forgot how to draw shadows",
+        "The law asked for fewer colours"
+       ],
+       "answer": 0,
+       "why": "A glossy 3D badge turns to mud in a small icon. A flat shape stays clear."
+      },
+      {
+       "q": "How is a famous logo like QWERTY?",
+       "options": [
+        "It was tested on thousands of people",
+        "It is a poor copy of an older one",
+        "It can be changed without any risk",
+        "Its strength is that people know it"
+       ],
+       "answer": 3,
+       "why": "Change a well-known mark and people protest, even when the new one is better drawn.",
+       "back": "frozen-choices"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What makes a good logo?",
+       "back": "Simple, memorable, different from its rivals, and clear at any size."
+      },
+      {
+       "front": "Why do people hate new logos at first?",
+       "back": "The old one is filled with memories and the new one is still empty. Often the anger fades within months."
+      }
+     ]
+    },
+    {
+     "day": 10,
+     "id": "pictograms",
+     "title": "Speaking to the whole world",
+     "hook": "Tokyo, 1964. Visitors from more than ninety countries, very few shared words, and everybody needs to find the swimming pool.",
+     "takeaway": "A good pictogram removes everything except the one thing you need. A whole set must feel like a family, so that you learn it once and can then read all of it.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "z2W0s2MP9_w",
+       "title": "Olympic Pictograms: Miniature Masterpieces",
+       "by": "Linus Boman",
+       "mins": 14,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "What problem do Olympic pictograms solve?",
+       "options": [
+        "Making the medals more beautiful",
+        "Guiding people who share no language",
+        "Saving paint on the large signs",
+        "Helping the athletes to win"
+       ],
+       "answer": 1,
+       "why": "A tiny figure in motion says “this way to the swimming” to anybody."
+      },
+      {
+       "q": "What makes the pictures in one set work together?",
+       "options": [
+        "The same rules for lines and shapes",
+        "A different style for every sport",
+        "Real photographs of the athletes",
+        "A long text under each picture"
+       ],
+       "answer": 0,
+       "why": "With shared angles, thickness and proportions, you only need to learn the language once."
+      },
+      {
+       "q": "Why not add more detail?",
+       "options": [
+        "More detail is always too costly",
+        "The athletes asked for less of it",
+        "Detail makes it slower to recognise",
+        "Signs are not allowed to have it"
+       ],
+       "answer": 2,
+       "why": "The same reason logos went flat: at a glance and from far away, only simple shapes survive.",
+       "back": "logos"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a pictogram?",
+       "back": "A simple picture that stands for a thing or an action, like the figures on toilet doors."
+      },
+      {
+       "front": "Why do icons usually need testing?",
+       "back": "What is obvious to the person who drew it can be a riddle to everybody else."
+      }
+     ],
+     "prompt": "Which icon on your phone would confuse your grandparents?"
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Things we live with",
+   "about": "A radio, a chair, a train, a phone and a car. What makes an object feel right?",
+   "days": [
+    {
+     "day": 11,
+     "id": "less-but-better",
+     "title": "Less, but better",
+     "hook": "In the 1960s a man designed radios and shelves so calm that you hardly notice them. You are holding their grandchild.",
+     "takeaway": "Dieter Rams believed that a good object is useful, honest and quiet, and that it lasts. Taking things away is hard, because whatever is left has to be right.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "nXwpn90Gdec",
+       "title": "Dieter Rams",
+       "by": "The School of Life",
+       "mins": 7,
+       "year": 2016
+      },
+      {
+       "type": "video",
+       "yt": "0V2qtmV2JGE",
+       "title": "Why everyone has this chair",
+       "by": "Vox",
+       "mins": 6,
+       "year": 2022
+      }
+     ],
+     "recall": [
+      {
+       "q": "What does “less, but better” mean?",
+       "options": [
+        "Make everything smaller",
+        "Use the cheapest materials",
+        "Keep only what really helps",
+        "Leave out the instructions"
+       ],
+       "answer": 2,
+       "why": "It is not about being empty. It is about removing what gets in the way."
+      },
+      {
+       "q": "Why has the Cesca chair lasted for nearly a century?",
+       "options": [
+        "It was the first chair ever to have four legs",
+        "Modern steel and warm cane in a simple form",
+        "It has been given a new shape every year",
+        "Only one was made, so everyone wants it"
+       ],
+       "answer": 1,
+       "why": "A factory-friendly frame, a familiar material and nothing extra. It does not shout, so it does not go out of style."
+      },
+      {
+       "q": "Where did you see the same idea in pictures?",
+       "options": [
+        "Colours that change in every scene",
+        "A path that crosses the grass",
+        "A keyboard in an odd order",
+        "Figures reduced to what is needed"
+       ],
+       "answer": 3,
+       "why": "The Olympic figures and Rams’s radios follow one rule: take away until only the message is left.",
+       "back": "pictograms"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Who is Dieter Rams?",
+       "back": "The German designer who shaped the look of Braun products and wrote ten principles of good design. Apple’s designers have openly admired his work."
+      },
+      {
+       "front": "Why is good design long-lasting?",
+       "back": "It avoids being fashionable, so it does not look old in five years or end up in the bin."
+      }
+     ],
+     "prompt": "Which object do you own that you would want for thirty years?"
+    },
+    {
+     "day": 12,
+     "id": "ask-nature",
+     "title": "The bird that fixed a train",
+     "hook": "Every time the fast train left a tunnel, there was a bang that woke the neighbours. One of the engineers was a birdwatcher.",
+     "takeaway": "Nature has been testing designs for billions of years. Ask how a living thing solved your problem, and copy the principle rather than the looks.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "iMtXqTmfta0",
+       "title": "The world is poorly designed. But copying nature helps.",
+       "by": "Vox",
+       "mins": 7,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "What helped to make the Japanese train quieter?",
+       "options": [
+        "A nose shaped like a kingfisher’s beak",
+        "Wheels that were made of soft rubber",
+        "Slower speeds in all of the tunnels",
+        "Feathers glued to the outside"
+       ],
+       "answer": 0,
+       "why": "The bird dives from air into water with hardly a splash. The train had a similar problem with air in a tunnel."
+      },
+      {
+       "q": "What is biomimicry?",
+       "options": [
+        "Making machines look like animals",
+        "Growing products in a garden",
+        "Learning design from living things",
+        "Painting pictures of nature"
+       ],
+       "answer": 2,
+       "why": "It can mean copying a shape, a process, or the way a whole ecosystem wastes nothing."
+      },
+      {
+       "q": "What did the engineer do that good designers always do?",
+       "options": [
+        "Asked for more money and more time",
+        "Looked closely at the world around him",
+        "Followed the old design to the letter",
+        "Put up a sign to warn the neighbours"
+       ],
+       "answer": 1,
+       "why": "Observation once more, only this time the “user” that taught him something had wings.",
+       "back": "go-and-watch"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the kingfisher example?",
+       "back": "The nose of a Japanese high-speed train was reshaped after the bird’s beak, which cut the noise at tunnel exits and saved energy."
+      },
+      {
+       "front": "Why is nature a good teacher?",
+       "back": "What did not work died out long ago. What is left has been tested for a very long time."
+      }
+     ]
+    },
+    {
+     "day": 13,
+     "id": "fake-leather",
+     "title": "Why your phone wore leather",
+     "hook": "The first iPhone had a notepad with torn yellow paper and a bookshelf made of wood. None of it was real. All of it was helping you.",
+     "takeaway": "When something is new, it helps to dress it up as something old. Once people have learnt how it works, the costume can go. Good design knows which moment it is in.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "jG2iaU-JVhI",
+       "title": "Apple Design Part 1: Skeuomorphism",
+       "by": "jerry woo hu",
+       "mins": 11,
+       "year": 2020
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why did early apps imitate real objects?",
+       "options": [
+        "So the phone would weigh more",
+        "Because flat design was illegal",
+        "To make the battery last longer",
+        "So people knew how to use them"
+       ],
+       "answer": 3,
+       "why": "If it looks like a button, you press it. Nobody had to explain a touchscreen."
+      },
+      {
+       "q": "Why did that style fall out of favour?",
+       "options": [
+        "It made all of the phones break sooner",
+        "Real leather became far too expensive",
+        "People had learnt and no longer needed it",
+        "Nobody had ever liked how it looked"
+       ],
+       "answer": 2,
+       "why": "After a few years the stitched leather was just decoration taking up space."
+      },
+      {
+       "q": "What do we call this: using what people already know?",
+       "options": [
+        "The lesson of the odd keyboard",
+        "The lesson of the kingfisher",
+        "The lesson of the yellow dress",
+        "The lesson of the open road"
+       ],
+       "answer": 0,
+       "why": "Familiar things need no explaining. Skeuomorphs borrow that power for something new.",
+       "back": "frozen-choices"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a skeuomorph?",
+       "back": "A design that keeps features of an older object it no longer needs, like a camera sound on a phone."
+      },
+      {
+       "front": "Name one you still see every day.",
+       "back": "The floppy disk that means “save”. Many people who press it have never held one."
+      }
+     ],
+     "prompt": "How many skeuomorphs can you find on your screen right now?"
+    },
+    {
+     "day": 14,
+     "id": "buttons-are-back",
+     "title": "Who asked for this screen?",
+     "hook": "You are driving. You are too hot. The button for that used to be under your thumb. Now it is three menus deep.",
+     "takeaway": "Not every design is made for you. Sometimes it is cheaper to build or easier to sell. When your eyes are busy, something you can feel beats something you must look at.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "QbN2KT6TObk",
+       "title": "The real reason new cars have touchscreens",
+       "by": "Morning Brew",
+       "mins": 8,
+       "year": 2023
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why did screens replace buttons in cars?",
+       "options": [
+        "Drivers begged for more menus",
+        "It suits the maker more than you",
+        "Buttons were found to be unsafe",
+        "Fingers became too weak to press"
+       ],
+       "answer": 1,
+       "why": "One screen can do many jobs, be changed later by software, and look modern in the showroom."
+      },
+      {
+       "q": "What can a knob do that a screen cannot?",
+       "options": [
+        "Show a map and play a film",
+        "Get new functions overnight",
+        "Do ten different jobs at once",
+        "Be found and used without looking"
+       ],
+       "answer": 3,
+       "why": "Your hand remembers where it is and feels the click. Your eyes stay on the road."
+      },
+      {
+       "q": "What is missing when you tap flat glass, compared with a good door?",
+       "options": [
+        "Something you can feel that guides you",
+        "A sign with a long explanation",
+        "A more beautiful material",
+        "A second person to help you"
+       ],
+       "answer": 0,
+       "why": "Handles and plates tell your hand what to do. Glass feels the same everywhere.",
+       "back": "bad-doors"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is tactile feedback?",
+       "back": "Information you get by touch, such as a click or an edge, which lets you use something without looking."
+      },
+      {
+       "front": "Whose interests can pull a design in different directions?",
+       "back": "The user, the maker, the seller and everyone else who is affected. Good design is honest about the trade-off."
+      }
+     ],
+     "prompt": "What did you own that got worse when it got “smart”?"
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Design that steers you",
+   "about": "Shops, phones and benches that want something from you.",
+   "days": [
+    {
+     "day": 15,
+     "id": "shops",
+     "title": "The shop that shops you",
+     "hook": "You came in for milk. You leave with a full bag. The milk was right at the back, and that is no accident.",
+     "takeaway": "Shops are designed to slow you down and lead you past things you did not come for. Once you can see the path, the shelf heights and the exit trap, you get your choice back.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "8qNAR5kt04M",
+       "title": "The Evil Design of Grocery Stores",
+       "by": "Zoufry",
+       "mins": 9,
+       "year": 2025
+      },
+      {
+       "type": "video",
+       "yt": "WYKUJgMRQ7A",
+       "title": "How IKEA gets you to impulsively buy more",
+       "by": "Vox",
+       "mins": 5,
+       "year": 2018
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why is the milk often at the back?",
+       "options": [
+        "It must be kept far from light",
+        "The delivery lorry is parked there",
+        "Few people want to buy it",
+        "You pass everything else on the way"
+       ],
+       "answer": 3,
+       "why": "Things you need pull you through the things you might want."
+      },
+      {
+       "q": "What does IKEA’s winding route do?",
+       "options": [
+        "Gets you out of the shop faster",
+        "Shows you far more than you came for",
+        "Keeps the staff away from customers",
+        "Makes the furniture cheaper to build"
+       ],
+       "answer": 1,
+       "why": "After a while you stop hunting for one thing and start picking up whatever appeals."
+      },
+      {
+       "q": "A desire path shows what people want. What does IKEA’s path show?",
+       "options": [
+        "What the law wants",
+        "What nature would do",
+        "What the shop wants",
+        "What the old maps said"
+       ],
+       "answer": 2,
+       "why": "One is drawn by feet, the other for feet. It is worth asking who drew the path you are on.",
+       "back": "go-and-watch"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the “golden zone”?",
+       "back": "The shelf at about eye level, where products sell best. Look higher and lower to find cheaper ones."
+      },
+      {
+       "front": "What is the Gruen effect?",
+       "back": "When a carefully designed place makes you lose track of why you came, so you start buying on impulse."
+      }
+     ],
+     "prompt": "What was the last thing you bought that was not on your list?"
+    },
+    {
+     "day": 16,
+     "id": "dark-patterns",
+     "title": "Easy to join, hard to leave",
+     "hook": "Signing up took one tap. Now try to find the button for leaving.",
+     "takeaway": "The same skills that make things easy can make them a trap. A dark pattern gets you to do what you did not mean to. Spot it, and refuse to build it.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "NUMa0QkPzns",
+       "title": "It’s not you. Phones are designed to be addicting.",
+       "by": "Vox",
+       "mins": 6,
+       "year": 2018
+      },
+      {
+       "type": "video",
+       "yt": "kxkrdLI6e6M",
+       "title": "How Dark Patterns Trick You Online",
+       "by": "Nerdwriter1",
+       "mins": 7,
+       "year": 2018
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is a dark pattern?",
+       "options": [
+        "A design that tricks you",
+        "An app with a black screen",
+        "A mistake in the code",
+        "A design that nobody uses"
+       ],
+       "answer": 0,
+       "why": "It is no accident and no bug. It works exactly as planned, only not for you."
+      },
+      {
+       "q": "What do endless feeds and red badges have in common?",
+       "options": [
+        "They save you a lot of time",
+        "They make the phone cheaper",
+        "They protect your private data",
+        "They keep bringing you back"
+       ],
+       "answer": 3,
+       "why": "There is no natural place to stop, and always something that looks urgent."
+      },
+      {
+       "q": "How is this different from the supermarket?",
+       "options": [
+        "It is used only by very small companies",
+        "It follows you and learns what works",
+        "It never tries to make you buy anything",
+        "It is easy to see how it is being done"
+       ],
+       "answer": 1,
+       "why": "The shelf is the same for everybody. An app can test thousands of versions and keep whatever holds you longest.",
+       "back": "shops"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a “roach motel”?",
+       "back": "A design that is easy to get into and very hard to get out of, like a subscription you cannot find how to cancel."
+      },
+      {
+       "front": "One quick defence against a grabby phone?",
+       "back": "Turn off all notifications that do not come from a real person."
+      }
+     ],
+     "prompt": "Which app would you miss, and which only thinks you would?"
+    },
+    {
+     "day": 17,
+     "id": "benches-and-roads",
+     "title": "A bench that says go away",
+     "hook": "It is a bench, but you cannot lie on it, skate on it, or sit there for long. Somebody worked hard on that.",
+     "takeaway": "The built world tells us how to behave: who may rest, how fast to drive, who is welcome. Those are choices. The same power that shuts people out can also keep them safe.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "YZUcsqHIi50",
+       "title": "This bench was designed to make you leave",
+       "by": "Luke O’Sullivan",
+       "mins": 8,
+       "year": 2026
+      },
+      {
+       "type": "video",
+       "yt": "Rs7jHvh7v-4",
+       "title": "Road diets: designing a safer street",
+       "by": "Vox",
+       "mins": 5,
+       "year": 2018
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is hostile architecture for?",
+       "options": [
+        "Making a city more colourful",
+        "Protecting old buildings",
+        "Keeping certain people away",
+        "Helping tired people to rest"
+       ],
+       "answer": 2,
+       "why": "Spikes, slopes and armrests in odd places all send someone a message without a word."
+      },
+      {
+       "q": "How does a “road diet” make drivers slow down?",
+       "options": [
+        "By changing the shape of the road",
+        "By putting up many more signs",
+        "By raising the price of petrol",
+        "By adding two more fast lanes"
+       ],
+       "answer": 0,
+       "why": "Fewer and narrower lanes feel slower, so people drive slower. The road itself does the talking."
+      },
+      {
+       "q": "What would the ramp in the pavement say to the spiky bench?",
+       "options": [
+        "You should have used a better font",
+        "You are not modern enough for us",
+        "You need a much larger sign",
+        "Who did you decide to shut out?"
+       ],
+       "answer": 3,
+       "why": "One was designed to let more people in, the other to keep some out. Both are design decisions.",
+       "back": "the-edges"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is hostile architecture?",
+       "back": "Public design that stops people from sitting, sleeping or staying, most often aimed at people without a home."
+      },
+      {
+       "front": "Why do wide roads make us drive faster?",
+       "back": "They feel safe at speed. Drivers respond to what the road looks like more than to the number on a sign."
+      }
+     ],
+     "prompt": "Is there a place near you that quietly tells people to move on?"
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "title": "Design for everyone",
+   "about": "Good for whom? The answer depends on where you stand.",
+   "days": [
+    {
+     "day": 18,
+     "id": "other-eyes",
+     "title": "Ugly, crowded, and it works",
+     "hook": "To many foreigners, a Japanese website looks like an explosion. To the people using it, it looks trustworthy.",
+     "takeaway": "There is no design that is best for the whole world. What looks clean in one place looks empty and suspicious in another. Learn what your users expect before you tidy up.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "vi8pyS076a8",
+       "title": "Japanese web design: weird, but it works. Here’s why",
+       "by": "Phoebe Yu",
+       "mins": 12,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why can a crowded page work well in Japan?",
+       "options": [
+        "Japanese screens are much larger",
+        "Plenty of detail builds trust there",
+        "The designers have never seen others",
+        "Fewer words are not allowed by law"
+       ],
+       "answer": 1,
+       "why": "If you like to be sure before you decide, a page that tells you everything feels careful, not messy."
+      },
+      {
+       "q": "What is the lesson for designers?",
+       "options": [
+        "Good design depends on who it is for",
+        "Every country should copy Japan",
+        "Crowded pages are always the best",
+        "Culture has no influence on design"
+       ],
+       "answer": 0,
+       "why": "“Clean” is a taste as well. Test with the people you are designing for."
+      },
+      {
+       "q": "How does this challenge “less, but better”?",
+       "options": [
+        "It shows that Rams was not a designer",
+        "It proves more is always better",
+        "People disagree on what is needed",
+        "It says that radios need more buttons"
+       ],
+       "answer": 2,
+       "why": "Leaving out what does not help is still good advice. What helps differs from place to place.",
+       "back": "less-but-better"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a high-context culture?",
+       "back": "One where much is understood without being said, from the situation and relationships. Low-context cultures spell more out. It is a rough idea, not a rule."
+      },
+      {
+       "front": "What is localisation?",
+       "back": "Adapting a product to a place: not only the language, but also habits, layout, names and expectations."
+      }
+     ],
+     "prompt": "Which Indian website looks messy but works for you?"
+    },
+    {
+     "day": 19,
+     "id": "square-of-dots",
+     "title": "A square of black dots",
+     "hook": "A tea seller with no card machine, no till and no bank branch near by. One printed square, and he is taking payments from anyone with a phone.",
+     "takeaway": "Paying by QR code in India works because nearly all of the difficulty was hidden. The best design often looks like almost nothing, and lets the most people in.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "OLY2coSRf7g",
+       "title": "How QR code payment blew up in India",
+       "by": "Phoebe Yu",
+       "mins": 11,
+       "year": 2025
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why did QR payments suit small shops so well?",
+       "options": [
+        "Every shop already had a card machine",
+        "Customers were not allowed to use cash",
+        "A printed code costs almost nothing",
+        "The codes are prettier than coins"
+       ],
+       "answer": 2,
+       "why": "A card machine costs money and needs care. A sticker does not, and the customer’s phone does the work."
+      },
+      {
+       "q": "What does UPI hide from you when you pay?",
+       "options": [
+        "The amount of money you are sending",
+        "The banks passing messages behind it",
+        "The name of the person who gets it",
+        "The need for a secret PIN"
+       ],
+       "answer": 1,
+       "why": "Many banks and apps talk to one another in a second or two. All you see is a tick."
+      },
+      {
+       "q": "Think back over the track. What makes this good design?",
+       "options": [
+        "It has the newest technology in it",
+        "It looks better than all its rivals",
+        "It comes with very clear instructions",
+        "It fits what people already do"
+       ],
+       "answer": 3,
+       "why": "Someone watched, removed what was not needed, and let everyone in. That is the door that opens the way you expect.",
+       "back": "bad-doors"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is UPI?",
+       "back": "India’s Unified Payments Interface: a shared system that lets money move at once between different banks and apps."
+      },
+      {
+       "front": "Do you enter your UPI PIN to receive money?",
+       "back": "No, never. You enter it only to pay. A “scan and enter your PIN to get money” request is a scam."
+      },
+      {
+       "front": "This whole track in one line?",
+       "back": "Watch people, take away what does not help, and ask who the design is really for."
+      }
+     ],
+     "prompt": "What is one thing you made that you would now design differently?"
+    }
+   ]
+  }
+ ]
 }
