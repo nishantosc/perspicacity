@@ -22,7 +22,8 @@ const WARM = [
   [/^\/bits$/, () => import('./views/bits.js'), BITS_PARTS],
   [/^\/reels$/, () => import('./views/reels.js'), BITS_PARTS],
   [/^\/(learn|play)$/, () => import('./views/play.js'), ['tracks', 'papers', 'investigations', 'playground', 'sparks', 'timeline']],
-  [/^\/(you|settings|journal|library|timeline|tracks)/, () => import('./views/you.js'), ['tracks', 'papers', 'investigations', 'library', 'timeline']],
+  [/^\/(you|settings|journal|library|timeline)/, () => import('./views/you.js'), ['tracks', 'papers', 'investigations', 'library', 'timeline']],
+  [/^\/(tracks|day\/)/, () => import('./views/tracks.js'), ['tracks']],
   [/^\/papers?/, () => import('./views/papers.js'), ['papers']],
   [/^\/cases?/, () => import('./views/cases.js'), ['investigations']],
 ];

@@ -2,10 +2,9 @@ import { h, icon, md, toast, fmtMins, FIELDS, fieldChip } from '../util.js';
 import { store } from '../store.js';
 import * as P from '../plan.js';
 import * as C from '../content.js';
-import { recallQuiz, quizComplete, videoBlock, journalBox } from '../components.js';
-import { ensureCards, deckStats } from '../srs.js';
-import { listenBar } from '../listen.js';
-import { sfx, confetti } from '../fx.js';
+import { journalBox } from '../components.js';
+import { deckStats } from '../srs.js';
+import { dayCard } from './tracks.js';
 import * as G from '../game.js';
 
 // Streak and level as things you can see grow: a flame that gets bigger and warmer with the streak,
@@ -44,7 +43,7 @@ export async function todayView(root) {
     const [rc] = R.pendingRecaps();
     if (rc) main.append(R.recapCard(rc, { onDismiss: () => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })) }));
   } catch (e) { console.warn(e); }
-  const { day, index, total, doneCount, doneToday, limitReached } = await P.nextDay();
+  const { day, total, doneToday, limitReached } = await P.nextDay();
   const rerender = () => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true }));
   // A new learner chooses their first track here instead of being handed one.
   if (P.needsTrack() && total) {
@@ -52,17 +51,17 @@ export async function todayView(root) {
     main.append(h('section', { class: 'card track-pick', 'data-nolisten': '' },
       h('div', { class: 'row' }, h('span', { class: 'chip' }, icon('route'), 'Start here')),
       h('h2', {}, 'Pick your first track'),
-      h('p', { class: 'muted' }, 'Each track is a day-by-day path: one short mission a day of hand-picked videos, then a quick check so it sticks. Switch any time.'),
+      h('p', { class: 'muted' }, 'Each track is a day-by-day path: one short sitting a day of hand-picked videos. Press play and it carries on by itself. Switch any time.'),
       await trackPicker({ onPick: id => { P.chooseTrack(id); setTimeout(rerender, 250); } })));
   }
   else if (day && limitReached) main.append(h('section', { class: 'card mission center' },
     h('h2', {}, icon('confetti'), " Today's mission is done"),
-    h('p', { class: 'muted' }, `You finished ${doneToday} mission${doneToday > 1 ? 's' : ''} today. Tomorrow: ${day.title}.`),
+    h('p', { class: 'muted' }, `You finished ${doneToday} day${doneToday > 1 ? 's' : ''} today. Next: ${day.title}.`),
     h('div', { class: 'row center' },
-      h('button', { class: 'btn', onclick: () => { P.allowMoreToday(); root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })); } }, icon('player-track-next'), 'Keep going anyway'),
+      h('button', { class: 'btn', onclick: () => { P.allowMoreToday(); root.dispatchEvent(new CustomEvent('rerender', { bubbles: true })); } }, icon('player-track-next'), 'Keep watching'),
       h('a', { class: 'btn', href: '#/recall' }, icon('cards'), 'Review cards')),
     h('p', { class: 'muted small' }, 'Change how many missions you get per day in Settings.')));
-  else if (day) main.append(await missionCard(day, index, total, doneCount, root));
+  else if (day) main.append(dayCard(root, day, { today: true, total: C.trackDays(await C.track(day.track)).length }));
   else if (!total) main.append(h('section', { class: 'card mission' }, h('h2', {}, 'Welcome'), h('p', { class: 'muted' }, 'Your daily missions will appear here as soon as the first track is published.')));
   else main.append(await rotationCard());
 
@@ -79,84 +78,6 @@ export async function todayView(root) {
     side.append(await invCard(), recallCard());
     aside.append(h('h2', { class: 'section-title' }, 'Also this week'), side);
   }
-}
-
-export async function missionCard(day, index, total, doneCount, root) {
-  const card = h('section', { class: 'card mission' });
-  const key = day.key;
-  const head = h('div', { class: 'mission-head' },
-    h('div', { class: 'row' }, fieldChip(day.field), h('span', { class: 'muted small' }, `Week ${day.week} · Day ${day.day}`),
-      h('button', { class: 'btn ghost small mission-switch', title: 'Choose a different track', onclick: async () => { const { openTrackSheet } = await import('../onboard.js'); openTrackSheet(() => root.dispatchEvent(new CustomEvent('rerender', { bubbles: true }))); } }, icon('arrows-exchange'), 'Change track')),
-    h('h2', {}, day.title),
-    h('p', { class: 'muted small' }, `${day.weekTitle} · overall ${doneCount + 1} of ${total}`),
-    h('div', { class: 'bar thin' }, h('div', { style: { width: `${Math.round(100 * doneCount / total)}%` } })));
-  card.append(head, listenBar(() => card, { label: 'Listen' }));
-
-  if (day.catchup) {
-    card.append(h('p', {}, day.prompt || 'Catch-up day: finish anything you skipped, or rewatch the video that confused you most.'));
-    (day.items || []).forEach(it => card.append(itemBlock(it, key, -1)));
-    card.append(h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => finish(day, root) }, icon('check'), 'Mark day done')));
-    return card;
-  }
-
-  const checks = store.get().checks[key] || [];
-  const list = h('div', { class: 'stack' });
-  const mins = day.items.reduce((a, it) => a + (it.mins || 0), 0);
-  list.append(h('p', { class: 'muted small' }, icon('clock'), ` About ${fmtMins(mins)}`));
-  const vids = day.items.map((it, i) => ({ it, i })).filter(x => x.it.type === 'video');
-  day.items.forEach((it, i) => list.append(itemBlock(it, key, i, checks[i], vids, day.title)));
-  card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '1'), 'Watch'), list);
-
-  const status = h('p', { class: 'muted small' });
-  const needRecall = store.get().settings.requireRecall !== false;
-  const refresh = () => {
-    const c = store.get().checks[key] || [];
-    const watched = day.items.every((_, i) => c[i]);
-    const quizzed = !needRecall || quizComplete(key, day.recall.length);
-    status.textContent = watched && quizzed ? 'All set. Finish the day to light up a star on your map.' : `${watched ? 'Watched ✓' : 'Tick each item once watched'} · ${quizzed ? 'Recall ✓' : 'Answer the 3 questions'}`;
-    finishBtn.classList.toggle('primary', watched && quizzed);
-  };
-  card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '2'), 'Recall'), recallQuiz(key, day.recall, refresh));
-  if (store.get().settings.showJournal !== false) card.append(h('h3', { class: 'step' }, h('span', { class: 'num' }, '3'), 'One line'), journalBox(key, day.prompt));
-  const finishBtn = h('button', {
-    class: 'btn', onclick: () => {
-      finish(day, root);
-
-    },
-  }, icon('sparkles'), 'Finish the day');
-  card.append(h('div', { class: 'row finish' }, finishBtn), status);
-  card.addEventListener('change', refresh);
-  refresh();
-  return card;
-}
-
-function itemBlock(it, key, i, checked, vids = [], dayTitle = '') {
-  const tick = h('label', { class: 'tick' }, h('input', {
-    type: 'checkbox', checked: !!checked, onchange: e => store.update(s => { (s.checks[key] ||= [])[i] = e.target.checked; }),
-  }), i >= 0 ? 'Watched' : 'Optional');
-  if (it.type === 'video') {
-    const vi = vids.findIndex(x => x.i === i);
-    const v = videoBlock(it, {
-      playlist: vids.length ? vids.map(x => x.it) : null, index: Math.max(0, vi), title: dayTitle,
-      onWatchedAt: vids.length ? (j => { const itemIdx = vids[j]?.i; if (itemIdx == null || store.get().settings.autoMarkWatched === false) return; store.update(s => { (s.checks[key] ||= [])[itemIdx] = true; }); const cb = document.querySelectorAll('.mission .tick input')[itemIdx]; if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); } }) : null,
-      onWatched: () => { if (i < 0 || store.get().settings.autoMarkWatched === false) return; const cb = tick.querySelector('input'); if (!cb.checked) { cb.checked = true; store.update(s => { (s.checks[key] ||= [])[i] = true; }); cb.dispatchEvent(new Event('change', { bubbles: true })); toast('Marked as watched'); } },
-    });
-    v.append(tick);
-    return v;
-  }
-  return h('div', { class: 'card linkitem' },
-    h('a', { href: it.url, target: '_blank', rel: 'noopener' }, icon('external-link'), ' ', it.title),
-    h('div', { class: 'muted small' }, `${it.by || ''}${it.mins ? ' · ' + fmtMins(it.mins) : ''}`), tick);
-}
-
-function finish(day, root) {
-  if (store.markDone(day.key, 15)) {
-    sfx.done(); confetti();
-    const n = ensureCards(C.cardsOf(day.key, day.cards || []).map(c => ({ ...c, src: day.title })));
-    toast(n ? `Day done. ${n} new cards in your deck.` : 'Day done. A new star is lit.');
-  }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  root.dispatchEvent(new CustomEvent('rerender', { bubbles: true }));
 }
 
 async function rotationCard() {
@@ -188,7 +109,7 @@ async function balanceCard() {
   for (const t of ts) {
     const days = C.trackDays(t), next = days.find(d => !store.isDone(d.key) && !d.catchup);
     if (!next) continue;
-    const last = days.map(d => s.done[d.key]).filter(Boolean).sort().pop();
+    const last = Object.keys(s.done).filter(k => k.startsWith(`day:${t.id}:`)).map(k => s.done[k]).sort().pop(); // old and new days alike
     const gap = last ? Math.round((new Date(today) - new Date(last)) / 864e5) : 999;
     if (!pick || gap > pick.gap) pick = { t, next, gap, last };
   }

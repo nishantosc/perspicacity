@@ -39,7 +39,7 @@ export async function showSplash(force = false) {
     const f = FIELDS[day.field] || {};
     mission = h('div', { class: 'sp-mission', style: { '--hue': f.hue || 'var(--accent)' } },
       h('span', { class: 'sp-m-ico' }, icon(f.icon || 'player-play')),
-      h('div', { class: 'sp-m-txt' }, h('small', {}, limitReached ? 'Today’s mission is done · up next' : `Today · ${f.name || ''} · week ${day.week}, day ${day.day}`), h('b', {}, day.title),
+      h('div', { class: 'sp-m-txt' }, h('small', {}, limitReached ? 'Today’s mission is done · up next' : `Today · ${f.name || ''} · day ${day.day}`), h('b', {}, day.title),
         ds.length ? h('div', { class: 'sp-m-bar', title: `${done} of ${ds.length} days done` }, h('i', { style: { width: `${Math.round(100 * done / ds.length)}%` } })) : null));
   }
 

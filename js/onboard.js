@@ -26,7 +26,7 @@ export async function trackPicker({ selected = null, onPick } = {}) {
       onclick: () => { cur = t.id; draw(); sfx.tap?.(); onPick?.(t.id, t); } },
       h('span', { class: 'tp-ico' }, icon(f.icon || 'route')),
       h('span', { class: 'tp-txt' }, h('b', {}, t.title), h('small', {}, short(t.blurb))),
-      h('span', { class: 'tp-meta' }, `${Math.round(days / 7)} wk`, done ? h('em', {}, `${done}/${days}`) : null),
+      h('span', { class: 'tp-meta' }, `${days} days`, done ? h('em', {}, `${done}/${days}`) : null),
       h('span', { class: 'tp-check', 'aria-hidden': 'true' }, icon('check')));
   }));
   draw();
@@ -48,7 +48,7 @@ export async function openTrackSheet(onDone) {
 
 // ---------- First-run welcome ----------
 const HOW = [
-  ['sun', 'Today', 'One short mission a day from your track: a video or two from the best explainers, then a quick check.'],
+  ['sun', 'Today', 'One short mission a day from your track: a video or two from the best explainers. Press play and sit back.'],
   ['bolt', 'Bits & Reels', 'Bite-size facts, flashcards, pictures and true stories. Scroll Bits, or swipe Reels like a feed.'],
   ['compass', 'Learn', 'Landmark papers told as stories, and real tech disasters to solve as a detective.'],
   ['device-gamepad-2', 'Play', 'Hands-on labs, a daily puzzle and quick brain games that train what you learned.'],
@@ -155,7 +155,7 @@ export function showWelcome() {
       () => {
         const holder = h('div', { class: 'ob-tracks' }, h('p', { class: 'muted' }, 'Loading tracks…'));
         trackPicker({ selected: track, onPick: id => { track = id; paint(); } }).then(g => holder.replaceChildren(g));
-        return [h('h2', { class: 'ob-h' }, 'What do you want to learn first?'), h('p', { class: 'muted ob-sub' }, 'Each track is a day-by-day path of short videos and checks. You can switch any time.'), holder];
+        return [h('h2', { class: 'ob-h' }, 'What do you want to learn first?'), h('p', { class: 'muted ob-sub' }, 'Each track is a short series of the best explainers. You can switch any time.'), holder];
       },
       // 5. Make it yours: the best looks for this person first, then all the others. A tap tries it on.
       () => {

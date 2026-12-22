@@ -1,8 +1,9 @@
 // Full-screen theatre player: plays a list of videos back to back.
 // Laptop: Space/K pause, N next, P previous, F fullscreen, Esc close. Phone: swipe up/down to change video.
-import { h, icon, fmtTime, fmtMins, toast } from './util.js';
+import { h, icon, md, fmtTime, fmtMins, toast } from './util.js';
 import { store } from './store.js';
 import { duck } from './music.js';
+import { keepAwake } from './keepawake.js';
 
 let ytApi = null;
 function loadYT() {
@@ -30,15 +31,20 @@ function segments(yt) {
     .then(r => r.ok ? r.json() : []).then(a => (a || []).map(x => x.segment).filter(g => g?.length === 2 && g[1] - g[0] > 1)).catch(() => []));
   return sbCache.get(yt);
 }
-export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, title = '', maxMins = 0 } = {}) {
+// Items can also be text explainers: { type: 'read', title, slides: [{ h, text }] }, shown big and read aloud slide by slide.
+// between(index, { next, close, hold, resume }) may return an element to show when an item ends, in place of the small
+// "Up next" card. It can carry data-secs (countdown length; 0 means wait for a tap).
+export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, onClose, between, nearEnough = false, title = '', maxMins = 0 } = {}) {
   if (open) open.close();
   const st = () => store.get().settings;
+  let stopRead = null;
   let idx = startIndex, player = null, timer = null, countdown = null, segs = [], sbTimer = null, skippedOnce = false;
   const endedAt = new Set();
   const wrap = h('div', { class: 'theatre', role: 'dialog', 'aria-label': 'Video player' });
   const frame = h('div', { class: 'theatre-frame' }, h('div', { id: 'theatre-yt' }));
   const titleEl = h('div', { class: 'theatre-title' }), metaEl = h('div', { class: 'muted small' }), posEl = h('span', { class: 'muted small' });
   const upNext = h('div', { class: 'theatre-next' });
+  const readBox = h('div', { class: 'theatre-read', hidden: true });
   const btn = (ic, label, fn) => h('button', { class: 'btn ghost theatre-btn', 'aria-label': label, title: label, onclick: fn }, icon(ic));
   const autoBtn = h('button', { class: 'btn small theatre-auto', onclick: () => { store.update(s => { s.settings.autoplayNext = !(s.settings.autoplayNext !== false); }); drawAuto(); } });
   const drawAuto = () => { const on = st().autoplayNext !== false; autoBtn.replaceChildren(icon(on ? 'player-track-next' : 'player-pause'), on ? ' Autoplay on' : ' Autoplay off'); autoBtn.classList.toggle('primary', on); };
@@ -47,11 +53,11 @@ export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, 
     h('div', { class: 'grow theatre-info' }, titleEl, metaEl), posEl, autoBtn,
     btn('arrows-maximize', 'Fullscreen (F)', toggleFs), btn('x', 'Close (Esc)', () => close()));
   const hint = h('div', { class: 'theatre-hint muted small' }, 'Swipe up or down for the next video · Space pause · N/P next/previous · F fullscreen · Esc close');
-  wrap.append(frame, bar, upNext, hint);
+  wrap.append(frame, readBox, bar, upNext, hint);
   document.body.append(wrap);
   document.body.classList.add('no-scroll');
   drawAuto();
-  duck(true);
+  duck(true); keepAwake('theatre', true, () => wrap.isConnected);
 
   function toggleFs() {
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => { });
@@ -59,15 +65,25 @@ export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, 
   }
   if (st().videoFullscreen !== false) toggleFs();
 
+  // Leaving during the closing credits still counts as watched (only for callers that ask: tracks).
+  function nearlyDone() {
+    const it = items[idx]; if (!nearEnough || !it || endedAt.has(idx) || it.type === 'read') return;
+    let t = 0, d = 0; try { t = player?.getCurrentTime?.() || 0; d = player?.getDuration?.() || 0; } catch { }
+    if (d > 60 && t >= d * .88) { endedAt.add(idx); store.update(s => { s.video[resumeKey(it)] = 0; }); onWatched?.(idx); }
+  }
   async function go(i) {
     if (i < 0 || i >= items.length) { if (i >= items.length) { toast(title ? `That's everything in ${title}` : 'That was the last video'); } return; }
-    if (idx !== i && items[idx] && !endedAt.has(idx)) { let t = 0; try { t = player?.getCurrentTime?.() || 0; } catch { } const m = items[idx].mins; if (!m || t < m * 60 * 0.6) onSkipped?.(idx); }
-    idx = i; clearInterval(timer); clearInterval(countdown); upNext.replaceChildren();
-    const it = items[idx]; segs = []; segments(it.yt).then(g => { if (items[idx] === it) segs = g; });
+    if (idx !== i && items[idx] && !endedAt.has(idx)) { let t = 0; try { t = player?.getCurrentTime?.() || 0; } catch { } const m = items[idx].mins; if (!m || t < m * 60 * 0.6) onSkipped?.(idx); else nearlyDone(); }
+    idx = i; clearInterval(timer); clearInterval(countdown); upNext.replaceChildren(); wrap.classList.remove('resting');
+    stopRead?.(); stopRead = null;
+    const it = items[idx]; segs = [];
+    if (it.type === 'read') { clearInterval(sbTimer); try { player?.pauseVideo?.(); } catch { } titleEl.textContent = it.title; metaEl.textContent = [it.by || 'Read aloud', it.mins ? fmtMins(it.mins) : ''].filter(Boolean).join(' · '); posEl.textContent = it.pos || (items.length > 1 ? `${idx + 1} / ${items.length}` : ''); showRead(it); return; }
+    readBox.hidden = true; frame.hidden = false; segments(it.yt).then(g => { if (items[idx] === it) segs = g; });
     titleEl.textContent = it.title; metaEl.textContent = [it.by, it.mins ? fmtMins(it.mins) : ''].filter(Boolean).join(' · ');
-    posEl.textContent = items.length > 1 ? `${idx + 1} / ${items.length}` : '';
+    posEl.textContent = it.pos || (items.length > 1 ? `${idx + 1} / ${items.length}` : '');
     const saved = store.get().video[resumeKey(it)];
-    const startAt = Math.floor(Math.max(it.start || 0, saved || 0));
+    const nearEnd = saved && it.mins && saved > it.mins * 60 - 25; // stopped in the last seconds: start over
+    const startAt = Math.floor(Math.max(it.start || 0, nearEnd ? 0 : saved || 0));
     try {
       const YT = await loadYT();
       if (!player) {
@@ -77,6 +93,8 @@ export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, 
           events: {
             onReady: () => { const sp = st().videoSpeed || 1; if (sp !== 1) try { player.setPlaybackRate(sp); } catch { } },
             onStateChange: e => onState(e, YT),
+            // Removed or blocked here: say so and carry on, never leave a black screen.
+            onError: () => { const bad = idx; toast(items.length > bad + 1 ? 'That video is not available right now. Playing the next one.' : 'That video is not available right now.'); if (items.length > bad + 1) setTimeout(() => { if (open && idx === bad) { endedAt.add(bad); go(bad + 1); } }, 1800); },
           },
         });
       } else {
@@ -97,9 +115,29 @@ export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, 
       timer = setInterval(() => { store.get().video[resumeKey(it)] = player.getCurrentTime?.() || 0; try { localStorage.setItem('perspicacity.v1', JSON.stringify(store.get())); } catch { } }, 5000);
     }
     if (e.data === YT.PlayerState.ENDED) {
-      endedAt.add(idx);
+      if (endedAt.has(idx) && upNext.childElementCount) return; // YouTube can report the end twice
       store.update(s => { s.video[resumeKey(it)] = it.start || 0; });
+      ended();
+    }
+  }
+  // An item finished (video or explainer): what comes next.
+  function ended() {
+      endedAt.add(idx);
       onWatched?.(idx);
+      const at = idx, api = { next: () => { if (idx === at) go(at + 1); }, close: () => close(), hold: () => { clearInterval(countdown); upNext.querySelector('.countdown')?.remove(); }, resume: secs => tick(secs) };
+      const tick = secs => {
+        clearInterval(countdown); let n = secs; upNext.querySelector('.countdown')?.remove();
+        const cd = h('span', { class: 'countdown', 'aria-hidden': 'true' }, String(n)); upNext.firstElementChild?.append(cd);
+        countdown = setInterval(() => { n--; cd.textContent = String(n); if (n <= 0) { clearInterval(countdown); api.next(); } }, 1000);
+      };
+      const rest = between?.(idx, api);
+      if (rest) {
+        wrap.classList.add('resting'); upNext.replaceChildren(rest);
+        rest.querySelector('.primary')?.focus({ preventScroll: true });
+        const secs = +(rest.dataset.secs || 0);
+        if (secs && idx < items.length - 1 && st().autoplayNext !== false) tick(secs);
+        return;
+      }
       if (st().autoplayNext !== false && idx < items.length - 1) {
         let n = 4;
         const next = items[idx + 1];
@@ -111,7 +149,28 @@ export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, 
       } else if (idx >= items.length - 1) {
         upNext.replaceChildren(h('div', { class: 'theatre-upnext card' }, h('strong', {}, 'All done here'), h('div', { class: 'row' }, h('button', { class: 'btn primary small', onclick: () => close() }, icon('check'), 'Back to the page'))));
       }
-    }
+  }
+  // A text explainer: one big slide at a time, read aloud with the voice picked in Settings. Without a voice it moves at reading pace.
+  async function showRead(it) {
+    frame.hidden = true; readBox.hidden = false;
+    const L = await import('./listen.js'); if (items[idx] !== it) return;
+    let k = -1, t = 0, off = null, paused = false;
+    const halt = () => { clearTimeout(t); const f = off; off = null; f?.(); };
+    const show = n => {
+      halt(); if (n >= it.slides.length) { readBox.classList.add('end'); ended(); return; }
+      k = Math.max(0, n); const s = it.slides[k];
+      readBox.classList.remove('end');
+      readBox.replaceChildren(h('div', { class: 'tr-slide', onclick: () => read.toggle() }, h('h2', {}, s.h), h('p', { html: md(s.text) })),
+        h('div', { class: 'tr-dots', 'aria-hidden': 'true' }, it.slides.map((_, j) => h('i', { class: j === k ? 'on' : j < k ? 'was' : '' }))));
+      const words = `${s.h}. ${s.text}`.split(/\s+/).length, began = Date.now();
+      const pace = ms => { t = setTimeout(() => { if (!paused) show(k + 1); }, ms); };
+      if (!L.canSpeak() && L.engine() !== 'gemini') { pace(words / 2.6 * 1000 + 1200); return; }
+      const mine = k;
+      off = L.readText(`${s.h}. ${s.text}`, { label: it.title, onEnd: why => { off = null; if (why !== 'done' || mine !== k || items[idx] !== it || !wrap.isConnected) return; pace(Date.now() - began < 1500 ? words / 2.6 * 1000 : 700); } });
+    };
+    const read = { toggle() { paused = !paused; readBox.classList.toggle('paused', paused); if (paused) { if (off) L.pauseReading(); else clearTimeout(t); } else if (off) L.resumeReading(); else show(k + (k < 0 ? 1 : 0)); }, step: d => show(k + d) };
+    readBox.ctl = read; stopRead = () => { halt(); readBox.ctl = null; };
+    show(0);
   }
 
   // Keyboard
@@ -119,6 +178,9 @@ export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, 
     if (e.target.closest?.('input, textarea, select')) return;
     const k = e.key.toLowerCase();
     if (k === 'escape') { if (!document.fullscreenElement) close(); }
+    else if (wrap.classList.contains('resting') && (k === ' ' || k === 'enter')) { if (!e.target.closest?.('button')) { e.preventDefault(); upNext.querySelector('.primary')?.click(); } }
+    else if (readBox.ctl && !readBox.hidden && (k === ' ' || k === 'k')) { e.preventDefault(); readBox.ctl.toggle(); }
+    else if (readBox.ctl && !readBox.hidden && (k === 'arrowright' || k === 'arrowleft')) { e.preventDefault(); readBox.ctl.step(k === 'arrowright' ? 1 : -1); }
     else if (k === ' ' || k === 'k') { e.preventDefault(); try { player?.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); } catch { } }
     else if (k === 'n' || k === 'arrowdown') { e.preventDefault(); go(idx + 1); }
     else if (k === 'p' || k === 'arrowup') { e.preventDefault(); go(idx - 1); }
@@ -129,26 +191,29 @@ export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, 
   document.addEventListener('keydown', onKey, true);
   // Swipe (on everything except the video itself, which swallows touches)
   let y0 = null, t0 = 0;
-  const down = e => { if (e.target.closest('button, .theatre-upnext')) return; y0 = e.clientY; t0 = Date.now(); };
+  const down = e => { if (e.target.closest('button, .theatre-upnext, .rest')) return; y0 = e.clientY; t0 = Date.now(); };
   const up = e => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; if (Date.now() - t0 < 800 && Math.abs(dy) > 50) go(idx + (dy < 0 ? 1 : -1)); };
   wrap.addEventListener('pointerdown', down); wrap.addEventListener('pointerup', up);
   let wheelLock = 0;
-  wrap.addEventListener('wheel', e => { if (Date.now() < wheelLock || Math.abs(e.deltaY) < 40) return; wheelLock = Date.now() + 900; go(idx + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+  wrap.addEventListener('wheel', e => { if (wrap.classList.contains('resting') || Date.now() < wheelLock || Math.abs(e.deltaY) < 40) return; wheelLock = Date.now() + 900; go(idx + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
   const onFs = () => { if (!document.fullscreenElement && st().videoFullscreen !== false && wrap.isConnected) { /* stay in theatre view */ } };
   document.addEventListener('fullscreenchange', onFs);
   addEventListener('hashchange', close, { once: true });
 
   function close() {
     if (!open) return;
+    nearlyDone();
     clearInterval(timer); clearInterval(countdown); clearInterval(sbTimer);
+    stopRead?.(); stopRead = null;
     try { player?.destroy(); } catch { }
     document.removeEventListener('keydown', onKey, true);
     document.removeEventListener('fullscreenchange', onFs);
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => { });
     try { screen.orientation?.unlock?.(); } catch { }
     wrap.remove(); document.body.classList.remove('no-scroll');
-    duck(false);
+    duck(false); keepAwake('theatre', false);
     open = null;
+    onClose?.();
   }
   open = { close };
   go(idx);

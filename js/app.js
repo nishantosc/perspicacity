@@ -11,6 +11,7 @@ import { dueIds } from './srs.js';
 import { stopSpeaking } from './listen.js';
 const surprise = async () => (await import('./views/random.js')).surprise();
 import { showSplash } from './splash.js';
+import { migrationDue, migrateTracks, keepBosses } from './oldtracks.js';
 import { startMusic, stopMusic, musicPlaying } from './music.js';
 import { period } from './fx.js';
 import { startSky, xpPop, levelUp, badgeToast, confetti, sfx } from './fx.js';
@@ -53,8 +54,8 @@ const routes = [
   [/^\/recall$/, (...a) => import('./views/recall.js').then(m => m.recallView(...a)), 'play'],
   [/^\/you$/, (...a) => import('./views/you.js').then(m => m.youView(...a)), 'you'],
   [/^\/voice$/, (...a) => import('./views/voicetest.js').then(m => m.voiceTestView(...a)), 'you'],
-  [/^\/tracks$/, (...a) => import('./views/you.js').then(m => m.tracksView(...a)), 'learn'],
-  [/^\/tracks\/([\w-]+)$/, (...a) => import('./views/you.js').then(m => m.tracksView(...a)), 'learn'],
+  [/^\/tracks$/, (...a) => import('./views/tracks.js').then(m => m.tracksView(...a)), 'learn'],
+  [/^\/tracks\/([\w-]+)$/, (...a) => import('./views/tracks.js').then(m => m.trackView(...a)), 'learn'],
   [/^\/library$/, (...a) => import('./views/you.js').then(m => m.libraryView(...a)), 'learn'],
   [/^\/timeline$/, (...a) => import('./views/you.js').then(m => m.timelineView(...a)), 'learn'],
   [/^\/journal$/, (...a) => import('./views/you.js').then(m => m.journalView(...a)), 'you'],
@@ -81,6 +82,7 @@ async function render() {
   // A slow page shows its shape straight away instead of leaving the old page up.
   const skelT = setTimeout(() => { if (id === renderId && main.firstElementChild && !main.querySelector('.skel-view')) main.replaceChildren(skeleton()); }, 140);
   prefetch(path);
+  if (moving) await Promise.race([moving, new Promise(r => setTimeout(r, 5000))]); // first open after the tracks were rebuilt
   try {
     if (!match) root.append(h('p', {}, 'Page not found. ', h('a', { href: '#/' }, 'Go to today')));
     else cleanup = await match[1](root, ...match[0].slice(1));
@@ -131,7 +133,12 @@ store.onChange(s => {
 });
 noteTimeOfDay();
 { const used = store.applyFreezes(); if (used) setTimeout(() => toast(`A streak freeze saved your ${store.streak()}-day streak.`), 2500); }
-showSplash();
+// The tracks were rebuilt: carry over what you had already watched before anything reads your place in them.
+let moving = null;
+const moveTracks = () => (moving = migrateTracks().then(async m => { await keepBosses(); return m; }).catch(e => { console.warn(e); return false; }).finally(() => { moving = null; }));
+if (migrationDue()) moveTracks();
+addEventListener('syncstate', () => { if (!moving && migrationDue()) moveTracks().then(m => { if (m && !document.querySelector('.theatre')) render(); }); });
+if (moving) moving.then(() => showSplash()); else showSplash();
 const musicBtn = document.getElementById('music');
 const drawMusic = () => { musicBtn?.replaceChildren(Object.assign(document.createElement('i'), { className: 'ti ti-' + (musicPlaying() ? 'music' : 'music-off') })); };
 musicBtn?.addEventListener('click', () => { if (musicPlaying()) stopMusic(); else { store.update(s => { s.settings.music = true; }); startMusic(() => period()); } setTimeout(drawMusic, 50); });

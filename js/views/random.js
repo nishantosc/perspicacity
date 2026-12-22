@@ -3,7 +3,7 @@ import { geminiButton } from '../ai.js';
 import { h, icon, toast } from '../util.js';
 import { store } from '../store.js';
 import * as C from '../content.js';
-import { missionCard } from './today.js';
+import { dayCard } from './tracks.js';
 import { sfx } from '../fx.js';
 import { geminiPanel } from '../ai.js';
 
@@ -33,7 +33,8 @@ export async function dayView(root, trackId, n) {
   if (!d) { root.append(h('p', {}, 'Day not found. ', h('a', { href: '#/tracks' }, 'Tracks'))); return; }
   const idx = days.indexOf(d);
   root.append(h('div', { class: 'row between' }, h('a', { class: 'back', href: `#/tracks/${t.id}` }, icon('arrow-left'), t.title), surpriseButton('Another')));
-  root.append(await missionCard(d, idx, days.length, days.filter(x => store.isDone(x.key)).length, root));
+  root.classList.add('tk');
+  root.append(dayCard(root, d, { total: days.length }));
   const nav = h('div', { class: 'row between' },
     idx > 0 ? h('a', { class: 'btn', href: `#/day/${t.id}/${days[idx - 1].day}` }, icon('chevron-left'), 'Previous day') : h('span'),
     idx < days.length - 1 ? h('a', { class: 'btn', href: `#/day/${t.id}/${days[idx + 1].day}` }, 'Next day', icon('chevron-right')) : h('span'));
