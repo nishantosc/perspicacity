@@ -119,3 +119,8 @@
 }
 @media (prefers-reduced-motion:reduce){.tk-go,.tk-card .tk-pic{transition:none}}
 body:has(.theatre) .rbar{display:none!important}
+/* A read-aloud day has no picture: a calm tinted cover, and the page itself never wears a focus ring. */
+.tk-pic:has(.tk-read){background:radial-gradient(120% 140% at 15% 0%,color-mix(in srgb,var(--hue,var(--accent)) 38%,var(--surface)),color-mix(in srgb,var(--hue,var(--accent)) 12%,var(--surface)) 75%)}
+.tk-pic:has(.tk-go) .tk-read{display:none}
+.tk-screen .tk-pic:has(.tk-read){aspect-ratio:auto;height:180px}
+main:has(.tk-pic):focus-visible{outline:none}
