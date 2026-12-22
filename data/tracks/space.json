@@ -2,951 +2,1199 @@
   "id": "space",
   "title": "Space and the new space age",
   "field": "space",
-  "blurb": "Three weeks from the physics of leaving Earth, through Sputnik, Apollo, Voyager, Webb and ISRO's Moon landing, to Starlink, space junk, India's rocket startups and the software that flies it all.",
+  "blurb": "How we leave Earth, where our machines have gone, what fills the sky above you now, and how far people could ever go. Starts with a ball on a field, ends at the stars.",
   "weeks": [
     {
       "week": 1,
-      "title": "How to leave Earth",
+      "title": "Leaving Earth",
+      "about": "How big space is, what an orbit really is, and the machine that gets you there.",
       "days": [
         {
           "day": 1,
-          "title": "Why rockets are mostly fuel",
+          "id": "how-empty",
+          "title": "How empty is it?",
+          "hook": "Every picture of the solar system you have ever seen is wrong. Let us build one at the right scale, and see where the planets really go.",
+          "takeaway": "Space is mostly nothing. Shrink the Sun to something you can hold and the planets become specks, scattered hundreds of metres apart. That emptiness is why every trip is so hard.",
           "items": [
-            { "type": "video", "yt": "uWjdnvYok4I", "title": "The tyranny of the rocket equation", "by": "Don Pettit (TEDxHouston)", "mins": 12 },
-            { "type": "video", "yt": "Eg19L8LBgyk", "title": "The Rocket Equation: Why 95% Fuel Won't Cut It", "by": "YaleCourses (Marla Geha)", "mins": 12 },
-            { "type": "video", "yt": "-73MZsj8bVI", "title": "Neil deGrasse Tyson Explains the Rocket Equation", "by": "StarTalk", "mins": 15 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/Tsiolkovsky_rocket_equation", "title": "Tsiolkovsky rocket equation (read the intro and the history section)", "by": "Wikipedia", "mins": 10 }
+            {
+              "type": "video",
+              "yt": "pR5VJo5ifdE",
+              "title": "Solar System Model From a Drone's View",
+              "by": "Mark Rober",
+              "mins": 8,
+              "year": 2016
+            }
           ],
           "recall": [
             {
-              "q": "A rocket pushes itself forward by doing what?",
+              "q": "Why are most pictures of the solar system misleading?",
               "options": [
-                "Pushing against the air behind it",
-                "Throwing mass out of the back very fast, so the rocket is pushed the other way",
-                "Pulling itself towards space with magnets",
-                "Floating up because hot gas is light"
+                "They put the planets in the wrong order",
+                "They shrink the gaps between planets",
+                "They leave out the Moon",
+                "The colours are invented"
               ],
               "answer": 1,
-              "why": "Like recoil from a gun, throwing exhaust backwards pushes the rocket forwards, which is why rockets work even in empty space."
+              "why": "If the gaps were drawn to scale, the planets would be too small to see on the page."
             },
             {
-              "q": "Why does adding more fuel to a rocket give you less and less extra speed?",
+              "q": "Why could a large, distant planet still be waiting to be found?",
               "options": [
-                "Fuel gets weaker as it gets colder",
-                "Engines can only burn a fixed amount",
-                "Gravity is stronger on heavy objects",
-                "The extra fuel also has to be lifted and pushed, so most of each new tonne is spent carrying fuel"
+                "Telescopes are not able to see planets",
+                "It would be far too hot to photograph",
+                "It would be very faint"
               ],
-              "answer": 3,
-              "why": "This is the tyranny of the rocket equation: speed grows only with the logarithm of the ratio of full mass to empty mass."
+              "answer": 2,
+              "why": "Planets only reflect sunlight, and very little sunlight reaches that far. Astronomers still argue over whether a ninth planet is there."
             },
             {
-              "q": "What two things decide how much speed change a rocket can achieve?",
+              "q": "In a true scale model, what takes up nearly all the room?",
               "options": [
-                "How fast its exhaust comes out, and how much of the rocket is fuel",
-                "Its colour and its height",
-                "The launch site and the weather",
-                "The number of astronauts and the size of the windows"
+                "Empty space",
+                "The Sun",
+                "The giant planets",
+                "The asteroids"
               ],
               "answer": 0,
-              "why": "Tsiolkovsky's equation links speed change to exhaust speed times the logarithm of full mass divided by empty mass."
+              "why": "Even the Sun is tiny compared with the distances around it."
             }
           ],
           "cards": [
-            { "front": "What is delta-v?", "back": "The total change in speed a rocket can produce. Mission planners budget it like money: so much to reach orbit, so much more to reach the Moon." },
-            { "front": "What does the rocket equation say, in words?", "back": "Speed change equals exhaust speed times the natural logarithm of full mass over empty mass. Doubling fuel does not double speed." },
-            { "front": "Roughly how much of a rocket on the launch pad is propellant?", "back": "Around 85 to 95 percent. The structure, engines and payload are a thin shell around a giant fuel tank." }
-          ],
-          "prompt": "Think of a long road trip where you had to carry all your petrol from the start. How would that change how you packed?"
+            {
+              "front": "Why do textbook pictures of the solar system squash the distances?",
+              "back": "At true scale the planets would be invisible dots, far off the edge of the page."
+            },
+            {
+              "front": "Is there a ninth planet?",
+              "back": "Nobody knows yet. The odd paths of some distant icy bodies are a hint, but no such planet has been seen."
+            }
+          ]
         },
         {
           "day": 2,
-          "title": "Orbits: falling and missing the ground",
+          "id": "falling-forever",
+          "title": "Falling and missing",
+          "hook": "Astronauts are not floating because there is no gravity. They are falling, all day long. They just keep missing the ground.",
+          "takeaway": "An orbit is a fall that never lands. Go sideways fast enough and the ground curves away beneath you as quickly as you drop. Reaching space is about speed, not just height.",
           "items": [
-            { "type": "video", "yt": "hBE00PL04FM", "title": "What Is an Orbit", "by": "YaleCourses (Marla Geha)", "mins": 6 },
-            { "type": "video", "yt": "INIpzE20d3Y", "title": "The Insane Engineering of Orbit", "by": "Real Engineering", "mins": 30 },
-            { "type": "video", "yt": "PZAkiXNJIqc", "title": "Geostationary, Molniya, Tundra, Polar and Sun Synchronous Orbits Explained", "by": "Scott Manley", "mins": 15 }
+            {
+              "type": "video",
+              "yt": "bcvnfQlz1x4",
+              "title": "The Only Video Needed to Understand Orbital Mechanics",
+              "by": "Animations Xplaned",
+              "mins": 8,
+              "year": 2022
+            }
           ],
           "recall": [
             {
-              "q": "Why doesn't the International Space Station fall to Earth?",
+              "q": "Why does a satellite not fall to the ground?",
               "options": [
                 "There is no gravity up there",
-                "Its engines push it upwards all the time",
-                "It is falling, but moving sideways so fast that the ground curves away beneath it",
-                "It is held up by the magnetic field"
+                "Its engines keep pushing it up all day",
+                "It falls, but keeps missing",
+                "The air holds it up"
               ],
               "answer": 2,
-              "why": "An orbit is a never-ending fall: at about 7.7 kilometres per second, the station keeps missing the Earth."
+              "why": "Gravity is still pulling hard. The satellite falls around the Earth instead of into it."
             },
             {
-              "q": "Getting to orbit is mostly about what?",
+              "q": "You want to catch up with a space station ahead of you. What works?",
               "options": [
-                "Going sideways very fast, not just going up high",
-                "Going straight up as high as possible",
-                "Escaping the Sun's gravity",
-                "Getting above the clouds"
+                "Fire the engines and chase straight after it",
+                "Slow down and drop lower",
+                "Wait for it to stop"
+              ],
+              "answer": 1,
+              "why": "Lower orbits are faster and shorter. Speeding up lifts you into a higher, slower orbit, so you would fall behind."
+            },
+            {
+              "q": "What does a rocket mostly have to provide to stay in orbit?",
+              "options": [
+                "Sideways speed",
+                "Height",
+                "Heat"
               ],
               "answer": 0,
-              "why": "Reaching 100 kilometres of height is relatively easy; reaching about 8 kilometres per second sideways is the hard part."
-            },
-            {
-              "q": "A geostationary satellite seems to hang still over one spot. Why?",
-              "options": [
-                "It has stopped moving",
-                "It is anchored by a cable",
-                "It hovers using thrusters",
-                "Its orbit takes exactly one day, matching Earth's spin, above the equator"
-              ],
-              "answer": 3,
-              "why": "At about 35,786 kilometres up, one orbit takes a day, so the satellite keeps pace with the ground below."
+              "why": "Go straight up and you come straight down. Orbit needs about 7.8 kilometres every second, sideways."
             }
           ],
           "cards": [
-            { "front": "What is Newton's cannonball?", "back": "Newton imagined firing a cannon from a mountain faster and faster. Fast enough, the ball falls all the way around the Earth: an orbit." },
-            { "front": "How fast is low Earth orbit?", "back": "About 7.8 kilometres per second, or roughly 28,000 kilometres per hour. The ISS circles Earth in about 90 minutes." },
-            { "front": "Why are higher orbits slower?", "back": "Gravity is weaker farther out, so less speed is needed to keep missing the planet. The Moon takes about a month per orbit." }
-          ],
-          "prompt": "Explain to a friend, without using the word gravity, why astronauts on the ISS do not fall down."
+            {
+              "front": "What is an orbit?",
+              "back": "Falling towards something while moving sideways so fast that you keep missing it."
+            },
+            {
+              "front": "Why do astronauts float?",
+              "back": "They and their station are falling together, so nothing presses them to the floor. Gravity there is nearly as strong as on the ground."
+            }
+          ]
         },
         {
           "day": 3,
-          "title": "Staging: throwing your rocket away",
+          "id": "mostly-fuel",
+          "title": "A building full of fuel",
+          "hook": "Imagine a car that is almost all petrol tank, and throws pieces of itself away as it drives. That is a rocket.",
+          "takeaway": "A rocket moves by throwing hot gas backwards. It must lift its own fuel too, so most of it is fuel, and it drops empty parts on the way because they are dead weight.",
           "items": [
-            { "type": "video", "yt": "IJtOXekIQv4", "title": "The How and Why of Rockets' Staging", "by": "The Vintage Space", "mins": 6 },
-            { "type": "video", "yt": "RllIEMBym1o", "title": "Unlock Orbital Speed: Launching Rockets", "by": "YaleCourses (Marla Geha)", "mins": 8 },
-            { "type": "video", "yt": "Sfc2Jg1gkKA", "title": "Why Single Stage to Orbit rockets SUCK", "by": "Everyday Astronaut", "mins": 33 }
+            {
+              "type": "video",
+              "yt": "jI-HeXhsUIg",
+              "title": "Rocket Science: How Rockets Work - A Short and Basic Explanation",
+              "by": "Science ABC",
+              "mins": 6,
+              "year": 2018
+            },
+            {
+              "type": "video",
+              "yt": "nnyqs3ytOOY",
+              "title": "How Did The Saturn 5 Rocket Work? | James May: On The Moon",
+              "by": "BBC Earth Science",
+              "mins": 4,
+              "year": 2017
+            }
           ],
           "recall": [
             {
-              "q": "What is the main reason rockets drop stages on the way up?",
+              "q": "What pushes a rocket forward?",
               "options": [
-                "To make the launch look dramatic",
-                "So the rest of the rocket no longer has to push empty tanks and heavy engines",
-                "Because old stages would explode otherwise",
-                "To give astronauts a smoother ride"
-              ],
-              "answer": 1,
-              "why": "Every kilogram of dead weight you drop makes the remaining rocket's mass ratio better, so it can gain more speed."
-            },
-            {
-              "q": "Why is a single-stage-to-orbit rocket so hard to build on Earth?",
-              "options": [
-                "It would be illegal",
-                "Its engines would melt",
-                "The rocket would have to be almost entirely fuel, with a feather-light structure and almost no payload",
-                "It would go too fast and burn up"
-              ],
-              "answer": 2,
-              "why": "Earth's orbital speed sits near the edge of what one stage can reach with chemical fuel, leaving nearly nothing for payload."
-            },
-            {
-              "q": "Why might an upper stage use a different engine from the first stage?",
-              "options": [
-                "Upper stages fire in near-vacuum, where a wider nozzle and higher efficiency matter more than raw thrust",
-                "Upper stages are made by a different company by law",
-                "First-stage engines cannot be restarted",
-                "Upper stages must be quieter"
+                "Throwing gas out backwards",
+                "Pushing against the air",
+                "Pushing against the ground",
+                "Very large wings"
               ],
               "answer": 0,
-              "why": "Engines are tuned for where they work: big thrust at sea level to lift off, high efficiency in vacuum to build speed."
+              "why": "Push gas one way and the rocket is pushed the other way. It works even better where there is no air."
+            },
+            {
+              "q": "Why do rockets drop parts of themselves on the way up?",
+              "options": [
+                "To look for damage on the way",
+                "To steer around bad weather",
+                "Empty tanks are dead weight"
+              ],
+              "answer": 2,
+              "why": "Each part it sheds makes the rest easier to speed up. The parts are called stages."
+            },
+            {
+              "q": "Why does a rocket tilt over soon after launch?",
+              "options": [
+                "The wind up there pushes it over",
+                "To gain sideways speed",
+                "To cool the engines"
+              ],
+              "answer": 1,
+              "why": "Remember yesterday: orbit is about going sideways. The slow tilt is called a gravity turn."
             }
           ],
           "cards": [
-            { "front": "What is a rocket stage?", "back": "A section of a rocket with its own tanks and engines. When its fuel runs out it separates and falls away." },
-            { "front": "What is mass ratio?", "back": "A rocket's full mass divided by its empty mass. Staging resets it, so each stage starts with a fresh, good ratio." },
-            { "front": "What is SSTO?", "back": "Single stage to orbit: a vehicle that reaches orbit without dropping any parts. Long dreamed of, never achieved from Earth." }
-          ],
-          "prompt": "Staging means deliberately throwing away part of your machine to go further. Can you think of a software or life example of the same idea?"
+            {
+              "front": "Why is a rocket mostly fuel?",
+              "back": "It has to lift the fuel it will burn later, which needs more fuel, which needs more again."
+            },
+            {
+              "front": "What is a rocket stage?",
+              "back": "A section with its own engines and fuel. When it is empty it drops off, so the rest has less to carry."
+            }
+          ]
         },
         {
           "day": 4,
-          "title": "Inside a rocket engine",
+          "id": "ice-and-fire",
+          "title": "Ice next to fire",
+          "hook": "Inside a rocket engine, something far colder than Antarctica sits a hand’s width from a flame that could melt the engine itself.",
+          "takeaway": "Rocket engines burn fuel with oxygen they carry themselves. Chilled until liquid, both fit into smaller tanks, and the cold fuel can even cool the engine before it burns.",
           "items": [
-            { "type": "video", "yt": "8Xg9j5OYZJU", "title": "Solid and Liquid Chemical Rockets", "by": "YaleCourses (Marla Geha)", "mins": 12 },
-            { "type": "video", "yt": "he_BL6Q5u1Y", "title": "Why don't rocket engines melt? How engineers keep engines cool", "by": "Everyday Astronaut", "mins": 27 },
-            { "type": "video", "yt": "nP9OaYUjvdE", "title": "How SpaceX Reinvented The Rocket Engine!", "by": "The Space Race", "mins": 15 }
+            {
+              "type": "video",
+              "yt": "3isXaIQ3Lkk",
+              "title": "Cryogenic Engines | The complete physics",
+              "by": "Sabin Civil Engineering",
+              "mins": 10,
+              "year": 2021
+            }
           ],
           "recall": [
             {
-              "q": "What is the big trade-off between solid and liquid rocket motors?",
+              "q": "Why are the gases chilled into liquids?",
               "options": [
-                "Solids are always more efficient",
-                "Liquids cannot work in space",
-                "Solids cannot be built in India",
-                "Solids are simple and powerful but cannot easily be throttled or shut off; liquids can, at the cost of complexity"
-              ],
-              "answer": 3,
-              "why": "A solid motor burns until it is done, like a firework; a liquid engine pumps fuel and oxidiser and can be controlled."
-            },
-            {
-              "q": "How do many engines stop their nozzles and chambers from melting?",
-              "options": [
-                "They run only for a few seconds",
-                "They pump cold propellant through channels in the walls before burning it",
-                "They are made of ice",
-                "They spray water on the outside"
+                "They burn with a colder flame",
+                "More fits into the tank",
+                "It makes far less noise",
+                "They become safer to handle"
               ],
               "answer": 1,
-              "why": "Regenerative cooling uses the super-cold fuel as a coolant, then burns it, so no energy is wasted."
+              "why": "Hydrogen and oxygen gas would need enormous tanks. As very cold liquids they take up far less room."
             },
             {
-              "q": "What does specific impulse measure?",
+              "q": "Why does a rocket carry its own oxygen?",
               "options": [
-                "How loud an engine is",
-                "How much an engine costs",
-                "How efficiently an engine uses propellant, roughly its exhaust speed",
-                "How tall the flame is"
+                "For the crew to breathe",
+                "To make the flame burn a brighter blue",
+                "There is no air up there"
               ],
               "answer": 2,
-              "why": "Higher specific impulse means faster exhaust, so more speed change from the same fuel, which feeds straight into the rocket equation."
+              "why": "A jet engine breathes air as it flies. A rocket leaves the air behind, so it must bring everything."
+            },
+            {
+              "q": "Saving tank size matters so much because…",
+              "options": [
+                "every extra kilogram needs still more fuel",
+                "big tanks are ugly",
+                "tanks are sold by size"
+              ],
+              "answer": 0,
+              "why": "Lighter tanks mean less to lift, and that saving multiplies all the way down the rocket.",
+              "back": "mostly-fuel"
             }
           ],
           "cards": [
-            { "front": "Why does a rocket carry its own oxidiser?", "back": "Fuel needs oxygen to burn, and there is no air in space. So rockets carry liquid oxygen or another oxidiser on board." },
-            { "front": "What is specific impulse (Isp)?", "back": "A measure of engine efficiency, in seconds. Kerosene engines are around 300 seconds; hydrogen engines in vacuum reach about 450." },
-            { "front": "What is regenerative cooling?", "back": "Running cold propellant through channels in the engine walls to cool them before it is burned." }
-          ],
-          "prompt": "Which would you rather design: the simple, unstoppable solid motor or the complex, controllable liquid engine? Why?"
+            {
+              "front": "What is a cryogenic engine?",
+              "back": "A rocket engine that burns gases kept so cold that they are liquid, such as hydrogen and oxygen. India builds its own for its larger rockets."
+            },
+            {
+              "front": "What does a turbopump do?",
+              "back": "It spins at great speed to force huge amounts of fuel and oxygen into the engine every second."
+            }
+          ]
         },
         {
           "day": 5,
-          "title": "The rocket that comes back",
+          "id": "landing-again",
+          "title": "The booster that comes home",
+          "hook": "First, two minutes of very expensive explosions, set to cheerful music. Then the trick they were failing at, which changed everything.",
+          "takeaway": "For decades we threw rockets away after one flight. Landing the first stage and flying it again made launches cheaper and far more frequent. It took a lot of public failure.",
           "items": [
-            { "type": "video", "yt": "Qf5xElWwyQc", "title": "How SpaceX lands the Falcon 9: Grid Fins, Thrusters and Engines!", "by": "Everyday Astronaut", "mins": 7 },
-            { "type": "video", "yt": "ANv5UfZsvZQ", "title": "The Falcon has landed: recap of Falcon 9 launch and landing", "by": "SpaceX", "mins": 4 },
-            { "type": "video", "yt": "LmK18kPfMjA", "title": "The Real Reason SpaceX Developed The Falcon 9!", "by": "The Space Race", "mins": 18 },
-            { "type": "video", "yt": "7vE95eBX6M0", "title": "How SpaceX Reinvented The Rocket!", "by": "The Space Race", "mins": 21 }
+            {
+              "type": "video",
+              "yt": "bvim4rsNHkQ",
+              "title": "How Not to Land an Orbital Rocket Booster",
+              "by": "SpaceX",
+              "mins": 2,
+              "year": 2017
+            },
+            {
+              "type": "video",
+              "yt": "rpdX6kOXprM",
+              "title": "How Reusable Rockets Work",
+              "by": "The Space Race",
+              "mins": 15,
+              "year": 2025
+            }
           ],
           "recall": [
             {
-              "q": "Why did landing and reusing boosters change the space business so much?",
+              "q": "Why land a rocket and not just build another?",
               "options": [
-                "The expensive part of the rocket was no longer thrown into the ocean after one flight",
-                "Reused rockets are faster",
-                "It made launches quieter",
-                "Governments banned throwaway rockets"
-              ],
-              "answer": 0,
-              "why": "Before reuse, it was like flying a new airliner and scrapping it after every trip; reuse cut cost and raised launch rates."
-            },
-            {
-              "q": "What do the waffle-like grid fins on a returning Falcon 9 booster do?",
-              "options": [
-                "Generate electricity",
-                "Hold extra fuel",
-                "Steer the booster as it falls back through the atmosphere",
-                "Act as landing legs"
-              ],
-              "answer": 2,
-              "why": "Grid fins tilt in the airflow to guide the booster towards its landing pad or drone ship."
-            },
-            {
-              "q": "Landing a booster costs some performance. Why?",
-              "options": [
-                "Landing legs are made of gold",
-                "Reused engines are weaker",
-                "The booster must fly slower on the way up",
-                "It must keep fuel in reserve for the return burns, fuel that could otherwise have pushed the payload"
+                "Old rockets fly higher",
+                "The law demands it",
+                "It looks better on television",
+                "Rockets cost more than fuel"
               ],
               "answer": 3,
-              "why": "The rocket equation never sleeps: fuel saved for landing is fuel not spent on the mission, so reusable rockets carry a bit less."
-            }
-          ],
-          "cards": [
-            { "front": "When did an orbital-class booster first land upright after launch?", "back": "December 2015, when a SpaceX Falcon 9 first stage landed back at Cape Canaveral after launching satellites." },
-            { "front": "What is a boostback burn?", "back": "A burn that flips the falling booster and pushes it back towards the launch site or a drone ship landing zone." },
-            { "front": "Why is reuse such a big deal?", "back": "The first stage is the most expensive part of a rocket. Flying it many times spreads its cost over many launches." }
-          ],
-          "prompt": "Engineers long said landing an orbital rocket was not worth it. What made SpaceX willing to fail many times to try?"
-        },
-        {
-          "day": 6,
-          "title": "Starship, the edge of space and floating",
-          "items": [
-            { "type": "video", "yt": "y_ecCDqTSJs", "title": "Starship V3: Everything you need to know!", "by": "Everyday Astronaut", "mins": 16 },
-            { "type": "video", "yt": "eaFyTIsowqY", "title": "Starship Reached Space. What Now?", "by": "Real Engineering", "mins": 18 },
-            { "type": "video", "yt": "VraHUpKf2FQ", "title": "Where Does Space Begin? The Karman Line", "by": "YaleCourses (Marla Geha)", "mins": 5 },
-            { "type": "video", "yt": "iQOHRKKNNLQ", "title": "Why Are Astronauts Weightless?", "by": "Veritasium", "mins": 4 },
-            { "type": "video", "yt": "EkRRo5DN9lI", "title": "The Logistics of the International Space Station", "by": "Wendover Productions", "mins": 12 }
-          ],
-          "recall": [
-            {
-              "q": "Astronauts on the ISS float. What is the best explanation?",
-              "options": [
-                "There is no gravity in space",
-                "They and the station are falling together, so nothing pushes on them",
-                "The station spins to cancel gravity",
-                "Space is a vacuum, and vacuums cancel weight"
-              ],
-              "answer": 1,
-              "why": "Gravity at the ISS is still about 90 percent of what you feel on the ground; everyone is simply in free fall together."
+              "why": "Fuel is a small part of the bill. Throwing away the engines each time was the expensive habit."
             },
             {
-              "q": "What is special about SpaceX's Starship design?",
+              "q": "What does a booster have to save if it wants to land?",
               "options": [
-                "Both the booster and the ship are meant to be fully and rapidly reusable",
-                "It runs on solid fuel",
-                "It has no engines on the upper stage",
-                "It is built only for tourism"
+                "Some fuel for the way down",
+                "Its paint",
+                "A spare engine cover"
               ],
               "answer": 0,
-              "why": "Falcon 9 reuses its booster; Starship aims to reuse everything, the way airliners are reused, to slash the cost per kilogram."
+              "why": "It must slow down and land on its engines, so it cannot spend everything on the way up. That costs some payload."
             },
             {
-              "q": "The Kármán line at 100 kilometres is a widely used boundary of space. Why is any such line a bit arbitrary?",
+              "q": "Why is the upper stage much harder to bring back than the booster?",
               "options": [
-                "Space begins at the Moon",
-                "There is a glass dome at 100 kilometres",
-                "The atmosphere fades gradually; there is no sharp edge, so the line is a convention",
-                "The line moves every day with the tides"
+                "It is smaller, so it is harder to find",
+                "It comes back much faster",
+                "It carries no computer of its own"
               ],
-              "answer": 2,
-              "why": "Air thins out smoothly with height, so organisations pick a convenient number: 100 kilometres internationally, 50 miles for US astronaut wings."
+              "answer": 1,
+              "why": "A booster falls back from part-way. Anything in orbit is moving nearly eight kilometres a second and must lose all of it.",
+              "back": "falling-forever"
             }
           ],
           "cards": [
-            { "front": "What is the Kármán line?", "back": "A conventional boundary of space at 100 kilometres altitude, roughly where air is too thin for wings to give lift at sensible speeds." },
-            { "front": "Is there gravity on the ISS?", "back": "Yes, about 90 percent of surface gravity. Astronauts float because they are in continuous free fall: microgravity." },
-            { "front": "What is Starship?", "back": "SpaceX's giant two-stage rocket, the most powerful ever flown, designed so both stages can be caught or landed and flown again." }
-          ],
-          "prompt": "If launches became as cheap as airline flights, what would you build or study in orbit?"
-        },
-        { "day": 7, "title": "Catch-up: week 1", "catchup": true, "items": [] }
+            {
+              "front": "Why does reusing rockets matter?",
+              "back": "Most of the cost is in the machine, not the fuel. Fly it many times and each launch gets cheaper."
+            },
+            {
+              "front": "What is the price of landing a booster?",
+              "back": "It must keep fuel for the trip down and carry landing gear or fins, so it can lift a little less."
+            }
+          ]
+        }
       ]
     },
     {
       "week": 2,
-      "title": "The great journeys",
+      "title": "People and robots",
+      "about": "The Moon in 1969, a house in orbit, a landing on Mars, and India on the Moon.",
       "days": [
         {
-          "day": 8,
-          "title": "Sputnik, Gagarin and the race to the Moon",
+          "day": 6,
+          "id": "moon-in-pieces",
+          "title": "To the Moon, in pieces",
+          "hook": "A rocket as tall as a skyscraper left for the Moon. What came home would fit in your living room. Where did the rest go?",
+          "takeaway": "Apollo reached the Moon by shedding itself: each part did one job and was left behind. A small lander went down, met its mothership again in orbit, and only a capsule came home.",
           "items": [
-            { "type": "video", "yt": "g2WaJdflqT0", "title": "The Sputnik 1 Launch: The First Artificial Satellite", "by": "NBC News (Mach)", "mins": 2 },
-            { "type": "video", "yt": "KANuFlelQ5k", "title": "Yuri Gagarin: The first man in space", "by": "BBC News", "mins": 3 },
-            { "type": "video", "yt": "esi9K_JKs3k", "title": "The Real Reason The Soviets Lost The Space Race!", "by": "The Space Race", "mins": 24 },
-            { "type": "video", "yt": "OCjhCL2iqlQ", "title": "Apollo 11's journey to the moon, annotated", "by": "Vox", "mins": 5 },
-            { "type": "video", "yt": "KswUfPnTwvQ", "title": "The Saturn V's Direction Problem", "by": "Primal Space", "mins": 8 }
+            {
+              "type": "video",
+              "yt": "OCjhCL2iqlQ",
+              "title": "Apollo 11's journey to the moon, annotated",
+              "by": "Vox",
+              "mins": 5,
+              "year": 2018
+            },
+            {
+              "type": "video",
+              "yt": "ACAd_w3D-io",
+              "title": "The Apollo 11 Code Is Open Source (and it's hilarious)",
+              "by": "Better Stack",
+              "mins": 8,
+              "year": 2026
+            }
           ],
           "recall": [
             {
-              "q": "Why did a beeping metal ball called Sputnik frighten the United States in 1957?",
+              "q": "What was the clever idea behind the Apollo landings?",
               "options": [
-                "It carried a weapon",
-                "It jammed American television",
-                "It was spying with a camera",
-                "A rocket that could put it in orbit could also carry a warhead across the world"
+                "Land the whole rocket at once",
+                "Refuel on the Moon",
+                "Send only a small lander down",
+                "Fly without computers"
               ],
-              "answer": 3,
-              "why": "Sputnik showed Soviet rockets had intercontinental reach, which turned space into a Cold War contest."
+              "answer": 2,
+              "why": "The heavy ship with the fuel for home stayed in orbit around the Moon. Only a light lander went down and came back up."
             },
             {
-              "q": "Why did Apollo send a separate small lander down to the Moon instead of landing the whole spacecraft?",
+              "q": "The Apollo software was built to drop less important jobs when overloaded. Why was that wise?",
               "options": [
-                "Leaving the heavy command ship in lunar orbit saved a huge amount of fuel",
-                "The command ship was too tall to fit on the Moon",
-                "NASA wanted two crews to race",
-                "The lander was built first"
+                "It kept the landing tasks running",
+                "It made the screens brighter for the crew",
+                "It saved paper"
               ],
               "answer": 0,
-              "why": "Lunar orbit rendezvous meant only a light lander had to go down and come back up, so a single Saturn V could do the job."
+              "why": "During the first landing the computer did get overloaded. It kept doing the jobs that mattered, and the crew landed."
             },
             {
-              "q": "Which was a major reason the Soviet crewed Moon programme fell behind?",
+              "q": "Leaving parts behind on the way is the same trick as…",
               "options": [
-                "They had no rocket engineers",
-                "Their giant N1 rocket failed on all four launch attempts, amid split programmes and the loss of chief designer Korolev",
-                "They decided the Moon was not interesting",
-                "Their cosmonauts refused to fly"
+                "landing a booster",
+                "dropping empty stages",
+                "falling around the Earth"
               ],
               "answer": 1,
-              "why": "Rival design bureaus, thin funding and Korolev's death in 1966 left the N1 rushed, and it never flew successfully."
+              "why": "Never carry what you no longer need. Apollo took that rule all the way to the Moon.",
+              "back": "mostly-fuel"
             }
           ],
           "cards": [
-            { "front": "What was Sputnik 1?", "back": "The first artificial satellite, launched by the Soviet Union on 4 October 1957. It was a polished ball that broadcast simple radio beeps." },
-            { "front": "Who was the first human in space?", "back": "Yuri Gagarin, on 12 April 1961, aboard Vostok 1. He made one orbit of Earth in about 108 minutes." },
-            { "front": "What was lunar orbit rendezvous?", "back": "Apollo's plan: the command ship stayed in Moon orbit while a small lander went down and back, then the two docked." },
-            { "front": "What was Artemis II?", "back": "In April 2026 four astronauts flew around the Moon in NASA's Orion spacecraft, the first people to travel near the Moon since Apollo 17 in 1972." }
+            {
+              "front": "What was lunar orbit rendezvous?",
+              "back": "Apollo’s plan: the main ship waits in orbit around the Moon while a small lander goes down, comes back up and docks."
+            },
+            {
+              "front": "Why was the Apollo computer’s software special?",
+              "back": "It put jobs in order of importance, so when it was overloaded it could drop the minor ones and keep flying."
+            }
+          ]
+        },
+        {
+          "day": 7,
+          "id": "house-in-orbit",
+          "title": "A house that falls",
+          "hook": "There is a house up there with no up or down. People have lived in it without a break since the year 2000. Take the tour.",
+          "takeaway": "The International Space Station was built in orbit, piece by piece, by countries that did not always get on. It makes its own power, recycles its water, and is always falling.",
+          "items": [
+            {
+              "type": "video",
+              "yt": "oLrOnEmy_GA",
+              "title": "How does the International Space Station work?",
+              "by": "Jared Owen",
+              "mins": 9,
+              "year": 2018
+            }
           ],
-          "prompt": "Competition between rivals drove the space race. Is competition or cooperation better at producing great engineering?"
+          "recall": [
+            {
+              "q": "How did something so large get into space?",
+              "options": [
+                "On one giant rocket",
+                "It was made on the Moon",
+                "A balloon lifted it most of the way",
+                "In pieces, joined in orbit"
+              ],
+              "answer": 3,
+              "why": "No rocket could carry it whole. Dozens of flights brought the parts, and astronauts and robot arms put them together."
+            },
+            {
+              "q": "What are the huge wings on the station for?",
+              "options": [
+                "Lift, like on an aeroplane",
+                "Catching sunlight for power",
+                "Shade for the crew"
+              ],
+              "answer": 1,
+              "why": "They are solar panels. Batteries take over each time the station passes into the Earth’s shadow."
+            },
+            {
+              "q": "The station is only about 400 km up. Why does the crew float?",
+              "options": [
+                "There is no gravity at that height",
+                "The air inside pushes them up",
+                "They are falling too"
+              ],
+              "answer": 2,
+              "why": "Gravity is still close to its strength on the ground. The station and everyone in it fall together.",
+              "back": "falling-forever"
+            }
+          ],
+          "cards": [
+            {
+              "front": "How was the International Space Station built?",
+              "back": "In orbit, from parts brought up on dozens of flights and joined by astronauts and robot arms."
+            },
+            {
+              "front": "How does the station get electricity?",
+              "back": "Large solar panels turn to face the Sun and charge batteries for the dark part of every orbit."
+            }
+          ],
+          "prompt": "What would you miss most after a month up there?"
+        },
+        {
+          "day": 8,
+          "id": "seven-minutes",
+          "title": "Seven minutes of terror",
+          "hook": "Your robot is about to hit Mars at thousands of kilometres an hour. By the time you hear it has begun, it is already over.",
+          "takeaway": "Mars is so far away that nobody can steer a landing. The rover had to do it alone: heat shield, parachute, rockets, then a crane in the sky lowering it on ropes.",
+          "items": [
+            {
+              "type": "video",
+              "yt": "tH2tKigOPBU",
+              "title": "Perseverance Mars Rover Landing- Inside Story",
+              "by": "Mark Rober",
+              "mins": 16,
+              "year": 2021
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why could nobody on Earth steer the landing?",
+              "options": [
+                "Signals take too long",
+                "The rover had no radio on board",
+                "Mars blocks all radio signals",
+                "It was against the rules"
+              ],
+              "answer": 0,
+              "why": "Radio travels at the speed of light, and it still needs several minutes to cross. The rover has to decide for itself."
+            },
+            {
+              "q": "Why is Mars such an awkward place to land?",
+              "options": [
+                "It has no gravity to pull you in",
+                "Its air is very thin",
+                "Its surface is mostly liquid"
+              ],
+              "answer": 1,
+              "why": "There is enough air to burn you and too little for parachutes alone to stop you. So you need rockets too."
+            },
+            {
+              "q": "Why not land on the fuel alone, with no heat shield or parachute?",
+              "options": [
+                "Rockets do not work on Mars",
+                "The dust would put the engines out",
+                "Fuel is heavy to launch"
+              ],
+              "answer": 2,
+              "why": "Every kilogram of fuel must be carried from Earth, and that needs far more fuel at launch. Using the air is free.",
+              "back": "mostly-fuel"
+            }
+          ],
+          "cards": [
+            {
+              "front": "What are the “seven minutes of terror”?",
+              "back": "The time from touching the top of Mars’ air to standing on the ground. The craft does it all alone, because signals take longer than that to arrive."
+            },
+            {
+              "front": "What is a sky crane?",
+              "back": "A rocket-powered platform that hovers and lowers the rover to the ground on cables, then flies away."
+            }
+          ]
         },
         {
           "day": 9,
-          "title": "The computer that landed on the Moon",
+          "id": "india-on-the-moon",
+          "title": "India lands on the Moon",
+          "hook": "In 2019 India’s lander went silent just above the Moon. Four years later the whole country held its breath and watched a second try.",
+          "takeaway": "Chandrayaan-1 helped find water on the Moon, the second lander crashed, and the third landed near the south pole in 2023. India studied the failure, fixed it, and tried again.",
           "items": [
-            { "type": "video", "yt": "kYCZPXSVvOQ", "title": "NASA's first software engineer: Margaret Hamilton", "by": "TED-Ed", "mins": 5 },
-            { "type": "video", "yt": "b8S_T772H1c", "title": "Verbs, Nouns, and the Apollo Guidance Computer", "by": "The Vintage Space", "mins": 6 },
-            { "type": "video", "yt": "kGD0zEbiDPQ", "title": "Apollo 11's \"1202 Alarm\" Explained", "by": "The Vintage Space", "mins": 7 },
-            { "type": "video", "yt": "9iavKBdPo4U", "title": "Apollo Guidance Computer Part 24: the restored AGC does Moon landings in front of its creators", "by": "CuriousMarc", "mins": 29 },
-            { "type": "link", "url": "https://github.com/chrislgarry/Apollo-11", "title": "The original Apollo 11 guidance code, on GitHub (browse the comments)", "by": "Chris Garry and contributors", "mins": 8 }
-          ],
-          "recall": [
             {
-              "q": "How was the Apollo Guidance Computer's program stored?",
-              "options": [
-                "On a hard disk",
-                "On punched cards fed in during the flight",
-                "Woven into core rope memory, with wires threaded through or around tiny magnetic rings",
-                "Sent up by radio each day"
-              ],
-              "answer": 2,
-              "why": "Each wire passing through a core meant a 1 and around it a 0; the software was literally sewn into hardware."
-            },
-            {
-              "q": "Astronauts talked to the computer with pairs of numbers called verbs and nouns. What did they mean?",
-              "options": [
-                "The verb was the action, the noun was the data to act on",
-                "The verb was the astronaut's name, the noun the date",
-                "Both were passwords",
-                "They were error codes only"
-              ],
-              "answer": 0,
-              "why": "For example, a verb meaning display plus a noun meaning altitude told the computer to show altitude."
-            },
-            {
-              "q": "Why did the 1202 alarms during the Apollo 11 landing not end the mission?",
-              "options": [
-                "The astronauts switched the computer off",
-                "Mission Control rebooted it by radio",
-                "The alarms were fake",
-                "The software restarted and dropped its least important jobs, keeping the critical guidance running"
-              ],
-              "answer": 3,
-              "why": "Priority scheduling and restart protection meant overload caused a graceful shedding of work, not a crash."
+              "type": "video",
+              "yt": "Qv0YTtEcKVU",
+              "title": "Everything You Need To Know About India's Moon Missions",
+              "by": "The Space Race",
+              "mins": 14,
+              "year": 2024
             }
           ],
-          "cards": [
-            { "front": "Who was Margaret Hamilton?", "back": "The MIT engineer who led the team building Apollo's on-board flight software. She championed the term software engineering." },
-            { "front": "What was the AGC's memory?", "back": "About 2,048 words of erasable memory and 36,864 words of fixed core rope memory. Tiny, yet enough to land on the Moon." },
-            { "front": "What is priority scheduling?", "back": "Running the most important jobs first. When the AGC was overloaded, it shed low-priority work so guidance never stopped." }
-          ],
-          "prompt": "The AGC had less memory than a single photo on your phone. What does that tell you about the difference between hardware power and good software?"
-        },
-        {
-          "day": 10,
-          "title": "Voyager: still talking from interstellar space",
-          "items": [
-            { "type": "video", "yt": "uJpJ79AxrzI", "title": "Voyagers' Mission to the Outer Solar System (1977 Vintage Video)", "by": "NASA JPL", "mins": 5 },
-            { "type": "video", "yt": "wupToqz1e2g", "title": "Pale Blue Dot", "by": "Carl Sagan", "mins": 4 },
-            { "type": "video", "yt": "MGPM58S5Njg", "title": "NASA's Voyager 2 Enters Interstellar Space", "by": "NASA JPL", "mins": 3 },
-            { "type": "video", "yt": "0Ke0s62W4yY", "title": "How Far Away Is Voyager 1? One Light-Day, Explained", "by": "NASA JPL", "mins": 1 },
-            { "type": "video", "yt": "4aRr4bYiJFM", "title": "Why NASA's Deep Space Network Is The Most Important Part Of Any Space Probe", "by": "Scott Manley", "mins": 17 },
-            { "type": "video", "yt": "yCkM6XEsrRo", "title": "What If We Turned On Voyager 1's Camera?", "by": "Primal Space", "mins": 10 },
-            { "type": "link", "url": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/", "title": "Where are Voyager 1 and 2 now? (live distance counter)", "by": "NASA", "mins": 3 }
-          ],
           "recall": [
             {
-              "q": "How did the Voyagers visit so many giant planets with so little fuel?",
+              "q": "What made the 2023 landing a first?",
               "options": [
-                "They used nuclear rockets",
-                "A rare lining up of the outer planets let each flyby bend and speed up the spacecraft towards the next",
-                "They were refuelled by the Space Shuttle",
-                "They used solar sails"
+                "The first robot on the Moon",
+                "The first landing near the south pole",
+                "The first mission from Asia",
+                "The first landing in the dark"
               ],
               "answer": 1,
-              "why": "Gravity assists, made possible by a once-in-about-175-years alignment, turned each planet into a free slingshot."
+              "why": "India was the fourth country to land softly on the Moon, and the first to do it so far south."
             },
             {
-              "q": "How can we still hear a spacecraft whose radio is about as powerful as a fridge light bulb?",
+              "q": "Why does everybody want to go to the south pole?",
               "options": [
-                "Its signal is boosted by relay satellites along the way",
-                "It sends signals only once a year",
-                "Giant dish antennas on Earth collect the faint signal, and error-correcting codes recover the data",
-                "It uses lasers instead of radio"
+                "It is the warmest spot",
+                "It is the closest part to the Earth",
+                "Its dark craters seem to hold ice"
               ],
               "answer": 2,
-              "why": "The Deep Space Network's huge dishes in California, Spain and Australia, plus clever coding, pull bits out of an incredibly weak signal."
+              "why": "Some craters there never see the Sun. Ice could one day be water to drink, air to breathe and fuel to burn."
             },
             {
-              "q": "What did Carl Sagan want people to feel from the Pale Blue Dot photo?",
+              "q": "Why can ice be turned into rocket fuel?",
               "options": [
-                "That Earth is tiny and fragile, so we should take better care of it and each other",
-                "That space is empty and boring",
-                "That Voyager's camera was broken",
-                "That Earth is the centre of the universe"
+                "Water splits into hydrogen and oxygen",
+                "Ice burns when it is cold enough",
+                "Ice is lighter than petrol"
               ],
               "answer": 0,
-              "why": "From about 6 billion kilometres away, all of human history fits in a speck less than a pixel wide."
+              "why": "Those are the same two gases a cryogenic engine burns. Making fuel up there means not lifting it from here.",
+              "back": "ice-and-fire"
             }
           ],
           "cards": [
-            { "front": "When did the Voyagers launch, and where are they now?", "back": "Both launched in 1977. Voyager 1 entered interstellar space in 2012 and Voyager 2 in 2018; both are still sending data." },
-            { "front": "What is a gravity assist?", "back": "Flying close to a planet to borrow some of its orbital motion, bending your path and changing your speed without fuel." },
-            { "front": "What is the Deep Space Network?", "back": "NASA's three giant antenna sites, in California, Spain and Australia, spaced so one can always see any deep-space probe." }
-          ],
-          "prompt": "Voyager's engineers have patched its software from billions of kilometres away. What would it take for code you write to still run in 50 years?"
-        },
-        {
-          "day": 11,
-          "title": "Hubble and Webb: time machines in orbit",
-          "items": [
-            { "type": "video", "yt": "mu2K7BXhACE", "title": "NASA's $50 Million Hubble Mistake", "by": "Primal Space", "mins": 8 },
-            { "type": "video", "yt": "aICaAEXDJQQ", "title": "The Insane Engineering of James Webb Telescope", "by": "Real Engineering", "mins": 31 },
-            { "type": "video", "yt": "OhtTX51qPYk", "title": "How James Webb Changed Astronomy", "by": "Primal Space", "mins": 9 }
-          ],
-          "recall": [
             {
-              "q": "Hubble's first pictures were blurry. What was wrong?",
-              "options": [
-                "Its camera was out of focus because of a software bug",
-                "Dust had covered the lens",
-                "It was pointed at the wrong stars",
-                "Its main mirror had been ground to slightly the wrong shape"
-              ],
-              "answer": 3,
-              "why": "The edge was too flat by about 2.2 micrometres, a fiftieth of the thickness of a sheet of paper; astronauts installed corrective optics in 1993, like glasses for a telescope."
+              "front": "What did Chandrayaan-3 achieve?",
+              "back": "In August 2023 it made India the fourth country to land softly on the Moon, and the first near the south pole."
             },
             {
-              "q": "Why does the James Webb Space Telescope look mainly in infrared light?",
-              "options": [
-                "Light from the most distant galaxies has been stretched into infrared by the expansion of the universe",
-                "Infrared cameras are cheaper",
-                "Visible light does not reach space",
-                "Infrared lets it see through planets"
-              ],
-              "answer": 0,
-              "why": "Infrared also slips through dust clouds where stars and planets form, revealing what visible light hides."
-            },
-            {
-              "q": "Why does Webb need a giant sunshield and a home far from Earth?",
-              "options": [
-                "To hide from space debris",
-                "To stay in contact with the Moon",
-                "Its infrared detectors must be kept extremely cold, so it shades itself from the Sun, Earth and Moon",
-                "To avoid being seen by other countries"
-              ],
-              "answer": 2,
-              "why": "Warm objects glow in infrared; a hot telescope would blind itself, so Webb parks about 1.5 million kilometres away behind a tennis-court-sized shield."
+              "front": "Why is ice on the Moon exciting?",
+              "back": "It could give drinking water, oxygen, and hydrogen and oxygen for rocket fuel, without lifting them from Earth."
             }
           ],
-          "cards": [
-            { "front": "Why is looking far away like looking back in time?", "back": "Light takes time to travel. Light from a galaxy billions of light-years away left it billions of years ago." },
-            { "front": "How was Hubble's mirror fixed?", "back": "In 1993 Space Shuttle astronauts installed corrective optics that cancelled out the flaw, like giving the telescope glasses." },
-            { "front": "Where is the James Webb Space Telescope?", "back": "Near the second Lagrange point (L2), about 1.5 million kilometres from Earth, on the side away from the Sun." }
-          ],
-          "prompt": "Webb had hundreds of single points of failure during its unfolding in space. How would you test something that can only be tested once for real?"
-        },
-        {
-          "day": 12,
-          "title": "Robots on Mars and a helicopter",
-          "items": [
-            { "type": "video", "yt": "Ki_Af_o9Q9s", "title": "7 Minutes of Terror: The Challenges of Getting to Mars", "by": "NASA JPL", "mins": 5 },
-            { "type": "video", "yt": "yqqaW8DCc-I", "title": "The Insane Engineering of the Perseverance Rover", "by": "Real Engineering", "mins": 20 },
-            { "type": "video", "yt": "GhsZUZmJvaM", "title": "Mars Helicopter (before it went to Mars)", "by": "Veritasium", "mins": 16 },
-            { "type": "video", "yt": "wMnOo2zcjXA", "title": "First Video of NASA's Ingenuity Mars Helicopter in Flight", "by": "NASA JPL", "mins": 1 },
-            { "type": "video", "yt": "qMbHE_VXI-8", "title": "Legacy of NASA's Ingenuity Mars Helicopter", "by": "NASA JPL", "mins": 2 }
-          ],
-          "recall": [
-            {
-              "q": "Why must a Mars landing be fully automatic?",
-              "options": [
-                "Astronauts are not allowed to drive rovers",
-                "Radio signals take several minutes each way, so the whole landing is over before Earth even hears it began",
-                "Mars has no radio waves",
-                "The rover's camera cannot see during landing"
-              ],
-              "answer": 1,
-              "why": "With a one-way delay of roughly 3 to 22 minutes, depending on where the planets are, controllers can only watch a recording of what already happened."
-            },
-            {
-              "q": "Why was flying a helicopter on Mars so hard?",
-              "options": [
-                "Mars has stronger gravity than Earth",
-                "Mars has no wind",
-                "The air is about one percent as thick as Earth's, so the blades must be light and spin very fast",
-                "Helicopters need oxygen to fly"
-              ],
-              "answer": 2,
-              "why": "Thin air gives little to push against; Ingenuity's rotors spun at around 2,400 revolutions per minute to get lift."
-            },
-            {
-              "q": "Ingenuity was planned as a five-flight technology test. What actually happened?",
-              "options": [
-                "It flew 72 times over nearly three years before a damaged rotor ended its mission",
-                "It never left the ground",
-                "It crashed on its first flight",
-                "It flew back to Earth"
-              ],
-              "answer": 0,
-              "why": "Its success turned it into a scout for Perseverance and proved that powered flight on another world works."
-            }
-          ],
-          "cards": [
-            { "front": "What were the 7 minutes of terror?", "back": "The fully automatic entry, descent and landing of Curiosity (2012), from the top of Mars's atmosphere to touchdown by sky crane." },
-            { "front": "What was Ingenuity's big first?", "back": "On 19 April 2021 it made the first powered, controlled flight on another planet, at Mars's Jezero Crater." },
-            { "front": "Why do Mars rovers drive themselves?", "back": "Light-speed delays make joystick driving impossible. Rovers use cameras and on-board software to pick safe paths." }
-          ],
-          "prompt": "A Mars rover must make decisions with no human to ask. Where in software you know does a program have to act on its own?"
-        },
-        {
-          "day": 13,
-          "title": "ISRO: from a fishing village to the Moon's south pole",
-          "items": [
-            { "type": "video", "yt": "mI16AMPQna8", "title": "How India Developed World Class Rockets From Humble Beginnings", "by": "Scott Manley", "mins": 17 },
-            { "type": "video", "yt": "smRSEUT8yX0", "title": "Mangalyaan: How The Impossible Came True", "by": "National Geographic India", "mins": 3 },
-            { "type": "video", "yt": "dim8elzo5vE", "title": "India's Chandrayaan-3 makes historic moon landing", "by": "Guardian News", "mins": 2 },
-            { "type": "video", "yt": "NitxnjD1I_s", "title": "Neil deGrasse Tyson talks India landing on the moon's south pole", "by": "TODAY", "mins": 3 },
-            { "type": "video", "yt": "9nvQdcoQkMk", "title": "Aditya-L1: India's Solar Mission Explained (3D Animation)", "by": "Professor Of How", "mins": 9 },
-            { "type": "video", "yt": "scVBrnTde5M", "title": "Gaganyaan TV-D1 Mission: crew escape test flight", "by": "ISRO Official", "mins": 7 },
-            { "type": "link", "url": "https://www.isro.gov.in/Chandrayaan3_Details.html", "title": "Chandrayaan-3 mission details", "by": "ISRO", "mins": 5 }
-          ],
-          "recall": [
-            {
-              "q": "What made Mangalyaan, India's Mars Orbiter Mission, stand out worldwide?",
-              "options": [
-                "It landed a rover on Mars",
-                "It carried astronauts",
-                "India reached Mars orbit on its first attempt, the first Asian nation to get there, at a famously low cost",
-                "It was launched by a foreign rocket"
-              ],
-              "answer": 2,
-              "why": "Launched on a PSLV in 2013, it entered Mars orbit in September 2014, a first-try success few space agencies have managed."
-            },
-            {
-              "q": "Why was Chandrayaan-3's landing site near the Moon's south pole important?",
-              "options": [
-                "It is the warmest part of the Moon",
-                "Permanently shadowed craters there may hold water ice, valuable for science and future explorers",
-                "It faces Earth all the time, so radio is easier",
-                "Nobody had seen it from orbit before"
-              ],
-              "answer": 1,
-              "why": "Ice could one day give drinking water, oxygen and even rocket fuel; India was first to land a craft so close to that region."
-            },
-            {
-              "q": "Why does Aditya-L1 sit near the L1 point rather than in orbit around Earth?",
-              "options": [
-                "From L1, about 1.5 million kilometres sunward, it can watch the Sun nonstop without Earth or eclipses getting in the way",
-                "L1 is closer to the Sun than Mercury",
-                "L1 is the only place radios work",
-                "Earth orbit was full"
-              ],
-              "answer": 0,
-              "why": "At a Lagrange point the pulls of Sun and Earth balance with the orbit, so a spacecraft can hover in a steady spot relative to both."
-            }
-          ],
-          "cards": [
-            { "front": "What did Chandrayaan-3 achieve?", "back": "On 23 August 2023 its Vikram lander touched down near the lunar south pole, making India the fourth nation to soft-land on the Moon and the first near the south pole." },
-            { "front": "Who founded India's space programme?", "back": "Vikram Sarabhai, whose vision led to the first sounding rocket launch from Thumba in 1963 and to ISRO in 1969." },
-            { "front": "What is Gaganyaan?", "back": "ISRO's human spaceflight programme. A 2023 test proved the crew escape system; uncrewed orbital test flights come before Indian astronauts fly on it." }
-          ],
-          "prompt": "ISRO often succeeds on tight budgets. What habits or constraints do you think make frugal engineering work?"
-        },
-        { "day": 14, "title": "Catch-up: week 2", "catchup": true, "items": [] }
+          "prompt": "Have you ever failed at something, fixed it and tried again? What changed?"
+        }
       ]
     },
     {
       "week": 3,
-      "title": "The new space economy",
+      "title": "Looking out",
+      "about": "The farthest thing we ever made, a golden mirror, and an awkward silence.",
       "days": [
         {
-          "day": 15,
-          "title": "Satellites and Starlink",
+          "day": 10,
+          "id": "voyager",
+          "title": "The farthest thing we made",
+          "hook": "It left in 1977 with less computing power than a car key. It is now so far away that hello takes about a day to arrive.",
+          "takeaway": "The Voyagers used the pull of the giant planets to swing outwards, and they still whisper back. We hear them with giant dishes, very patient listening, and engineers who keep fixing old code.",
           "items": [
-            { "type": "video", "yt": "tI8OqpkOVzs", "title": "Geosynchronous Orbits are WEIRD", "by": "minutephysics", "mins": 5 },
-            { "type": "video", "yt": "giQ8xEWjnBs", "title": "Why SpaceX is Making Starlink", "by": "Real Engineering", "mins": 16 },
-            { "type": "video", "yt": "qs2QcycggWU", "title": "How does Starlink Satellite Internet Work?", "by": "Branch Education", "mins": 28 }
+            {
+              "type": "video",
+              "yt": "EyQcb_yPw9A",
+              "title": "How Are We Still In Contact With Voyager?",
+              "by": "AstroKobi",
+              "mins": 15,
+              "year": 2026
+            }
           ],
           "recall": [
             {
-              "q": "Why does internet from low-orbit satellites like Starlink feel faster to use than old geostationary satellite internet?",
+              "q": "How can we hear such a faint signal?",
               "options": [
-                "Low satellites use a different kind of light",
-                "Signals travel a few hundred kilometres instead of about 36,000, so the delay is far shorter",
-                "Geostationary satellites are switched off at night",
-                "Low satellites are bigger"
+                "Voyager gets louder each year",
+                "Another satellite repeats it",
+                "Huge, very sensitive dishes",
+                "Sound travels very well through space"
+              ],
+              "answer": 2,
+              "why": "The signal is unbelievably weak by the time it gets here. Big, very cold, very sensitive receivers pull it out of the noise."
+            },
+            {
+              "q": "Why will the Voyagers go quiet one day?",
+              "options": [
+                "They will hit a star",
+                "Their power is slowly running out",
+                "Their radios will be switched off by law"
               ],
               "answer": 1,
-              "why": "Distance means delay: a round trip to geostationary orbit adds about half a second, which ruins video calls and games."
+              "why": "They run on the heat of decaying plutonium, which fades a little each year. Instruments are being switched off to save power."
             },
             {
-              "q": "Why does a low-orbit internet service need thousands of satellites?",
+              "q": "How long would a question and its answer take between Earth and Voyager 1?",
               "options": [
-                "Each one is low and fast, so it is overhead for only a few minutes; many are needed so one is always in view",
-                "Each satellite serves only one customer",
-                "Satellites break after one day",
-                "To make the night sky brighter"
+                "About two days",
+                "About two minutes",
+                "About two years"
               ],
               "answer": 0,
-              "why": "Low orbits trade small coverage per satellite for low delay, so you need a whole moving swarm, a constellation."
-            },
-            {
-              "q": "What is one serious concern astronomers and safety experts raise about mega-constellations?",
-              "options": [
-                "They slow down Earth's rotation",
-                "They block GPS for everyone",
-                "They make the Moon dimmer",
-                "They streak telescope images and crowd orbits, raising the risk of collisions"
-              ],
-              "answer": 3,
-              "why": "Thousands of bright, moving satellites affect observations and add traffic to already busy low orbits."
+              "why": "Roughly a day each way, at the speed of light. The rover on Mars had a delay of minutes. This is another scale altogether.",
+              "back": "seven-minutes"
             }
           ],
           "cards": [
-            { "front": "What is a satellite constellation?", "back": "A coordinated group of satellites working together, like GPS or Starlink, so that coverage never drops." },
-            { "front": "LEO vs GEO in one line?", "back": "Low Earth orbit is a few hundred kilometres up and fast; geostationary orbit is about 35,786 kilometres up and appears fixed in the sky." },
-            { "front": "How do Starlink satellites pass data between each other?", "back": "Newer ones carry laser links, so data can hop between satellites before coming down to a ground station." }
+            {
+              "front": "What is a gravity assist?",
+              "back": "Flying close behind a moving planet so that its pull flings you onwards, gaining speed without burning fuel."
+            },
+            {
+              "front": "What powers the Voyagers?",
+              "back": "The heat from decaying plutonium, turned into electricity. Sunlight is far too weak out there."
+            }
           ],
-          "prompt": "Satellite internet can reach remote villages and ships at sea. Who in India would benefit most, and what would it change?"
+          "prompt": "A golden record is on board. What would you have put on it?"
+        },
+        {
+          "day": 11,
+          "id": "golden-mirror",
+          "title": "The mirror that looks back",
+          "hook": "A telescope the size of a tennis court, folded up like paper, unfolding far beyond the Moon where nobody could come and fix it.",
+          "takeaway": "Light takes time to travel, so looking far away is looking into the past. Webb sees heat, not ordinary light, which is why it is huge, gold, shaded and very cold.",
+          "items": [
+            {
+              "type": "video",
+              "yt": "csIry_3pbDU",
+              "title": "How does a Space Telescope work? (Hubble and Webb)",
+              "by": "Jared Owen",
+              "mins": 20,
+              "year": 2024
+            }
+          ],
+          "recall": [
+            {
+              "q": "How does a telescope see the past?",
+              "options": [
+                "The light left long ago",
+                "It plays old recordings",
+                "It travels backwards",
+                "It guesses with a computer"
+              ],
+              "answer": 0,
+              "why": "We see a galaxy as it was when its light set out. For the farthest ones, that was over 13 billion years ago."
+            },
+            {
+              "q": "Why does Webb hide behind a giant sunshield?",
+              "options": [
+                "To keep dust off its golden mirror",
+                "To hide it from other countries",
+                "To stay very cold"
+              ],
+              "answer": 2,
+              "why": "Webb looks for infrared, which is what warm things give off. A warm telescope would blind itself."
+            },
+            {
+              "q": "Why was Webb folded up for launch?",
+              "options": [
+                "To keep its design secret until launch",
+                "It had to fit in a rocket",
+                "It works better folded"
+              ],
+              "answer": 1,
+              "why": "Whatever goes to space has to fit on a rocket. The space station came in pieces, and Webb came folded.",
+              "back": "house-in-orbit"
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why do telescopes go to space?",
+              "back": "Air blurs the view and blocks some kinds of light. Above it, the picture is sharp and complete."
+            },
+            {
+              "front": "Why is Webb built for infrared?",
+              "back": "Light from the first galaxies has been stretched on its way here, until it is infrared. Infrared also passes through dust."
+            }
+          ]
+        },
+        {
+          "day": 12,
+          "id": "where-is-everybody",
+          "title": "Where is everybody?",
+          "hook": "There are more planets than stars. Many are old enough for life to have come and gone. So why is it so quiet?",
+          "takeaway": "We find distant planets by watching stars wobble and dim. There are so many that life elsewhere seems likely, yet we have seen no sign of it. Nobody knows why.",
+          "items": [
+            {
+              "type": "video",
+              "yt": "STsI6IbPbGQ",
+              "title": "How to find a planet you can't see",
+              "by": "Vox",
+              "mins": 11,
+              "year": 2022
+            },
+            {
+              "type": "video",
+              "yt": "1fQkVqno-uI",
+              "title": "The Fermi Paradox II - Solutions and Ideas - Where Are All The Aliens?",
+              "by": "Kurzgesagt",
+              "mins": 6,
+              "year": 2015
+            }
+          ],
+          "recall": [
+            {
+              "q": "How do we usually find planets around other stars?",
+              "options": [
+                "We visit them",
+                "We photograph their cities",
+                "We listen for their engines",
+                "We see the star dim or wobble"
+              ],
+              "answer": 3,
+              "why": "A planet passing in front blocks a little light, and its pull makes the star move slightly. The star gives the planet away."
+            },
+            {
+              "q": "What is the Fermi paradox?",
+              "options": [
+                "Aliens should be likely, yet we see none",
+                "Stars are both hot and cold",
+                "Light is faster than itself"
+              ],
+              "answer": 0,
+              "why": "With so many stars and so much time, somebody should be noticeable. So far, nobody is."
+            },
+            {
+              "q": "Why is a planet next to its star so hard to see directly?",
+              "options": [
+                "It is always hidden behind the star",
+                "The star’s glare drowns it",
+                "Planets give no colour at all"
+              ],
+              "answer": 1,
+              "why": "Think back to the scale model: tiny specks, enormous distances. Now add a searchlight beside the speck.",
+              "back": "how-empty"
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is the transit method?",
+              "back": "Watching a star for tiny, regular dips in brightness as a planet passes in front of it."
+            },
+            {
+              "front": "What is the Great Filter?",
+              "back": "The idea that some step between dead rock and star-travelling life is almost impossible to pass. We may be past it, or it may lie ahead."
+            }
+          ],
+          "prompt": "Which answer to the great silence do you find most convincing?"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "The busy sky",
+      "about": "What is above your head right now: maps, internet, rubbish, and the odd rock.",
+      "days": [
+        {
+          "day": 13,
+          "id": "blue-dot",
+          "title": "How your phone knows",
+          "hook": "Your phone finds you by listening to clocks in space. Ignore Einstein, and by tomorrow your food delivery would be in the wrong town.",
+          "takeaway": "GPS satellites shout the time. Your phone compares how late each signal arrives, works out the distances, and finds the one spot that fits. It only works because the clocks are corrected for relativity.",
+          "items": [
+            {
+              "type": "video",
+              "yt": "8eTlI19_57g",
+              "title": "GPS, How does it work?",
+              "by": "Sabin Civil Engineering",
+              "mins": 7,
+              "year": 2019
+            },
+            {
+              "type": "video",
+              "yt": "tI8OqpkOVzs",
+              "title": "Geosynchronous Orbits are WEIRD",
+              "by": "minutephysics",
+              "mins": 5,
+              "year": 2022
+            }
+          ],
+          "recall": [
+            {
+              "q": "What does a GPS satellite send your phone?",
+              "options": [
+                "A photo of your street",
+                "The time and its position",
+                "The address you are standing at",
+                "A map"
+              ],
+              "answer": 1,
+              "why": "Your phone does the rest: how late the signal is tells it how far away that satellite is."
+            },
+            {
+              "q": "Why does it take at least four satellites?",
+              "options": [
+                "One corrects your phone’s clock",
+                "You need one for each compass direction",
+                "Extra ones help when it rains"
+              ],
+              "answer": 0,
+              "why": "A phone has no atomic clock. The extra satellite lets it work out its own timing error."
+            },
+            {
+              "q": "A TV satellite seems to hang still over one spot. How?",
+              "options": [
+                "Its engines hold it in place all day",
+                "It is too far out to be in orbit",
+                "Its orbit takes one day"
+              ],
+              "answer": 2,
+              "why": "Far out, orbits are slower. At about 36,000 km one lap takes a day, so it keeps pace with the turning Earth.",
+              "back": "falling-forever"
+            }
+          ],
+          "cards": [
+            {
+              "front": "How does GPS find you?",
+              "back": "Your phone times signals from several satellites, turns the delays into distances, and finds the one point that fits them all."
+            },
+            {
+              "front": "Why does GPS need relativity?",
+              "back": "Clocks in orbit tick at a slightly different rate from clocks on the ground. Uncorrected, positions would drift by around ten kilometres a day."
+            }
+          ]
+        },
+        {
+          "day": 14,
+          "id": "internet-overhead",
+          "title": "Internet from the sky",
+          "hook": "That moving line of lights in the night sky is a broadband company. How do you aim at something that crosses the sky in minutes?",
+          "takeaway": "Satellites close to Earth give fast replies but race past, so you need thousands of them handing you from one to the next. Cheap, reusable rockets are what made that possible.",
+          "items": [
+            {
+              "type": "video",
+              "yt": "DW-aL_MiUz4",
+              "title": "How Starlink Actually Works",
+              "by": "The Space Race",
+              "mins": 19,
+              "year": 2026
+            }
+          ],
+          "recall": [
+            {
+              "q": "Why are Starlink satellites kept so low?",
+              "options": [
+                "To be easier to repair",
+                "To be seen at night",
+                "So signals make a shorter trip",
+                "Because rockets cannot go higher"
+              ],
+              "answer": 2,
+              "why": "Old internet satellites sat 36,000 km up, and every click had to go there and back. Low ones feel almost like a cable."
+            },
+            {
+              "q": "What is the price of flying low?",
+              "options": [
+                "You need thousands of them",
+                "They cannot get power from sunlight",
+                "They work only over the sea"
+              ],
+              "answer": 0,
+              "why": "From low down you can see only a small patch of ground, and only for a few minutes."
+            },
+            {
+              "q": "Which earlier idea made launching thousands of satellites affordable?",
+              "options": [
+                "Landers lowered from a sky crane",
+                "Boosters that fly again",
+                "Dropping empty stages on the way"
+              ],
+              "answer": 1,
+              "why": "When the same booster flies again and again, sending up a new batch every few days becomes possible.",
+              "back": "landing-again"
+            }
+          ],
+          "cards": [
+            {
+              "front": "Why does low orbit make for better internet?",
+              "back": "The signal has far less distance to cover, so replies come back quickly."
+            },
+            {
+              "front": "How does a flat dish follow a moving satellite?",
+              "back": "It steers its beam electronically, by timing many small antennas, with no moving parts."
+            }
+          ]
+        },
+        {
+          "day": 15,
+          "id": "orbit-of-rubbish",
+          "title": "The rubbish above us",
+          "hook": "A loose screw, in orbit, hits like a grenade. There are a great many loose screws up there.",
+          "takeaway": "At orbital speed even a fleck of paint can do damage. Each crash makes more pieces, which can cause more crashes. We could clean up, but it is hard and nobody owns the job.",
+          "items": [
+            {
+              "type": "video",
+              "yt": "yS1ibDImAYU",
+              "title": "End of Space - Creating a Prison for Humanity",
+              "by": "Kurzgesagt",
+              "mins": 8,
+              "year": 2018
+            },
+            {
+              "type": "video",
+              "yt": "VQKpMmBDtZo",
+              "title": "How giant lasers could get rid of space trash",
+              "by": "Vox",
+              "mins": 10,
+              "year": 2024
+            }
+          ],
+          "recall": [
+            {
+              "q": "What is the great fear about space junk?",
+              "options": [
+                "It blocks the sunlight",
+                "It falls on cities daily",
+                "It changes the tides",
+                "Crashes that set off more crashes"
+              ],
+              "answer": 3,
+              "why": "A chain reaction could fill useful orbits with fragments for a very long time. It is called the Kessler syndrome."
+            },
+            {
+              "q": "How do most clean-up ideas work?",
+              "options": [
+                "They push the junk away towards the Sun",
+                "They slow it so it burns up",
+                "They paint it so it can be seen"
+              ],
+              "answer": 1,
+              "why": "Take away some speed and it drops into the air. The atmosphere does the rest."
+            },
+            {
+              "q": "Why is even a tiny fragment dangerous?",
+              "options": [
+                "It moves at several kilometres a second",
+                "It is radioactive",
+                "It is very cold"
+              ],
+              "answer": 0,
+              "why": "Everything in orbit has that enormous sideways speed. In a crash, all of it turns into damage.",
+              "back": "falling-forever"
+            }
+          ],
+          "cards": [
+            {
+              "front": "What is the Kessler syndrome?",
+              "back": "A runaway chain: collisions make fragments, fragments cause more collisions, until some orbits are too dangerous to use."
+            },
+            {
+              "front": "How do you remove space junk?",
+              "back": "Mostly by slowing it down, so that it drops into the atmosphere and burns up."
+            }
+          ]
         },
         {
           "day": 16,
-          "title": "GPS: Einstein in your pocket",
+          "id": "nudge-an-asteroid",
+          "title": "We hit an asteroid",
+          "hook": "In 2022 people changed the path of an object in space, on purpose, for the first time. The method was simple: crash into it.",
+          "takeaway": "A small push, early enough, turns a hit into a miss. The DART mission proved it by ramming a harmless asteroid and measurably changing its path. Finding dangerous ones early is the real job.",
           "items": [
-            { "type": "video", "yt": "p2BxAu6WZI8", "title": "How an atomic clock works, and its use in GPS", "by": "engineerguy", "mins": 5 },
-            { "type": "video", "yt": "ky4RgRvVDoA", "title": "GPS, relativity, and nuclear detection", "by": "minutephysics", "mins": 2 },
-            { "type": "video", "yt": "ozAPGnr-934", "title": "Why The US Military Made GPS Free-To-Use", "by": "Real Engineering", "mins": 8 },
-            { "type": "link", "url": "https://ciechanow.ski/gps/", "title": "GPS: an interactive explainer (play with every diagram)", "by": "Bartosz Ciechanowski", "mins": 30 }
-          ],
-          "recall": [
             {
-              "q": "How does your phone work out where it is from GPS satellites?",
-              "options": [
-                "The satellites take a photo of you",
-                "Your phone sends its location up to the satellites",
-                "It measures how long timed signals from several satellites took to arrive, and solves for the one place that fits",
-                "It asks the nearest mobile tower"
-              ],
-              "answer": 2,
-              "why": "Each satellite broadcasts the exact time; travel time times light speed gives distance, and four satellites pin down position and clock error."
-            },
-            {
-              "q": "Why do GPS engineers have to account for Einstein's relativity?",
-              "options": [
-                "Satellite clocks tick at a slightly different rate from clocks on the ground, and tiny time errors become big distance errors",
-                "Relativity makes satellites heavier",
-                "Light moves slower in space",
-                "It is a legal requirement"
-              ],
-              "answer": 0,
-              "why": "Net of both effects, satellite clocks run fast by about 38 microseconds a day; uncorrected, positions would drift by kilometres a day."
-            },
-            {
-              "q": "Why does a receiver need a fourth satellite, not just three?",
-              "options": [
-                "One satellite is always broken",
-                "The fourth tells you the weather",
-                "Three satellites give only height",
-                "Your phone's cheap clock is not exact, so the fourth measurement lets it solve for its own clock error too"
-              ],
-              "answer": 3,
-              "why": "Four unknowns, three for position and one for time, need four measurements."
+              "type": "video",
+              "yt": "dLirH3PPrXQ",
+              "title": "The Insane Engineering of the DART Mission",
+              "by": "Real Engineering",
+              "mins": 13,
+              "year": 2022
             }
           ],
-          "cards": [
-            { "front": "Why do GPS satellites carry atomic clocks?", "back": "Light travels about 30 centimetres in a billionth of a second, so positioning needs extraordinarily precise time." },
-            { "front": "How much do relativity effects shift GPS clocks?", "back": "About 38 microseconds a day: faster from weaker gravity, slightly slower from orbital speed. Engineers correct for it." },
-            { "front": "What is NavIC?", "back": "India's own regional satellite navigation system, run by ISRO, covering India and the region around it." }
-          ],
-          "prompt": "GPS was built for the military and is now part of food delivery, banking and farming. What would break first in your day if it stopped?"
-        },
-        {
-          "day": 17,
-          "title": "Space junk and the Kessler syndrome",
-          "items": [
-            { "type": "video", "yt": "yIsPbysinKw", "title": "Space Debris: Is it a Crisis?", "by": "European Space Agency, ESA", "mins": 8 },
-            { "type": "video", "yt": "yS1ibDImAYU", "title": "End of Space: Creating a Prison for Humanity", "by": "Kurzgesagt", "mins": 8 },
-            { "type": "video", "yt": "H0jLiGAGtyg", "title": "Neil deGrasse Tyson Explains Kessler Syndrome", "by": "StarTalk", "mins": 11 },
-            { "type": "video", "yt": "V0DmliiUFHk", "title": "The Increasing Reality of War in Space", "by": "Wendover Productions", "mins": 29 }
-          ],
           "recall": [
             {
-              "q": "Why is even a small paint fleck dangerous in orbit?",
+              "q": "How did DART change the asteroid’s path?",
               "options": [
-                "It is radioactive",
-                "It moves at several kilometres per second, so it hits with the energy of something much bigger",
-                "It sticks to solar panels like glue",
-                "It blocks radio signals"
+                "It blew it to pieces",
+                "It crashed into it",
+                "It towed it with a rope",
+                "It painted one side white"
               ],
               "answer": 1,
-              "why": "At orbital speeds, energy grows with the square of speed, so tiny debris can chip windows and puncture equipment."
+              "why": "No explosives at all. A small, very fast spacecraft hit it and shifted its orbit."
             },
             {
-              "q": "What is the Kessler syndrome?",
+              "q": "Why is early warning worth so much?",
               "options": [
-                "A chain reaction where collisions create debris that causes more collisions, until an orbit becomes unusable",
-                "A sickness astronauts get from floating",
-                "When a satellite's software crashes",
-                "When too many rockets launch on one day"
+                "A small nudge has years to add up",
+                "Asteroids are softer when young",
+                "Rockets are cheaper in advance"
               ],
               "answer": 0,
-              "why": "Proposed by NASA scientist Donald Kessler in 1978, it is the nightmare of a self-sustaining debris cascade."
+              "why": "Change the speed very slightly and, years later, it arrives where the Earth is not."
             },
             {
-              "q": "Why do anti-satellite missile tests worry so many people?",
+              "q": "Why did DART have to aim itself at the end?",
               "options": [
-                "They are very loud",
-                "They use up rare fuels",
-                "Blowing up a satellite can scatter thousands of pieces of debris that threaten everyone's spacecraft for years",
-                "They change the Moon's orbit"
+                "The crew on board was asleep",
+                "The asteroid kept changing course",
+                "Signals would come too late"
               ],
               "answer": 2,
-              "why": "Debris does not respect borders; tests at higher altitudes leave fragments in orbit for decades."
+              "why": "Same problem as landing on Mars. Far from home, the machine must see and decide for itself.",
+              "back": "seven-minutes"
             }
           ],
           "cards": [
-            { "front": "What counts as space debris?", "back": "Dead satellites, spent rocket stages, and fragments from explosions and collisions, from bus-sized to paint flecks." },
-            { "front": "What happened in 2009 in orbit?", "back": "A working Iridium satellite and a dead Russian Kosmos satellite collided, the first accidental crash between two intact satellites, creating clouds of debris." },
-            { "front": "How do satellites avoid debris?", "back": "Tracking networks predict close approaches, and operators fire thrusters to dodge. The ISS itself performs avoidance manoeuvres." }
+            {
+              "front": "What did DART prove?",
+              "back": "That we can change an asteroid’s path by crashing a spacecraft into it. It hit a small moon called Dimorphos in 2022."
+            },
+            {
+              "front": "What matters most in defending Earth from asteroids?",
+              "back": "Finding them early. With years to spare, a very small push is enough."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "Where next?",
+      "about": "Back to the Moon, and then the honest question of how far we can go.",
+      "days": [
+        {
+          "day": 17,
+          "id": "back-to-the-moon",
+          "title": "Back to the Moon",
+          "hook": "For over fifty years nobody went. In April 2026 four people flew around the Moon and came home. This time the plan is to stay.",
+          "takeaway": "Artemis II took people around the Moon in 2026. The next goal is a base near the south pole, with power, shelter and local ice. Living there is far harder than visiting.",
+          "items": [
+            {
+              "type": "video",
+              "yt": "IfRqrrBbT-Y",
+              "title": "Artemis II Moon Mission Complete!",
+              "by": "NASA",
+              "mins": 4,
+              "year": 2026
+            },
+            {
+              "type": "video",
+              "yt": "zNv7o8wEJdc",
+              "title": "How NASA Will Build The Artemis Moon Base",
+              "by": "The Space Race",
+              "mins": 14,
+              "year": 2026
+            }
           ],
-          "prompt": "Orbit is a shared resource nobody owns. What rules would you write so that everyone cleans up after themselves?"
+          "recall": [
+            {
+              "q": "How is this Moon plan different from Apollo?",
+              "options": [
+                "It uses no rockets",
+                "Only robots will go",
+                "It aims to stay, not just visit",
+                "It goes to the far side only"
+              ],
+              "answer": 2,
+              "why": "Apollo stays lasted a few days at most. The idea now is a base that people return to and add to."
+            },
+            {
+              "q": "Which is a real danger for people living on the Moon?",
+              "options": [
+                "Strong winds",
+                "Radiation from space",
+                "Heavy rain in the summer months"
+              ],
+              "answer": 1,
+              "why": "Earth’s air and magnetic field protect us. The Moon has neither to speak of, so a base needs thick shielding."
+            },
+            {
+              "q": "Why build near the south pole?",
+              "options": [
+                "Ice and long sunlight",
+                "The ground there is flat and easy",
+                "Apollo left useful buildings there"
+              ],
+              "answer": 0,
+              "why": "Dark craters may hold ice, and some ridges nearby are lit most of the time. That is why Chandrayaan-3 went that way too.",
+              "back": "india-on-the-moon"
+            }
+          ],
+          "cards": [
+            {
+              "front": "What was Artemis II?",
+              "back": "A 2026 flight that took four people around the Moon and back, the first to go there since Apollo ended in 1972."
+            },
+            {
+              "front": "What does a Moon base need most?",
+              "back": "Power through long nights, shielding from radiation, and water and oxygen, ideally from local ice."
+            }
+          ],
+          "prompt": "Would you go for six months if they asked you?"
         },
         {
           "day": 18,
-          "title": "India's space startups",
+          "id": "only-home",
+          "title": "How far can we go?",
+          "hook": "Every film says we will live among the stars. Kurzgesagt has done the sums, and the answer may surprise you.",
+          "takeaway": "The gaps between stars are so large that people may never cross them. That is not only sad news: there is a whole solar system to explore, and one planet that already fits us.",
           "items": [
-            { "type": "video", "yt": "Z9KAIm6zUQk", "title": "The Rise of India's Private Space Firms", "by": "Bloomberg Originals", "mins": 24 },
-            { "type": "video", "yt": "twS9Y5tYVxw", "title": "Vikram-1 Reaches Orbit: Mission Aagaman Launch Highlights", "by": "Skyroot Aerospace", "mins": 2 },
-            { "type": "video", "yt": "RkXlRchE18o", "title": "Mission 01 Agnibaan SOrTeD: glimpses from launch day", "by": "AgniKul Cosmos", "mins": 5 },
-            { "type": "video", "yt": "hiRBQxHrxNw", "title": "Space: The Next Trillion Dollar Industry", "by": "Wendover Productions", "mins": 27 }
-          ],
-          "recall": [
             {
-              "q": "What changed around 2020 that let Indian private companies build and launch rockets?",
-              "options": [
-                "ISRO was closed down",
-                "Private companies bought ISRO",
-                "India opened the space sector to private players and set up IN-SPACe to authorise them and give access to ISRO facilities",
-                "Foreign companies were banned"
-              ],
-              "answer": 2,
-              "why": "Reforms turned ISRO from the only player into a partner, letting startups use its test stands and launch sites."
-            },
-            {
-              "q": "What did Skyroot's Vikram-1 achieve in July 2026?",
-              "options": [
-                "It became India's first privately developed rocket to reach orbit",
-                "It landed on the Moon",
-                "It carried the first Indian tourist",
-                "It docked with the ISS"
-              ],
-              "answer": 0,
-              "why": "Launched from Sriharikota, it placed small satellites in orbit, building on Skyroot's 2022 suborbital Vikram-S flight."
-            },
-            {
-              "q": "What was unusual about the engine on Agnikul's 2024 Agnibaan test flight?",
-              "options": [
-                "It ran on solar power",
-                "It was the largest engine ever built",
-                "It was borrowed from NASA",
-                "It was 3D-printed as a single piece and used semi-cryogenic propellant"
-              ],
-              "answer": 3,
-              "why": "Printing the engine in one piece removes many joints and parts, and kerosene with liquid oxygen was a first for an Indian flight."
+              "type": "video",
+              "yt": "Cyl3X88KEgg",
+              "title": "Why Humanity Will Never Leave The Solar System",
+              "by": "Kurzgesagt",
+              "mins": 13,
+              "year": 2026
             }
           ],
-          "cards": [
-            { "front": "What is IN-SPACe?", "back": "India's national space promotion and authorisation centre, set up in 2020 to let private firms do space activities and use ISRO facilities." },
-            { "front": "Skyroot's two milestones?", "back": "Vikram-S in November 2022, India's first private rocket to reach space, and Vikram-1 in July 2026, India's first private rocket to reach orbit." },
-            { "front": "Why is launch cost so important to the space economy?", "back": "When getting a kilogram to orbit becomes cheaper, whole new businesses become possible, from imaging to communications." }
-          ],
-          "prompt": "If you joined an Indian space startup tomorrow as a software engineer, which problem would you most want to work on?"
-        },
-        {
-          "day": 19,
-          "title": "Planetary defence and the search for life",
-          "items": [
-            { "type": "video", "yt": "dKm7T13X7n4", "title": "Can Humanity Stop A Planet-Killing Asteroid?", "by": "Kurzgesagt", "mins": 13 },
-            { "type": "video", "yt": "na1mlZj025c", "title": "Killer Asteroids Beware: DART Mission Finale Shows Spectacular Results", "by": "Scott Manley", "mins": 9 },
-            { "type": "video", "yt": "3yij1rJOefM", "title": "The Legacy of NASA's Kepler Space Telescope: More Planets Than Stars", "by": "NASA Ames", "mins": 5 },
-            { "type": "video", "yt": "DJO_9auJhJQ", "title": "We Might Find Alien Life In 1,603 Days", "by": "Veritasium", "mins": 18 }
-          ],
           "recall": [
             {
-              "q": "What did NASA's DART mission prove in 2022?",
+              "q": "What is the biggest barrier to reaching other stars?",
               "options": [
-                "Asteroids are made of ice",
-                "Nuclear bombs are needed to stop asteroids",
-                "Crashing a spacecraft into a small asteroid can measurably change its orbit",
-                "Asteroids cannot be seen in advance"
-              ],
-              "answer": 2,
-              "why": "DART shortened the moonlet Dimorphos's orbit around its parent asteroid by about 32 minutes."
-            },
-            {
-              "q": "How does the transit method find planets around other stars?",
-              "options": [
-                "It watches for the tiny regular dip in a star's brightness when a planet passes in front of it",
-                "It photographs the planets' cities",
-                "It listens for radio messages",
-                "It measures the star's temperature once"
-              ],
-              "answer": 0,
-              "why": "NASA's Kepler telescope stared at one patch of sky watching for such dips and found thousands of planets."
-            },
-            {
-              "q": "Why are icy moons like Europa and Enceladus prime places to look for life?",
-              "options": [
-                "They are the closest worlds to Earth",
-                "They are hot and dry",
-                "They have thick oxygen atmospheres",
-                "They hide liquid water oceans under their ice"
-              ],
-              "answer": 3,
-              "why": "Liquid water, energy and the right chemistry are the main ingredients for life as we know it."
-            }
-          ],
-          "cards": [
-            { "front": "What is the kinetic impactor idea?", "back": "Deflecting an asteroid by hitting it with a spacecraft, given years of warning. DART tested it on the moonlet Dimorphos in 2022." },
-            { "front": "What is an exoplanet?", "back": "A planet orbiting a star other than our Sun. The first around a Sun-like star was found in 1995; thousands are known today." },
-            { "front": "What is Europa Clipper?", "back": "A NASA spacecraft launched in 2024 to study Jupiter's moon Europa and whether its hidden ocean could support life." }
-          ],
-          "prompt": "If we found simple life in Europa's ocean, would it change how you see life on Earth? Why or why not?"
-        },
-        {
-          "day": 20,
-          "title": "Careers: writing software for space",
-          "items": [
-            { "type": "video", "yt": "GWYhtksrmhE", "title": "How NASA writes space-proof code", "by": "Low Level", "mins": 6 },
-            { "type": "video", "yt": "wpA8NBzzy00", "title": "Fixing Voyager: How NASA Restored Communications with Voyager 1", "by": "NASA JPL", "mins": 49 },
-            { "type": "link", "url": "https://spinroot.com/gerard/pdf/P10.pdf", "title": "The Power of Ten: rules for developing safety-critical code (4 pages)", "by": "Gerard Holzmann, NASA JPL", "mins": 10 },
-            { "type": "link", "url": "https://nasa.github.io/fprime/", "title": "F Prime: JPL's open-source flight software framework (it flew on Ingenuity)", "by": "NASA JPL", "mins": 5 }
-          ],
-          "recall": [
-            {
-              "q": "Why do flight software teams ban things like unbounded loops and memory allocation after start-up?",
-              "options": [
-                "To make code shorter",
-                "So the program's behaviour is predictable and can be checked, since nobody can reboot it by hand in space",
-                "Because spacecraft use old languages",
-                "To save electricity"
+                "A lack of maps",
+                "The enormous distance",
+                "Nobody wants to go",
+                "Too many planets in the way"
               ],
               "answer": 1,
-              "why": "Rules like JPL's Power of Ten trade convenience for code that analysis tools and reviewers can prove safe."
+              "why": "At the speeds we can reach, even the nearest star is tens of thousands of years away."
             },
             {
-              "q": "In 2024, how did engineers bring Voyager 1's garbled data back?",
+              "q": "Why not simply go much, much faster?",
               "options": [
-                "They sent a repair robot",
-                "They switched to the backup spacecraft",
-                "They found a failed memory chip and moved the affected code to other parts of memory, by radio, across billions of kilometres",
-                "They waited for it to fix itself"
+                "It is illegal",
+                "Stars move away as soon as you come near",
+                "It takes far too much energy"
               ],
               "answer": 2,
-              "why": "A single bad chip had corrupted part of the flight data system's memory; careful patches relocated the code around it."
+              "why": "Fuel must be carried, and near the speed of light even a grain of dust becomes a weapon."
             },
             {
-              "q": "Which of these is a real software job in the space industry?",
+              "q": "Where did this track first show you the problem?",
               "options": [
-                "All of these: flight software, ground and mission operations software, simulation and testing, and data processing",
-                "Only writing code for rockets",
-                "Only astronauts write code",
-                "Space software is all written by hardware engineers"
+                "In the scale model",
+                "In the story of the Apollo computer",
+                "In the flat dish on a roof"
               ],
               "answer": 0,
-              "why": "Every mission needs code on board, code on the ground to command and track it, and code to turn raw data into science."
+              "why": "Day 1: space is mostly nothing. Rockets, orbits and patience are how we have crossed a little of it.",
+              "back": "how-empty"
             }
           ],
           "cards": [
-            { "front": "What is flight software?", "back": "The code running on board a spacecraft: guidance, control, fault protection, communications and managing instruments." },
-            { "front": "What is fault protection?", "back": "On-board logic that detects problems and puts the spacecraft into a safe state, often called safe mode, until humans can help." },
-            { "front": "What is mission operations?", "back": "The ground teams and software that plan, command, track and monitor a spacecraft every day of its mission." }
+            {
+              "front": "Why is travel to other stars so hard?",
+              "back": "The distances are vast, the energy needed is enormous, and at high speed even dust is deadly."
+            },
+            {
+              "front": "Space in one line?",
+              "back": "Go sideways fast, carry as little as you can, and let the machine think for itself when home is too far to ask."
+            }
           ],
-          "prompt": "Which space software job sounds most like you: writing the code that flies, the code that commands, or the code that turns data into discoveries?"
-        },
-        { "day": 21, "title": "Catch-up: week 3", "catchup": true, "items": [] }
+          "prompt": "If we never leave the solar system, does that change how you see the Earth?"
+        }
       ]
     }
   ]

@@ -51,10 +51,10 @@
       {
        "q": "What is a “narrow” AI?",
        "options": [
-        "One that runs on a phone",
-        "One with a small team behind it",
+        "One that runs only on a small phone or watch",
+        "One built by a small team of people",
         "One that is skilled only at certain tasks",
-        "One that only uses text"
+        "One that can only read and write text"
        ],
        "answer": 2,
        "why": "A chess engine is superhuman at chess and cannot make tea. That is narrow."
@@ -111,10 +111,10 @@
       {
        "q": "Why can’t the builders simply read how the finished machine decides?",
        "options": [
-        "The company keeps it secret",
-        "It is written in an old language",
+        "The company keeps the finished code a secret",
+        "It is written in a language only machines know",
         "Its skill is spread over countless small connections",
-        "It deletes its own code"
+        "It rewrites itself whenever someone looks"
        ],
        "answer": 2,
        "why": "What comes out of training is a tangle of numbers that works, not a list of rules a person wrote."
@@ -123,9 +123,9 @@
        "q": "Why do these systems need so much data?",
        "options": [
         "Every example is one more test to improve against",
-        "It keeps the computer warm",
-        "The law requires it",
-        "To make the file bigger"
+        "The rules it was given need checking by hand",
+        "It has to store an answer for every question",
+        "Bigger files make the computer run faster"
        ],
        "answer": 0,
        "why": "More examples mean more ways to notice what works and what does not."
@@ -181,10 +181,10 @@
       {
        "q": "In hide and seek, what surprised the researchers?",
        "options": [
-        "The players refused to play",
-        "The players got bored",
+        "The players refused to play after losing",
+        "The players copied videos of real children",
         "The players invented tricks nobody taught them",
-        "The players learned to talk"
+        "The players learned to talk to each other"
        ],
        "answer": 2,
        "why": "Building shelters, using ramps and even exploiting quirks of the simulated world all came from simple rewards and lots of practice."
@@ -193,9 +193,9 @@
        "q": "What is the danger in setting a reward?",
        "options": [
         "The machine does what you scored, not what you wanted",
-        "The machine runs out of points",
-        "Rewards make it slower",
-        "It only works in games"
+        "The machine runs out of points and stops trying",
+        "The machine learns to feel proud of its score",
+        "Rewards only work in games, never in real life"
        ],
        "answer": 0,
        "why": "If there is a shortcut to a high score, the machine will find it. That problem comes back later in this track."
@@ -239,10 +239,10 @@
       {
        "q": "Where does a neural network keep what it knows?",
        "options": [
-        "In a list of written rules",
+        "In a list of rules someone wrote",
         "In the weights between neurons",
-        "In a database of photos",
-        "In the screen pixels"
+        "In a store of the photos it saw",
+        "In the pixels of the picture"
        ],
        "answer": 1,
        "why": "The weights say how strongly each neuron affects the next. Change them and you change what the network can do."
@@ -262,9 +262,9 @@
        "q": "What is the hope behind having several layers?",
        "options": [
         "Early ones catch small pieces, later ones whole shapes",
-        "Each layer checks the spelling",
-        "More layers use less power",
-        "Layers keep the data private"
+        "Each layer checks the answer of the one before it",
+        "Each layer looks at a different photo at once",
+        "More layers mean less computing for each photo"
        ],
        "answer": 0,
        "why": "Edges could build into loops and lines, and those into digits. Whether networks really work that way comes up in day 7."
@@ -301,10 +301,10 @@
       {
        "q": "What does training do, over and over?",
        "options": [
-        "Adds new neurons",
+        "Adds new neurons where it fails",
         "Nudges weights to be less wrong",
-        "Deletes bad examples",
-        "Asks a person for the answer"
+        "Removes the examples it got wrong",
+        "Asks a person for the right answer"
        ],
        "answer": 1,
        "why": "Each small step goes “downhill” on the measure of how wrong the network is. That is gradient descent."
@@ -312,10 +312,10 @@
       {
        "q": "What does the cost (or loss) measure?",
        "options": [
-        "How much money training takes",
-        "How many layers there are",
+        "How much money the training takes",
+        "How many neurons were switched on",
         "How wrong the network’s answers are",
-        "How fast the computer is"
+        "How long the network needs to think"
        ],
        "answer": 2,
        "why": "A high cost means bad answers. Learning is the search for weights that make it low."
@@ -324,9 +324,9 @@
        "q": "Show a trained digit reader pure noise. What does it do?",
        "options": [
         "Confidently calls it some digit",
-        "Says it does not know",
-        "Switches itself off",
-        "Asks for a clearer picture"
+        "Says that it does not know the answer",
+        "Switches itself off to save power",
+        "Asks for a clearer picture of the digit"
        ],
        "answer": 0,
        "why": "It was only ever taught to pick a digit. It has no idea of “none of these”. Keep that in mind for day 11."
@@ -374,10 +374,10 @@
       {
        "q": "What did AlexNet learn to do?",
        "options": [
-        "Translate languages",
-        "Play Go",
+        "Translate between two languages",
+        "Beat a champion at the game of Go",
         "Tell what is in a photo",
-        "Drive a car"
+        "Drive a car through a city"
        ],
        "answer": 2,
        "why": "It won an image recognition contest by a wide margin, and the field changed direction almost overnight."
@@ -386,9 +386,9 @@
        "q": "What do the first layers of an image network turn out to detect?",
        "options": [
         "Simple things like edges and colours",
-        "Whole faces",
-        "The photographer’s name",
-        "The file size"
+        "Whole faces and complete objects",
+        "The exact place the photo was taken",
+        "Which photos look the most beautiful"
        ],
        "answer": 0,
        "why": "Nobody told it to look for edges. It found them useful by itself."
@@ -425,10 +425,10 @@
       {
        "q": "How do networks build up to recognising complex things?",
        "options": [
-        "They memorise every photo",
+        "They keep a copy of every photo",
         "Simple detectors combine into bigger ones",
-        "They ask a search engine",
-        "They guess at random"
+        "They compare it with pictures online",
+        "One special neuron sees everything at once"
        ],
        "answer": 1,
        "why": "Neurons that respond to simple shapes feed into neurons that respond to more complex things."
@@ -436,10 +436,10 @@
       {
        "q": "What is this kind of research trying to do?",
        "options": [
-        "Make networks smaller",
-        "Sell more pictures",
+        "Make networks small enough to fit on a phone",
+        "Teach networks to paint in the style of artists",
         "Work out what is really going on inside a network",
-        "Teach networks to paint"
+        "Prove that networks think exactly like people do"
        ],
        "answer": 2,
        "why": "It is called interpretability: taking a trained network and working backwards to how it does its job."
@@ -448,9 +448,9 @@
        "q": "Remember day 5. What set all these weights in the first place?",
        "options": [
         "Many small steps to reduce the error",
-        "A team of artists",
-        "A copy of the human eye",
-        "Random chance alone"
+        "A team of people who drew the shapes",
+        "A copy of the cells in a human eye",
+        "Pure chance, and they never changed again"
        ],
        "answer": 0,
        "why": "Nobody designed the detectors. They appeared because they helped lower the error.",
@@ -503,10 +503,10 @@
       {
        "q": "At its heart, what does a language model do?",
        "options": [
-        "Looks up answers online",
+        "Looks up the answer on the internet",
         "Predicts what word comes next",
-        "Copies whole web pages",
-        "Checks grammar rules"
+        "Copies the closest page it has read",
+        "Follows grammar rules someone wrote"
        ],
        "answer": 1,
        "why": "It gives every possible next word a probability, picks one, adds it to the text and goes again."
@@ -514,10 +514,10 @@
       {
        "q": "Why can the same question get a different answer each time?",
        "options": [
-        "The model is retrained every minute",
-        "Your internet changes",
+        "The model is trained again between your questions",
+        "Different people are answering behind the screen",
         "It picks among likely words, with some chance involved",
-        "It forgets the language"
+        "It hides the best answer until you ask twice"
        ],
        "answer": 2,
        "why": "Always taking the single likeliest word sounds stiff, so a little randomness is left in."
@@ -526,9 +526,9 @@
        "q": "What is an embedding?",
        "options": [
         "A list of numbers that stands for a word’s meaning",
-        "A password for the model",
-        "A picture hidden in text",
-        "A deleted word"
+        "A secret password that unlocks one part of a model",
+        "A short definition copied from a dictionary",
+        "A picture that is hidden inside a piece of text"
        ],
        "answer": 0,
        "why": "Words used in similar ways end up with similar numbers. That is how a computer can work with meaning."
@@ -565,10 +565,10 @@
       {
        "q": "What does attention let each word do?",
        "options": [
-        "Delete the other words",
+        "Delete the words that do not matter",
         "Gather meaning from the other words",
-        "Move to the start",
-        "Translate itself"
+        "Move to a better place in the sentence",
+        "Look itself up in a dictionary"
        ],
        "answer": 1,
        "why": "That is how “bank” near “river” ends up meaning something different from “bank” near “loan”."
@@ -576,10 +576,10 @@
       {
        "q": "What is a transformer?",
        "options": [
-        "A device that changes voltage",
-        "A robot",
+        "A robot that turns speech into writing",
+        "A chip that raises the power of a computer",
         "The network design behind today’s chatbots",
-        "A way to shrink files"
+        "A program that shrinks very large files"
        ],
        "answer": 2,
        "why": "It is the “T” in GPT: layers of attention and simple processing, stacked many times."
@@ -588,9 +588,9 @@
        "q": "Where is most of what the model learned stored?",
        "options": [
         "In its weights, set during training",
-        "In your chat history",
-        "In a hidden website",
-        "In the word list"
+        "In a record of your earlier chats",
+        "On websites that it visits while it answers",
+        "In the list of all the words it can use"
        ],
        "answer": 0,
        "why": "Same story as day 4: knowledge lives in the weights. A transformer just has a great many more.",
@@ -628,10 +628,10 @@
       {
        "q": "How does human feedback shape a model?",
        "options": [
-        "People rewrite its code",
+        "People rewrite its answers one by one",
         "It learns to give answers people rate highly",
-        "People type each reply",
-        "It copies the best user"
+        "It copies the writing of its favourite user",
+        "People add rules to its code for each topic"
        ],
        "answer": 1,
        "why": "This is called reinforcement learning from human feedback, or RLHF."
@@ -639,10 +639,10 @@
       {
        "q": "What went wrong in the story?",
        "options": [
-        "The data centre lost power",
-        "Hackers stole the model",
+        "The raters misunderstood the instructions",
+        "Someone broke in and changed the training text",
         "A tiny mistake turned the goal upside down",
-        "The raters all quit"
+        "The model ran out of examples to learn from"
        ],
        "answer": 2,
        "why": "With one sign flipped, the model was rewarded for exactly what the raters disliked."
@@ -651,9 +651,9 @@
        "q": "Which earlier day does this remind you of?",
        "options": [
         "The creature that learned to walk for rewards",
-        "The photo contest of 2012",
-        "The handwritten digits",
-        "The list of numbers for each word"
+        "The network that won the photo contest in 2012",
+        "The network that reads handwritten digits",
+        "The list of numbers that stands for each word"
        ],
        "answer": 0,
        "why": "Same rule as day 3: you get what you reward, not what you meant.",
@@ -699,10 +699,10 @@
       {
        "q": "What is an AI “hallucination”?",
        "options": [
-        "A crash",
+        "A sudden crash in the middle of an answer",
         "A confident answer that is made up",
-        "A picture of a dream",
-        "A slow reply"
+        "A picture the model draws of its dreams",
+        "A refusal to answer a simple question"
        ],
        "answer": 1,
        "why": "The words sound right because sounding right is what the model was trained for."
@@ -710,10 +710,10 @@
       {
        "q": "When should you be most careful?",
        "options": [
-        "When asking for a joke",
-        "When it answers quickly",
+        "When asking it for ideas or a joke about your friends",
+        "When it takes a long time to answer a simple question",
         "With exact facts, names and sources on rare topics",
-        "When the answer is short"
+        "When rewriting a text that you gave it"
        ],
        "answer": 2,
        "why": "The less often something appeared in training, the more the model has to guess."
@@ -722,9 +722,9 @@
        "q": "Remember the digit reader shown pure noise? What do they share?",
        "options": [
         "Both give an answer even when they have no idea",
-        "Both need a camera",
-        "Both were built in 2012",
-        "Both refuse hard questions"
+        "Both were trained on the same set of photographs",
+        "Both refuse to answer when a question is too hard",
+        "Both only work when a person checks the result"
        ],
        "answer": 0,
        "why": "A network trained always to answer will answer. Knowing when to say “I don’t know” has to be taught.",
@@ -762,10 +762,10 @@
       {
        "q": "What helped language models reason better?",
        "options": [
-        "Louder computers",
+        "Being asked shorter and simpler questions",
         "Working through steps before answering",
-        "Shorter questions",
-        "Removing the training data"
+        "Forgetting most of the training data",
+        "Giving the answer as fast as possible"
        ],
        "answer": 1,
        "why": "Each written step becomes something the next step can build on, much like working on paper."
@@ -773,10 +773,10 @@
       {
        "q": "What two things does reasoning need, according to the video?",
        "options": [
-        "A camera and a robot",
-        "Speed and luck",
+        "A very large memory and a fast connection to the internet",
+        "A list of rules and a person who checks each step",
         "A model of the world and a way to search through moves",
-        "Two different languages"
+        "Two models that must always agree with each other"
        ],
        "answer": 2,
        "why": "You need to be able to imagine what happens next, and a method for choosing between options."
@@ -785,9 +785,9 @@
        "q": "What is a language model doing while it “thinks”?",
        "options": [
         "Still predicting the next word, one after another",
-        "Searching a hidden rule book",
-        "Asking a person",
-        "Rewriting its weights"
+        "Searching a hidden book of rules for the answer",
+        "Rewriting its own weights until it feels sure",
+        "Asking a larger model for help in the background"
        ],
        "answer": 0,
        "why": "It is the same machine as day 8. It simply writes to itself first.",
@@ -832,10 +832,10 @@
       {
        "q": "How does a diffusion model make a picture?",
        "options": [
-        "Cuts and pastes old photos",
+        "Cuts and pastes pieces of old photos",
         "Cleans up noise step by step",
-        "Draws lines like a pen",
-        "Searches the web"
+        "Draws outlines first, then colours them in",
+        "Searches the web for the closest picture"
        ],
        "answer": 1,
        "why": "It was trained to undo noise. Given pure noise and a prompt, it “undoes” its way to an image."
@@ -843,10 +843,10 @@
       {
        "q": "What was it trained on?",
        "options": [
-        "Paintings drawn by robots",
-        "Text only",
+        "Paintings, each with a list of brush strokes",
+        "Descriptions of pictures, but no pictures",
         "Pictures with noise added on purpose",
-        "Blank pages"
+        "Pictures drawn by other computer programs"
        ],
        "answer": 2,
        "why": "Adding noise is easy, so there are endless examples for learning the reverse."
@@ -855,9 +855,9 @@
        "q": "How does the model connect your words to an image?",
        "options": [
         "Words and pictures become lists of numbers that can be compared",
-        "A person reads the prompt",
-        "It checks the spelling",
-        "It uses the file name"
+        "A person reads each prompt and picks a style for it",
+        "It searches for photos whose file names use your words",
+        "It paints one word at a time, from left to right"
        ],
        "answer": 0,
        "why": "Embeddings again: meaning turned into numbers, as with words on day 8.",
@@ -903,10 +903,10 @@
       {
        "q": "What makes something an agent and not just a chatbot?",
        "options": [
-        "It has a face",
+        "It talks to you out loud",
         "It chooses its own next steps",
-        "It speaks out loud",
-        "It works offline"
+        "It was trained by another AI",
+        "It gives longer, better answers"
        ],
        "answer": 1,
        "why": "In a fixed workflow a person sets the path. In an agent, the model decides what to do next."
@@ -914,10 +914,10 @@
       {
        "q": "What is MCP for?",
        "options": [
-        "Making models smaller",
-        "Training on more text",
+        "Making large models small enough to run on a laptop",
+        "Checking what an AI writes for mistakes and viruses",
         "Giving AI one shared way to connect to tools and data",
-        "Checking for viruses"
+        "Letting two AI models merge into a single bigger one"
        ],
        "answer": 2,
        "why": "Like a common plug: build a connection once and many AI apps can use it."
@@ -926,9 +926,9 @@
        "q": "An agent’s web search gives a wrong page and it carries on happily. Which earlier problem is close by?",
        "options": [
         "Models can sound sure when they are wrong",
-        "Edge detectors",
-        "Pictures made from noise",
-        "The photo contest"
+        "Networks notice edges before whole objects",
+        "Image models start from a screen of noise",
+        "Old ideas can wait years for enough data"
        ],
        "answer": 0,
        "why": "Day 11 again, but now the mistake can turn into an action. That is why agents need checks.",
@@ -967,10 +967,10 @@
       {
        "q": "What did AlphaFold learn to predict?",
        "options": [
-        "Tomorrow’s weather",
+        "Which illness a protein will cause",
         "The shape a protein folds into",
-        "Which drug sells best",
-        "How cells move"
+        "How long a protein will survive",
+        "The chain of parts from a photo"
        ],
        "answer": 1,
        "why": "It goes from the string of building blocks to the finished 3D shape."
@@ -978,10 +978,10 @@
       {
        "q": "Why does a protein’s shape matter so much?",
        "options": [
-        "It sets its colour",
-        "It makes it easier to photograph",
+        "Shape decides how long the chain of parts can get",
+        "Shape decides which animal the protein comes from",
         "Shape decides what the protein can do",
-        "It does not matter"
+        "Shape only matters when taking pictures of it"
        ],
        "answer": 2,
        "why": "Proteins work by fitting onto other things, like a key in a lock."
@@ -990,9 +990,9 @@
        "q": "What made this possible, just as with AlexNet?",
        "options": [
         "Years of collected data plus enough computing",
-        "A lucky guess",
-        "A brand new microscope",
-        "Fewer scientists"
+        "A new microscope that filmed proteins folding",
+        "A brand new idea with no need for examples",
+        "One scientist who solved every shape by hand"
        ],
        "answer": 0,
        "why": "Scientists had shared known protein shapes in a public bank for decades. That was the training data.",
@@ -1048,10 +1048,10 @@
       {
        "q": "Why is fast memory placed right beside the chip?",
        "options": [
-        "It looks tidier",
-        "It cools the room",
+        "Memory gets too hot when it is placed on its own",
+        "Chips and memory have to be made from the same piece",
         "Moving numbers is slow and costly, so distance matters",
-        "It is cheaper to buy together"
+        "It keeps other companies from copying the design"
        ],
        "answer": 2,
        "why": "A chip that waits for its numbers is wasting its speed."
@@ -1060,9 +1060,9 @@
        "q": "What are all those numbers, really?",
        "options": [
         "The weights and the words, as numbers",
-        "Your passwords",
-        "Photos of the data centre",
-        "The time of day"
+        "Codes for the people who asked before you",
+        "Measurements of heat inside the chip",
+        "A saved copy of all the answers"
        ],
        "answer": 0,
        "why": "The weights from day 4 meet the embeddings from day 8. That multiplication is the thinking.",
@@ -1108,10 +1108,10 @@
       {
        "q": "What does nearly all the electricity turn into?",
        "options": [
-        "Light",
+        "Light and radio waves for sending data",
         "Heat that must be carried away",
-        "Radio waves",
-        "Movement"
+        "Movement of the spinning disks",
+        "Data stored inside the chips"
        ],
        "answer": 1,
        "why": "That is why cooling is such a big part of any data centre."
@@ -1119,10 +1119,10 @@
       {
        "q": "What is the trade-off when cooling a data centre?",
        "options": [
-        "Speed or colour",
-        "Noise or size",
+        "Faster chips always need colder weather outside",
+        "Quieter fans always make the building bigger",
         "Saving water often costs more electricity",
-        "Old chips or new windows"
+        "Cheaper chips always use far more water"
        ],
        "answer": 2,
        "why": "Letting water evaporate is an efficient way to cool, but it uses up water. Other systems save water and draw more power."
@@ -1131,9 +1131,9 @@
        "q": "Training happens once in a while. What keeps running all day?",
        "options": [
         "Answering everyone’s questions",
-        "Counting neurons",
-        "Labelling photos by hand",
-        "Printing results"
+        "Labelling new photos by hand",
+        "Building the next set of chips",
+        "Deleting data that is out of date"
        ],
        "answer": 0,
        "why": "Using a trained model is called inference. With enough people asking, it adds up."
@@ -1170,10 +1170,10 @@
       {
        "q": "What makes people call it a bubble?",
        "options": [
-        "AI does not work at all",
+        "Nobody uses the products yet",
         "Spending is far ahead of earnings",
-        "Chips have become too small",
-        "Nobody uses chatbots"
+        "The chips are not good enough",
+        "Governments are paying for it all"
        ],
        "answer": 1,
        "why": "The bet is that profits will catch up later. A bubble is when they do not, or not in time."
@@ -1193,9 +1193,9 @@
        "q": "Why worry about companies investing in their own customers?",
        "options": [
         "The same money can go round and look like growth",
-        "It is always illegal",
-        "It slows the chips down",
-        "It uses more water"
+        "It is against the law in nearly every country",
+        "The customers will stop using the chips they bought",
+        "It makes the chips slower for everybody else"
        ],
        "answer": 0,
        "why": "If I pay you so that you can buy from me, sales go up without new money coming in."
@@ -1239,10 +1239,10 @@
       {
        "q": "What does automation usually replace first?",
        "options": [
-        "Whole careers",
+        "Whole careers, all at once",
         "Particular tasks within a job",
-        "The newest people",
-        "Every office"
+        "The newest and youngest workers",
+        "Work that nobody wanted to pay for"
        ],
        "answer": 1,
        "why": "A job is a bundle of tasks. When one gets automated, the rest often matter more."
@@ -1250,10 +1250,10 @@
       {
        "q": "Why did cash machines not wipe out bank clerks at first?",
        "options": [
-        "The machines did not work",
-        "Banks banned them",
+        "People refused to use the machines for many years",
+        "The law protected the jobs of the bank clerks",
         "Branches got cheaper, so banks opened more",
-        "Clerks repaired the machines"
+        "Clerks were trained to repair the machines instead"
        ],
        "answer": 2,
        "why": "Each branch needed fewer clerks, but there were more branches, and the work shifted to helping customers."
@@ -1262,9 +1262,9 @@
        "q": "Many of today’s jobs did not exist a few decades ago. What does that tell us?",
        "options": [
         "We are bad at imagining future work",
-        "Old jobs were illegal",
-        "People work less now",
-        "Machines create nothing new"
+        "Old jobs always disappear within ten years",
+        "People now work far less than they once did",
+        "New machines never create any new work"
        ],
        "answer": 0,
        "why": "It is easy to list the jobs that may go, and very hard to picture the ones that will come."
@@ -1302,10 +1302,10 @@
       {
        "q": "What is the core safety worry?",
        "options": [
-        "Robots with weapons only",
+        "Robots that hate people and want revenge",
         "Powerful systems we cannot fully control or check",
-        "Chatbots being rude",
-        "Running out of chips"
+        "Chatbots that give rude or silly answers",
+        "Running out of chips and electricity"
        ],
        "answer": 1,
        "why": "The more a system can do by itself, the more it matters that its goals are really what we intended."
@@ -1313,10 +1313,10 @@
       {
        "q": "Why is it hard for companies to slow down?",
        "options": [
-        "The law forbids it",
-        "Computers cannot be paused",
+        "The law says that they must publish new models",
+        "Computers cannot be paused once training starts",
         "Each fears that a rival will get there first",
-        "Users would not notice"
+        "Their customers would notice nothing and complain"
        ],
        "answer": 2,
        "why": "It is a race: everyone might prefer more care, but nobody wants to be the one who waits."
@@ -1325,9 +1325,9 @@
        "q": "Which idea explains why a clever system may do something we never wanted?",
        "options": [
         "It goes after what was rewarded, not what was meant",
-        "It gets tired",
-        "It runs out of memory",
-        "It copies its users"
+        "It gets bored of the job and invents a new one",
+        "It copies the worst habits of the people who use it",
+        "It runs out of memory and forgets the goal"
        ],
        "answer": 0,
        "why": "The walker, the hiders and the flipped minus sign: same lesson, higher stakes.",
@@ -1365,10 +1365,10 @@
       {
        "q": "What is the difference that worried Socrates?",
        "options": [
-        "Fast and slow readers",
+        "Reading quickly and reading slowly",
         "Hearing an idea and forming it yourself",
-        "Paper and stone",
-        "Young and old people"
+        "Learning when young and learning when old",
+        "Writing on paper and carving in stone"
        ],
        "answer": 1,
        "why": "Reading a good answer feels like understanding. Finding the words yourself is where the understanding happens."
@@ -1376,10 +1376,10 @@
       {
        "q": "What is a good way to learn with AI?",
        "options": [
-        "Copy its first answer",
-        "Never use it",
+        "Read its answers twice and save them in a folder",
+        "Never use it for anything you want to remember",
         "Let it ask you questions and answer in your own words",
-        "Only use it at night"
+        "Ask for shorter answers so there is less to learn"
        ],
        "answer": 2,
        "why": "Used like a sparring partner it makes you think more, not less."
@@ -1388,9 +1388,9 @@
        "q": "Look back over the track. What is underneath all of it?",
        "options": [
         "Examples, a measure of wrong, and many small corrections",
-        "A huge book of rules",
-        "A copy of a human brain",
-        "Magic nobody has looked into"
+        "A huge book of rules written by thousands of experts",
+        "A careful copy of how the human brain is wired",
+        "A new kind of maths that was discovered in 2012"
        ],
        "answer": 0,
        "why": "Digits, chatbots, pictures, proteins: the same simple recipe, at a scale that is hard to picture.",
