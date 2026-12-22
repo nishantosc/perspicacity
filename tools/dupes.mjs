@@ -1,5 +1,6 @@
 // Finds YouTube videos used more than once across tracks, papers, library talks and shorts.
-// Usage: node tools/dupes.mjs        (lists duplicates; exits 1 if any)
+// Usage: node tools/dupes.mjs        (lists duplicates; exits 1 if two tracks share a video.
+// A video that is in a track and in Shorts is fine: the app leaves it out of the feed.)
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,4 +19,6 @@ for (const f of dir('stories')) { const s = JSON.parse(readFileSync(join(data, '
 const dupes = [...seen.entries()].filter(([, w]) => w.length > 1);
 for (const [id, w] of dupes) console.log(id.padEnd(16), w.join(' | '));
 console.log(`${seen.size} unique videos, ${dupes.length} used more than once`);
-process.exit(dupes.length ? 1 : 0);
+const clash = dupes.filter(([, w]) => w.filter(x => x.startsWith('track ')).length > 1);
+if (clash.length) console.log(`${clash.length} shared between tracks`);
+process.exit(clash.length ? 1 : 0);

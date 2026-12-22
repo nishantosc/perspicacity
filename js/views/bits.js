@@ -148,8 +148,9 @@ async function buildPool() {
   dedupeDaily(feed.items || []).forEach(f => f.type === 'article' ? out.push({ type: 'article', id: 'ar:' + f.id, field: f.field, a: tidyArticle(f, about) }) : freshVideo(f) && addVideo({ yt: f.id, title: videoTitle(f.title, f.source), by: channelName(f.source), about: f.about || '', mins: f.mins || 0 }, f.field, 'Fresh this week'));
   // Watch picks (js/views/watch.js): your channels and nightly finds, 20 minutes or less, ranked for you, never track videos.
   try {
-    const Wm = await import('./watch.js'), tids = await Wm.trackIds();
-    for (let k = out.length - 1; k >= 0; k--) if (out[k].type === 'video' && tids.has(out[k].v?.yt)) out.splice(k, 1);
+    const Wm = await import('./watch.js'), tids = await Wm.trackIds(), st = store.get();
+    // (Except ones you saved or have in review: those stay yours.)
+    for (let k = out.length - 1; k >= 0; k--) if (out[k].type === 'video' && tids.has(out[k].v?.yt) && !st.bitState?.[out[k].id] && !st.savedBits?.[out[k].id]) out.splice(k, 1);
     (await Wm.rankedVideos()).slice(0, 60).forEach(v => addVideo({ yt: v.yt, title: v.honest || v.title, by: v.by, mins: v.mins, about: v.about || '', why: v.learn?.[0] || '' }, FIELDS[v.field] ? v.field : 'ideas', v.mine ? 'Your channel' : 'Picked for you'));
   } catch { }
   (longs || []).forEach(l => l?.id && l.url && out.push({ type: 'long', id: 'lr:' + l.id, field: FIELDS[l.field] ? l.field : 'ideas', l }));
