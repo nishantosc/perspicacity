@@ -93,14 +93,29 @@ export async function openPlayer(items, startIndex = 0, { onWatched, onSkipped, 
           events: {
             onReady: () => { const sp = st().videoSpeed || 1; if (sp !== 1) try { player.setPlaybackRate(sp); } catch { } },
             onStateChange: e => onState(e, YT),
-            // Removed or blocked here: say so and carry on, never leave a black screen.
-            onError: () => { const bad = idx; toast(items.length > bad + 1 ? 'That video is not available right now. Playing the next one.' : 'That video is not available right now.'); if (items.length > bad + 1) setTimeout(() => { if (open && idx === bad) { endedAt.add(bad); go(bad + 1); } }, 1800); },
+            onError: e => onError(e),
           },
         });
       } else {
         player.loadVideoById({ videoId: it.yt, startSeconds: startAt, endSeconds: it.end || undefined });
       }
     } catch { frame.replaceChildren(h('div', { class: 'video-offline' }, icon('wifi-off'), ' You look offline. The video will play once you reconnect.')); }
+  }
+  // A video that can't start here (removed, not embeddable) is skipped. A hiccup in the middle never is: it picks up
+  // from the same spot, and if that fails twice you choose.
+  let hiccups = 0, hiccupIdx = -1;
+  function onError(e) {
+    const bad = idx, it = items[bad]; if (!it || !open) return;
+    let t = 0; try { t = player.getCurrentTime?.() || 0; } catch { }
+    t = Math.max(t, store.get().video[resumeKey(it)] || 0);
+    if (hiccupIdx !== bad) { hiccupIdx = bad; hiccups = 0; }
+    const more = bad < items.length - 1, again = () => { if (open && idx === bad) { upNext.replaceChildren(); player.loadVideoById({ videoId: it.yt, startSeconds: Math.floor(t), endSeconds: it.end || undefined }); } };
+    if (t < 5 && [2, 100, 101, 150].includes(e?.data)) {
+      toast('That video is not available right now.' + (more ? ' Playing the next one.' : ''));
+      if (more) setTimeout(() => { if (open && idx === bad) { endedAt.add(bad); go(bad + 1); } }, 1800);
+    } else if (++hiccups <= 2) setTimeout(again, 1500 * hiccups);
+    else upNext.replaceChildren(h('div', { class: 'theatre-upnext card' }, h('strong', {}, 'YouTube stopped the video'), h('div', { class: 'muted small' }, 'Your place is saved.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn primary small', onclick: () => { hiccups = 0; again(); } }, icon('refresh'), 'Try again'), more ? h('button', { class: 'btn small', onclick: () => go(bad + 1) }, 'Next video') : null)));
   }
   function onState(e, YT) {
     clearInterval(timer);
