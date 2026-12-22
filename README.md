@@ -19,7 +19,7 @@ Open the site and add it to your home screen. Your progress stays on your device
 - Styles: `css/app.css` holds tokens and base; `css/layout.css` continues in sections (components, layout, bits, reader, games, responsive). `css/feel.css` holds press feedback, quick motion, loading placeholders and the command palette (with `js/feel.js`). `css/looks.css` holds every look: tokens, type, background patterns and the picker. Feature styles have their own files (reels, recap, lightbox, selection, desk, crossword).
 - Content is JSON in `data/`, written to the format in [`docs/CONTENT-SPEC.md`](docs/CONTENT-SPEC.md). Demos live in `demos/`.
 - `node tools/validate.mjs` checks all content; `node tools/build-index.mjs` regenerates `data/index.json` and the per-section content files in `data/parts/` (one per section, loaded only by the pages that need them) after adding files.
-- `node tools/yt.mjs search|check|channel` helps find and verify YouTube videos.
+- `node tools/yt.mjs search|check|channel` helps find and verify YouTube videos. `node tools/check-tracks.mjs` asks YouTube whether every track video still plays.
 - A weekly GitHub Action (`.github/workflows/feed.yml`) pulls new uploads from the channels in `data/library/` into `data/feed.json`, which powers stay-current mode.
 
 ## Run locally

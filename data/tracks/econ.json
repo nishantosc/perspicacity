@@ -1,1600 +1,1206 @@
 {
-  "id": "econ",
-  "title": "Economics and geopolitics",
-  "field": "econ",
-  "blurb": "Three weeks on how economies and countries really work: prices, incentives, trade, inflation and debt; then the dollar, oil, sanctions, China, chips and shipping lanes; then India's 1991 turn, its growth puzzle, UPI, climate, AI and how to read economic news without being fooled.",
-  "weeks": [
+ "id": "econ",
+ "title": "How countries work",
+ "field": "econ",
+ "blurb": "Why a sandwich is cheap, why prices rise, why the dollar rules, and how a poor country becomes a rich one. Big forces, told through shops, ships, snakes and a banknote for a hundred trillion.",
+ "weeks": [
+  {
+   "week": 1,
+   "title": "How strangers cooperate",
+   "about": "Nobody is in charge, and yet there is bread in the shop.",
+   "days": [
     {
-      "week": 1,
-      "title": "How economies work",
-      "days": [
-        {
-          "day": 1,
-          "title": "Prices are messages",
-          "items": [
-            {
-              "type": "video",
-              "yt": "IYO3tOqDISE",
-              "title": "I, Pencil: The Movie",
-              "by": "I, Pencil",
-              "mins": 7
-            },
-            {
-              "type": "video",
-              "yt": "1XIG6Lo5cjg",
-              "title": "Understanding how prices work in a free market",
-              "by": "Professor Dave Explains",
-              "mins": 5
-            },
-            {
-              "type": "video",
-              "yt": "e7S8jWh6AEs",
-              "title": "The paradox of value",
-              "by": "TED-Ed",
-              "mins": 4
-            },
-            {
-              "type": "link",
-              "url": "https://www.econlib.org/library/Essays/rdPncl.html",
-              "title": "I, Pencil: the original 1958 essay (short and charming)",
-              "by": "Leonard E. Read (Econlib)",
-              "mins": 15
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Price_signal",
-              "title": "Price signal (read the intro)",
-              "by": "Wikipedia",
-              "mins": 5
-            }
-          ],
-          "recall": [
-            {
-              "q": "If a frost destroys half the coffee crop and coffee prices jump, what is the higher price doing?",
-              "options": [
-                "Punishing coffee drinkers for no reason",
-                "Telling buyers to use less and growers elsewhere to grow more, without anyone giving orders",
-                "Proving the market has failed",
-                "Making coffee more plentiful straight away"
-              ],
-              "answer": 1,
-              "why": "A price carries compressed information: it nudges millions of people to economise and to supply more, even if they never learn about the frost."
-            },
-            {
-              "q": "The I, Pencil essay claims that no single person on Earth knows how to make a pencil. What is the point?",
-              "options": [
-                "Pencils are secretly very high-tech",
-                "Factories hide their methods",
-                "Thousands of strangers cooperate through prices and trade, each knowing only a tiny piece",
-                "Pencil makers are badly trained"
-              ],
-              "answer": 2,
-              "why": "Wood, graphite, rubber and metal come from different people on different continents, coordinated by markets rather than one master plan."
-            },
-            {
-              "q": "Why is water cheap and diamonds expensive, even though water is far more useful?",
-              "options": [
-                "Price depends on the value of one more unit, and an extra glass of water is worth little when water is plentiful",
-                "Governments set diamond prices",
-                "Diamonds are more useful than water",
-                "Water companies are charities"
-              ],
-              "answer": 0,
-              "why": "This is the paradox of value, solved by thinking at the margin: scarcity of the next unit, not total usefulness, sets the price."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What does the supply and demand model predict when demand rises and supply stays the same?",
-              "back": "The price rises, which encourages more supply and rations what exists. A new balance forms at a higher price."
-            },
-            {
-              "front": "What is a price signal?",
-              "back": "The information a price carries about scarcity. Rising prices say use less and make more; falling prices say the opposite."
-            },
-            {
-              "front": "What is marginal thinking?",
-              "back": "Judging the value of one more unit rather than the total. It explains why water is cheap and diamonds dear."
-            }
-          ],
-          "prompt": "Pick one object on your desk. How many countries and strangers do you think it took to make it?"
-        },
-        {
-          "day": 2,
-          "title": "Incentives and the law of unintended consequences",
-          "items": [
-            {
-              "type": "video",
-              "yt": "M4s13muQzgg",
-              "title": "The Cobra Effect: how good intentions lead to bad outcomes",
-              "by": "After Skool",
-              "mins": 11
-            },
-            {
-              "type": "video",
-              "yt": "yoT76zITRx8",
-              "title": "Why do 90% of economists oppose rent control?",
-              "by": "Money & Macro",
-              "mins": 19
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Perverse_incentive",
-              "title": "Perverse incentive (read the Hanoi rats and cobra effect examples)",
-              "by": "Wikipedia",
-              "mins": 8
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law",
-              "title": "Goodhart's law",
-              "by": "Wikipedia",
-              "mins": 4
-            }
-          ],
-          "recall": [
-            {
-              "q": "In 1902, French officials in Hanoi paid a bounty for every rat tail handed in. What happened?",
-              "options": [
-                "The rats disappeared within a month",
-                "Nobody bothered to claim the bounty",
-                "Rats learned to avoid the city",
-                "People cut off tails and let the rats go to keep breeding, so the bounty rewarded more rats"
-              ],
-              "answer": 3,
-              "why": "People respond to the incentive you actually create, not the one you intended: paying for tails is not the same as paying for fewer rats."
-            },
-            {
-              "q": "A government caps the price of a popular good well below the market price. What do economists usually expect?",
-              "options": [
-                "Shortages, queues and lower quality, because sellers supply less while buyers want more",
-                "A surplus of the good piling up in shops",
-                "No change at all",
-                "The good becomes higher quality"
-              ],
-              "answer": 0,
-              "why": "A binding price ceiling raises the quantity demanded and lowers the quantity supplied, so the gap shows up as shortages or hidden costs."
-            },
-            {
-              "q": "What does Goodhart's law warn about?",
-              "options": [
-                "Prices always rise over time",
-                "When a measure becomes a target, people game it and it stops being a good measure",
-                "Taxes always reduce work",
-                "Markets are always right"
-              ],
-              "answer": 1,
-              "why": "Targets invite gaming, whether in schools, companies or code review metrics, so the number drifts away from the thing you cared about."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is the cobra effect?",
-              "back": "When a fix makes the problem worse because it rewards the wrong behaviour. The name comes from a colonial Delhi story about cobra bounties whose history is uncertain."
-            },
-            {
-              "front": "Why are price ceilings controversial?",
-              "back": "They help those who get the good cheaply, but often create shortages, black markets and lower quality. Supporters argue they protect people in a crisis."
-            },
-            {
-              "front": "What is Goodhart's law?",
-              "back": "When a measure becomes a target, it ceases to be a good measure. People optimise the number instead of the goal."
-            }
-          ],
-          "prompt": "Think of a rule at your college or in an app you use. How could someone game it, and what would that do?"
-        },
-        {
-          "day": 3,
-          "title": "Why trade makes both sides richer, and who loses",
-          "items": [
-            {
-              "type": "video",
-              "yt": "4rUfoU04QJM",
-              "title": "Comparative advantage",
-              "by": "Marginal Revolution University",
-              "mins": 7
-            },
-            {
-              "type": "video",
-              "yt": "HfN8BnRJryQ",
-              "title": "International trade explained",
-              "by": "CFR Education",
-              "mins": 7
-            },
-            {
-              "type": "video",
-              "yt": "BSdEiOYvKpE",
-              "title": "What are tariffs, and how do they work?",
-              "by": "TED-Ed",
-              "mins": 6
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Comparative_advantage",
-              "title": "Comparative advantage (read Ricardo's wine and cloth example)",
-              "by": "Wikipedia",
-              "mins": 10
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/China_shock",
-              "title": "China shock: the people trade left behind",
-              "by": "Wikipedia",
-              "mins": 10
-            }
-          ],
-          "recall": [
-            {
-              "q": "Portugal is better than England at making both wine and cloth. Can trade still help both?",
-              "options": [
-                "No, Portugal should make everything itself",
-                "Only if England lowers its wages",
-                "Yes, if each specialises in what it gives up least to make, both end up with more",
-                "Only if a third country joins"
-              ],
-              "answer": 2,
-              "why": "Ricardo's insight: what matters is comparative advantage, the opportunity cost, not who is absolutely better."
-            },
-            {
-              "q": "Who usually pays most of a tariff on imported goods?",
-              "options": [
-                "The foreign government",
-                "Mostly buyers and businesses in the importing country, through higher prices",
-                "Nobody, tariffs are free",
-                "Only the shipping company"
-              ],
-              "answer": 1,
-              "why": "A tariff is a tax collected at the border, and studies of recent tariffs found most of the cost was passed on to domestic buyers."
-            },
-            {
-              "q": "What does research on the China shock add to the case for free trade?",
-              "options": [
-                "That trade never makes anyone richer",
-                "That all workers gain equally and quickly",
-                "That tariffs always create jobs",
-                "That gains are spread widely but losses can be concentrated in particular towns and last for years"
-              ],
-              "answer": 3,
-              "why": "Cheap imports helped consumers overall, but some manufacturing regions saw lasting job losses, which is why trade is politically hard."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is comparative advantage?",
-              "back": "Being able to produce something at a lower opportunity cost than others. It is why specialisation and trade can benefit both sides."
-            },
-            {
-              "front": "What is a tariff?",
-              "back": "A tax on imports. It protects some domestic producers but raises prices for buyers and can invite retaliation."
-            },
-            {
-              "front": "What was the China shock?",
-              "back": "The surge of Chinese imports after about 2000 that cut manufacturing jobs in some regions of rich countries, studied by economists like David Autor."
-            }
-          ],
-          "prompt": "India both imports and exports a lot. Name one thing you use that India is good at making and one it imports. Why might that be?"
-        },
-        {
-          "day": 4,
-          "title": "When money melts: hyperinflation",
-          "items": [
-            {
-              "type": "video",
-              "yt": "5Wq0yv73NpY",
-              "title": "Zimbabwe's currency crisis: the worthless $100 trillion bill",
-              "by": "PolyMatter",
-              "mins": 11
-            },
-            {
-              "type": "video",
-              "yt": "cZBDyrXji5Q",
-              "title": "Why Germany caught hyperinflation in 1921",
-              "by": "The Great War",
-              "mins": 19
-            },
-            {
-              "type": "video",
-              "yt": "S1gUR8wM5vA",
-              "title": "The collapse of Venezuela, explained",
-              "by": "Vox",
-              "mins": 8
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Hyperinflation",
-              "title": "Hyperinflation (skim the causes and the table of worst cases)",
-              "by": "Wikipedia",
-              "mins": 10
-            }
-          ],
-          "recall": [
-            {
-              "q": "What is the most common trigger of hyperinflation?",
-              "options": [
-                "A government printing money to pay its bills when it cannot tax or borrow enough, while output collapses",
-                "Too many people saving",
-                "A strong currency",
-                "Banks lending too little"
-              ],
-              "answer": 0,
-              "why": "Weimar Germany, Zimbabwe and Venezuela all combined money printing to cover deficits with falling production."
-            },
-            {
-              "q": "Why does hyperinflation feed on itself?",
-              "options": [
-                "People save more and more",
-                "Prices are fixed by law",
-                "Once people expect prices to rise fast, they spend money immediately, which pushes prices up even faster",
-                "Imports become cheaper"
-              ],
-              "answer": 2,
-              "why": "Money becomes a hot potato: nobody wants to hold it, so its value falls faster, so people spend it even faster."
-            },
-            {
-              "q": "How do hyperinflations usually end?",
-              "options": [
-                "They fade away on their own",
-                "With a new or foreign currency plus credible limits on printing and government deficits",
-                "By printing even more money",
-                "By banning shops from raising prices"
-              ],
-              "answer": 1,
-              "why": "Germany's Rentenmark in 1923 and Zimbabwe's switch to foreign currencies in 2009 worked because people began to trust the money again."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is hyperinflation?",
-              "back": "Extremely fast inflation, often defined as prices rising more than 50 percent in a month. Savings and wages become worthless."
-            },
-            {
-              "front": "What was the worst hyperinflation ever recorded?",
-              "back": "Hungary in 1946, when prices at one point doubled about every 15 hours."
-            },
-            {
-              "front": "Why does trust matter for money?",
-              "back": "Paper money is valuable only because people expect others to accept it later. Lose that trust and the currency collapses."
-            }
-          ],
-          "prompt": "Imagine prices doubling every day. What would you do with your pocket money the moment you got it?"
-        },
-        {
-          "day": 5,
-          "title": "Debt cycles and the rise and fall of empires",
-          "items": [
-            {
-              "type": "video",
-              "yt": "SoKr0QVCLPA",
-              "title": "Ray Dalio explains debt cycles",
-              "by": "Principles by Ray Dalio",
-              "mins": 5
-            },
-            {
-              "type": "video",
-              "yt": "BB2r_eOjsPw",
-              "title": "Principles for dealing with the changing world order (5-minute version)",
-              "by": "Principles by Ray Dalio",
-              "mins": 5
-            },
-            {
-              "type": "video",
-              "yt": "xguam0TKMw8",
-              "title": "Principles for dealing with the changing world order (full film)",
-              "by": "Principles by Ray Dalio",
-              "mins": 44
-            }
-          ],
-          "recall": [
-            {
-              "q": "In a debt cycle, why does borrowing feel great at first and painful later?",
-              "options": [
-                "Interest rates are always zero",
-                "Debt never has to be repaid",
-                "Lenders forget about loans",
-                "Borrowing lets you spend more than you earn now, but you must spend less than you earn later to repay"
-              ],
-              "answer": 3,
-              "why": "Credit pulls spending forward in time, so booms fuelled by debt are followed by periods of paying it back."
-            },
-            {
-              "q": "What happens in a deleveraging, like after 2008?",
-              "options": [
-                "Debts become too large relative to incomes, so spending and lending shrink together and the economy struggles",
-                "Everyone suddenly earns more",
-                "Interest rates rise to record highs forever",
-                "Debt automatically disappears"
-              ],
-              "answer": 0,
-              "why": "When borrowers cut spending to repay, others' incomes fall too, which is why central banks and governments step in."
-            },
-            {
-              "q": "How should you treat Dalio's big cycle of empires?",
-              "options": [
-                "As settled science that predicts the future exactly",
-                "As useless",
-                "As one experienced investor's useful framework, based on history, that other economists debate",
-                "As the official view of the IMF"
-              ],
-              "answer": 2,
-              "why": "Pattern-based history is a powerful lens, but it is a lens: cycles rhyme rather than repeat, and critics question how predictable they are."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is the short-term debt cycle?",
-              "back": "A boom and recession lasting roughly five to ten years, driven by credit expanding and contracting, often steered by central bank interest rates."
-            },
-            {
-              "front": "What is the long-term debt cycle?",
-              "back": "Debt building up over decades until it is too heavy relative to income, ending in a painful deleveraging."
-            },
-            {
-              "front": "What is deleveraging?",
-              "back": "Reducing debt relative to income, through spending cuts, defaults, wealth transfers or printing money. Done carefully it can be a beautiful deleveraging, in Dalio's phrase."
-            }
-          ],
-          "prompt": "If you borrowed money for a laptop today, what would you have to give up later? Was it worth it?"
-        },
-        {
-          "day": 6,
-          "title": "Why some countries are rich",
-          "items": [
-            {
-              "type": "video",
-              "yt": "jsZDlBU36n0",
-              "title": "Why nations fail",
-              "by": "James Robinson (TEDxAcademy)",
-              "mins": 19
-            },
-            {
-              "type": "video",
-              "yt": "0zvrGiPkVcs",
-              "title": "Social experiments to fight poverty",
-              "by": "Esther Duflo (TED)",
-              "mins": 17
-            },
-            {
-              "type": "video",
-              "yt": "n5-jsV_GqFM",
-              "title": "Why are some countries so rich and others so poor?",
-              "by": "Federal Reserve Bank of St. Louis",
-              "mins": 3
-            },
-            {
-              "type": "link",
-              "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database",
-              "title": "GDP per person over centuries: compare India, China, South Korea and the UK",
-              "by": "Our World in Data",
-              "mins": 5
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Why_Nations_Fail",
-              "title": "Why Nations Fail (read the summary and the criticism)",
-              "by": "Wikipedia",
-              "mins": 8
-            }
-          ],
-          "recall": [
-            {
-              "q": "What is the core argument of Why Nations Fail?",
-              "options": [
-                "Hot climates make countries poor",
-                "Countries prosper when institutions are inclusive, protecting property and letting many people take part, and stagnate when a narrow elite extracts wealth",
-                "Natural resources guarantee wealth",
-                "Wealth depends only on population size"
-              ],
-              "answer": 1,
-              "why": "Acemoglu and Robinson point to cases like North and South Korea, where similar people and geography ended up wildly different."
-            },
-            {
-              "q": "How do Esther Duflo and Abhijit Banerjee approach poverty differently from grand theories?",
-              "options": [
-                "They test specific programmes with randomised trials to see what actually works",
-                "They argue aid always fails",
-                "They argue aid always works",
-                "They focus only on GDP"
-              ],
-              "answer": 0,
-              "why": "Their experiments, many in India, won the 2019 economics Nobel shared with Michael Kremer."
-            },
-            {
-              "q": "Which statement best reflects how economists explain the gap between rich and poor countries?",
-              "options": [
-                "There is one proven cause",
-                "It is purely luck",
-                "Several factors interact, including institutions, geography, history, education and technology, and economists still debate their weight",
-                "Rich countries simply work harder"
-              ],
-              "answer": 2,
-              "why": "Institutions get much attention, but geography, colonial history and human capital matter too, and the debate is live."
-            }
-          ],
-          "cards": [
-            {
-              "front": "Inclusive versus extractive institutions?",
-              "back": "Inclusive ones spread power and opportunity widely and encourage investment. Extractive ones let a narrow group capture wealth, which discourages effort and innovation."
-            },
-            {
-              "front": "What is a randomised controlled trial in development economics?",
-              "back": "Randomly giving a programme to some villages or people and not others, then comparing results, to learn what works."
-            },
-            {
-              "front": "What is GDP per person?",
-              "back": "Total output divided by population. A rough measure of average living standards that leaves out inequality and unpaid work."
-            }
-          ],
-          "prompt": "South Korea was about as poor as India in 1960. What do you think made the biggest difference since?"
-        },
-        {
-          "day": 7,
-          "title": "Catch-up: week 1",
-          "catchup": true,
-          "items": []
-        }
-      ]
+     "day": 1,
+     "id": "the-1500-dollar-sandwich",
+     "title": "The 1,500 dollar sandwich",
+     "hook": "A man decides to make a chicken sandwich completely on his own. He grows the wheat, boils the sea for salt and meets the chicken. It takes six months.",
+     "takeaway": "Nobody can make an ordinary sandwich alone. It is cheap because thousands of strangers each do one small thing very well, and trade the results without ever meeting.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "URvWSsAgtJE",
+       "title": "How to Make a $1500 Sandwich in Only 6 Months",
+       "by": "How To Make Everything",
+       "mins": 4,
+       "year": 2015
+      },
+      {
+       "type": "video",
+       "yt": "_rk2hPrEnk8",
+       "title": "Why Chicken Sandwiches Don’t Cost $1500",
+       "by": "Wendover Productions",
+       "mins": 11,
+       "year": 2016
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why is a shop sandwich so cheap?",
+       "options": [
+        "Shops always sell them at a loss",
+        "Many people each do one job well",
+        "The state pays for the bread",
+        "Good ingredients cost nothing"
+       ],
+       "answer": 1,
+       "why": "That is specialisation. A farm that grows only wheat grows it far better than you could."
+      },
+      {
+       "q": "What lets huge farms and factories sell at tiny prices?",
+       "options": [
+        "They use ingredients that nobody else would eat",
+        "They are not allowed to make any profit at all",
+        "Fixed costs are shared over many items"
+       ],
+       "answer": 2,
+       "why": "A machine costs the same for one loaf or a million. Spread over a million loaves, it is almost nothing each."
+      },
+      {
+       "q": "What must be easy for all this to work?",
+       "options": [
+        "Trading with people you do not know",
+        "Meeting everybody who made your food",
+        "Knowing how to do every job yourself"
+       ],
+       "answer": 0,
+       "why": "Money, roads, contracts and trust make it possible. The rest of this track is about what happens when they work, and when they do not."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is specialisation?",
+       "back": "Each person or firm concentrates on one thing and trades for the rest."
+      },
+      {
+       "front": "What are economies of scale?",
+       "back": "Making more of something lowers the cost of each one, because big fixed costs are shared."
+      }
+     ],
+     "prompt": "Pick something on your table. How many people do you think touched it?"
     },
     {
-      "week": 2,
-      "title": "Power and the world map",
-      "days": [
-        {
-          "day": 8,
-          "title": "Geography as destiny",
-          "items": [
-            {
-              "type": "video",
-              "yt": "e-WO-c9xHms",
-              "title": "How geography gave the US power",
-              "by": "Wendover Productions",
-              "mins": 10
-            },
-            {
-              "type": "video",
-              "yt": "v3C_5bsdQWg",
-              "title": "Russia's geography problem",
-              "by": "Wendover Productions",
-              "mins": 12
-            },
-            {
-              "type": "video",
-              "yt": "2d7XeeC6nrs",
-              "title": "How geography explains our world (part 1)",
-              "by": "Tim Marshall (Intelligence Squared)",
-              "mins": 26
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Prisoners_of_Geography",
-              "title": "Prisoners of Geography (book summary)",
-              "by": "Wikipedia",
-              "mins": 5
-            }
-          ],
-          "recall": [
-            {
-              "q": "Why do rivers matter so much to a country's wealth?",
-              "options": [
-                "They look nice on maps",
-                "They block all invaders",
-                "They provide drinking water only",
-                "Navigable rivers make moving goods very cheap, so they help trade and cities grow"
-              ],
-              "answer": 3,
-              "why": "Shipping by water is far cheaper than by land; the US Mississippi system is a classic example of a geographic gift."
-            },
-            {
-              "q": "Why does Russia worry so much about the flat land to its west?",
-              "options": [
-                "The North European Plain offers no mountains to stop invaders, as history has repeatedly shown",
-                "It is full of oil",
-                "It is too cold to farm",
-                "It is all ocean"
-              ],
-              "answer": 0,
-              "why": "Tim Marshall and others argue this exposure shapes Russian strategy, though geography explains pressures, not every choice leaders make."
-            },
-            {
-              "q": "What is a fair criticism of geography-as-destiny thinking?",
-              "options": [
-                "Geography does not matter at all",
-                "It can underplay people's choices, institutions and technology, which can overcome geographic limits",
-                "Maps are always wrong",
-                "It only applies to islands"
-              ],
-              "answer": 1,
-              "why": "Singapore and Switzerland show that policy and institutions can beat poor starting cards."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is geopolitics?",
-              "back": "The study of how geography, such as rivers, mountains, coastlines and resources, shapes the power and choices of countries."
-            },
-            {
-              "front": "Why are Himalayas important for India's geopolitics?",
-              "back": "They form a huge natural barrier with China, so most of the tension plays out in high, remote border areas rather than open plains."
-            },
-            {
-              "front": "What is a chokepoint?",
-              "back": "A narrow passage on a vital trade route, like the Strait of Hormuz or Malacca, where a blockage would disrupt world trade."
-            }
-          ],
-          "prompt": "Look at a map of India. Which single geographic feature do you think has shaped India's history the most?"
-        },
-        {
-          "day": 9,
-          "title": "The almighty dollar and the sanctions weapon",
-          "items": [
-            {
-              "type": "video",
-              "yt": "kkkH-0khoQw",
-              "title": "Why is the dollar so powerful?",
-              "by": "CNBC International",
-              "mins": 8
-            },
-            {
-              "type": "video",
-              "yt": "dTZSVJlm3cY",
-              "title": "Bretton Woods: the deal that made the dollar king",
-              "by": "Ryan O'Connell, CFA",
-              "mins": 9
-            },
-            {
-              "type": "video",
-              "yt": "y4ppy3dVz8c",
-              "title": "WTF are sanctions? (and will they work against Putin?)",
-              "by": "Johnny Harris",
-              "mins": 13
-            },
-            {
-              "type": "video",
-              "yt": "zrK2B2yMPrA",
-              "title": "Do sanctions work?",
-              "by": "Economics Explained",
-              "mins": 18
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Reserve_currency",
-              "title": "Reserve currency (read the intro and the US dollar section)",
-              "by": "Wikipedia",
-              "mins": 6
-            }
-          ],
-          "recall": [
-            {
-              "q": "What does it mean that the dollar is the world's main reserve currency?",
-              "options": [
-                "Every country must use dollars at home",
-                "The dollar is backed by gold",
-                "Central banks hold large dollar savings and much world trade and borrowing is priced in dollars",
-                "Only Americans can hold dollars"
-              ],
-              "answer": 2,
-              "why": "Oil, many commodities and lots of cross-border loans are priced in dollars, which keeps demand for them high."
-            },
-            {
-              "q": "Why can the US impose powerful financial sanctions?",
-              "options": [
-                "Because so many international payments pass through US dollars and US banks, cutting someone off isolates them",
-                "Because it owns every bank in the world",
-                "Because the UN orders it",
-                "Because it prints every country's money"
-              ],
-              "answer": 0,
-              "why": "Control over dollar clearing gives the US, with its allies, enormous leverage, as seen when about 300 billion dollars of Russia's reserves were frozen in 2022."
-            },
-            {
-              "q": "What does the evidence say about whether sanctions work?",
-              "options": [
-                "They always change a government's behaviour quickly",
-                "They never have any effect",
-                "They only hurt the country imposing them",
-                "They can impose real economic costs, but often fail to change regime behaviour and can hurt ordinary people"
-              ],
-              "answer": 3,
-              "why": "Iran, Russia and North Korea show the mixed record: economies suffer, governments adapt, and workarounds appear."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What was the Bretton Woods system?",
-              "back": "A 1944 deal fixing currencies to the dollar, and the dollar to gold at 35 dollars an ounce. It ended in 1971 when the US stopped converting dollars to gold."
-            },
-            {
-              "front": "What is SWIFT?",
-              "back": "A Belgium-based messaging network banks use to send payment instructions. Cutting a bank off from it makes international payments much harder."
-            },
-            {
-              "front": "What is the exorbitant privilege?",
-              "back": "The advantage the US gets from issuing the reserve currency, such as borrowing cheaply in its own money."
-            }
-          ],
-          "prompt": "India buys oil and sells software in dollars. How might a stronger or weaker dollar affect your future salary or prices?"
-        },
-        {
-          "day": 10,
-          "title": "Oil, OPEC and energy power",
-          "items": [
-            {
-              "type": "video",
-              "yt": "MLRwReSykxY",
-              "title": "OPEC: the cartel controlling the world's oil",
-              "by": "TLDR News Global",
-              "mins": 10
-            },
-            {
-              "type": "video",
-              "yt": "AR2Y8NU3k-k",
-              "title": "Energy crisis: what can 1973 teach us?",
-              "by": "The Economist",
-              "mins": 15
-            },
-            {
-              "type": "video",
-              "yt": "CKLx3J7U6_Q",
-              "title": "Why we can't just stop oil",
-              "by": "Economics Explained",
-              "mins": 15
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/1973_oil_crisis",
-              "title": "1973 oil crisis (read the intro and economic effects)",
-              "by": "Wikipedia",
-              "mins": 10
-            }
-          ],
-          "recall": [
-            {
-              "q": "What happened in the 1973 oil embargo?",
-              "options": [
-                "Oil became free for a year",
-                "Arab oil producers cut supplies to countries backing Israel, and world oil prices roughly quadrupled",
-                "The US banned oil exports to Europe",
-                "OPEC was dissolved"
-              ],
-              "answer": 1,
-              "why": "Prices went from about 3 dollars to nearly 12 dollars a barrel, triggering queues, inflation and recession in importing countries."
-            },
-            {
-              "q": "Why do small changes in oil supply cause big price swings?",
-              "options": [
-                "Oil is sold only once a year",
-                "Oil companies set prices by lottery",
-                "In the short run people cannot easily cut their oil use, so demand barely responds and prices must move a lot",
-                "Because oil is light"
-              ],
-              "answer": 2,
-              "why": "Economists call this inelastic demand: you still need to get to work tomorrow, whatever petrol costs."
-            },
-            {
-              "q": "Why does the oil price matter so much for India?",
-              "options": [
-                "India imports most of the crude oil it uses, so higher prices widen the trade deficit and push up inflation",
-                "India exports most of the world's oil",
-                "India does not use oil",
-                "Oil prices only affect cars"
-              ],
-              "answer": 0,
-              "why": "Oil is one of India's biggest import bills, so a price spike hits the rupee, inflation and government budgets."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is OPEC?",
-              "back": "The Organization of the Petroleum Exporting Countries, founded in 1960, which coordinates oil output among members. With Russia and others it forms OPEC plus."
-            },
-            {
-              "front": "What is a cartel?",
-              "back": "A group of producers that coordinate output or prices to raise profits. OPEC's power depends on members actually sticking to quotas."
-            },
-            {
-              "front": "What is inelastic demand?",
-              "back": "When the quantity people buy changes little as price changes, as with fuel and medicine in the short run."
-            }
-          ],
-          "prompt": "If petrol prices doubled tomorrow, list three ways your family's spending would change."
-        },
-        {
-          "day": 11,
-          "title": "China's rise",
-          "items": [
-            {
-              "type": "video",
-              "yt": "qw-FLc7Z01Q",
-              "title": "How China became so powerful",
-              "by": "Johnny Harris",
-              "mins": 16
-            },
-            {
-              "type": "video",
-              "yt": "eNG4t3xNK44",
-              "title": "How China became the world's factory",
-              "by": "CaspianReport",
-              "mins": 17
-            },
-            {
-              "type": "video",
-              "yt": "1fmKwvhvLWY",
-              "title": "China's economy explained: why Beijing needs a new growth model",
-              "by": "The Economist",
-              "mins": 9
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Reform_and_opening_up",
-              "title": "Reform and opening up (read the intro and the first phase)",
-              "by": "Wikipedia",
-              "mins": 10
-            }
-          ],
-          "recall": [
-            {
-              "q": "What changed in China after 1978 under Deng Xiaoping?",
-              "options": [
-                "China closed itself off from the world",
-                "All private business was banned",
-                "Farmers were allowed to sell surplus crops, special economic zones welcomed foreign investment, and markets gradually grew",
-                "China adopted a gold standard"
-              ],
-              "answer": 2,
-              "why": "Reform and opening up mixed markets with Communist Party control, and hundreds of millions of people left extreme poverty."
-            },
-            {
-              "q": "Which ingredients made China the world's factory?",
-              "options": [
-                "Only cheap labour",
-                "A huge workforce moving from farms to cities, heavy investment in infrastructure, export zones and deep supplier networks",
-                "Luck alone",
-                "Very high tariffs on all imports"
-              ],
-              "answer": 1,
-              "why": "Low wages mattered early, but ports, power, roads and dense clusters of suppliers are what keep manufacturing there."
-            },
-            {
-              "q": "What challenges does China's economy face now?",
-              "options": [
-                "Too few people of working age, high debt, a troubled property sector and reliance on investment",
-                "Too much consumer spending",
-                "No factories left",
-                "A shortage of savings"
-              ],
-              "answer": 0,
-              "why": "An ageing population and a property slump mean the old growth model of building more is running out of steam."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is a special economic zone?",
-              "back": "An area with looser rules, lower taxes and easier trade to attract investment. Shenzhen grew from a small town into a giant city this way."
-            },
-            {
-              "front": "Why compare China and India?",
-              "back": "Both had about a billion people and were poor around 1980. China grew faster through manufacturing exports; India's growth leaned more on services."
-            },
-            {
-              "front": "What is the middle-income trap?",
-              "back": "When a country grows out of poverty but then stalls before becoming rich, because cheap labour advantages fade before innovation takes over."
-            }
-          ],
-          "prompt": "Look at the labels on five things you own. How many say Made in China, and why do you think that is?"
-        },
-        {
-          "day": 12,
-          "title": "The chip war and Taiwan",
-          "items": [
-            {
-              "type": "video",
-              "yt": "XTDOgrTlTco",
-              "title": "The strange reason the US lost control of chip manufacturing",
-              "by": "Chris Miller (Big Think)",
-              "mins": 21
-            },
-            {
-              "type": "video",
-              "yt": "-DCZsT2plw8",
-              "title": "How TSMC keeps getting better",
-              "by": "Asianometry",
-              "mins": 14
-            },
-            {
-              "type": "video",
-              "yt": "AFrILTWfmEU",
-              "title": "Can Taiwan's microchips act as a silicon shield?",
-              "by": "BBC Newsnight",
-              "mins": 9
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/TSMC",
-              "title": "TSMC (read the intro and history)",
-              "by": "Wikipedia",
-              "mins": 8
-            }
-          ],
-          "recall": [
-            {
-              "q": "What was TSMC's big business idea when Morris Chang founded it in 1987?",
-              "options": [
-                "Designing its own phones",
-                "Selling software",
-                "Mining silicon",
-                "Manufacturing chips designed by other companies, so they would not need their own factories"
-              ],
-              "answer": 3,
-              "why": "The pure-play foundry let companies like Apple and Nvidia design chips without building fabs that cost billions."
-            },
-            {
-              "q": "Why is advanced chipmaking so concentrated in a few places?",
-              "options": [
-                "Each step needs enormous investment and rare expertise, and suppliers like ASML for EUV machines are near monopolies",
-                "Chips can only be made near the sea",
-                "Laws forbid other countries from trying",
-                "It is very cheap and easy"
-              ],
-              "answer": 0,
-              "why": "A single EUV machine costs well over a hundred million dollars, and only ASML makes them."
-            },
-            {
-              "q": "What is meant by Taiwan's silicon shield?",
-              "options": [
-                "A physical wall around Taiwan",
-                "The idea that the world's dependence on Taiwan's chips raises the cost of any attack, giving it protection",
-                "A cybersecurity product",
-                "A US military base"
-              ],
-              "answer": 1,
-              "why": "It is a debated idea: some argue it deters conflict, others worry it fades as chip factories spread to the US, Japan and elsewhere."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is a foundry in chipmaking?",
-              "back": "A company that manufactures chips designed by others. TSMC is the largest, with roughly 70 percent of the foundry market."
-            },
-            {
-              "front": "What does ASML make?",
-              "back": "Lithography machines, including the only commercial EUV machines, which print the finest patterns on chips using 13.5 nanometre light."
-            },
-            {
-              "front": "What are export controls on chips?",
-              "back": "Rules, used by the US and allies since 2022, that limit selling advanced chips and chipmaking tools to China."
-            }
-          ],
-          "prompt": "As a CS student, which products you use every day depend on chips made in Taiwan? What would happen if supply stopped?"
-        },
-        {
-          "day": 13,
-          "title": "Supply chains and the ship that blocked the world",
-          "items": [
-            {
-              "type": "video",
-              "yt": "Gn7IoT_WSRA",
-              "title": "How containerization shaped the modern world",
-              "by": "TED-Ed",
-              "mins": 5
-            },
-            {
-              "type": "video",
-              "yt": "8d5d_HXGeMA",
-              "title": "How ocean shipping works (and why it's broken)",
-              "by": "Wendover Productions",
-              "mins": 19
-            },
-            {
-              "type": "video",
-              "yt": "Ty-m4pm8oog",
-              "title": "What really happened at the Suez Canal?",
-              "by": "Practical Engineering",
-              "mins": 12
-            },
-            {
-              "type": "video",
-              "yt": "i9p-a8YJO-o",
-              "title": "How the Suez Canal changed the world",
-              "by": "TED-Ed",
-              "mins": 5
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/2021_Suez_Canal_obstruction",
-              "title": "2021 Suez Canal obstruction",
-              "by": "Wikipedia",
-              "mins": 8
-            }
-          ],
-          "recall": [
-            {
-              "q": "Why did the humble shipping container change the world economy?",
-              "options": [
-                "It made ships faster",
-                "It replaced trucks",
-                "Standard boxes moved by crane between ships, trains and trucks slashed loading time and cost, making global supply chains cheap",
-                "It made ports unnecessary"
-              ],
-              "answer": 2,
-              "why": "Before containers, cargo was loaded piece by piece; standardisation turned shipping into a cheap, predictable machine."
-            },
-            {
-              "q": "In March 2021 the Ever Given got stuck in the Suez Canal for about six days. Why did it matter so much?",
-              "options": [
-                "Roughly 12 percent of world trade uses the canal, and hundreds of ships piled up, delaying goods worth billions of dollars a day",
-                "It sank a whole port",
-                "It closed the Panama Canal too",
-                "It destroyed Egypt's economy permanently"
-              ],
-              "answer": 0,
-              "why": "Estimates put trade held up at about 9.6 billion dollars per day, showing how a single chokepoint can jam global supply chains."
-            },
-            {
-              "q": "What trade-off do lean, just-in-time supply chains make?",
-              "options": [
-                "They are expensive but very safe",
-                "They avoid all risk",
-                "They need no planning",
-                "They cut costs by holding little stock, but a single disruption can quickly cause shortages"
-              ],
-              "answer": 3,
-              "why": "The pandemic and the Ever Given pushed firms to weigh resilience, such as extra stock or second suppliers, against efficiency."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is just-in-time manufacturing?",
-              "back": "Getting parts delivered exactly when needed instead of storing them. Efficient, but fragile when shipping is disrupted."
-            },
-            {
-              "front": "What is friend-shoring or China plus one?",
-              "back": "Moving some production to allied or alternative countries, such as India or Vietnam, to reduce dependence on one supplier country."
-            },
-            {
-              "front": "What is a TEU?",
-              "back": "A twenty-foot equivalent unit, the standard size used to measure container ship capacity."
-            }
-          ],
-          "prompt": "Pick something you ordered online recently. Trace its likely journey from factory to your door."
-        },
-        {
-          "day": 14,
-          "title": "Catch-up: week 2",
-          "catchup": true,
-          "items": []
-        }
-      ]
+     "day": 2,
+     "id": "price-tags",
+     "title": "What a price is trying to tell you",
+     "hook": "You will die without water and can live happily without diamonds. So why does the diamond cost more? The answer is hiding in every price tag you have ever seen.",
+     "takeaway": "A price is a message. It says how much people want one more of something and how hard it is to make one more, and it tells strangers what to do next.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "g9aDizJpd_s",
+       "title": "Supply and Demand: Crash Course Economics #4",
+       "by": "CrashCourse",
+       "mins": 10,
+       "year": 2015
+      },
+      {
+       "type": "video",
+       "yt": "e7S8jWh6AEs",
+       "title": "The paradox of value - Akshita Agarwal",
+       "by": "TED-Ed",
+       "mins": 4,
+       "year": 2016
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why are diamonds dearer than water?",
+       "options": [
+        "Diamonds are more useful to us",
+        "Water has no real owner",
+        "Diamonds are heavier to carry",
+        "One more glass of water adds little"
+       ],
+       "answer": 3,
+       "why": "Price follows the value of the next one, not of all of them. In a desert the prices would swap places."
+      },
+      {
+       "q": "Rain ruins the onion harvest. What does the higher price do?",
+       "options": [
+        "Tells buyers to use fewer and farmers to grow more",
+        "Punishes the farmers for having planned so badly",
+        "Makes sure that everybody gets the same amount of onions"
+       ],
+       "answer": 0,
+       "why": "Nobody gives an order. The price carries the news. It also hurts poorer families most, which is why onions can lose elections in India."
+      },
+      {
+       "q": "What usually happens when a price is held far below what people would pay?",
+       "options": [
+        "Sellers bring much more of it to market",
+        "Buyers lose interest and all stay at home",
+        "There is not enough to go round"
+       ],
+       "answer": 2,
+       "why": "More people want it and fewer want to sell it, so you get queues, empty shelves or a black market."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What does a price tell people?",
+       "back": "How much something is wanted compared with how much of it there is."
+      },
+      {
+       "front": "Why is water cheap and a diamond expensive?",
+       "back": "We already have plenty of water, so one more glass adds little. One more diamond is rare."
+      }
+     ]
     },
     {
-      "week": 3,
-      "title": "India and the future",
-      "days": [
-        {
-          "day": 15,
-          "title": "1991: the year India opened up",
-          "items": [
-            {
-              "type": "video",
-              "yt": "it8urKsgs44",
-              "title": "The 1991 crisis: the week India changed forever",
-              "by": "Behind.",
-              "mins": 24
-            },
-            {
-              "type": "video",
-              "yt": "MVxhaHRC4rk",
-              "title": "Manmohan Singh on how the 1991 reforms were brought about",
-              "by": "Market Today",
-              "mins": 3
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/1991_Indian_economic_crisis",
-              "title": "1991 Indian economic crisis",
-              "by": "Wikipedia",
-              "mins": 10
-            },
-            {
-              "type": "link",
-              "url": "https://www.indiabudget.gov.in/doc/bspeech/bs199192.pdf",
-              "title": "The July 1991 budget speech (read the opening and the famous closing about an idea whose time has come)",
-              "by": "Manmohan Singh (Government of India)",
-              "mins": 15
-            }
-          ],
-          "recall": [
-            {
-              "q": "How close to the edge was India in mid-1991?",
-              "options": [
-                "It had record reserves",
-                "Foreign exchange reserves covered only about three weeks of essential imports, and gold was flown abroad as collateral for loans",
-                "It had just joined the European Union",
-                "It had no debts at all"
-              ],
-              "answer": 1,
-              "why": "The Reserve Bank shipped gold to the Bank of England and UBS, a moment that shocked the country into reform."
-            },
-            {
-              "q": "What was the Licence Raj?",
-              "options": [
-                "A system where businesses needed many government licences to start, expand or change production",
-                "A driving licence scheme",
-                "A type of British tax",
-                "A software licence"
-              ],
-              "answer": 0,
-              "why": "The 1991 reforms abolished most industrial licensing, cut tariffs and welcomed foreign investment."
-            },
-            {
-              "q": "Which best describes the 1991 reforms?",
-              "options": [
-                "They privatised every company overnight",
-                "They ended all government role in the economy",
-                "Liberalisation, privatisation and globalisation: freeing industry, opening to trade and investment, and devaluing the rupee",
-                "They banned imports"
-              ],
-              "answer": 2,
-              "why": "Often called LPG reforms, they were led by Prime Minister Narasimha Rao and Finance Minister Manmohan Singh, and debated ever since about who gained most."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is a balance of payments crisis?",
-              "back": "When a country runs out of foreign currency to pay for imports and debts. India hit one in 1991."
-            },
-            {
-              "front": "Who led the 1991 reforms?",
-              "back": "Prime Minister P. V. Narasimha Rao and Finance Minister Manmohan Singh, helped by an emergency IMF loan."
-            },
-            {
-              "front": "Why did India devalue the rupee in 1991?",
-              "back": "To make exports cheaper abroad and imports dearer, easing the shortage of foreign currency. It fell by roughly 18 percent in two steps."
-            }
-          ],
-          "prompt": "Ask a parent or grandparent what buying a phone, scooter or plane ticket was like before 1991."
-        },
-        {
-          "day": 16,
-          "title": "India's growth puzzle: jobs, factories and a young nation",
-          "items": [
-            {
-              "type": "video",
-              "yt": "6UYK0ayEW08",
-              "title": "How strong is India's economy?",
-              "by": "Economics Explained",
-              "mins": 16
-            },
-            {
-              "type": "video",
-              "yt": "0DrAzdRo3RM",
-              "title": "Is Make in India failing?",
-              "by": "Think School",
-              "mins": 27
-            },
-            {
-              "type": "video",
-              "yt": "bhkrS0qSJLg",
-              "title": "Demographic dividend explained",
-              "by": "UNFPA",
-              "mins": 3
-            },
-            {
-              "type": "video",
-              "yt": "fX7oFJEDF3s",
-              "title": "India's economic growth: manufacturing, services and jobs",
-              "by": "Raghuram Rajan (Jaipur Literature Festival)",
-              "mins": 8
-            }
-          ],
-          "recall": [
-            {
-              "q": "What is the demographic dividend?",
-              "options": [
-                "A government bonus for large families",
-                "A tax on older people",
-                "A boost to growth when a large share of the population is of working age, if they find productive jobs",
-                "Money paid by companies to shareholders"
-              ],
-              "answer": 2,
-              "why": "India has one of the youngest large populations, but the dividend only pays out if young people get skills and good jobs."
-            },
-            {
-              "q": "Why do many economists worry about India's jobs story despite fast GDP growth?",
-              "options": [
-                "Growth has relied a lot on services and capital-heavy industry, while a huge share of workers remain in low-productivity farming and informal work",
-                "India has too many factory jobs",
-                "Unemployment is zero",
-                "India has no young people"
-              ],
-              "answer": 0,
-              "why": "Manufacturing has stayed a modest share of output, so the classic path of moving millions from farms to factories has been slower than in East Asia."
-            },
-            {
-              "q": "What are the main competing views on how India should grow?",
-              "options": [
-                "Everyone agrees on one plan",
-                "Ban all foreign companies",
-                "Return to the Licence Raj",
-                "Some push manufacturing with incentives like PLI, others argue India should lean into services and skills, and many say both need better education"
-              ],
-              "answer": 3,
-              "why": "Raghuram Rajan, for example, stresses human capital and services, while the government's Make in India and PLI schemes target factories."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is the PLI scheme?",
-              "back": "Production Linked Incentives: government payments to firms that increase manufacturing output in India, used for phones, electronics and more."
-            },
-            {
-              "front": "What is informal employment?",
-              "back": "Work without written contracts, social security or legal protection. Most Indian workers are in the informal sector."
-            },
-            {
-              "front": "Why is manufacturing seen as a jobs ladder?",
-              "back": "Factories can absorb many workers with modest skills and raise their productivity, as happened in China, Korea and Taiwan."
-            }
-          ],
-          "prompt": "Which do you think will create more good jobs for India in your lifetime: factories, services or something else? Why?"
-        },
-        {
-          "day": 17,
-          "title": "UPI and India Stack: code as soft power",
-          "items": [
-            {
-              "type": "video",
-              "yt": "NR7rJkE6o9I",
-              "title": "An overview of India's DPI story",
-              "by": "Pramod Varma (Centre for DPI)",
-              "mins": 33
-            },
-            {
-              "type": "video",
-              "yt": "mu_latESxu8",
-              "title": "After Singapore, India takes UPI to France",
-              "by": "Firstpost",
-              "mins": 4
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/India_Stack",
-              "title": "India Stack (read the layers: identity, payments, data)",
-              "by": "Wikipedia",
-              "mins": 8
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Unified_Payments_Interface",
-              "title": "Unified Payments Interface (skim the international section)",
-              "by": "Wikipedia",
-              "mins": 8
-            }
-          ],
-          "recall": [
-            {
-              "q": "What makes UPI digital public infrastructure rather than just another payment app?",
-              "options": [
-                "It is owned by one bank",
-                "It is an open, shared set of rails built by NPCI that any bank or app can plug into, so they compete on top",
-                "It only works in one city",
-                "It charges high fees to everyone"
-              ],
-              "answer": 1,
-              "why": "Like roads, shared rails let many companies build services, which is why PhonePe, Google Pay, Paytm and banks all interoperate."
-            },
-            {
-              "q": "Why do people call India Stack a form of soft power?",
-              "options": [
-                "India offers its digital public infrastructure model and links to other countries, building influence through useful technology",
-                "India forces other countries to use it",
-                "It is a military system",
-                "It replaces other countries' currencies"
-              ],
-              "answer": 0,
-              "why": "UPI links with Singapore's PayNow and acceptance in places like France and the UAE spread Indian influence without coercion."
-            },
-            {
-              "q": "What is a fair concern raised about digital public infrastructure like Aadhaar?",
-              "options": [
-                "It is too slow to be useful",
-                "Nobody uses it",
-                "Privacy, data protection and exclusion when systems fail, which India's Supreme Court addressed in its 2018 Aadhaar ruling",
-                "It only works offline"
-              ],
-              "answer": 2,
-              "why": "The court upheld Aadhaar but limited where it could be made mandatory, showing the balance between scale and rights."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is India Stack?",
-              "back": "A set of open digital building blocks: Aadhaar identity, UPI payments, and data sharing tools like DigiLocker and account aggregators."
-            },
-            {
-              "front": "Who built UPI?",
-              "back": "The National Payments Corporation of India, launched in 2016 and regulated by the RBI. It now handles billions of transactions a month."
-            },
-            {
-              "front": "What is digital public infrastructure?",
-              "back": "Shared digital systems, like roads for data and money, that governments provide so private and public services can be built on top."
-            }
-          ],
-          "prompt": "If you were designing a public digital rail for another country, what would you build first, and what safeguards would you add?"
-        },
-        {
-          "day": 18,
-          "title": "Climate economics: pricing the planet",
-          "items": [
-            {
-              "type": "video",
-              "yt": "ipVxxxqwBQw",
-              "title": "Who is responsible for climate change? Who needs to fix it?",
-              "by": "Kurzgesagt",
-              "mins": 11
-            },
-            {
-              "type": "video",
-              "yt": "WkIhyxO0EfY",
-              "title": "How climate change is a result of market failure",
-              "by": "Economics Unlocked",
-              "mins": 7
-            },
-            {
-              "type": "video",
-              "yt": "m5ych9oDtk0",
-              "title": "How do carbon markets work?",
-              "by": "The Economist",
-              "mins": 9
-            },
-            {
-              "type": "video",
-              "yt": "LxgMdjyw8uw",
-              "title": "We WILL fix climate change!",
-              "by": "Kurzgesagt",
-              "mins": 14
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Carbon_price",
-              "title": "Carbon price (read the intro: taxes versus cap and trade)",
-              "by": "Wikipedia",
-              "mins": 8
-            }
-          ],
-          "recall": [
-            {
-              "q": "Why do economists call climate change a market failure?",
-              "options": [
-                "Because markets are always wrong",
-                "Because energy is too cheap to measure",
-                "Because polluters do not pay for the damage their emissions cause others, an externality",
-                "Because nobody buys petrol"
-              ],
-              "answer": 2,
-              "why": "When harm is not in the price, people produce more of it than society would choose."
-            },
-            {
-              "q": "What is the idea behind a carbon price?",
-              "options": [
-                "Make emitting carbon cost money, through a tax or tradable permits, so people and firms find the cheapest ways to cut",
-                "Ban all fossil fuels immediately",
-                "Pay people to burn more coal",
-                "Fix the price of electricity forever"
-              ],
-              "answer": 0,
-              "why": "Putting the cost into prices uses the same price signal from day 1 to steer millions of decisions."
-            },
-            {
-              "q": "What fairness argument do countries like India make in climate talks?",
-              "options": [
-                "Rich countries have no emissions",
-                "Climate change does not affect India",
-                "Only India should cut emissions",
-                "Rich countries emitted most historical carbon and have far higher emissions per person, so they should move faster and help finance others"
-              ],
-              "answer": 3,
-              "why": "India's emissions per person are well below the world average, while its total emissions are large and growing, which makes the bargaining complex."
-            }
-          ],
-          "cards": [
-            {
-              "front": "What is an externality?",
-              "back": "A cost or benefit that falls on people outside a transaction. Pollution is the classic negative externality."
-            },
-            {
-              "front": "Carbon tax versus cap and trade?",
-              "back": "A tax fixes the price of emitting and lets quantity adjust. Cap and trade fixes the quantity and lets the permit price adjust."
-            },
-            {
-              "front": "What is a carbon border tax?",
-              "back": "A charge on imports based on their carbon content, like the EU's CBAM, which could affect Indian exports such as steel."
-            }
-          ],
-          "prompt": "Should a poor family pay the same carbon price as a rich one? How would you design it to be fair?"
-        },
-        {
-          "day": 19,
-          "title": "AI, automation and the future of work",
-          "items": [
-            {
-              "type": "video",
-              "yt": "th3nnEpITz0",
-              "title": "Will automation take away all our jobs?",
-              "by": "David Autor (TED)",
-              "mins": 19
-            },
-            {
-              "type": "video",
-              "yt": "DA5QV4Ld5eU",
-              "title": "How AI could affect jobs, explained by an MIT economist",
-              "by": "Noema Magazine",
-              "mins": 17
-            },
-            {
-              "type": "video",
-              "yt": "J-sMqnzHwI0",
-              "title": "AI won't steal your job: Andrew Ng interview",
-              "by": "The Economist",
-              "mins": 7
-            },
-            {
-              "type": "link",
-              "url": "https://en.wikipedia.org/wiki/Technological_unemployment",
-              "title": "Technological unemployment (read the intro and the history of the debate)",
-              "by": "Wikipedia",
-              "mins": 8
-            }
-          ],
-          "recall": [
-            {
-              "q": "Why did automation in the past not create permanent mass unemployment?",
-              "options": [
-                "Machines were always too weak",
-                "Governments banned machines",
-                "New tasks and industries appeared, and machines often complemented workers, raising demand for other skills",
-                "People stopped working"
-              ],
-              "answer": 2,
-              "why": "David Autor notes that ATMs did not end bank tellers; tellers shifted to other tasks as branches multiplied."
-            },
-            {
-              "q": "Why might AI be different from earlier automation?",
-              "options": [
-                "It can perform many cognitive tasks done by educated office workers, not just routine manual ones",
-                "It only affects farming",
-                "It cannot run on computers",
-                "It makes all goods expensive"
-              ],
-              "answer": 0,
-              "why": "Writing, coding, analysis and customer service are all exposed, which matters for a services-heavy economy like India's."
-            },
-            {
-              "q": "What is the most defensible view about AI and jobs right now?",
-              "options": [
-                "AI will certainly destroy all jobs within five years",
-                "AI will have no effect at all",
-                "Only artists are affected",
-                "Effects are uncertain: some tasks will be automated, others boosted, and policy, skills and adoption speed will shape who wins"
-              ],
-              "answer": 3,
-              "why": "Economists disagree on the size and speed, so the smart move is building skills that work with AI rather than betting on one forecast."
-            }
-          ],
-          "cards": [
-            {
-              "front": "Task versus job?",
-              "back": "Automation usually replaces specific tasks, not whole jobs. Jobs are bundles of tasks that get reshaped."
-            },
-            {
-              "front": "What is labour-market polarisation?",
-              "back": "Growth in high-skill and low-skill jobs while middle-skill routine jobs shrink, a pattern Autor documented with computers."
-            },
-            {
-              "front": "Why does AI matter for India's IT sector?",
-              "back": "Indian IT services employ millions in tasks like testing, support and coding that AI tools can speed up or partly automate."
-            }
-          ],
-          "prompt": "List three tasks in a job you want. Which could AI do, which would it help with, and which stay human?"
-        },
-        {
-          "day": 20,
-          "title": "How to read economic news without being fooled",
-          "items": [
-            {
-              "type": "video",
-              "yt": "E91bGT9BjYk",
-              "title": "How to spot a misleading graph",
-              "by": "TED-Ed",
-              "mins": 4
-            },
-            {
-              "type": "video",
-              "yt": "sxYrzzy3cq8",
-              "title": "How statistics can be misleading",
-              "by": "TED-Ed",
-              "mins": 4
-            },
-            {
-              "type": "video",
-              "yt": "Sm5xF-UYgdg",
-              "title": "How not to be ignorant about the world",
-              "by": "Hans and Ola Rosling (TED)",
-              "mins": 19
-            },
-            {
-              "type": "video",
-              "yt": "80dwLniVwVw",
-              "title": "How to make the world add up (first 25 minutes)",
-              "by": "Tim Harford (The Royal Institution)",
-              "mins": 25,
-              "start": 0,
-              "end": 1500
-            },
-            {
-              "type": "link",
-              "url": "https://ourworldindata.org/",
-              "title": "Our World in Data: pick any chart and check the source and units",
-              "by": "Our World in Data",
-              "mins": 5
-            }
-          ],
-          "recall": [
-            {
-              "q": "A headline says GDP grew 8 percent. What should you ask first?",
-              "options": [
-                "Nothing, it must be good",
-                "Is it real or nominal, compared with what period, and from what base?",
-                "Who wrote the headline's font",
-                "Whether the stock market rose"
-              ],
-              "answer": 1,
-              "why": "Growth after a slump can look huge from a low base, and nominal numbers include inflation."
-            },
-            {
-              "q": "A chart's vertical axis starts at 95 instead of 0. What is the risk?",
-              "options": [
-                "Small differences look dramatic",
-                "The data becomes more accurate",
-                "Nothing changes",
-                "The chart becomes easier to trust"
-              ],
-              "answer": 0,
-              "why": "Truncated axes exaggerate changes, a classic trick in misleading graphs."
-            },
-            {
-              "q": "Tim Harford's main advice for handling statistics is to do what first?",
-              "options": [
-                "Distrust every number",
-                "Believe numbers that agree with you",
-                "Ignore all data",
-                "Notice your emotional reaction to a claim before judging it, then check what is being measured"
-              ],
-              "answer": 3,
-              "why": "We are most easily fooled by numbers that confirm what we already feel, so slow down and look at definitions."
-            }
-          ],
-          "cards": [
-            {
-              "front": "Real versus nominal?",
-              "back": "Nominal numbers are in current money; real numbers remove inflation. Always ask which one a headline uses."
-            },
-            {
-              "front": "What is a base effect?",
-              "back": "When a growth rate looks big or small mainly because last year's number was unusually low or high."
-            },
-            {
-              "front": "Correlation versus causation?",
-              "back": "Two things moving together does not mean one causes the other. Look for a mechanism and for other explanations."
-            }
-          ],
-          "prompt": "Find one economic headline today. Rewrite it in a sentence that includes the base, the units and the comparison."
-        },
-        {
-          "day": 21,
-          "title": "Catch-up: week 3",
-          "catchup": true,
-          "items": []
-        }
-      ]
+     "day": 3,
+     "id": "the-cobra-effect",
+     "title": "A reward for dead snakes",
+     "hook": "Too many cobras in Delhi, so the story goes, and the British paid for every dead one. Soon there were more cobras than ever. Can you guess what people were doing?",
+     "takeaway": "People respond to what you pay for, not to what you meant. Before you make a rule, ask how a clever person would play it, because somebody soon will.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "M4s13muQzgg",
+       "title": "The Cobra Effect: How Good Intentions Lead to Bad Outcomes",
+       "by": "After Skool",
+       "mins": 11,
+       "year": 2025
+      },
+      {
+       "type": "video",
+       "yt": "jILgxeNBK_8",
+       "title": "Why do competitors open their stores next to one another? - Jac de Haan",
+       "by": "TED-Ed",
+       "mins": 4,
+       "year": 2012
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why did paying for dead cobras backfire?",
+       "options": [
+        "The snakes learnt to hide",
+        "People began breeding cobras",
+        "Nobody wanted the money",
+        "The cobras were the wrong kind"
+       ],
+       "answer": 1,
+       "why": "The reward was for dead snakes, not for fewer snakes. The tale itself may be half legend, but the pattern is very real."
+      },
+      {
+       "q": "Two ice cream sellers end up side by side in the middle of the beach. Why?",
+       "options": [
+        "Each move made sense for the one who moved",
+        "Customers asked them both to stand together",
+        "It is the best place for all of the swimmers"
+       ],
+       "answer": 0,
+       "why": "Each one steps closer to win customers. They end up where neither gains, and the people at the ends walk further."
+      },
+      {
+       "q": "Colleges reward attendance. What might a cobra breeder do?",
+       "options": [
+        "Study harder at home each night",
+        "Ask for a more difficult exam",
+        "Turn up and sleep at the back"
+       ],
+       "answer": 2,
+       "why": "You get what you measure. It is worth remembering when you next design a leaderboard."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is an incentive?",
+       "back": "Anything that makes one choice more attractive than another, such as money, praise or a fine."
+      },
+      {
+       "front": "What is the cobra effect?",
+       "back": "A solution that makes the problem worse, because people chase the reward and not the goal."
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "week": 2,
+   "title": "The money machine",
+   "about": "Who makes money, why prices rise, and who holds the brake.",
+   "days": [
+    {
+     "day": 4,
+     "id": "why-prices-rise",
+     "title": "Why can’t prices just stay the same?",
+     "hook": "Everybody hates rising prices. And yet the people in charge of money want them to rise, just a little, every single year. Have they lost their minds?",
+     "takeaway": "A little inflation keeps money moving and leaves room for wages and rates to adjust. A lot of it destroys plans and savings. Falling prices can be just as dangerous.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "NLtnm_bRzPw",
+       "title": "Why can’t prices just stay the same?",
+       "by": "Vox",
+       "mins": 8,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "What do most central banks aim for?",
+       "options": [
+        "Low and steady inflation",
+        "No inflation, ever",
+        "Falling prices each year",
+        "Prices that double quickly"
+       ],
+       "answer": 0,
+       "why": "Many aim for about 2%. India aims for 4%, with some room on either side."
+      },
+      {
+       "q": "What is the danger when prices keep falling?",
+       "options": [
+        "Shops become too crowded with buyers",
+        "People wait, and business slows down",
+        "Money becomes too heavy to carry"
+       ],
+       "answer": 1,
+       "why": "Why buy today if it is cheaper next month? Sales drop, jobs go, and prices fall again."
+      },
+      {
+       "q": "Too many buyers chase too few goods. What happens to prices?",
+       "options": [
+        "They go down",
+        "They stay put",
+        "They go up"
+       ],
+       "answer": 2,
+       "why": "It is the same message you met on day 2, but this time from almost everything at once.",
+       "back": "price-tags"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is inflation?",
+       "back": "A general rise in prices across the economy, so money buys less."
+      },
+      {
+       "front": "What is deflation, and why is it feared?",
+       "back": "A general fall in prices. People delay buying, businesses shrink, and a slump can feed itself."
+      }
+     ]
+    },
+    {
+     "day": 5,
+     "id": "money-from-nothing",
+     "title": "Money out of thin air",
+     "hook": "Ask people where money comes from and they will say: a printing press. That is a very small part of it. Most money begins when somebody signs for a loan.",
+     "takeaway": "Most money is not printed. It appears as a number when a bank makes a loan and disappears when the loan is repaid. Trust, rules and central banks keep that in check.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "RygikaUoRU4",
+       "title": "How The US Magically Creates Money",
+       "by": "Primal Space",
+       "mins": 10,
+       "year": 2025
+      }
+     ],
+     "recall": [
+      {
+       "q": "How does most new money begin?",
+       "options": [
+        "When gold is dug up",
+        "When a bank makes a loan",
+        "When a coin is minted",
+        "When taxes are collected"
+       ],
+       "answer": 1,
+       "why": "The bank writes a number into the borrower’s account. That number can be spent like any other money."
+      },
+      {
+       "q": "Why can’t a country simply make everybody rich by creating money?",
+       "options": [
+        "The printing machines are too slow for that",
+        "The notes would all look exactly the same",
+        "There would be no more things to buy"
+       ],
+       "answer": 2,
+       "why": "More money chasing the same bread only gives you dearer bread."
+      },
+      {
+       "q": "Money is only useful if a stranger will accept it. What did the sandwich teach us about that?",
+       "options": [
+        "Trade between strangers runs on trust",
+        "Everybody should bake their own bread",
+        "Money should be made from good wheat"
+       ],
+       "answer": 0,
+       "why": "A note is a shared belief that somebody else will take it tomorrow.",
+       "back": "the-1500-dollar-sandwich"
+      }
+     ],
+     "cards": [
+      {
+       "front": "How do ordinary banks create money?",
+       "back": "By lending. The loan appears as a new deposit that the borrower can spend."
+      },
+      {
+       "front": "What gives modern money its value?",
+       "back": "People trust that others will accept it, that taxes can be paid in it, and that it is kept scarce enough."
+      }
+     ]
+    },
+    {
+     "day": 6,
+     "id": "the-big-lever",
+     "title": "The most powerful lever in the country",
+     "hook": "A few people sit down in a room and change one number by a quarter of a point. Months later, a family cannot afford a flat and a factory hires nobody. How?",
+     "takeaway": "When a central bank raises interest rates, borrowing costs more, people spend less and prices calm down. Pull too hard and the cure for inflation becomes a recession.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "R8VBRCs2jTU",
+       "title": "How does raising interest rates control inflation?",
+       "by": "The Economist",
+       "mins": 8,
+       "year": 2022
+      },
+      {
+       "type": "video",
+       "yt": "SwaCg7Gwtzw",
+       "title": "What causes an economic recession? - Richard Coffin",
+       "by": "TED-Ed",
+       "mins": 5,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "How do higher rates slow price rises?",
+       "options": [
+        "Shops are ordered to cut prices",
+        "More coins are taken from pockets",
+        "The state starts selling food",
+        "Loans cost more, so people spend less"
+       ],
+       "answer": 3,
+       "why": "Less spending means less pressure on prices. It is a blunt tool, and it takes months to work."
+      },
+      {
+       "q": "Why is it hard to get right?",
+       "options": [
+        "The effect shows up only much later",
+        "The number is always kept a secret",
+        "It can only be changed once in ten years"
+       ],
+       "answer": 0,
+       "why": "It is like a shower with a long pipe: by the time you feel it, you may have turned the tap too far."
+      },
+      {
+       "q": "How do higher rates affect the creation of new money?",
+       "options": [
+        "More loans, so far more new money",
+        "No effect, since money is printed",
+        "Fewer loans, so less new money"
+       ],
+       "answer": 2,
+       "why": "Most money starts as a loan. Make loans dearer and less of it appears.",
+       "back": "money-from-nothing"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the RBI’s main lever against inflation?",
+       "back": "The repo rate, the interest rate at which it lends to banks. It feeds through to loans everywhere."
+      },
+      {
+       "front": "What is a recession?",
+       "back": "A lasting, widespread fall in economic activity: people spend less, firms sell less, and jobs go."
+      }
+     ]
+    },
+    {
+     "day": 7,
+     "id": "hundred-trillion",
+     "title": "A banknote for a hundred trillion",
+     "hook": "It has fourteen zeros. By the time it was printed it could barely get you home on the bus. This is what happens when the machine from day 5 has no brake.",
+     "takeaway": "When a government pays its bills by printing, prices race ahead and trust in the money dies. Zimbabwe in the end dropped its own notes, because people had already stopped using them.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "5Wq0yv73NpY",
+       "title": "Zimbabwe’s Currency Crisis: the worthless $100 trillion bill",
+       "by": "PolyMatter",
+       "mins": 11,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "What fed Zimbabwe’s runaway prices?",
+       "options": [
+        "Too many tourists spending dollars",
+        "Printing money while less was produced",
+        "Shops that refused to open",
+        "A sudden mountain of gold"
+       ],
+       "answer": 1,
+       "why": "Farms and factories were making much less, and there was more and more money for what was left."
+      },
+      {
+       "q": "What do people do when prices rise by the hour?",
+       "options": [
+        "Spend at once or use another currency",
+        "Save as much as they can in the bank",
+        "Lend it to their friends for a long time"
+       ],
+       "answer": 0,
+       "why": "Holding the money means losing. So everybody passes it on faster, which makes it worse."
+      },
+      {
+       "q": "Which brake was missing?",
+       "options": [
+        "A tax on every sandwich that was sold",
+        "A reward for people who found old notes",
+        "A central bank free to say no"
+       ],
+       "answer": 2,
+       "why": "If the people who control the money must obey those who want to spend it, the lever on day 6 is useless.",
+       "back": "the-big-lever"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is hyperinflation?",
+       "back": "Prices rising so fast that money loses its use, often by 50% a month or more."
+      },
+      {
+       "front": "What usually causes hyperinflation?",
+       "back": "A government paying for its spending with new money, while the economy produces less."
+      }
+     ]
+    },
+    {
+     "day": 8,
+     "id": "the-pretend-money",
+     "title": "The pretend money that saved Brazil",
+     "hook": "Brazil had tried everything against wild prices. New notes, price freezes, more new notes. Then some economists had a strange idea: invent a currency that does not exist.",
+     "takeaway": "Part of high inflation lives in our heads: everybody raises prices because everybody else will. Brazil broke the habit by letting people think in a steady, imaginary unit first.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "cOTFUxUJe1o",
+       "title": "The Fake Currency That Saved Brazil’s Economy",
+       "by": "Half as Interesting",
+       "mins": 8,
+       "year": 2025
+      }
+     ],
+     "recall": [
+      {
+       "q": "What was clever about the pretend unit?",
+       "options": [
+        "Prices in it stayed steady",
+        "It was printed on gold",
+        "It could never be spent twice",
+        "It was cheaper to make"
+       ],
+       "answer": 0,
+       "why": "People saw stable prices in the new unit and learnt to believe in it. Then it was turned into the real money, the real."
+      },
+      {
+       "q": "Why do people expecting inflation help to cause it?",
+       "options": [
+        "They stop working until prices fall",
+        "They raise prices and wages in advance",
+        "They hide the price tags from others"
+       ],
+       "answer": 1,
+       "why": "If you believe costs will jump next month, you put your own price up today. So does everybody else."
+      },
+      {
+       "q": "Compare Brazil and Zimbabwe. What was really lost, and then won back, in Brazil?",
+       "options": [
+        "The printing machines",
+        "The taste for coffee",
+        "Trust in the money"
+       ],
+       "answer": 2,
+       "why": "Paper and ink are easy. Belief is the hard part.",
+       "back": "hundred-trillion"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What are inflation expectations?",
+       "back": "What people think prices will do. They act on it, which helps to make it come true."
+      },
+      {
+       "front": "What was Brazil’s trick in 1994?",
+       "back": "A pretend unit with steady prices, used for months before it became the real currency."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Trade and power",
+   "about": "Boxes, dollars and the art of hurting somebody without a war.",
+   "days": [
+    {
+     "day": 9,
+     "id": "tariffs",
+     "title": "The tax that starts a fight",
+     "hook": "In 1930 America raised a wall of taxes to protect its farmers. Its friends built walls too. Nearly a century later, we are at it again.",
+     "takeaway": "A tariff is a tax on imports. It can protect some local jobs, but buyers usually pay for it, and other countries tend to answer with tariffs of their own.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "BSdEiOYvKpE",
+       "title": "What are tariffs, and how do they work?",
+       "by": "TED-Ed",
+       "mins": 6,
+       "year": 2026
+      },
+      {
+       "type": "video",
+       "yt": "Iwa3vLoeNmQ",
+       "title": "Trade wars, explained",
+       "by": "Vox",
+       "mins": 5,
+       "year": 2018
+      }
+     ],
+     "recall": [
+      {
+       "q": "Who hands over the money for a tariff?",
+       "options": [
+        "The country that made the goods",
+        "The company importing the goods",
+        "The captain of the ship",
+        "The workers in the factory"
+       ],
+       "answer": 1,
+       "why": "The importer pays at the border, and usually passes much of it on to the buyers."
+      },
+      {
+       "q": "Why do countries use tariffs anyway?",
+       "options": [
+        "To make all goods cheaper for their people",
+        "To help foreign companies sell a lot more",
+        "To protect some industries or put on pressure"
+       ],
+       "answer": 2,
+       "why": "The people who gain are few and easy to see. The cost is spread thinly over everybody."
+      },
+      {
+       "q": "Country A adds a tariff and country B answers. Which old lesson is this?",
+       "options": [
+        "Each step makes sense, and both end up worse",
+        "A price is only a message between strangers",
+        "Printing more money never made anybody rich"
+       ],
+       "answer": 0,
+       "why": "It is the two ice cream sellers again, but with steel and soya beans.",
+       "back": "the-cobra-effect"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a tariff?",
+       "back": "A tax on goods coming into a country, paid by the importer."
+      },
+      {
+       "front": "Who usually ends up paying for a tariff?",
+       "back": "Mostly local companies and shoppers, through higher prices."
+      }
+     ]
+    },
+    {
+     "day": 10,
+     "id": "the-steel-box",
+     "title": "The box that shrank the world",
+     "hook": "Before 1956, loading a ship meant hundreds of men and days of carrying. Then came a plain steel box. And one windy morning, one ship full of them got stuck.",
+     "takeaway": "The shipping container made distance almost free, so factories could be anywhere. It also means that a jam in one narrow canal can empty shelves on the other side of the world.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "0MUkgDIQdcM",
+       "title": "How a Steel Box Changed the World: A Brief History of Shipping",
+       "by": "The Wall Street Journal",
+       "mins": 4,
+       "year": 2018
+      },
+      {
+       "type": "video",
+       "yt": "8RxmRw1kCrc",
+       "title": "How One Ship Caused a Global Traffic Jam",
+       "by": "neo",
+       "mins": 8,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why was a plain box such a revolution?",
+       "options": [
+        "It keeps food fresh for years",
+        "It floats if the ship sinks",
+        "It is lighter than a wooden one",
+        "It moves from ship to lorry unopened"
+       ],
+       "answer": 3,
+       "why": "Every crane, ship and lorry fits the same box. Loading went from days to hours."
+      },
+      {
+       "q": "What did the stuck ship in the Suez Canal reveal?",
+       "options": [
+        "World trade squeezes through a few narrow places",
+        "Big ships are far too slow to be of any real use",
+        "Egypt makes most of the goods that we buy"
+       ],
+       "answer": 0,
+       "why": "Suez, Hormuz, Malacca, Panama. A few narrow waters carry a huge share of what we use."
+      },
+      {
+       "q": "What did the box do to the sandwich from day 1?",
+       "options": [
+        "It made it far more expensive to buy",
+        "It meant that everything had to be local",
+        "It let its parts come from anywhere"
+       ],
+       "answer": 2,
+       "why": "Cheap transport means even more strangers can work together on a single lunch.",
+       "back": "the-1500-dollar-sandwich"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Why did containers cut the cost of trade?",
+       "back": "One standard box fits ships, trains and lorries, so goods are loaded once and not handled piece by piece."
+      },
+      {
+       "front": "What is a chokepoint?",
+       "back": "A narrow route, such as Suez or Hormuz, that a lot of trade must pass through."
+      }
+     ]
+    },
+    {
+     "day": 11,
+     "id": "king-dollar",
+     "title": "Why everybody wants dollars",
+     "hook": "An Indian company buys oil from an Arab country. Neither is American. They settle the bill in dollars. How did one country’s money become everybody’s money?",
+     "takeaway": "The world uses dollars because everybody else does, and because America’s markets are deep and trusted. That lets America borrow cheaply, and see and stop many payments.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "kkkH-0khoQw",
+       "title": "Why is the dollar so powerful?",
+       "by": "CNBC International",
+       "mins": 8,
+       "year": 2020
+      },
+      {
+       "type": "video",
+       "yt": "jsDwMGH5E8U",
+       "title": "How Global Trade Runs on U.S. Dollars",
+       "by": "The Wall Street Journal",
+       "mins": 4,
+       "year": 2020
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why do two non-American countries trade in dollars?",
+       "options": [
+        "The law forbids other money",
+        "Everyone accepts and trusts them",
+        "Dollars are printed on gold",
+        "It is cheaper to print them"
+       ],
+       "answer": 1,
+       "why": "It is like a common language. The more people speak it, the more useful it becomes."
+      },
+      {
+       "q": "What does America gain from this?",
+       "options": [
+        "It can borrow more cheaply",
+        "It never has to pay for imports",
+        "It owns every bank in the world"
+       ],
+       "answer": 0,
+       "why": "Everybody wants to hold safe dollars, so lending to America is popular. That keeps its interest rates lower."
+      },
+      {
+       "q": "The rupee falls against the dollar. Why does petrol in India cost more?",
+       "options": [
+        "Indian lorries use more fuel",
+        "Oil companies are paid in rupees",
+        "Oil is bought with dollars"
+       ],
+       "answer": 2,
+       "why": "Each dollar takes more rupees, and dearer fuel then pushes up the price of nearly everything that moves.",
+       "back": "why-prices-rise"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a reserve currency?",
+       "back": "Money that countries keep in store and use for trade with each other. Today that is mainly the dollar."
+      },
+      {
+       "front": "Why is it hard to replace the dollar?",
+       "back": "Everybody would have to switch together, to something just as trusted and easy to trade."
+      }
+     ]
+    },
+    {
+     "day": 12,
+     "id": "sanctions",
+     "title": "War without soldiers",
+     "hook": "How do you punish a country without firing a shot? You lock it out of the shops, the banks and the dollar. It hurts. But does it work?",
+     "takeaway": "Sanctions turn trade and the dollar into weapons. They can do real damage, but they often hurt ordinary people first, and they rarely change a leader’s mind quickly.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "y4ppy3dVz8c",
+       "title": "WTF Are Sanctions?? (and will they work against Putin?)",
+       "by": "Johnny Harris",
+       "mins": 13,
+       "year": 2022
+      }
+     ],
+     "recall": [
+      {
+       "q": "What are sanctions?",
+       "options": [
+        "Cutting a country off from trade or money",
+        "Sending an army over the border",
+        "Giving aid to poorer countries",
+        "A sports ban for bad behaviour"
+       ],
+       "answer": 0,
+       "why": "They can hit one person, one bank or a whole economy."
+      },
+      {
+       "q": "Why do they often fail to change a government?",
+       "options": [
+        "They are always over within a single week",
+        "Leaders pass the pain on and find new partners",
+        "Nobody ever notices that they have been hit"
+       ],
+       "answer": 1,
+       "why": "Russia turned to other buyers, India among them. The bill does not always reach the person it was meant for."
+      },
+      {
+       "q": "Why are American sanctions especially painful?",
+       "options": [
+        "America is the only country that makes any food",
+        "American soldiers are guarding all of the banks",
+        "So much of the world’s trade runs on dollars"
+       ],
+       "answer": 2,
+       "why": "Being cut off from dollars means being cut off from much of the world, not only from America.",
+       "back": "king-dollar"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What are economic sanctions?",
+       "back": "Limits on trade, banking or travel, used to put pressure on a country, a company or a person."
+      },
+      {
+       "front": "Why are sanctions popular with governments?",
+       "back": "They are a choice between angry words and war."
+      }
+     ]
+    },
+    {
+     "day": 13,
+     "id": "taiwan",
+     "title": "The island everybody needs",
+     "hook": "A small island, claimed by one great power and protected by another, makes most of the world’s most advanced chips. Look at the map, and you see why nobody sleeps well.",
+     "takeaway": "Taiwan matters for its place on the map, its history and its chips. When everybody depends on one spot, that spot is protected and in danger for the very same reason.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "kMhle4o0uk0",
+       "title": "Why China and the US are so obsessed with Taiwan",
+       "by": "DW News",
+       "mins": 16,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why does Taiwan matter so much to the world?",
+       "options": [
+        "It has the largest army in Asia",
+        "Its position, its politics and its chips",
+        "It is where all the oil comes from",
+        "It owns the Suez Canal"
+       ],
+       "answer": 1,
+       "why": "Phones, cars and AI all lean on chips made there, and it sits right on busy sea routes."
+      },
+      {
+       "q": "What could depending on each other do for peace?",
+       "options": [
+        "Make sure that a war can never happen",
+        "Make all of the countries equally strong",
+        "Make a war too costly for everybody"
+       ],
+       "answer": 2,
+       "why": "It raises the price of fighting. History shows that a high price is not a guarantee."
+      },
+      {
+       "q": "In what way is Taiwan like the Suez Canal?",
+       "options": [
+        "Too much passes through one place",
+        "It can be crossed in half an hour",
+        "It was dug by hand in the 1800s"
+       ],
+       "answer": 0,
+       "why": "A chokepoint does not need to be a canal. One set of factories will do. India is now paying to build some of its own.",
+       "back": "the-steel-box"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Why is Taiwan called a chokepoint for technology?",
+       "back": "Most of the world’s most advanced chips are made there, so trouble would hit almost every industry."
+      },
+      {
+       "front": "What is the “silicon shield”?",
+       "back": "The idea that the world’s need for Taiwan’s chips helps to protect it. Nobody knows how well that would hold."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Getting rich, together",
+   "about": "How poor countries climb, and what climbing is for.",
+   "days": [
+    {
+     "day": 14,
+     "id": "singapore",
+     "title": "From harbour to skyscrapers",
+     "hook": "No oil, hardly any land, not even enough water. In 1965 this tiny island was on its own and worried. One lifetime later it is richer than the country that once ruled it.",
+     "takeaway": "Being rich in resources is not what makes a country rich. Singapore bet on trust, skills, trade and clean government. It also kept tight control, so it is not a simple recipe.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "YSMWN8VpY6A",
+       "title": "How Singapore Got So Crazy Rich",
+       "by": "Bloomberg Originals",
+       "mins": 7,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "What did Singapore not have to begin with?",
+       "options": [
+        "A useful harbour",
+        "People willing to work",
+        "A place on trade routes",
+        "Natural resources to sell"
+       ],
+       "answer": 3,
+       "why": "It turned a good location and hard work into something more valuable than oil."
+      },
+      {
+       "q": "Why did foreign companies trust it?",
+       "options": [
+        "The rules were clear and officials honest",
+        "It promised them that wages would never rise",
+        "It was the only country with a tall building"
+       ],
+       "answer": 0,
+       "why": "A company building a factory wants to know that the rules will still hold in ten years."
+      },
+      {
+       "q": "Why did the steel box help a harbour city so much?",
+       "options": [
+        "The boxes were all invented there in secret",
+        "It meant that ships no longer needed ports",
+        "Ships from everywhere stopped to swap boxes"
+       ],
+       "answer": 2,
+       "why": "Singapore became one of the busiest container ports on Earth. Being in between is a business.",
+       "back": "the-steel-box"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What are institutions, in economics?",
+       "back": "The rules and habits people can rely on: courts, property, honest offices and stable policy."
+      },
+      {
+       "front": "What is the resource curse?",
+       "back": "Countries rich in oil or minerals often grow slowly, because easy money feeds corruption and fights."
+      }
+     ]
+    },
+    {
+     "day": 15,
+     "id": "china",
+     "title": "The biggest climb in history",
+     "hook": "In forty years, hundreds of millions of people left deep poverty. It is the largest economic change anybody has ever seen, and it began with a few cities allowed to break the rules.",
+     "takeaway": "China opened a few zones to the world, copied what worked and built at a huge scale. It lifted hundreds of millions of people, at a real cost to freedom, workers and nature.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "qw-FLc7Z01Q",
+       "title": "How China Became So Powerful",
+       "by": "Johnny Harris",
+       "mins": 16,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "How did China begin to open its economy?",
+       "options": [
+        "All in a single day",
+        "With a few test zones",
+        "By selling its islands",
+        "By closing every factory"
+       ],
+       "answer": 1,
+       "why": "Places like Shenzhen could try new rules. What worked was spread, and what failed stayed small."
+      },
+      {
+       "q": "What did it offer the world’s companies?",
+       "options": [
+        "Many workers and good ports and roads",
+        "The highest wages anywhere in Asia",
+        "Complete freedom to say anything"
+       ],
+       "answer": 0,
+       "why": "Cheap labour was the start. Suppliers all in one place became the real advantage."
+      },
+      {
+       "q": "China did many things unlike Singapore. What did both do?",
+       "options": [
+        "Lived from selling their own oil",
+        "Kept out all the foreign firms",
+        "Used trade to learn and grow"
+       ],
+       "answer": 2,
+       "why": "Both plugged into world trade and climbed from simple goods to difficult ones.",
+       "back": "singapore"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What are special economic zones?",
+       "back": "Areas with freer business rules, used by China to test reforms and attract factories."
+      },
+      {
+       "front": "Name one gain and one cost of China’s boom.",
+       "back": "Hundreds of millions left extreme poverty. Pollution, tight political control and heavy debt came with it."
+      }
+     ]
+    },
+    {
+     "day": 16,
+     "id": "india-1991",
+     "title": "Three weeks from empty",
+     "hook": "Summer 1991. India can pay for about three more weeks of imports. Planes fly its gold abroad as a guarantee. In July, a quiet economist stands up to give a speech.",
+     "takeaway": "A crisis forced India to open up in 1991: fewer licences, lower import barriers, a cheaper rupee. The panic lasted months. The change shaped the country you grew up in.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "lzWOsS3D0l4",
+       "title": "The Battle of 1991: How India’s Economy Was Reformed & Saved",
+       "by": "The Quint",
+       "mins": 5,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "What was India running out of in 1991?",
+       "options": [
+        "Foreign money to pay for imports",
+        "Rice and wheat for the cities",
+        "People to work in offices",
+        "Rupee notes in the banks"
+       ],
+       "answer": 0,
+       "why": "Oil had become dearer, exports to the Soviet Union collapsed and lenders lost faith. Reserves covered about three weeks."
+      },
+      {
+       "q": "What was the “licence raj”?",
+       "options": [
+        "A tax that was paid by lorry drivers at every state border",
+        "A system where firms needed permission for almost everything",
+        "A group of rich families who owned all of the driving schools"
+       ],
+       "answer": 1,
+       "why": "Opening a factory, or simply making more of something, needed government approval. Most of that was scrapped in 1991."
+      },
+      {
+       "q": "Why could India not pay for its oil in rupees?",
+       "options": [
+        "Rupees were too heavy",
+        "Oil was free back then",
+        "Sellers wanted dollars"
+       ],
+       "answer": 2,
+       "why": "Being short of dollars can stop a country, however hard its people work.",
+       "back": "king-dollar"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What happened in India in July 1991?",
+       "back": "The rupee was devalued and Manmohan Singh’s budget began opening the economy, under prime minister Narasimha Rao."
+      },
+      {
+       "front": "What was the licence raj?",
+       "back": "Decades of rules under which companies needed government permission to start, grow or import."
+      }
+     ],
+     "prompt": "Ask somebody at home what buying a phone or a scooter was like before 1991."
+    },
+    {
+     "day": 17,
+     "id": "india-now",
+     "title": "The country of the young",
+     "hook": "India is growing faster than any other big economy. It also has graduates who cannot find work. Both are true. Watch the hopeful story, then the uncomfortable one.",
+     "takeaway": "India is young, large and growing fast. That is a chance and not a guarantee. It pays off only if there are enough good jobs and good skills while the country is still young.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "UEEKAkIPjM8",
+       "title": "Is India Finally Reaching Its Economic Tipping Point?",
+       "by": "Bloomberg Television",
+       "mins": 10,
+       "year": 2026
+      },
+      {
+       "type": "video",
+       "yt": "cHkFU8BzeDw",
+       "title": "How India Is Failing Its Educated Youth",
+       "by": "Bloomberg Originals",
+       "mins": 8,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "When does a young population become an advantage?",
+       "options": [
+        "When people marry early",
+        "When there is good work for it",
+        "When prices stop rising",
+        "When it moves abroad"
+       ],
+       "answer": 1,
+       "why": "It is called the demographic dividend. Without jobs, the same numbers bring frustration."
+      },
+      {
+       "q": "Why can growth be high while jobs are few?",
+       "options": [
+        "Statistics about growth are always invented",
+        "Young people do not count in the economy",
+        "Some industries grow without many workers"
+       ],
+       "answer": 2,
+       "why": "Software and finance earn a lot with few people. Factories employ many, and India has fewer of those than it hoped."
+      },
+      {
+       "q": "What did China have at this stage that India is still trying to build?",
+       "options": [
+        "Millions of factory jobs",
+        "A lot of young people",
+        "A very long coastline"
+       ],
+       "answer": 0,
+       "why": "Making things for the world moved people from farms to wages. Services alone have not done that in India yet.",
+       "back": "china"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a demographic dividend?",
+       "back": "A period with many workers and few dependants, when a country can grow quickly if there are enough jobs."
+      },
+      {
+       "front": "Why is India’s growth called a puzzle?",
+       "back": "The economy grows fast, but good jobs do not grow as fast, especially for educated young people."
+      }
+     ]
+    },
+    {
+     "day": 18,
+     "id": "the-doughnut",
+     "title": "How big should it get?",
+     "hook": "You have seen how countries climb. One question is left, and grown-ups argue about it fiercely. Climb to what? And can the climbing go on forever?",
+     "takeaway": "An economy is a tool, not a goal. The hard part is giving everybody enough without wrecking the planet that feeds us, and good people still disagree on how.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "6MK6tuZ7Rws",
+       "title": "How do we create a better economy?",
+       "by": "TED-Ed",
+       "mins": 6,
+       "year": 2022
+      },
+      {
+       "type": "video",
+       "yt": "mT3P0YSNonE",
+       "title": "Can the economy grow forever?",
+       "by": "TED-Ed",
+       "mins": 6,
+       "year": 2022
+      }
+     ],
+     "recall": [
+      {
+       "q": "What does the doughnut picture show?",
+       "options": [
+        "The favourite food of economists",
+        "How to share out one cake",
+        "A country with nothing in the middle",
+        "A space between too little and too much"
+       ],
+       "answer": 3,
+       "why": "Inside the hole people lack the basics. Outside the ring we damage the planet. The aim is to live in between."
+      },
+      {
+       "q": "What does a rising GDP not tell you?",
+       "options": [
+        "Who gets it and what it costs nature",
+        "Whether more was bought and sold",
+        "Whether the total is above last year’s"
+       ],
+       "answer": 0,
+       "why": "GDP counts activity. Cleaning up an oil spill counts too."
+      },
+      {
+       "q": "A factory is paid for output and not for clean water. What will we get?",
+       "options": [
+        "Cleaner water without asking",
+        "Less of both, year after year",
+        "More output and dirtier water"
+       ],
+       "answer": 2,
+       "why": "Cobras again. Economies follow what we reward, so it matters a great deal what that is.",
+       "back": "the-cobra-effect"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is doughnut economics?",
+       "back": "The idea that everybody should have the basics while humanity stays within the limits of the planet."
+      },
+      {
+       "front": "The whole track in one line?",
+       "back": "Strangers cooperate through prices, money and trust, and rules decide who gains from it."
+      }
+     ],
+     "prompt": "If you could change one incentive in your country, which would it be?"
+    }
+   ]
+  }
+ ]
 }

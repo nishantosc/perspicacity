@@ -35,12 +35,12 @@ At 25 bits a day, the starting pool alone lasts about **half a year**, and the n
 
 **Daily learning**
 - **One mission a day** with a finish line: **Watch** (a hand-picked video), **Recall** (three questions on what you learned), **One line** (a journal sentence in your own words). Finishing is never blocked.
-- **364-day curriculum** across **16 tracks**, one field at a time in an order you choose, with about 1,000 videos and 920 flashcards inside. After the catch-up, each weekday brings fresh content from one field (the stay-current rotation).
+- **374-day curriculum** across **21 tracks**, in any order you choose, with 527 short explainer videos (about 20 minutes at most) and 751 flashcards. Tracks play by themselves: sit back, and the next day starts after a short pause with one optional question. Once the tracks are done, each weekday brings fresh content from one field (the stay-current rotation).
 - **Morning brief** from Gemini, once a day, plus a daily **spark** (fact and quiz) and **Fact of the moment**.
 - **Streaks, levels and XP**, **35 achievement badges** (first step, a week in, centurion, scholar, detective, sharp eye, tinkerer, total recall and more), and **weekly quests**. Little chimes, optional calm music that follows the time of day, and a welcome screen with a greeting and quote. All can be switched off.
 
 **Learn**
-- **Tracks:** a card grid with progress for every track and day.
+- **Tracks:** pick one, press play and watch. Chapters, days and your progress are on one page.
 - **Landmark papers** told as stories, many with a small demo to play with.
 - **Investigations:** 43 real disasters as detective cases. Name the root cause and see how close you were.
 - **Library:** 151 books, 56 podcasts, 101 blogs, 72 talks and 127 YouTube channels, searchable.
