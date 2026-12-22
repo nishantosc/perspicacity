@@ -1,960 +1,1219 @@
 {
-  "id": "security",
-  "title": "Security and hacking",
-  "field": "security",
-  "blurb": "Three weeks of true hacking stories and clear explainers, from phone phreaks and the first internet worm to web bugs, cyberweapons, CPU flaws and how you can start breaking things legally yourself.",
-  "weeks": [
+ "id": "security",
+ "title": "Hackers, secrets and spies",
+ "field": "security",
+ "blurb": "Real break-ins, told as stories: how attackers get in, how secrets stay secret, what happens when countries join the game, and the small habits that keep you out of trouble.",
+ "weeks": [
+  {
+   "week": 1,
+   "title": "How break-ins happen",
+   "about": "It starts with people far more often than with code.",
+   "days": [
     {
-      "week": 1,
-      "title": "How hackers think",
-      "days": [
-        {
-          "day": 1,
-          "title": "What hacking really is",
-          "items": [
-            { "type": "video", "yt": "8C7ouESJyfM", "title": "Every Computer Can Be Hacked!", "by": "LiveOverflow", "mins": 22 },
-            { "type": "video", "yt": "sP2qqMegNKA", "title": "The First Ever Wireless Hack: Marconi vs Maskelyne", "by": "Tom Scott", "mins": 5 },
-            { "type": "video", "yt": "HDh_XRTpXxI", "title": "How a Cereal Box Toy Hacked AT&T's Phone Lines", "by": "Half as Interesting", "mins": 6 },
-            { "type": "video", "yt": "4tHyZdtXULw", "title": "How Telephone Phreaking Worked", "by": "The 8-Bit Guy", "mins": 29 }
-          ],
-          "recall": [
-            {
-              "q": "At its heart, what does a hacker do?",
-              "options": [
-                "Finds where a system's real behaviour differs from what its designers assumed, and uses that gap",
-                "Types very fast in a dark room",
-                "Only steals passwords",
-                "Writes viruses for fun"
-              ],
-              "answer": 0,
-              "why": "Hacking is about understanding a system better than its makers did and making it do something they never intended."
-            },
-            {
-              "q": "Why could phone phreaks control the old long-distance telephone network with a simple tone?",
-              "options": [
-                "The phone company left a password on every phone",
-                "The network sent its control signals as sounds on the same line as the caller's voice",
-                "The tone overloaded the phone line and broke it",
-                "The phreaks had stolen engineering keys"
-              ],
-              "answer": 1,
-              "why": "Control tones travelled in-band, alongside the voice, so anyone who could whistle or play the right tone could talk to the switches."
-            },
-            {
-              "q": "What general lesson does in-band signalling teach about security?",
-              "options": [
-                "Old systems are always safe",
-                "Analogue is safer than digital",
-                "Mixing control commands with user data lets users inject commands",
-                "Encryption fixes everything"
-              ],
-              "answer": 2,
-              "why": "Whenever users can put data where the system expects instructions, they can take control, an idea you will meet again with SQL injection."
-            }
-          ],
-          "cards": [
-            { "front": "What is a hack, in one line?", "back": "Making a system do something its designers never intended, by exploiting a gap between how they think it works and how it really works." },
-            { "front": "What was phone phreaking?", "back": "Exploring and controlling the telephone network by playing the control tones it used internally, like the famous 2600 Hz tone." },
-            { "front": "What is in-band signalling and why is it risky?", "back": "Sending control signals down the same channel as user data. If users can produce those signals, they can take control." }
-          ],
-          "prompt": "Think of a system you use daily (a canteen queue, a college portal, an exam rule). Where do its designers' assumptions not match reality?"
-        },
-        {
-          "day": 2,
-          "title": "Famous heists and clever tricks",
-          "items": [
-            { "type": "video", "yt": "OQjab2Bdp_0", "title": "How the FBI Investigated the First Bank Robbing Hacker (Darknet Diaries Ep. 23: Vladimir Levin)", "by": "Jack Rhysider", "mins": 28 },
-            { "type": "video", "yt": "PPJ6NJkmDAo", "title": "How easy is it to steal $10,000 from a locked phone?", "by": "Veritasium", "mins": 26 },
-            { "type": "video", "yt": "cPeVsniB7b0", "title": "How the first ever telecoms scam worked", "by": "Tom Scott", "mins": 6 }
-          ],
-          "recall": [
-            {
-              "q": "Why do security people say attackers usually go for the weakest link?",
-              "options": [
-                "Because strong encryption is illegal",
-                "Because attackers only need one way in, while defenders must protect every way",
-                "Because the weakest link is always the server",
-                "Because hackers are lazy"
-              ],
-              "answer": 1,
-              "why": "The defender has to get everything right; the attacker only has to find one thing that is wrong."
-            },
-            {
-              "q": "A phone is locked, yet money can still be moved through features that work from the lock screen or via the SIM. What is the general idea?",
-              "options": [
-                "The lock screen encrypts everything perfectly",
-                "Phones cannot be attacked once locked",
-                "Only the bank's server matters",
-                "Convenience features create side doors that skip the main lock"
-              ],
-              "answer": 3,
-              "why": "Every feature that works without unlocking, like notifications or SIM-based account recovery, is another path an attacker can try."
-            },
-            {
-              "q": "Why have new communication networks so often been abused soon after they appear?",
-              "options": [
-                "Their designers build for useful features first and think about abuse later",
-                "Criminals invent the networks",
-                "Governments require backdoors",
-                "Old networks were perfectly secure"
-              ],
-              "answer": 0,
-              "why": "From the telegraph onward, systems are built to work, and security is added after someone shows how they can be misused."
-            }
-          ],
-          "cards": [
-            { "front": "What is an attack surface?", "back": "All the places a system can be poked at by an outsider: inputs, features, devices, people. More features usually means a bigger surface." },
-            { "front": "Why is the defender's job harder than the attacker's?", "back": "The defender must close every hole; the attacker needs to find just one." }
-          ],
-          "prompt": "List three convenience features on your phone that work without unlocking it. Which one would you attack first, and why?"
-        },
-        {
-          "day": 3,
-          "title": "Passwords, hashing and breaches",
-          "items": [
-            { "type": "video", "yt": "8ZtInClXe1Q", "title": "How NOT to Store Passwords!", "by": "Computerphile", "mins": 9 },
-            { "type": "video", "yt": "7U-RbOKanYs", "title": "Password Cracking", "by": "Computerphile", "mins": 20 },
-            { "type": "video", "yt": "3NjQ9b3pgIg", "title": "How to Choose a Password", "by": "Computerphile", "mins": 12 },
-            { "type": "video", "yt": "xYfiOnufBSk", "title": "How Passkeys Work", "by": "Computerphile", "mins": 19 }
-          ],
-          "recall": [
-            {
-              "q": "Why should a website store a hash of your password rather than the password itself?",
-              "options": [
-                "Hashes take less disk space",
-                "Hashes make the login page load faster",
-                "If the database leaks, attackers get hashes that cannot simply be reversed into passwords",
-                "Hashes let the site email you your password"
-              ],
-              "answer": 2,
-              "why": "A hash is a one-way fingerprint: the site can check a typed password against it without ever keeping the password."
-            },
-            {
-              "q": "What does adding a unique salt to each password before hashing achieve?",
-              "options": [
-                "Identical passwords get different hashes, so precomputed tables and bulk cracking stop working",
-                "It makes the password shorter",
-                "It encrypts the password so it can be decrypted later",
-                "It lets two users share one account"
-              ],
-              "answer": 0,
-              "why": "With a random salt per user, an attacker has to crack every hash separately instead of looking them all up at once."
-            },
-            {
-              "q": "Why are passkeys harder to phish than passwords?",
-              "options": [
-                "They are longer passwords",
-                "They are stored on the website's server",
-                "They change every minute by text message",
-                "The secret never leaves your device, and it only answers challenges from the real website"
-              ],
-              "answer": 3,
-              "why": "Passkeys use public-key cryptography: your device signs a challenge for that exact site, so there is nothing for a fake site to steal."
-            }
-          ],
-          "cards": [
-            { "front": "What is a password hash?", "back": "A one-way fingerprint of the password. Easy to compute, practically impossible to reverse, so sites can check logins without storing passwords." },
-            { "front": "What is a salt?", "back": "A random value added to each password before hashing, so the same password gives different hashes for different users." },
-            { "front": "How do crackers guess passwords so fast?", "back": "They hash huge wordlists and common patterns on GPUs and compare against leaked hashes, which is why slow hashes and long passphrases matter." },
-            { "front": "What is a passkey?", "back": "A key pair stored on your device; the site keeps only the public half, and you log in by signing a challenge, so there is no shared secret to leak." }
-          ],
-          "prompt": "Be honest: how many sites share your most-used password? What would one breach unlock?"
-        },
-        {
-          "day": 4,
-          "title": "Hacking humans: phishing and social engineering",
-          "items": [
-            { "type": "video", "yt": "uMkOphesrqI", "title": "Social Engineering - How Bad Guys Hack Users", "by": "IBM Technology", "mins": 15 },
-            { "type": "video", "yt": "aLUDhbQojxA", "title": "How the Greatest Hacker Manipulated Everyone", "by": "Newsthink", "mins": 25 },
-            { "type": "video", "yt": "y7BbEat3-KU", "title": "Jamtara: The Bandits of Scam-pur", "by": "VICE Asia", "mins": 7 },
-            { "type": "video", "yt": "gWGhUdHItto", "title": "What is Phishing", "by": "IBM Technology", "mins": 8 }
-          ],
-          "recall": [
-            {
-              "q": "Why is social engineering often easier than a technical attack?",
-              "options": [
-                "Computers cannot be hacked",
-                "People can be persuaded to hand over access, skipping all the technical defences",
-                "It needs expensive equipment",
-                "It only works on old systems"
-              ],
-              "answer": 1,
-              "why": "A helpful employee who resets a password or reads out a code opens a door that no firewall can close."
-            },
-            {
-              "q": "Which pressure do phishing messages lean on most?",
-              "options": [
-                "Long, careful explanations",
-                "Perfect grammar",
-                "Urgency and fear, so you act before you think",
-                "Asking you to call back later"
-              ],
-              "answer": 2,
-              "why": "\"Your account will be blocked in one hour\" is designed to rush you past your own judgement."
-            },
-            {
-              "q": "What is the safest response to an unexpected call or message asking for an OTP or password?",
-              "options": [
-                "Hang up and contact the organisation through a number or app you already trust",
-                "Give the code if the caller knows your name",
-                "Reply asking if it is genuine",
-                "Click the link to check"
-              ],
-              "answer": 0,
-              "why": "Verifying through a channel you chose, not one they gave you, defeats almost every impersonation trick."
-            }
-          ],
-          "cards": [
-            { "front": "What is social engineering?", "back": "Manipulating people, through trust, authority, urgency or helpfulness, into giving access or information." },
-            { "front": "What is phishing?", "back": "A fake message pretending to be from someone you trust, built to make you click a link, open a file or hand over credentials." },
-            { "front": "What is pretexting?", "back": "Inventing a believable story and role, like an IT technician or bank officer, to make a request seem normal." }
-          ],
-          "prompt": "Recall a scam call, SMS or WhatsApp message you or your family got. Which emotion was it trying to trigger?"
-        },
-        {
-          "day": 5,
-          "title": "The early internet and the first worm",
-          "items": [
-            { "type": "video", "yt": "2QwMv0_Rkec", "title": "The First Internet Worm (Morris Worm)", "by": "Computerphile", "mins": 14 },
-            { "type": "video", "yt": "8UBv8pWH3Kw", "title": "The Failed Experiment That Broke The Internet: Morris Worm", "by": "Cybernews", "mins": 24 },
-            { "type": "video", "yt": "Qt0844ViQDI", "title": "Tech Icons: Cliff Stoll", "by": "AT&T Tech Channel", "mins": 12 },
-            { "type": "video", "yt": "SJ7lOus1FzQ", "title": "Reflections on Trusting Trust", "by": "Computerphile", "mins": 12 }
-          ],
-          "recall": [
-            {
-              "q": "What makes a worm different from an ordinary virus?",
-              "options": [
-                "A worm only deletes files",
-                "A worm needs a user to open an attachment",
-                "A worm cannot cross networks",
-                "A worm spreads by itself from machine to machine over the network"
-              ],
-              "answer": 3,
-              "why": "Worms copy themselves to new hosts automatically, which is why they can spread across a network in hours."
-            },
-            {
-              "q": "Why did the 1988 Morris worm bring so many machines to a crawl?",
-              "options": [
-                "It deleted the operating system",
-                "It reinfected machines that were already infected, piling up copies that ate their resources",
-                "It encrypted every hard disk",
-                "It cut the undersea cables"
-              ],
-              "answer": 1,
-              "why": "A design choice meant it kept copying itself onto infected machines, and the copies overwhelmed them."
-            },
-            {
-              "q": "What is the point of Ken Thompson's 'trusting trust' idea?",
-              "options": [
-                "A compromised compiler can insert a backdoor that never appears in any source code you read",
-                "Open-source code is always safe",
-                "Compilers cannot be modified",
-                "Only hardware can be trusted"
-              ],
-              "answer": 0,
-              "why": "If the tool that builds your software is poisoned, reading the source is not enough, an idea that returns with supply-chain attacks."
-            }
-          ],
-          "cards": [
-            { "front": "What was the Morris worm?", "back": "A 1988 self-spreading program that exploited known weaknesses in Unix services and slowed a large part of the early internet." },
-            { "front": "What is a worm?", "back": "Malware that spreads on its own across networks, with no human action needed." },
-            { "front": "What did 'Reflections on Trusting Trust' warn about?", "back": "You cannot fully trust code you did not build yourself, including the compiler that builds everything else." }
-          ],
-          "prompt": "The early internet was built on trust between universities. What breaks when a network grows from hundreds of trusted users to billions of strangers?"
-        },
-        {
-          "day": 6,
-          "title": "Stuxnet: the first cyberweapon",
-          "items": [
-            { "type": "video", "yt": "9DCwyuH29SI", "title": "The Most Sophisticated Malware Ever Made (That We Know Of) (Darknet Diaries Ep. 29: Stuxnet)", "by": "Jack Rhysider", "mins": 41 },
-            { "type": "video", "yt": "EOPLN-MVKY4", "title": "The Incredible Stuxnet Cyberweapon Explained by a Retired Windows Engineer", "by": "Dave's Garage", "mins": 18 }
-          ],
-          "recall": [
-            {
-              "q": "What made Stuxnet different from ordinary malware?",
-              "options": [
-                "It stole credit card numbers",
-                "It showed pop-up ads",
-                "It was designed to physically damage industrial equipment, the centrifuges of Iran's nuclear programme",
-                "It only infected phones"
-              ],
-              "answer": 2,
-              "why": "Stuxnet reached through computers into the physical world, sabotaging machines while hiding what it was doing."
-            },
-            {
-              "q": "How could Stuxnet reach machines that were not connected to the internet?",
-              "options": [
-                "Through satellite links",
-                "By spreading on USB drives and local networks",
-                "Through the power cables",
-                "It could not; the machines were online"
-              ],
-              "answer": 1,
-              "why": "Air-gapped networks still have people carrying USB sticks in, and that was enough."
-            },
-            {
-              "q": "Why is a zero-day so valuable to an attacker like Stuxnet's makers?",
-              "options": [
-                "It is a flaw the vendor does not yet know about, so there is no patch",
-                "It expires after one day",
-                "It is legal to use",
-                "It only works on the first day of the month"
-              ],
-              "answer": 0,
-              "why": "Stuxnet used several unknown Windows flaws, which meant defenders had nothing to block them with."
-            }
-          ],
-          "cards": [
-            { "front": "What was Stuxnet?", "back": "A highly sophisticated worm, widely attributed to the US and Israel, that sabotaged centrifuges at Iran's Natanz enrichment plant while feeding operators normal-looking readings." },
-            { "front": "What is an air gap?", "back": "Keeping a network physically disconnected from the internet. It helps, but USB drives and people can still carry malware across." },
-            { "front": "What is a zero-day?", "back": "A vulnerability unknown to the vendor, so it has had zero days to be fixed." }
-          ],
-          "prompt": "Stuxnet blurred the line between code and weapons. Should countries be allowed to build cyberweapons? Who gets hurt when they leak?"
-        },
-        {
-          "day": 7,
-          "title": "Catch-up day",
-          "catchup": true,
-          "items": [],
-          "prompt": "Of this week's stories, phreaks, heists, scams, worms or Stuxnet, which one changed how you think about the devices around you?"
-        }
-      ]
+     "day": 1,
+     "id": "bank-job",
+     "title": "The billion dollar bank job",
+     "hook": "A cash machine starts spitting out money with nobody touching it. The thieves had been inside the bank for months, quietly watching.",
+     "takeaway": "Big hacks are rarely one brilliant move. Someone opens the wrong email, the attackers look around patiently, and they strike only when they know the place better than its owners.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "WyQ7z8BMwwk",
+       "title": "How Hackers Stole $1,000,000,000 From Banks",
+       "by": "fern",
+       "mins": 14,
+       "year": 2025
+      }
+     ],
+     "recall": [
+      {
+       "q": "How do big break-ins usually begin?",
+       "options": [
+        "With a stolen vault key",
+        "With a message that tricks somebody",
+        "With a very fast computer",
+        "With a secret tunnel"
+       ],
+       "answer": 1,
+       "why": "It is called phishing. One person opening one file can be enough."
+      },
+      {
+       "q": "Why did the attackers wait so long before stealing?",
+       "options": [
+        "They needed more computers for the attack",
+        "The bank’s systems were too slow",
+        "They were learning how the bank worked",
+        "They were waiting for a bigger reward"
+       ],
+       "answer": 2,
+       "why": "If you copy normal work, nobody notices the abnormal part."
+      },
+      {
+       "q": "What would have made this harder?",
+       "options": [
+        "Letting each account reach only what it needs",
+        "Giving every employee access to all the systems",
+        "Changing the look of the cash machines each month",
+        "Keeping the cash machines closed during the night"
+       ],
+       "answer": 0,
+       "why": "If one clerk’s computer can’t reach the cash systems, breaking into it wins much less."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is phishing?",
+       "back": "A message that pretends to be from someone you trust, to get you to click, open a file or give up a secret."
+      },
+      {
+       "front": "What is “least privilege”?",
+       "back": "Giving each person and program only the access they need, so one break-in can’t reach everything."
+      }
+     ]
     },
     {
-      "week": 2,
-      "title": "Breaking the web",
-      "days": [
-        {
-          "day": 8,
-          "title": "How the web works, through a hacker's eyes",
-          "items": [
-            { "type": "video", "yt": "hJHvdBlSxug", "title": "How The Web Works - The Big Picture", "by": "Academind", "mins": 12 },
-            { "type": "video", "yt": "AlkDbnbv7dk", "title": "What happens when you type a URL into your browser?", "by": "ByteByteGo", "mins": 5 },
-            { "type": "video", "yt": "iWoiwFRLV4I", "title": "How Websites Work (HTML/JS & Web Security)", "by": "TryHackMe", "mins": 19 },
-            { "type": "video", "yt": "dkSslseq9Y8", "title": "Seeing Other People's Steam Accounts: The Christmas Caching Catastrophe", "by": "Tom Scott", "mins": 7 },
-            { "type": "video", "yt": "vRBihr41JTo", "title": "Cross Site Request Forgery", "by": "Computerphile", "mins": 9 }
-          ],
-          "recall": [
-            {
-              "q": "When you open a website, what is the basic exchange?",
-              "options": [
-                "Your browser downloads the whole internet",
-                "Your browser sends a request to a server, and the server sends back a response",
-                "The server pushes pages to you without being asked",
-                "Your router builds the page"
-              ],
-              "answer": 1,
-              "why": "The web is request and response over HTTP: the browser asks, the server answers."
-            },
-            {
-              "q": "What does DNS do?",
-              "options": [
-                "Encrypts your traffic",
-                "Stores your passwords",
-                "Blocks malware",
-                "Turns a name like example.com into the IP address of a server"
-              ],
-              "answer": 3,
-              "why": "DNS is the internet's phone book, mapping human-friendly names to machine addresses."
-            },
-            {
-              "q": "Why must a server never trust what the browser sends it?",
-              "options": [
-                "Anyone can craft any request they like, so client-side checks can be bypassed",
-                "Browsers are always infected",
-                "HTTP is too slow",
-                "Servers cannot read browser data"
-              ],
-              "answer": 0,
-              "why": "The browser is in the user's hands; every check that matters has to happen again on the server."
-            }
-          ],
-          "cards": [
-            { "front": "What is HTTP?", "back": "The request and response language browsers and servers use: the browser asks for a resource, the server replies with it and a status code." },
-            { "front": "What is a cookie?", "back": "A small piece of data a site stores in your browser and gets back on every request, often used to remember that you are logged in." },
-            { "front": "What is cross-site request forgery (CSRF)?", "back": "Tricking your logged-in browser into sending a request you did not intend, because the site trusts your cookie automatically." }
-          ],
-          "prompt": "Open your browser's developer tools on any site and look at the Network tab. What surprised you about how many requests one page makes?"
-        },
-        {
-          "day": 9,
-          "title": "SQL injection and cross-site scripting",
-          "items": [
-            { "type": "video", "yt": "_jKylhJtPmI", "title": "Hacking Websites with SQL Injection", "by": "Computerphile", "mins": 9 },
-            { "type": "video", "yt": "ciNHn38EyRc", "title": "Running an SQL Injection Attack", "by": "Computerphile", "mins": 17 },
-            { "type": "video", "yt": "L5l9lSnNMxg", "title": "Cracking Websites with Cross Site Scripting", "by": "Computerphile", "mins": 9 },
-            { "type": "video", "yt": "zv0kZKC6GAM", "title": "How The Self-Retweeting Tweet Worked: Cross-Site Scripting (XSS) and Twitter", "by": "Tom Scott", "mins": 6 },
-            { "type": "video", "yt": "EoaDgUgS6QA", "title": "Cross-Site Scripting (XSS) Explained", "by": "PwnFunction", "mins": 11 }
-          ],
-          "recall": [
-            {
-              "q": "What goes wrong in SQL injection?",
-              "options": [
-                "The database runs out of space",
-                "The password is too short",
-                "User input is pasted into a database query, so the input can change the query's meaning",
-                "The server's clock is wrong"
-              ],
-              "answer": 2,
-              "why": "When data and commands are mixed, a carefully crafted input becomes part of the command, the same flaw as in-band phone signalling."
-            },
-            {
-              "q": "What is the standard fix for SQL injection?",
-              "options": [
-                "Parameterised queries, which keep the query and the user's data separate",
-                "Hiding the database's name",
-                "Using a longer table name",
-                "Asking users not to type quotes"
-              ],
-              "answer": 0,
-              "why": "With parameters, the database always treats input as data, never as part of the SQL command."
-            },
-            {
-              "q": "In cross-site scripting (XSS), whose browser runs the attacker's code?",
-              "options": [
-                "Only the attacker's",
-                "The web server's",
-                "Nobody's; it just sits in the database",
-                "The victims' browsers, as if the code came from the trusted site"
-              ],
-              "answer": 3,
-              "why": "XSS sneaks script into a page that other users load, so it runs with that site's trust and can act as them."
-            }
-          ],
-          "cards": [
-            { "front": "What is SQL injection?", "back": "Smuggling database commands inside user input, because the app built its query by gluing text together." },
-            { "front": "What is XSS?", "back": "Getting a site to serve attacker-written JavaScript to other users, where it runs with the site's trust." },
-            { "front": "What is the one rule behind most injection bugs?", "back": "Never let data be interpreted as code. Keep them separate, and escape output for the context it lands in." }
-          ],
-          "prompt": "Injection bugs all come from mixing data with instructions. Where in your own code have you built a command or query by joining strings?"
-        },
-        {
-          "day": 10,
-          "title": "Bugs that shook the internet: Log4Shell and Heartbleed",
-          "items": [
-            { "type": "video", "yt": "Opqgwn8TdlM", "title": "Log4J & JNDI Exploit: Why So Bad?", "by": "Computerphile", "mins": 27 },
-            { "type": "video", "yt": "w2F67LbEtnk", "title": "Log4j Vulnerability (Log4Shell) Explained // CVE-2021-44228", "by": "LiveOverflow", "mins": 18 },
-            { "type": "video", "yt": "1dOCHwf8zVQ", "title": "Heartbleed, Running the Code", "by": "Computerphile", "mins": 11 }
-          ],
-          "recall": [
-            {
-              "q": "Why was Log4Shell so serious?",
-              "options": [
-                "It only affected one small website",
-                "A logging library used almost everywhere would fetch and run remote code just from logging a crafted string",
-                "It needed physical access to the server",
-                "It only crashed programs"
-              ],
-              "answer": 1,
-              "why": "Any text an attacker could get logged, like a username or a chat message, could trigger remote code execution."
-            },
-            {
-              "q": "What did Heartbleed let an attacker do?",
-              "options": [
-                "Read chunks of a server's memory, which could contain passwords and private keys",
-                "Delete the server's files",
-                "Change a website's colours",
-                "Slow down the server's fan"
-              ],
-              "answer": 0,
-              "why": "The server trusted a length the client claimed and sent back that much memory, leaking whatever happened to be there."
-            },
-            {
-              "q": "What do Log4Shell and Heartbleed both show about modern software?",
-              "options": [
-                "Only big companies write buggy code",
-                "Open source is never used in production",
-                "A bug in one small, widely shared library can expose a huge part of the internet at once",
-                "Bugs are always found within a day"
-              ],
-              "answer": 2,
-              "why": "Both lived in free libraries maintained by a few volunteers but used by millions of systems."
-            }
-          ],
-          "cards": [
-            { "front": "What was Log4Shell?", "back": "A 2021 flaw in the Java logging library Log4j: logging a crafted string made the server load and run code from an attacker's server." },
-            { "front": "What was Heartbleed?", "back": "A 2014 OpenSSL bug where the server trusted a length field from the client and returned extra memory, leaking secrets." },
-            { "front": "What is remote code execution (RCE)?", "back": "A bug that lets an attacker run their own code on someone else's machine over the network. The worst class of bug." }
-          ],
-          "prompt": "Look at a project you have built. How many libraries does it depend on, and do you know who maintains them?"
-        },
-        {
-          "day": 11,
-          "title": "Hacking legally: bug bounties and CTFs",
-          "items": [
-            { "type": "video", "yt": "8ev9ZX9J45A", "title": "What is CTF? An introduction to security Capture The Flag competitions", "by": "LiveOverflow", "mins": 7 },
-            { "type": "video", "yt": "Vtj-RHEQn8M", "title": "Hackers Who Get Paid to Hack Companies | Short Documentary", "by": "Cybernews", "mins": 16 },
-            { "type": "video", "yt": "Q5kIdpPIVuY", "title": "Is Hacking Illegal? A Deeper Look at Hacking Laws", "by": "LiveOverflow", "mins": 22 },
-            { "type": "video", "yt": "P07NH5F-t3s", "title": "BEGINNER Capture The Flag - PicoCTF 2021 001 \"Obedient Cat\"", "by": "John Hammond", "mins": 22 }
-          ],
-          "recall": [
-            {
-              "q": "What is a bug bounty programme?",
-              "options": [
-                "A fine for writing buggy code",
-                "A competition to write the most bugs",
-                "A tax on software companies",
-                "A company's public offer to pay people who responsibly report security flaws in its systems"
-              ],
-              "answer": 3,
-              "why": "Bounties turn hackers into an extra security team, with clear rules about what is allowed."
-            },
-            {
-              "q": "What separates legal security testing from a crime?",
-              "options": [
-                "Permission: testing only what you are authorised to test, within the agreed scope",
-                "Using only free tools",
-                "Not telling anyone afterwards",
-                "Hacking only at night"
-              ],
-              "answer": 0,
-              "why": "The same technique can be a paid job or an offence; authorisation and scope make the difference."
-            },
-            {
-              "q": "In a jeopardy-style CTF, what are you trying to find?",
-              "options": [
-                "The organisers' home address",
-                "A hidden string called a flag, which proves you solved the challenge",
-                "The fastest internet connection",
-                "Bugs in the scoreboard"
-              ],
-              "answer": 1,
-              "why": "Each challenge hides a flag; solving the puzzle reveals it and you submit it for points."
-            }
-          ],
-          "cards": [
-            { "front": "What is a CTF?", "back": "Capture the Flag: a security competition where you solve hacking puzzles (web, crypto, reverse engineering, binaries) to find hidden flags." },
-            { "front": "What is responsible disclosure?", "back": "Reporting a vulnerability privately to the owner and giving them time to fix it before going public." },
-            { "front": "What is scope in a bug bounty?", "back": "The list of systems and techniques you are allowed to test. Stepping outside it can make the work illegal." }
-          ],
-          "prompt": "CTFs feel a lot like competitive programming puzzles. Which of your CP skills would transfer, and which would you need to learn?"
-        },
-        {
-          "day": 12,
-          "title": "Encryption, public keys and HTTPS",
-          "items": [
-            { "type": "video", "yt": "GSIDS_lvRv4", "title": "Public Key Cryptography", "by": "Computerphile", "mins": 6 },
-            { "type": "video", "yt": "85oMrKd8afY", "title": "Diffie-Hellman Key Exchange: How to Share a Secret", "by": "Spanning Tree", "mins": 9 },
-            { "type": "video", "yt": "NmM9HA2MQGI", "title": "Secret Key Exchange (Diffie-Hellman)", "by": "Computerphile", "mins": 9 },
-            { "type": "video", "yt": "M7kEpw1tn50", "title": "Encryption and HUGE numbers", "by": "Numberphile", "mins": 9 },
-            { "type": "video", "yt": "j9QmMEWmcfo", "title": "SSL, TLS, HTTPS Explained", "by": "ByteByteGo", "mins": 6 },
-            { "type": "video", "yt": "UIcCwuYzxcE", "title": "How HTTPS Works - It's Not Just Encryption", "by": "LearnThatStack", "mins": 16 }
-          ],
-          "recall": [
-            {
-              "q": "In public-key cryptography, what can anyone do with your public key?",
-              "options": [
-                "Decrypt messages sent to you",
-                "Read your private key",
-                "Encrypt a message that only your private key can decrypt",
-                "Log in as you"
-              ],
-              "answer": 2,
-              "why": "The public key locks, the private key unlocks, so you can share the public one with the whole world."
-            },
-            {
-              "q": "What problem does Diffie-Hellman key exchange solve?",
-              "options": [
-                "Two strangers agreeing on a shared secret over a channel that eavesdroppers can hear",
-                "Compressing large files",
-                "Storing passwords safely",
-                "Making the internet faster"
-              ],
-              "answer": 0,
-              "why": "Each side mixes in a private value; an eavesdropper sees only the public mixtures and cannot work out the shared secret."
-            },
-            {
-              "q": "Besides encryption, what does a certificate in HTTPS give you?",
-              "options": [
-                "Faster downloads",
-                "Free hosting",
-                "Protection from all malware",
-                "Proof that you are talking to the real site, vouched for by a trusted certificate authority"
-              ],
-              "answer": 3,
-              "why": "Encryption with an impostor is useless; the certificate ties the site's public key to its name."
-            }
-          ],
-          "cards": [
-            { "front": "What is public-key cryptography?", "back": "Each person has a key pair: a public key anyone can use to encrypt or verify, and a private key only they hold to decrypt or sign." },
-            { "front": "What is Diffie-Hellman?", "back": "A method for two parties to build a shared secret key over a public channel without ever sending the key itself." },
-            { "front": "What does HTTPS protect?", "back": "It encrypts traffic between you and the site and authenticates the site with a certificate, so others cannot read or tamper with it." }
-          ],
-          "prompt": "Click the padlock next to a site's address. Who issued its certificate, and why do you trust that organisation?"
-        },
-        {
-          "day": 13,
-          "title": "Ransomware: crime as a business",
-          "items": [
-            { "type": "video", "yt": "vveLaA-z3-o", "title": "hacker:HUNTER - Wannacry: The Marcus Hutchins Story - All 3 Chapters", "by": "Tomorrow Unlocked", "mins": 25 },
-            { "type": "video", "yt": "qpkTV1VolHU", "title": "The Attack That Paralyzed America: Colonial Pipeline Hack", "by": "Cybernews", "mins": 30 }
-          ],
-          "recall": [
-            {
-              "q": "What does ransomware do?",
-              "options": [
-                "Shows ads until you pay",
-                "Encrypts a victim's files or systems and demands payment for the key",
-                "Speeds up your computer for a fee",
-                "Only steals social media accounts"
-              ],
-              "answer": 1,
-              "why": "Victims lose access to their own data; many modern gangs also steal the data and threaten to leak it."
-            },
-            {
-              "q": "How was the spread of WannaCry slowed in 2017?",
-              "options": [
-                "A researcher registered a domain name the malware checked, which acted as a kill switch",
-                "Every victim paid the ransom",
-                "The internet was switched off",
-                "Antivirus companies deleted it from the internet"
-              ],
-              "answer": 0,
-              "why": "Marcus Hutchins registered an unregistered domain in its code; once it existed, new infections stopped spreading."
-            },
-            {
-              "q": "Why can a ransomware attack on IT systems shut down physical operations like a fuel pipeline?",
-              "options": [
-                "The ransomware directly controls the valves in every case",
-                "Pipelines run on Windows only",
-                "Companies may halt operations because they can no longer safely run, bill or monitor them",
-                "The law requires all operations to stop"
-              ],
-              "answer": 2,
-              "why": "Colonial Pipeline shut its pipeline as a precaution after its business network was hit, showing how tightly IT and operations are linked."
-            }
-          ],
-          "cards": [
-            { "front": "What is ransomware?", "back": "Malware that locks up a victim's data or systems and demands payment, often in cryptocurrency, for the decryption key." },
-            { "front": "What was WannaCry?", "back": "A 2017 ransomware worm that spread through an unpatched Windows flaw and hit hospitals and companies worldwide until a kill switch slowed it." },
-            { "front": "What is the best defence against ransomware?", "back": "Patching, limiting access, and offline backups you have actually tested restoring from." }
-          ],
-          "prompt": "If your laptop were encrypted by ransomware tonight, what would you lose for ever? What one backup would fix that?"
-        },
-        {
-          "day": 14,
-          "title": "Catch-up day",
-          "catchup": true,
-          "items": [],
-          "prompt": "This week was about the web. Pick one bug (SQL injection, XSS, Log4Shell, Heartbleed) and explain it to a friend in three sentences."
-        }
-      ]
+     "day": 2,
+     "id": "oldest-tricks",
+     "title": "Older than computers",
+     "hook": "The first wireless hack happened in 1903, in front of an audience. Later, a toy from a cereal box could get you free phone calls.",
+     "takeaway": "Hacking means finding out what a system really does, not what its makers meant it to do. Whenever something trusts any signal that sounds right, someone will learn to make that sound.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "sP2qqMegNKA",
+       "title": "The First Wireless Hack",
+       "by": "Tom Scott",
+       "mins": 5,
+       "year": 2016
+      },
+      {
+       "type": "video",
+       "yt": "HDh_XRTpXxI",
+       "title": "How a Cereal Box Toy Hacked the Entire US Phone Network",
+       "by": "Half as Interesting",
+       "mins": 6,
+       "year": 2020
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why could a whistle control the phone network?",
+       "options": [
+        "It was tuned like a radio",
+        "The operators recognised it",
+        "The network trusted a certain tone",
+        "It broke the coin counter"
+       ],
+       "answer": 2,
+       "why": "The control signals travelled on the same line as the voices, so anyone could play one."
+      },
+      {
+       "q": "What did the first wireless hack prove?",
+       "options": [
+        "Radio messages were not private",
+        "Radio could not reach very far",
+        "Morse code was impossible to read",
+        "Wires were slower than radio waves"
+       ],
+       "answer": 0,
+       "why": "Marconi had promised security. An uninvited message in the middle of a demonstration said otherwise."
+      },
+      {
+       "q": "What do both stories have in common?",
+       "options": [
+        "Both needed years of secret planning",
+        "The system never checked who was talking",
+        "Both broke a code that was thought safe",
+        "The makers had hidden a way in on purpose"
+       ],
+       "answer": 1,
+       "why": "Checking who is really speaking is called authentication. It is still half of security."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What was phone phreaking?",
+       "back": "Exploring and tricking the phone network, for example by playing the tones it used to control calls."
+      },
+      {
+       "front": "What is authentication?",
+       "back": "Proving that you are who you say you are, before a system trusts you."
+      }
+     ]
     },
     {
-      "week": 3,
-      "title": "Deep systems security",
-      "days": [
-        {
-          "day": 15,
-          "title": "Memory corruption and buffer overflows",
-          "items": [
-            { "type": "video", "yt": "rE5dW3BTpn4", "title": "From Missingno to Heartbleed: Buffer Exploits and Buffer Overflows", "by": "Tom Scott", "mins": 6 },
-            { "type": "video", "yt": "1S0aBV-Waeo", "title": "Running a Buffer Overflow Attack", "by": "Computerphile", "mins": 18 },
-            { "type": "video", "yt": "HSlhY4Uy8SA", "title": "First Exploit! Buffer Overflow with Shellcode - bin 0x0E", "by": "LiveOverflow", "mins": 12 },
-            { "type": "video", "yt": "lxUYZVX_FjQ", "title": "how can memory safe code STOP HACKERS?", "by": "Low Level", "mins": 8 },
-            { "type": "video", "yt": "IsQ-OuoxlUk", "title": "How an Image Causes a Heap Buffer Overflow // libheif", "by": "LiveOverflow", "mins": 13 }
-          ],
-          "recall": [
-            {
-              "q": "What happens in a buffer overflow?",
-              "options": [
-                "The program runs out of disk space",
-                "The screen shows too many pixels",
-                "The network sends packets too fast",
-                "A program writes more data into a memory buffer than it holds, overwriting whatever sits next to it"
-              ],
-              "answer": 3,
-              "why": "Languages like C do not check bounds for you, so extra input spills into neighbouring memory."
-            },
-            {
-              "q": "Why is overwriting the return address on the stack so dangerous?",
-              "options": [
-                "It makes the program print an error",
-                "When the function returns, the CPU jumps wherever the attacker chose, such as their own injected code",
-                "It deletes the program file",
-                "It only changes a variable's value"
-              ],
-              "answer": 1,
-              "why": "The return address tells the CPU where to go next; control it and you control the program."
-            },
-            {
-              "q": "Why do memory-safe languages like Rust remove whole classes of these bugs?",
-              "options": [
-                "They check bounds and ownership so code cannot read or write memory it should not",
-                "They run only in the cloud",
-                "They encrypt all memory",
-                "They cannot be compiled"
-              ],
-              "answer": 0,
-              "why": "By enforcing memory rules at compile time or run time, the language blocks overflows and use-after-free bugs before they ship."
-            }
-          ],
-          "cards": [
-            { "front": "What is a buffer overflow?", "back": "Writing past the end of a fixed-size buffer, corrupting nearby memory, sometimes letting an attacker take over the program." },
-            { "front": "What is shellcode?", "back": "A small piece of machine code an attacker injects and gets the CPU to run, classically to open a command shell." },
-            { "front": "What is memory safety?", "back": "A guarantee that code only touches memory it is allowed to, which prevents overflows, use-after-free and similar bugs." }
-          ],
-          "prompt": "In competitive programming you sometimes go out of array bounds and get a wrong answer. What would an attacker do with that same mistake in a server?"
-        },
-        {
-          "day": 16,
-          "title": "Zero-days and the exploit market",
-          "items": [
-            { "type": "video", "yt": "w5MV1Jeo76g", "title": "What is a Zero Day Threat?", "by": "IBM Technology", "mins": 14 },
-            { "type": "video", "yt": "rCK2lB8ahU8", "title": "Why Governments Love to Buy the Bugs in Your Favorite Apps (Darknet Diaries Ep. 98: Zero Day Brokers)", "by": "Jack Rhysider", "mins": 50 }
-          ],
-          "recall": [
-            {
-              "q": "Why can a single working zero-day sell for a very large sum?",
-              "options": [
-                "Because it is legal everywhere",
-                "Because it can be used only once by law",
-                "Because it gives access to targets that are fully patched, and few people can find one",
-                "Because vendors pay to keep it secret"
-              ],
-              "answer": 2,
-              "why": "A reliable exploit for an unknown flaw in a popular phone or browser is rare and works against everyone using it."
-            },
-            {
-              "q": "Who are the main buyers in the exploit market described by journalists and researchers?",
-              "options": [
-                "Governments and the brokers who sell to them, alongside vendors paying bounties",
-                "Schools",
-                "Only individual criminals",
-                "Antivirus users"
-              ],
-              "answer": 0,
-              "why": "Brokers buy exploits from researchers and sell them on, often to government agencies, while vendors compete through bug bounties."
-            },
-            {
-              "q": "What is the central dilemma when a government keeps a zero-day secret instead of reporting it?",
-              "options": [
-                "It costs more electricity",
-                "The bug fixes itself",
-                "Nobody else could ever find it",
-                "Everyone using that software stays exposed, including the government's own citizens"
-              ],
-              "answer": 3,
-              "why": "A hole kept open for spying is also open to any criminal or rival who finds it, or steals it."
-            }
-          ],
-          "cards": [
-            { "front": "What is an exploit?", "back": "Code or a technique that takes advantage of a vulnerability to make a system do something it should not." },
-            { "front": "What is an exploit broker?", "back": "A middleman who buys working exploits from researchers and resells them, often to governments." },
-            { "front": "What is an exploit chain?", "back": "Several exploits used in sequence, for example one to get in through the browser and another to escape its sandbox and take over the device." }
-          ],
-          "prompt": "If you found a zero-day in a popular app, would you report it for a bounty or sell it for ten times more? Write down your reasons."
-        },
-        {
-          "day": 17,
-          "title": "Spectre and Meltdown: when the CPU leaks",
-          "items": [
-            { "type": "video", "yt": "jNC9LPc3BI0", "title": "How CPUs do Out Of Order Operations", "by": "Computerphile", "mins": 24 },
-            { "type": "video", "yt": "I5mRwzVvFGE", "title": "Spectre & Meltdown", "by": "Computerphile", "mins": 14 },
-            { "type": "video", "yt": "bs0xswK0eZk", "title": "Meltdown & Spectre vulnerabilities - Simply Explained", "by": "Simply Explained", "mins": 7 },
-            { "type": "video", "yt": "mgAN4w7LH2o", "title": "Spectre and Meltdown attacks explained understandably", "by": "Ymir Vigfusson", "mins": 16 }
-          ],
-          "recall": [
-            {
-              "q": "Why do modern CPUs execute instructions speculatively?",
-              "options": [
-                "To save electricity",
-                "To guess ahead and stay busy instead of waiting, which makes programs much faster",
-                "To check for viruses",
-                "Because the operating system asks them to"
-              ],
-              "answer": 1,
-              "why": "Guessing which way a branch will go and running ahead hides slow memory accesses."
-            },
-            {
-              "q": "How do Spectre and Meltdown leak secrets if the CPU throws away wrongly guessed work?",
-              "options": [
-                "The discarded work leaves traces in the cache, and timing memory accesses reveals them",
-                "The CPU prints them to the screen",
-                "They read the hard disk directly",
-                "The secrets are sent over the network by the CPU"
-              ],
-              "answer": 0,
-              "why": "Results vanish, but which data got loaded into the cache does not, and that can be measured by timing."
-            },
-            {
-              "q": "Why were Spectre and Meltdown such a shock to the industry?",
-              "options": [
-                "They were caused by a single typo",
-                "They only affected one old phone",
-                "They came from performance features built into most modern processors, not from a software bug",
-                "They were fixed in a day"
-              ],
-              "answer": 2,
-              "why": "The flaw was in how CPUs are designed to be fast, so fixes cost performance and the problem class is still studied today."
-            }
-          ],
-          "cards": [
-            { "front": "What is speculative execution?", "back": "A CPU running instructions before it knows they are needed, keeping the results only if its guess was right." },
-            { "front": "What is a side-channel attack?", "back": "Learning secrets from indirect effects such as timing, power or cache state, rather than by reading the data directly." },
-            { "front": "What did Meltdown break?", "back": "The isolation between user programs and the operating system kernel on affected CPUs, letting a program read kernel memory." }
-          ],
-          "prompt": "Spectre came from making CPUs faster. Where else in computing does a speed trick create a security risk?"
-        },
-        {
-          "day": 18,
-          "title": "Supply-chain attacks: SolarWinds and xz",
-          "items": [
-            { "type": "video", "yt": "aoag03mSuXQ", "title": "The Internet Was Weeks Away From Disaster And No One Knew", "by": "Veritasium", "mins": 53 },
-            { "type": "video", "yt": "jD02Q3RStaM", "title": "The SolarWinds Hack Explained", "by": "CBT Nuggets", "mins": 5 }
-          ],
-          "recall": [
-            {
-              "q": "What is a supply-chain attack?",
-              "options": [
-                "Stealing delivery trucks",
-                "Attacking a target directly with brute force",
-                "Flooding a website with traffic",
-                "Compromising a trusted supplier or component so the malicious code reaches many victims through normal updates"
-              ],
-              "answer": 3,
-              "why": "Victims install the malware themselves, because it arrives inside software they already trust."
-            },
-            {
-              "q": "What made the xz backdoor attempt so alarming?",
-              "options": [
-                "An attacker spent years earning trust as a maintainer of a small but critical open-source project before slipping in a backdoor",
-                "It was written by accident",
-                "It only affected video games",
-                "It was found after it had infected every server"
-              ],
-              "answer": 0,
-              "why": "It was a patient, social attack on open source, caught almost by chance before reaching most stable Linux releases."
-            },
-            {
-              "q": "How did the SolarWinds attackers reach thousands of organisations?",
-              "options": [
-                "By emailing every employee",
-                "By inserting malicious code into a software update for a widely used network-management product",
-                "By guessing every password",
-                "By physically breaking into data centres"
-              ],
-              "answer": 1,
-              "why": "Customers installed a signed, legitimate-looking update that carried the backdoor."
-            }
-          ],
-          "cards": [
-            { "front": "What is a supply-chain attack?", "back": "Poisoning something victims trust, like a library, build system or update, so the attack is delivered through it." },
-            { "front": "What was the xz backdoor?", "back": "A backdoor hidden in the xz compression library in 2024 by a long-trusted contributor, discovered by an engineer who noticed SSH logins had become slightly slower." },
-            { "front": "What was SolarWinds?", "back": "A 2020 espionage campaign in which attackers hid a backdoor in updates of SolarWinds' Orion software, reaching government agencies and companies." }
-          ],
-          "prompt": "Open source runs on trust in strangers. What could make that trust safer without making open source harder to contribute to?"
-        },
-        {
-          "day": 19,
-          "title": "Nation-state hacking and cyberwar",
-          "items": [
-            { "type": "video", "yt": "N20q-ZMop0w", "title": "Russia vs. Ukraine: The Biggest Cyber Attack Ever (Darknet Diaries Ep. 54: NotPetya)", "by": "Jack Rhysider", "mins": 60 }
-          ],
-          "recall": [
-            {
-              "q": "NotPetya looked like ransomware. What was it really?",
-              "options": [
-                "A harmless prank",
-                "A bug in tax software",
-                "A destructive wiper: paying did not bring files back",
-                "A spam campaign"
-              ],
-              "answer": 2,
-              "why": "It was built to destroy, disguised as ransomware, and it caused damage far beyond its original target."
-            },
-            {
-              "q": "How did NotPetya first get into many Ukrainian companies?",
-              "options": [
-                "Through a hijacked update of widely used Ukrainian accounting software",
-                "Through infected USB drives posted to offices",
-                "Through a fake job advert",
-                "Through hacked smart TVs"
-              ],
-              "answer": 0,
-              "why": "Another supply-chain attack: the malware rode in on a trusted software update."
-            },
-            {
-              "q": "Why did an attack aimed at Ukraine hurt companies all over the world?",
-              "options": [
-                "It was designed to target every country equally",
-                "All computers share one password",
-                "It only infected servers in Europe",
-                "Worms do not respect borders; it spread through the networks of global companies with offices in Ukraine"
-              ],
-              "answer": 3,
-              "why": "Shipping, pharma and logistics giants were hit because their networks connected to infected Ukrainian branches."
-            }
-          ],
-          "cards": [
-            { "front": "What was NotPetya?", "back": "A 2017 destructive worm disguised as ransomware, attributed to Russian military hackers, that spread from Ukraine to cripple global companies." },
-            { "front": "What is a wiper?", "back": "Malware designed to destroy data or systems, not to make money. Sometimes dressed up as ransomware to confuse investigators." },
-            { "front": "What is an APT?", "back": "Advanced persistent threat: a well-resourced, patient group, often state-backed, that breaks in quietly and stays for a long time." }
-          ],
-          "prompt": "Cyberattacks can hit hospitals and ports in countries that are not even part of a conflict. What rules, if any, should apply to cyberwar?"
-        },
-        {
-          "day": 20,
-          "title": "Your path into security",
-          "items": [
-            { "type": "video", "yt": "Oc8QQxyzjjQ", "title": "Only Cybersecurity Career Advice You Need", "by": "LiveOverflow", "mins": 10 },
-            { "type": "video", "yt": "2TofunAI6fU", "title": "The Secret step-by-step Guide to learn Hacking", "by": "LiveOverflow", "mins": 15 },
-            { "type": "video", "yt": "Fj0O5nzZXiM", "title": "Welcome to picoCTF", "by": "picoCTF, Carnegie Mellon University", "mins": 14 },
-            { "type": "video", "yt": "ff2Au8BIy_A", "title": "OverTheWire Bandit Walkthrough - Level 0 - 6", "by": "HackerSploit", "mins": 11 },
-            { "type": "video", "yt": "oFxcG7yerG4", "title": "How to Become a Top Bug Bounty Hunter in 2026", "by": "NahamSec", "mins": 12 },
-            { "type": "link", "url": "https://overthewire.org/wargames/bandit/", "title": "OverTheWire: Bandit wargame, levels 0 to 5", "by": "OverTheWire", "mins": 30 },
-            { "type": "link", "url": "https://portswigger.net/web-security", "title": "PortSwigger Web Security Academy (free labs)", "by": "PortSwigger", "mins": 30 }
-          ],
-          "recall": [
-            {
-              "q": "What is the most common advice from experienced hackers on how to start?",
-              "options": [
-                "Buy expensive certifications first",
-                "Learn how systems work deeply and practise hands-on, curiosity first",
-                "Memorise lists of hacking tools",
-                "Wait until you finish your degree"
-              ],
-              "answer": 1,
-              "why": "Tools change; understanding how computers, networks and code really work is what lets you find new bugs."
-            },
-            {
-              "q": "Why is OverTheWire's Bandit a good first wargame?",
-              "options": [
-                "It teaches you the Linux command line step by step, with each level unlocking the next",
-                "It pays prize money",
-                "It requires no thinking",
-                "It is about hacking real companies"
-              ],
-              "answer": 0,
-              "why": "Comfort in a Linux shell underpins almost every area of security, and Bandit builds it gradually."
-            },
-            {
-              "q": "Where should you practise attacking systems?",
-              "options": [
-                "Your college's servers, to test them",
-                "Any website that looks weak",
-                "Your friends' phones without telling them",
-                "Platforms built for it, like CTFs, wargames and labs, or programmes that give explicit permission"
-              ],
-              "answer": 3,
-              "why": "Practise only where you are authorised; picoCTF, OverTheWire and PortSwigger's labs exist for exactly this."
-            }
-          ],
-          "cards": [
-            { "front": "Name three free places to start hacking legally.", "back": "picoCTF (beginner CTF from Carnegie Mellon), OverTheWire wargames like Bandit, and PortSwigger's Web Security Academy labs." },
-            { "front": "What are the main areas of security work?", "back": "Offence (pentesting, red team, bug bounties, exploit research), defence (blue team, incident response, detection) and building secure systems." },
-            { "front": "What is a wargame?", "back": "A series of hacking challenges you solve level by level, each giving you the password or access for the next." }
-          ],
-          "prompt": "Pick one: picoCTF, OverTheWire Bandit or PortSwigger Academy. Write down when this week you will spend your first hour on it."
-        },
-        {
-          "day": 21,
-          "title": "Catch-up day",
-          "catchup": true,
-          "items": [],
-          "prompt": "Three weeks ago, what did you think hacking was? Write one paragraph on how your view has changed, and which corner of security pulls at you most."
-        }
-      ]
+     "day": 3,
+     "id": "people",
+     "title": "The weakest lock is polite",
+     "hook": "They have ladders, a friendly smile and a good story. They are about to walk into a power company, and they were hired to do it.",
+     "takeaway": "It is often easier to fool a person than a computer. Professional testers break in with permission so that the holes are found by someone who will report them.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "pL9q2lOZ1Fw",
+       "title": "Watch hackers break into the US power grid",
+       "by": "Insider Tech",
+       "mins": 16,
+       "year": 2016
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is social engineering?",
+       "options": [
+        "Tricking people instead of machines",
+        "Studying how social networks grow",
+        "Writing code as a large team",
+        "Hacking through social media only"
+       ],
+       "answer": 0,
+       "why": "Confidence, a uniform and a bit of hurry open many doors."
+      },
+      {
+       "q": "What makes these hackers legal?",
+       "options": [
+        "They hand back everything they take",
+        "They only look and never touch",
+        "They work for the government",
+        "The company asked them to do it"
+       ],
+       "answer": 3,
+       "why": "Written permission is the whole difference between a test and a crime."
+      },
+      {
+       "q": "Someone you don’t know asks you to hold the office door. What is a good answer?",
+       "options": [
+        "“Sure, come in, I’m in a hurry too”",
+        "“Sorry, I never talk to anyone here”",
+        "“Who are you seeing? I’ll call them”",
+        "“Show me any card and you can go in”"
+       ],
+       "answer": 2,
+       "why": "Friendly and firm. A real visitor won’t mind."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a penetration test?",
+       "back": "A break-in that the owner has agreed to, done to find weak spots before criminals do."
+      },
+      {
+       "front": "What are the usual tools of social engineering?",
+       "back": "Trust, authority, hurry and fear. They stop people from checking."
+      }
+     ]
+    },
+    {
+     "day": 4,
+     "id": "scams",
+     "title": "The voice on the phone",
+     "hook": "A policeman on a video call says that you are under arrest, and that you must not hang up. There is no such thing as a digital arrest.",
+     "takeaway": "Scams work on feelings: fear, hurry, hope. The best defence is dull. Stop, hang up, and call the real number yourself. In India, 1930 is the helpline for online fraud.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "TpREnUML4l8",
+       "title": "Digital Arrest Scams: How it works and how to save yourself",
+       "by": "Bisbo",
+       "mins": 9,
+       "year": 2025
+      }
+     ],
+     "recall": [
+      {
+       "q": "Can the police arrest you over a video call?",
+       "options": [
+        "Yes, if they show a badge",
+        "Yes, but only for tax cases",
+        "Yes, if a judge is on the call",
+        "No, never"
+       ],
+       "answer": 3,
+       "why": "No Indian law allows it. Whoever says so is a criminal, whatever the uniform looks like."
+      },
+      {
+       "q": "Why do scammers forbid you to hang up?",
+       "options": [
+        "Hanging up would show them your number",
+        "A minute alone would let you think",
+        "The call is recorded as proof for the court",
+        "A second call would cost them too much"
+       ],
+       "answer": 1,
+       "why": "Being cut off from friends and family keeps the fear going."
+      },
+      {
+       "q": "Which trick from yesterday’s break-ins are they using?",
+       "options": [
+        "Looking official and creating hurry",
+        "Playing a tone the system trusts",
+        "Watching quietly for many months",
+        "Listening in on a radio signal"
+       ],
+       "answer": 0,
+       "why": "Same tools, different door: authority, hurry, and no time to check.",
+       "back": "people"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What should you do if a “policeman” calls and demands money?",
+       "back": "Hang up, tell somebody you trust, and call the official number yourself. In India you can report it on 1930."
+      },
+      {
+       "front": "What do nearly all scams have in common?",
+       "back": "A strong feeling and a deadline, so that you act before you check."
+      }
+     ],
+     "prompt": "Who in your family should hear about this one?"
     }
-  ]
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Locks and keys",
+   "about": "How you can keep a secret on a line that everyone can hear.",
+   "days": [
+    {
+     "day": 5,
+     "id": "passwords",
+     "title": "Your password is not stored",
+     "hook": "A good website doesn’t know your password. So how can it tell when you type the right one?",
+     "takeaway": "Sites should store a scrambled fingerprint, never the password. Reusing one still sinks you, because one leak opens every door. Passkeys go further: there is no secret to steal from the site.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "cczlpiiu42M",
+       "title": "Passwords & hash functions (Simply Explained)",
+       "by": "Simply Explained",
+       "mins": 7,
+       "year": 2018
+      },
+      {
+       "type": "video",
+       "yt": "xW_Pxfa6ShM",
+       "title": "Passkeys Explained",
+       "by": "Trevor Nace",
+       "mins": 7,
+       "year": 2026
+      }
+     ],
+     "recall": [
+      {
+       "q": "What should a website keep instead of your password?",
+       "options": [
+        "The password, hidden in a file",
+        "A version scrambled by a hash",
+        "The first half of the password",
+        "The password in another language"
+       ],
+       "answer": 1,
+       "why": "You can turn a password into a hash, but you can’t simply turn the hash back."
+      },
+      {
+       "q": "Why add a random “salt” to each password?",
+       "options": [
+        "So equal passwords don’t look equal",
+        "So the password is easier to remember",
+        "So the site can turn the hash back",
+        "So people can use a shorter password"
+       ],
+       "answer": 0,
+       "why": "Otherwise one ready-made list could crack thousands of accounts at once."
+      },
+      {
+       "q": "Why do passkeys make a fake login page nearly useless?",
+       "options": [
+        "Fake pages can’t copy a site’s design",
+        "The key is too long for a page to show",
+        "The bank checks every page beforehand",
+        "The key only answers to the real site"
+       ],
+       "answer": 3,
+       "why": "Your device checks the address. The trick from the bank job, a convincing message, has nothing to grab.",
+       "back": "bank-job"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a hash function?",
+       "back": "A one-way scrambler: the same input always gives the same output, but you can’t easily go backwards."
+      },
+      {
+       "front": "What is a passkey?",
+       "back": "A login where your device proves that it holds a secret key, without ever sending that key."
+      }
+     ]
+    },
+    {
+     "day": 6,
+     "id": "enigma",
+     "title": "The unbreakable machine",
+     "hook": "It had more settings than anyone could ever try. It was broken anyway, and that helped to shorten a war.",
+     "takeaway": "Enigma was strong on paper. It fell to clever machines, stolen papers and the habits of its users. A lock is only as good as the way people use it.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "ybkkiGtJmkM",
+       "title": "How did the Enigma Machine work?",
+       "by": "Jared Owen",
+       "mins": 19,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "What made Enigma so hard to read?",
+       "options": [
+        "It used a language nobody knew",
+        "It hid its messages in music",
+        "Its scrambling changed with every letter",
+        "It sent each message only once"
+       ],
+       "answer": 2,
+       "why": "Press the same key twice and you would normally get two different letters."
+      },
+      {
+       "q": "What helped the codebreakers?",
+       "options": [
+        "Predictable habits and a flaw in the machine",
+        "A complete list of all future settings",
+        "A faster radio than the other side had",
+        "A second machine that could undo any code"
+       ],
+       "answer": 0,
+       "why": "Messages often had words they could guess, and no letter was ever turned into itself."
+      },
+      {
+       "q": "How is that like the power company break-in?",
+       "options": [
+        "Both used a flaw in a computer program",
+        "People were part of the weakness",
+        "Both were done with the owner’s permission",
+        "Neither would have worked without the internet"
+       ],
+       "answer": 1,
+       "why": "Good locks, human habits.",
+       "back": "people"
+      }
+     ],
+     "cards": [
+      {
+       "front": "How did Enigma scramble letters?",
+       "back": "Turning rotors and a plugboard changed the wiring with each key press, so the same letter kept coming out differently."
+      },
+      {
+       "front": "What was Enigma’s famous flaw?",
+       "back": "A letter could never be encrypted as itself, which helped codebreakers rule out possibilities."
+      }
+     ]
+    },
+    {
+     "day": 7,
+     "id": "shared-secret",
+     "title": "A secret agreed in public",
+     "hook": "Two strangers talk across a crowded room. Everybody hears every word. At the end the two share a secret, and nobody else does.",
+     "takeaway": "Some steps are easy to do and very hard to undo. With them, two people can build the same key in public without ever saying it aloud. Almost everything online rests on this.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "85oMrKd8afY",
+       "title": "Diffie-Hellman Key Exchange: How to Share a Secret",
+       "by": "Spanning Tree",
+       "mins": 9,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "What problem does this solve?",
+       "options": [
+        "Hiding that you are talking at all",
+        "Remembering many passwords",
+        "Agreeing on a key while others listen",
+        "Proving that a message is old"
+       ],
+       "answer": 2,
+       "why": "Before this, you had to meet or send a courier."
+      },
+      {
+       "q": "Why can’t a listener work out the secret?",
+       "options": [
+        "One step is far too hard to undo",
+        "The two never send anything at all",
+        "The numbers are sent in the wrong order",
+        "A listener only hears one of the two"
+       ],
+       "answer": 0,
+       "why": "Mixing is easy, unmixing is not. There is no known quick way for the sizes we use."
+      },
+      {
+       "q": "What did Enigma’s users need that we no longer do?",
+       "options": [
+        "Someone listening in to help them",
+        "Settings shared in advance",
+        "A line that nobody could overhear",
+        "A computer at both ends"
+       ],
+       "answer": 1,
+       "why": "They carried printed key lists, and those could be captured.",
+       "back": "enigma"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is Diffie-Hellman key exchange?",
+       "back": "A way for two people to make the same secret key while everyone can hear what they send."
+      },
+      {
+       "front": "What is a one-way step in cryptography?",
+       "back": "Something easy to do and practically impossible to undo without a secret."
+      }
+     ]
+    },
+    {
+     "day": 8,
+     "id": "the-padlock",
+     "title": "What the padlock promises",
+     "hook": "Coffee shop wifi, a padlock in your browser, and an advert that says you are in danger without a VPN. Who is telling the truth?",
+     "takeaway": "The padlock means that nobody in between can read or change what you send. It doesn’t mean that the site is honest. A VPN mostly changes who gets to watch.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "hExRDVZHhig",
+       "title": "SSL, TLS, HTTPS Explained",
+       "by": "PowerCert Animated Videos",
+       "mins": 7,
+       "year": 2018
+      },
+      {
+       "type": "video",
+       "yt": "WVDQEoe6ZWY",
+       "title": "This Video Is Sponsored By ███ VPN",
+       "by": "Tom Scott",
+       "mins": 7,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "What does the padlock tell you?",
+       "options": [
+        "The connection is private",
+        "The site has been checked and is honest",
+        "The page contains no viruses",
+        "The site doesn’t collect your data"
+       ],
+       "answer": 0,
+       "why": "A criminal can have a padlock too. It protects the line, not your judgement."
+      },
+      {
+       "q": "What does a VPN mostly do?",
+       "options": [
+        "It stops viruses before they arrive",
+        "It makes weak passwords strong",
+        "It hides you from every website",
+        "It moves your trust to another company"
+       ],
+       "answer": 3,
+       "why": "Your internet provider sees less, the VPN company sees more. That can be useful, but it isn’t magic."
+      },
+      {
+       "q": "How do your browser and the site get a shared key?",
+       "options": [
+        "The site prints one inside each page",
+        "With a key exchange in public",
+        "Your internet provider hands it out",
+        "They both use your password as the key"
+       ],
+       "answer": 1,
+       "why": "Yesterday’s trick, done in a blink every time you open a page.",
+       "back": "shared-secret"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What does HTTPS protect?",
+       "back": "What you send and receive: others on the way can’t read or change it. It doesn’t prove that the site is honest."
+      },
+      {
+       "front": "When is a VPN useful?",
+       "back": "To hide your traffic from the local network or provider, or to appear to be somewhere else. You then have to trust the VPN."
+      }
+     ]
+    },
+    {
+     "day": 9,
+     "id": "back-door",
+     "title": "A key only for the good ones",
+     "hook": "Governments ask for it again and again: a special key to your messages, for the police only. What could go wrong?",
+     "takeaway": "With end-to-end encryption, only the people in the chat can read it. A door for the good ones is a door, and nobody knows how to keep everyone else out of it.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "CINVwWHlzTY",
+       "title": "Why The Government Shouldn’t Break WhatsApp",
+       "by": "Tom Scott",
+       "mins": 11,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "What does end-to-end encryption mean?",
+       "options": [
+        "The company checks each message",
+        "Messages vanish when they are read",
+        "Only the people in the chat can read it",
+        "Messages are locked until they arrive at the company"
+       ],
+       "answer": 2,
+       "why": "Not even the company that carries the message can open it."
+      },
+      {
+       "q": "What is the problem with a secret key for the police?",
+       "options": [
+        "It would make phones much slower",
+        "It can be stolen or misused",
+        "It would only work on new phones",
+        "The police could lose interest in it"
+       ],
+       "answer": 1,
+       "why": "One key that opens everybody’s messages is a very tempting target. Investigators do lose something real, though, and that is the fair point on the other side."
+      },
+      {
+       "q": "How can two phones share a key that the company never sees?",
+       "options": [
+        "The company sends each phone half of it",
+        "They agree on it in public",
+        "They read it aloud on a call",
+        "It is printed inside the app"
+       ],
+       "answer": 1,
+       "why": "It is the trick from the crowded room. The company carries the messages but can’t work out the secret.",
+       "back": "shared-secret"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is end-to-end encryption?",
+       "back": "Only the devices of the people in the chat hold the keys, so nobody in between can read it."
+      },
+      {
+       "front": "Why are many experts against back doors?",
+       "back": "A weakness made for one side can be found, stolen or misused by everyone else."
+      }
+     ],
+     "prompt": "Where would you draw the line between safety and privacy?"
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "When code misbehaves",
+   "about": "Small mistakes, and the people who go looking for them.",
+   "days": [
+    {
+     "day": 10,
+     "id": "injection",
+     "title": "When data becomes an order",
+     "hook": "A web page asks for your name. You type a command instead, and it obeys.",
+     "takeaway": "Many hacks are one mistake: the program mixes up what a visitor typed with its own instructions. The cure is known and simple. Keep data and commands apart, always.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "_jKylhJtPmI",
+       "title": "Hacking Websites with SQL Injection",
+       "by": "Computerphile",
+       "mins": 9,
+       "year": 2013
+      },
+      {
+       "type": "video",
+       "yt": "zv0kZKC6GAM",
+       "title": "The Self Retweeting Tweet",
+       "by": "Tom Scott",
+       "mins": 6,
+       "year": 2014
+      }
+     ],
+     "recall": [
+      {
+       "q": "What goes wrong in an injection attack?",
+       "options": [
+        "The database runs out of space",
+        "Typed text is treated as a command",
+        "Two users type at the same time",
+        "The password is sent twice"
+       ],
+       "answer": 1,
+       "why": "The program never expected that a “name” could contain orders."
+      },
+      {
+       "q": "How do you prevent it?",
+       "options": [
+        "Hide the form from search engines",
+        "Allow only short names in the form",
+        "Ask every visitor to log in first",
+        "Keep user text separate from commands"
+       ],
+       "answer": 3,
+       "why": "With databases these are called parameterised queries. It is an old cure, and people still forget it."
+      },
+      {
+       "q": "Which very old trick does this remind you of?",
+       "options": [
+        "The whistle that spoke to the phone network",
+        "The rotors that turned with each letter",
+        "The visitor who was let in at the gate",
+        "The secret that was agreed in public"
+       ],
+       "answer": 0,
+       "why": "There too, something from a user was taken as an order from inside.",
+       "back": "oldest-tricks"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is SQL injection?",
+       "back": "Typing database commands into a form, so that a careless program runs them."
+      },
+      {
+       "front": "What is cross-site scripting?",
+       "back": "Getting a website to run your code in other people’s browsers, by posting text that it fails to clean."
+      }
+     ]
+    },
+    {
+     "day": 11,
+     "id": "heartbleed",
+     "title": "Asking for too much",
+     "hook": "A ghost in a Pokémon game and one of the worst bugs on the internet were cousins. Both read memory that wasn’t theirs to read.",
+     "takeaway": "If a program trusts the length you give it, it may read or write past the end. Heartbleed leaked secrets that way for about two years before anyone reported it.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "rE5dW3BTpn4",
+       "title": "Buffer Overflow Exploits: From Missingno to Heartbleed",
+       "by": "Tom Scott",
+       "mins": 6,
+       "year": 2014
+      }
+     ],
+     "recall": [
+      {
+       "q": "What did Heartbleed let a stranger do?",
+       "options": [
+        "Take over the user’s keyboard",
+        "Read bits of a server’s memory",
+        "Guess passwords twice as fast",
+        "Switch off a server’s padlock"
+       ],
+       "answer": 1,
+       "why": "Ask for a short word but say it is very long, and the server sends along whatever sits next to it."
+      },
+      {
+       "q": "What should the program have done?",
+       "options": [
+        "Checked the length it was given",
+        "Asked for the password a second time",
+        "Encrypted the answer before sending it",
+        "Kept a list of everybody who asked"
+       ],
+       "answer": 0,
+       "why": "One missing check, in code that a large part of the web relied on."
+      },
+      {
+       "q": "Heartbleed was in the code behind the padlock. What does that show?",
+       "options": [
+        "The padlock had never protected anyone",
+        "Key exchanges can be undone quite easily",
+        "The maths can be fine and the code still wrong",
+        "Older browsers are safer than the newer ones"
+       ],
+       "answer": 2,
+       "why": "The key exchange was never broken. The program around it was.",
+       "back": "the-padlock"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a buffer overflow?",
+       "back": "A program reads or writes past the end of its space in memory, because it didn’t check the size."
+      },
+      {
+       "front": "What was Heartbleed?",
+       "back": "A bug in OpenSSL, public in 2014, that let strangers read pieces of a server’s memory."
+      }
+     ]
+    },
+    {
+     "day": 12,
+     "id": "worms",
+     "title": "I love you",
+     "hook": "In May 2000 millions of people got a love letter. Seventeen years later a worm locked up hospitals. Neither needed much genius.",
+     "takeaway": "A worm spreads from machine to machine by itself. WannaCry used a hole that already had a fix. Most people hit by it simply hadn’t installed the update.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "NZDiQczOsdc",
+       "title": "The ILOVEYOU Virus",
+       "by": "NationSquid",
+       "mins": 9,
+       "year": 2020
+      },
+      {
+       "type": "video",
+       "yt": "etPizFNPupk",
+       "title": "Why Was the WannaCry Attack Such a Big Deal?",
+       "by": "SciShow",
+       "mins": 6,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why did so many people open the love letter?",
+       "options": [
+        "It opened by itself on arrival",
+        "It came from someone they knew",
+        "It looked like a message from work",
+        "It promised them money"
+       ],
+       "answer": 1,
+       "why": "It sent itself to everyone in the address book, so it arrived from a friend."
+      },
+      {
+       "q": "What would have protected most victims of WannaCry?",
+       "options": [
+        "Using a much longer password",
+        "Turning off the computer at night",
+        "Installing an update in time",
+        "Never opening any email at all"
+       ],
+       "answer": 2,
+       "why": "Microsoft had released the fix about two months earlier."
+      },
+      {
+       "q": "The love letter is an old friend in new clothes. Which one?",
+       "options": [
+        "Phishing, as in the bank job",
+        "Injection, as in the web form",
+        "A back door, as in the chat app",
+        "A key exchange, as in the crowded room"
+       ],
+       "answer": 0,
+       "why": "A message you want to open, with a surprise inside.",
+       "back": "bank-job"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a computer worm?",
+       "back": "A harmful program that copies itself from machine to machine without help."
+      },
+      {
+       "front": "What is ransomware?",
+       "back": "Software that locks your files and demands money for the key. Good backups and quick updates are the best defence."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Spies and weapons",
+   "about": "What happens when countries want the same holes that criminals do.",
+   "days": [
+    {
+     "day": 13,
+     "id": "stuxnet",
+     "title": "The code that broke machines",
+     "hook": "It crept into a guarded factory that had no internet connection. Then it told the machines to destroy themselves, and the screens to say that all was well.",
+     "takeaway": "Stuxnet showed that code can break real things. It hid for months while centrifuges failed. Nobody has officially admitted it, though most experts point to the United States and Israel.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "WyBlh8Tq6_Q",
+       "title": "How America Destroyed Iran’s Nuclear Program",
+       "by": "fern",
+       "mins": 15,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "What was new about Stuxnet?",
+       "options": [
+        "It was the first virus ever made",
+        "It spread through email",
+        "It asked its victims for money",
+        "It broke physical machines"
+       ],
+       "answer": 3,
+       "why": "Until then, most harmful code stole or deleted data. This one wore out metal."
+      },
+      {
+       "q": "How can malware reach computers with no internet?",
+       "options": [
+        "Through the power cables in the wall",
+        "On something people carry in, like a USB stick",
+        "By guessing the password from far away",
+        "It can’t, which is why it is perfectly safe"
+       ],
+       "answer": 1,
+       "why": "An air gap is only as good as the people who walk across it."
+      },
+      {
+       "q": "It stayed quiet and copied normal behaviour. Who else did that?",
+       "options": [
+        "The bank robbers",
+        "The people behind the love letter",
+        "The callers who pretend to be police",
+        "The boys with the cereal whistle"
+       ],
+       "answer": 0,
+       "why": "Patience and looking normal are what separate the serious attackers from the noisy ones.",
+       "back": "bank-job"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What was Stuxnet?",
+       "back": "Malware found in 2010 that damaged centrifuges at Iran’s Natanz site while showing normal readings."
+      },
+      {
+       "front": "What is an air gap?",
+       "back": "Keeping a computer cut off from other networks. It helps, but people can carry things across."
+      }
+     ]
+    },
+    {
+     "day": 14,
+     "id": "cyberwar",
+     "title": "A market for holes",
+     "hook": "Someone finds a hole in every iPhone. They can report it, or sell it for a fortune to people who won’t say what it is for.",
+     "takeaway": "A zero day is a hole its maker doesn’t know about, so there is no fix yet. Governments buy and store them, which gives them power and leaves everyone else at risk.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "U_7CGl6VWaQ",
+       "title": "How Cyberwarfare Actually Works",
+       "by": "Wendover Productions",
+       "mins": 21,
+       "year": 2022
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is a zero day?",
+       "options": [
+        "A day when no attack happens",
+        "A hole that has no fix yet",
+        "An attack that needs no computer",
+        "A hole that was fixed today"
+       ],
+       "answer": 1,
+       "why": "The maker has had zero days to repair it."
+      },
+      {
+       "q": "What is the risk when a government keeps a hole secret?",
+       "options": [
+        "Others may find or steal it",
+        "The hole will close after a year",
+        "The maker will have to pay a fine",
+        "It makes the government’s own phones slower"
+       ],
+       "answer": 0,
+       "why": "And as long as it is secret, nobody is protected from it."
+      },
+      {
+       "q": "Where did you see exactly that happen?",
+       "options": [
+        "In the story of the Enigma machine",
+        "In the story of the cereal whistle",
+        "In the story of WannaCry",
+        "In the story of the power company"
+       ],
+       "answer": 2,
+       "why": "It used a tool believed to have been built by the American NSA, which was stolen and leaked.",
+       "back": "worms"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a zero day?",
+       "back": "A weakness that attackers know and the maker doesn’t, so no fix exists yet."
+      },
+      {
+       "front": "Why is it hard to answer a cyberattack?",
+       "back": "It is hard to prove who did it, and attackers like it that way."
+      }
+     ]
+    },
+    {
+     "day": 15,
+     "id": "spyware",
+     "title": "A spy in the pocket",
+     "hook": "It didn’t need you to click on anything. It arrived, and your phone was no longer only yours.",
+     "takeaway": "Spyware like Pegasus is sold to governments to chase criminals, and it has turned up on phones of journalists and activists too. Encryption can’t help when somebody reads the screen itself.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "QX7X4Ywuotc",
+       "title": "The World’s Most Terrifying Spyware",
+       "by": "VICE News",
+       "mins": 10,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "What makes a “zero-click” attack so nasty?",
+       "options": [
+        "It works on every device ever made",
+        "It can be bought by anyone",
+        "The victim does nothing wrong",
+        "It destroys the phone afterwards"
+       ],
+       "answer": 2,
+       "why": "All the good advice about links doesn’t help. Only updates and good design do."
+      },
+      {
+       "q": "Who is most at risk from spyware like this?",
+       "options": [
+        "People somebody powerful wants to watch",
+        "Anyone who opens an unknown link",
+        "People who use an older phone",
+        "Everyone who has a WhatsApp account"
+       ],
+       "answer": 0,
+       "why": "It is expensive and aimed at chosen people. For most of us, scams are the bigger danger."
+      },
+      {
+       "q": "WhatsApp chats are encrypted end to end. How can spyware still read them?",
+       "options": [
+        "It undoes the encryption on the way",
+        "It gets a copy from WhatsApp itself",
+        "It guesses the key after many tries",
+        "It reads them on the phone itself"
+       ],
+       "answer": 3,
+       "why": "The ends of the line are where a message has to be readable, so that is where a spy goes.",
+       "back": "back-door"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a zero-click attack?",
+       "back": "An attack that works without the victim opening or tapping anything."
+      },
+      {
+       "front": "Why doesn’t encryption stop spyware?",
+       "back": "Encryption protects the message on its way. Spyware sits on the phone, where the message is already readable."
+      }
+     ]
+    },
+    {
+     "day": 16,
+     "id": "half-a-second",
+     "title": "Half a second too slow",
+     "hook": "In 2024 one engineer wondered why logging in took half a second longer than usual. He had stumbled on a trap set for a large part of the internet.",
+     "takeaway": "Someone spent years helping a tired volunteer, just to hide a back door in code used everywhere. One curious person caught it, because the code was open and he didn’t shrug it off.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "F7iLfuci75Y",
+       "title": "How a Hacker Saved the Internet",
+       "by": "fern",
+       "mins": 16,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "How did the attacker get in?",
+       "options": [
+        "By guessing a weak password",
+        "By becoming a trusted helper",
+        "By stealing an engineer’s laptop",
+        "By sending a fake update by email"
+       ],
+       "answer": 1,
+       "why": "Trust was the way in. The code came at the very end."
+      },
+      {
+       "q": "What is a supply chain attack?",
+       "options": [
+        "Poisoning a part that many others use",
+        "Stopping goods from reaching the shops",
+        "Attacking many companies one after another",
+        "Stealing the plans for a new product"
+       ],
+       "answer": 0,
+       "why": "Why break into a thousand houses if you can tamper with the locks at the factory?"
+      },
+      {
+       "q": "Which idea from the start of the track was at work here?",
+       "options": [
+        "Hashing, as with the passwords",
+        "A key exchange, as in the crowded room",
+        "Social engineering, as at the power company",
+        "An air gap, as in the guarded factory"
+       ],
+       "answer": 2,
+       "why": "Kindness, patience and a bit of pressure on a tired person. It is always people.",
+       "back": "people"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a supply chain attack?",
+       "back": "Attacking something that many others build on, so the harm travels to all of them."
+      },
+      {
+       "front": "What was the xz back door?",
+       "back": "A hidden way in, planted in a small open source tool by a trusted helper and noticed in 2024 before it spread widely."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "title": "The good side",
+   "about": "Where the clever people go, and what you can do tonight.",
+   "days": [
+    {
+     "day": 17,
+     "id": "bug-hunters",
+     "title": "Paid to break in",
+     "hook": "He went to prison for hacking. Later, companies paid him more than a million dollars for doing much the same thing, with permission.",
+     "takeaway": "Many companies pay strangers who find holes and report them. The skill is the same as a criminal’s. What differs is permission, honesty, and a much better night’s sleep.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "icyTUMjlvMg",
+       "title": "The Million-Dollar Hacker",
+       "by": "Bloomberg Originals",
+       "mins": 10,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is a bug bounty?",
+       "options": [
+        "A reward for reporting a security hole",
+        "A fine for writing unsafe code",
+        "A price for stolen passwords",
+        "A prize for the fastest program"
+       ],
+       "answer": 0,
+       "why": "It gives people who find a hole a good, legal reason to tell the owner."
+      },
+      {
+       "q": "What must you have before testing someone’s system?",
+       "options": [
+        "A university degree in security",
+        "A promise that you mean no harm",
+        "Permission from the owner",
+        "A computer that can’t be traced"
+       ],
+       "answer": 2,
+       "why": "Without it you may be breaking the law, even if you mean well. In India that is the IT Act."
+      },
+      {
+       "q": "A hunter finds a zero day. Why is reporting it better for everyone?",
+       "options": [
+        "The finder earns more than in secret",
+        "The hole can be closed",
+        "The maker keeps it for later use",
+        "Nobody ever hears about it"
+       ],
+       "answer": 1,
+       "why": "Sold in secret, it stays open for everybody. Reported, it dies.",
+       "back": "cyberwar"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a bug bounty?",
+       "back": "A company’s promise to pay people who find security holes and report them responsibly."
+      },
+      {
+       "front": "What separates an ethical hacker from a criminal?",
+       "back": "Permission, staying within the agreed limits, and telling the owner what was found."
+      }
+     ],
+     "prompt": "Would you be better at building things or at finding how they break?"
+    },
+    {
+     "day": 18,
+     "id": "what-now",
+     "title": "So, are we doomed?",
+     "hook": "Someone who has chased viruses for more than thirty years has thoughts about what AI does to all of this. He is less gloomy than you would think.",
+     "takeaway": "AI helps attackers and defenders alike, and nobody knows who gains more. But the basics still stop most trouble: update, use passkeys or a password manager, back up, and slow down.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "AwqbYqltMbI",
+       "title": "AI Broke Cybersecurity — Can It Fix It?",
+       "by": "TED",
+       "mins": 13,
+       "year": 2026
+      }
+     ],
+     "recall": [
+      {
+       "q": "How can AI help the defenders?",
+       "options": [
+        "Finding holes to fix them first",
+        "Making attacks impossible",
+        "Reading every message for danger",
+        "Replacing all passwords daily"
+       ],
+       "answer": 0,
+       "why": "The same search that helps an attacker helps the person who can repair the code."
+      },
+      {
+       "q": "A relative’s voice calls and begs for money. What is wise?",
+       "options": [
+        "Ask them a question and listen to the voice",
+        "Hang up and call them on the number you know",
+        "Send only a small amount at first, to be safe",
+        "Stay on the line until you are quite sure"
+       ],
+       "answer": 1,
+       "why": "Voices can be faked now. Checking through a second route works just as well as ever.",
+       "back": "scams"
+      },
+      {
+       "q": "Look back over the track. What let attackers in most often?",
+       "options": [
+        "Encryption that was solved by mathematicians",
+        "Computers that could guess any password",
+        "Secret tools that only countries can afford",
+        "Trust, haste and missing updates"
+       ],
+       "answer": 3,
+       "why": "The maths mostly held. People and unfinished repairs did not, and you can do something about both.",
+       "back": "worms"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Which four habits stop most trouble?",
+       "back": "Install updates, use passkeys or a password manager, keep a backup, and slow down when a message is urgent."
+      },
+      {
+       "front": "Security, in one line?",
+       "back": "Ask what this thing trusts, and what happens if that trust is wrong."
+      }
+     ],
+     "prompt": "Which of the four habits will you do tonight?"
+    }
+   ]
+  }
+ ]
 }
