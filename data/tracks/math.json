@@ -1,946 +1,1174 @@
 {
-  "id": "math",
-  "title": "Beautiful mathematics",
-  "field": "math",
-  "blurb": "Three weeks of the big ideas of mathematics as stories and toys: zero, primes, infinity, pi and e, chance and chaos, and the maths that quietly runs your phone, your passwords and AI.",
-  "weeks": [
+ "id": "math",
+ "title": "Beautiful mathematics",
+ "field": "math",
+ "blurb": "Puzzles a child can state and nobody can solve, infinities of different sizes, luck that is not lucky, and shapes that never repeat. No exercises, no exam, just the good parts.",
+ "weeks": [
+  {
+   "week": 1,
+   "title": "Strange numbers",
+   "about": "Simple questions about numbers, with answers nobody expected.",
+   "days": [
     {
-      "week": 1,
-      "title": "Numbers and infinity",
-      "days": [
-        {
-          "day": 1,
-          "title": "Why maths works so weirdly well",
-          "items": [
-            { "type": "video", "yt": "X_xR5Kes4Rs", "title": "Is math discovered or invented?", "by": "TED-Ed (Jeff Dekofsky)", "mins": 5 },
-            { "type": "video", "yt": "ZBkzqLJPkmM", "title": "The Unreasonable Effectiveness of Mathematics", "by": "World Science Festival", "mins": 5 },
-            { "type": "video", "yt": "1-Zl9o7I4Fo", "title": "Edward Witten: Why the 'unreasonable effectiveness' of mathematics?", "by": "Closer To Truth", "mins": 8 },
-            { "type": "video", "yt": "F__elfR3w8c", "title": "What If The Universe Is Math?", "by": "PBS Space Time", "mins": 18 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/The_Unreasonable_Effectiveness_of_Mathematics_in_the_Natural_Sciences", "title": "Wigner's 1960 essay, The Unreasonable Effectiveness of Mathematics (read the summary and the responses)", "by": "Wikipedia", "mins": 10 }
-          ],
-          "recall": [
-            {
-              "q": "What puzzle did the physicist Eugene Wigner point to in his famous 1960 essay?",
-              "options": [
-                "That mathematics invented for its own sake keeps turning out to describe the physical world astonishingly well",
-                "That mathematics is too hard for most people to learn",
-                "That computers would one day replace mathematicians",
-                "That physics has no use for mathematics"
-              ],
-              "answer": 0,
-              "why": "Ideas like complex numbers or curved geometry were explored for their beauty, and decades later physics needed exactly them."
-            },
-            {
-              "q": "What is the core of the 'discovered or invented' debate?",
-              "options": [
-                "Whether numbers were first written in India or Babylon",
-                "Whether maths is mostly done with computers or by hand",
-                "Whether mathematical truths exist independently of us, or are rules and symbols humans made up",
-                "Whether maths should be taught before or after physics"
-              ],
-              "answer": 2,
-              "why": "Platonists say we find maths like explorers find islands; others say we build it like a language, and many people land somewhere in between."
-            },
-            {
-              "q": "Which is a good example of 'useless' maths becoming useful later?",
-              "options": [
-                "Counting sheep with tally marks",
-                "Prime number theory, once seen as purely beautiful, now securing internet encryption",
-                "Adding up a shopping bill",
-                "Measuring a field for farming"
-              ],
-              "answer": 1,
-              "why": "G. H. Hardy was proud that number theory had no practical use; today it protects almost every online payment."
-            }
-          ],
-          "cards": [
-            { "front": "What does 'the unreasonable effectiveness of mathematics' mean?", "back": "Wigner's phrase for the mystery that abstract maths, often invented for pure curiosity, describes nature with uncanny precision." },
-            { "front": "Platonism about maths, in one line?", "back": "The view that numbers and shapes exist in some timeless sense, so mathematicians discover truths rather than invent them." },
-            { "front": "Why might maths fit the universe so well? Name one proposed answer.", "back": "Perhaps we notice the patterns that maths happens to capture, or perhaps, as Max Tegmark argues, the universe simply is a mathematical structure." }
-          ],
-          "prompt": "Do you feel maths is something we discover or something we invent? Write down the one example that sways you most."
-        },
-        {
-          "day": 2,
-          "title": "Zero, and how we learned to write numbers",
-          "items": [
-            { "type": "video", "yt": "R9m2jck1f90", "title": "Base 60 (sexagesimal)", "by": "Numberphile", "mins": 4 },
-            { "type": "video", "yt": "U6xJfP7-HCc", "title": "Base 12", "by": "Numberphile", "mins": 9 },
-            { "type": "video", "yt": "BRRolKTlF6Q", "title": "Problems with Zero", "by": "Numberphile", "mins": 13 },
-            { "type": "video", "yt": "NKmGVE85GUU", "title": "Why can't you divide by zero?", "by": "TED-Ed", "mins": 5 },
-            { "type": "video", "yt": "9p55Qgt7Ciw", "title": "The Forgotten Number System", "by": "Numberphile", "mins": 10 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/0", "title": "0 (read the History section: Babylon, the Maya and India)", "by": "Wikipedia", "mins": 8 }
-          ],
-          "recall": [
-            {
-              "q": "What made the Indian place-value system with zero so powerful?",
-              "options": [
-                "It used fewer symbols than Roman numerals for small numbers only",
-                "It was the first system to have a symbol for one",
-                "It was carved into stone so it lasted longer",
-                "Ten digits plus zero as a placeholder can write any number, and make arithmetic mechanical"
-              ],
-              "answer": 3,
-              "why": "Because a digit's value depends on its position, and zero holds empty places, long multiplication becomes a simple routine."
-            },
-            {
-              "q": "Why do we have 60 minutes in an hour and 360 degrees in a circle?",
-              "options": [
-                "Because of the Babylonians, who counted in base 60",
-                "Because there are 60 days in two months",
-                "Because Napoleon decreed it",
-                "Because 60 is a prime number"
-              ],
-              "answer": 0,
-              "why": "Babylonian astronomers used base 60, which divides neatly by 2, 3, 4, 5 and 6, and their system survived in how we measure time and angles."
-            },
-            {
-              "q": "Why is dividing by zero left undefined rather than called infinity?",
-              "options": [
-                "Because calculators cannot show the answer",
-                "Because no number works: nothing times zero gives back a non-zero number, so any answer breaks the rules of arithmetic",
-                "Because zero was invented after division",
-                "Because the answer is always one"
-              ],
-              "answer": 1,
-              "why": "Division undoes multiplication, and since every number times zero is zero, there is no consistent number to undo it with."
-            }
-          ],
-          "cards": [
-            { "front": "Who first treated zero as a number with its own arithmetic rules?", "back": "The Indian mathematician Brahmagupta, in his Brahmasphutasiddhanta of 628 CE. He gave rules for adding, subtracting and multiplying with zero and negative numbers." },
-            { "front": "Zero's two jobs?", "back": "A placeholder (the 0 in 205 says 'no tens') and a number in its own right that you can add, subtract and multiply." },
-            { "front": "Why does base 12 have fans?", "back": "Twelve divides evenly by 2, 3, 4 and 6, so thirds and quarters become neat, unlike in base 10." }
-          ],
-          "prompt": "Try writing today's date and your age in Roman numerals, then multiply two of them. What does that tell you about why zero mattered?"
-        },
-        {
-          "day": 3,
-          "title": "Primes and the Riemann hypothesis",
-          "items": [
-            { "type": "video", "yt": "ctC33JAV4FI", "title": "Infinite Primes", "by": "Numberphile", "mins": 7 },
-            { "type": "video", "yt": "zlm1aajH6gY", "title": "The Riemann Hypothesis, Explained", "by": "Quanta Magazine", "mins": 16 },
-            { "type": "video", "yt": "FMJrEzK1wz4", "title": "\"No-one was close to solving The Riemann Hypothesis\" (with James Maynard)", "by": "Numberphile", "mins": 19 },
-            { "type": "link", "url": "https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai", "title": "Math's holy grail, the Riemann hypothesis, appears solved with AI's help (November 2026)", "by": "Science News", "mins": 7 }
-          ],
-          "recall": [
-            {
-              "q": "How did Euclid show that the primes never run out?",
-              "options": [
-                "He listed primes until he got tired",
-                "He measured the gaps between primes",
-                "Multiply any finite list of primes together and add one: the result has a prime factor missing from the list",
-                "He proved every odd number is prime"
-              ],
-              "answer": 2,
-              "why": "So no finite list can ever contain all the primes, a proof about 2,300 years old that still works perfectly."
-            },
-            {
-              "q": "What, roughly, does the Riemann hypothesis say about prime numbers?",
-              "options": [
-                "That there is a largest prime",
-                "That the primes, though they look random, are spread out about as evenly and predictably as they possibly could be",
-                "That every even number is the sum of two primes",
-                "That primes always come in pairs"
-              ],
-              "answer": 1,
-              "why": "It says all the important zeros of Riemann's zeta function sit on one line, which would mean our best formulas for counting primes are only ever off by a small, controlled amount."
-            },
-            {
-              "q": "What was unusual about the proof of the Riemann hypothesis announced in November 2026?",
-              "options": [
-                "It was found by a mathematician working with an AI system and written in Lean, a language computers can check line by line",
-                "It was one page long and done by hand",
-                "It showed the hypothesis is false",
-                "It was published in 1859 and only recently translated"
-              ],
-              "answer": 0,
-              "why": "Levent Alpöge and the AI Claude produced a machine-checked proof; computers confirmed it, but humans are still working to understand the argument."
-            }
-          ],
-          "cards": [
-            { "front": "What is a prime number?", "back": "A whole number bigger than 1 whose only divisors are 1 and itself. Every whole number above 1 is built from primes in exactly one way." },
-            { "front": "The Riemann hypothesis in plain words?", "back": "Bernhard Riemann's 1859 guess that the hidden 'music' controlling where primes fall has no wild notes, so primes are as regular as randomness allows." },
-            { "front": "What happened to the Riemann hypothesis in November 2026?", "back": "Levent Alpöge, a mathematician at Anthropic, announced a proof built with the AI Claude and checked by the Lean proof assistant. Experts are still digesting the enormous argument." }
-          ],
-          "prompt": "A computer has checked a proof that no human can yet read in full. Does that count as knowing something is true? Why or why not?"
-        },
-        {
-          "day": 4,
-          "title": "Infinity comes in different sizes",
-          "items": [
-            { "type": "video", "yt": "Uj3_KqkI9Zo", "title": "The Infinite Hotel Paradox", "by": "TED-Ed (Jeff Dekofsky)", "mins": 6 },
-            { "type": "video", "yt": "elvOZm0d4H0", "title": "Infinity is bigger than you think", "by": "Numberphile", "mins": 8 },
-            { "type": "video", "yt": "OxGsU8oIWjY", "title": "How An Infinite Hotel Ran Out Of Room", "by": "Veritasium", "mins": 6 },
-            { "type": "video", "yt": "SrU9YDoXE88", "title": "How To Count Past Infinity", "by": "Vsauce", "mins": 24 }
-          ],
-          "recall": [
-            {
-              "q": "Hilbert's hotel has infinitely many rooms, all full. How does it fit one more guest?",
-              "options": [
-                "It can't: full is full",
-                "It builds a new room at the end",
-                "It asks two guests to share",
-                "Everyone moves from room n to room n plus one, freeing room 1"
-              ],
-              "answer": 3,
-              "why": "With infinitely many rooms there is no last guest left without a room, so shifting everyone up by one always works."
-            },
-            {
-              "q": "What did Georg Cantor's diagonal argument show?",
-              "options": [
-                "That there are more real numbers (all decimals) than whole numbers, so some infinities are bigger than others",
-                "That infinity is not a real idea",
-                "That there are more even numbers than whole numbers",
-                "That pi is a whole number"
-              ],
-              "answer": 0,
-              "why": "Any list of decimals misses one: change the first digit of the first number, the second digit of the second, and so on, and you build a number not on the list."
-            },
-            {
-              "q": "What does it mean for two infinite sets to be 'the same size'?",
-              "options": [
-                "They look about equally long on paper",
-                "They both contain the number zero",
-                "You can pair every member of one with exactly one member of the other, with none left over",
-                "They were discovered in the same century"
-              ],
-              "answer": 2,
-              "why": "Pairing up is how Cantor compared infinities; the even numbers pair perfectly with all whole numbers, so they are the same size."
-            }
-          ],
-          "cards": [
-            { "front": "Countable infinity?", "back": "The size of the whole numbers 1, 2, 3 and so on. Anything you can list in order, like the even numbers or all fractions, has this size." },
-            { "front": "Why are the real numbers uncountable?", "back": "Cantor's diagonal trick builds, from any list of decimals, a new decimal that differs from every one on the list. So no list catches them all." },
-            { "front": "Hilbert's hotel teaches what?", "back": "Infinite sets break everyday rules: a part can be as big as the whole, and 'full' does not mean 'no room'." }
-          ],
-          "prompt": "Explain Hilbert's hotel to a friend in under a minute. Which part was hardest to put into words?"
-        },
-        {
-          "day": 5,
-          "title": "Numbers that never end: root 2, pi and e",
-          "items": [
-            { "type": "video", "yt": "yJ-HwrOpIps", "title": "Pi", "by": "Numberphile", "mins": 10 },
-            { "type": "video", "yt": "sj8Sg8qnjOg", "title": "The Golden Ratio (why it is so irrational)", "by": "Numberphile", "mins": 15 },
-            { "type": "video", "yt": "m2MIpDrF7Es", "title": "What's so special about Euler's number e?", "by": "3Blue1Brown", "mins": 14 },
-            { "type": "video", "yt": "AuA2EAgAegE", "title": "e (Euler's Number)", "by": "Numberphile", "mins": 11 }
-          ],
-          "recall": [
-            {
-              "q": "What makes a number irrational?",
-              "options": [
-                "It is negative",
-                "It cannot be written as one whole number divided by another, so its decimals go on forever without repeating",
-                "It is bigger than a million",
-                "It was discovered by accident"
-              ],
-              "answer": 1,
-              "why": "The square root of 2, pi and e are all irrational: no fraction equals them exactly."
-            },
-            {
-              "q": "Where does the number e (about 2.718) naturally show up?",
-              "options": [
-                "Only in geometry problems about circles",
-                "In the number of days in a year",
-                "Whenever something grows in proportion to its current size, like interest compounded more and more often",
-                "Only in computer science"
-              ],
-              "answer": 2,
-              "why": "e is the growth you get from compounding continuously, and e to the power x is the one function that is its own rate of change."
-            },
-            {
-              "q": "Why is the golden ratio called the 'most irrational' number?",
-              "options": [
-                "Fractions approximate it worse than any other number, because its continued fraction is all ones",
-                "Nobody has calculated any of its digits",
-                "It is larger than pi",
-                "It is negative"
-              ],
-              "answer": 0,
-              "why": "That stubbornness is why some plants space their seeds by golden-ratio turns: the seeds never line up in rows."
-            }
-          ],
-          "cards": [
-            { "front": "What is pi?", "back": "The circumference of any circle divided by its diameter, about 3.14159. It is irrational, and its digits never repeat." },
-            { "front": "What is e?", "back": "About 2.71828, the limit of one plus one over n, all to the power n, as n grows. It is the natural base for growth and decay." },
-            { "front": "Why was the irrationality of root 2 a shock to the ancient Greeks?", "back": "They hoped every length was a ratio of whole numbers. The diagonal of a unit square proved that some lengths are not." }
-          ],
-          "prompt": "Pick one never-ending number from today. Where in real life might you meet it without noticing?"
-        },
-        {
-          "day": 6,
-          "title": "Euler's identity: five numbers, one line",
-          "items": [
-            { "type": "video", "yt": "v0YEaeIClKY", "title": "e^(iπ) in 3.14 minutes, using dynamics", "by": "3Blue1Brown", "mins": 4 },
-            { "type": "video", "yt": "-dhHrg-KbJ0", "title": "e to the pi i for dummies", "by": "Mathologer", "mins": 16 },
-            { "type": "video", "yt": "CRj-sbi2i2I", "title": "Euler's Formula", "by": "Numberphile", "mins": 21 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/Euler%27s_identity", "title": "Euler's identity (read the intro and 'Mathematical beauty')", "by": "Wikipedia", "mins": 5 }
-          ],
-          "recall": [
-            {
-              "q": "Euler's identity says e to the power i times pi, plus one, equals what?",
-              "options": [
-                "One",
-                "Pi",
-                "Infinity",
-                "Zero"
-              ],
-              "answer": 3,
-              "why": "It links five of the most important numbers in maths, zero, one, pi, e and i, in a single short equation."
-            },
-            {
-              "q": "What is the imaginary number i?",
-              "options": [
-                "A number that does not really exist and is never useful",
-                "A number whose square is minus one; multiplying by it turns a point a quarter-turn on the number plane",
-                "Another name for infinity",
-                "The number one written in italics"
-              ],
-              "answer": 1,
-              "why": "Seen as rotation, i is very concrete: engineers use it every day for waves, circuits and signals."
-            },
-            {
-              "q": "In the picture of e to the power i times t, what happens as t grows?",
-              "options": [
-                "The point moves around a circle of radius one, and after a distance of pi it has gone half-way round, to minus one",
-                "The point shoots off to infinity",
-                "The point stays still at one",
-                "The point moves in a straight line"
-              ],
-              "answer": 0,
-              "why": "Growth in an imaginary direction is always sideways to where you are, so it bends into circular motion."
-            }
-          ],
-          "cards": [
-            { "front": "Euler's formula (the general one)?", "back": "e to the i theta equals cosine theta plus i times sine theta. It turns exponentials into rotations." },
-            { "front": "Euler's identity is the special case of what?", "back": "Euler's formula with theta equal to pi: half a turn around the circle lands on minus one, so e to the i pi plus one equals zero." },
-            { "front": "Why do engineers love Euler's formula?", "back": "Waves and oscillations become simple spinning arrows, which makes signal processing, electronics and quantum physics far easier to calculate." }
-          ],
-          "prompt": "Is an equation beautiful in the same way a song or a painting is? What would make one formula more beautiful than another?"
-        },
-        { "day": 7, "title": "Catch-up and play: count past infinity", "catchup": true, "items": [] }
-      ]
+     "day": 1,
+     "id": "one-simple-rule",
+     "title": "The puzzle nobody can solve",
+     "hook": "Pick any number. Halve it if it is even; triple it and add one if it is odd. A child can play this game, and no mathematician can explain it.",
+     "takeaway": "The rule fits in one sentence and has been tested on an enormous range of numbers. Still nobody can prove it always ends the same way. Simple does not mean easy.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "094y1Z2wpJg",
+       "title": "The Simplest Math Problem No One Can Solve",
+       "by": "Veritasium",
+       "mins": 22,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "What does the Collatz conjecture claim?",
+       "options": [
+        "Every number is prime",
+        "Every number falls to 1 in the end",
+        "Odd numbers grow for ever",
+        "Large numbers never come back down"
+       ],
+       "answer": 1,
+       "why": "Every number ever tried ends in the loop 4, 2, 1. Nobody has shown that it must."
+      },
+      {
+       "q": "Computers have checked a vast range of numbers. Why is that not enough?",
+       "options": [
+        "Computers make mistakes with whole numbers",
+        "It has to be checked by hand to count as proof",
+        "One untested number could still break the rule"
+       ],
+       "answer": 2,
+       "why": "Numbers go on for ever, so no list of examples covers them all. A proof does."
+      },
+      {
+       "q": "What is a conjecture?",
+       "options": [
+        "A claim believed but not proved",
+        "A rule that has been proved beyond any doubt",
+        "A mistake in a proof"
+       ],
+       "answer": 0,
+       "why": "Once someone proves it, it becomes a theorem."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the Collatz rule?",
+       "back": "If the number is even, halve it. If it is odd, triple it and add one. Repeat."
+      },
+      {
+       "front": "Evidence or proof: what is the difference?",
+       "back": "Evidence is many examples that agree. A proof shows it must be true for every case, including those nobody has tried."
+      }
+     ],
+     "prompt": "Try it with 27 and see how high it climbs."
     },
     {
-      "week": 2,
-      "title": "Patterns and chance",
-      "days": [
-        {
-          "day": 8,
-          "title": "The Monty Hall problem",
-          "items": [
-            { "type": "video", "yt": "7u6kFlWZOWg", "title": "Monty Hall Problem (best explanation)", "by": "Numberphile", "mins": 4 },
-            { "type": "video", "yt": "ugbWqWCcxrg", "title": "Monty Hall Problem (extended math version)", "by": "Numberphile2", "mins": 10 },
-            { "type": "video", "yt": "ggDQXlinbME", "title": "The math problem that stumped thousands of mansplainers", "by": "Vox", "mins": 5 },
-            { "type": "video", "yt": "WhSjcF-qjXs", "title": "Should You Really Switch Doors In The Monty Hall Problem?", "by": "MythBusters", "mins": 8 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/Monty_Hall_problem", "title": "Monty Hall problem (read 'The paradox' and 'Vos Savant and the media furore')", "by": "Wikipedia", "mins": 10 }
-          ],
-          "recall": [
-            {
-              "q": "In the classic Monty Hall game, what is your chance of winning the car if you always switch?",
-              "options": [
-                "One half",
-                "One third",
-                "Two thirds",
-                "It depends on which door you picked first"
-              ],
-              "answer": 2,
-              "why": "Your first pick is right one time in three, so switching wins the other two times in three."
-            },
-            {
-              "q": "Why does the host's choice matter so much?",
-              "options": [
-                "The host knows where the car is and always opens a goat door, so his choice carries information",
-                "The host opens a random door, so it tells you nothing",
-                "The host is trying to trick you into losing",
-                "The host moves the car after you choose"
-              ],
-              "answer": 0,
-              "why": "If the host opened a door at random and happened to show a goat, switching would only win half the time. His knowledge is the key."
-            },
-            {
-              "q": "What trick makes the answer feel obvious?",
-              "options": [
-                "Imagine only two doors",
-                "Imagine 100 doors: you pick one, the host opens 98 goats and leaves one other door closed",
-                "Imagine the car is behind every door",
-                "Imagine the host is not there"
-              ],
-              "answer": 1,
-              "why": "Your first pick had a 1 in 100 chance, so the one door the host carefully left shut almost certainly hides the car."
-            }
-          ],
-          "cards": [
-            { "front": "Monty Hall: stay or switch?", "back": "Switch. Staying wins one time in three; switching wins two times in three, because the host knowingly reveals a goat." },
-            { "front": "What happened when Marilyn vos Savant published the right answer in 1990?", "back": "About 10,000 readers wrote in, nearly 1,000 of them with PhDs, most insisting she was wrong. She was right." },
-            { "front": "The deeper lesson of Monty Hall?", "back": "Probabilities depend on what you know and how information was revealed, not just on how many options are left." }
-          ],
-          "prompt": "Play the Monty Hall toy in the Playground. Before you run the simulation, write down your honest gut answer. Did it change?"
-        },
-        {
-          "day": 9,
-          "title": "The birthday paradox: why gut feelings fail",
-          "items": [
-            { "type": "video", "yt": "ofTb57aZHZs", "title": "The Birthday Paradox", "by": "Vsauce2", "mins": 8 },
-            { "type": "video", "yt": "KtT_cgMzHx8", "title": "Check your intuition: The birthday problem", "by": "TED-Ed (David Knuffke)", "mins": 5 },
-            { "type": "video", "yt": "OUQVhnuTMVU", "title": "Closer Look at the Birthday Paradox", "by": "Numberphile", "mins": 17 },
-            { "type": "video", "yt": "ebEkn-BiW5k", "title": "Simpson's Paradox", "by": "minutephysics", "mins": 5 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/Birthday_problem", "title": "Birthday problem (read the intro and the first calculation)", "by": "Wikipedia", "mins": 6 }
-          ],
-          "recall": [
-            {
-              "q": "How many people do you need in a room for a better-than-even chance that two share a birthday?",
-              "options": [
-                "183",
-                "365",
-                "70",
-                "23"
-              ],
-              "answer": 3,
-              "why": "With 23 people the chance is about 50.7 percent, and with 70 people it is over 99.9 percent."
-            },
-            {
-              "q": "Why is the number so surprisingly small?",
-              "options": [
-                "Because birthdays cluster in summer",
-                "Because what matters is the number of pairs, and 23 people make 253 pairs, each a chance for a match",
-                "Because twins are common",
-                "Because leap years add extra days"
-              ],
-              "answer": 1,
-              "why": "We instinctively think about matching our own birthday, but any pair counts, and pairs grow much faster than people."
-            },
-            {
-              "q": "What does Simpson's paradox warn about?",
-              "options": [
-                "A trend that appears in every group separately can reverse when the groups are combined",
-                "Large samples are always misleading",
-                "Averages are never useful",
-                "Only small groups show real trends"
-              ],
-              "answer": 0,
-              "why": "Hidden factors, like which group is bigger, can flip the overall picture, so always ask how data was grouped."
-            }
-          ],
-          "cards": [
-            { "front": "The birthday paradox in one line?", "back": "In a group of just 23 people, the chance that at least two share a birthday is just over 50 percent." },
-            { "front": "Why does the birthday paradox matter to computer scientists?", "back": "It explains hash collisions: with n possible hash values, you expect a collision after roughly the square root of n items. 'Birthday attacks' on cryptography use this." },
-            { "front": "Simpson's paradox?", "back": "A pattern that holds in every subgroup can disappear or reverse in the combined data, because the subgroups have different sizes or mixes." }
-          ],
-          "prompt": "Think of a time your gut was sure about odds and turned out wrong. What was it ignoring?"
-        },
-        {
-          "day": 10,
-          "title": "The bell curve and why it's everywhere",
-          "items": [
-            { "type": "video", "yt": "AwEaHCjgeXk", "title": "Galton Board and the Normal Distribution", "by": "Four Pines Publishing", "mins": 7 },
-            { "type": "video", "yt": "rzFX5NWojp0", "title": "The Normal Distribution, Clearly Explained!!!", "by": "StatQuest with Josh Starmer", "mins": 5 },
-            { "type": "video", "yt": "zeJD6dqJ5lo", "title": "But what is the Central Limit Theorem?", "by": "3Blue1Brown", "mins": 31 }
-          ],
-          "recall": [
-            {
-              "q": "On a Galton board, balls bounce left or right at random off many pins. What shape do they pile into?",
-              "options": [
-                "A flat, even layer",
-                "A single tall column on one side",
-                "A bell shape: most in the middle, fewer towards the edges",
-                "A random shape that changes every time"
-              ],
-              "answer": 2,
-              "why": "Reaching the far edge needs a long run of same-direction bounces, which is rare; mixed paths ending near the middle are common."
-            },
-            {
-              "q": "What does the central limit theorem say?",
-              "options": [
-                "Add up many small, independent random effects and the total tends to follow a bell curve, whatever the individual effects look like",
-                "Every dataset is normally distributed",
-                "The average of a sample is always exactly the true average",
-                "Random events always cancel out to zero"
-              ],
-              "answer": 0,
-              "why": "That is why heights, measurement errors and exam totals often look bell-shaped: each is the sum of many small influences."
-            },
-            {
-              "q": "When does the bell curve NOT fit well?",
-              "options": [
-                "For heights of adults",
-                "When outcomes are driven by a few huge events, like wealth or the size of earthquakes, which have much fatter tails",
-                "For repeated measurement errors",
-                "For the total of many dice rolls"
-              ],
-              "answer": 1,
-              "why": "The theorem needs many independent, modest contributions; when one giant effect dominates, extremes are far more common than a bell curve predicts."
-            }
-          ],
-          "cards": [
-            { "front": "Normal distribution?", "back": "The bell curve. About 68 percent of values fall within one standard deviation of the mean, and about 95 percent within two." },
-            { "front": "Central limit theorem in plain words?", "back": "Sums or averages of many independent random bits tend towards a bell curve, even when the bits themselves are lopsided." },
-            { "front": "Why be careful assuming a bell curve in finance?", "back": "Market crashes are far more common than a bell curve suggests. Real returns have fat tails, so 'once in a million years' events happen every few decades." }
-          ],
-          "prompt": "Name something in your life that you think is roughly bell-shaped, and something that definitely isn't. What's the difference?"
-        },
-        {
-          "day": 11,
-          "title": "Bayes' theorem: changing your mind properly",
-          "items": [
-            { "type": "video", "yt": "U_85TaXbeIo", "title": "The quick proof of Bayes' theorem", "by": "3Blue1Brown", "mins": 4 },
-            { "type": "video", "yt": "lG4VkPoG3ko", "title": "The medical test paradox, and redesigning Bayes' rule", "by": "3Blue1Brown", "mins": 21 },
-            { "type": "video", "yt": "9wCnvr7Xw4E", "title": "Bayes' Theorem, Clearly Explained!!!!", "by": "StatQuest with Josh Starmer", "mins": 14 },
-            { "type": "video", "yt": "E3VoTTR8MXM", "title": "The Prosecutor's Fallacy", "by": "Norman Fenton", "mins": 6 }
-          ],
-          "recall": [
-            {
-              "q": "A test for a rare disease is 90 percent accurate and you test positive. Why might you still probably be healthy?",
-              "options": [
-                "Because tests are always wrong",
-                "Because 90 percent is close to 100 percent",
-                "Because positive results are ignored by doctors",
-                "Because if the disease is rare enough, the false positives from the huge healthy group outnumber the true positives"
-              ],
-              "answer": 3,
-              "why": "This is the base rate: how common something was before the evidence matters as much as the evidence itself."
-            },
-            {
-              "q": "What does Bayes' theorem tell you how to do?",
-              "options": [
-                "Update how likely a belief is, combining what you thought before with how strongly new evidence points one way",
-                "Ignore old information when new data arrives",
-                "Always believe the most recent news",
-                "Calculate averages of big datasets"
-              ],
-              "answer": 0,
-              "why": "Prior belief times the strength of the evidence gives your new, updated belief."
-            },
-            {
-              "q": "What is the prosecutor's fallacy?",
-              "options": [
-                "Believing all defendants are guilty",
-                "Confusing 'the chance of this evidence if innocent' with 'the chance of being innocent given this evidence'",
-                "Using DNA evidence in court",
-                "Trusting expert witnesses"
-              ],
-              "answer": 1,
-              "why": "A one-in-a-million match does not mean a one-in-a-million chance of innocence: in a big population, several innocent people may match."
-            }
-          ],
-          "cards": [
-            { "front": "Bayes' theorem in words?", "back": "New belief is proportional to old belief times how likely the evidence would be if the belief were true." },
-            { "front": "Base rate?", "back": "How common something is before you look at the evidence. Ignoring it, the base rate fallacy, makes rare things seem far more likely than they are." },
-            { "front": "Where is Bayes used in computing?", "back": "Spam filters, medical diagnosis tools, robot navigation and many machine-learning methods all update probabilities as new evidence arrives." }
-          ],
-          "prompt": "Pick a belief you hold strongly. What evidence would change your mind, and by how much?"
-        },
-        {
-          "day": 12,
-          "title": "Fractals and the Mandelbrot set",
-          "items": [
-            { "type": "video", "yt": "NGMRB4O922I", "title": "The Mandelbrot Set", "by": "Numberphile", "mins": 9 },
-            { "type": "video", "yt": "FFftmWSzgmk", "title": "What's so special about the Mandelbrot Set?", "by": "Numberphile", "mins": 17 },
-            { "type": "video", "yt": "gB9n2gHsHN4", "title": "Fractals are typically not self-similar", "by": "3Blue1Brown", "mins": 20 }
-          ],
-          "recall": [
-            {
-              "q": "How is the Mandelbrot set made?",
-              "options": [
-                "By drawing circles inside circles by hand",
-                "From photos of coastlines",
-                "Take a number c, start at zero and repeatedly square and add c; c is in the set if the results never fly off to infinity",
-                "By a random number generator"
-              ],
-              "answer": 2,
-              "why": "A one-line rule, repeated, produces a boundary of endless, intricate detail."
-            },
-            {
-              "q": "Why is the coastline of Britain said to have no single length?",
-              "options": [
-                "The shorter your ruler, the more nooks you measure, so the total keeps growing",
-                "Tides change it every day",
-                "Nobody has ever measured it",
-                "Maps disagree about where Britain is"
-              ],
-              "answer": 0,
-              "why": "Mandelbrot used this coastline paradox in 1967 to introduce the idea of fractional dimension."
-            },
-            {
-              "q": "What does a fractal dimension like 1.26 describe?",
-              "options": [
-                "A shape that is 1.26 metres long",
-                "How roughly a shape fills space: rougher than a smooth line (1) but not filling a whole area (2)",
-                "The number of colours in a fractal",
-                "The age of a fractal in years"
-              ],
-              "answer": 1,
-              "why": "Fractal dimension measures how detail grows as you zoom in, giving a precise number for 'roughness'."
-            }
-          ],
-          "cards": [
-            { "front": "What is a fractal?", "back": "A shape with detail at every scale, often made by repeating a simple rule. Coastlines, ferns, lungs and lightning all look fractal." },
-            { "front": "The Mandelbrot rule?", "back": "Repeat: z becomes z squared plus c, starting from zero. Points c whose values stay bounded form the set." },
-            { "front": "Who popularised fractals?", "back": "Benoit Mandelbrot, working at IBM, who in 1980 was among the first to see the set on a computer and spent his career showing roughness is everywhere." }
-          ],
-          "prompt": "Look out of a window or at a plant for one minute. What do you see that looks the same when you zoom in?"
-        },
-        {
-          "day": 13,
-          "title": "Chaos and the butterfly effect",
-          "items": [
-            { "type": "video", "yt": "fDek6cYijxI", "title": "Chaos: The Science of the Butterfly Effect", "by": "Veritasium", "mins": 13 },
-            { "type": "video", "yt": "ovJcsL7vyrk", "title": "This equation will change how you see the world (the logistic map)", "by": "Veritasium", "mins": 19 },
-            { "type": "video", "yt": "vLIPUdru82c", "title": "The Problem With The Butterfly Effect", "by": "minutephysics", "mins": 6 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/Butterfly_effect", "title": "Butterfly effect (read the History section on Lorenz)", "by": "Wikipedia", "mins": 5 }
-          ],
-          "recall": [
-            {
-              "q": "What did Edward Lorenz discover when he re-ran a weather simulation with a number rounded from 0.506127 to 0.506?",
-              "options": [
-                "The forecast came out exactly the same",
-                "The computer crashed",
-                "The weather became perfectly predictable",
-                "After a while the forecast became completely different"
-              ],
-              "answer": 3,
-              "why": "In a chaotic system tiny differences grow exponentially, so a rounding error in the fourth decimal place wrecked the forecast."
-            },
-            {
-              "q": "Chaos theory says some systems are deterministic but unpredictable. What does that mean?",
-              "options": [
-                "They follow exact rules with no randomness, yet we cannot forecast them far ahead because we never know the starting point perfectly",
-                "They are completely random",
-                "They have no rules at all",
-                "They can be predicted forever with a big enough computer"
-              ],
-              "answer": 0,
-              "why": "This is why weather forecasts are good for days but not for months, however powerful the computers become."
-            },
-            {
-              "q": "What does the logistic map show?",
-              "options": [
-                "That populations always stay constant",
-                "That one simple equation for population growth can settle down, oscillate, or turn chaotic as you turn up the growth rate",
-                "That chaos only happens in complicated systems",
-                "That rabbits breed in prime-number years"
-              ],
-              "answer": 1,
-              "why": "The same period-doubling route to chaos, with the same Feigenbaum constant of about 4.669, appears in dripping taps, fluids and circuits."
-            }
-          ],
-          "cards": [
-            { "front": "Butterfly effect?", "back": "Sensitive dependence on initial conditions: tiny changes in the starting state grow into huge differences later. Named from Lorenz's 1972 talk about a butterfly in Brazil and a tornado in Texas." },
-            { "front": "Deterministic chaos?", "back": "Behaviour that follows exact rules but is unpredictable in practice, because errors in measuring the start grow exponentially." },
-            { "front": "Feigenbaum constant?", "back": "About 4.669: the ratio by which the gaps between period doublings shrink on the road to chaos, the same in many different systems." }
-          ],
-          "prompt": "What small choice in your past had a surprisingly large effect? Could anyone have predicted it?"
-        },
-        { "day": 14, "title": "Catch-up and play: Monty Hall and birthdays", "catchup": true, "items": [] }
-      ]
+     "day": 2,
+     "id": "primes",
+     "title": "The atoms of arithmetic",
+     "hook": "Some numbers cannot be split into smaller ones. They turn up as if thrown by dice, and yet something is conducting them from behind a curtain.",
+     "takeaway": "Every whole number above one is built from primes in exactly one way. Primes look random up close, but follow a deep pattern that the Riemann hypothesis tries to pin down.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "zlm1aajH6gY",
+       "title": "The Riemann Hypothesis, Explained",
+       "by": "Quanta Magazine",
+       "mins": 16,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why are primes called the atoms of numbers?",
+       "options": [
+        "They are the smallest numbers",
+        "They were found in chemistry",
+        "They cannot be written down as fractions",
+        "All other numbers are made from them"
+       ],
+       "answer": 3,
+       "why": "12 is 2 times 2 times 3, and there is no other way to build it from primes."
+      },
+      {
+       "q": "What happens to primes as numbers get bigger?",
+       "options": [
+        "They stop after a certain very large number",
+        "They get rarer but never run out",
+        "They become more common"
+       ],
+       "answer": 1,
+       "why": "Euclid showed more than two thousand years ago that there is always another one."
+      },
+      {
+       "q": "What would proving the Riemann hypothesis tell us?",
+       "options": [
+        "The largest prime number that could ever exist",
+        "A quick way to win at dice",
+        "How evenly the primes are spread"
+       ],
+       "answer": 2,
+       "why": "It would pin down how far the count of primes can stray from the smooth pattern we expect."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a prime number?",
+       "back": "A whole number above 1 that can only be divided evenly by 1 and itself."
+      },
+      {
+       "front": "What is the Riemann hypothesis, roughly?",
+       "back": "An unproved claim about where a certain function is zero. If true, it tells us how closely primes follow their expected pattern."
+      }
+     ]
     },
     {
-      "week": 3,
-      "title": "Maths that runs the world",
-      "days": [
-        {
-          "day": 15,
-          "title": "Fourier: from JPEG to Shazam",
-          "items": [
-            { "type": "video", "yt": "spUNpyF58BY", "title": "But what is the Fourier Transform? A visual introduction.", "by": "3Blue1Brown", "mins": 20 },
-            { "type": "video", "yt": "Q2aEzeMDHMA", "title": "JPEG DCT, Discrete Cosine Transform (JPEG Pt2)", "by": "Computerphile", "mins": 15 },
-            { "type": "video", "yt": "kMNSAhsyiDg", "title": "How Shazam Works", "by": "Real Engineering", "mins": 10 }
-          ],
-          "recall": [
-            {
-              "q": "What does a Fourier transform do to a signal like a sound?",
-              "options": [
-                "Makes it louder",
-                "Removes all the high notes",
-                "Breaks it into the pure frequencies, simple waves, that add up to make it",
-                "Converts it to text"
-              ],
-              "answer": 2,
-              "why": "Any reasonable signal can be rebuilt from sine waves; the transform tells you how much of each frequency is in it."
-            },
-            {
-              "q": "How does JPEG make photos so much smaller?",
-              "options": [
-                "It describes each small block of pixels as a mix of wave patterns, then throws away the fine high-frequency detail our eyes barely notice",
-                "It deletes every second pixel",
-                "It turns the photo black and white",
-                "It stores the photo on a server"
-              ],
-              "answer": 0,
-              "why": "JPEG uses the discrete cosine transform, a cousin of Fourier's idea, on 8 by 8 blocks of pixels."
-            },
-            {
-              "q": "What does Shazam match when it recognises a song?",
-              "options": [
-                "The lyrics",
-                "A fingerprint of the loudest frequency peaks over time, taken from a spectrogram",
-                "The singer's name in the file",
-                "The song's length"
-              ],
-              "answer": 1,
-              "why": "Frequency peaks survive background noise, so a few seconds of fingerprint can be looked up in a huge database."
-            }
-          ],
-          "cards": [
-            { "front": "Fourier's big idea?", "back": "Any signal, whether sound, image or heat, can be written as a sum of simple waves of different frequencies." },
-            { "front": "Fast Fourier transform (FFT)?", "back": "A clever algorithm, published by Cooley and Tukey in 1965, that computes the transform in about n log n steps instead of n squared. It powers audio, radio, Wi-Fi and imaging." },
-            { "front": "Spectrogram?", "back": "A picture of a sound with time across and frequency up, showing which notes are loud at each moment." }
-          ],
-          "prompt": "Name three things you used today that probably relied on a Fourier transform."
-        },
-        {
-          "day": 16,
-          "title": "Graphs and the seven bridges of Königsberg",
-          "items": [
-            { "type": "video", "yt": "W18FDEA1jRQ", "title": "The Seven Bridges of Königsberg", "by": "Numberphile", "mins": 15 },
-            { "type": "video", "yt": "LFKZLXVO-Dg", "title": "Introduction to Graph Theory: A Computer Science Perspective", "by": "Reducible", "mins": 16 },
-            { "type": "video", "yt": "h7kqlYUV1l8", "title": "The Map Coloring Puzzle That Changed Mathematics", "by": "Quanta Magazine", "mins": 9 },
-            { "type": "link", "url": "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg", "title": "Seven Bridges of Königsberg (read 'Euler's analysis')", "by": "Wikipedia", "mins": 5 }
-          ],
-          "recall": [
-            {
-              "q": "Why could nobody walk across all seven bridges of Königsberg exactly once?",
-              "options": [
-                "The bridges were too long",
-                "Some bridges were closed on Sundays",
-                "Nobody tried hard enough",
-                "All four land areas touched an odd number of bridges, but a walk can have at most two odd places: its start and end"
-              ],
-              "answer": 3,
-              "why": "Every time you pass through a place you use one bridge in and one out, so middle stops need an even count."
-            },
-            {
-              "q": "What was Euler's key move in solving the problem?",
-              "options": [
-                "Throwing away distances and shapes, and keeping only which places connect to which: a graph",
-                "Measuring every bridge carefully",
-                "Building a scale model of the city",
-                "Asking the townspeople for their routes"
-              ],
-              "answer": 0,
-              "why": "That abstraction, dots and lines, founded graph theory and the idea of topology."
-            },
-            {
-              "q": "Which of these is a graph problem a computer solves every day?",
-              "options": [
-                "Sorting a list of names",
-                "Finding the shortest route between two places on a map app",
-                "Adding two numbers",
-                "Storing a photo"
-              ],
-              "answer": 1,
-              "why": "Road maps, social networks, the web and computer networks are all graphs of nodes and edges."
-            }
-          ],
-          "cards": [
-            { "front": "What is a graph, in maths?", "back": "A set of nodes (dots) joined by edges (lines). It captures only what connects to what, not distances or shapes." },
-            { "front": "Euler's rule for walking every edge once?", "back": "In a connected graph, possible if zero or two nodes have an odd number of edges. With two, you must start at one odd node and end at the other." },
-            { "front": "Four colour theorem?", "back": "Any flat map can be coloured with four colours so neighbours differ. Proved in 1976 by Appel and Haken, the first major proof that relied on a computer." }
-          ],
-          "prompt": "Draw your daily route as a graph: places as dots, paths as lines. Could you walk every path exactly once?"
-        },
-        {
-          "day": 17,
-          "title": "Secrets from primes: public-key cryptography",
-          "items": [
-            { "type": "video", "yt": "wXB-V_Keiu8", "title": "Public Key Cryptography: RSA Encryption", "by": "Art of the Problem", "mins": 17 },
-            { "type": "video", "yt": "4zahvcJ9glg", "title": "The RSA Encryption Algorithm (1 of 2: Computing an Example)", "by": "Eddie Woo", "mins": 9 },
-            { "type": "video", "yt": "lvTqbM5Dq4Q", "title": "How Quantum Computers Break Encryption | Shor's Algorithm Explained", "by": "minutephysics", "mins": 18 }
-          ],
-          "recall": [
-            {
-              "q": "What makes RSA hard to break?",
-              "options": [
-                "The message is hidden inside a picture",
-                "The password is very long",
-                "Multiplying two huge primes is easy, but splitting their product back into those primes is believed to be extremely hard",
-                "The computer deletes the message after reading"
-              ],
-              "answer": 2,
-              "why": "This one-way street, easy forwards and hard backwards, lets you publish a lock that only you can open."
-            },
-            {
-              "q": "What is the big idea of public-key cryptography?",
-              "options": [
-                "You can share a public key with the world for locking messages, while keeping a separate private key for unlocking them",
-                "Both people must meet in person to agree a password",
-                "Messages are sent in public with no protection",
-                "Keys are changed every second"
-              ],
-              "answer": 0,
-              "why": "Strangers can talk securely without ever meeting, which is what makes online shopping and messaging possible."
-            },
-            {
-              "q": "Why do quantum computers worry cryptographers?",
-              "options": [
-                "They are faster at sending emails",
-                "Shor's algorithm, run on a large enough quantum computer, could factor huge numbers quickly and break RSA",
-                "They can read hard drives from a distance",
-                "They make prime numbers disappear"
-              ],
-              "answer": 1,
-              "why": "That is why new 'post-quantum' methods, based on different hard problems, are now being rolled out."
-            }
-          ],
-          "cards": [
-            { "front": "RSA in one line?", "back": "Your public key contains the product of two secret primes; anyone can encrypt with it, but decrypting needs knowledge of the primes." },
-            { "front": "Trapdoor function?", "back": "Easy to compute one way, very hard to reverse unless you know a secret, like multiplying primes versus factoring the product." },
-            { "front": "Who invented public-key encryption first?", "back": "Publicly, Diffie and Hellman (1976) and Rivest, Shamir and Adleman (1977). Secretly, Clifford Cocks at Britain's GCHQ had an RSA-like scheme in 1973, revealed only in 1997." }
-          ],
-          "prompt": "Explain public-key cryptography using a padlock analogy, in three sentences, to someone who has never heard of it."
-        },
-        {
-          "day": 18,
-          "title": "Linear algebra: the language of AI",
-          "items": [
-            { "type": "video", "yt": "fNk_zzaMoSs", "title": "Vectors | Chapter 1, Essence of linear algebra", "by": "3Blue1Brown", "mins": 10 },
-            { "type": "video", "yt": "kYB8IZa5AuE", "title": "Linear transformations and matrices | Chapter 3", "by": "3Blue1Brown", "mins": 11 },
-            { "type": "video", "yt": "XkY2DOUCWMU", "title": "Matrix multiplication as composition | Chapter 4", "by": "3Blue1Brown", "mins": 10 },
-            { "type": "video", "yt": "LyGKycYT2v0", "title": "Dot products and duality | Chapter 9", "by": "3Blue1Brown", "mins": 14 }
-          ],
-          "recall": [
-            {
-              "q": "What is a good way to picture a matrix?",
-              "options": [
-                "A random table of numbers with no meaning",
-                "A spreadsheet of exam marks",
-                "A kind of password",
-                "A machine that transforms space, stretching, rotating or squashing every vector in a consistent way"
-              ],
-              "answer": 3,
-              "why": "Its columns tell you where the basic arrows land, and everything else follows along."
-            },
-            {
-              "q": "How do AI language models represent words?",
-              "options": [
-                "As long lists of numbers, vectors, where words with similar meanings point in similar directions",
-                "As pictures of the letters",
-                "As dictionary definitions",
-                "As sound recordings"
-              ],
-              "answer": 0,
-              "why": "These embeddings let a model do arithmetic with meaning, and the dot product measures how aligned two vectors are."
-            },
-            {
-              "q": "Why are GPUs so important for AI?",
-              "options": [
-                "They have bigger hard drives",
-                "Neural networks are mostly giant matrix multiplications, and GPUs do millions of multiply-and-add steps in parallel",
-                "They connect to the internet faster",
-                "They store more words"
-              ],
-              "answer": 1,
-              "why": "Each layer of a neural network multiplies a vector by a matrix of learned weights, again and again."
-            }
-          ],
-          "cards": [
-            { "front": "Vector?", "back": "An arrow, or equivalently a list of numbers. In AI, a word, image or sound becomes a vector with hundreds or thousands of numbers." },
-            { "front": "Matrix multiplication, visually?", "back": "Doing one transformation of space and then another. The product matrix describes the combined effect." },
-            { "front": "Dot product?", "back": "Multiply matching entries of two vectors and add them up. It is large when the vectors point the same way, which is how AI measures similarity." }
-          ],
-          "prompt": "If every word were an arrow in a huge space, which words would you expect to point in nearly the same direction as 'maths'?"
-        },
-        {
-          "day": 19,
-          "title": "Gödel and Turing: the limits of proof",
-          "items": [
-            { "type": "video", "yt": "I4pQbo5MQOs", "title": "The paradox at the heart of mathematics: Gödel's Incompleteness Theorem", "by": "TED-Ed (Marcus du Sautoy)", "mins": 5 },
-            { "type": "video", "yt": "HeQX2HjkcNo", "title": "Math's Fundamental Flaw", "by": "Veritasium", "mins": 34 },
-            { "type": "video", "yt": "macM_MtS_w4", "title": "Turing & The Halting Problem", "by": "Computerphile", "mins": 6 }
-          ],
-          "recall": [
-            {
-              "q": "What did Gödel's first incompleteness theorem show?",
-              "options": [
-                "That all of mathematics is wrong",
-                "That every true statement can eventually be proved",
-                "That any consistent rule system strong enough for basic arithmetic contains true statements it cannot prove",
-                "That computers can prove anything"
-              ],
-              "answer": 2,
-              "why": "Gödel built a statement that, in effect, says 'this statement cannot be proved'. If the system is consistent, it is true and unprovable."
-            },
-            {
-              "q": "What is the halting problem?",
-              "options": [
-                "Whether a general program can decide, for every program and input, if it will eventually stop; Turing proved none can",
-                "Why computers overheat",
-                "How to stop a program that has crashed",
-                "Whether programs should have an exit button"
-              ],
-              "answer": 0,
-              "why": "Feed a supposed halting-checker a program built to do the opposite of whatever it predicts, and it contradicts itself."
-            },
-            {
-              "q": "What dream did Gödel's work end?",
-              "options": [
-                "The dream of building computers",
-                "David Hilbert's hope for one complete, consistent rule system that could settle every mathematical question",
-                "The dream of proving that primes are infinite",
-                "The dream of writing numbers with zero"
-              ],
-              "answer": 1,
-              "why": "Hilbert said 'We must know, we shall know'. Gödel showed that, in a precise sense, we cannot know everything from fixed rules."
-            }
-          ],
-          "cards": [
-            { "front": "Gödel's first incompleteness theorem?", "back": "In any consistent formal system that can do basic arithmetic, there are true statements the system cannot prove." },
-            { "front": "Gödel's second incompleteness theorem?", "back": "Such a system cannot prove its own consistency. Maths cannot fully vouch for itself from the inside." },
-            { "front": "Halting problem?", "back": "No program can correctly decide, for every program and input, whether it will finish. Turing proved this in 1936, setting hard limits on what software can check." }
-          ],
-          "prompt": "Does it comfort or bother you that some true things can never be proved? Why?"
-        },
-        {
-          "day": 20,
-          "title": "Ramanujan and India's mathematical genius",
-          "items": [
-            { "type": "video", "yt": "LzjaDKVC4iY", "title": "1729 and Taxi Cabs", "by": "Numberphile", "mins": 4 },
-            { "type": "video", "yt": "vaiBZJR7ao0", "title": "Gems of Ramanujan and their Lasting Impact on Mathematics", "by": "Ken Ono (Mathematical Association of America)", "mins": 22 },
-            { "type": "video", "yt": "ypxKzWi-Bwg", "title": "Powell's Pi Paradox: the genius 14th century Indian solution", "by": "Mathologer", "mins": 27 }
-          ],
-          "recall": [
-            {
-              "q": "How did Srinivasa Ramanujan get noticed by mathematicians in England?",
-              "options": [
-                "He won a famous exam in London",
-                "He published a bestselling book",
-                "He was a professor in Madras",
-                "As a clerk in Madras, he wrote to G. H. Hardy in Cambridge with pages of astonishing formulas"
-              ],
-              "answer": 3,
-              "why": "Hardy saw that results this strange had to be true, because nobody would have the imagination to invent them."
-            },
-            {
-              "q": "Why is 1729 called the Hardy-Ramanujan number?",
-              "options": [
-                "It is the smallest number that is the sum of two cubes in two different ways",
-                "It is the year Ramanujan was born",
-                "It is a very large prime",
-                "It was Hardy's house number"
-              ],
-              "answer": 0,
-              "why": "When Hardy called his taxi's number dull, Ramanujan replied at once: 1729 is 1 cubed plus 12 cubed, and also 9 cubed plus 10 cubed."
-            },
-            {
-              "q": "What did Madhava and the Kerala school discover around the 14th century?",
-              "options": [
-                "The number zero",
-                "Infinite series for pi and for sine and cosine, ideas Europe found centuries later in calculus",
-                "The first computer",
-                "The Riemann hypothesis"
-              ],
-              "answer": 1,
-              "why": "The series for pi as 4 times one minus a third plus a fifth and so on was known in Kerala long before Leibniz and Gregory."
-            }
-          ],
-          "cards": [
-            { "front": "Who was Srinivasa Ramanujan?", "back": "A largely self-taught mathematician from Tamil Nadu (1887 to 1920) who compiled nearly 3,900 results, many still inspiring research today." },
-            { "front": "The Kerala school?", "back": "Astronomer-mathematicians led by Madhava of Sangamagrama, around 1400, who found infinite series for pi and trigonometric functions." },
-            { "front": "Why is 22 December National Mathematics Day in India?", "back": "It is Ramanujan's birthday; India declared it in 2011." }
-          ],
-          "prompt": "Ramanujan nearly went unnoticed. What might help hidden talent get discovered today, and what still gets in the way?"
-        },
-        { "day": 21, "title": "Catch-up and play: walk the bridges", "catchup": true, "items": [] }
-      ]
+     "day": 3,
+     "id": "infinity",
+     "title": "Infinity has sizes",
+     "hook": "A hotel with endless rooms is completely full. A new guest arrives, and there is a room. Then a certain bus pulls up, and there is not.",
+     "takeaway": "Two endless lists are the same size if you can pair them up one to one. The decimals between 0 and 1 cannot be listed at all, so their infinity is bigger.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "OxGsU8oIWjY",
+       "title": "How An Infinite Hotel Ran Out Of Room",
+       "by": "Veritasium",
+       "mins": 6,
+       "year": 2021
+      },
+      {
+       "type": "video",
+       "yt": "elvOZm0d4H0",
+       "title": "Infinity is bigger than you think",
+       "by": "Numberphile",
+       "mins": 8,
+       "year": 2012
+      }
+     ],
+     "recall": [
+      {
+       "q": "How do you compare two infinities?",
+       "options": [
+        "Try to pair their members one to one",
+        "Count both to the end",
+        "Weigh them",
+        "Ask which of the two started first"
+       ],
+       "answer": 0,
+       "why": "If everything pairs up with nothing left over, they are the same size."
+      },
+      {
+       "q": "Which of these is a bigger infinity than 1, 2, 3 and so on?",
+       "options": [
+        "All decimals between 0 and 1",
+        "All of the even numbers put together",
+        "All whole numbers with the negatives"
+       ],
+       "answer": 0,
+       "why": "Whatever list of decimals you write, there is a way to build one that is missing from it."
+      },
+      {
+       "q": "The full hotel gets one new guest. What does the manager do?",
+       "options": [
+        "Builds a new room at the far end",
+        "Moves everyone up one room",
+        "Sends the guest to another hotel nearby"
+       ],
+       "answer": 1,
+       "why": "Room 1 becomes free, and since there is no last room, nobody is left out."
+      }
+     ],
+     "cards": [
+      {
+       "front": "When are two infinite sets the same size?",
+       "back": "When every member of one can be paired with exactly one member of the other, with nothing left over."
+      },
+      {
+       "front": "What is Cantor’s diagonal trick?",
+       "back": "Take any list of decimals and change the first digit of the first, the second of the second, and so on. The result is not on the list."
+      }
+     ]
+    },
+    {
+     "day": 4,
+     "id": "pi",
+     "title": "How Newton found pi",
+     "hook": "For two thousand years, people squeezed pi out of shapes with more and more sides. Then a young man, stuck at home because of a plague, found a shortcut.",
+     "takeaway": "The old way to find pi was hard work with many-sided shapes. Newton turned it into adding up a list of simple fractions. A better idea beats more effort.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "gMlf1ELvRzc",
+       "title": "The Discovery That Transformed Pi",
+       "by": "Veritasium",
+       "mins": 19,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "How did people find pi before Newton?",
+       "options": [
+        "By weighing round plates",
+        "By guessing and voting",
+        "With shapes of more and more sides",
+        "By rolling wheels along a measured road"
+       ],
+       "answer": 2,
+       "why": "A shape with many sides is nearly a circle. One man spent years on it for about 35 digits."
+      },
+      {
+       "q": "What was Newton’s shortcut?",
+       "options": [
+        "Drawing a far larger circle than anybody had drawn before",
+        "Adding up an endless list of fractions",
+        "Buying better rulers"
+       ],
+       "answer": 1,
+       "why": "The terms shrink quickly, so a few of them already give many correct digits."
+      },
+      {
+       "q": "An endless sum can have a finite answer. Which earlier idea warns us to be careful with “endless”?",
+       "options": [
+        "Infinity comes in different sizes",
+        "Every number is a prime number",
+        "Odd numbers get tripled"
+       ],
+       "answer": 0,
+       "why": "Endless things follow clear rules, but not always the ones we expect.",
+       "back": "infinity"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is pi?",
+       "back": "The distance around a circle divided by the distance across it. About 3.14159, the same for every circle."
+      },
+      {
+       "front": "What did Newton change about finding pi?",
+       "back": "He used an endless sum in place of many-sided shapes, which gave more digits with far less work."
+      }
+     ]
+    },
+    {
+     "day": 5,
+     "id": "sideways-numbers",
+     "title": "Numbers that go sideways",
+     "hook": "What number times itself gives minus one? For centuries the answer was: do not be silly. Then somebody was silly.",
+     "takeaway": "Negative numbers once seemed absurd too. Imaginary numbers simply point in a new direction, sideways from the number line, and engineers use them every day.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "sZrOxm5Gszk",
+       "title": "Imaginary Numbers Are Just Regular Numbers",
+       "by": "Up and Atom",
+       "mins": 9,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "How can you picture the number i?",
+       "options": [
+        "A number too small to see",
+        "A gap in the line",
+        "A quarter turn off the number line",
+        "A mistake that later cancels itself out"
+       ],
+       "answer": 2,
+       "why": "Turn a quarter twice and you face the other way. That is why i times i is minus one."
+      },
+      {
+       "q": "Why is “imaginary” a bad name?",
+       "options": [
+        "They only exist in dreams and in very old stories",
+        "They are really just zero",
+        "They are as real as other numbers"
+       ],
+       "answer": 2,
+       "why": "No number can be picked up and held. Minus three sheep is odd as well, but we got used to it."
+      },
+      {
+       "q": "Unlike yesterday, this one was not about calculating faster. What was it about?",
+       "options": [
+        "Finding many more digits of the number pi",
+        "Accepting a new kind of number",
+        "Counting how many primes there are"
+       ],
+       "answer": 1,
+       "why": "Newton found a better road. Here people had to admit that there was a whole new direction to walk in.",
+       "back": "pi"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is i?",
+       "back": "The number whose square is minus one. Picture it as one step at a right angle to the ordinary number line."
+      },
+      {
+       "front": "What is a complex number?",
+       "back": "An ordinary part and an imaginary part together, like a point on a map: so far along, so far up."
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "week": 2,
+   "title": "Chance plays tricks",
+   "about": "Why your gut is bad at luck, and how to fix it.",
+   "days": [
+    {
+     "day": 6,
+     "id": "birthdays",
+     "title": "Your gut is bad at chance",
+     "hook": "In a room of 23 people, what are the odds that two share a birthday? Say a number out loud before you press play.",
+     "takeaway": "With 23 people there are 253 pairs, so a shared birthday is more likely than not. Our gut counts people when it should be counting pairs.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "ofTb57aZHZs",
+       "title": "The Birthday Paradox",
+       "by": "Vsauce2",
+       "mins": 8,
+       "year": 2018
+      },
+      {
+       "type": "video",
+       "yt": "9vRUxbzJZ9Y",
+       "title": "The Monty Hall Problem - Explained",
+       "by": "AsapSCIENCE",
+       "mins": 3,
+       "year": 2012
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why are only 23 people enough?",
+       "options": [
+        "There are so many pairs",
+        "Birthdays cluster in summer",
+        "Twins are common",
+        "People lie about their age"
+       ],
+       "answer": 0,
+       "why": "Each new person can match everyone already there, so the chances pile up fast."
+      },
+      {
+       "q": "In the three doors game, the host opens a door with a goat. What should you do?",
+       "options": [
+        "Stay, since your first guess is usually right",
+        "It makes no difference what you do",
+        "Switch to the other door"
+       ],
+       "answer": 2,
+       "why": "Your first pick is right one time in three. The other two times, switching wins."
+      },
+      {
+       "q": "Counting pairs was the trick today. What did pairing things up show us with the full hotel?",
+       "options": [
+        "Which infinities are the same size",
+        "How many guests are allowed to share a room",
+        "When a hotel should close its doors"
+       ],
+       "answer": 0,
+       "why": "Pairing is one of the most useful habits in maths. Here it reveals 253 chances hiding among 23 people.",
+       "back": "infinity"
+      }
+     ],
+     "cards": [
+      {
+       "front": "How many people for a better than even chance of a shared birthday?",
+       "back": "23. There are 253 pairs among them, and each pair is a chance to match."
+      },
+      {
+       "front": "Monty Hall: stay or switch?",
+       "back": "Switch. You win two times out of three, because the host knows where the prize is and always opens a losing door."
+      }
+     ]
+    },
+    {
+     "day": 7,
+     "id": "lying-with-truth",
+     "title": "True numbers, wrong story",
+     "hook": "One treatment is better for every group of patients, and worse for all of them together. Nobody made a mistake. How?",
+     "takeaway": "Numbers can be right and still mislead. Ask what groups are hidden inside an average, and how likely something was before the new evidence came in.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "ebEkn-BiW5k",
+       "title": "Simpson’s Paradox",
+       "by": "minutephysics",
+       "mins": 5,
+       "year": 2017
+      },
+      {
+       "type": "video",
+       "yt": "1LzdESG6-2E",
+       "title": "The power of Bayesian reasoning",
+       "by": "BBC Ideas",
+       "mins": 5,
+       "year": 2026
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is Simpson’s paradox?",
+       "options": [
+        "Averages are always wrong",
+        "Large samples give no answer",
+        "Two people share a birthday",
+        "A trend flips when groups are combined"
+       ],
+       "answer": 3,
+       "why": "The groups differ in size or kind, and mixing them hides what is going on inside each."
+      },
+      {
+       "q": "A test for a rare illness comes back positive. Why might you still be healthy?",
+       "options": [
+        "Tests for illness do not work on healthy people",
+        "Rare illnesses are never found by tests",
+        "False alarms can outnumber true cases"
+       ],
+       "answer": 2,
+       "why": "Most people tested do not have it, so even a small error rate among them makes many false alarms."
+      },
+      {
+       "q": "The three doors taught the same lesson as Bayes. Which one?",
+       "options": [
+        "New evidence should shift your odds",
+        "Always stick with your very first choice",
+        "Luck evens out in the end"
+       ],
+       "answer": 0,
+       "why": "The open door, like the test result, is a clue. How much it matters depends on how it came about.",
+       "back": "birthdays"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is Simpson’s paradox?",
+       "back": "A pattern in every group that disappears or turns round when the groups are added together."
+      },
+      {
+       "front": "What is Bayes’ rule in plain words?",
+       "back": "Start with how likely something was, then adjust by how well the new evidence fits. Do not forget the start."
+      }
+     ],
+     "prompt": "Where did you last see an average that might be hiding something?"
+    },
+    {
+     "day": 8,
+     "id": "hundred-prisoners",
+     "title": "A hundred prisoners and a loop",
+     "hook": "A hundred prisoners must each find their own number, with no talking. Guessing gives them no hope at all. One clever plan saves them almost a third of the time.",
+     "takeaway": "If all guess separately, their chance is practically zero. If they follow the numbers in a loop, they win or lose together, about 31 times in 100.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "iSNsgj1OCLA",
+       "title": "The Riddle That Seems Impossible Even If You Know The Answer",
+       "by": "Veritasium",
+       "mins": 18,
+       "year": 2022
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is the prisoners’ trick?",
+       "options": [
+        "Open boxes from left to right",
+        "Follow the number inside each box",
+        "Leave secret marks for the next prisoner",
+        "All open the same boxes"
+       ],
+       "answer": 1,
+       "why": "Start at your own number, open that box, and go to the number inside it. You are walking round a loop."
+      },
+      {
+       "q": "Why does it help so much?",
+       "options": [
+        "Each prisoner on his own now has a better chance",
+        "Their luck is tied together",
+        "The guards give small hints"
+       ],
+       "answer": 1,
+       "why": "Each prisoner still has a one in two chance. But now they mostly succeed together or fail together."
+      },
+      {
+       "q": "What fooled our gut here, as with the birthdays?",
+       "options": [
+        "We are bad at reading large numbers out loud",
+        "The rules of the game kept on changing",
+        "Many chances are linked in ways we miss"
+       ],
+       "answer": 2,
+       "why": "There it was pairs. Here it is loops. In both, the connections matter more than the single guesses.",
+       "back": "birthdays"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the solution to the hundred prisoners riddle?",
+       "back": "Each starts with the box of their own number and follows the numbers inside. They win if no loop is longer than 50."
+      },
+      {
+       "front": "How likely is it that the plan works?",
+       "back": "About 31 percent, however large the group gets it stays above 30. Random guessing is as good as hopeless."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Shapes and maps",
+   "about": "Bridges, colours and a tile that made a hobbyist famous.",
+   "days": [
+    {
+     "day": 9,
+     "id": "bridges",
+     "title": "Seven bridges, one walk",
+     "hook": "The people of an old city had a Sunday puzzle: cross all seven bridges once and only once. Euler showed why nobody ever managed it.",
+     "takeaway": "Euler threw away the streets and distances and kept only dots and lines. Deciding what to ignore is half of mathematics, and it started the study of networks.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "W18FDEA1jRQ",
+       "title": "The Seven Bridges of Königsberg",
+       "by": "Numberphile",
+       "mins": 15,
+       "year": 2016
+      }
+     ],
+     "recall": [
+      {
+       "q": "What did Euler decide to ignore?",
+       "options": [
+        "The number of bridges",
+        "Distances and shapes",
+        "Which land each bridge joins",
+        "The rule of crossing once"
+       ],
+       "answer": 1,
+       "why": "Only the connections matter for this question. All the rest is decoration."
+      },
+      {
+       "q": "Why is the walk impossible?",
+       "options": [
+        "Too many places have an odd number of bridges",
+        "The river is far too wide to be crossed on foot",
+        "Seven is a prime number"
+       ],
+       "answer": 0,
+       "why": "Each time you enter a place you must also leave it, so bridges get used up in pairs. Only the start and end may be odd."
+      },
+      {
+       "q": "How does this proof differ from checking numbers for the Collatz puzzle?",
+       "options": [
+        "It only works if you try each of the walks yourself",
+        "It settles every possible walk at once",
+        "It needs a powerful computer"
+       ],
+       "answer": 1,
+       "why": "One line of reasoning rules out all walks for ever. That is what the first puzzle is still waiting for.",
+       "back": "one-simple-rule"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a graph, in mathematics?",
+       "back": "Dots joined by lines. It can stand for bridges, friendships, web pages or train routes."
+      },
+      {
+       "front": "When can you cross every bridge exactly once?",
+       "back": "When no place, or exactly two places, have an odd number of bridges."
+      }
+     ]
+    },
+    {
+     "day": 10,
+     "id": "four-colours",
+     "title": "Four colours are enough",
+     "hook": "Colour any map so that no neighbours match. How many colours do you need? It took more than a century, and a computer, to be sure.",
+     "takeaway": "Four colours are enough for any flat map. The proof needed a computer to check a mountain of cases, and people argued about whether that still counts as understanding.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "NgbK43jB4rQ",
+       "title": "The Four Color Map Theorem",
+       "by": "Numberphile",
+       "mins": 14,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "What made the proof controversial?",
+       "options": [
+        "It used five colours",
+        "It was written in secret",
+        "It only worked for maps of Europe",
+        "A computer checked the cases"
+       ],
+       "answer": 3,
+       "why": "In 1976 no person could check every step by hand. Today the result is fully accepted."
+      },
+      {
+       "q": "How do you turn a map into the kind of picture from yesterday?",
+       "options": [
+        "A line for each country and a dot for every single town",
+        "A dot for each country, a line for each border",
+        "One large dot for the whole map"
+       ],
+       "answer": 1,
+       "why": "Then you colour dots so that no line joins two of the same colour."
+      },
+      {
+       "q": "Both days used the same trick. Which?",
+       "options": [
+        "Keep only what is connected to what",
+        "Try every possible case by hand",
+        "Always draw the map to a larger scale"
+       ],
+       "answer": 0,
+       "why": "Bridges or borders, size and shape do not matter. Only the connections do.",
+       "back": "bridges"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What does the four colour theorem say?",
+       "back": "Any flat map can be coloured with four colours so that no two neighbours share one."
+      },
+      {
+       "front": "Why was its proof new?",
+       "back": "It was the first famous theorem proved with the help of a computer, in 1976."
+      }
+     ]
+    },
+    {
+     "day": 11,
+     "id": "never-repeats",
+     "title": "The tile that never repeats",
+     "hook": "Mathematicians hunted for one shape that covers a floor for ever without repeating. A retired man with a love of shapes found it, cutting paper at home.",
+     "takeaway": "A single tile can cover an endless floor without its pattern ever repeating. It was found not by a famous professor, but by a curious hobbyist who kept playing.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "A1BhOVW8qZU",
+       "title": "How a Hobbyist Solved a 50-Year-Old Math Problem (Einstein Tile)",
+       "by": "Up and Atom",
+       "mins": 18,
+       "year": 2023
+      }
+     ],
+     "recall": [
+      {
+       "q": "What is special about the new tile?",
+       "options": [
+        "It covers a floor but never repeats",
+        "It is a perfect circle",
+        "It fits together without leaving any glue lines",
+        "It changes its colour"
+       ],
+       "answer": 0,
+       "why": "Slide the whole pattern along and it never matches itself exactly, however far you go."
+      },
+      {
+       "q": "Why is it called an “einstein” tile?",
+       "options": [
+        "Albert Einstein drew the first one while at school",
+        "It bends space and time",
+        "From the German for “one stone”"
+       ],
+       "answer": 2,
+       "why": "Ein Stein. One shape alone does the job. The famous physicist has nothing to do with it."
+      },
+      {
+       "q": "How can anyone be sure about an endless floor?",
+       "options": [
+        "By laying tiles until they get tired of it",
+        "By a proof, not by laying tiles",
+        "By asking a lot of professors"
+       ],
+       "answer": 1,
+       "why": "As with the bridges, reasoning covers all the cases that no one could ever try.",
+       "back": "bridges"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is an aperiodic tile?",
+       "back": "A shape that can cover an endless floor, but only in patterns that never repeat."
+      },
+      {
+       "front": "Who found the “hat” tile?",
+       "back": "David Smith, a retired hobbyist from England. He then worked with three researchers to prove that it never repeats."
+      }
+     ],
+     "prompt": "What do you play with just because it is fun?"
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Order and chaos",
+   "about": "Simple rules that lead to wild places.",
+   "days": [
+    {
+     "day": 12,
+     "id": "butterfly",
+     "title": "The butterfly effect",
+     "hook": "A scientist rounds off a number in a weather program and goes for coffee. When he comes back, the future is completely different.",
+     "takeaway": "In a chaotic system the rules are exact, but tiny differences at the start grow until they rule everything. That is why weather forecasts fade after a week or two.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "fDek6cYijxI",
+       "title": "Chaos: The Science of the Butterfly Effect",
+       "by": "Veritasium",
+       "mins": 13,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "What makes a system chaotic?",
+       "options": [
+        "It has no rules",
+        "Someone outside keeps on changing the rules",
+        "Tiny differences at the start grow huge",
+        "It moves very fast"
+       ],
+       "answer": 2,
+       "why": "The rules are fixed. The trouble is that you can never know the starting point exactly."
+      },
+      {
+       "q": "So is chaos the same as randomness?",
+       "options": [
+        "Yes, they are two words for the very same thing",
+        "Yes, because nobody can predict either one",
+        "No, the same start always gives the same result"
+       ],
+       "answer": 2,
+       "why": "Chaos is not dice. It is clockwork that you cannot measure well enough."
+      },
+      {
+       "q": "A simple rule with behaviour nobody can predict. Which day does that remind you of?",
+       "options": [
+        "The halve or triple puzzle",
+        "Four colours on a flat map",
+        "The seven bridges walk"
+       ],
+       "answer": 0,
+       "why": "The Collatz numbers leap about as well, although every step is fixed.",
+       "back": "one-simple-rule"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the butterfly effect?",
+       "back": "Tiny changes at the start of a chaotic system lead to very different results later."
+      },
+      {
+       "front": "Why can we not forecast weather months ahead?",
+       "back": "Small gaps in our measurements grow quickly, so after a week or two the details of a forecast are no better than a guess."
+      }
+     ]
+    },
+    {
+     "day": 13,
+     "id": "one-equation",
+     "title": "One equation, everywhere",
+     "hook": "A tiny equation about rabbits. Turn one knob slowly and the numbers settle, then split, then split again, and then all order breaks. Dripping taps do it too.",
+     "takeaway": "One short equation can be calm, rhythmic or chaotic, depending on a single setting. The same road into chaos shows up in animals, taps and hearts.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "ovJcsL7vyrk",
+       "title": "This equation will change how you see the world (the logistic map)",
+       "by": "Veritasium",
+       "mins": 19,
+       "year": 2020
+      }
+     ],
+     "recall": [
+      {
+       "q": "What happens as you turn up the growth rate?",
+       "options": [
+        "The numbers always die out",
+        "Nothing changes",
+        "Steady, then a rhythm, then chaos",
+        "It grows faster and faster for ever"
+       ],
+       "answer": 2,
+       "why": "One steady value becomes two that take turns, then four, then eight, and soon there is no rhythm left."
+      },
+      {
+       "q": "Why did this excite scientists from so many fields?",
+       "options": [
+        "It made every calculation in science much shorter",
+        "It proved that rabbits can count",
+        "Very different things break into chaos the same way"
+       ],
+       "answer": 2,
+       "why": "The same pattern of splitting, even the same ratio, turns up in systems that have nothing else in common."
+      },
+      {
+       "q": "In the chaotic part, can you still trust a long forecast?",
+       "options": [
+        "No, small errors take over",
+        "Yes, because the equation is so very short",
+        "Yes, but only for rabbits"
+       ],
+       "answer": 0,
+       "why": "Same as with the weather. A simple rule does not promise a predictable future.",
+       "back": "butterfly"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the logistic map?",
+       "back": "A short equation for how a population changes from year to year. It can be steady, rhythmic or chaotic."
+      },
+      {
+       "front": "What is period doubling?",
+       "back": "A rhythm that repeats every two steps, then four, then eight, and so on, until it turns into chaos."
+      }
+     ]
+    },
+    {
+     "day": 14,
+     "id": "mandelbrot",
+     "title": "A coastline without end",
+     "hook": "One line of maths, drawn on a screen. Zoom in and there is more. Zoom in for a year and there is still more.",
+     "takeaway": "Take one short rule with sideways numbers and repeat it. Colour the points that never run away, and you get an endless coastline that no artist could plan.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "u9GAnW8xFJY",
+       "title": "Decoding Math’s Famed Fractal: The Mandelbrot Set",
+       "by": "Quanta Magazine",
+       "mins": 8,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "What decides if a point belongs to the Mandelbrot set?",
+       "options": [
+        "If repeating the rule never sends it away",
+        "Whether it is a prime",
+        "The colour of its neighbours",
+        "How close it is to pi"
+       ],
+       "answer": 0,
+       "why": "Square, add, repeat. Points that stay close are in, and points that fly off are out."
+      },
+      {
+       "q": "Where does all the beauty happen?",
+       "options": [
+        "In the very middle of the large dark shape",
+        "Right at the edge",
+        "Far away from the set"
+       ],
+       "answer": 1,
+       "why": "Along the border, neighbouring points can have completely different fates."
+      },
+      {
+       "q": "Which numbers does the rule need?",
+       "options": [
+        "Only prime numbers and their neighbours",
+        "Only the whole numbers from one to a hundred",
+        "The sideways ones, with i"
+       ],
+       "answer": 2,
+       "why": "A complex number is a point on a flat map. That is why the answer is a picture.",
+       "back": "sideways-numbers"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a fractal?",
+       "back": "A shape that keeps showing new detail however far you zoom in."
+      },
+      {
+       "front": "How is the Mandelbrot set made?",
+       "back": "Repeat “square it and add c”. Keep every point c for which the result never runs away."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "title": "Maths at work",
+   "about": "Secrets, songs and a genius from Kumbakonam.",
+   "days": [
+    {
+     "day": 15,
+     "id": "secrets",
+     "title": "Secrets from primes",
+     "hook": "Two strangers shout numbers across a crowded square. Everyone hears everything. At the end, only the two of them share a secret.",
+     "takeaway": "Multiplying two large primes is quick. Splitting the result back into them is painfully slow. That one-way street protects messages, payments and logins.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "wXB-V_Keiu8",
+       "title": "Public Key Cryptography: RSA Encryption",
+       "by": "Art of the Problem",
+       "mins": 17,
+       "year": 2012
+      }
+     ],
+     "recall": [
+      {
+       "q": "What makes RSA safe?",
+       "options": [
+        "The method is kept secret",
+        "Primes are very small",
+        "Messages delete themselves after they are read",
+        "Splitting huge numbers into primes is hard"
+       ],
+       "answer": 3,
+       "why": "Everyone knows how it works. Without the two primes, undoing it would take far too long."
+      },
+      {
+       "q": "What is clever about having two keys?",
+       "options": [
+        "You can hand out the locking one",
+        "If you lose one key, the other can always replace it",
+        "It makes messages shorter"
+       ],
+       "answer": 0,
+       "why": "Anyone can lock a message for you. Only you hold the key that opens it, so you never have to meet first."
+      },
+      {
+       "q": "Which fact about primes is this built on?",
+       "options": [
+        "Primes stop after a certain very large number",
+        "Every number splits into primes in one way",
+        "Primes are always odd"
+       ],
+       "answer": 1,
+       "why": "The primes are hidden inside the number, and there is only one right answer to find.",
+       "back": "primes"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a one-way function?",
+       "back": "Something easy to do and very hard to undo, like mixing paint, or multiplying two large primes."
+      },
+      {
+       "front": "Public key or private key?",
+       "back": "The public key locks and can be given to anyone. The private key opens and never leaves you."
+      }
+     ]
+    },
+    {
+     "day": 16,
+     "id": "hidden-circles",
+     "title": "Taking a sound apart",
+     "hook": "A chord reaches your ear as one wobbly line. Somewhere in it are three clean notes. How do you get them out again?",
+     "takeaway": "Any signal, however messy, can be built from simple waves. Wrapping it around a circle shows which waves are inside. Music, photos and phone calls all rely on this.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "spUNpyF58BY",
+       "title": "But what is the Fourier Transform? A visual introduction.",
+       "by": "3Blue1Brown",
+       "mins": 20,
+       "year": 2018
+      }
+     ],
+     "recall": [
+      {
+       "q": "What does a Fourier transform find?",
+       "options": [
+        "How loud a room is",
+        "Which simple waves are in a signal",
+        "The shortest route",
+        "The largest prime in a list"
+       ],
+       "answer": 1,
+       "why": "It is like tasting a soup and writing down the recipe."
+      },
+      {
+       "q": "What happens when the winding speed matches a hidden note?",
+       "options": [
+        "The graph disappears from the screen at once",
+        "The wound-up graph becomes lopsided",
+        "The sound gets louder"
+       ],
+       "answer": 1,
+       "why": "At other speeds it balances around the middle. At the right speed it leans, and that lean is the signal."
+      },
+      {
+       "q": "Going round in circles needs numbers for turning. Which day gave us those?",
+       "options": [
+        "The one about i",
+        "The one about birthdays",
+        "The one with the coloured maps and borders"
+       ],
+       "answer": 0,
+       "why": "A quarter turn is what i does, so it is the natural language of waves.",
+       "back": "sideways-numbers"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the Fourier transform, in plain words?",
+       "back": "A way to split any signal into simple waves and see how much of each it contains."
+      },
+      {
+       "front": "Where is it used?",
+       "back": "In music apps, photo compression, radio, medical scans and almost anything that handles signals."
+      }
+     ]
+    },
+    {
+     "day": 17,
+     "id": "ramanujan",
+     "title": "The clerk from Madras",
+     "hook": "A clerk who failed college posts pages of strange formulas to Cambridge. The professor who opens them thinks: fraud, or genius?",
+     "takeaway": "Ramanujan learned mostly alone, and wrote formulas that astonished the best mathematicians alive. Talent can be anywhere. It still needs somebody to open the letter.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "A-2U1BG76Bs",
+       "title": "The Sad Story of the Math Prodigy from India",
+       "by": "Newsthink",
+       "mins": 15,
+       "year": 2023
+      }
+     ],
+     "recall": [
+      {
+       "q": "What was so unusual about his work?",
+       "options": [
+        "It was all copied out",
+        "Startling results with hardly any proofs",
+        "It used no numbers",
+        "It was written in a private secret code"
+       ],
+       "answer": 1,
+       "why": "He saw that things were true. Hardy pressed him for the reasons, and most of the results held up."
+      },
+      {
+       "q": "What made life in England so hard for him?",
+       "options": [
+        "He was not allowed to use the library",
+        "He could not find any other mathematicians",
+        "Cold, illness and food he could not eat"
+       ],
+       "answer": 2,
+       "why": "He was a strict vegetarian during wartime shortages. He died in India at 32."
+      },
+      {
+       "q": "Which other day had an outsider who beat the experts?",
+       "options": [
+        "The four colour map proof",
+        "The tile that never repeats",
+        "The full hotel with endless rooms"
+       ],
+       "answer": 1,
+       "why": "David Smith had scissors and paper, Ramanujan had a slate and one old book. Both kept playing.",
+       "back": "never-repeats"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Who was Ramanujan?",
+       "back": "A self-taught mathematician from Tamil Nadu (1887 to 1920), whose formulas still lead to new mathematics today."
+      },
+      {
+       "front": "What did Hardy and Ramanujan each bring?",
+       "back": "Ramanujan brought astonishing insight. Hardy brought the habit of proof, and opened the door to Cambridge."
+      }
+     ]
+    },
+    {
+     "day": 18,
+     "id": "limits",
+     "title": "What maths cannot do",
+     "hook": "This sentence cannot be proved. If maths proves it, maths is wrong. If not, there is a truth that maths can never reach.",
+     "takeaway": "Gödel showed that any solid system for arithmetic has true statements it can never prove. Maths does not end. Whether we invent it or discover it is still open.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "I4pQbo5MQOs",
+       "title": "The paradox at the heart of mathematics: Gödel’s Incompleteness Theorem",
+       "by": "TED-Ed",
+       "mins": 5,
+       "year": 2021
+      },
+      {
+       "type": "video",
+       "yt": "X_xR5Kes4Rs",
+       "title": "Is math discovered or invented?",
+       "by": "TED-Ed",
+       "mins": 5,
+       "year": 2014
+      }
+     ],
+     "recall": [
+      {
+       "q": "What did Gödel show?",
+       "options": [
+        "Maths is full of mistakes",
+        "Every puzzle has an answer",
+        "Numbers are not real",
+        "Some truths can never be proved"
+       ],
+       "answer": 3,
+       "why": "This holds for any consistent set of rules strong enough for arithmetic. Add more rules, and new gaps appear."
+      },
+      {
+       "q": "What supports the idea that maths is discovered?",
+       "options": [
+        "Every country on Earth uses exactly the same symbols",
+        "It is taught in every school",
+        "It keeps fitting the world in unplanned ways"
+       ],
+       "answer": 2,
+       "why": "Ideas made for fun, sideways numbers among them, later turn out to describe nature. Others say we choose what fits."
+      },
+      {
+       "q": "Could the very first puzzle, halve or triple, be one that can never be settled?",
+       "options": [
+        "Possibly, nobody knows",
+        "No, since every simple puzzle has a simple proof",
+        "Yes, Gödel proved that it is"
+       ],
+       "answer": 0,
+       "why": "It may have a proof waiting, or not. That is why people still cannot leave it alone.",
+       "back": "one-simple-rule"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is Gödel’s incompleteness theorem?",
+       "back": "Any consistent system of rules strong enough for arithmetic contains true statements that it cannot prove."
+      },
+      {
+       "front": "Is maths invented or discovered?",
+       "back": "Nobody has settled it. We choose the rules, but what follows from them is not up to us."
+      }
+     ],
+     "prompt": "Which day would you explain to a friend tomorrow?"
+    }
+   ]
+  }
+ ]
 }

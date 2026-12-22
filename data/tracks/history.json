@@ -1,708 +1,1148 @@
 {
-  "id": "history",
-  "title": "History of computing: from gears to AI",
-  "field": "history",
-  "blurb": "Two weeks that walk you from Babbage's brass engines and Turing's paper machine through code-breaking, mainframes and chips to the internet, the PC, open source, the web, phones, the cloud and the AI era.",
-  "weeks": [
-    { "week": 1, "title": "From gears to chips", "days": [
+ "id": "history",
+ "title": "History of computing",
+ "field": "history",
+ "blurb": "Two thousand years of people trying to build a machine that thinks: a shipwreck, a countess, codebreakers, runaways, thieves and hobbyists. By the end you will know who made the thing in your hand possible.",
+ "weeks": [
+  {
+   "week": 1,
+   "title": "Dreams in brass",
+   "about": "The first computers, long before electricity.",
+   "days": [
+    {
+     "day": 1,
+     "id": "shipwreck",
+     "title": "The computer at the bottom of the sea",
+     "hook": "Sponge divers find a lump of green bronze in a shipwreck. Inside it are gears that should not have existed for another thousand years.",
+     "takeaway": "Some two thousand years ago, someone in the Greek world built a geared machine that followed the Sun and Moon and predicted eclipses. Knowledge can be lost as well as gained.",
+     "items": [
       {
-        "day": 1,
-        "title": "Babbage, Lovelace and the engine that was never built",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Analytical_engine", "title": "Analytical Engine (read the introduction and Design)", "by": "Wikipedia", "mins": 10 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Ada_Lovelace", "title": "Ada Lovelace (read the introduction and First computer program)", "by": "Wikipedia", "mins": 10 },
-          { "type": "link", "url": "https://www.computerhistory.org/babbage/", "title": "The Babbage Engine", "by": "Computer History Museum", "mins": 8 }
-        ],
-        "recall": [
-          {
-            "q": "What made Charles Babbage's Analytical Engine different from his earlier Difference Engine?",
-            "options": [
-              "It was smaller and cheaper",
-              "It was a general-purpose machine that could be programmed with punched cards, with a separate store (memory) and mill (processor)",
-              "It was the first machine to run on electricity",
-              "It was built and sold to the British navy"
-            ],
-            "answer": 1,
-            "why": "The Difference Engine could only compute tables of one kind. The Analytical Engine, designed from 1837, had the main parts of a modern computer, though it was never finished."
-          },
-          {
-            "q": "Where did Babbage borrow the idea of punched cards from?",
-            "options": [
-              "The Jacquard loom, which used cards to control patterns in woven cloth",
-              "Telegraph machines",
-              "Railway tickets",
-              "Music boxes"
-            ],
-            "answer": 0,
-            "why": "Jacquard's loom used chains of punched cards to choose which threads to lift. Babbage saw that the same trick could feed instructions and numbers to a calculating machine."
-          },
-          {
-            "q": "Why is Ada Lovelace often called the first computer programmer?",
-            "options": [
-              "She built the Analytical Engine herself",
-              "She invented the binary number system",
-              "Her 1843 notes on the Analytical Engine included a step-by-step method for computing Bernoulli numbers on it",
-              "She wrote the first programming language"
-            ],
-            "answer": 2,
-            "why": "In her famous Note G she set out an algorithm for the machine. She also suggested it could work with symbols like music, not just numbers."
-          }
-        ],
-        "cards": [
-          { "front": "Store and mill", "back": "Babbage's names for the two key parts of the Analytical Engine: the store held numbers (memory) and the mill did arithmetic (the processor)." },
-          { "front": "Ada Lovelace's big leap", "back": "She saw that a machine that manipulates numbers could manipulate any symbols, such as musical notes. That is the idea of a general-purpose computer." },
-          { "front": "Was the Analytical Engine ever built?", "back": "No. Money, politics and the limits of Victorian engineering stopped it. Its design was still about a century ahead of its time." }
-        ],
-        "prompt": "Lovelace imagined a machine composing music. What would surprise her most about computers today?"
-      },
-      {
-        "day": 2,
-        "title": "Turing's imaginary machine",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Turing_machine", "title": "Turing machine (read the introduction and Overview)", "by": "Wikipedia", "mins": 10 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Alan_Turing", "title": "Alan Turing (read the introduction and Early life and career)", "by": "Wikipedia", "mins": 12 }
-        ],
-        "recall": [
-          {
-            "q": "What is a Turing machine?",
-            "options": [
-              "A code-breaking device built at Bletchley Park",
-              "A thought experiment: a simple device that reads and writes symbols on an endless tape by following a table of rules",
-              "The first electronic computer",
-              "A test of whether a machine can think"
-            ],
-            "answer": 1,
-            "why": "Turing described it in his 1936 paper 'On Computable Numbers'. It was never meant to be built; it was a way to pin down exactly what 'computing' means."
-          },
-          {
-            "q": "What is a universal Turing machine?",
-            "options": [
-              "A Turing machine that can simulate any other Turing machine when given its description as input",
-              "A Turing machine with an infinitely fast tape",
-              "A machine that can solve every maths problem",
-              "A machine built from many Turing machines wired together"
-            ],
-            "answer": 0,
-            "why": "This is the seed of the stored-program computer: one machine that runs whatever program you feed it."
-          },
-          {
-            "q": "What did Turing show about the 'halting problem'?",
-            "options": [
-              "It can be solved with enough memory",
-              "It was solved by the first computers in the 1940s",
-              "No general method can decide, for every program and input, whether that program will eventually stop",
-              "It only applies to programs written in binary"
-            ],
-            "answer": 2,
-            "why": "Some questions about computation can never be answered by computation itself. This was a deep result about the limits of machines."
-          }
-        ],
-        "cards": [
-          { "front": "1936", "back": "Alan Turing publishes 'On Computable Numbers', describing the Turing machine and the limits of what any machine can compute." },
-          { "front": "Why does the universal machine matter?", "back": "It shows one machine can do the job of any other if you give it the right instructions. Your laptop is a practical version of this idea." },
-          { "front": "The Turing test", "back": "Proposed by Turing in 1950: if a judge chatting by text cannot reliably tell a machine from a human, should we say the machine thinks?" }
-        ],
-        "prompt": "Turing's machine has only a tape, a head and a rulebook. What does that tell you about how simple the core of computing really is?"
-      },
-      {
-        "day": 3,
-        "title": "Code-breakers at Bletchley Park",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Bletchley_Park", "title": "Bletchley Park (read the introduction and the wartime sections)", "by": "Wikipedia", "mins": 12 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Colossus_computer", "title": "Colossus computer (read the introduction and Purpose and origins)", "by": "Wikipedia", "mins": 10 }
-        ],
-        "recall": [
-          {
-            "q": "What was the Bombe, designed by Alan Turing and Gordon Welchman?",
-            "options": [
-              "A weapon dropped on German submarines",
-              "An electro-mechanical machine that searched for the daily Enigma settings",
-              "The first stored-program computer",
-              "A radio for sending coded messages"
-            ],
-            "answer": 1,
-            "why": "The Bombe built on earlier Polish work. It quickly ruled out impossible Enigma settings so code-breakers could read German messages."
-          },
-          {
-            "q": "What was Colossus built to attack?",
-            "options": [
-              "The Enigma cipher used by U-boats",
-              "Japanese naval codes",
-              "The Lorenz cipher used for messages between the German high command",
-              "Soviet spy messages"
-            ],
-            "answer": 2,
-            "why": "Colossus, designed by Post Office engineer Tommy Flowers, worked on the Lorenz cipher. The first one ran in early 1944."
-          },
-          {
-            "q": "Why did Colossus not get credit as an early electronic computer for decades?",
-            "options": [
-              "It was kept secret after the war, and most machines were destroyed",
-              "It did not use electricity",
-              "Historians thought it was a fake",
-              "It was built in America"
-            ],
-            "answer": 0,
-            "why": "Its existence stayed classified until the 1970s, so for years ENIAC was widely called the first electronic computer."
-          }
-        ],
-        "cards": [
-          { "front": "Colossus in one line", "back": "A code-breaking machine built with vacuum tubes (valves) at Bletchley Park in 1943-44: one of the first large electronic digital computers." },
-          { "front": "Tommy Flowers", "back": "The Post Office engineer who designed Colossus. He bet that thousands of valves could run reliably, and he was right." },
-          { "front": "Enigma versus Lorenz", "back": "Enigma was the cipher machine used widely by German forces; Lorenz was used for top-level messages. The Bombe helped with Enigma; Colossus with Lorenz." }
-        ],
-        "prompt": "War pushed computing forward fast. What other technologies came out of a crisis?"
-      },
-      {
-        "day": 4,
-        "title": "ENIAC and the stored program",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/ENIAC", "title": "ENIAC (read the introduction and Development and design)", "by": "Wikipedia", "mins": 12 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Manchester_Baby", "title": "Manchester Baby (read the introduction)", "by": "Wikipedia", "mins": 6 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Von_Neumann_architecture", "title": "Von Neumann architecture (read the introduction and History)", "by": "Wikipedia", "mins": 8 }
-        ],
-        "recall": [
-          {
-            "q": "How was ENIAC first programmed?",
-            "options": [
-              "By typing code on a keyboard",
-              "By loading programs from magnetic tape",
-              "By setting switches and plugging cables by hand, which could take days",
-              "By speaking commands into a microphone"
-            ],
-            "answer": 2,
-            "why": "ENIAC, built at the University of Pennsylvania by John Mauchly and J. Presper Eckert, had to be rewired for each new problem."
-          },
-          {
-            "q": "What is the stored-program idea?",
-            "options": [
-              "Keep the program in the same memory as the data, so a new program can be loaded without rewiring",
-              "Store programs on paper in a library",
-              "Build a separate machine for each program",
-              "Save programs only after the computer is switched off"
-            ],
-            "answer": 0,
-            "why": "It was set out in John von Neumann's 1945 draft report on the EDVAC, drawing on Eckert and Mauchly's team. Almost every computer since works this way."
-          },
-          {
-            "q": "What did the Manchester Baby do in June 1948?",
-            "options": [
-              "Broke the Enigma code",
-              "Sent the first email",
-              "Ran the first program stored in a computer's electronic memory",
-              "Played the first computer game"
-            ],
-            "answer": 2,
-            "why": "The small experimental machine at the University of Manchester proved that the stored-program idea worked in practice."
-          }
-        ],
-        "cards": [
-          { "front": "ENIAC", "back": "A huge vacuum-tube computer unveiled in 1946 in the United States, built to calculate artillery tables. It filled a large room." },
-          { "front": "The ENIAC programmers", "back": "Six women, including Jean Bartik and Kathleen McNulty, worked out how to program ENIAC. Their role was overlooked for decades." },
-          { "front": "Von Neumann architecture", "back": "A processor, plus one memory holding both instructions and data. The design behind nearly every computer since the late 1940s." }
-        ],
-        "prompt": "Imagine reprogramming your phone by rewiring it. What does the stored program let us take for granted?"
-      },
-      {
-        "day": 5,
-        "title": "The transistor changes everything",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/History_of_the_transistor", "title": "History of the transistor (read the introduction and the Bell Labs section)", "by": "Wikipedia", "mins": 12 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Traitorous_eight", "title": "Traitorous eight", "by": "Wikipedia", "mins": 8 }
-        ],
-        "recall": [
-          {
-            "q": "Who built the first working transistor at Bell Labs in December 1947?",
-            "options": [
-              "Robert Noyce and Gordon Moore",
-              "John Bardeen and Walter Brattain, in William Shockley's group",
-              "Jack Kilby",
-              "Thomas Edison"
-            ],
-            "answer": 1,
-            "why": "Bardeen and Brattain built the point-contact transistor; Shockley soon designed the junction transistor. All three shared the 1956 Nobel Prize in Physics."
-          },
-          {
-            "q": "Why were transistors better than vacuum tubes?",
-            "options": [
-              "They were smaller, used far less power, ran cooler and lasted much longer",
-              "They glowed, so you could see them working",
-              "They were made of glass",
-              "They could store programs on their own"
-            ],
-            "answer": 0,
-            "why": "Vacuum tubes were hot, bulky and burned out often. Transistors made computers smaller, cheaper and more reliable."
-          },
-          {
-            "q": "Who were the 'traitorous eight'?",
-            "options": [
-              "Spies who sold secrets at Bletchley Park",
-              "Engineers who left IBM to found Microsoft",
-              "Eight researchers who left Shockley Semiconductor in 1957 and founded Fairchild Semiconductor",
-              "Senators who voted against funding ARPANET"
-            ],
-            "answer": 2,
-            "why": "They included Robert Noyce and Gordon Moore. Fairchild and its spin-offs, such as Intel, grew into what became Silicon Valley."
-          }
-        ],
-        "cards": [
-          { "front": "1947", "back": "The first transistor works at Bell Labs. A switch with no moving parts and no glowing filament." },
-          { "front": "Why 'Silicon Valley'?", "back": "Many silicon chip companies grew up around Palo Alto and San Jose, starting with Shockley Semiconductor and Fairchild in the 1950s." },
-          { "front": "Fairchildren", "back": "The nickname for the many companies founded by people who left Fairchild Semiconductor, including Intel." }
-        ],
-        "prompt": "A brilliant but difficult boss drove away his best people, who then built an industry. What does that say about talent and culture?"
-      },
-      {
-        "day": 6,
-        "title": "Mainframes and the rise of IBM",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/IBM_System/360", "title": "IBM System/360 (read the introduction and History)", "by": "Wikipedia", "mins": 10 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Mainframe_computer", "title": "Mainframe computer (read the introduction and History)", "by": "Wikipedia", "mins": 8 }
-        ],
-        "recall": [
-          {
-            "q": "What was new about the IBM System/360, announced in 1964?",
-            "options": [
-              "It was the first computer with a mouse",
-              "It was a whole family of computers, small to large, that could run the same software",
-              "It was the first personal computer",
-              "It used no electricity"
-            ],
-            "answer": 1,
-            "why": "Before the 360, upgrading to a bigger computer often meant rewriting your programs. The 360 let customers grow without starting again."
-          },
-          {
-            "q": "What is a mainframe?",
-            "options": [
-              "A large, central computer that handles huge amounts of work for many users, such as banking and airline bookings",
-              "The metal case of a laptop",
-              "A type of web browser",
-              "The first frame of an animated film"
-            ],
-            "answer": 0,
-            "why": "Mainframes dominated business computing in the 1960s and 70s, and many banks and airlines still run them today."
-          },
-          {
-            "q": "Which famous book on software projects came out of building the System/360's software?",
-            "options": [
-              "The Art of Computer Programming",
-              "Hackers",
-              "The Mythical Man-Month, by Fred Brooks",
-              "The Innovator's Dilemma"
-            ],
-            "answer": 2,
-            "why": "Brooks managed the project. His lesson: adding people to a late software project makes it later."
-          }
-        ],
-        "cards": [
-          { "front": "Compatibility", "back": "The System/360's big idea: one set of instructions across many models, so software keeps working when you upgrade." },
-          { "front": "Brooks's law", "back": "Adding people to a late software project makes it later, because new people need training and more people means more communication." },
-          { "front": "Who used mainframes?", "back": "Governments, banks, insurers and airlines: anyone with huge volumes of records and transactions." }
-        ],
-        "prompt": "Some mainframe code written decades ago still runs banks today. Why is old software so hard to replace?"
-      },
-      {
-        "day": 7,
-        "title": "The chip and Moore's law",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Invention_of_the_integrated_circuit", "title": "Invention of the integrated circuit (read the introduction)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Intel_4004", "title": "Intel 4004 (read the introduction and History)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Moore%27s_law", "title": "Moore's law (read the introduction and History)", "by": "Wikipedia", "mins": 10 }
-        ],
-        "recall": [
-          {
-            "q": "Who independently invented the integrated circuit around 1958-59?",
-            "options": [
-              "Bill Gates and Paul Allen",
-              "Jack Kilby at Texas Instruments and Robert Noyce at Fairchild",
-              "Alan Turing and John von Neumann",
-              "Steve Jobs and Steve Wozniak"
-            ],
-            "answer": 1,
-            "why": "Kilby showed many parts could be made on one piece of material; Noyce's silicon design made chips practical to mass-produce. Kilby won the 2000 Nobel Prize in Physics."
-          },
-          {
-            "q": "What did Gordon Moore predict?",
-            "options": [
-              "Computers would replace all jobs by 2000",
-              "The internet would connect every home",
-              "The number of components on a chip would keep doubling at a regular rate (later stated as about every two years)",
-              "Chip prices would double every year"
-            ],
-            "answer": 2,
-            "why": "Moore wrote it in 1965 and revised it in 1975. It held for decades and became a target the industry worked to hit."
-          },
-          {
-            "q": "Why does the Intel 4004 (1971) matter?",
-            "options": [
-              "It was the first commercial microprocessor: a whole processor on a single chip",
-              "It was the first transistor",
-              "It was the first computer with a screen",
-              "It was IBM's first mainframe"
-            ],
-            "answer": 0,
-            "why": "Designed for a Japanese calculator maker, Busicom, it had about 2,300 transistors. Putting a CPU on one chip made personal computers possible."
-          }
-        ],
-        "cards": [
-          { "front": "Integrated circuit", "back": "Many transistors and their wiring made together on one small piece of silicon: a chip." },
-          { "front": "Intel", "back": "Founded in 1968 by Robert Noyce and Gordon Moore after they left Fairchild." },
-          { "front": "Moore's law is not a law of physics", "back": "It is an observation about engineering and economics. It held because companies poured money into keeping it true." }
-        ],
-        "prompt": "The 4004 had about 2,300 transistors; a modern phone chip has billions. What becomes possible when something gets a million times cheaper?"
+       "type": "video",
+       "yt": "GVr8pZmSa-c",
+       "title": "The ancient computer that simply shouldn’t exist",
+       "by": "fern",
+       "mins": 15,
+       "year": 2024
       }
-    ]},
-    { "week": 2, "title": "From networks to AI", "days": [
+     ],
+     "recall": [
       {
-        "day": 8,
-        "title": "ARPANET and the birth of the internet",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/ARPANET", "title": "ARPANET (read the introduction and History)", "by": "Wikipedia", "mins": 12 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Packet_switching", "title": "Packet switching (read the introduction and History)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite", "title": "Internet protocol suite (read the introduction and History)", "by": "Wikipedia", "mins": 10 }
-        ],
-        "recall": [
-          {
-            "q": "What happened when UCLA sent the first ARPANET message to Stanford Research Institute in October 1969?",
-            "options": [
-              "The whole word LOGIN arrived perfectly",
-              "The system crashed after the first two letters, so the first message was 'LO'",
-              "It took a week to arrive",
-              "It was intercepted by the Soviet Union"
-            ],
-            "answer": 1,
-            "why": "They were trying to type LOGIN. The full login worked about an hour later."
-          },
-          {
-            "q": "What is packet switching?",
-            "options": [
-              "Keeping one wire open for the whole of a conversation, like an old phone call",
-              "Posting floppy disks between universities",
-              "Chopping data into small packets that travel separately and are put back together at the other end",
-              "Switching computers off when not in use"
-            ],
-            "answer": 2,
-            "why": "Developed independently by Paul Baran in the US and Donald Davies in the UK, it shares lines efficiently and routes around failures."
-          },
-          {
-            "q": "What did Vint Cerf and Bob Kahn design in the 1970s?",
-            "options": [
-              "TCP/IP, the rules that let different networks join into one internet",
-              "The first web browser",
-              "The mouse",
-              "The first smartphone"
-            ],
-            "answer": 0,
-            "why": "ARPANET switched to TCP/IP on 1 January 1983, often called the internet's birthday."
-          }
-        ],
-        "cards": [
-          { "front": "ARPANET", "back": "A network funded by the US Defense Department's research agency (ARPA). It first linked computers in 1969 and grew into the internet." },
-          { "front": "Internet versus web", "back": "The internet is the network of networks (the roads). The web is one service running on it (pages and links), invented later." },
-          { "front": "The @ sign in email", "back": "Ray Tomlinson sent network email between computers on ARPANET around 1971 and picked @ to separate the user from the machine." }
-        ],
-        "prompt": "The internet was designed to share scarce computers between researchers. What uses do you think its designers never imagined?"
+       "q": "What did the Antikythera mechanism work out?",
+       "options": [
+        "Prices at the market",
+        "Movements in the sky",
+        "Hidden messages at sea",
+        "The speed of a ship"
+       ],
+       "answer": 1,
+       "why": "Turning a handle moved the gears, which showed where the Sun and Moon would be and when eclipses might come."
       },
       {
-        "day": 9,
-        "title": "The personal computer arrives",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Altair_8800", "title": "Altair 8800 (read the introduction and History)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Apple_II", "title": "Apple II (read the introduction and History)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/IBM_Personal_Computer", "title": "IBM Personal Computer (read the introduction and History)", "by": "Wikipedia", "mins": 10 }
-        ],
-        "recall": [
-          {
-            "q": "How did Microsoft get its start?",
-            "options": [
-              "Selling the IBM PC",
-              "Bill Gates and Paul Allen wrote a BASIC programming language for the Altair 8800 in 1975",
-              "Building the first mouse",
-              "Making video games for Atari"
-            ],
-            "answer": 1,
-            "why": "The Altair, a hobbyist kit computer, appeared on the cover of Popular Electronics in January 1975. Gates and Allen founded Microsoft that year to sell software for it."
-          },
-          {
-            "q": "Who founded Apple in 1976?",
-            "options": [
-              "Steve Jobs and Steve Wozniak (with Ronald Wayne)",
-              "Bill Gates and Paul Allen",
-              "Robert Noyce and Gordon Moore",
-              "Larry Page and Sergey Brin"
-            ],
-            "answer": 0,
-            "why": "Wozniak designed the Apple I and Apple II. The Apple II (1977) was one of the first hugely successful personal computers."
-          },
-          {
-            "q": "Why did the IBM PC (1981) lead to so many 'clones'?",
-            "options": [
-              "IBM gave the design away for free on purpose",
-              "It used no software",
-              "It was built mostly from parts other firms could buy, like Intel's chip and Microsoft's DOS, so rivals could make compatible machines",
-              "The government ordered IBM to share it"
-            ],
-            "answer": 2,
-            "why": "Companies such as Compaq built compatible PCs. Microsoft kept the right to license DOS to them, which made it hugely powerful."
-          }
-        ],
-        "cards": [
-          { "front": "Homebrew Computer Club", "back": "A hobbyist group in Silicon Valley in the mid-1970s where Wozniak showed off his designs. Many early PC makers came out of it." },
-          { "front": "MS-DOS", "back": "The operating system Microsoft supplied for the IBM PC. Microsoft bought an existing system (86-DOS) and adapted it." },
-          { "front": "Why 'personal'?", "back": "Before the PC, computers belonged to institutions. The PC put one on a single person's desk, under their control." }
-        ],
-        "prompt": "IBM won the PC market and lost control of it. Who really captures the value in a new technology: the hardware maker or the software maker?"
+       "q": "Why did it shock historians?",
+       "options": [
+        "It was made of solid gold",
+        "It still ran when it was found after all that time on the sea floor",
+        "Nothing so complex was known for many centuries after"
+       ],
+       "answer": 2,
+       "why": "Gearwork like this next shows up, as far as we know, in the clocks of the Middle Ages."
       },
       {
-        "day": 10,
-        "title": "Windows, mice and the Mac",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/The_Mother_of_All_Demos", "title": "The Mother of All Demos", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Xerox_Alto", "title": "Xerox Alto (read the introduction and History)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Macintosh_128K", "title": "Macintosh 128K (read the introduction and Development)", "by": "Wikipedia", "mins": 10 }
-        ],
-        "recall": [
-          {
-            "q": "What did Douglas Engelbart show in his 1968 'Mother of All Demos'?",
-            "options": [
-              "The first smartphone",
-              "A mouse, windows, hypertext links and live shared editing, decades before most people saw them",
-              "The first video game",
-              "A robot that could walk"
-            ],
-            "answer": 1,
-            "why": "In one 90-minute demo in San Francisco he previewed much of how we still use computers."
-          },
-          {
-            "q": "Where was the Xerox Alto, an early computer with a graphical interface, built?",
-            "options": [
-              "Xerox PARC, the company's research centre in Palo Alto",
-              "Bell Labs",
-              "MIT",
-              "Apple's garage"
-            ],
-            "answer": 0,
-            "why": "The Alto (1973) had windows, icons and a mouse. Steve Jobs visited PARC in 1979 and the ideas fed into Apple's Lisa and Macintosh."
-          },
-          {
-            "q": "When did Apple launch the Macintosh?",
-            "options": [
-              "1977",
-              "1981",
-              "January 1984, with a famous Super Bowl advert",
-              "1995"
-            ],
-            "answer": 2,
-            "why": "The Mac brought the graphical interface and mouse to a mass audience. Microsoft followed with Windows 1.0 in 1985."
-          }
-        ],
-        "cards": [
-          { "front": "GUI", "back": "Graphical user interface: windows, icons, menus and a pointer, instead of typed commands." },
-          { "front": "Xerox's missed chance", "back": "Xerox PARC invented much of the modern PC (GUI, Ethernet, laser printing) but other companies made the money from it." },
-          { "front": "Windows 95", "back": "The 1995 release with the Start button that made Windows the dominant desktop system for ordinary users." }
-        ],
-        "prompt": "Great ideas often sit unused until someone packages them well. What idea around you is waiting for its 'Macintosh moment'?"
-      },
-      {
-        "day": 11,
-        "title": "Unix, free software and Linux",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/History_of_Unix", "title": "History of Unix (read the introduction and 1960s-1970s)", "by": "Wikipedia", "mins": 10 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/GNU_Project", "title": "GNU Project (read the introduction and Origins)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/History_of_Linux", "title": "History of Linux (read the introduction and The creation of Linux)", "by": "Wikipedia", "mins": 10 }
-        ],
-        "recall": [
-          {
-            "q": "Who created Unix at Bell Labs starting in 1969?",
-            "options": [
-              "Ken Thompson and Dennis Ritchie",
-              "Linus Torvalds",
-              "Richard Stallman",
-              "Bill Gates"
-            ],
-            "answer": 0,
-            "why": "Ritchie also created the C language, and Unix was rewritten in C in 1973, which made it easy to move to new machines. Its ideas live on in Linux, macOS, Android and iOS."
-          },
-          {
-            "q": "What was Richard Stallman's GNU Project, announced in 1983?",
-            "options": [
-              "A company selling Unix licences",
-              "An effort to build a complete free operating system that anyone could use, study, change and share",
-              "A new kind of computer chip",
-              "A web browser"
-            ],
-            "answer": 1,
-            "why": "Stallman wanted users to control their software. His GNU General Public License (GPL) keeps shared code free for everyone downstream."
-          },
-          {
-            "q": "How did Linux begin in 1991?",
-            "options": [
-              "As a product from IBM",
-              "As a government research project",
-              "As a hobby kernel by Finnish student Linus Torvalds, announced on an online newsgroup",
-              "As a fork of Windows"
-            ],
-            "answer": 2,
-            "why": "Torvalds said it was 'just a hobby'. Combined with GNU tools and thousands of volunteers, it now runs most servers, supercomputers and every Android phone."
-          }
-        ],
-        "cards": [
-          { "front": "Kernel", "back": "The core of an operating system that manages memory, processes and hardware. Linux, strictly, is a kernel." },
-          { "front": "Free software versus open source", "back": "'Free software' (Stallman) stresses users' freedom. 'Open source' (a term coined in 1998) stresses the practical benefits of shared code." },
-          { "front": "Git", "back": "The version control system Linus Torvalds wrote in 2005 to manage Linux development. Most software projects now use it." }
-        ],
-        "prompt": "Why would thousands of people give their work away for free? List three motives you think drive open source."
-      },
-      {
-        "day": 12,
-        "title": "The World Wide Web",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web", "title": "History of the World Wide Web (read the introduction and 1980-1991)", "by": "Wikipedia", "mins": 12 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Tim_Berners-Lee", "title": "Tim Berners-Lee (read the introduction and Career and research)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Mosaic_(web_browser)", "title": "Mosaic (read the introduction and History)", "by": "Wikipedia", "mins": 6 }
-        ],
-        "recall": [
-          {
-            "q": "Where did Tim Berners-Lee invent the World Wide Web?",
-            "options": [
-              "At CERN, the physics laboratory near Geneva, starting with a proposal in 1989",
-              "At Xerox PARC in 1973",
-              "At Stanford in 1998",
-              "At Microsoft in 1995"
-            ],
-            "answer": 0,
-            "why": "He wanted scientists to share documents easily. He wrote the first browser and server, and the first website went live in 1991."
-          },
-          {
-            "q": "Which three inventions are at the heart of the web?",
-            "options": [
-              "TCP, IP and email",
-              "HTML (page format), HTTP (how pages are fetched) and URLs (web addresses)",
-              "Java, Flash and cookies",
-              "Search, ads and passwords"
-            ],
-            "answer": 1,
-            "why": "These three simple, open standards let anyone publish a page and link to anyone else's."
-          },
-          {
-            "q": "Why was CERN's decision in April 1993 so important?",
-            "options": [
-              "It started charging for every web page",
-              "It sold the web to a company",
-              "It put the web software in the public domain, so anyone could use it free of charge",
-              "It shut the web down for a year"
-            ],
-            "answer": 2,
-            "why": "No fees or licences meant the web could spread freely. That same year the Mosaic browser, with pictures alongside text, made it popular."
-          }
-        ],
-        "cards": [
-          { "front": "Hypertext", "back": "Text with links you can follow to other text. The web made hypertext work across the whole internet." },
-          { "front": "Mosaic and Netscape", "back": "Mosaic (1993) made the web easy and visual. Its co-creator Marc Andreessen went on to co-found Netscape, whose browser fuelled the 1990s web boom." },
-          { "front": "W3C", "back": "The World Wide Web Consortium, founded by Berners-Lee in 1994 to agree open standards for the web." }
-        ],
-        "prompt": "Berners-Lee did not patent the web. What would the internet look like today if he had?"
-      },
-      {
-        "day": 13,
-        "title": "Phones in every pocket, computers in the cloud",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)", "title": "iPhone (1st generation) (read the introduction and History)", "by": "Wikipedia", "mins": 8 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Amazon_Web_Services", "title": "Amazon Web Services (read the introduction and History)", "by": "Wikipedia", "mins": 10 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Cloud_computing", "title": "Cloud computing (read the introduction)", "by": "Wikipedia", "mins": 6 }
-        ],
-        "recall": [
-          {
-            "q": "When did Steve Jobs introduce the first iPhone?",
-            "options": [
-              "1998",
-              "January 2007",
-              "2010",
-              "2001"
-            ],
-            "answer": 1,
-            "why": "It went on sale in June 2007. Its large touchscreen and real web browser changed what people expected from a phone."
-          },
-          {
-            "q": "What did the App Store (2008) add?",
-            "options": [
-              "A way for outside developers to sell apps directly to phone users, creating a huge new software market",
-              "Free phone calls",
-              "A physical keyboard",
-              "A way to run Windows on iPhones"
-            ],
-            "answer": 0,
-            "why": "Apps turned the phone into a platform. Google's Android, also launched with its first phone in 2008, built a rival app ecosystem."
-          },
-          {
-            "q": "What is the basic idea of cloud computing, popularised by Amazon Web Services from 2006?",
-            "options": [
-              "Storing data on weather satellites",
-              "Buying your own servers for every project",
-              "Renting computing power and storage over the internet, paying only for what you use",
-              "Computers that work without electricity"
-            ],
-            "answer": 2,
-            "why": "AWS launched S3 (storage) and EC2 (virtual servers) in 2006. Startups no longer needed to buy servers to get going."
-          }
-        ],
-        "cards": [
-          { "front": "Smartphone", "back": "A pocket computer that also makes calls. It became most people's main, and often only, computer." },
-          { "front": "Why did Amazon start renting computers?", "back": "It had built huge, reliable infrastructure for its own shop, and saw it could sell that capacity to others as a service." },
-          { "front": "Mainframe to cloud", "back": "Computing swung from shared central machines (mainframes), to personal machines (PCs), and back to shared central machines (the cloud)." }
-        ],
-        "prompt": "How many of the apps on your phone depend on a cloud you never see? Pick one and imagine what it needs behind the scenes."
-      },
-      {
-        "day": 14,
-        "title": "The AI era",
-        "items": [
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/History_of_artificial_intelligence", "title": "History of artificial intelligence (read the introduction and the Dartmouth workshop section)", "by": "Wikipedia", "mins": 12 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/AlexNet", "title": "AlexNet (read the introduction)", "by": "Wikipedia", "mins": 6 },
-          { "type": "link", "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)", "title": "Transformer (read the introduction and History)", "by": "Wikipedia", "mins": 10 }
-        ],
-        "recall": [
-          {
-            "q": "Where was the term 'artificial intelligence' launched as a field of research?",
-            "options": [
-              "At a 1956 summer workshop at Dartmouth College, proposed by John McCarthy and others",
-              "At Bletchley Park in 1943",
-              "At Google in 2012",
-              "At the 1984 Super Bowl"
-            ],
-            "answer": 0,
-            "why": "The organisers believed big progress could be made in a single summer. It took much longer, with 'AI winters' when funding dried up."
-          },
-          {
-            "q": "Why was AlexNet's win at the 2012 ImageNet competition a turning point?",
-            "options": [
-              "It was the first computer to beat a human at chess",
-              "A deep neural network trained on GPUs beat other image-recognition methods by a wide margin, kicking off the deep learning boom",
-              "It invented the internet search engine",
-              "It was the first chatbot"
-            ],
-            "answer": 1,
-            "why": "Big data plus cheap parallel computing from graphics chips finally made deep neural networks work at scale."
-          },
-          {
-            "q": "What did the 2017 paper 'Attention Is All You Need' introduce?",
-            "options": [
-              "The first neural network",
-              "The perceptron",
-              "The transformer, the design behind today's large language models",
-              "The first smartphone assistant"
-            ],
-            "answer": 2,
-            "why": "Written by researchers at Google, it described a model built around 'attention'. ChatGPT, released in November 2022, is built on this design."
-          }
-        ],
-        "cards": [
-          { "front": "AI winter", "back": "A period when hype outran results, so interest and funding in AI collapsed. There were notable ones in the 1970s and late 1980s." },
-          { "front": "Why GPUs for AI?", "back": "Chips built to draw graphics do many simple calculations at once, which is exactly what training neural networks needs." },
-          { "front": "The long thread", "back": "Lovelace asked if machines could create; Turing asked if they could think. Today's AI systems put those old questions back on the table." }
-        ],
-        "prompt": "Looking back over two weeks of computing history, which breakthrough do you think mattered most, and why?"
+       "q": "Why call it a computer at all?",
+       "options": [
+        "It turns an input into a calculated answer",
+        "It has a keyboard and a small screen hidden inside",
+        "It runs on a kind of electricity"
+       ],
+       "answer": 0,
+       "why": "Set the date, read the sky. The rule is built into the teeth of the gears."
       }
-    ]}
-  ]
+     ],
+     "cards": [
+      {
+       "front": "What is the Antikythera mechanism?",
+       "back": "A geared bronze device from ancient Greece, about two thousand years old, that predicted the sky, including eclipses."
+      },
+      {
+       "front": "What does “analog computer” mean here?",
+       "back": "A machine that calculates by moving in step with the thing it describes, like gears that turn as the Moon does."
+      }
+     ],
+     "prompt": "What from our time might puzzle people two thousand years from now?"
+    },
+    {
+     "day": 2,
+     "id": "ada-and-babbage",
+     "title": "The countess and the engine",
+     "hook": "He designed a computer made of brass and never finished it. She read the plans and saw something he had missed.",
+     "takeaway": "Babbage wanted a machine for sums. Ada Lovelace saw that numbers can stand for other things, such as music, so one machine could do almost anything.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "XSkGY6LchJs",
+       "title": "False Dawn: The Babbage Engine",
+       "by": "Computer History Museum",
+       "mins": 6,
+       "year": 2014
+      },
+      {
+       "type": "video",
+       "yt": "X3eNfN0ssIk",
+       "title": "How a Terrible Father Inspired the World’s First Programmer",
+       "by": "Newsthink",
+       "mins": 11,
+       "year": 2023
+      }
+     ],
+     "recall": [
+      {
+       "q": "What was Ada Lovelace’s big insight?",
+       "options": [
+        "Brass is far stronger than iron is",
+        "Steam beats electricity",
+        "Women count faster",
+        "Numbers can stand for anything"
+       ],
+       "answer": 3,
+       "why": "If music or pictures can be written as numbers, then a number machine can work with them too."
+      },
+      {
+       "q": "Babbage’s calculating engine was finally built in modern times. What happened?",
+       "options": [
+        "It fell apart as soon as the handle was turned",
+        "It worked",
+        "It gave wrong answers"
+       ],
+       "answer": 1,
+       "why": "The design was sound. Money, patience and Victorian workshops had run out, not the idea."
+      },
+      {
+       "q": "How was the engine he planned next, the Analytical Engine, different?",
+       "options": [
+        "It was small enough to carry around in a pocket",
+        "It used light bulbs",
+        "It could follow different instructions"
+       ],
+       "answer": 2,
+       "why": "Instructions on punched cards, borrowed from weaving looms, would have made it a general machine."
+      }
+     ],
+     "cards": [
+      {
+       "front": "Why is Ada Lovelace called the first programmer?",
+       "back": "In 1843 she published step-by-step instructions for Babbage’s planned engine to work out a series of numbers."
+      },
+      {
+       "front": "Difference Engine or Analytical Engine?",
+       "back": "The first was built for one kind of sum. The second, never finished, was meant to follow any instructions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "title": "War and light bulbs",
+   "about": "Secret codes force the electronic computer into being.",
+   "days": [
+    {
+     "day": 3,
+     "id": "codebreakers",
+     "title": "Saved by codebreakers",
+     "hook": "A quiet group in an English country house reads the enemy’s secret messages. For decades afterwards, they are not allowed to tell anyone.",
+     "takeaway": "To read enemy codes, Turing and others built machines that searched faster than people could. One of them, Colossus, was an electronic computer that stayed secret for decades.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "ynTAFPukXBk",
+       "title": "Alan Turing - betrayed by the country he saved",
+       "by": "Yarnhub",
+       "mins": 7,
+       "year": 2019
+      },
+      {
+       "type": "video",
+       "yt": "RCWgOaDOzpY",
+       "title": "Why the Toughest Code to Break in WW2 WASN’T Enigma",
+       "by": "The Front",
+       "mins": 11,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why were machines needed to break the codes?",
+       "options": [
+        "Too many settings to try by hand",
+        "Paper was hard to get",
+        "The messages were all in rare languages",
+        "People could not be trusted"
+       ],
+       "answer": 0,
+       "why": "The settings changed all the time, so the search had to be fast to be useful."
+      },
+      {
+       "q": "How did the British find a way into the tougher Lorenz code?",
+       "options": [
+        "An operator made a careless mistake",
+        "A spy photographed the whole machine",
+        "They bought it from a rival country"
+       ],
+       "answer": 0,
+       "why": "Nearly the same message was sent twice with the same settings. That slip was enough to work out how the machine was built."
+      },
+      {
+       "q": "How did Britain treat Turing after the war?",
+       "options": [
+        "It made him a famous national hero at once",
+        "It prosecuted him for being gay",
+        "It sent him to America"
+       ],
+       "answer": 1,
+       "why": "He was convicted in 1952 and died two years later. An official pardon came only in 2013."
+      }
+     ],
+     "cards": [
+      {
+       "front": "What was Colossus?",
+       "back": "An electronic computer built in wartime Britain to help break the Lorenz code. It was kept secret for decades."
+      },
+      {
+       "front": "What did Turing do at Bletchley Park?",
+       "back": "He helped design the bombe, a machine that searched for Enigma settings, building on earlier work by Polish codebreakers."
+      }
+     ]
+    },
+    {
+     "day": 4,
+     "id": "light-bulbs",
+     "title": "Computers made of light bulbs",
+     "hook": "Somebody noticed a strange dark stain inside an old light bulb. That stain leads, step by step, to the first electronic computers.",
+     "takeaway": "A computer needs switches. Glass tubes, cousins of the light bulb, switch with no moving parts, so they made computing thousands of times faster. They also burnt out.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "FU_YFpfDqqA",
+       "title": "Why The First Computers Were Made Out Of Light Bulbs",
+       "by": "Veritasium",
+       "mins": 19,
+       "year": 2023
+      }
+     ],
+     "recall": [
+      {
+       "q": "What job did the glass tubes do?",
+       "options": [
+        "They lit up the room",
+        "They stored the electricity",
+        "They acted as fast switches",
+        "They kept the machine warm"
+       ],
+       "answer": 2,
+       "why": "On or off, very quickly, under the control of another signal. That is all a computer needs, many times over."
+      },
+      {
+       "q": "Why were tubes faster than the older relays?",
+       "options": [
+        "They were made of a rarer kind of metal",
+        "No metal parts had to move",
+        "They ran on batteries"
+       ],
+       "answer": 1,
+       "why": "A relay has to push a piece of metal back and forth. In a tube only electrons move."
+      },
+      {
+       "q": "Tubes gave the computer speed. What had Ada Lovelace already given it?",
+       "options": [
+        "The idea of one machine for many jobs",
+        "The first working electric switch",
+        "A way to keep its temperature low all day"
+       ],
+       "answer": 0,
+       "why": "The dream came a century before the parts. Tubes were fast enough at last, though hot, hungry and always burning out.",
+       "back": "ada-and-babbage"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a vacuum tube, in a computer?",
+       "back": "A glass tube that switches a flow of electrons on and off with no moving parts."
+      },
+      {
+       "front": "Why do computers need switches?",
+       "back": "On and off can stand for true and false, or 1 and 0. Combine enough switches and you can calculate anything."
+      }
+     ]
+    },
+    {
+     "day": 5,
+     "id": "eniac-people",
+     "title": "The women who wired the giant",
+     "hook": "The army showed off its giant electronic brain to the newspapers. Nobody mentioned the six women who had made it work.",
+     "takeaway": "ENIAC’s first programmers were women who had done the sums by hand. Then a chance meeting brought in von Neumann, and programs moved from cables into memory.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "eE69LKO4dCQ",
+       "title": "The First Computers Were Human (and Mostly Women)",
+       "by": "The Good Stuff",
+       "mins": 7,
+       "year": 2017
+      },
+      {
+       "type": "video",
+       "yt": "PvLeYb2b0xw",
+       "title": "How the Modern Computer Was Invented By Accident",
+       "by": "Newsthink",
+       "mins": 9,
+       "year": 2024
+      }
+     ],
+     "recall": [
+      {
+       "q": "What did the word “computer” first mean?",
+       "options": [
+        "A box with a screen",
+        "A kind of loom",
+        "A person who calculates",
+        "A secret codebook"
+       ],
+       "answer": 2,
+       "why": "It was a job, often done by women, long before it was a machine."
+      },
+      {
+       "q": "How was ENIAC first programmed?",
+       "options": [
+        "By typing on a keyboard and pressing the enter key",
+        "By talking to it",
+        "By moving cables and setting switches"
+       ],
+       "answer": 2,
+       "why": "Changing the program could take days. That is what made the next idea so valuable."
+      },
+      {
+       "q": "What is the idea behind von Neumann’s famous design?",
+       "options": [
+        "Use only one very large tube for everything",
+        "Keep the program in memory, like data",
+        "Give every user a separate machine"
+       ],
+       "answer": 1,
+       "why": "Then a new program is just new contents. It is Ada’s general machine at last, and nearly every computer since works this way.",
+       "back": "ada-and-babbage"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Who programmed ENIAC?",
+       "back": "Six women, among them Jean Jennings Bartik, who worked out how to set it up from its diagrams. They got little credit at the time."
+      },
+      {
+       "front": "What is a stored-program computer?",
+       "back": "One that keeps its instructions in the same kind of memory as its data, so changing the program is quick."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "title": "Smaller and closer",
+   "about": "From rooms to rockets to a box on your desk.",
+   "days": [
+    {
+     "day": 6,
+     "id": "the-eight",
+     "title": "Eight people quit their jobs",
+     "hook": "Their boss had won a Nobel Prize and was impossible to work for. So one day in 1957, eight of them walked out together.",
+     "takeaway": "The transistor replaced hot glass tubes with a sliver of solid material. Eight people who left Shockley’s company to make them helped turn a valley of orchards into Silicon Valley.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "LcOoQP7nhl4",
+       "title": "AMERICAN EXPERIENCE | Silicon Valley Chapter 1",
+       "by": "PBS",
+       "mins": 15,
+       "year": 2013
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why did the eight leave Shockley?",
+       "options": [
+        "He was a terrible boss",
+        "He ran out of silicon",
+        "He moved to Japan",
+        "He refused to hire them"
+       ],
+       "answer": 0,
+       "why": "He was a brilliant scientist who did not trust his own people. They left to start Fairchild Semiconductor."
+      },
+      {
+       "q": "Why did leaving matter so much for the future?",
+       "options": [
+        "It ended all research on transistors in the country",
+        "It made the orchards richer",
+        "Leaving to start something new became normal there"
+       ],
+       "answer": 2,
+       "why": "People later left Fairchild too, and started many more companies, Intel among them."
+      },
+      {
+       "q": "What did the transistor replace?",
+       "options": [
+        "The glass tubes",
+        "The brass gears",
+        "The human computers"
+       ],
+       "answer": 0,
+       "why": "The same switching job, but small, cool and reliable. That fixed the weakness from the day of the light bulbs.",
+       "back": "light-bulbs"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is a transistor?",
+       "back": "A tiny switch made of solid material, with no glass, no heating wire and no moving parts."
+      },
+      {
+       "front": "Who were the “traitorous eight”?",
+       "back": "Eight scientists and engineers, including Robert Noyce and Gordon Moore, who left William Shockley in 1957 and founded Fairchild Semiconductor."
+      }
+     ]
+    },
+    {
+     "day": 7,
+     "id": "moon-computer",
+     "title": "An alarm above the Moon",
+     "hook": "Minutes before landing on the Moon, the computer throws an error nobody on board recognises. Land, or turn back?",
+     "takeaway": "The Moon landing computer was tiny, but its software was wise. When it had too much to do, it dropped the unimportant jobs and kept flying.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "ULGi3UkgW30",
+       "title": "How did the Apollo flight computers get men to the moon and back ?",
+       "by": "Curious Droid",
+       "mins": 9,
+       "year": 2017
+      },
+      {
+       "type": "video",
+       "yt": "z4cn93H6sM0",
+       "title": "The Real Story Behind the Apollo 11 Computer Error",
+       "by": "The Wall Street Journal",
+       "mins": 7,
+       "year": 2019
+      }
+     ],
+     "recall": [
+      {
+       "q": "What did the famous alarm mean?",
+       "options": [
+        "The fuel tank had started to leak",
+        "The radio had failed",
+        "They were off course",
+        "The computer had too much to do"
+       ],
+       "answer": 3,
+       "why": "It was being asked for more work than it had time for, and it said so."
+      },
+      {
+       "q": "Why could they still land?",
+       "options": [
+        "The crew switched it off and used a paper map",
+        "A second crew took over from Earth",
+        "It kept the vital jobs and dropped the rest"
+       ],
+       "answer": 2,
+       "why": "The software was designed to restart and carry on with what mattered most. That was planned, not luck."
+      },
+      {
+       "q": "Why could a computer fit in a spacecraft at all by then?",
+       "options": [
+        "Switches had shrunk onto small chips",
+        "Vacuum tubes weigh nothing once they are out in space",
+        "The Moon has less gravity"
+       ],
+       "answer": 0,
+       "why": "The Apollo computer was one of the first big users of integrated circuits, children of the transistor.",
+       "back": "the-eight"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What did the 1202 alarm on Apollo 11 mean?",
+       "back": "The guidance computer was overloaded. It restarted, kept the most important tasks and dropped the rest."
+      },
+      {
+       "front": "What lesson does the Apollo computer teach programmers?",
+       "back": "Plan for overload. Decide in advance which tasks must survive when there is not time for all of them."
+      }
+     ]
+    },
+    {
+     "day": 8,
+     "id": "speaking-to-machines",
+     "title": "Learning to speak to machines",
+     "hook": "In October 2011 the world mourned Steve Jobs. A week later a man died whose work runs inside nearly everything Jobs ever sold. Few noticed.",
+     "takeaway": "Programming moved step by step from numbers towards human words. Dennis Ritchie’s C language and the Unix system he built with Ken Thompson are still underneath much of today’s software.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "9uW6B9LPntY",
+       "title": "A brief history of programming...",
+       "by": "Fireship",
+       "mins": 6,
+       "year": 2026
+      },
+      {
+       "type": "video",
+       "yt": "RaotHMNZPaI",
+       "title": "The Story of Dennis Ritchie",
+       "by": "Code Stories",
+       "mins": 8,
+       "year": 2025
+      }
+     ],
+     "recall": [
+      {
+       "q": "What did new programming languages mostly change?",
+       "options": [
+        "Programs became shorter than one line",
+        "Code got closer to human language",
+        "Computers no longer needed power",
+        "Only experts could use them"
+       ],
+       "answer": 1,
+       "why": "Each step let people say what they wanted, and left more of the detail to the machine."
+      },
+      {
+       "q": "Why did C spread so widely?",
+       "options": [
+        "It was the only language that schools could afford",
+        "The same code could move between machines",
+        "It was hidden inside games"
+       ],
+       "answer": 1,
+       "why": "Before that, much of the software was tied to one kind of computer. Unix itself was rewritten in C and travelled."
+      },
+      {
+       "q": "Programs written as text and kept in memory: which day made that possible?",
+       "options": [
+        "The one with the ancient machine in the shipwreck",
+        "The one with the eight who left",
+        "The one with the wired giant, ENIAC"
+       ],
+       "answer": 2,
+       "why": "Once instructions live in memory like data, one program can translate another. That is what a compiler does.",
+       "back": "eniac-people"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What did Dennis Ritchie create?",
+       "back": "The C language, and the Unix operating system together with Ken Thompson, both at Bell Labs."
+      },
+      {
+       "front": "What does a compiler do?",
+       "back": "It translates a program that people can read into instructions that a machine can run."
+      }
+     ]
+    },
+    {
+     "day": 9,
+     "id": "personal",
+     "title": "A computer of your own",
+     "hook": "A computer used to fill a room and belong to a company. Then a kit with switches and lights, and not even a screen, went on sale by post.",
+     "takeaway": "Hobbyists showed that people wanted a computer of their own. Then IBM’s open design let anyone copy the PC, and it was soon everywhere.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "M5BZou6C01w",
+       "title": "The Personal Computer Revolution: Crash Course Computer Science #25",
+       "by": "CrashCourse",
+       "mins": 10,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "Who got excited about home computers first?",
+       "options": [
+        "Large banks",
+        "Hobbyists",
+        "Governments",
+        "Film studios"
+       ],
+       "answer": 1,
+       "why": "The big companies saw no use for them. People with soldering irons did."
+      },
+      {
+       "q": "Why did “IBM compatible” computers take over?",
+       "options": [
+        "Other companies could build them too",
+        "They were the most beautiful machines you could buy at the time",
+        "They came with free internet"
+       ],
+       "answer": 0,
+       "why": "An open design meant many makers, lower prices and lots of software. IBM itself gained less than you would think."
+      },
+      {
+       "q": "What made computers small and cheap enough for a home?",
+       "options": [
+        "Thinner glass for the vacuum tubes",
+        "A whole processor on one chip",
+        "Lighter punched cards"
+       ],
+       "answer": 1,
+       "why": "The switches from Silicon Valley kept shrinking until the brain of a computer fitted on a fingernail.",
+       "back": "the-eight"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What was the Altair 8800?",
+       "back": "A computer kit from 1975 that showed thousands of hobbyists wanted their own machine. Microsoft began by writing software for it."
+      },
+      {
+       "front": "Open or closed design: what did IBM and Apple choose?",
+       "back": "The IBM PC could be copied by others, so it spread fast. Apple kept control of its own machines."
+      }
+     ]
+    },
+    {
+     "day": 10,
+     "id": "the-mouse",
+     "title": "Who stole the mouse?",
+     "hook": "It started as a wooden block with wheels. A photocopier company had the future on its desks and did not know what to do with it.",
+     "takeaway": "Ideas travel. Engelbart built the mouse, Xerox built the screen with windows, Apple made it popular, and Microsoft put it everywhere. Inventing something and spreading it are different skills.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "6K-ATmU-NbU",
+       "title": "History of the Mouse",
+       "by": "Techquickie",
+       "mins": 9,
+       "year": 2018
+      },
+      {
+       "type": "video",
+       "yt": "pQocN_c2uLI",
+       "title": "The Xerox Thieves: Steve Jobs & Bill Gates",
+       "by": "Business Casual",
+       "mins": 8,
+       "year": 2018
+      }
+     ],
+     "recall": [
+      {
+       "q": "Where did Apple see windows, icons and a mouse in action?",
+       "options": [
+        "At a toy fair",
+        "At NASA",
+        "In a science fiction film",
+        "At a Xerox lab"
+       ],
+       "answer": 3,
+       "why": "Xerox’s research centre in California had them working years before most people saw one."
+      },
+      {
+       "q": "“Theft” is a strong word here. What is fairer to say?",
+       "options": [
+        "Apple had never seen it and thought of it all alone",
+        "Apple was invited in, and changed what it saw",
+        "Xerox gave away all of its patents by accident"
+       ],
+       "answer": 1,
+       "why": "Xerox got to buy Apple shares in return for the visits, and Apple reworked the ideas a good deal."
+      },
+      {
+       "q": "A great invention that its own maker did not finish. Who does that remind you of?",
+       "options": [
+        "Babbage and his engine",
+        "The crew of Apollo 11",
+        "The codebreakers"
+       ],
+       "answer": 0,
+       "why": "Having the idea is one job. Getting it into the world is another, and it often falls to someone else.",
+       "back": "ada-and-babbage"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Who invented the computer mouse?",
+       "back": "Douglas Engelbart and his team in the 1960s. The first one was a wooden block with wheels."
+      },
+      {
+       "front": "What did Xerox PARC give the world?",
+       "back": "Working versions of windows, icons, menus and much else on a personal computer, before Apple and Microsoft sold them."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "title": "Everyone gets connected",
+   "about": "Networks, free software and a scare at midnight.",
+   "days": [
+    {
+     "day": 11,
+     "id": "the-internet",
+     "title": "The network with no centre",
+     "hook": "The first message ever sent between two of its computers was meant to be a whole word. The system crashed after two letters.",
+     "takeaway": "The internet joins networks by chopping messages into packets that find their own way. The web is something built on top of it: linked pages, given away for free.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "1UStbvRnwmQ",
+       "title": "How the Internet Was Invented: Part 1",
+       "by": "SciShow",
+       "mins": 12,
+       "year": 2017
+      },
+      {
+       "type": "video",
+       "yt": "GUrDI6OkJfU",
+       "title": "How This Guy Invented the World Wide Web 30 Years Ago",
+       "by": "DW Shift",
+       "mins": 6,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "How does a message cross the internet?",
+       "options": [
+        "Cut into small packets",
+        "As one long signal",
+        "On one reserved wire",
+        "By post office computers"
+       ],
+       "answer": 0,
+       "why": "Each packet can take its own route, and they are put together again at the other end."
+      },
+      {
+       "q": "What is the difference between the internet and the web?",
+       "options": [
+        "They are two words for exactly the same thing",
+        "The web is the older of the two",
+        "The web runs on top of the internet"
+       ],
+       "answer": 2,
+       "why": "The internet carries data. The web, invented by Tim Berners-Lee at CERN, is one of the things it carries."
+      },
+      {
+       "q": "Why did the web grow so fast?",
+       "options": [
+        "Every country made a law that people had to use it",
+        "Anyone could use it without paying",
+        "It came with every telephone"
+       ],
+       "answer": 1,
+       "why": "CERN made it free for all in 1993. Like IBM’s open PC, the open design spread.",
+       "back": "personal"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is packet switching?",
+       "back": "Cutting a message into small pieces that travel separately and are put back together at the other end."
+      },
+      {
+       "front": "Who invented the World Wide Web?",
+       "back": "Tim Berners-Lee, at CERN, in 1989. In 1993 CERN let everyone use it for free."
+      }
+     ]
+    },
+    {
+     "day": 12,
+     "id": "browser-war",
+     "title": "The war for your screen",
+     "hook": "One small company owned the door to the web. Then the biggest software company in the world decided to give a door away.",
+     "takeaway": "Netscape made the web popular. Microsoft put its own browser into Windows for free and won, then faced the courts. Owning what people start with is enormous power.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "LOWOLJci8d8",
+       "title": "The Rise and Fall of Netscape",
+       "by": "Michael MJD",
+       "mins": 18,
+       "year": 2020
+      }
+     ],
+     "recall": [
+      {
+       "q": "How did Microsoft beat Netscape?",
+       "options": [
+        "It bought the company",
+        "It switched off the web",
+        "It bundled a free browser with Windows",
+        "It sued Netscape for copying its ideas"
+       ],
+       "answer": 2,
+       "why": "If a browser is already there and costs nothing, few people go looking for another."
+      },
+      {
+       "q": "Why did a court case follow?",
+       "options": [
+        "Netscape had copied the logo of Windows",
+        "Browsers were found to be dangerous for children",
+        "Microsoft used one monopoly to win another market"
+       ],
+       "answer": 2,
+       "why": "Being big is allowed. Using control of one market to crush rivals in another may not be."
+      },
+      {
+       "q": "Why was the web so easy for new companies to build on?",
+       "options": [
+        "It had been given away for free",
+        "Governments paid every company to join it",
+        "Microsoft had designed it"
+       ],
+       "answer": 0,
+       "why": "No one owned the web itself, so the fight was over the door to it: the browser.",
+       "back": "the-internet"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What were the browser wars?",
+       "back": "The fight in the late 1990s between Netscape and Internet Explorer over which program people used for the web."
+      },
+      {
+       "front": "What is “bundling”?",
+       "back": "Selling or giving one product together with another. It can help users, and it can also shut out rivals."
+      }
+     ]
+    },
+    {
+     "day": 13,
+     "id": "linux",
+     "title": "Just a hobby",
+     "hook": "A student in Helsinki posts a note: he is making a free operating system, just a hobby, nothing big. Today it runs most of the internet.",
+     "takeaway": "Linus Torvalds shared his hobby system and let anyone improve it. Thousands did. Now Linux runs most servers, every Android phone and the fastest supercomputers.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "E0Q9KnYSVLc",
+       "title": "The Making of Linux: The World’s First Open-Source Operating System",
+       "by": "ForrestKnight",
+       "mins": 12,
+       "year": 2023
+      }
+     ],
+     "recall": [
+      {
+       "q": "Why did Linux grow so quickly?",
+       "options": [
+        "A big company paid for the adverts",
+        "It came with free computers",
+        "Anyone could read and improve it",
+        "Schools were forced to use it"
+       ],
+       "answer": 2,
+       "why": "People fixed what bothered them and shared the result, and everyone gained."
+      },
+      {
+       "q": "The video calls it the first open-source system. What is more careful to say?",
+       "options": [
+        "Nothing had ever been shared before the year 1991",
+        "Linux was a paid product for its first ten years",
+        "Free systems came before, but Linux took off"
+       ],
+       "answer": 2,
+       "why": "The GNU project and the BSD versions of Unix were already sharing code. Linux supplied the missing core at the right moment."
+      },
+      {
+       "q": "Which older system was Linux modelled on?",
+       "options": [
+        "Unix, from Bell Labs",
+        "Windows, from Microsoft",
+        "The Apollo guidance software"
+       ],
+       "answer": 0,
+       "why": "The ideas of Ritchie and Thompson, written again from scratch and free for all.",
+       "back": "speaking-to-machines"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What does “open source” mean?",
+       "back": "The code is public, and anyone may read it, use it, change it and share it under the terms of its licence."
+      },
+      {
+       "front": "Where is Linux used today?",
+       "back": "On most web servers, in every Android phone and on the fastest supercomputers."
+      }
+     ]
+    },
+    {
+     "day": 14,
+     "id": "year-2000",
+     "title": "The bug that ended nothing",
+     "hook": "To save a little memory, programmers wrote 99 instead of 1999. Then somebody asked what would happen after 99.",
+     "takeaway": "Two missing digits threatened banks, power stations and planes. Very little broke, largely because people spent years fixing it. Good prevention looks like nothing happened.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "kyZDa09U7gc",
+       "title": "The Computer Bug That Almost Ended The World",
+       "by": "NationSquid",
+       "mins": 16,
+       "year": 2021
+      }
+     ],
+     "recall": [
+      {
+       "q": "What was the Y2K bug?",
+       "options": [
+        "Years stored with only two digits",
+        "A virus sent by email",
+        "A broken satellite",
+        "A fault in one very popular game"
+       ],
+       "answer": 0,
+       "why": "00 could be read as 1900, so ages, interest and dates could all come out wrong."
+      },
+      {
+       "q": "How did it help India’s software companies?",
+       "options": [
+        "India was the only country that had no computers to fix",
+        "They won repair work from abroad",
+        "They sold new calendars"
+       ],
+       "answer": 1,
+       "why": "Fixing old code needed a lot of skilled people quickly. Many foreign firms met Indian ones that way, and stayed."
+      },
+      {
+       "q": "Why had programmers shortened the year in the first place?",
+       "options": [
+        "Long numbers were against the rules",
+        "They hoped to cause trouble in the future",
+        "Memory was scarce and costly"
+       ],
+       "answer": 2,
+       "why": "On early machines every character counted. The Apollo programmers squeezed their code for the same reason.",
+       "back": "moon-computer"
+      }
+     ],
+     "cards": [
+      {
+       "front": "Little broke at midnight. Was Y2K a fake scare?",
+       "back": "No. Some fears were exaggerated, but the bug was real, and years of repair work are a big part of why so little went wrong."
+      },
+      {
+       "front": "What caused the Y2K problem?",
+       "back": "Years were stored as two digits to save memory, so 2000 looked the same as 1900."
+      },
+      {
+       "front": "Why did Y2K matter for India’s IT industry?",
+       "back": "Companies abroad needed many programmers to repair old code, and Indian firms won work and trust."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "week": 5,
+   "title": "Into your pocket",
+   "about": "India’s answer, a secret phone, and an old question.",
+   "days": [
+    {
+     "day": 15,
+     "id": "param",
+     "title": "Fine, we will build it ourselves",
+     "hook": "India asked to buy a supercomputer and did not get the one it wanted. So a new team was given three years and a tight budget.",
+     "takeaway": "Refused the American machine it wanted, India built PARAM by joining many ordinary processors to work together. Sharing the work is how every supercomputer runs today.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "nU74V0IM8DI",
+       "title": "The Insane Story Behind India’s First Supercomputer",
+       "by": "Insights by Apoorv",
+       "mins": 17,
+       "year": 2026
+      }
+     ],
+     "recall": [
+      {
+       "q": "How did PARAM get its speed?",
+       "options": [
+        "One giant secret chip",
+        "Parts taken from an old Russian spacecraft",
+        "Very cold weather",
+        "Many ordinary chips working together"
+       ],
+       "answer": 3,
+       "why": "No single part was special. The skill was in splitting the job and joining the results."
+      },
+      {
+       "q": "Why was the United States unwilling to sell its best machine?",
+       "options": [
+        "It could also be used for weapons",
+        "It was too heavy to be sent by ship or by plane",
+        "It was not yet finished"
+       ],
+       "answer": 0,
+       "why": "A computer that predicts the weather can also simulate a missile, so exports were controlled."
+      },
+      {
+       "q": "Which part of the story from the light bulb days is still true here?",
+       "options": [
+        "A computer needs glass tubes to run",
+        "A computer is a great many switches",
+        "A computer must be programmed with cables"
+       ],
+       "answer": 1,
+       "why": "Tubes, transistors, chips, supercomputers: more switches, smaller, working together.",
+       "back": "light-bulbs"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What was PARAM 8000?",
+       "back": "India’s first supercomputer, finished in 1991 by a new centre called C-DAC under Vijay Bhatkar."
+      },
+      {
+       "front": "What is parallel computing?",
+       "back": "Splitting one big job among many processors that work at the same time."
+      }
+     ],
+     "prompt": "When did being told no push you to build something yourself?"
+    },
+    {
+     "day": 16,
+     "id": "secret-phone",
+     "title": "The secret phone",
+     "hook": "Apple locked a team away behind closed doors and warned them that they would be giving up their evenings and weekends.",
+     "takeaway": "The iPhone put computer, internet, phone and touch screen into one pocket. Each part had a long history. Joining them so that anyone could use them was the invention.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "xxBc1c3uAJw",
+       "title": "Apple’s Secret iPhone Launch Team: The Event That Began It All",
+       "by": "The Wall Street Journal",
+       "mins": 10,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "What was really new about the iPhone?",
+       "options": [
+        "The first phone ever made",
+        "Known parts joined into something simple",
+        "The first touch screen",
+        "The first use of email"
+       ],
+       "answer": 1,
+       "why": "Phones, touch screens and mobile internet all existed. Together, and easy to use, they felt new."
+      },
+      {
+       "q": "Why did Apple keep the project so secret?",
+       "options": [
+        "The law does not allow new kinds of phone",
+        "Rivals could copy it early",
+        "The phone was dangerous"
+       ],
+       "answer": 1,
+       "why": "Even people inside the company did not know what the others were working on."
+      },
+      {
+       "q": "Which earlier Apple story does this repeat?",
+       "options": [
+        "Making good ideas easy to use",
+        "Fixing dates before the year 2000",
+        "Giving the source code away for free"
+       ],
+       "answer": 0,
+       "why": "As with the mouse and windows: Apple was not first, but it made people want it.",
+       "back": "the-mouse"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What was Project Purple?",
+       "back": "The code name for Apple’s secret work on the first iPhone, shown to the world in 2007."
+      },
+      {
+       "front": "Why did the smartphone change so much?",
+       "back": "It put a connected computer in the pocket of people who had never owned one."
+      }
+     ]
+    },
+    {
+     "day": 17,
+     "id": "can-machines-think",
+     "title": "Can a machine think?",
+     "hook": "In 1950 Turing suggested a game to settle the question. In 1997 a chess champion lost to a machine and could hardly believe it. Now you chat with one every day.",
+     "takeaway": "Turing’s question from 1950 is still open. What changed is everything underneath: gears, tubes, transistors, chips and networks, built by people who mostly never met.",
+     "items": [
+      {
+       "type": "video",
+       "yt": "3wLqsRLvV-c",
+       "title": "The Turing test: Can a computer pass for a human?",
+       "by": "TED-Ed",
+       "mins": 5,
+       "year": 2016
+      },
+      {
+       "type": "video",
+       "yt": "KF6sLCeBj0s",
+       "title": "Deep Blue vs Kasparov: How a computer beat best chess player in the world",
+       "by": "BBC News",
+       "mins": 3,
+       "year": 2017
+      }
+     ],
+     "recall": [
+      {
+       "q": "How does Turing’s test work?",
+       "options": [
+        "The machine sits an ordinary school maths exam",
+        "A judge chats and guesses who is human",
+        "Two machines play chess",
+        "A doctor looks inside it"
+       ],
+       "answer": 1,
+       "why": "If the judge cannot tell, Turing argued, we may as well say that the machine thinks."
+      },
+      {
+       "q": "Does beating the world champion at chess show that a machine understands?",
+       "options": [
+        "Yes, chess is the highest form of thought there is",
+        "No, because Deep Blue cheated by asking people",
+        "Not by itself"
+       ],
+       "answer": 2,
+       "why": "Deep Blue searched enormous numbers of moves. It could do nothing else, not even explain a move."
+      },
+      {
+       "q": "Who first saw that such machines might handle more than numbers?",
+       "options": [
+        "Bill Gates",
+        "Ada Lovelace",
+        "William Shockley"
+       ],
+       "answer": 1,
+       "why": "She also doubted that a machine could ever originate anything, and Turing answered her in 1950. The two are still arguing.",
+       "back": "ada-and-babbage"
+      }
+     ],
+     "cards": [
+      {
+       "front": "What is the Turing test?",
+       "back": "A judge talks by text with a human and a machine. If the judge cannot tell which is which, the machine passes."
+      },
+      {
+       "front": "The history of computing in one line?",
+       "back": "The switches kept changing, from gears to tubes to transistors, while the dream of a general machine stayed the same."
+      }
+     ],
+     "prompt": "Of all the people in this track, who would you most like to have dinner with?"
+    }
+   ]
+  }
+ ]
 }
