@@ -1081,29 +1081,87 @@
      "day": 17,
      "id": "india",
      "title": "India’s first chips",
-     "hook": "For decades, engineers in India have designed parts of the world’s most famous chips. Now the country wants to make them too.",
-     "takeaway": "India already has a lot of design talent. What was missing were factories, customers and patient money. The first plants aim at older, useful chips, which is a sensible place to start.",
+     "hook": "India was making chips in 1984. Then, one night in 1989, the factory burned. This is the story of the second try.",
+     "takeaway": "India has long designed chips and is now learning to make them again. It started with packaging and testing, and its first big factory will make older, useful chips. Practice can’t be skipped.",
      "items": [
       {
-       "type": "video",
-       "yt": "1ufL_fHyRqw",
-       "title": "How is India Building Its First Chip After 40 Years?",
-       "by": "Uplearn by Upstox",
-       "mins": 9,
-       "year": 2026
+       "type": "read",
+       "title": "India’s second try at making chips",
+       "by": "Perspicacity",
+       "mins": 4,
+       "slides": [
+        {
+         "h": "A country full of chip designers",
+         "text": "Somewhere in Bengaluru right now, an engineer is working on a chip that will end up in a phone sold in Berlin or São Paulo. Foreign chip companies have had design offices in India since the 1980s. For decades, though, one thing was missing. The chips were drawn in India, and then made somewhere else."
+        },
+        {
+         "h": "India once had a head start",
+         "text": "It was not always like that. In Mohali, in Punjab, a government company called SCL was making chips by 1984. They were simple ones, used in things like watches. But they were real chips, made in India, only a few years after the first home computers. TSMC, the giant you met on day fifteen, did not even exist yet."
+        },
+        {
+         "h": "One night in February",
+         "text": "Then came the seventh of February, 1989. A little before midnight, fire broke out in the Mohali factory. By morning most of it was gone. There was an inquiry, and there were rumours of sabotage. But the cause was never publicly settled. To this day, nobody can say for certain what happened."
+        },
+        {
+         "h": "Eight lost years",
+         "text": "The rebuilt factory was opened in December 1997. Eight years is a long time in any business. In chips it is an age. While Mohali was being rebuilt, Taiwan and South Korea were making millions of chips, and getting better with every single one. Remember the lesson from Taiwan: practice is almost everything."
+        },
+        {
+         "h": "Two very different kinds of factory",
+         "text": "To understand what is happening today, you need to know that chips are finished in two places. A fab prints the circuits onto silicon wafers. That is the hard part you saw in the clean room. Then another factory cuts the wafer up, puts each chip in a protective case, and tests it. That is called assembly and test."
+        },
+        {
+         "h": "The first door opens",
+         "text": "India began with the second kind. In February 2026, the American company Micron opened a plant in Sanand, in Gujarat. It does not make the memory itself. The silicon arrives from abroad, and the plant packages it, tests it and sends it out. It is the easier half, but it is skilled work, and it brings suppliers, training and trust."
+        },
+        {
+         "h": "The hard half",
+         "text": "The first big modern fab is being built in Dholera, also in Gujarat. Tata is building it with a partner from Taiwan, called PSMC, who already knows how. As of late 2026, production is expected in 2028. You may have heard earlier dates. With chip factories, dates often slip, so treat every promise with a little care."
+        },
+        {
+         "h": "Why not the smallest chips?",
+         "text": "Dholera will not make the tiny chips inside the newest phones. It will start with older, larger kinds. That sounds disappointing, but it is sensible. Cars, chargers, washing machines and power grids run on exactly those chips, in huge numbers. And you do not learn to cook by starting with the hardest dish in the book."
+        },
+        {
+         "h": "The long game",
+         "text": "So, will it work? Nobody knows yet. A fab needs clean water, power that never blinks, customers who trust it, and money that is willing to wait for years. India has one thing that is very hard to buy: people who already understand chips. The rest is practice. And practice cannot be skipped. It can only be started."
+        }
+       ],
+       "sources": [
+        {
+         "title": "ThePrint: the Mohali chip factory and the 1989 fire",
+         "url": "https://theprint.in/past-forward/india-semiconductor-dream-scl-mohali-fire/3038850/"
+        },
+        {
+         "title": "Wikipedia: Semi-Conductor Laboratory",
+         "url": "https://en.wikipedia.org/wiki/Semi-Conductor_Laboratory"
+        },
+        {
+         "title": "SRF Capital: Micron Sanand and Gujarat’s chip cluster (September 2026)",
+         "url": "https://srfcapital.studio/resources/articles/sanand-semiconductor-gujarat-micron"
+        },
+        {
+         "title": "VLSI Korea: 7 facts on India’s semiconductor rise (2026)",
+         "url": "https://www.vlsi.kr/en/india-semiconductor-rise-7-facts-en/"
+        },
+        {
+         "title": "IEEE Spectrum: big players in chip design buy into India",
+         "url": "https://spectrum.ieee.org/big-players-in-chip-design-buy-into-india"
+        }
+       ]
       }
      ],
      "recall": [
       {
-       "q": "What has India been strong in for years?",
+       "q": "What does the plant in Sanand do?",
        "options": [
-        "Making chip machines",
-        "Designing chips",
-        "Producing pure quartz",
-        "Running large foundries"
+        "Grows crystals of pure silicon",
+        "Packages and tests chips",
+        "Prints circuits on to wafers",
+        "Builds machines for other factories"
        ],
        "answer": 1,
-       "why": "Many of the big chip companies have large design teams in India."
+       "why": "The silicon is made abroad. Sanand cuts, cases and tests it: the second half of the journey."
       },
       {
        "q": "Why not start with the very smallest chips?",
@@ -1114,7 +1172,7 @@
         "They use too much silicon for one factory to buy"
        ],
        "answer": 2,
-       "why": "Cars, chargers and appliances mostly use older kinds of chip, and those are a good way to learn."
+       "why": "Older kinds of chip run cars, chargers and power grids, and they are a good way to learn."
       },
       {
        "q": "What lesson from Taiwan fits here?",
@@ -1131,8 +1189,8 @@
      ],
      "cards": [
       {
-       "front": "What was missing for chipmaking in India?",
-       "back": "Not engineers but factories, customers and long-term money."
+       "front": "Fab, or assembly and test: what is the difference?",
+       "back": "A fab prints circuits on to silicon wafers. Assembly and test cuts the wafer up, puts each chip in a case and checks that it works."
       },
       {
        "front": "Why are older kinds of chip still important?",
