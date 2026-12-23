@@ -1,0 +1,919 @@
+{
+ "date": "2026-12-23",
+ "bits": [
+  {
+   "id": "2026-12-23-54024-0",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The surprising nautical roots of 'phreaking'",
+    "body": "Before hackers targeted software, 'phone phreaks' reverse-engineered telecommunication networks using audio tones. The term itself is a portmanteau born from 'phone' and 'freak,' but the subculture borrowed heavily from radio amateurs and early electronics hobbyists.\n\nIn the 1970s, blind teenager Joe Engressia discovered that whistling an exact 2600-hertz tone into a payphone seized control of AT&T trunk lines. This accidental frequency happened to match the exact sound used by the network to signal that a long-distance trunk was available."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-1",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Deleting a file never actually erases the data",
+    "body": "A widespread myth is that throwing a digital file into the recycling bin and emptying it wipes the data clean. In reality, modern operating systems merely delete the file's index pointer, telling the drive that the sector is now available for new writing.\n\nUntil new data physically overwrites those exact magnetic or flash memory blocks, the original file remains entirely intact. Specialized recovery software can easily retrieve these orphaned files, which is why secure deletion tools explicitly overwrite data multiple times with random noise."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-2",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "In 1999, a 15-year-old hacker named Jonathan James breached United States Department of Defense computers and intercepted software used to control environmental systems at the International Space Station.",
+    "q": "What federal agency's network did James compromise just weeks before hitting the Department of Defense?",
+    "options": [
+     "NASA",
+     "The CIA",
+     "The Internal Revenue Service"
+    ],
+    "answer": 0,
+    "why": "James downloaded source code for the International Space Station's life support systems from a Marshall Space Flight Center computer, forcing NASA to shut down its systems for three weeks."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-3",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The astronomical key space of modern encryption",
+    "body": "A standard AES-256 encryption key has 256 bits, meaning there are 2 to the 256th power possible combinations. That number is roughly 1.15 times 10 to the 77th power, vastly exceeding the estimated total number of atoms in the entire observable universe.\n\nBecause of this mathematical reality, brute-forcing a proper AES-256 key via classical computing is physically impossible. Even if every atom in our universe were a supercomputer consuming minimal energy, it would take longer than the current age of the cosmos to test every key."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-4",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "The Morris Worm, launched in 1988 as the first computer worm distributed via the internet, crippled roughly ten percent of all connected machines worldwide simply because its author added a flawed replication check to prevent infinite loops.",
+    "q": "What Ivy League university was student Robert Tappan Morris attending when he deployed the worm?",
+    "options": [
+     "Harvard University",
+     "Cornell University",
+     "Princeton University"
+    ],
+    "answer": 1,
+    "why": "Morris was a graduate student at Cornell University when he released the worm from a computer at MIT to disguise its true origin."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-5",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How steganography hides secrets inside innocent images",
+    "body": "Steganography is the art of concealing a secret message within ordinary data like an image or audio file. Instead of encrypting text into unreadable gibberish, it alters the least significant bits of pixel color values in a digital photograph.\n\nHuman eyes cannot perceive a microscopic shift in a pixel's color shade from pure white to a slightly off-white hue. By tweaking thousands of pixels this way, an entire text document or zipped archive can be hidden inside a harmless cat picture without changing its visual appearance."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-6",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "Before the invention of electronic public-key cryptography, physical key exchange required couriers or trusted meeting places, but a mathematical protocol published in 1977 allowed two parties to share a secret over an entirely public channel.",
+    "q": "What are the last names of the three mathematicians who created this foundational RSA algorithm?",
+    "options": [
+     "Diffie, Hellman, Merkle",
+     "Rivest, Shamir, Adleman",
+     "Shannon, Turing, von Neumann"
+    ],
+    "answer": 1,
+    "why": "Ron Rivest, Adi Shamir, and Leonard Adleman created RSA, introducing asymmetric cryptography that underpins modern internet security."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-7",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The ultimate analog firewall used by a paranoid spymaster",
+    "body": "During the height of the Cold War, legendary counterintelligence officer James Jesus Angleton ran CIA security with extreme paranoia. He famously refused to use a standard office telephone, convinced that Soviet intelligence had bugged every wire in the building.\n\nAngleton routinely conducted sensitive national security conversations while walking through the rainy streets of Washington, D.C., relying on urban ambient noise to drown out directional microphones. His preference for analog face-to-face outdoor meetings remains a textbook example of extreme operational security."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-8",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "The ancient philosopher Diogenes of Sinope lived in a large clay wine jar in the streets of Athens and openly masturbated in public, arguing that satisfying natural urges should be as public as eating.",
+    "q": "What philosophy did Diogenes extreme public lifestyle help found?",
+    "options": [
+     "Stoicism",
+     "Cynicism",
+     "Hedonism"
+    ],
+    "answer": 1,
+    "why": "Diogenes pushed the Cynic belief in living strictly in accordance with nature to radical, scandalous extremes to mock polite societal conventions."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-9",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "In 1971, philosopher John Rawls published 'A Theory of Justice,' introducing the 'veil of ignorance' thought experiment where you must design a society without knowing what social class, race, or abilities you will have in it.",
+    "q": "What is the primary goal of designing a society from behind Rawls's veil of ignorance?",
+    "options": [
+     "To maximize total economic output",
+     "To ensure the worst-off members are still treated fairly",
+     "To eliminate all forms of government"
+    ],
+    "answer": 1,
+    "why": "Because you might end up at the bottom of the social ladder, rational people behind the veil will naturally choose rules that protect the vulnerable."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-10",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "The term 'utilitarianism' was popularized by Jeremy Bentham, whose actual skeleton—dressed in his real suit and topped with a wax head—still sits in a wooden cabinet at University College London.",
+    "q": "What core principle guides utilitarian ethics as formulated by Bentham?",
+    "options": [
+     "Following strict divine commandments",
+     "Maximizing overall happiness and minimizing suffering",
+     "Preserving traditional cultural hierarchies"
+    ],
+    "answer": 1,
+    "why": "Utilitarianism judges the morality of an action purely by its outcome: the greatest good for the greatest number of sentient beings."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-11",
+   "field": "philosophy",
+   "type": "spark",
+   "s": {
+    "fact": "René Descartes concluded 'I think, therefore I am' while desperately trying to doubt everything he knew, even imagining a malicious demon whose sole full-time job was constantly tricking his senses.",
+    "q": "What was Descartes trying to prove with his radical method of doubt?",
+    "options": [
+     "That the physical world is an illusion",
+     "That at least one absolute, indubitable truth exists",
+     "That science is superior to philosophy"
+    ],
+    "answer": 1,
+    "why": "Even if a demon is tricking his perceptions, there must be a conscious mind existing to be tricked, securing his famous foundational premise."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-12",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Machiavelli never actually wrote the phrase 'the ends justify the means'",
+    "body": "Niccolò Machiavelli is universally blamed for teaching ruthless political pragmatism, encapsulated by the famous maxim that any vile deed is acceptable if the final goal is good. \n\nIn reality, Machiavelli never wrote those exact words in 'The Prince.' The closest he came was observing that people judge actions by their final outcomes. He was describing brutal Renaissance power politics as they actually were, not necessarily endorsing them as moral laws."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-13",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if an AI faced the Trolley Problem in real life?",
+    "body": "Philosophers have debated the Trolley Problem for decades, but autonomous vehicle engineers now face it as a hard engineering spec. If a self-driving car suffers brake failure, should it swerve to hit one pedestrian to save five passengers?\n\nIf ethics committees program cars to sacrifice their owners, people might refuse to buy them. If they program cars to protect owners at all costs, public safety suffers. Ethics suddenly requires writing lines of C++ code."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-14",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Philippa Foot's thought experiment spawned thousands of academic papers",
+    "body": "In 1967, Oxford philosopher Philippa Foot introduced a simple hypothetical scenario involving a runaway tram and a switch. Today, database searches reveal over 10,000 academic papers, books, and articles dissecting this single moral dilemma.\n\nDespite taking up a tiny fraction of her prolific career, the Trolley Problem turned out to be the ultimate stress test for human moral intuition, dividing Kantians and utilitarians into opposing intellectual camps."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-15",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How the Veil of Ignorance forces radical fairness",
+    "body": "Imagine playing a board game where you must set all the rules, but you will only find out which game piece you control after the box is closed and shuffled.\n\nThis is John Rawls's brilliant mechanism for political philosophy. By stripping away knowledge of your future wealth, gender, or intelligence, the veil forces self-interested people to design a remarkably compassionate society. You build safety nets simply because you might be the one falling."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-16",
+   "field": "space",
+   "type": "spark",
+   "s": {
+    "fact": "Uranus rotates almost completely on its side, rolling around the Sun like a barrel instead of spinning like a top.",
+    "q": "What is the most likely culprit for this extreme planetary tilt?",
+    "options": [
+     "A gravitational tug-of-war with Neptune",
+     "A catastrophic collision with a massive Earth-sized protoplanet",
+     "The intense solar wind pressure from the early Sun"
+    ],
+    "answer": 1,
+    "why": "Astronomers believe a massive impact during the planet's formation knocked Uranus permanently onto its side."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-17",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The sheer silence of the cosmos",
+    "body": "Sound requires a medium like air or water to travel through. Because space is an almost perfect vacuum with very few atoms to bump into each other, the vast expanses between stars and planets are completely silent.\n\nEven if a colossal explosion occurs nearby, such as a star going supernova, no sound waves can propagate across the cosmic void. If you were floating in space without a radio, the loudest event in the universe would remain entirely unheard."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-18",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Where the word 'planet' comes from",
+    "body": "Our modern word 'planet' traces back to the ancient Greek term 'planētes,' which translates directly to 'wanderers.'\n\nAncient astronomers noticed that while most stars stayed locked in fixed patterns across the night sky, a few bright points of light noticeably drifted against the background. They called these moving lights wanderers to distinguish them from the steadfast background stars."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-19",
+   "field": "space",
+   "type": "spark",
+   "s": {
+    "fact": "A year on Venus is shorter than its day, meaning it takes the planet longer to spin once on its axis than it does to complete one orbit around the Sun.",
+    "q": "Which direction does Venus rotate compared to most other planets?",
+    "options": [
+     "It rotates clockwise in a retrograde motion",
+     "It wobbles back and forth like a spinning top",
+     "It spins vertically on a polar axis"
+    ],
+    "answer": 0,
+    "why": "Venus rotates backward, known as retrograde rotation, making its sunrises and sunsets remarkably slow and unusual."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-20",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The truth about the asteroid belt",
+    "body": "Science fiction movies love to portray asteroid belts as chaotic, densely packed minefields where spaceships must desperately dodge spinning rocks. In reality, the asteroid belt between Mars and Jupiter is overwhelmingly empty space.\n\nThe average distance between individual asteroids in our solar system's belt is roughly one million kilometers. If you flew a spacecraft through it, you would have to aim specifically at a rock to stand any chance of a collision."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-21",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The footprints that will outlive us all",
+    "body": "When Neil Armstrong and Buzz Aldrin stepped onto the lunar surface in 1969, they left bootprints in the fine, powdery soil of the Moon. Because the Moon lacks an atmosphere, wind, or flowing water, those tracks have no way of eroding.\n\nWithout weather to wash them away, those fleeting human footsteps are preserved in the lunar dust. Barring a direct impact from a stray meteorite, they will likely remain intact for millions of years."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-22",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Why astronauts grow taller in space",
+    "body": "When humans leave Earth's gravity behind and enter microgravity, the constant downward pull on the spine disappears. Without that compressive force, the cartilage discs in the spinal column relax and expand.\n\nThis expansion causes astronauts to temporarily grow up to three percent taller during long-duration space missions. Once they return to Earth's gravity, their spines quickly compress back to their normal, earthbound height."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-23",
+   "field": "space",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if the Sun suddenly vanished?",
+    "body": "If the Sun were to instantly blink out of existence, Earth wouldn't plunge into darkness or drift out of orbit right away. Because gravity and light travel at the finite speed limit of the universe, we would remain blissfully unaware for about eight minutes and twenty seconds.\n\nDuring that brief window, sunlight would still be arriving on Earth, and our planet would continue circling the empty point where the Sun used to be. Only when the light finally stopped would the sky go dark and Earth fly off into the void."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-24",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "The 'lead' in pencils is actually a mixture of graphite and clay; it contains zero metallic lead.",
+    "q": "Why is it still called a lead pencil?",
+    "options": [
+     "A historical translation error",
+     "A common confusion with black lead (graphite) mining",
+     "It was originally used to mark lead pipes"
+    ],
+    "answer": 1,
+    "why": "When graphite was first discovered in England in the 1500s, people thought it was a form of lead due to its dark, shiny appearance."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-25",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The surprising origin of 'salary'",
+    "body": "The word 'salary' traces its roots back to the Latin word 'salarium,' which refers to the allowance Roman soldiers received for the purchase of salt.\n\nSalt was historically a precious commodity, essential for preserving food and maintaining health in hot climates. Because it was so vital, it was often used as a form of currency or trade, cementing its place in our modern vocabulary long after salt lost its status as a luxury good."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-26",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "High-altitude clouds can be composed of ice crystals even when the ground temperature is well above freezing.",
+    "q": "What phenomenon allows ice to persist at such high temperatures?",
+    "options": [
+     "Atmospheric pressure drop",
+     "The tropospheric temperature lapse rate",
+     "High-altitude ozone insulation"
+    ],
+    "answer": 1,
+    "why": "The atmosphere cools significantly as you increase altitude, dropping roughly 6.5°C per kilometer, which keeps temperatures below freezing at high elevations."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-27",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The scale of a single gram of DNA",
+    "body": "A single gram of DNA can theoretically store roughly 215 petabytes—or 215 million gigabytes—of data.\n\nTo put this into perspective, if you could organize all the digital data currently generated in the world into DNA storage, it would fit inside a shoebox. While we currently lack the speed to read and write that much data efficiently, biological molecules represent the densest storage medium ever discovered."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-28",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "Sharks have been on Earth for about 400 million years, predating the existence of trees.",
+    "q": "Which organism appeared on Earth first?",
+    "options": [
+     "Sharks",
+     "Trees",
+     "Flowering plants"
+    ],
+    "answer": 0,
+    "why": "The first shark-like fossils date back to the Silurian period, while the earliest tree-like forests didn't evolve until the Devonian period, roughly 385 million years ago."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-29",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "Why airplanes have 'winglets'",
+    "body": "As air flows over the wings of an airplane, the pressure difference creates vortices—spiraling tunnels of air—at the wingtips. This process induces 'drag,' which forces the engine to work harder to maintain speed.\n\nWinglets act as a barrier, preventing the high-pressure air beneath the wing from leaking over the top. By 'bending' the airflow, they reduce these turbulent vortices. This simple upward flip effectively increases the wingspan without adding significant weight, significantly improving fuel efficiency on long flights."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-30",
+   "field": "ideas",
+   "type": "spark",
+   "s": {
+    "fact": "The 'Grand Canyon' of the solar system, Valles Marineris on Mars, is over 2,500 miles long and 4 miles deep.",
+    "q": "How does it compare to the Grand Canyon on Earth?",
+    "options": [
+     "It is roughly twice as long",
+     "It is ten times as long",
+     "It is forty times as long"
+    ],
+    "answer": 1,
+    "why": "Valles Marineris stretches across nearly a quarter of Mars' circumference, dwarfing Earth's Grand Canyon, which is only about 277 miles long."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-31",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The truth about goldfish memories",
+    "body": "The long-standing myth that goldfish have a three-second memory is entirely false. Scientific studies have shown that goldfish can be trained to navigate mazes, recognize their owners, and even remember tasks for months at a time.\n\nThey exhibit complex learning behaviors, such as pushing levers to receive food, indicating they possess much better spatial awareness and long-term memory than popular culture suggests. They are surprisingly attentive creatures that can associate specific sounds or sights with feeding time, proving they are far from the forgetful pets they are often portrayed as."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-32",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if the Earth stopped rotating?",
+    "body": "If the Earth abruptly stopped rotating, the momentum of everything not anchored to the bedrock—people, oceans, and buildings—would continue moving eastward at supersonic speeds.\n\nOver the long term, the lack of rotation would create extreme weather patterns. One side of the planet would face the sun for six months, leading to scorching heat, while the other side would freeze in eternal darkness. The magnetic field, which is generated by the Earth's molten core rotating, would likely collapse, leaving the surface vulnerable to intense solar radiation."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-33",
+   "field": "ideas",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The mystery of the 'Singing Sands'",
+    "body": "In certain deserts, shifting sand dunes produce a low-frequency hum or 'song' that can be heard for miles. This happens when the friction between specific, rounded sand grains causes them to vibrate in unison.\n\nFor the sound to trigger, the sand must contain silica and be perfectly dry. When a cascade occurs, the grains rub together, creating a rhythmic vibration that acts like a massive musical instrument. While ancient travelers once feared these sounds as spirits, it is merely the physics of perfectly polished surfaces interacting."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-34",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Human bones are pound-for-pound stronger than concrete.",
+    "q": "Which structural protein gives bones their incredible tensile strength and flexibility?",
+    "options": [
+     "Keratin",
+     "Collagen",
+     "Elastin"
+    ],
+    "answer": 1,
+    "why": "While calcium phosphate provides rigid compression strength, a scaffolding of collagen prevents bones from shattering under sudden impacts."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-35",
+   "field": "health",
+   "type": "spark",
+   "s": {
+    "fact": "Your brain uses about 20 percent of your body's total energy, despite accounting for only 2 percent of your weight.",
+    "q": "What is the primary fuel source consumed by the brain to perform its daily computations?",
+    "options": [
+     "Glucose",
+     "Fructose",
+     "Amino acids"
+    ],
+    "answer": 0,
+    "why": "Neurons run almost exclusively on glucose, demanding a constant, privileged supply of blood sugar to keep you conscious and thinking."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-36",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Do humans only use 10 percent of their brains?",
+    "body": "Pop culture loves the myth that we only use a fraction of our mental capacity, implying hidden psychic powers await activation.\n\nBrain imaging technology shows the opposite: almost every part of the brain is active nearly all the time, even during sleep."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-37",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if you lost your liver?",
+    "body": "The liver is the only internal human organ with a remarkable, near-mythological ability to regenerate itself completely from just a quarter of its original mass.\n\nIf you lost most of it to surgery or disease, remaining liver cells would rapidly multiply, restoring the organ to its full size within weeks."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-38",
+   "field": "health",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The man with a metal rod through his brain",
+    "body": "In 1848, a railroad worker named Phineas Gage had a 13-pound tamping iron shot completely through his frontal lobe by an accidental explosion.\n\nMiraculously, he survived, walking and talking moments later. The incident became a foundational, if often exaggerated, case study in neuroscience."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-39",
+   "field": "history",
+   "type": "spark",
+   "s": {
+    "fact": "In 1814, a massive vat containing 3,500 barrels of porter ruptured at a London brewery, unleashing a 15-foot wave of beer that demolished two houses and flooded surrounding streets.",
+    "q": "How did the local residents respond to the unexpected flood of alcohol?",
+    "options": [
+     "They evacuated and called the military",
+     "They rushed out with pots and pans to scoop up the beer",
+     "They sued the brewery for property damage exclusively"
+    ],
+    "answer": 1,
+    "why": "Crowds swarmed the streets with mugs, buckets, and even their bare hands to drink the surging porter, leading to several hospitalizations from alcohol poisoning."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-40",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The surprising origin of the word 'muscle'",
+    "body": "When ancient Romans looked at flexing biceps beneath the skin, they didn't see raw power. They saw tiny, scurrying animals.\n\nThe Latin word 'musculus' literally translates to 'little mouse.' To the Romans, the twitching and shifting of human flesh under exertion bore a striking resemblance to mice moving underneath a rug."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-41",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Napoleon Bonaparte was not actually short",
+    "body": "Popular culture paints Napoleon as a tiny, angry man, but this caricature is largely British wartime propaganda.\n\nAt his death, Napoleon's height was recorded as five feet and two inches in French measurements. However, French inches were slightly longer than British ones, placing him at about five feet seven inches. For his era, that was actually slightly above average height."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-42",
+   "field": "history",
+   "type": "spark",
+   "s": {
+    "fact": "In 1923, jockey Frank Hayes suffered a fatal heart attack mid-race at Belmont Park, but his horse Sweet Kiss crossed the finish line first anyway.",
+    "q": "What unique distinction does Frank Hayes hold in sports history?",
+    "options": [
+     "He remains the only jockey to win a professional race while dead",
+     "He was the oldest person to win a major racing championship",
+     "He is the only jockey to win a race with a blindfolded horse"
+    ],
+    "answer": 0,
+    "why": "Hayes slumped over the horse's neck during the race, and his lifeless body stayed in the saddle all the way across the finish line for a historic victory."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-43",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Cleopatra lived closer to the iPhone than the pyramids",
+    "body": "Ancient Egyptian history is so unimaginably vast that we often collapse millennia into a single era in our minds.\n\nThe Great Pyramid of Giza was completed around 2560 BCE. Cleopatra VII ruled Egypt around 30 BCE. That means the pyramids were already ancient history—over 2,500 years old—when Cleopatra was alive. In fact, she lived closer to our modern era of spaceflight and smartphones than to the construction of the monuments she ruled beside."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-44",
+   "field": "history",
+   "type": "spark",
+   "s": {
+    "fact": "Ancient Roman fullers used stale human urine as a powerful cleaning agent to launder togas and remove grease stains.",
+    "q": "Why was stale urine effective for washing clothes in the ancient world?",
+    "options": [
+     "It contains naturally occurring ammonia",
+     "It acts as a mild abrasive to scrub away dirt",
+     "It neutralizes foul odors permanently"
+    ],
+    "answer": 0,
+    "why": "As urine ages, urea breaks down into ammonia, which acts as a potent degreaser and bleaching agent for textiles."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-45",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How Roman concrete outperformed modern formulas",
+    "body": "Modern concrete crumbles after a century or two, but ancient Roman harbor structures have survived underwater for over 2,000 years, growing even stronger over time.\n\nRomans mixed volcanic ash, lime, and seawater. When seawater interacted with the ash and lime, it continually grew new mineral crystals that plugged microscopic cracks. Instead of weakening from the ocean waves, the concrete essentially healed itself through chemical reactions."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-46",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Vikings did not wear horns on their helmets",
+    "body": "If you picture a Viking warrior, you likely imagine a fierce raider sporting a helmet adorned with massive bull horns. This iconic look is pure theatrical fiction.\n\nArchaeologists have never recovered a single horned Viking helmet designed for battle. The trope was entirely invented in the 19th century by costume designers for Richard Wagner's opera cycle, who borrowed visual elements from ancient Germanic tribes described by Roman historians."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-47",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "The co-creator of Unix explained how to plant a backdoor that appears in no source code anywhere while accepting computing's highest prize.",
+    "q": "What did the co-creator of Unix explain how to plant while accepting computing's highest prize?",
+    "options": [
+     "A backdoor appearing in no source code",
+     "A new logic circuit",
+     "A faster SSH login"
+    ],
+    "answer": 0,
+    "why": "The text states the co-creator of Unix explained how to plant a backdoor that appears in no source code anywhere."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-48",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "Invisible Ink",
+    "body": "Planting a backdoor that appears in no source code is like writing a secret message with invisible ink on a blank page; the final product looks completely clean to anyone inspecting it.\n\nJust as the hidden message is revealed only under the right conditions, the backdoor functions without leaving traces in the visible code.",
+    "source": {
+     "title": "Reflections on trusting trust"
+    }
+   }
+  },
+  {
+   "id": "2026-12-23-54024-49",
+   "field": "systems",
+   "type": "spark",
+   "s": {
+    "fact": "A 21-year-old student noticed that clicking electrical switches obey the same rules as a forgotten 19th-century logic, giving birth to digital design.",
+    "q": "How old was the student who noticed the connection between electrical switches and 19th-century logic?",
+    "options": [
+     "19 years old",
+     "21 years old",
+     "25 years old"
+    ],
+    "answer": 1,
+    "why": "The text explicitly states a 21-year-old student noticed this."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-50",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "Connecting Switches to Logic",
+    "body": "Imagine a 21-year-old student observing clicking electrical switches and realizing they follow the exact same rules as a forgotten 19th-century logic system.\n\nPredict what happens next based on the text: digital design is born from this realization.",
+    "source": {
+     "title": "A symbolic analysis of relay and switching circuits"
+    }
+   }
+  },
+  {
+   "id": "2026-12-23-54024-51",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "Self-Correcting Machinery",
+    "body": "A network of fake neurons working out which of its millions of tiny knobs to blame for a mistake is like a massive machine with countless dials automatically adjusting itself after a slip-up.\n\nInstead of a human operator turning the knobs, the system figures out the adjustments entirely by itself.",
+    "source": {
+     "title": "Learning representations by back-propagating errors"
+    }
+   }
+  },
+  {
+   "id": "2026-12-23-54024-52",
+   "field": "security",
+   "type": "spark",
+   "s": {
+    "fact": "A developer noticed his SSH logins had become about half a second slower, pulling the thread on a years-long plot to backdoor much of the Linux world.",
+    "q": "How much slower did the developer's SSH logins become?",
+    "options": [
+     "About half a second",
+     "About one second",
+     "Two seconds"
+    ],
+    "answer": 0,
+    "why": "The text states the developer noticed his SSH logins had become about half a second slower."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-53",
+   "field": "security",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "Pulling the Thread",
+    "body": "Predict the outcome when a developer notices a minor delay of half a second in their SSH logins.\n\nBy pulling on that single thread, the developer uncovers a years-long plot designed to backdoor a large portion of the Linux world.",
+    "source": {
+     "title": "The xz backdoor: half a second"
+    }
+   }
+  },
+  {
+   "id": "2026-12-23-54024-54",
+   "field": "space",
+   "type": "gstory",
+   "x": {
+    "kind": "Story",
+    "title": "The First Interstellar Visitor: 'Oumuamua",
+    "date": "October 19, 2017",
+    "hook": "Astronomers spotted an object moving so fast through our solar system it could only have come from another star. It didn't look like a normal comet or asteroid, sparking a fierce debate about its true nature.",
+    "slides": [
+     {
+      "h": "A Strange Speed",
+      "text": "Using the Pan-STARRS1 telescope in Hawaii, astronomer Robert Weryk noticed a faint point of light moving across the sky. Its trajectory showed an eccentricity greater than one. This meant it was unbound by the Sun's gravity—a true interstellar vagabond."
+     },
+     {
+      "h": "Baptized in Hawaiian",
+      "text": "The object was named 'Oumuamua, roughly translating from Hawaiian as 'a scout reaching out from afar.' It was cigar-shaped, highly elongated, and tumbling end-over-end through the void, unlike any rock found in our local cosmic neighborhood."
+     },
+     {
+      "h": "Where Did It Hide?",
+      "text": "Calculations of its path suggested it had wandered the Milky Way for millions of years. Yet, despite its weird geometry and lack of a traditional dusty comet tail, it showed a mysterious non-gravitational acceleration as it left."
+     },
+     {
+      "h": "Alien Probe or Iceberg?",
+      "text": "While mainstream scientists suspected a fragment of nitrogen ice or a compressed dust bunny, Harvard astrophysicist Avi Loeb controversially suggested it could be an artificial solar sail created by an alien civilization, captivating global media."
+     },
+     {
+      "h": "A Cosmic Mystery",
+      "text": "Most researchers ultimately settled on natural explanations, such as a shrapnel piece of an exomoon or a nitrogen-ice fragment eroded by starlight. Regardless of its origin, 'Oumuamua forever changed how we view the galaxy's bustling debris."
+     }
+    ],
+    "why": "It was the first confirmed macroscopic object from outside our solar system, forcing astronomers to rethink how planetary systems shed debris into the interstellar medium.",
+    "q": "What made 'Oumuamua immediately stand out to astronomers as an interstellar object?",
+    "options": [
+     "It emitted steady radio signals in Morse code",
+     "Its hyperbolic trajectory proved it was not bound by the Sun's gravity",
+     "It was visibly glowing with neon green light"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "2026-12-23-54024-55",
+   "field": "philosophy",
+   "type": "gstory",
+   "x": {
+    "kind": "Investigation",
+    "title": "The Ship of Theseus Paradox and Identity",
+    "date": "First recorded by Plutarch",
+    "hook": "If you replace every wooden plank on a historic ship over time, is it still the same vessel? This ancient philosophical puzzle has tormented thinkers for millennia, touching on the core of what makes anything 'itself.'",
+    "slides": [
+     {
+      "h": "The Museum Piece",
+      "text": "Ancient Greek historian Plutarch described a ship belonging to the hero Theseus. As its oak planks rotted, Athenians replaced them one by one. Eventually, not a single original piece of wood remained in the hull."
+     },
+     {
+      "h": "The First Clue",
+      "text": "Philosophers asked a sharp question: If you own a car and replace the tires, the engine, and the doors over a decade, is it legally and conceptually the same car? Most people would say yes, but intuition starts to wobble."
+     },
+     {
+      "h": "The Collector's Twist",
+      "text": "Imagine a clever curator collected every single discarded rotten plank as they were removed and built a second ship out of them. Now you have two ships: the repaired one in the harbor and the restored one on land."
+     },
+     {
+      "h": "The Logical Nightmare",
+      "text": "Logic dictates that two distinct objects cannot occupy the same conceptual lineage as the original. Which one is the true Ship of Theseus? The continuous physical structure, or the one carrying the original material history?"
+     },
+     {
+      "h": "The Root Cause",
+      "text": "The paradox stems from a linguistic illusion: our human habit of treating 'identity' as a rigid, intrinsic property rather than a flexible mental category. We project permanence onto a universe defined by constant, relentless change."
+     }
+    ],
+    "why": "It exposes the deep flaws in how humans define personal and object identity, bridging metaphysics, language, and cognitive psychology.",
+    "q": "What is the underlying root cause of the Ship of Theseus paradox?",
+    "options": [
+     "A poor understanding of ancient Greek shipbuilding techniques",
+     "The linguistic illusion of treating 'identity' as a rigid property rather than a mental category",
+     "The physical decay of wood caused by Mediterranean saltwater"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "2026-12-23-54024-56",
+   "field": "biotech",
+   "type": "gcase",
+   "c": {
+    "title": "The Ghost in the Genomic Code: The HeLa Contamination",
+    "date": "1960s–1970s",
+    "field": "biotech",
+    "hook": "For decades, scientists believed they were studying human prostate, liver, or breast cells, but they were actually looking at the same intruder over and over again.",
+    "setting": [
+     "In the mid-20th century, cell culture was the frontier of biomedical research. Labs worldwide grew human cells in petri dishes to study viruses, cancer, and genetics. However, results were becoming increasingly impossible to replicate.",
+     "A quiet crisis began to emerge: cell lines that were supposed to be genetically distinct started displaying identical markers. Researchers were frustrated, suspecting their experiments were failing due to poor technique or bad luck, unaware that their laboratory subjects had been colonized by a biological 'super-invader'."
+    ],
+    "timeline": [
+     {
+      "t": "1951",
+      "text": "Henrietta Lacks, a 31-year-old mother, dies of cervical cancer at Johns Hopkins. Scientists successfully cultivate her cells (HeLa) without her knowledge."
+     },
+     {
+      "t": "1966",
+      "text": "Geneticist Stanley Gartler reveals at a conference that 18 common human cell lines share a rare genetic marker found only in HeLa cells."
+     },
+     {
+      "t": "1970s",
+      "text": "Investigations confirm that HeLa cells have essentially 'outcompeted' other cells in shared incubator environments across the globe."
+     }
+    ],
+    "clues": [
+     "HeLa cells were notoriously hardy and grew significantly faster than the specific tissue cells researchers intended to study.",
+     "Common lab practices at the time involved sharing reagents and incubators without rigorous decontamination protocols.",
+     "The 'intruder' cells were effectively airborne or spread via microscopic splashes and shared pipettes.",
+     "The cell lines were not malicious; they were simply more fit for the environment of a petri dish than the specialized cells they replaced."
+    ],
+    "question": "What was the root cause of this massive scientific contamination?",
+    "options": [
+     {
+      "text": "The unintentional cross-contamination of cell cultures by the fast-growing HeLa cell line.",
+      "correct": true,
+      "feedback": "HeLa's aggressive growth rate allowed it to outcompete and overtake other cell cultures in shared lab equipment."
+     },
+     {
+      "text": "A viral infection that mutated the DNA of various cell cultures into a singular, uniform strain.",
+      "correct": false,
+      "feedback": "The issue was mechanical and biological growth, not a viral mutation."
+     },
+     {
+      "text": "A deliberate act of academic sabotage by a competing research lab.",
+      "correct": false,
+      "feedback": "There is no evidence of sabotage; the spread was accidental and widespread."
+     }
+    ],
+    "reveal": [
+     "The HeLa cell line was the first human 'immortal' cell line. Because these cells were incredibly robust, they functioned as an invasive species in the laboratory environment. If a technician accidentally used a pipette that touched a HeLa culture and then dipped it into a different cell line, the HeLa cells would quickly outgrow the original sample.",
+     "By the time the extent of the problem was discovered, thousands of research papers had been published using 'human' cell lines that were, in fact, entirely HeLa. This led to a massive waste of funding and years of compromised data regarding cancer and virology.",
+     "This scandal forced the scientific community to implement the cell line authentication standards we use today, emphasizing the necessity of genetic fingerprinting for all experimental samples."
+    ],
+    "lessons": [
+     "Robustness in one environment does not equal superiority in all environments.",
+     "A lack of rigorous authentication processes can compromise decades of scientific progress.",
+     "Invisible contamination can invalidate global research efforts if standard protocols are ignored."
+    ],
+    "impact": "Decades of biomedical research were rendered unreliable, costing untold millions in funding and invalidating thousands of peer-reviewed papers.",
+    "sources": [
+     {
+      "title": "HeLa cell contamination - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/HeLa#Contamination"
+     },
+     {
+      "title": "The Immortal Life of Henrietta Lacks (Reporting on the crisis)",
+      "url": "https://en.wikipedia.org/wiki/The_Immortal_Life_of_Henrietta_Lacks"
+     }
+    ],
+    "recall": [
+     {
+      "q": "What unique property made HeLa cells so successful at overtaking other cultures?",
+      "options": [
+       "They released a chemical that killed other cells",
+       "They grew significantly faster than other cell types",
+       "They could survive without nutrients"
+      ],
+      "answer": 1,
+      "why": "HeLa cells were exceptionally fast-growing, allowing them to dominate the physical space in petri dishes."
+     },
+     {
+      "q": "What was the primary mode of transmission for the HeLa contamination?",
+      "options": [
+       "Shared equipment and poor cleaning practices",
+       "Intentional tampering by researchers",
+       "Contaminated media supply chains"
+      ],
+      "answer": 0,
+      "why": "Cross-contamination occurred via shared pipettes, incubators, and general lack of aseptic technique."
+     },
+     {
+      "q": "What is the modern standard for avoiding such failures?",
+      "options": [
+       "Using only plastic glassware",
+       "Cell line authentication via genetic profiling",
+       "Working in a vacuum"
+      ],
+      "answer": 1,
+      "why": "Modern protocols require scientists to verify the identity of their cell lines through genetic analysis to prevent cross-contamination."
+     }
+    ],
+    "cards": [
+     {
+      "front": "What is the 'HeLa' contamination?",
+      "back": "A scientific crisis where researchers unknowingly studied the same fast-growing cervical cancer cells instead of the target tissues they intended."
+     },
+     {
+      "front": "Why is 'HeLa' considered an immortal cell line?",
+      "back": "Because the cells do not undergo cellular senescence and can divide indefinitely in laboratory conditions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-23-54024-57",
+   "field": "hardware",
+   "type": "note",
+   "n": {
+    "kind": "Connection",
+    "title": "Cleanrooms and Automata: The Extreme Quest for Mechanical Purity",
+    "body": "Modern semiconductor cleanrooms and 18th-century automata like Pierre Jaquet-Droz's The Writer represent two historic pinnacles of obsession with environmental and mechanical purity. Just as a single speck of dust can short-circuit a nanoscale silicon gate today, a microscopic grain of grit inside the intricate cam-and-lever gear train of The Writer would jam its delicate clockwork mind.\n\nBoth fields exist at the absolute frontier of their respective eras' manufacturing limits. Whether filtering cubic metres of air down to ten sub-micron particles or hand-filing thousands of brass wheels, success requires total dominion over physical debris to make complex systems function reliably."
+   }
+  },
+  {
+   "id": "2026-12-23-54024-58",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "The Mismatch Between Normal Matter and Gravity",
+    "body": "When calculating cosmic behavior using only normal matter—such as stars, planets, gas, and black holes—observations fail to match our theories of gravity. Galaxies rotate too quickly, cluster speeds are too high, gravitational lensing is too strong, and large-scale galaxy clustering contradicts predictions.\n\nAdding dark matter solves these puzzles completely. This single ingredient makes all observations fall neatly into line with theoretical predictions, resolving discrepancies from the cosmic microwave background down to the internal motions of individual galaxies.",
+    "source": {
+     "title": "Big Think",
+     "url": "https://bigthink.com/starts-with-a-bang/evidence-against-dark-matter-evaporated/"
+    }
+   }
+  },
+  {
+   "id": "2026-12-23-54024-59",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "The Changing Perception of JD Vance",
+    "body": "Politicians often struggle to be everything to everyone. While some leaders successfully project various hopes to the public, others get stuck with an opposite reputation. \n\nA year ago, many on the right believed JD Vance would be a unifying political figure. He appealed to the New Right and the business community, and performed well in the vice presidential debate. Recently, however, people's minds seem to be changing.",
+    "source": {
+     "title": "Noahpinion",
+     "url": "https://www.noahpinion.blog/p/what-does-jd-vance-have-to-offer"
+    }
+   }
+  }
+ ]
+}
