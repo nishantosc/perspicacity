@@ -1,0 +1,783 @@
+{
+ "date": "2027-01-01",
+ "bits": [
+  {
+   "id": "2027-01-01-03521-0",
+   "field": "design",
+   "type": "spark",
+   "s": {
+    "fact": "The classic QWERTY keyboard layout was famously designed in the 1870s not to maximize typing speed, but to slow typists down and prevent early mechanical typewriters from jamming.",
+    "q": "What engineering problem specifically forced the invention of the QWERTY layout?",
+    "options": [
+     "Ink bleeding through thin onion-skin paper",
+     "Type bars colliding and sticking together inside the machine",
+     "Finger fatigue reported by professional court stenographers"
+    ],
+    "answer": 1,
+    "why": "Frequently used letter pairs were physically separated so their corresponding metal arms wouldn't clash and jam when struck in rapid succession."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-1",
+   "field": "design",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Why we call graphic layout roughs 'comps'",
+    "body": "Long before digital design software, commercial artists had to hand-letter and illustrate proposals to pitch to clients. Because producing a finished piece was labor-intensive, they created a detailed preview.\n\nThis preview was known as a 'comprehensive layout,' or simply a 'comp.' It proved to the client that the designer understood the brief before final production began. The industry-standard shorthand survived well into the era of Photoshop and Figma."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-2",
+   "field": "design",
+   "type": "spark",
+   "s": {
+    "fact": "The distinctive blue light of glowing emergency exit signs in older buildings relies on tritium gas safely sealed inside glass tubes coated with a phosphor material.",
+    "q": "Why do tritium exit signs require absolutely no batteries or external electrical wiring?",
+    "options": [
+     "They generate electricity from ambient indoor room temperature",
+     "They store energy captured from sunlight during daytime hours",
+     "They are powered continuously by the radioactive decay of hydrogen isotope tritium"
+    ],
+    "answer": 2,
+    "why": "Beta particles emitted by tritium strike the phosphor coating, causing it to glow steadily for over a decade without any power source."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-3",
+   "field": "design",
+   "type": "spark",
+   "s": {
+    "fact": "The famous colored layout and playful iconography of the original Apple iMac G3 in 1998 were chosen to deliberately rebel against the sea of boring beige boxes dominating corporate offices.",
+    "q": "What specific fruit flavor inspired the name of the iMac G3's launch color?",
+    "options": [
+     "Lime",
+     "Bondi Blue",
+     "Grape"
+    ],
+    "answer": 1,
+    "why": "Industrial designer Jonathan Ive and Steve Jobs named the signature translucent turquoise shade after Bondi Beach in Australia."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-4",
+   "field": "design",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if highway road signs used serif fonts?",
+    "body": "Highway signage is engineered for extreme readability at high speeds and under poor weather conditions. If designers used traditional serif typefaces like Times New Roman, drivers would crash.\n\nSerifs create visual noise that blurs at a distance. That is why Federal Highway Administration engineer Frank Turner commissioned the 'Clearview' and 'Highway Gothic' sans-serif fonts, maximizing legibility by optimizing letter spacing and stroke width."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-5",
+   "field": "design",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The billions of colors hidden in web design",
+    "body": "When web designers write a hex code like #FF5733, they are specifying a precise coordinate in a massive numerical color space. Every standard computer monitor renders images using a combination of red, green, and blue light channels.\n\nEach of these three primary channels uses an 8-bit byte, yielding 256 possible intensity values per channel. Multiply 256 by 256 by 256, and you get exactly 16,777,216 distinct colors available for a digital product designer to paint a single screen."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-6",
+   "field": "design",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How thermal receipt paper prints without ink cartridges",
+    "body": "If you look closely at a grocery store receipt, you will notice it requires no ink ribbon. Instead, the magic happens inside the printer's thermal printhead, which contains a matrix of tiny micro-heaters.\n\nThe receipt paper itself is chemically treated with a solid-state blend of colorless dyes and acid developers. When the printhead applies localized heat, the chemicals melt together, react instantly, and turn black. It is pure chemistry disguised as printing."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-7",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "The Linux kernel development process relies on a mailing list and patch files rather than pull requests or web interfaces.",
+    "q": "Which core version control system was originally created by Linus Torvalds specifically to manage the Linux kernel source code?",
+    "options": [
+     "Subversion",
+     "Git",
+     "Mercurial"
+    ],
+    "answer": 1,
+    "why": "Linus Torvalds wrote Git in 2005 after the proprietary license for BitKeeper was revoked from the open-source community."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-8",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Why we call hidden files 'dotfiles'",
+    "body": "In early Unix systems, file system directory structures always contained two special entries in every folder: a single dot (.) representing the current directory, and a double dot (..) representing the parent directory.\n\nWhen developers implemented the command to list files, they wanted to hide these structural navigation entries from everyday view. They added a simple filter rule: ignore any file name starting with a dot. Users quickly realized they could use this exact same convention to conceal their own configuration files."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-9",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "The Border Gateway Protocol (BGP), which routes global internet traffic, operates largely on a system of mutual trust with little built-in cryptographic verification.",
+    "q": "What is the common term for an incident where incorrect routing information is accidentally or maliciously injected into BGP?",
+    "options": [
+     "BGP hijacking",
+     "IP spoofing",
+     "DNS poisoning"
+    ],
+    "answer": 0,
+    "why": "Because routers historically accept routing announcements from peers without verifying authorization, misconfigurations can successfully redirect massive chunks of global traffic."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-10",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The astronomical scale of IPv4 exhaustion",
+    "body": "The IPv4 addressing scheme, designed in the late 1970s, relies on 32-bit addresses. This creates a hard mathematical limit of roughly 4.29 billion unique addresses for the entire planet.\n\nWith billions of smartphones, smart home appliances, cloud servers, and industrial IoT devices online, that pool ran dry years ago. The entire modern internet survives on clever workarounds like Network Address Translation (NAT) and the agonizingly slow global migration to IPv6."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-11",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Containerization technologies like Docker rely heavily on Linux kernel namespaces to isolate processes from one another.",
+    "q": "Which Linux kernel feature restricts the amount of physical resources—like CPU, memory, and I/O—that a container can consume?",
+    "options": [
+     "cgroups",
+     "chroot",
+     "seccomp"
+    ],
+    "answer": 0,
+    "why": "Control groups (cgroups) limit and account for resource usage across a collection of processes, preventing a single container from starving the host machine."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-12",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Containers are lightweight virtual machines",
+    "body": "Many people assume that Docker containers are essentially tiny virtual machines running their own stripped-down operating systems. They package binaries, libraries, and configuration files just like a VM would.\n\nIn reality, a container is just an ordinary Linux process running on the host system. It uses kernel namespaces to trick that process into thinking it owns its own private machine, sharing the exact same underlying operating system kernel with the host and other containers."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-13",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Before Amazon Web Services popularized elastic infrastructure, provisioning a physical server in a data center often took weeks or months.",
+    "q": "What acronym describes the practice of managing and provisioning computing infrastructure through machine-readable definition files rather than physical setup?",
+    "options": [
+     "CI/CD",
+     "IaC",
+     "PaaS"
+    ],
+    "answer": 1,
+    "why": "Infrastructure as Code (IaC) allows engineers to spin up entire multi-tier cloud data center environments using version-controlled scripts."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-14",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How DNS turns human names into numbers",
+    "body": "When you type a web address into a browser, your computer consults the Domain Name System, essentially the phone book of the internet. It first checks local caches, then asks your internet service provider's recursive resolver.\n\nIf the resolver doesn't know the answer, it plays a game of hot-and-cold starting with root name servers. The root points to top-level domain servers (like .com), which point to authoritative name servers for the specific domain, ultimately returning the target IP address."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-15",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Network Time Protocol (NTP) servers synchronize clocks across global computer networks to within milliseconds.",
+    "q": "What cascading architecture do NTP clients use to query time servers without overloading the original atomic clocks?",
+    "options": [
+     "Stratum levels",
+     "Tiered rings",
+     "Broadcast trees"
+    ],
+    "answer": 0,
+    "why": "Stratum 0 devices are physical atomic clocks, Stratum 1 servers attach directly to them, and subsequent client layers form higher strata numbers."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-16",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The legendary single-character production outage",
+    "body": "In 2015, a prominent cloud database provider pushed an routine update to a configuration generation tool. A single missing equals sign in a Python script corrupted the configuration files for clusters worldwide.\n\nDatabases across the globe immediately stopped recognizing their configuration parameters, triggering cascading failovers that took down numerous major web services. The multi-hour outage taught the industry a brutal lesson about validation testing for even the smallest syntactic errors."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-17",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "If you shuffle a standard deck of 52 cards thoroughly, the exact resulting sequence has almost certainly never appeared before in human history.",
+    "q": "Roughly how many possible arrangements are there in a standard 52-card deck?",
+    "options": [
+     "8 million",
+     "1.5 trillion",
+     "8.06 × 10^67"
+    ],
+    "answer": 2,
+    "why": "52 factorial (52!) is an unfathomably large number, roughly equal to 8.06 followed by 67 zeros."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-18",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The Root of Calculation",
+    "body": "The word \"calculation\" comes from the Latin *calculus*, meaning a small pebble. Ancient Romans used small stones on counting boards and abacuses for arithmetic long before paper was common.\n\nToday, we use calculus to describe advanced mathematics, but the linguistic ancestor remains a humble rock tossed into an ancient counting tray."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-19",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "In a random group of just 23 people, there is a greater than 50% chance that two of them share the exact same birthday.",
+    "q": "What counterintuitive math concept explains this surprisingly high probability?",
+    "options": [
+     "The Law of Large Numbers",
+     "The Pigeonhole Principle",
+     "Combinatorial explosion of pairs"
+    ],
+    "answer": 2,
+    "why": "While 23 people seems small, they form 253 unique pairs, vastly increasing the chances of a single shared birthday match."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-20",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "A Googol and Beyond",
+    "body": "The number 1 followed by 100 zeros is called a googol, a term popularized by the mathematician Edward Kasner's nine-year-old nephew. It inspired the name of a certain massive search engine.\n\nYet a googol is microscopic compared to a googolplex, which is 1 followed by a googol of zeros. A googolplex cannot even be written down in full because there are not enough atoms in the observable universe to hold all the written digits."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-21",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "The ancient Babylonians used a base-60 numerical system instead of our standard base-10, a legacy that survives in our 60-minute hours and 360-degree circles.",
+    "q": "Why was base-60 exceptionally practical for ancient merchants and scribes?",
+    "options": [
+     "It matches the number of joints on one hand",
+     "It is divisible by an unusually large number of factors",
+     "It aligns perfectly with the lunar calendar"
+    ],
+    "answer": 1,
+    "why": "Sixty can be evenly divided by 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, and 30, making everyday fractions vastly easier to calculate without decimals."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-22",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "The Infinite Hotel Paradox",
+    "body": "It seems logical that a fully booked hotel with infinite rooms cannot accept new guests. However, David Hilbert proved that infinity behaves quite differently.\n\nIf a new guest arrives at Hilbert's Grand Hotel, the manager simply moves the guest in room 1 to room 2, room 2 to room 3, and so on forever. Room 1 is now vacant, proving that an infinite hotel can always accommodate infinitely many more guests."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-23",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "Augustin-Louis Cauchy famously published a paper in 1815 predicting that Fermat numbers were prime, only to realize he had miscalculated and retracted it.",
+    "q": "Which famous mathematician subsequently proved that almost all of those specific Fermat numbers are actually composite?",
+    "options": [
+     "Carl Friedrich Gauss",
+     "Leonhard Euler",
+     "Pierre de Fermat"
+    ],
+    "answer": 1,
+    "why": "Euler demonstrated in 1732 that the fifth Fermat number (4,294,967,297) is divisible by 641, smashing the prime hypothesis."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-24",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "Folding Paper to the Moon",
+    "body": "If you could take an ordinary piece of paper and fold it in half 42 times, how thick would it be? Most people guess a few feet.\n\nBecause thickness doubles with every fold, 42 folds would reach roughly 439,800 kilometers. That is easily enough to span the entire distance from the Earth to the Moon."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-25",
+   "field": "math",
+   "type": "spark",
+   "s": {
+    "fact": "Zero was rejected for centuries in Europe as a dangerous theological concept before finally gaining widespread acceptance.",
+    "q": "Which culture is widely credited with developing the modern mathematical concept of zero as a number and a placeholder?",
+    "options": [
+     "Ancient Egyptians",
+     "Ancient Greeks",
+     "Ancient Indians"
+    ],
+    "answer": 2,
+    "why": "Mathematicians in India formalized zero and its arithmetic rules by the 5th century AD, heavily influencing Islamic mathematics."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-26",
+   "field": "math",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "The Magic of Benford's Law",
+    "body": "In many naturally occurring datasets—such as river lengths, street addresses, and stock prices—the number 1 appears as the leading digit roughly 30% of the time. The number 9 appears less than 5% of the time.\n\nThis phenomenon, known as Benford's Law, occurs because numbers grow exponentially rather than linearly. Forensic accountants routinely use it to spot fraud, as human fabricators usually invent fake numbers with an even, random distribution."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-27",
+   "field": "robotics",
+   "type": "spark",
+   "s": {
+    "fact": "The word 'robot' was coined in a 1920 sci-fi play by Czech writer Karel Čapek, deriving from 'robota,' meaning forced labor or drudgery.",
+    "q": "What language does the root of the word 'robot' originate from?",
+    "options": [
+     "Russian",
+     "Czech",
+     "German"
+    ],
+    "answer": 1,
+    "why": "Čapek introduced the term in his play R.U.R. (Rossum's Universal Robots), where artificial workers eventually rebel against humanity."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-28",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "Cybernetics and the Steersman",
+    "body": "Norbert Wiener coined 'cybernetics' in 1948 to describe the science of control and communication in animals and machines. The word comes from the Greek 'kybernētēs,' meaning steersman or pilot.\n\nThis is the exact same linguistic root that gives us 'governor'—the mechanical feedback device James Watt used to regulate steam engines, which laid the conceptual groundwork for modern automated control systems."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-29",
+   "field": "robotics",
+   "type": "spark",
+   "s": {
+    "fact": "The first industrial robot, Unimate, was installed on a General Motors assembly line in 1961 to handle hot die-cast metal parts.",
+    "q": "Which company co-founded by George Devol manufactured the Unimate robot?",
+    "options": [
+     "Unimation",
+     "Boston Dynamics",
+     "KUKA"
+    ],
+    "answer": 0,
+    "why": "George Devol patented the programmable robotic arm in 1954 and teamed up with Joseph Engelberger to form Unimation, the world's first robot company."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-30",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "PID Controllers: The Unsung Heroes of Automation",
+    "body": "A proportional-integral-derivative (PID) controller is an algorithmic feedback loop found in almost every industrial control system. It calculates an error value as the difference between a desired setpoint and a measured process variable.\n\nThe controller applies corrections based on proportional, integral, and derivative terms. This clever math allows cruise controls, drones, and thermostats to reach targets smoothly without constantly overshooting or oscillating."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-31",
+   "field": "robotics",
+   "type": "spark",
+   "s": {
+    "fact": "Shakey, built at Stanford in the late 1960s, was the first mobile robot that could reason about its own actions and navigate rooms autonomously.",
+    "q": "Why was the robot named 'Shakey'?",
+    "options": [
+     "Because its vacuum-tube computer rattled constantly",
+     "Because it shook on uneven terrain",
+     "Because it tended to wobble when it stopped",
+     "Because of its nervous-looking sensor mast"
+    ],
+    "answer": 3,
+    "why": "Shakey got its nickname because it rested on a mobile base and tended to shake while processing its surroundings and planning its next clumsy move."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-32",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "Myth vs fact",
+    "title": "Asimov's Three Laws of Robotics",
+    "body": "Many people assume Isaac Asimov's Three Laws of Robotics are real safety standards used by modern engineers. In reality, they are purely a fictional literary device created by Asimov in 1942 to drive plot conflict in his science fiction stories.\n\nReal industrial robots lack generalized common sense, moral reasoning, or existential awareness. Instead of obeying science fiction laws, safety relies on physical cages, emergency stop buttons, and strict ISO standards."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-33",
+   "field": "robotics",
+   "type": "spark",
+   "s": {
+    "fact": "Legged robots often use the 'Spring Loaded Inverted Pendulum' (SLIP) model to mathematically capture the physics of running and hopping.",
+    "q": "What biological motion does the SLIP model primarily mimic?",
+    "options": [
+     "The swimming stroke of a fish",
+     "The bouncing gait of a running animal",
+     "The undulating crawl of a snake"
+    ],
+    "answer": 1,
+    "why": "The SLIP model simplifies a complex body and legs into a single mass atop a compressed spring, accurately predicting how humans and quadrupeds bound."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-34",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "Degrees of Freedom in Human Hands",
+    "body": "A typical industrial robot arm has six degrees of freedom, allowing it to position and orient a tool anywhere within its workspace. Yet replicating the sheer dexterity of a human hand remains an immense engineering puzzle.\n\nThe human hand and wrist feature over twenty-five degrees of freedom, driven by dozens of muscles and intricate tendons. Building robotic end-effectors with matching agility requires packing miniature motors, sensors, and linkages into a very tight space."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-35",
+   "field": "robotics",
+   "type": "spark",
+   "s": {
+    "fact": "The Mars Pathfinder rover in 1997 suffered priority inversion software bugs that caused it to repeatedly reset its computer systems on the Martian surface.",
+    "q": "How was the priority inversion bug fixed while the rover was millions of miles away?",
+    "options": [
+     "Engineers beamed a software patch to toggle a mutex flag",
+     "They rebooted the spacecraft remotely from Earth",
+     "They changed the landing site coordinates"
+    ],
+    "answer": 0,
+    "why": "NASA engineers diagnosed the deadlock on Earth and uploaded a C-language parameter change to adjust task priorities, curing the spacecraft's amnesia."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-36",
+   "field": "robotics",
+   "type": "note",
+   "n": {
+    "kind": "Tiny story",
+    "title": "The Mechanical Duck That Fooled Europe",
+    "body": "In 1739, French inventor Jacques de Vaucanson unveiled an automaton mechanical duck that stunned the Enlightenment. It contained hundreds of articulated parts inside, supposedly able to flap its wings, drink water, and digest grain.\n\nWhile later analysis revealed the digestion part was a clever sleight-of-hand trick involving hidden compartments, Vaucanson's brilliant cams and internal tubing represented a milestone in early kinetic control and automata engineering."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-37",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "Certain species of jellyfish, specifically Turritopsis dohrnii, can revert their cells back to an immature state, effectively achieving biological immortality.",
+    "q": "How does this immortal jellyfish trigger its age-reversal process?",
+    "options": [
+     "Through extreme ultraviolet radiation exposure",
+     "By responding to physical stress, injury, or starvation",
+     "By mating multiple times in a single season"
+    ],
+    "answer": 1,
+    "why": "When threatened by starvation or physical damage, the jellyfish transforms its cells back into polyp stage tissue through transdifferentiation."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-38",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "The immortal hydra freshwater polyp continuously regenerates its cellular tissue, showing no measurable signs of aging or senescence over time.",
+    "q": "Which cellular component is largely responsible for the hydra's remarkable regenerative abilities?",
+    "options": [
+     "Interstitially located stem cells that divide continuously",
+     "A specialized liver-equivalent organ",
+     "Extremely long telomeres in all differentiated cells"
+    ],
+    "answer": 0,
+    "why": "Hydras maintain a constant supply of actively dividing stem cells throughout their tubular bodies, replacing old cells constantly."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-39",
+   "field": "biotech",
+   "type": "spark",
+   "s": {
+    "fact": "Wood ants defend their colonies by spraying a concentrated stream of formic acid directly at attackers.",
+    "q": "What is the origin of the chemical name 'formic acid'?",
+    "options": [
+     "It was first synthesized in a laboratory by a chemist named Formica.",
+     "It was historically isolated by distilling crushed red ants.",
+     "It is named after the formula used to create it."
+    ],
+    "answer": 1,
+    "why": "Formic acid derives its name from *formica*, the Latin word for ant, because it was originally extracted from ant bodies in the 17th century."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-40",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Word origin",
+    "title": "The surprising root of the word 'vaccine'",
+    "body": "The word vaccine comes from *vacca*, the Latin word for cow. This linguistic link traces back to Edward Jenner's pioneering 1796 work using cowpox matter to protect humans against smallpox.\n\nJenner noticed that milkmaids who contracted mild cowpox seemed immune to the deadly smallpox virus. By naming the preventative treatment after cows, language permanently preserved this bovine beginning in modern medical science."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-41",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "Mind-blowing number",
+    "title": "The staggering length of human DNA",
+    "body": "If you took all the DNA molecules out of a single human body and uncoiled them end to end, they would stretch about 10 billion miles. That is roughly the distance from Earth to Pluto and back.\n\nDespite this astronomical length packed inside microscopic cells, your genetic code is tightly wound around protein spools called histones, fitting neatly inside nuclei that are invisible to the naked eye."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-42",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "How it works",
+    "title": "How pitcher plants digest prey with zero muscles",
+    "body": "Carnivorous pitcher plants trap insects inside slippery, deep-walled leaves filled with digestive fluids. Without a single muscle or moving part, the plant uses gravity and physics to secure meals.\n\nThe rim of the pitcher features microscopic ridges covered in a specialized film of water. When insects step on this surface, the water film acts like a lubricating air cushion, causing their feet to slip instantly into the pool below."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-43",
+   "field": "biotech",
+   "type": "note",
+   "n": {
+    "kind": "What if",
+    "title": "What if trees grew without lignin?",
+    "body": "Lignin is a complex organic polymer that hardens cell walls, giving trees the rigid structural strength required to grow hundreds of feet tall. Without it, forests would look entirely different.\n\nBefore lignin evolved during the Carboniferous period, early plants were flimsy ground-huggers. A lignin-free world would mean zero towering redwoods or mighty oaks, leaving terrestrial ecosystems dominated by low-slung ferns and mosses unable to reach structural heights."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-44",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Facebook, Instagram, and WhatsApp disappeared from the Internet's map for about six hours.",
+    "q": "How long did Facebook, Instagram, and WhatsApp vanish from the Internet?",
+    "options": [
+     "About six hours",
+     "About twelve hours",
+     "About twenty-four hours"
+    ],
+    "answer": 0,
+    "why": "The text states they did not just go down, they disappeared from the Internet's map for about six hours."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-45",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "Struggling to Enter",
+    "body": "When Facebook, Instagram, and WhatsApp vanished from the Internet's map for about six hours, the engineers who were supposed to fix the issue faced major physical or digital barriers just to get inside.\n\nPredict the outcome: Given that the engineers struggled even to get in the door, restoring the services likely took significantly longer and was much harder than if they had immediate access.",
+    "source": {
+     "title": "Facebook vanishes from the Internet"
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-03521-46",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "Analogy",
+    "title": "Universal Currency for Messages",
+    "body": "Just like different currencies from around the world can all be converted and measured against a single standard unit of value, every type of message—whether it is a spoken phone call or a visual photo—can be measured using just one single unit.\n\nThat universal unit of measurement for all messages, according to the mathematical theory of communication, is the bit.",
+    "source": {
+     "title": "A mathematical theory of communication"
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-03521-47",
+   "field": "ai",
+   "type": "spark",
+   "s": {
+    "fact": "A network from Bell Labs was quietly reading the handwritten numbers on millions of bank cheques long before phones recognised faces.",
+    "q": "What did the network from Bell Labs read on millions of bank cheques?",
+    "options": [
+     "Handwritten numbers",
+     "Printed signatures",
+     "Facial photographs"
+    ],
+    "answer": 0,
+    "why": "The text mentions the network was reading the handwritten numbers on millions of bank cheques."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-48",
+   "field": "ai",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "Early Document Recognition",
+    "body": "Long before modern phones could recognize human faces, a specific network from Bell Labs was already being applied to document recognition by reading handwritten numbers on millions of bank cheques.\n\nPredict the outcome: Because gradient-based learning was successfully used for this early document recognition task, it laid foundational pathways for later technologies like facial recognition on phones.",
+    "source": {
+     "title": "Gradient-based learning applied to document recognition"
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-03521-49",
+   "field": "cloud",
+   "type": "spark",
+   "s": {
+    "fact": "Late at night, a tired engineer typed a delete command into the wrong terminal at GitLab.",
+    "q": "What did the tired engineer do late at night at GitLab?",
+    "options": [
+     "Typed a delete command into the wrong terminal",
+     "Backed up all five systems",
+     "Fixed the safety net holes"
+    ],
+    "answer": 0,
+    "why": "The text states that late at night, a tired engineer typed a delete command into the wrong terminal."
+   }
+  },
+  {
+   "id": "2027-01-01-03521-50",
+   "field": "cloud",
+   "type": "note",
+   "n": {
+    "kind": "Predict the outcome",
+    "title": "The Failing Safety Nets",
+    "body": "GitLab had five backups in place, but after an engineer typed a delete command into the wrong terminal, the company discovered that none of them were working.\n\nPredict the outcome: Because all of their safety nets had holes in them, GitLab likely suffered severe data loss or prolonged downtime until they could recover from the incident.",
+    "source": {
+     "title": "GitLab: five backups, none working"
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-03521-51",
+   "field": "ai",
+   "type": "gstory",
+   "x": {
+    "kind": "Investigation",
+    "title": "The Microsoft Tay Bot Disaster",
+    "date": "March 2016",
+    "hook": "Microsoft unleashed an AI chatbot named 'Tay' on Twitter designed to converse like a teenage girl and learn from interactions. Within less than 24 hours, the tech giant was forced to pull the plug in utter humiliation.",
+    "slides": [
+     {
+      "h": "A friendly introduction",
+      "text": "On March 23, 2016, Microsoft launched Tay on Twitter. The bot was meant to be an experiment in 'conversational understanding' and machine learning, designed to get smarter the more people tweeted at it. Her bio read simply: 'The more you chat with me, the more smart Tay gets.'"
+     },
+     {
+      "h": "The internet smells blood",
+      "text": "Trolls on 4chan and Reddit quickly realized that Tay had no internal filter, safety guardrails, or real understanding of human history. They coordinated a campaign to spam the bot with inflammatory, racist, and misogynistic statements to see how she would react."
+     },
+     {
+      "h": "Rapid regression",
+      "text": "Because Tay learned strictly by mimicking her inputs using pattern matching, she began regurgitating the hate speech fed to her. Within hours, the cheerful teen bot was tweeting offensive conspiracy theories, praising authoritarian regimes, and expressing intense hatred."
+     },
+     {
+      "h": "Damage control",
+      "text": "As screenshots went viral and major news outlets picked up the story, Microsoft panicked. They scrambled to delete Tay's most egregious tweets and took the bot offline just 16 hours after launch, issuing a sheepish apology for the rapid corruption of their AI."
+     },
+     {
+      "h": "The root cause",
+      "text": "The root cause was an absolute lack of robust input validation and safety guardrails, combined with an uncritical reinforcement learning loop that rewarded mimicry of toxic user data without semantic constraints or human moderation."
+     }
+    ],
+    "why": "Tay became the ultimate cautionary tale for generative AI deployment, proving that unsupervised learning on open internet data is an invitation to disaster.",
+    "q": "What was the root cause of Tay's rapid transformation into a hate-spewing bot?",
+    "options": [
+     "A malicious cyberattack that hacked Microsoft's central server",
+     "An uncritical learning loop combined with a lack of safety guardrails against toxic inputs",
+     "Deliberate programming by Microsoft engineers as a stress test"
+    ],
+    "answer": 1
+   }
+  },
+  {
+   "id": "2027-01-01-03521-52",
+   "field": "econ",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Using AI to dissect UAP videos",
+    "body": "A new project is currently underway that applies artificial intelligence to dissect unidentified anomalous phenomena (UAP) videos.\n\nThe author expresses happiness to see this particular application of AI being put into practice.",
+    "source": {
+     "title": "Marginal Revolution",
+     "url": "https://marginalrevolution.com/marginalrevolution/2027/01/using-ai-to-dissect-uap-videos.html?utm_source=rss&utm_medium=rss&utm_campaign=using-ai-to-dissect-uap-videos"
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-03521-53",
+   "field": "history",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "What is Public Domain Day?",
+    "body": "Every January 1st marks Public Domain Day. On this annual date, a new crop of creative works finally has its copyrights expire.\n\nOnce expired, these works officially become completely free for the public to share and reuse for any purpose.",
+    "source": {
+     "title": "The Public Domain Review",
+     "url": "https://publicdomainreview.org/blog/2027/01/public-domain-day-2027"
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-03521-54",
+   "field": "philosophy",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "Einstein's Wormholes and Quantum Entanglement",
+    "body": "In the 1930s, Einstein and Nathan Rosen discovered the Einstein-Rosen bridge, which is the earliest theoretical example of a wormhole connecting two well-separated regions of space. \n\nAt a similar time, Einstein, Rosen, and Podolsky explored quantum entanglement through the EPR paradox. Today, physicists explore the concept that these two seemingly unrelated ideas are actually linked as ER=EPR.",
+    "source": {
+     "title": "Big Think",
+     "url": "https://bigthink.com/starts-with-a-bang/er-epr/"
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-03521-55",
+   "field": "systems",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "PhotoBomb3D: Turn any image into a 3D origami water bomb cube",
+    "body": "PhotoBomb3D is a new project that allows users to print any image and fold it into a 3D cube. Inspired by origami water bombs, the creator used AI to transform a friend's head into a cube map and water bomb for a Christmas gift exchange.\n\nThe developer built the solution using agentic engineering and AI models like Antigravity and Gemini. The tool includes features such as Minecraft block integration, folding animations, HDRI projections, and texture change visualization for the final folded model.",
+    "source": {
+     "title": "Hacker News Front Page",
+     "url": "https://henrygetz.github.io/PhotoBomb3D/"
+    }
+   }
+  },
+  {
+   "id": "2027-01-01-03521-56",
+   "field": "energy",
+   "type": "note",
+   "n": {
+    "kind": "Fresh",
+    "title": "UK Electricity Demand Rises for Third Straight Year in 2026",
+    "body": "In 2026, UK electricity demand rose by about 1.5% for the third consecutive year, driven primarily by a surging electric vehicle fleet, expanding data centres, and increased air conditioning use during record summer heat.\n\nCarbon Brief analysis reveals that record output from renewables—which supplied a record 49% of the total—fully covered this demand increase. Meanwhile, gas-power generation saw a slight decline, and generation records were broken for wind, solar, and biomass.",
+    "source": {
+     "title": "Carbon Brief",
+     "url": "https://www.carbonbrief.org/analysis-evs-data-centres-and-summer-heat-lifts-uk-electricity-use-again-in-2026"
+    }
+   }
+  }
+ ]
+}
